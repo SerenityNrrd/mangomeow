@@ -1,0 +1,10 @@
+{
+  "name": "MangoMeow",
+  "short_name": "MangoMeow",
+  "description": "Free lessons from Pre-K to Grade 12, made for Filipino homes.",
+  "start_url": "/learn",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#ffc229",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

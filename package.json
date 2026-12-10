@@ -1,0 +1,29 @@
+{
+  "name": "mangomeow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free Pre-K to Grade 12 home learning app for Filipino kids",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "npm run build:server && node dist-server/server/index.js",
+    "build": "npm run build:web && npm run build:server",
+    "build:web": "tsc -p tsconfig.json --noEmit && vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "start": "node dist-server/server/index.js",
+    "test": "npm run build:server && node --test dist-server/server/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@hono/node-server": "^1.19.19",
+    "hono": "^4.13.24",
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}
