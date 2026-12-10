@@ -6,6 +6,7 @@ import type { DB } from './db.js'
 import { masteryBySkill } from '../src/lib/mastery.js'
 import { SKILL_IDS } from '../src/lib/skills.js'
 import { decodeAnswers } from '../src/lib/wire.js'
+import { addAccountRoutes, ensureCode, isSaved, type AccountOptions } from './accounts.js'
 
 // Join codes avoid look-alike characters (0/O, 1/I/L) so kids can type them.
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
@@ -18,7 +19,7 @@ export const MAX_SEATS = 60
 /** Data with no activity for this long is deleted automatically (about 13 months, one school year plus a summer). */
 export const RETENTION_MS = 400 * 24 * 3600 * 1000
 
-export interface PackInfo { id: string; title: string; week: number; skills: string[]; url: string; bytes: number; assets: string[] }
+export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; assets: string[] }
 
 /** Reads every pack once at startup. Size = pack file + its media, so families see the cost before downloading. */
 export function loadPacks(dir: string): PackInfo[] {
@@ -28,12 +29,13 @@ export function loadPacks(dir: string): PackInfo[] {
     const pack = JSON.parse(readFileSync(join(dir, f), 'utf8'))
     const assets: string[] = pack.assets ?? []
     const assetBytes = assets.reduce((n, url) => { try { return n + statSync(join(dir, url.replace(/^\/packs\//, ''))).size } catch { return n } }, 0)
-    return { id: pack.id, title: pack.title, week: pack.week, skills: pack.skills, url: `/packs/${f}`, bytes: statSync(join(dir, f)).size + assetBytes, assets }
+    return { id: pack.id, title: pack.title, grade: String(pack.grade ?? ''), week: pack.week, skills: pack.skills, url: `/packs/${f}`, bytes: statSync(join(dir, f)).size + assetBytes, assets }
   }).sort((a, b) => a.week - b.week)
 }
 
 function deleteLearners(db: DB, where: string, ...args: (string | number)[]) {
   db.prepare(`DELETE FROM syncs WHERE learner_id IN (SELECT id FROM learners WHERE ${where})`).run(...args)
+  db.prepare(`DELETE FROM email_tokens WHERE learner_id IN (SELECT id FROM learners WHERE ${where})`).run(...args)
   return db.prepare(`DELETE FROM learners WHERE ${where}`).run(...args).changes
 }
 
@@ -41,6 +43,9 @@ function deleteLearners(db: DB, where: string, ...args: (string | number)[]) {
 export function cleanup(db: DB, now = Date.now()) {
   const cutoff = now - RETENTION_MS
   deleteLearners(db, 'updated_at < ?', cutoff)
+  // Home learners whose parent never clicked the confirmation link: drop after 7 days.
+  deleteLearners(db, 'class_code IS NULL AND email_confirmed_at IS NULL AND updated_at < ?', now - 7 * 24 * 3600 * 1000)
+  db.prepare('DELETE FROM email_tokens WHERE created_at < ?').run(now - 7 * 24 * 3600 * 1000)
   const old = db.prepare('SELECT code FROM classes WHERE created_at < ? AND code NOT IN (SELECT class_code FROM learners WHERE class_code IS NOT NULL)').all(cutoff) as { code: string }[]
   for (const { code } of old) {
     db.prepare('DELETE FROM seats WHERE class_code = ?').run(code)
@@ -48,8 +53,9 @@ export function cleanup(db: DB, now = Date.now()) {
   }
 }
 
-export function createApi(db: DB, packs: PackInfo[] = []) {
+export function createApi(db: DB, packs: PackInfo[] = [], accounts: AccountOptions = { send: null }) {
   const api = new Hono()
+  addAccountRoutes(api, db, accounts)
   const teacherClass = (code: string, key: string | undefined) => {
     const cls = db.prepare('SELECT code, name, grade, teacher_key FROM classes WHERE code = ?').get(code.toUpperCase()) as { code: string; name: string; grade: string | null; teacher_key: string } | undefined
     return cls && key && cls.teacher_key === key ? cls : null
@@ -92,7 +98,7 @@ export function createApi(db: DB, packs: PackInfo[] = []) {
     const cls = teacherClass(c.req.param('code'), c.req.header('x-teacher-key'))
     if (!cls) return c.json({ error: 'Class not found or wrong teacher key' }, 404)
     const seats = db.prepare('SELECT seat, consent_at FROM seats WHERE class_code = ? ORDER BY seat').all(cls.code) as { seat: number; consent_at: number | null }[]
-    const learners = db.prepare('SELECT id, nickname, seat FROM learners WHERE class_code = ? ORDER BY updated_at').all(cls.code) as { id: string; nickname: string; seat: number }[]
+    const learners = db.prepare('SELECT id, nickname, seat, sign_in_code FROM learners WHERE class_code = ? ORDER BY updated_at').all(cls.code) as { id: string; nickname: string; seat: number; sign_in_code: string | null }[]
     const syncs = db.prepare('SELECT answers FROM syncs WHERE learner_id = ?')
     return c.json({
       name: cls.name,
@@ -100,7 +106,7 @@ export function createApi(db: DB, packs: PackInfo[] = []) {
       seats: seats.map(s => {
         const here = learners.filter(l => l.seat === s.seat)
         const answers = here.flatMap(l => (syncs.all(l.id) as { answers: string }[]).flatMap(r => decodeAnswers(r.answers) ?? []))
-        return { seat: s.seat, consentAt: s.consent_at, nickname: here.at(-1)?.nickname ?? null, mastery: masteryBySkill(answers) }
+        return { seat: s.seat, consentAt: s.consent_at, nickname: here.at(-1)?.nickname ?? null, signInCode: s.consent_at ? here.at(-1)?.sign_in_code ?? null : null, mastery: masteryBySkill(answers) }
       }),
     })
   })
@@ -142,27 +148,34 @@ export function createApi(db: DB, packs: PackInfo[] = []) {
   })
 
   /**
-   * The app sends queued answers in one small batch. Only seats whose signed consent form the teacher has
-   * received are accepted; otherwise the answers stay queued on the phone (status 403, pending: true).
-   * Body: { id, n: nickname, c: class code, s: seat, a: encoded answers (see src/lib/wire.ts) }
+   * The app sends queued answers in one small batch. Accepted only with consent: a class seat whose signed
+   * form the teacher has received, or a home learner whose parent confirmed their email. Otherwise the
+   * answers stay queued on the phone (status 403, pending: true). The reply carries the sign-in code.
+   * Body: { id, n: nickname, c?: class code, s?: seat, a: encoded answers (see src/lib/wire.ts) }
    */
   api.post('/sync', async c => {
     const body = await c.req.json().catch(() => null)
     if (!body || !isId(body.id)) return c.json({ error: 'learner id missing' }, 400)
+    const nickname = clean(body.n, 30) || 'Learner'
+    const now = Date.now()
     const code = clean(body.c, 12).toUpperCase()
-    const seat = seatNo(body.s)
-    const row = code && seat ? db.prepare('SELECT consent_at FROM seats WHERE class_code = ? AND seat = ?').get(code, seat) as { consent_at: number | null } | undefined : undefined
-    if (!row) return c.json({ error: 'Only class members sync' }, 400)
-    if (!row.consent_at) return c.json({ error: 'Waiting for the signed consent form', pending: true }, 403)
+    if (code) {
+      const seat = seatNo(body.s)
+      const row = seat ? db.prepare('SELECT consent_at FROM seats WHERE class_code = ? AND seat = ?').get(code, seat) as { consent_at: number | null } | undefined : undefined
+      if (!row) return c.json({ error: 'Class or seat not found' }, 400)
+      if (!row.consent_at) return c.json({ error: 'Waiting for the signed consent form', pending: true }, 403)
+      db.prepare(`INSERT INTO learners (id, nickname, class_code, seat, updated_at) VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET nickname = excluded.nickname, class_code = excluded.class_code, seat = excluded.seat, updated_at = excluded.updated_at`)
+        .run(body.id, nickname, code, seat, now)
+    } else {
+      if (!isSaved(db, body.id)) return c.json({ error: 'Waiting for a parent to confirm by email', pending: true }, 403)
+      db.prepare('UPDATE learners SET nickname = ?, updated_at = ? WHERE id = ?').run(nickname, now, body.id)
+    }
     const decoded = decodeAnswers(body.a ?? '')
     if (!decoded) return c.json({ error: 'Bad answers' }, 400)
     const kept = decoded.filter(a => SKILL_IDS.has(a.skill)).length
-    const now = Date.now()
-    db.prepare(`INSERT INTO learners (id, nickname, class_code, seat, updated_at) VALUES (?, ?, ?, ?, ?)
-      ON CONFLICT(id) DO UPDATE SET nickname = excluded.nickname, class_code = excluded.class_code, seat = excluded.seat, updated_at = excluded.updated_at`)
-      .run(body.id, clean(body.n, 30) || 'Learner', code, seat, now)
     if (kept) db.prepare('INSERT INTO syncs (learner_id, answers, received_at) VALUES (?, ?, ?)').run(body.id, body.a, now)
-    return c.json({ ok: kept })
+    return c.json({ ok: kept, code: ensureCode(db, body.id) })
   })
 
   /** Right of access: everything the server holds about one child, in plain JSON. The learner id is the secret. */

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'preact/hooks'
 import { getTeacherClass } from '../lib/store'
 import { Link } from '../app'
+import { SignInCard } from './SignIn'
 
 const line = (label: string) => <div class="sig"><span /><small>{label}</small></div>
 
@@ -88,4 +89,30 @@ export function SchoolAgreement() {
 
 function NoClass() {
   return <section class="band"><div class="wrap"><p>Open your class on the <Link href="/teacher">teacher page</Link> first.</p></div></section>
+}
+
+/** Sign-in cards for every seat that has one, to cut out and give to the children. */
+export function ClassCards() {
+  const cls = getTeacherClass()
+  const [seats, setSeats] = useState<{ seat: number; nickname: string | null; signInCode: string | null }[] | null>(null)
+  useEffect(() => {
+    if (!cls) return
+    fetch(`/api/classes/${cls.code}`, { headers: { 'x-teacher-key': cls.teacherKey } })
+      .then(r => r.json()).then(b => setSeats(b.seats)).catch(() => setSeats([]))
+  }, [])
+  if (!cls) return <NoClass />
+  const list = (seats ?? []).filter(s => s.signInCode)
+  return (
+    <section class="band printable"><div class="wrap">
+      <div class="noprint">
+        <h1 class="h2">Sign-in cards for {cls.name}</h1>
+        <p>{list.length} cards. A card appears once a seat's signed form is received and the child has opened the app online once. Children use it to sign in on any new phone. Reprint one any time a card is lost.</p>
+        <div class="row-actions">
+          <button class="btn" onClick={() => { try { print() } catch { /* printing blocked */ } }}>Print</button>
+          <Link href="/teacher" class="btn alt">Back to class</Link>
+        </div>
+      </div>
+      <div class="cards">{list.map(s => <SignInCard key={s.seat} nickname={s.nickname ?? `Seat ${s.seat}`} code={s.signInCode!} sub={`${cls.name}, seat ${s.seat}`} />)}</div>
+    </div></section>
+  )
 }

@@ -4,9 +4,10 @@ import { Home } from './views/Home'
 import { Learn } from './views/Learn'
 import { Teacher } from './views/Teacher'
 import { Privacy } from './views/Privacy'
-import { ConsentForms, SchoolAgreement } from './views/Forms'
+import { ConsentForms, SchoolAgreement, ClassCards } from './views/Forms'
+import { CardPage, Confirm, SignIn } from './views/SignIn'
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage }
 
 export function go(path: string) {
   history.pushState(null, '', path)

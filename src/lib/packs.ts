@@ -5,7 +5,7 @@ import { SKILLS } from './skills'
 import { getMastery, sync } from './store'
 import { PASS } from './mastery'
 
-export interface PackInfo { id: string; title: string; week: number; skills: string[]; url: string; bytes: number; assets: string[] }
+export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; assets: string[] }
 export interface Pack { id: string; title: string; week: number; skills: string[]; lessons: Record<string, any>; assets: string[] }
 interface Saved { pack: Pack; savedAt: number; bytes: number }
 

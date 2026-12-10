@@ -4,7 +4,7 @@ import { level } from '../lib/mastery'
 import { getTeacherClass, saveTeacherClass, type TeacherClass } from '../lib/store'
 import { Link } from '../app'
 
-interface Seat { seat: number; consentAt: number | null; nickname: string | null; mastery: Record<string, number> }
+interface Seat { seat: number; consentAt: number | null; nickname: string | null; signInCode?: string | null; mastery: Record<string, number> }
 
 // Shown before a teacher has a class, so they can see what the page will look like.
 const SAMPLE: Seat[] = [
@@ -70,6 +70,7 @@ export function Teacher() {
       <div class="row-actions">
         <Link href="/forms/consent" class="btn">Print consent forms</Link>
         <Link href="/forms/school" class="btn alt">Print school agreement</Link>
+        <Link href="/forms/cards" class="btn alt">Print sign-in cards</Link>
         <button class="btn alt" onClick={load}>Refresh</button>
       </div>
       {err && <p class="err" role="alert">{err}</p>}

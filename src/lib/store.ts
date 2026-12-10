@@ -9,8 +9,12 @@ export interface Learner {
   /** Numbered student ID in the class. The teacher keeps the real name on their own list. */
   seat?: number
   className?: string
-  /** True while the teacher hasn't yet received the parent's signed consent form: answers wait on the phone. */
+  /** True while consent is pending (signed form not yet received, or parent email not yet confirmed): answers wait on the phone. */
   waiting?: boolean
+  /** Code on the child's sign-in card. Exists once the learner is saved on the server. */
+  signInCode?: string
+  /** A parent confirmation email was sent for this home learner. */
+  emailSent?: boolean
 }
 
 const read = <T,>(key: string, fallback: T): T => {
@@ -60,20 +64,23 @@ let syncing = false
 export async function sync(): Promise<boolean> {
   const learner = getLearner()
   const queue = read<Answer[]>('mm.queue', [])
-  // Children without a class keep everything on the phone: nothing is sent.
-  if (!learner?.classCode || !learner.seat) { write('mm.queue', []); return false }
-  if (syncing || !navigator.onLine || !queue.length) return false
+  // Children with no class and no parent-confirmed save keep everything on the phone: nothing is sent.
+  if (!learner) return false
+  if (!learner.classCode && !learner.signInCode && !learner.emailSent) { write('mm.queue', queue.slice(-500)); return false }
+  // Send even an empty batch while there's no sign-in code yet, so the card appears as soon as consent is in.
+  if (syncing || !navigator.onLine || (!queue.length && learner.signInCode)) return false
   syncing = true
   try {
     // About 4 bytes per answer (see wire.ts). A week of practice is well under 1 KB.
     const res = await fetch('/api/sync', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ id: learner.id, n: learner.nickname, c: learner.classCode, s: learner.seat, a: encodeAnswers(queue) }),
+      body: JSON.stringify({ id: learner.id, n: learner.nickname, c: learner.classCode ?? undefined, s: learner.seat, a: encodeAnswers(queue) }),
     })
     // 403 = the teacher doesn't have the signed consent form yet. Keep the answers here until they do.
     if (res.status === 403) { if (!learner.waiting) write('mm.learner', { ...learner, waiting: true }); return false }
     if (!res.ok) return false
-    if (learner.waiting) write('mm.learner', { ...learner, waiting: false })
+    const { code } = await res.json()
+    write('mm.learner', { ...getLearner(), waiting: false, signInCode: code })
     const sent = new Set(queue.map(a => a.at + a.skill))
     write('mm.queue', read<Answer[]>('mm.queue', []).filter(a => !sent.has(a.at + a.skill)))
     return true
@@ -92,3 +99,29 @@ export function bytesThisVisit(): number {
   } catch { return 0 }
 }
 export const formatBytes = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`)
+
+/** Signs this phone in as the learner with this code, and brings their saved progress back. */
+export async function signIn(code: string): Promise<Learner> {
+  const res = await fetch('/api/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(body.error ?? 'Could not sign in. Check your signal.')
+  const l: Learner = { id: body.id, nickname: body.nickname, classCode: body.classCode, seat: body.seat ?? undefined, className: body.className ?? undefined, signInCode: body.code, waiting: false }
+  write('mm.learner', l)
+  // The phone now belongs to this learner: their saved answers replace whatever was here.
+  write('mm.answers', (body.answers as Answer[]).sort((a, b) => a.at - b.at))
+  write('mm.queue', [])
+  return l
+}
+
+/** Asks the server to email the parent a confirmation link. Clicking it saves the child's progress. */
+export async function sendParentEmail(email: string): Promise<void> {
+  const l = getLearner()
+  if (!l) throw new Error('No learner on this phone')
+  const res = await fetch(`/api/learners/${l.id}/email`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, n: l.nickname, consent: true }) })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(body.error ?? 'Could not send. Check your signal.')
+  write('mm.learner', { ...l, emailSent: true })
+}
+
+export const formatCode = (c: string) => `${c.slice(0, 4)}-${c.slice(4, 8)}-${c.slice(8)}`
+export const signInUrl = (code: string) => `${location.origin}/signin#${code}`

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'preact/hooks'
 import { Cat } from '../Art'
 import { SKILLS, skillById, type Subject } from '../lib/skills'
 import { level, PASS } from '../lib/mastery'
-import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, pendingCount, saveLearner, sync, type Learner } from '../lib/store'
+import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, pendingCount, saveLearner, sendParentEmail, sync, type Learner } from '../lib/store'
+import { SignInCard } from './SignIn'
 import { Link } from '../app'
 import { BarLesson, type BarContent } from '../lessons/BarLesson'
 import { Phonics, type PhonicsContent } from '../lessons/Phonics'
@@ -59,6 +60,7 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
     <form class="setup" onSubmit={submit}>
       <Cat size={110} />
       <h2>Hi! What should we call you?</h2>
+      <p class="have"><Link href="/signin">Already have a sign-in card? Sign in</Link></p>
       <p>Ano ang palayaw mo? Use a nickname, not your full name.</p>
       <label for="nick">Nickname</label>
       <input id="nick" value={name} maxLength={30} autoComplete="off" onInput={e => setName(e.currentTarget.value)} />
@@ -122,7 +124,7 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
           )
         })}
       </ul>
-      <p class="tiny">{!learner.classCode ? 'Progress stays on this phone.' : learner.waiting ? `Waiting for your signed consent form. ${pending} answers are saved on this phone.` : pending ? `${pending} answers will go to your teacher when you're online.` : 'All progress shared with your teacher.'} <button class="linkbtn" onClick={onData}>My data</button></p>
+      <p class="tiny">{!learner.classCode && !learner.signInCode ? (learner.emailSent ? 'Waiting for the parent to click the email link.' : 'Progress stays on this phone.') : learner.waiting ? `Waiting for your signed consent form. ${pending} answers are saved on this phone.` : !learner.classCode ? (pending ? `${pending} answers will be saved when you're online.` : 'Progress saved. You can sign in on any phone.') : pending ? `${pending} answers will go to your teacher when you're online.` : 'All progress shared with your teacher.'} <button class="linkbtn" onClick={onData}>My data</button></p>
     </div>
   )
 }
@@ -143,7 +145,13 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
           ? <p>Nothing yet. {learner.className ?? 'The class'}, seat {learner.seat}: the teacher has not received the signed consent form, so answers stay on this phone.</p>
           : <p>With the teacher of {learner.className ?? 'class ' + learner.classCode}, seat {learner.seat}: the nickname, and for each answer the skill, right or wrong, and the time. Deleted automatically after 13 months with no lessons. Only the teacher's own list says who sits in seat {learner.seat}.</p>
         : <p>Nothing. No class was joined, so nothing has left this phone.</p>}
-      <p>Never collected: real name, email, phone number, photos, location, contacts or ads tracking.</p>
+      <p>Never collected: real name, phone number, photos, location, contacts or ads tracking. A parent's email, if given, is kept only in scrambled form.</p>
+      <h3>Sign in on another phone</h3>
+      {learner.signInCode
+        ? <><SignInCard nickname={learner.nickname} code={learner.signInCode} sub={learner.className ? `${learner.className}, seat ${learner.seat}` : undefined} /><Link href="/card" class="btn alt">Print this card</Link></>
+        : learner.classCode
+          ? <p>Your sign-in card appears here once your teacher has the signed form. Your teacher can also print it for you.</p>
+          : <ParentSave learner={learner} />}
       <p><Link href="/privacy">Read the privacy policy</Link></p>
       {err && <p class="err" role="alert">{err}</p>}
       {sure
@@ -221,5 +229,28 @@ function WeekCard() {
       {progress !== null ? <div class="prog big" role="progressbar" aria-valuenow={progress}><i style={{ width: progress + '%' }} /></div>
         : (!ready || stale) && <button class="btn" disabled={!navigator.onLine} onClick={get}>{!navigator.onLine ? 'Needs Wi-Fi' : stale ? 'Update' : "Get this week's lessons"}</button>}
     </div>
+  )
+}
+
+/** Home learners: a parent saves progress with their email. The click in the email is their consent. */
+function ParentSave({ learner }: { learner: Learner }) {
+  const [email, setEmail] = useState('')
+  const [agree, setAgree] = useState(false)
+  const [sent, setSent] = useState(!!learner.emailSent)
+  const [err, setErr] = useState('')
+  if (sent) return <p>We emailed the parent a link. When they open it, {learner.nickname}'s sign-in card appears here next time this phone is online. <button class="linkbtn" onClick={() => setSent(false)}>Use a different email</button></p>
+  return (
+    <form onSubmit={async e => {
+      e.preventDefault(); setErr('')
+      if (!agree) return setErr('The parent or guardian needs to tick the box.')
+      try { await sendParentEmail(email); setSent(true) } catch (x) { setErr(x instanceof Error ? x.message : 'Could not send.') }
+    }}>
+      <p>To keep {learner.nickname}'s progress if this phone is lost, a parent or guardian can save it with their email. You then get a sign-in card to use on any phone.</p>
+      <label for="pemail">Parent's email</label>
+      <input id="pemail" type="email" value={email} autoComplete="email" onInput={e => setEmail(e.currentTarget.value)} />
+      <label class="consent"><input type="checkbox" checked={agree} onChange={e => setAgree(e.currentTarget.checked)} /><span>I am {learner.nickname}'s parent or guardian. Save their nickname and lesson results so they can sign in on other phones. <Link href="/privacy">Privacy policy</Link></span></label>
+      {err && <p class="err" role="alert">{err}</p>}
+      <button class="btn">Email me the link</button>
+    </form>
   )
 }

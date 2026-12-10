@@ -29,7 +29,6 @@ export function openDb(file: string): DB {
       id TEXT PRIMARY KEY,
       nickname TEXT NOT NULL,
       class_code TEXT,
-      seat INTEGER,
       consent_at INTEGER,
       updated_at INTEGER NOT NULL
     );
@@ -40,12 +39,32 @@ export function openDb(file: string): DB {
       answers TEXT NOT NULL,
       received_at INTEGER NOT NULL
     );
+    -- Server-side secrets made on first run (e.g. the pepper for hashing parent emails).
+    CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    -- Parent email confirmations waiting for a click. Deleted when used or after 7 days.
+    CREATE TABLE IF NOT EXISTS email_tokens (
+      token TEXT PRIMARY KEY,
+      learner_id TEXT NOT NULL,
+      email_hash TEXT NOT NULL,
+      created_at INTEGER NOT NULL
+    );
     CREATE INDEX IF NOT EXISTS syncs_learner ON syncs(learner_id);
     CREATE INDEX IF NOT EXISTS learners_class ON learners(class_code);
   `)
   // Older databases: add columns that came later.
-  for (const sql of ['ALTER TABLE learners ADD COLUMN consent_at INTEGER', 'ALTER TABLE learners ADD COLUMN seat INTEGER', 'ALTER TABLE classes ADD COLUMN grade TEXT']) {
+  for (const sql of [
+    'ALTER TABLE learners ADD COLUMN consent_at INTEGER',
+    'ALTER TABLE learners ADD COLUMN seat INTEGER',
+    'ALTER TABLE classes ADD COLUMN grade TEXT',
+    // Short code printed on the child's sign-in card (and in its QR code).
+    'ALTER TABLE learners ADD COLUMN sign_in_code TEXT',
+    // Parent email, stored only as a peppered SHA-256 hash, and when the parent confirmed it.
+    'ALTER TABLE learners ADD COLUMN email_hash TEXT',
+    'ALTER TABLE learners ADD COLUMN email_confirmed_at INTEGER',
+  ]) {
     try { db.exec(sql) } catch { /* already there */ }
   }
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS learners_code ON learners(sign_in_code)')
+  db.exec('CREATE INDEX IF NOT EXISTS learners_email ON learners(email_hash)')
   return db
 }

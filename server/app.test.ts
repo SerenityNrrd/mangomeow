@@ -62,7 +62,7 @@ test('withdrawing consent deletes the seat\'s data', async () => {
 test('unknown class, seat, or wrong teacher key is refused', async () => {
   const { api, made, sync } = await setup()
   assert.equal((await sync(9)).status, 400)
-  assert.equal((await api.request('/sync', req({ id: ID, n: 'Ana', s: 1, a: '' }))).status, 400)
+  assert.equal((await api.request('/sync', req({ id: ID, n: 'Ana', s: 1, a: '' }))).status, 403) // no class and no parent email: not saved
   assert.equal((await api.request(`/classes/${made.code}/seats/1`, req({ consent: true }, 'PATCH', 'wrong'))).status, 404)
   assert.equal((await api.request(`/classes/${made.code}`, { headers: { 'x-teacher-key': 'wrong' } })).status, 404)
 })

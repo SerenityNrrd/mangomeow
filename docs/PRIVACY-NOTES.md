@@ -11,6 +11,8 @@ Not legal advice. This is what the code already does, and what still needs a per
 | Consent first | Each seat has a printable parent consent form (`/forms/consent`). The school keeps the signed paper. The teacher marks the seat "Received"; until then the server refuses that seat's data (403) and answers wait on the phone. Withdrawing deletes the seat's data. One school agreement per school (`/forms/school`). |
 | Tiny transfers | Answers travel in a compact text format, about 4 bytes each (`src/lib/wire.ts`). |
 | See and delete | "My data" in the app shows what is kept and deletes it from the phone and server. `GET/DELETE /api/learners/:id`. Teachers can delete a class. |
+| Sign in anywhere | Saved learners get a 10-character sign-in code and QR card (`server/accounts.ts`). Guessing is limited to 10 tries per 10 minutes per network address (kept in memory only). |
+| Parent email, hashed | Home learners are saved only after a parent opens an emailed link (this is the consent). The email is stored as a peppered SHA-256 hash; recovery matches a typed email against it. Unconfirmed requests are deleted after 7 days. |
 | Automatic deletion | 13 months after the last lesson (`RETENTION_MS`, `cleanup` in `server/app.ts`, runs daily). |
 | No third parties | Fonts are self-hosted, no analytics, no ads, no cookies. The Content Security Policy blocks any outside script, font or frame. |
 | No IP logs in the app | The Node server does not log requests. Check the proxy too (see below). |
@@ -22,6 +24,7 @@ Not legal advice. This is what the code already does, and what still needs a per
 - Add the operator's legal name, address and a privacy contact email to `/privacy`.
 - Have a lawyer review `/privacy` (`src/views/Privacy.tsx`).
 - Choose where the Coolify server is hosted, and sign the host's data processing agreement.
+- Pick an email provider for SMTP_URL, sign its data processing agreement, and turn off its open and click tracking.
 - Turn off or shorten access logs in Coolify's proxy (Traefik or Caddy), which can record IP addresses.
 - Back up `/data/mangomeow.db`, and keep backups for no longer than the 13-month retention period.
 
@@ -32,6 +35,7 @@ Not legal advice. This is what the code already does, and what still needs a per
 - Have a breach plan: the NPC must be told within 72 hours.
 
 **United States (COPPA, plus FERPA when working with schools)**
+- The emailed link a parent must open is close to COPPA's "email plus" method, which the FTC allows only when data is not shared with others. That is true here, but have the lawyer confirm it.
 - Data is shared only through teacher-made classes, with a signed paper parent form held by the school and a signed school agreement. That covers both a parent's signed consent and the FTC's school-authorization approach for classroom use. Children without a class stay phone-only.
 - Have a lawyer check the consent form and school agreement wording (`src/views/Forms.tsx`).
 

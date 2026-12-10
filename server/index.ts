@@ -5,6 +5,7 @@ import { serveStatic } from '@hono/node-server/serve-static'
 import { readFileSync } from 'node:fs'
 import { openDb } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
+import { createMailer } from './mail.js'
 
 const port = Number(process.env.PORT ?? 3000)
 const dbFile = process.env.DATABASE_PATH ?? './data/mangomeow.db'
@@ -27,7 +28,9 @@ app.use('*', secureHeaders({
 }))
 
 const packsDir = './dist/packs'
-app.route('/api', createApi(db, loadPacks(packsDir)))
+const send = createMailer()
+if (!send) console.log('Email is off (set SMTP_URL and MAIL_FROM to turn on parent email recovery).')
+app.route('/api', createApi(db, loadPacks(packsDir), { send, publicUrl: process.env.PUBLIC_URL }))
 
 // Hashed build files never change, so phones keep them for a year and never re-download.
 app.use('/assets/*', async (c, next) => {
