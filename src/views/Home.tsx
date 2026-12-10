@@ -70,7 +70,7 @@ export function Home() {
       <section class="band data"><div class="wrap split">
         <div>
           <h2>Built for any signal, from weak LTE to 5G</h2>
-          <p>Text and drawings load first. Voices come from the phone itself, so there are no audio files to download. After the first visit the app opens from the phone's memory.</p>
+          <p>Once a week, download the week's lessons wherever there is Wi-Fi: school, a library, a neighbour's. Then the whole week works with no mobile data at all. Answers wait on the phone and go to the teacher in one tiny batch, under 1 KB a week.</p>
           {used > 0 && <p><b>This page used {formatBytes(used)} of data to load.</b></p>}
           <p class="note">Lesson sizes are design targets, not measurements yet.</p>
         </div>
@@ -85,7 +85,7 @@ export function Home() {
         <h2>For kids, parents and teachers</h2>
         <div class="grid3">
           <div class="card"><h3>Kids</h3><p>Pick a nickname and follow your own road. Stars and streaks, no leaderboards that shame anyone.</p></div>
-          <div class="card"><h3>Parents</h3><p>See what your child learned in plain words. No account, no email, no photos: only a nickname on this phone.</p></div>
+          <div class="card"><h3>Parents</h3><p>No account, no email, no photos, no ads: only a nickname. Without a class code, nothing leaves the phone. See or delete your child's data any time.</p></div>
           <div class="card"><h3>Teachers</h3><p>Make a class, share the join code, and see who has passed each skill and who needs help, without grading anything.</p></div>
         </div>
       </div></section>
@@ -93,6 +93,7 @@ export function Home() {
       <footer class="band foot"><div class="wrap footrow">
         <div><b class="footname">MangoMeow</b><p>Free home learning for Filipino children. Not a replacement for school.</p></div>
         <Link href="/learn" class="btn sun">Start learning</Link>
+        <p class="footlinks"><Link href="/privacy">Privacy policy</Link></p>
       </div></footer>
     </>
   )

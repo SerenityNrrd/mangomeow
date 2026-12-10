@@ -3,8 +3,9 @@ import { Cat } from './Art'
 import { Home } from './views/Home'
 import { Learn } from './views/Learn'
 import { Teacher } from './views/Teacher'
+import { Privacy } from './views/Privacy'
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy }
 
 export function go(path: string) {
   history.pushState(null, '', path)

@@ -1,14 +1,30 @@
 import { Hono } from 'hono'
+import { secureHeaders } from 'hono/secure-headers'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { readFileSync } from 'node:fs'
 import { openDb } from './db.js'
-import { createApi, loadPacks } from './app.js'
+import { cleanup, createApi, loadPacks } from './app.js'
 
 const port = Number(process.env.PORT ?? 3000)
 const dbFile = process.env.DATABASE_PATH ?? './data/mangomeow.db'
 const db = openDb(dbFile)
 const app = new Hono()
+
+// Delete data past its retention period now and once a day.
+cleanup(db)
+setInterval(() => cleanup(db), 24 * 3600 * 1000).unref()
+
+// No third-party scripts, fonts, trackers or frames: the browser is told to load only from this site.
+// (No request logging here either: the server keeps no IP addresses.)
+app.use('*', secureHeaders({
+  contentSecurityPolicy: {
+    defaultSrc: ["'self'"], imgSrc: ["'self'", 'data:'], styleSrc: ["'self'", "'unsafe-inline'"],
+    fontSrc: ["'self'"], connectSrc: ["'self'"], frameAncestors: ["'none'"], objectSrc: ["'none'"], baseUri: ["'self'"],
+  },
+  referrerPolicy: 'no-referrer',
+  permissionsPolicy: { camera: [], microphone: [], geolocation: [] },
+}))
 
 const packsDir = './dist/packs'
 app.route('/api', createApi(db, loadPacks(packsDir)))

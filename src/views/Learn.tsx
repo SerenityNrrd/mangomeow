@@ -2,7 +2,8 @@ import { useEffect, useState } from 'preact/hooks'
 import { Cat } from '../Art'
 import { SKILLS, skillById, type Subject } from '../lib/skills'
 import { level, PASS } from '../lib/mastery'
-import { bytesThisVisit, forgetLearner, formatBytes, getLearner, getMastery, pendingCount, saveLearner, sync, type Learner } from '../lib/store'
+import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, pendingCount, saveLearner, sync, type Learner } from '../lib/store'
+import { Link } from '../app'
 import { BarLesson, type BarContent } from '../lessons/BarLesson'
 import { Phonics, type PhonicsContent } from '../lessons/Phonics'
 import { connectionType, daysAgo, downloadPacks, isSaved, lessonContent, listPacks, savedPacks, WEEK_MS, weekPacks, type PackInfo } from '../lib/packs'
@@ -10,6 +11,7 @@ import { connectionType, daysAgo, downloadPacks, isSaved, lessonContent, listPac
 export function Learn() {
   const [learner, setLearner] = useState<Learner | null>(getLearner())
   const [lesson, setLesson] = useState<string | null>(null)
+  const [showData, setShowData] = useState(false)
   const [, bump] = useState(0)
   useEffect(() => { void sync().then(() => bump(n => n + 1)) }, [lesson])
 
@@ -18,7 +20,8 @@ export function Learn() {
       <div class="phone">
         {!learner ? <Setup onDone={setLearner} />
           : lesson ? <LessonScreen id={lesson} onExit={() => setLesson(null)} />
-          : <Road learner={learner} onOpen={setLesson} onReset={() => { forgetLearner(); setLearner(null) }} />}
+          : showData ? <MyData learner={learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
+          : <Road learner={learner} onOpen={setLesson} onData={() => setShowData(true)} />}
       </div>
     </div></section>
   )
@@ -29,12 +32,14 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
   const [code, setCode] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  const [agree, setAgree] = useState(false)
   async function submit(e: Event) {
     e.preventDefault()
     const nickname = name.trim()
     if (!nickname) return setErr('Type a nickname first. Isulat muna ang palayaw.')
     let className: string | undefined
     const c = code.trim().toUpperCase()
+    if (c && !agree) return setErr('A parent, guardian or teacher needs to tick the box before joining a class.')
     if (c) {
       setBusy(true)
       try {
@@ -43,7 +48,7 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
         className = (await res.json()).name
       } catch { setBusy(false); return setErr('No signal right now. Leave the class code empty and add it later.') }
     }
-    onDone(saveLearner(nickname, c || null, className))
+    onDone(saveLearner(nickname, c || null, className, c ? Date.now() : undefined))
   }
   return (
     <form class="setup" onSubmit={submit}>
@@ -54,14 +59,19 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
       <input id="nick" value={name} maxLength={30} autoComplete="off" onInput={e => setName(e.currentTarget.value)} />
       <label for="code">Class code from your teacher (optional)</label>
       <input id="code" value={code} maxLength={8} autoComplete="off" autoCapitalize="characters" onInput={e => setCode(e.currentTarget.value)} />
+      {code.trim() ? (
+        <label class="consent">
+          <input type="checkbox" checked={agree} onChange={e => setAgree(e.currentTarget.checked)} />
+          <span>I am this child's parent or guardian, or their teacher with the school's permission. I agree to share their nickname and lesson results (right or wrong, and when) with this class's teacher. <Link href="/privacy">Privacy policy</Link></span>
+        </label>
+      ) : <p class="note">With no class code, nothing leaves this phone.</p>}
       {err && <p class="err" role="alert">{err}</p>}
       <button class="btn" disabled={busy}>{busy ? 'Checking…' : "Let's start"}</button>
-      <p class="note">Your progress stays on this phone and is shared only with your class, if you join one.</p>
     </form>
   )
 }
 
-function Road({ learner, onOpen, onReset }: { learner: Learner; onOpen: (id: string) => void; onReset: () => void }) {
+function Road({ learner, onOpen, onData }: { learner: Learner; onOpen: (id: string) => void; onData: () => void }) {
   const [tab, setTab] = useState<Subject>('math')
   const mastery = getMastery()
   const list = SKILLS.filter(s => s.subject === tab)
@@ -104,13 +114,34 @@ function Road({ learner, onOpen, onReset }: { learner: Learner; onOpen: (id: str
           )
         })}
       </ul>
-      <p class="tiny">{pending ? `${pending} answers will sync when you're online.` : 'All progress saved.'} <button class="linkbtn" onClick={() => { if (confirmReset()) onReset() }}>Not {learner.nickname}?</button></p>
+      <p class="tiny">{!learner.classCode ? 'Progress stays on this phone.' : pending ? `${pending} answers will go to your teacher when you're online.` : 'All progress shared with your teacher.'} <button class="linkbtn" onClick={onData}>My data</button></p>
     </div>
   )
 }
 
-// Built-in confirm() is fine on real phones; fall back to "yes" where a browser blocks it.
-const confirmReset = () => { try { return confirm('Start over with a new nickname? Progress on this phone will be cleared.') } catch { return true } }
+/** What is kept, where, and a delete button: for parents, in plain words. */
+function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () => void; onDeleted: () => void }) {
+  const [sure, setSure] = useState(false)
+  const [err, setErr] = useState('')
+  const count = getAnswers().length
+  return (
+    <div class="scr"><div class="les mydata">
+      <div class="lbar"><button aria-label="Back" onClick={onBack}>‹</button><h3>{learner.nickname}'s data</h3></div>
+      <h3>On this phone</h3>
+      <p>Nickname "{learner.nickname}", {count} recent answers, and any downloaded lesson packs.</p>
+      <h3>Shared</h3>
+      {learner.classCode
+        ? <p>With the teacher of {learner.className ?? 'class ' + learner.classCode}: the nickname, and for each answer the skill, right or wrong, and the time. Agreed on {new Date(learner.consentAt ?? 0).toLocaleDateString()}. Deleted automatically after 13 months with no lessons.</p>
+        : <p>Nothing. No class was joined, so nothing has left this phone.</p>}
+      <p>Never collected: real name, email, phone number, photos, location, contacts or ads tracking.</p>
+      <p><Link href="/privacy">Read the privacy policy</Link></p>
+      {err && <p class="err" role="alert">{err}</p>}
+      {sure
+        ? <button class="btn danger next" onClick={async () => { if (await deleteMyData()) onDeleted(); else setErr('Could not reach the server to delete shared data. Try again when online.') }}>Yes, delete everything</button>
+        : <button class="btn alt next" onClick={() => setSure(true)}>Delete all of {learner.nickname}'s data</button>}
+    </div></div>
+  )
+}
 
 function StatusBar() {
   const [b, setB] = useState(0)

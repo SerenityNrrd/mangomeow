@@ -15,6 +15,7 @@ export function Teacher() {
   const [cls, setCls] = useState<TeacherClass | null>(getTeacherClass())
   const [rows, setRows] = useState<Row[] | null>(null)
   const [err, setErr] = useState('')
+  const [sure, setSure] = useState(false)
 
   async function load(c: TeacherClass) {
     setErr('')
@@ -39,6 +40,12 @@ export function Teacher() {
           <div class="row-actions">
             <button class="btn" onClick={() => load(cls)}>Refresh</button>
             <button class="btn alt" onClick={() => { saveTeacherClass(null); setCls(null); setRows(null) }}>Switch class</button>
+            {sure
+              ? <button class="btn danger" onClick={async () => {
+                  try { const r = await fetch(`/api/classes/${cls.code}`, { method: 'DELETE', headers: { 'x-teacher-key': cls.teacherKey } }); if (!r.ok) throw new Error() } catch { return setErr('Could not delete the class. Check your signal and try again.') }
+                  saveTeacherClass(null); setCls(null); setRows(null); setSure(false)
+                }}>Yes, delete the class and all its data</button>
+              : <button class="btn alt" onClick={() => setSure(true)}>Delete class</button>}
           </div>
           {err && <p class="err" role="alert">{err}</p>}
           {rows && (rows.length ? <Grid rows={rows} /> : <p class="empty">No learners yet. Share the code {cls.code}, and their progress shows here after their next lesson.</p>)}
@@ -46,7 +53,7 @@ export function Teacher() {
       ) : (
         <>
           <h1 class="h2">See who has mastered each skill, without grading anything</h1>
-          <p>Make a class, share the 6-letter code, and the grid fills itself from the kids' practice. Kids only give a nickname.</p>
+          <p>Make a class, share the 6-letter code, and the grid fills itself from the kids' practice. Kids only give a nickname, and a parent, guardian or you (with the school's permission) agrees before anything is shared. Data is deleted 13 months after a child's last lesson.</p>
           <div class="forms">
             <NewClass onMade={c => { saveTeacherClass(c); setCls(c) }} />
             <OpenClass onOpen={c => { saveTeacherClass(c); setCls(c) }} />

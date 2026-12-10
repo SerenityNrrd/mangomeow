@@ -1,7 +1,15 @@
 // Everything a child does is kept on the phone first, then sent in small batches when online.
 import { masteryBySkill, type Answer } from './mastery'
+import { encodeAnswers } from './wire'
 
-export interface Learner { id: string; nickname: string; classCode: string | null; className?: string }
+export interface Learner {
+  id: string
+  nickname: string
+  classCode: string | null
+  className?: string
+  /** When a parent, guardian or teacher agreed to share progress with the class (ms). Needed before anything leaves the phone. */
+  consentAt?: number
+}
 
 const read = <T,>(key: string, fallback: T): T => {
   try { const v = localStorage.getItem(key); return v ? (JSON.parse(v) as T) : fallback } catch { return fallback }
@@ -16,13 +24,19 @@ const newId = () => {
 }
 
 export const getLearner = () => read<Learner | null>('mm.learner', null)
-export function saveLearner(nickname: string, classCode: string | null, className?: string): Learner {
-  const l: Learner = { id: getLearner()?.id ?? newId(), nickname, classCode, className }
+export function saveLearner(nickname: string, classCode: string | null, className?: string, consentAt?: number): Learner {
+  const l: Learner = { id: getLearner()?.id ?? newId(), nickname, classCode, className, consentAt }
   write('mm.learner', l)
   return l
 }
-export function forgetLearner() {
+/** Deletes the child's data from the server (if any was shared) and from this phone. */
+export async function deleteMyData(): Promise<boolean> {
+  const l = getLearner()
+  if (l?.classCode) {
+    try { const r = await fetch(`/api/learners/${l.id}`, { method: 'DELETE' }); if (!r.ok) return false } catch { return false }
+  }
   for (const k of ['mm.learner', 'mm.answers', 'mm.queue']) try { localStorage.removeItem(k) } catch { /* ignore */ }
+  return true
 }
 
 export const getAnswers = () => read<Answer[]>('mm.answers', [])
@@ -44,12 +58,15 @@ let syncing = false
 export async function sync(): Promise<boolean> {
   const learner = getLearner()
   const queue = read<Answer[]>('mm.queue', [])
-  if (!learner || syncing || !navigator.onLine) return false
+  // Children without a class (or without consent) keep everything on the phone: nothing is sent.
+  if (!learner?.classCode || !learner.consentAt) { write('mm.queue', []); return false }
+  if (syncing || !navigator.onLine || !queue.length) return false
   syncing = true
   try {
+    // About 4 bytes per answer (see wire.ts). A week of practice is well under 1 KB.
     const res = await fetch('/api/sync', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ learnerId: learner.id, nickname: learner.nickname, classCode: learner.classCode, answers: queue }),
+      body: JSON.stringify({ id: learner.id, n: learner.nickname, c: learner.classCode, k: Math.floor(learner.consentAt / 1000), a: encodeAnswers(queue) }),
     })
     if (!res.ok) return false
     const sent = new Set(queue.map(a => a.at + a.skill))

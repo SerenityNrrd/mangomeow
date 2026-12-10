@@ -1,0 +1,50 @@
+// Plain-language privacy policy. DRAFT: needs review by a lawyer before launch (see docs/PRIVACY-NOTES.md).
+export function Privacy() {
+  return (
+    <section class="band"><div class="wrap doc">
+      <h1>Privacy policy</h1>
+      <p class="draft"><b>Draft, not yet reviewed by a lawyer.</b> The operator's legal name, address and privacy contact will be added here before launch.</p>
+      <p>MangoMeow is a free learning app for children. We collect as little as possible, we never sell data, we show no ads, and we use no trackers or analytics. This policy is written to meet the Philippine Data Privacy Act of 2012, the US Children's Online Privacy Protection Act (COPPA), and the EU General Data Protection Regulation (GDPR).</p>
+
+      <h2>What stays on the phone only</h2>
+      <p>A child's nickname, their recent answers, and downloaded lesson packs are stored on the phone itself. If the child does not join a class, nothing is sent to us at all.</p>
+
+      <h2>What we receive when a child joins a class</h2>
+      <ul>
+        <li>The nickname (we ask for a nickname, not a real name).</li>
+        <li>A random learner number made on the phone. It is not linked to the phone, a SIM or an account.</li>
+        <li>The class code.</li>
+        <li>For each practice answer: the skill, whether it was right or wrong, and the time.</li>
+        <li>When the parent, guardian or teacher agreed to share.</li>
+      </ul>
+      <p>For teachers we keep the class name and a private teacher key. We never collect real names, email addresses, phone numbers, birthdays, photos, voice recordings, location, contacts or advertising IDs. The server does not record IP addresses.</p>
+
+      <h2>Why, and on what basis</h2>
+      <p>Only to show the child and their teacher which skills the child has learned and where they need help. The legal basis is consent: a parent or guardian, or a teacher acting with the school's permission for classroom use, agrees before anything is shared. We never use children's data for advertising, profiling, selling or training AI.</p>
+
+      <h2>Who can see it</h2>
+      <p>Only the class teacher, using their private teacher key, sees nicknames and skill percentages. Our hosting provider stores the data for us under contract and may not use it. No one else.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Until it is deleted, and never longer than 13 months after the child's last lesson. After that it is deleted automatically.</p>
+
+      <h2>Your rights</h2>
+      <ul>
+        <li><b>See it:</b> in the app, tap "My data" on the learning page.</li>
+        <li><b>Delete it:</b> "My data" then "Delete all data" removes it from the phone and our server at once. A teacher can delete a whole class.</li>
+        <li><b>Stop sharing:</b> deleting the data, or not joining a class, stops all sharing.</li>
+        <li><b>Correct it:</b> change the nickname by deleting and starting again, or ask us.</li>
+      </ul>
+      <p>You can also complain to a regulator: in the Philippines the National Privacy Commission (privacy.gov.ph), in the US the Federal Trade Commission (ftc.gov), and in the EU your country's data protection authority.</p>
+
+      <h2>Cookies and storage</h2>
+      <p>We use no cookies. The app uses the phone's local storage only to work: to remember the nickname, progress and lesson packs.</p>
+
+      <h2>Security</h2>
+      <p>All traffic uses HTTPS. Class data needs the teacher's private key. We keep as little as possible, so there is little to lose.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, we will say so in the app before the change applies. We will ask again before using data in any new way.</p>
+    </div></section>
+  )
+}

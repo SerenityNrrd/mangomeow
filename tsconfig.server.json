@@ -9,5 +9,5 @@
     "outDir": "dist-server",
     "rootDir": "."
   },
-  "include": ["server", "src/lib/mastery.ts", "src/lib/skills.ts"]
+  "include": ["server", "src/lib/mastery.ts", "src/lib/skills.ts", "src/lib/wire.ts"]
 }

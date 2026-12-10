@@ -20,9 +20,10 @@ export function openDb(file: string): DB {
       id TEXT PRIMARY KEY,
       nickname TEXT NOT NULL,
       class_code TEXT,
+      consent_at INTEGER,
       updated_at INTEGER NOT NULL
     );
-    -- One row per sync batch, not per answer, to keep writes few on slow links.
+    -- One row per sync batch, not per answer, to keep writes few. answers uses the compact format in src/lib/wire.ts.
     CREATE TABLE IF NOT EXISTS syncs (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       learner_id TEXT NOT NULL,
@@ -32,5 +33,7 @@ export function openDb(file: string): DB {
     CREATE INDEX IF NOT EXISTS syncs_learner ON syncs(learner_id);
     CREATE INDEX IF NOT EXISTS learners_class ON learners(class_code);
   `)
+  // Older databases: add columns that came later.
+  try { db.exec('ALTER TABLE learners ADD COLUMN consent_at INTEGER') } catch { /* already there */ }
   return db
 }

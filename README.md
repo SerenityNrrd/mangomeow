@@ -8,13 +8,16 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 | --- | --- |
 | `/` | Website: the level road from Pre-K to the college test, how lessons work, data use. |
 | `/learn` | Kid app. Nickname only, optional class code. Playable lessons: adding by joining, taking away, short a words, short i words. |
-| `/teacher` | Make a class, share its 6-letter code, see each learner's mastery per skill and who needs help. |
+| `/teacher` | Make a class, share its 6-letter code, see each learner's mastery per skill and who needs help. Delete the class. |
+| `/privacy` | Plain-language privacy policy (draft, needs legal review). |
 
 **Mastery rule** (`src/lib/mastery.ts`, shared by the app and the server): a skill's score is the share right among the last 10 answers. 80% passes and unlocks the next skill, 90% is mastered.
 
-**Offline and data:** answers are saved on the phone first and sent in one batch when online (`src/lib/store.ts`). The service worker (`public/sw.js`) keeps the app on the phone after the first visit. The phone's own voice reads sounds and numbers, so there are no audio files. The first visit is about 70 KB.
+**Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. The phone's own voice reads sounds and numbers, so there are no audio files yet. The first visit is about 75 KB.
 
-**Privacy:** no accounts, emails, photos or location. Kids give a nickname. Teachers see their class only with the private teacher key that comes with the class.
+**Teacher sync:** only children who joined a class, with a parent, guardian or teacher's consent, send anything. Answers queue on the phone and go in one batch in a compact format of about 4 bytes per answer (`src/lib/wire.ts`), well under 1 KB a week.
+
+**Privacy:** no accounts, emails, photos, location, cookies, ads or analytics. Kids give a nickname. Without a class, nothing leaves the phone. Parents can see and delete a child's data from "My data"; data is deleted automatically 13 months after the last lesson. See [docs/PRIVACY-NOTES.md](docs/PRIVACY-NOTES.md) for what is done and what to finish before launch (PH Data Privacy Act, US COPPA, EU GDPR).
 
 ## Stack
 
@@ -59,7 +62,11 @@ To back up, copy `/data/mangomeow.db` from the volume.
 | `POST /api/classes` `{name}` | Make a class. Returns `{code, teacherKey, name}`. |
 | `GET /api/classes/:code/exists` | Check a join code. |
 | `GET /api/classes/:code` + header `x-teacher-key` | Class grid: nickname and mastery per skill. |
-| `POST /api/sync` `{learnerId, nickname, classCode, answers[]}` | Send queued answers. |
+| `GET /api/packs` | Weekly packs with sizes. |
+| `DELETE /api/classes/:code` + header `x-teacher-key` | Delete a class and all its learners' data. |
+| `POST /api/sync` `{id, n, c, k, a}` | Send queued answers (class members with consent only; `a` is the compact format). |
+| `GET /api/learners/:id` | Everything stored about one learner. |
+| `DELETE /api/learners/:id` | Delete one learner's data. |
 
 ## Next steps
 
@@ -67,4 +74,5 @@ To back up, copy `/data/mangomeow.db` from the volume.
 - Recorded Filipino and English audio to replace the phone's voice for letter sounds.
 - Shady's folklore characters in place of the placeholder mango cat (`src/Art.tsx`).
 - Placement check for new learners, spaced review of old skills, parent summary page.
-- Parent consent step before a child joins a class (PH Data Privacy Act).
+- Finish the launch privacy checklist in docs/PRIVACY-NOTES.md.
+- Opus audio and Lottie animation files inside the weekly packs.
