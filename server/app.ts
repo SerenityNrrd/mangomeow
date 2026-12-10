@@ -1,5 +1,7 @@
 import { Hono } from 'hono'
 import { randomBytes } from 'node:crypto'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
 import type { DB } from './db.js'
 import { masteryBySkill, type Answer } from '../src/lib/mastery.js'
 import { SKILL_IDS } from '../src/lib/skills.js'
@@ -11,10 +13,26 @@ const makeCode = () => Array.from(randomBytes(6), b => CODE_CHARS[b % CODE_CHARS
 const clean = (s: unknown, max: number) => (typeof s === 'string' ? s.trim().slice(0, max) : '')
 const isId = (s: unknown): s is string => typeof s === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(s)
 
-export function createApi(db: DB) {
+export interface PackInfo { id: string; title: string; week: number; skills: string[]; url: string; bytes: number; assets: string[] }
+
+/** Reads every pack once at startup. Size = pack file + its media, so families see the cost before downloading. */
+export function loadPacks(dir: string): PackInfo[] {
+  let files: string[] = []
+  try { files = readdirSync(dir).filter(f => f.endsWith('.json')) } catch { return [] }
+  return files.map(f => {
+    const pack = JSON.parse(readFileSync(join(dir, f), 'utf8'))
+    const assets: string[] = pack.assets ?? []
+    const assetBytes = assets.reduce((n, url) => { try { return n + statSync(join(dir, url.replace(/^\/packs\//, ''))).size } catch { return n } }, 0)
+    return { id: pack.id, title: pack.title, week: pack.week, skills: pack.skills, url: `/packs/${f}`, bytes: statSync(join(dir, f)).size + assetBytes, assets }
+  }).sort((a, b) => a.week - b.week)
+}
+
+export function createApi(db: DB, packs: PackInfo[] = []) {
   const api = new Hono()
 
   api.get('/health', c => c.json({ ok: true }))
+
+  api.get('/packs', c => c.json({ packs }))
 
   /** Teacher makes a class. Kids join with `code`; only the teacher gets `teacherKey`. */
   api.post('/classes', async c => {

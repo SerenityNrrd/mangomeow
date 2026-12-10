@@ -1,0 +1,15 @@
+{
+  "id": "grade1-week1",
+  "title": "Grade 1, week 1",
+  "week": 1,
+  "skills": ["add10", "cvc-a"],
+  "lessons": {
+    "add10": {
+      "story": { "en": "Ana has 5 mangoes. Lola gives her 3 more.", "fil": "Ilan lahat? How many in all?", "a": 5, "b": 3 }
+    },
+    "cvc-a": {
+      "words": ["cat", "hat", "map", "bat", "can", "pan", "sad", "bag", "mat", "ham", "jam", "van", "cap", "man", "rat", "tap"]
+    }
+  },
+  "assets": []
+}

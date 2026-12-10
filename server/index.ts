@@ -3,14 +3,15 @@ import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { readFileSync } from 'node:fs'
 import { openDb } from './db.js'
-import { createApi } from './app.js'
+import { createApi, loadPacks } from './app.js'
 
 const port = Number(process.env.PORT ?? 3000)
 const dbFile = process.env.DATABASE_PATH ?? './data/mangomeow.db'
 const db = openDb(dbFile)
 const app = new Hono()
 
-app.route('/api', createApi(db))
+const packsDir = './dist/packs'
+app.route('/api', createApi(db, loadPacks(packsDir)))
 
 // Hashed build files never change, so phones keep them for a year and never re-download.
 app.use('/assets/*', async (c, next) => {

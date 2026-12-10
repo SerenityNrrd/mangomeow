@@ -5,10 +5,6 @@ import { speak } from '../lib/speak'
 import type { Skill } from '../lib/skills'
 import { Choices, Done, LessonBar, PRACTICE, shuffle } from './parts'
 
-const WORDS: Record<'a' | 'i', string[]> = {
-  a: ['cat', 'hat', 'map', 'bat', 'can', 'pan', 'sad', 'bag', 'mat', 'ham', 'jam', 'van', 'cap', 'man', 'rat', 'tap'],
-  i: ['pin', 'sit', 'big', 'lip', 'fin', 'hit', 'pig', 'dig', 'wig', 'kit', 'tin', 'zip', 'bit', 'fig', 'pit', 'win'],
-}
 // How each letter is shown (sound slashes) and roughly spoken by the phone's voice.
 const SOUND: Record<string, [string, string]> = {
   a: ['/a/', 'aah'], i: ['/i/', 'ih'], b: ['/b/', 'buh'], c: ['/k/', 'kuh'], d: ['/d/', 'duh'], f: ['/f/', 'fff'],
@@ -25,8 +21,10 @@ function choicesFor(word: string, pool: string[]): string[] {
   return shuffle([word, ...shuffle(near).concat(shuffle(far)).slice(0, 2)])
 }
 
-export function Phonics({ skill, onExit }: { skill: Skill; onExit: () => void }) {
-  const pool = WORDS[skill.vowel ?? 'a']
+export interface PhonicsContent { words: string[] }
+
+export function Phonics({ skill, content, onExit }: { skill: Skill; content: PhonicsContent; onExit: () => void }) {
+  const pool = content.words
   const qs = useMemo(() => shuffle(pool).slice(0, PRACTICE + 1).map(w => ({ word: w, options: choicesFor(w, pool) })), [pool])
   const [step, setStep] = useState(0)
   const [heard, setHeard] = useState(0)

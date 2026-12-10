@@ -1,0 +1,15 @@
+{
+  "id": "grade1-week2",
+  "title": "Grade 1, week 2",
+  "week": 2,
+  "skills": ["sub10", "cvc-i"],
+  "lessons": {
+    "sub10": {
+      "story": { "en": "There are 8 mangoes. Kuya eats 3.", "fil": "Ilan ang matitira? How many will be left?", "a": 8, "b": 3 }
+    },
+    "cvc-i": {
+      "words": ["pin", "sit", "big", "lip", "fin", "hit", "pig", "dig", "wig", "kit", "tin", "zip", "bit", "fig", "pit", "win"]
+    }
+  },
+  "assets": []
+}

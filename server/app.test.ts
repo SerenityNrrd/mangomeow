@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { openDb } from './db.js'
-import { createApi } from './app.js'
+import { createApi, loadPacks } from './app.js'
 
 const json = (body: unknown, headers: Record<string, string> = {}) => ({
   method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json', ...headers },
@@ -28,4 +28,12 @@ test('class flow: create, sync answers, teacher sees mastery', async () => {
 test('sync rejects a missing learner id', async () => {
   const api = createApi(openDb(':memory:'))
   assert.equal((await api.request('/sync', json({ answers: [] }))).status, 400)
+})
+
+test('packs are listed with their size, in week order', async () => {
+  const packs = loadPacks('./packs')
+  assert.deepEqual(packs.map(p => p.id), ['grade1-week1', 'grade1-week2'])
+  assert.ok(packs[0].bytes > 100)
+  const res = await (await createApi(openDb(':memory:'), packs).request('/packs')).json()
+  assert.equal(res.packs[1].url, '/packs/grade1-week2.json')
 })

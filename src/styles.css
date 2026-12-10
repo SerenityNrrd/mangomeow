@@ -78,6 +78,15 @@ label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
 .chips{display:flex;gap:8px;padding:0 18px 12px;flex-wrap:wrap}
 .chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;font:700 15px system-ui,sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.week{margin:0 18px 12px;border:2px dashed var(--ube);border-radius:20px;padding:14px 16px;display:grid;gap:10px}
+.week.ready{border-style:solid;border-color:var(--leaf)}
+.week small{font-weight:700;color:var(--ube)}
+.week.ready small{color:var(--leaf)}
+.week b{display:block;font:800 20px/1.1 "Baloo 2",sans-serif}
+.week span{display:block;font-size:14px}
+.week .warn{color:var(--coral);font-weight:700}
+.week .btn{justify-self:start}
+.prog.big{height:16px;border-radius:8px}
 .cont{margin:0 18px 14px;background:var(--sun);color:#22190a;border-radius:20px;padding:16px;display:grid;gap:4px}
 .cont small{font-weight:700}
 .cont b{font:800 22px/1.1 "Baloo 2",sans-serif}

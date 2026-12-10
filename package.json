@@ -4,12 +4,14 @@
   "private": true,
   "description": "Free Pre-K to Grade 12 home learning app for Filipino kids",
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "vite",
     "dev:server": "npm run build:server && node dist-server/server/index.js",
     "build": "npm run build:web && npm run build:server",
-    "build:web": "tsc -p tsconfig.json --noEmit && vite build",
+    "build:web": "tsc -p tsconfig.json --noEmit && vite build && node -e \"require('fs').cpSync('packs','dist/packs',{recursive:true})\"",
     "build:server": "tsc -p tsconfig.server.json",
     "start": "node dist-server/server/index.js",
     "test": "npm run build:server && node --test dist-server/server/*.test.js"

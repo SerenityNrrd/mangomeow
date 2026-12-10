@@ -21,8 +21,12 @@ function options(answer: number): number[] {
   return [...set].sort((x, y) => x - y)
 }
 
-export function BarLesson({ skill, onExit }: { skill: Skill; onExit: () => void }) {
+export interface BarContent { story: { en: string; fil: string; a: number; b: number } }
+
+export function BarLesson({ skill, content, onExit }: { skill: Skill; content: BarContent; onExit: () => void }) {
   const add = skill.lesson === 'bar-add'
+  const { a: sa, b: sb, en, fil } = content.story
+  const count = add ? sa + sb : sa
   const [step, setStep] = useState(0)
   const [tapped, setTapped] = useState(0)
   const [picked, setPicked] = useState<number[]>([])
@@ -33,25 +37,25 @@ export function BarLesson({ skill, onExit }: { skill: Skill; onExit: () => void 
 
   let body
   if (step === 0) {
-    // Concrete: 5 + 3, or 8 take away 3.
-    const done = add ? tapped === 8 : tapped === 3
+    // Concrete: join two groups, or take some away.
+    const done = add ? tapped === count : tapped === sb
     body = (
       <div class="stage">
-        <h3>{add ? 'Ana has 5 mangoes. Lola gives her 3 more.' : 'There are 8 mangoes. Kuya eats 3.'}</h3>
-        <p>{add ? 'Tap each mango to count them all.' : 'Tap 3 mangoes for Kuya to eat.'}</p>
+        <h3>{en}</h3>
+        <p>{add ? 'Tap each mango to count them all.' : `Tap ${sb} mangoes to take them away.`}</p>
         <div class="mangos">
-          {Array.from({ length: 8 }, (_, i) => {
-            const on = add ? i < tapped : i >= 8 - tapped
+          {Array.from({ length: count }, (_, i) => {
+            const on = add ? i < tapped : i >= count - tapped
             return (
-              <button key={i} class={'mg' + (on && add ? ' c' : '') + (i === 5 && add ? ' gap' : '')} aria-label={`Mango ${i + 1}`}
-                onClick={() => { if (!done) { const n = tapped + 1; setTapped(n); speak(add ? String(n) : String(8 - n)) } }}>
+              <button key={i} class={'mg' + (on && add ? ' c' : '') + (i === sa && add ? ' gap' : '')} aria-label={`Mango ${i + 1}`}
+                onClick={() => { if (!done) { const n = tapped + 1; setTapped(n); speak(add ? String(n) : String(count - n)) } }}>
                 <Mango faded={!add && on} />
               </button>
             )
           })}
         </div>
-        <div class="eq">{add ? (tapped || '?') : 8 - tapped}</div>
-        <p class="say">{done ? (add ? 'Magaling! 8 mangoes in all. Walo lahat.' : 'Magaling! 5 mangoes are left. Lima ang natira.') : add ? 'Ilan lahat? How many in all?' : 'Ilan ang matitira? How many will be left?'}</p>
+        <div class="eq">{add ? (tapped || '?') : count - tapped}</div>
+        <p class="say">{done ? (add ? `Magaling! ${count} mangoes in all.` : `Magaling! ${sa - sb} mangoes are left.`) : fil}</p>
         <button class="btn next" disabled={!done} onClick={nextStep}>Next</button>
       </div>
     )
@@ -59,9 +63,9 @@ export function BarLesson({ skill, onExit }: { skill: Skill; onExit: () => void 
     body = (
       <div class="stage">
         <h3>Draw it as a bar model</h3>
-        <Bar a={add ? 5 : 8} b={3} add={add} whole={add ? '?' : '8'} />
+        <Bar a={sa} b={sb} add={add} whole={add ? '?' : String(sa)} />
         <p>{add ? 'Two parts join to make the whole. Ang dalawang bahagi ay bumubuo ng kabuuan.' : 'Take a part away from the whole. What is left is the other part.'}</p>
-        <div class="eq">{add ? '5 + 3 = 8' : '8 − 3 = 5'}</div>
+        <div class="eq">{add ? `${sa} + ${sb} = ${sa + sb}` : `${sa} − ${sb} = ${sa - sb}`}</div>
         <button class="btn next" onClick={nextStep}>Now you try</button>
       </div>
     )

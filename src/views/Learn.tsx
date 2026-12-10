@@ -3,8 +3,9 @@ import { Cat } from '../Art'
 import { SKILLS, skillById, type Subject } from '../lib/skills'
 import { level, PASS } from '../lib/mastery'
 import { bytesThisVisit, forgetLearner, formatBytes, getLearner, getMastery, pendingCount, saveLearner, sync, type Learner } from '../lib/store'
-import { BarLesson } from '../lessons/BarLesson'
-import { Phonics } from '../lessons/Phonics'
+import { BarLesson, type BarContent } from '../lessons/BarLesson'
+import { Phonics, type PhonicsContent } from '../lessons/Phonics'
+import { connectionType, daysAgo, downloadPacks, isSaved, lessonContent, listPacks, savedPacks, WEEK_MS, weekPacks, type PackInfo } from '../lib/packs'
 
 export function Learn() {
   const [learner, setLearner] = useState<Learner | null>(getLearner())
@@ -79,6 +80,7 @@ function Road({ learner, onOpen, onReset }: { learner: Learner; onOpen: (id: str
           <button key={k} role="tab" aria-selected={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
         ))}
       </div>
+      <WeekCard />
       <div class="cont">
         <small>Next up</small>
         <b>{next.title}</b>
@@ -118,11 +120,65 @@ function StatusBar() {
 
 function LessonScreen({ id, onExit }: { id: string; onExit: () => void }) {
   const s = skillById(id)
+  const [content, setContent] = useState(() => lessonContent(id))
+  const [err, setErr] = useState('')
+  useEffect(() => {
+    if (content || !s?.pack) return
+    // Not downloaded yet: fetch just this lesson's pack now (a few KB).
+    listPacks()
+      .then(all => { const p = all.find(x => x.id === s.pack); if (!p) throw new Error(); return downloadPacks([p], () => {}) })
+      .then(() => setContent(lessonContent(id)))
+      .catch(() => setErr("This lesson isn't on your phone yet. Next time you're on Wi-Fi, tap \"Get this week's lessons\"."))
+  }, [id])
   if (!s || !s.lesson) return <div class="scr"><p>That lesson is not ready yet.</p><button class="btn" onClick={onExit}>Back</button></div>
   return (
     <div class="scr">
       <StatusBar />
-      {s.lesson === 'phonics' ? <Phonics skill={s} onExit={onExit} /> : <BarLesson skill={s} onExit={onExit} />}
+      {!content ? (
+        <div class="les"><div class="stage">{err ? <><h3>No signal</h3><p>{err}</p><button class="btn next" onClick={onExit}>Back to my road</button></> : <h3>Getting your lesson…</h3>}</div></div>
+      ) : s.lesson === 'phonics' ? <Phonics skill={s} content={content as PhonicsContent} onExit={onExit} />
+        : <BarLesson skill={s} content={content as BarContent} onExit={onExit} />}
+    </div>
+  )
+}
+
+/** The weekly Wi-Fi download: this week's pack and next week's, so the child never runs out mid-week. */
+function WeekCard() {
+  const [packs, setPacks] = useState<PackInfo[]>([])
+  const [progress, setProgress] = useState<number | null>(null)
+  const [err, setErr] = useState('')
+  const [, bump] = useState(0)
+  useEffect(() => { void listPacks().then(all => setPacks(weekPacks(all))) }, [])
+  if (!packs.length) return null
+  const saved = savedPacks()
+  const missing = packs.filter(p => !isSaved(p.id))
+  const oldest = Math.min(...packs.filter(p => saved[p.id]).map(p => saved[p.id].savedAt))
+  const stale = !missing.length && Date.now() - oldest > WEEK_MS
+  const size = missing.reduce((n, p) => n + p.bytes, 0)
+  const net = connectionType()
+  async function get() {
+    setErr(''); setProgress(0)
+    try {
+      await downloadPacks(missing.length ? missing : packs, (d, t) => setProgress(Math.round((d / t) * 100)))
+      setProgress(null); bump(n => n + 1)
+    } catch { setProgress(null); setErr('The download stopped. Try again when the Wi-Fi is stronger.') }
+  }
+  const ready = !missing.length
+  return (
+    <div class={'week' + (ready && !stale ? ' ready' : '')}>
+      <div>
+        <small>{ready ? (stale ? 'Time for a new week' : 'Ready offline') : 'Download on Wi-Fi'}</small>
+        <b>{packs.length > 1 ? `Weeks ${packs[0].week} and ${packs[1].week}` : `Week ${packs[0].week}`}</b>
+        <span>
+          {ready
+            ? stale ? `Saved ${daysAgo(oldest)} days ago. Next time you're on Wi-Fi, tap Update.` : `Saved on this phone. Learn all week with no mobile data.`
+            : `About ${Math.max(1, Math.round(size / 1024))} KB. Get it once, then learn all week with no mobile data.`}
+        </span>
+        {!ready && net === 'cellular' && <span class="warn">You're on mobile data now. It's cheaper to wait for Wi-Fi.</span>}
+        {err && <span class="err">{err}</span>}
+      </div>
+      {progress !== null ? <div class="prog big" role="progressbar" aria-valuenow={progress}><i style={{ width: progress + '%' }} /></div>
+        : (!ready || stale) && <button class="btn" disabled={!navigator.onLine} onClick={get}>{!navigator.onLine ? 'Needs Wi-Fi' : stale ? 'Update' : "Get this week's lessons"}</button>}
     </div>
   )
 }
