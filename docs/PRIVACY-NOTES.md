@@ -6,9 +6,9 @@ Not legal advice. This is what the code already does, and what still needs a per
 
 | Principle | How |
 | --- | --- |
-| Collect the minimum | Nickname, random learner number, class code, and per answer: skill, right/wrong, time. Nothing else. |
+| Collect the minimum | Nickname, random learner number, class code, seat number, and per answer: skill, right/wrong, time. No real names: the teacher's own list maps seats to students. |
 | Nothing shared by default | Without a class code, nothing leaves the phone (`src/lib/store.ts`, `sync`). |
-| Consent first | Joining a class needs a parent, guardian or teacher to tick the consent box. The time is stored (`consent_at`). The server refuses syncs without it. |
+| Consent first | Each seat has a printable parent consent form (`/forms/consent`). The school keeps the signed paper. The teacher marks the seat "Received"; until then the server refuses that seat's data (403) and answers wait on the phone. Withdrawing deletes the seat's data. One school agreement per school (`/forms/school`). |
 | Tiny transfers | Answers travel in a compact text format, about 4 bytes each (`src/lib/wire.ts`). |
 | See and delete | "My data" in the app shows what is kept and deletes it from the phone and server. `GET/DELETE /api/learners/:id`. Teachers can delete a class. |
 | Automatic deletion | 13 months after the last lesson (`RETENTION_MS`, `cleanup` in `server/app.ts`, runs daily). |
@@ -18,6 +18,7 @@ Not legal advice. This is what the code already does, and what still needs a per
 ## Still to do before launch
 
 **Everyone**
+- Translate the consent form into Filipino and the local languages where it will be used (Ant can help for Mindanao).
 - Add the operator's legal name, address and a privacy contact email to `/privacy`.
 - Have a lawyer review `/privacy` (`src/views/Privacy.tsx`).
 - Choose where the Coolify server is hosted, and sign the host's data processing agreement.
@@ -31,8 +32,8 @@ Not legal advice. This is what the code already does, and what still needs a per
 - Have a breach plan: the NPC must be told within 72 hours.
 
 **United States (COPPA, plus FERPA when working with schools)**
-- A tick box is not "verifiable parental consent" under COPPA. Today the app syncs only through teacher-made classes, which fits the FTC's school-authorization approach for classroom use. For parents in the US who join without a school, add a proper consent method (for example a parent email confirmation) or keep those children phone-only.
-- Give schools a short written agreement saying the data is used only for teaching and is deleted on request.
+- Data is shared only through teacher-made classes, with a signed paper parent form held by the school and a signed school agreement. That covers both a parent's signed consent and the FTC's school-authorization approach for classroom use. Children without a class stay phone-only.
+- Have a lawyer check the consent form and school agreement wording (`src/views/Forms.tsx`).
 
 **European Union (GDPR, Article 8)**
 - Children under 13 to 16 (depending on the country) need a parent's consent. The consent box covers this for parents. For schools, the school is the controller and MangoMeow is its processor, which needs a short data processing agreement.

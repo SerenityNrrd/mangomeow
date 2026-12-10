@@ -6,9 +6,11 @@ export interface Learner {
   id: string
   nickname: string
   classCode: string | null
+  /** Numbered student ID in the class. The teacher keeps the real name on their own list. */
+  seat?: number
   className?: string
-  /** When a parent, guardian or teacher agreed to share progress with the class (ms). Needed before anything leaves the phone. */
-  consentAt?: number
+  /** True while the teacher hasn't yet received the parent's signed consent form: answers wait on the phone. */
+  waiting?: boolean
 }
 
 const read = <T,>(key: string, fallback: T): T => {
@@ -24,8 +26,8 @@ const newId = () => {
 }
 
 export const getLearner = () => read<Learner | null>('mm.learner', null)
-export function saveLearner(nickname: string, classCode: string | null, className?: string, consentAt?: number): Learner {
-  const l: Learner = { id: getLearner()?.id ?? newId(), nickname, classCode, className, consentAt }
+export function saveLearner(nickname: string, classCode: string | null, seat?: number, className?: string, waiting?: boolean): Learner {
+  const l: Learner = { id: getLearner()?.id ?? newId(), nickname, classCode, seat, className, waiting }
   write('mm.learner', l)
   return l
 }
@@ -58,24 +60,27 @@ let syncing = false
 export async function sync(): Promise<boolean> {
   const learner = getLearner()
   const queue = read<Answer[]>('mm.queue', [])
-  // Children without a class (or without consent) keep everything on the phone: nothing is sent.
-  if (!learner?.classCode || !learner.consentAt) { write('mm.queue', []); return false }
+  // Children without a class keep everything on the phone: nothing is sent.
+  if (!learner?.classCode || !learner.seat) { write('mm.queue', []); return false }
   if (syncing || !navigator.onLine || !queue.length) return false
   syncing = true
   try {
     // About 4 bytes per answer (see wire.ts). A week of practice is well under 1 KB.
     const res = await fetch('/api/sync', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ id: learner.id, n: learner.nickname, c: learner.classCode, k: Math.floor(learner.consentAt / 1000), a: encodeAnswers(queue) }),
+      body: JSON.stringify({ id: learner.id, n: learner.nickname, c: learner.classCode, s: learner.seat, a: encodeAnswers(queue) }),
     })
+    // 403 = the teacher doesn't have the signed consent form yet. Keep the answers here until they do.
+    if (res.status === 403) { if (!learner.waiting) write('mm.learner', { ...learner, waiting: true }); return false }
     if (!res.ok) return false
+    if (learner.waiting) write('mm.learner', { ...learner, waiting: false })
     const sent = new Set(queue.map(a => a.at + a.skill))
     write('mm.queue', read<Answer[]>('mm.queue', []).filter(a => !sent.has(a.at + a.skill)))
     return true
   } catch { return false } finally { syncing = false }
 }
 
-export interface TeacherClass { code: string; teacherKey: string; name: string }
+export interface TeacherClass { code: string; teacherKey: string; name: string; grade?: string | null }
 export const getTeacherClass = () => read<TeacherClass | null>('mm.teacher', null)
 export const saveTeacherClass = (c: TeacherClass | null) => write('mm.teacher', c)
 

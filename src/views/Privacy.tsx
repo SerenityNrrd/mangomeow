@@ -13,14 +13,14 @@ export function Privacy() {
       <ul>
         <li>The nickname (we ask for a nickname, not a real name).</li>
         <li>A random learner number made on the phone. It is not linked to the phone, a SIM or an account.</li>
-        <li>The class code.</li>
+        <li>The class code and a seat number. The teacher's own class list, kept by the school, says which child sits in which seat. We never receive real names.</li>
         <li>For each practice answer: the skill, whether it was right or wrong, and the time.</li>
-        <li>When the parent, guardian or teacher agreed to share.</li>
       </ul>
+      <p>We store none of this until the teacher has the child's paper consent form, signed by a parent or guardian, and marks it received in the app. Until then, answers wait on the child's phone. The signed form stays with the school; we never receive it.</p>
       <p>For teachers we keep the class name and a private teacher key. We never collect real names, email addresses, phone numbers, birthdays, photos, voice recordings, location, contacts or advertising IDs. The server does not record IP addresses.</p>
 
       <h2>Why, and on what basis</h2>
-      <p>Only to show the child and their teacher which skills the child has learned and where they need help. The legal basis is consent: a parent or guardian, or a teacher acting with the school's permission for classroom use, agrees before anything is shared. We never use children's data for advertising, profiling, selling or training AI.</p>
+      <p>Only to show the child and their teacher which skills the child has learned and where they need help. The legal basis is consent: a parent or guardian signs a paper consent form that the school keeps, and the school signs an agreement with us for classroom use. We never use children's data for advertising, profiling, selling or training AI.</p>
 
       <h2>Who can see it</h2>
       <p>Only the class teacher, using their private teacher key, sees nicknames and skill percentages. Our hosting provider stores the data for us under contract and may not use it. No one else.</p>
@@ -31,8 +31,8 @@ export function Privacy() {
       <h2>Your rights</h2>
       <ul>
         <li><b>See it:</b> in the app, tap "My data" on the learning page.</li>
-        <li><b>Delete it:</b> "My data" then "Delete all data" removes it from the phone and our server at once. A teacher can delete a whole class.</li>
-        <li><b>Stop sharing:</b> deleting the data, or not joining a class, stops all sharing.</li>
+        <li><b>Delete it:</b> "My data" then "Delete all data" removes it from the phone and our server at once. A teacher can delete a seat's data or a whole class.</li>
+        <li><b>Withdraw consent:</b> ask the teacher. Their tap deletes the child's results at once and stops all sharing.</li>
         <li><b>Correct it:</b> change the nickname by deleting and starting again, or ask us.</li>
       </ul>
       <p>You can also complain to a regulator: in the Philippines the National Privacy Commission (privacy.gov.ph), in the US the Federal Trade Commission (ftc.gov), and in the EU your country's data protection authority.</p>

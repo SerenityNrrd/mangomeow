@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DB } from './db.js'
-import { masteryBySkill, type Answer } from '../src/lib/mastery.js'
+import { masteryBySkill } from '../src/lib/mastery.js'
 import { SKILL_IDS } from '../src/lib/skills.js'
 import { decodeAnswers } from '../src/lib/wire.js'
 
@@ -12,7 +12,9 @@ const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 const makeCode = () => Array.from(randomBytes(6), b => CODE_CHARS[b % CODE_CHARS.length]).join('')
 const clean = (s: unknown, max: number) => (typeof s === 'string' ? s.trim().slice(0, max) : '')
 const isId = (s: unknown): s is string => typeof s === 'string' && /^[a-f0-9]{24}$/.test(s)
+const seatNo = (s: unknown) => { const n = Number(s); return Number.isInteger(n) && n >= 1 && n <= MAX_SEATS ? n : 0 }
 
+export const MAX_SEATS = 60
 /** Data with no activity for this long is deleted automatically (about 13 months, one school year plus a summer). */
 export const RETENTION_MS = 400 * 24 * 3600 * 1000
 
@@ -30,96 +32,144 @@ export function loadPacks(dir: string): PackInfo[] {
   }).sort((a, b) => a.week - b.week)
 }
 
-/** Removes learners (and their answers) with no activity within the retention period, then empty old classes. */
-export function cleanup(db: DB, now = Date.now()) {
-  const cutoff = now - RETENTION_MS
-  db.prepare('DELETE FROM syncs WHERE learner_id IN (SELECT id FROM learners WHERE updated_at < ?)').run(cutoff)
-  db.prepare('DELETE FROM learners WHERE updated_at < ?').run(cutoff)
-  db.prepare('DELETE FROM classes WHERE created_at < ? AND code NOT IN (SELECT class_code FROM learners WHERE class_code IS NOT NULL)').run(cutoff)
+function deleteLearners(db: DB, where: string, ...args: (string | number)[]) {
+  db.prepare(`DELETE FROM syncs WHERE learner_id IN (SELECT id FROM learners WHERE ${where})`).run(...args)
+  return db.prepare(`DELETE FROM learners WHERE ${where}`).run(...args).changes
 }
 
-function deleteLearner(db: DB, id: string) {
-  db.prepare('DELETE FROM syncs WHERE learner_id = ?').run(id)
-  return db.prepare('DELETE FROM learners WHERE id = ?').run(id).changes > 0
+/** Removes learners (and their answers) with no activity within the retention period, then old classes nobody uses. */
+export function cleanup(db: DB, now = Date.now()) {
+  const cutoff = now - RETENTION_MS
+  deleteLearners(db, 'updated_at < ?', cutoff)
+  const old = db.prepare('SELECT code FROM classes WHERE created_at < ? AND code NOT IN (SELECT class_code FROM learners WHERE class_code IS NOT NULL)').all(cutoff) as { code: string }[]
+  for (const { code } of old) {
+    db.prepare('DELETE FROM seats WHERE class_code = ?').run(code)
+    db.prepare('DELETE FROM classes WHERE code = ?').run(code)
+  }
 }
 
 export function createApi(db: DB, packs: PackInfo[] = []) {
   const api = new Hono()
   const teacherClass = (code: string, key: string | undefined) => {
-    const cls = db.prepare('SELECT code, name, teacher_key FROM classes WHERE code = ?').get(code.toUpperCase()) as { code: string; name: string; teacher_key: string } | undefined
+    const cls = db.prepare('SELECT code, name, grade, teacher_key FROM classes WHERE code = ?').get(code.toUpperCase()) as { code: string; name: string; grade: string | null; teacher_key: string } | undefined
     return cls && key && cls.teacher_key === key ? cls : null
+  }
+  const addSeats = (code: string, count: number) => {
+    const max = (db.prepare('SELECT COALESCE(MAX(seat), 0) AS m FROM seats WHERE class_code = ?').get(code) as { m: number }).m
+    const n = Math.max(0, Math.min(count, MAX_SEATS - max))
+    const ins = db.prepare('INSERT INTO seats (class_code, seat) VALUES (?, ?)')
+    for (let i = 1; i <= n; i++) ins.run(code, max + i)
+    return n
   }
 
   api.get('/health', c => c.json({ ok: true }))
   api.get('/packs', c => c.json({ packs }))
 
-  /** Teacher makes a class. Kids join with `code`; only the teacher gets `teacherKey`. */
+  /** Teacher makes a class with numbered seats. Kids join with code + seat; only the teacher gets `teacherKey`. */
   api.post('/classes', async c => {
     const body = await c.req.json().catch(() => ({}))
     const name = clean(body.name, 60) || 'My class'
+    const grade = clean(body.grade, 20) || null
     const code = makeCode()
     const teacherKey = randomBytes(18).toString('base64url')
-    db.prepare('INSERT INTO classes (code, teacher_key, name, created_at) VALUES (?, ?, ?, ?)').run(code, teacherKey, name, Date.now())
-    return c.json({ code, teacherKey, name }, 201)
+    db.prepare('INSERT INTO classes (code, teacher_key, name, grade, created_at) VALUES (?, ?, ?, ?, ?)').run(code, teacherKey, name, grade, Date.now())
+    addSeats(code, Math.min(Number(body.seats) || 30, MAX_SEATS))
+    return c.json({ code, teacherKey, name, grade }, 201)
   })
 
-  /** Kid's app checks a join code before saving it. */
+  /** Kid's app checks a join code and seat before saving them. Says nothing about who sits there. */
   api.get('/classes/:code/exists', c => {
-    const row = db.prepare('SELECT name FROM classes WHERE code = ?').get(c.req.param('code').toUpperCase()) as { name: string } | undefined
-    return row ? c.json({ name: row.name }) : c.json({ error: 'No class with that code' }, 404)
+    const code = c.req.param('code').toUpperCase()
+    const row = db.prepare('SELECT name, grade FROM classes WHERE code = ?').get(code) as { name: string; grade: string | null } | undefined
+    if (!row) return c.json({ error: 'No class with that code' }, 404)
+    const seat = seatNo(c.req.query('seat'))
+    const s = seat ? db.prepare('SELECT consent_at FROM seats WHERE class_code = ? AND seat = ?').get(code, seat) as { consent_at: number | null } | undefined : undefined
+    return c.json({ name: row.name, grade: row.grade, seat: s ? { consent: !!s.consent_at } : null })
   })
 
-  /** Teacher's class grid: mastery per learner per skill. Nicknames and percentages only. */
+  /** Teacher's class page: one row per seat with consent status, nickname and mastery per skill. */
   api.get('/classes/:code', c => {
     const cls = teacherClass(c.req.param('code'), c.req.header('x-teacher-key'))
     if (!cls) return c.json({ error: 'Class not found or wrong teacher key' }, 404)
-    const learners = db.prepare('SELECT id, nickname FROM learners WHERE class_code = ? ORDER BY nickname').all(cls.code) as { id: string; nickname: string }[]
+    const seats = db.prepare('SELECT seat, consent_at FROM seats WHERE class_code = ? ORDER BY seat').all(cls.code) as { seat: number; consent_at: number | null }[]
+    const learners = db.prepare('SELECT id, nickname, seat FROM learners WHERE class_code = ? ORDER BY updated_at').all(cls.code) as { id: string; nickname: string; seat: number }[]
     const syncs = db.prepare('SELECT answers FROM syncs WHERE learner_id = ?')
     return c.json({
       name: cls.name,
-      learners: learners.map(l => {
-        const answers = (syncs.all(l.id) as { answers: string }[]).flatMap(r => decodeAnswers(r.answers) ?? [])
-        return { nickname: l.nickname, mastery: masteryBySkill(answers) }
+      grade: cls.grade,
+      seats: seats.map(s => {
+        const here = learners.filter(l => l.seat === s.seat)
+        const answers = here.flatMap(l => (syncs.all(l.id) as { answers: string }[]).flatMap(r => decodeAnswers(r.answers) ?? []))
+        return { seat: s.seat, consentAt: s.consent_at, nickname: here.at(-1)?.nickname ?? null, mastery: masteryBySkill(answers) }
       }),
     })
+  })
+
+  /** Teacher adds more seats. */
+  api.post('/classes/:code/seats', async c => {
+    const cls = teacherClass(c.req.param('code'), c.req.header('x-teacher-key'))
+    if (!cls) return c.json({ error: 'Class not found or wrong teacher key' }, 404)
+    const body = await c.req.json().catch(() => ({}))
+    return c.json({ added: addSeats(cls.code, Math.min(Number(body.count) || 1, MAX_SEATS)) })
+  })
+
+  /**
+   * Teacher marks a seat's signed consent form as received (consent: true), or withdrawn (false).
+   * Withdrawing deletes everything stored for that seat at once.
+   */
+  api.patch('/classes/:code/seats/:seat', async c => {
+    const cls = teacherClass(c.req.param('code'), c.req.header('x-teacher-key'))
+    const seat = seatNo(c.req.param('seat'))
+    if (!cls || !seat) return c.json({ error: 'Class or seat not found' }, 404)
+    const body = await c.req.json().catch(() => ({}))
+    if (body.consent === true) {
+      db.prepare('UPDATE seats SET consent_at = COALESCE(consent_at, ?) WHERE class_code = ? AND seat = ?').run(Date.now(), cls.code, seat)
+    } else {
+      db.prepare('UPDATE seats SET consent_at = NULL WHERE class_code = ? AND seat = ?').run(cls.code, seat)
+      deleteLearners(db, 'class_code = ? AND seat = ?', cls.code, seat)
+    }
+    return c.json({ seat, consent: body.consent === true })
   })
 
   /** Teacher deletes a class and every learner's data in it. */
   api.delete('/classes/:code', c => {
     const cls = teacherClass(c.req.param('code'), c.req.header('x-teacher-key'))
     if (!cls) return c.json({ error: 'Class not found or wrong teacher key' }, 404)
-    for (const { id } of db.prepare('SELECT id FROM learners WHERE class_code = ?').all(cls.code) as { id: string }[]) deleteLearner(db, id)
+    deleteLearners(db, 'class_code = ?', cls.code)
+    db.prepare('DELETE FROM seats WHERE class_code = ?').run(cls.code)
     db.prepare('DELETE FROM classes WHERE code = ?').run(cls.code)
     return c.json({ deleted: true })
   })
 
   /**
-   * The app sends queued answers in one small batch. Only children in a class sync, and only after
-   * a parent, guardian or teacher has agreed (consentAt). Children without a class keep everything on the phone.
-   * Body: { id, n: nickname, c: class code, k: consent time (unix s), a: encoded answers (see src/lib/wire.ts) }
+   * The app sends queued answers in one small batch. Only seats whose signed consent form the teacher has
+   * received are accepted; otherwise the answers stay queued on the phone (status 403, pending: true).
+   * Body: { id, n: nickname, c: class code, s: seat, a: encoded answers (see src/lib/wire.ts) }
    */
   api.post('/sync', async c => {
     const body = await c.req.json().catch(() => null)
     if (!body || !isId(body.id)) return c.json({ error: 'learner id missing' }, 400)
-    const classCode = clean(body.c, 12).toUpperCase()
-    if (!classCode || !db.prepare('SELECT 1 FROM classes WHERE code = ?').get(classCode)) return c.json({ error: 'Only class members sync' }, 400)
-    if (!Number.isFinite(body.k) || body.k <= 0) return c.json({ error: 'Consent missing' }, 400)
+    const code = clean(body.c, 12).toUpperCase()
+    const seat = seatNo(body.s)
+    const row = code && seat ? db.prepare('SELECT consent_at FROM seats WHERE class_code = ? AND seat = ?').get(code, seat) as { consent_at: number | null } | undefined : undefined
+    if (!row) return c.json({ error: 'Only class members sync' }, 400)
+    if (!row.consent_at) return c.json({ error: 'Waiting for the signed consent form', pending: true }, 403)
     const decoded = decodeAnswers(body.a ?? '')
     if (!decoded) return c.json({ error: 'Bad answers' }, 400)
-    const answers: Answer[] = decoded.filter(a => SKILL_IDS.has(a.skill))
+    const kept = decoded.filter(a => SKILL_IDS.has(a.skill)).length
     const now = Date.now()
-    db.prepare(`INSERT INTO learners (id, nickname, class_code, consent_at, updated_at) VALUES (?, ?, ?, ?, ?)
-      ON CONFLICT(id) DO UPDATE SET nickname = excluded.nickname, class_code = excluded.class_code, consent_at = excluded.consent_at, updated_at = excluded.updated_at`)
-      .run(body.id, clean(body.n, 30) || 'Learner', classCode, Math.trunc(body.k), now)
-    if (answers.length) db.prepare('INSERT INTO syncs (learner_id, answers, received_at) VALUES (?, ?, ?)').run(body.id, body.a, now)
-    return c.json({ ok: answers.length })
+    db.prepare(`INSERT INTO learners (id, nickname, class_code, seat, updated_at) VALUES (?, ?, ?, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET nickname = excluded.nickname, class_code = excluded.class_code, seat = excluded.seat, updated_at = excluded.updated_at`)
+      .run(body.id, clean(body.n, 30) || 'Learner', code, seat, now)
+    if (kept) db.prepare('INSERT INTO syncs (learner_id, answers, received_at) VALUES (?, ?, ?)').run(body.id, body.a, now)
+    return c.json({ ok: kept })
   })
 
   /** Right of access: everything the server holds about one child, in plain JSON. The learner id is the secret. */
   api.get('/learners/:id', c => {
     const id = c.req.param('id')
     if (!isId(id)) return c.json({ error: 'Not found' }, 404)
-    const l = db.prepare('SELECT nickname, class_code, consent_at, updated_at FROM learners WHERE id = ?').get(id)
+    const l = db.prepare('SELECT nickname, class_code, seat, updated_at FROM learners WHERE id = ?').get(id)
     if (!l) return c.json({ error: 'Nothing stored for this learner' }, 404)
     const answers = (db.prepare('SELECT answers FROM syncs WHERE learner_id = ?').all(id) as { answers: string }[]).flatMap(r => decodeAnswers(r.answers) ?? [])
     return c.json({ learner: l, answers })
@@ -129,7 +179,7 @@ export function createApi(db: DB, packs: PackInfo[] = []) {
   api.delete('/learners/:id', c => {
     const id = c.req.param('id')
     if (!isId(id)) return c.json({ error: 'Not found' }, 404)
-    return c.json({ deleted: deleteLearner(db, id) })
+    return c.json({ deleted: deleteLearners(db, 'id = ?', id) > 0 })
   })
 
   return api

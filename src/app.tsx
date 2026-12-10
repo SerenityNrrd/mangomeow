@@ -4,8 +4,9 @@ import { Home } from './views/Home'
 import { Learn } from './views/Learn'
 import { Teacher } from './views/Teacher'
 import { Privacy } from './views/Privacy'
+import { ConsentForms, SchoolAgreement } from './views/Forms'
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement }
 
 export function go(path: string) {
   history.pushState(null, '', path)
@@ -33,11 +34,11 @@ export function App() {
   const nav: [string, string][] = [['/', 'Home'], ['/learn', 'Learn'], ['/teacher', 'Teachers']]
   return (
     <>
-      <header class="top">
+      <header class="top noprint">
         <Link href="/" class="brand"><Cat size={38} />MangoMeow</Link>
         <nav class="tabs" aria-label="Main">
           {nav.map(([href, label]) => (
-            <a key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={e => { e.preventDefault(); go(href) }}>{label}</a>
+            <a key={href} href={href} aria-current={path === href || (href === '/teacher' && path.startsWith('/forms')) ? 'page' : undefined} onClick={e => { e.preventDefault(); go(href) }}>{label}</a>
           ))}
         </nav>
       </header>

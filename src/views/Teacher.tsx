@@ -2,65 +2,91 @@ import { useEffect, useState } from 'preact/hooks'
 import { SKILLS } from '../lib/skills'
 import { level } from '../lib/mastery'
 import { getTeacherClass, saveTeacherClass, type TeacherClass } from '../lib/store'
+import { Link } from '../app'
 
-interface Row { nickname: string; mastery: Record<string, number> }
+interface Seat { seat: number; consentAt: number | null; nickname: string | null; mastery: Record<string, number> }
 
-// Shown before a teacher has a class, so they can see what the grid will look like.
-const SAMPLE: Row[] = [
-  ['Ana', [100, 90, 0, 0, 90, 40, 0]], ['Biboy', [90, 80, 0, 0, 80, 0, 0]], ['Carlo', [70, 0, 0, 0, 70, 0, 0]],
-  ['Dang', [100, 100, 0, 0, 100, 90, 0]], ['Elmer', [80, 30, 0, 0, 60, 0, 0]], ['Fe', [90, 70, 0, 0, 90, 80, 0]],
-].map(([n, s]) => ({ nickname: n as string, mastery: Object.fromEntries(SKILLS.map((k, i) => [k.id, (s as number[])[i]])) }))
+// Shown before a teacher has a class, so they can see what the page will look like.
+const SAMPLE: Seat[] = [
+  [1, 'Ana', [100, 90, 0, 0, 90, 40, 0]], [2, 'Biboy', [90, 80, 0, 0, 80, 0, 0]], [3, 'Carlo', [70, 0, 0, 0, 70, 0, 0]],
+  [4, 'Dang', [100, 100, 0, 0, 100, 90, 0]], [5, null, [0, 0, 0, 0, 0, 0, 0]], [6, 'Fe', [90, 70, 0, 0, 90, 80, 0]],
+].map(([seat, n, s]) => ({
+  seat: seat as number, consentAt: seat === 5 ? null : 1, nickname: n as string | null,
+  mastery: Object.fromEntries(SKILLS.map((k, i) => [k.id, (s as number[])[i]]).filter(([, p]) => p)),
+}))
+
+const GRADES = ['Kinder', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6']
 
 export function Teacher() {
   const [cls, setCls] = useState<TeacherClass | null>(getTeacherClass())
-  const [rows, setRows] = useState<Row[] | null>(null)
+  const [seats, setSeats] = useState<Seat[] | null>(null)
   const [err, setErr] = useState('')
   const [sure, setSure] = useState(false)
 
-  async function load(c: TeacherClass) {
+  const api = (path: string, init: RequestInit = {}) =>
+    fetch(`/api/classes/${cls!.code}${path}`, { ...init, headers: { 'content-type': 'application/json', 'x-teacher-key': cls!.teacherKey } })
+
+  async function load() {
+    if (!cls) return
     setErr('')
     try {
-      const res = await fetch(`/api/classes/${c.code}`, { headers: { 'x-teacher-key': c.teacherKey } })
+      const res = await api('')
       if (!res.ok) throw new Error((await res.json()).error)
-      setRows((await res.json()).learners)
+      const body = await res.json()
+      setSeats(body.seats)
+      if (body.name !== cls.name || body.grade !== cls.grade) { const c = { ...cls, name: body.name, grade: body.grade }; saveTeacherClass(c); setCls(c) }
     } catch (e) { setErr(e instanceof Error && e.message !== 'Failed to fetch' ? e.message : 'Could not reach the server. Check your signal and try again.') }
   }
-  useEffect(() => { if (cls) void load(cls) }, [cls])
+  useEffect(() => { void load() }, [cls?.code])
 
+  async function setConsent(seat: number, on: boolean) {
+    try { if (!(await api(`/seats/${seat}`, { method: 'PATCH', body: JSON.stringify({ consent: on }) })).ok) throw new Error(); await load() }
+    catch { setErr('Could not save. Check your signal and try again.') }
+  }
+
+  if (!cls) return (
+    <section class="band"><div class="wrap">
+      <h1 class="h2">See who has mastered each skill, without grading anything</h1>
+      <p>Make a class and you get a class code and numbered seats. Write each student's real name next to their seat number on your own list: MangoMeow never stores names. Send home a consent form for each seat, and mark it received when it comes back signed. Nothing is shared for a child until then.</p>
+      <div class="forms">
+        <NewClass onMade={c => { saveTeacherClass(c); setCls(c) }} />
+        <OpenClass onOpen={c => { saveTeacherClass(c); setCls(c) }} />
+      </div>
+      <h2>What your class page will look like</h2>
+      <p class="note">Sample class, not real learners.</p>
+      <Grid seats={SAMPLE} />
+    </div></section>
+  )
+
+  const signed = seats?.filter(s => s.consentAt).length ?? 0
   return (
     <section class="band"><div class="wrap">
-      {cls ? (
+      <h1 class="h2">{cls.name}{cls.grade ? `, ${cls.grade}` : ''}</h1>
+      <div class="joinbox">
+        <div><span>Class code for kids</span><b class="code">{cls.code}</b></div>
+        <p>Each child types this code and their seat number. Keep your teacher key private: it lets you open this page on another phone.</p>
+        <details><summary>Show teacher key</summary><code>{cls.teacherKey}</code></details>
+      </div>
+      <div class="row-actions">
+        <Link href="/forms/consent" class="btn">Print consent forms</Link>
+        <Link href="/forms/school" class="btn alt">Print school agreement</Link>
+        <button class="btn alt" onClick={load}>Refresh</button>
+      </div>
+      {err && <p class="err" role="alert">{err}</p>}
+      {seats && (
         <>
-          <h1 class="h2">{cls.name}</h1>
-          <div class="joinbox">
-            <div><span>Class code for kids</span><b class="code">{cls.code}</b></div>
-            <p>Kids type this code on the Learn page. Keep your teacher key private: it is what lets you open this page on another phone.</p>
-            <details><summary>Show teacher key</summary><code>{cls.teacherKey}</code></details>
-          </div>
+          <p><b>{signed} of {seats.length} signed forms received.</b> When a form comes back signed, tap "Mark received" for that seat. To withdraw consent, tap it again: that seat's data is deleted at once.</p>
+          <Grid seats={seats} onConsent={setConsent} />
           <div class="row-actions">
-            <button class="btn" onClick={() => load(cls)}>Refresh</button>
-            <button class="btn alt" onClick={() => { saveTeacherClass(null); setCls(null); setRows(null) }}>Switch class</button>
+            <button class="btn alt" onClick={async () => { await api('/seats', { method: 'POST', body: JSON.stringify({ count: 5 }) }); await load() }}>Add 5 seats</button>
+            <button class="btn alt" onClick={() => { saveTeacherClass(null); setCls(null); setSeats(null) }}>Switch class</button>
             {sure
               ? <button class="btn danger" onClick={async () => {
-                  try { const r = await fetch(`/api/classes/${cls.code}`, { method: 'DELETE', headers: { 'x-teacher-key': cls.teacherKey } }); if (!r.ok) throw new Error() } catch { return setErr('Could not delete the class. Check your signal and try again.') }
-                  saveTeacherClass(null); setCls(null); setRows(null); setSure(false)
+                  try { if (!(await api('', { method: 'DELETE' })).ok) throw new Error() } catch { return setErr('Could not delete the class. Check your signal and try again.') }
+                  saveTeacherClass(null); setCls(null); setSeats(null); setSure(false)
                 }}>Yes, delete the class and all its data</button>
               : <button class="btn alt" onClick={() => setSure(true)}>Delete class</button>}
           </div>
-          {err && <p class="err" role="alert">{err}</p>}
-          {rows && (rows.length ? <Grid rows={rows} /> : <p class="empty">No learners yet. Share the code {cls.code}, and their progress shows here after their next lesson.</p>)}
-        </>
-      ) : (
-        <>
-          <h1 class="h2">See who has mastered each skill, without grading anything</h1>
-          <p>Make a class, share the 6-letter code, and the grid fills itself from the kids' practice. Kids only give a nickname, and a parent, guardian or you (with the school's permission) agrees before anything is shared. Data is deleted 13 months after a child's last lesson.</p>
-          <div class="forms">
-            <NewClass onMade={c => { saveTeacherClass(c); setCls(c) }} />
-            <OpenClass onOpen={c => { saveTeacherClass(c); setCls(c) }} />
-          </div>
-          <h2>What your class page will look like</h2>
-          <p class="note">Sample class, not real learners.</p>
-          <Grid rows={SAMPLE} />
         </>
       )}
     </div></section>
@@ -69,19 +95,25 @@ export function Teacher() {
 
 function NewClass({ onMade }: { onMade: (c: TeacherClass) => void }) {
   const [name, setName] = useState('')
+  const [grade, setGrade] = useState('Grade 1')
+  const [count, setCount] = useState('30')
   const [err, setErr] = useState('')
   return (
     <form class="card form" onSubmit={async e => {
       e.preventDefault(); setErr('')
       try {
-        const res = await fetch('/api/classes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) })
+        const res = await fetch('/api/classes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, grade, seats: Number(count) || 30 }) })
         if (!res.ok) throw new Error()
         onMade(await res.json())
       } catch { setErr('Could not make the class. Check your signal and try again.') }
     }}>
       <h3>Make a new class</h3>
       <label for="cname">Class name</label>
-      <input id="cname" value={name} maxLength={60} placeholder="Grade 1 Sampaguita" onInput={e => setName(e.currentTarget.value)} />
+      <input id="cname" value={name} maxLength={60} placeholder="Sampaguita" onInput={e => setName(e.currentTarget.value)} />
+      <label for="cgrade">Grade</label>
+      <select id="cgrade" value={grade} onChange={e => setGrade(e.currentTarget.value)}>{GRADES.map(g => <option key={g}>{g}</option>)}</select>
+      <label for="ccount">Number of students</label>
+      <input id="ccount" value={count} inputMode="numeric" maxLength={2} onInput={e => setCount(e.currentTarget.value.replace(/\D/g, ''))} />
       {err && <p class="err">{err}</p>}
       <button class="btn">Make class</button>
     </form>
@@ -103,8 +135,9 @@ function OpenClass({ onOpen }: { onOpen: (c: TeacherClass) => void }) {
   )
 }
 
-function Grid({ rows }: { rows: Row[] }) {
-  const needHelp = rows.map(r => ({ r, weak: SKILLS.filter(s => level(r.mastery[s.id]) === 'learning') })).filter(x => x.weak.length)
+function Grid({ seats, onConsent }: { seats: Seat[]; onConsent?: (seat: number, on: boolean) => void }) {
+  const [confirm, setConfirm] = useState<number | null>(null)
+  const needHelp = seats.map(s => ({ s, weak: SKILLS.filter(k => level(s.mastery[k.id]) === 'learning') })).filter(x => x.weak.length)
   return (
     <>
       <div class="key">
@@ -113,11 +146,19 @@ function Grid({ rows }: { rows: Row[] }) {
       </div>
       <div class="scroll">
         <table>
-          <thead><tr><th>Learner</th>{SKILLS.map(s => <th key={s.id}>{s.title}</th>)}</tr></thead>
+          <thead><tr><th>Seat</th><th>Signed form</th><th>Nickname</th>{SKILLS.map(s => <th key={s.id}>{s.title}</th>)}</tr></thead>
           <tbody>
-            {rows.map(r => (
-              <tr key={r.nickname}>
-                <td><b>{r.nickname}</b></td>
+            {seats.map(r => (
+              <tr key={r.seat}>
+                <td><b>{r.seat}</b></td>
+                <td>{!onConsent ? (r.consentAt ? 'Received' : 'Waiting')
+                  : r.consentAt
+                    ? confirm === r.seat
+                      ? <button class="pill danger" onClick={() => { setConfirm(null); onConsent(r.seat, false) }}>Withdraw and delete?</button>
+                      : <button class="pill on" onClick={() => setConfirm(r.seat)}>Received</button>
+                    : <button class="pill" onClick={() => onConsent(r.seat, true)}>Mark received</button>}
+                </td>
+                <td>{r.nickname ?? <span class="c n">not joined</span>}</td>
                 {SKILLS.map(s => {
                   const p = r.mastery[s.id]; const lv = level(p)
                   return <td key={s.id} class={'c ' + (lv === 'mastered' ? 'm' : lv === 'passed' ? 'p' : lv === 'learning' ? 'w' : 'n')}>{p ? p + '%' : '–'}</td>
@@ -131,7 +172,7 @@ function Grid({ rows }: { rows: Row[] }) {
         <>
           <h2>Who to sit with this week</h2>
           <div class="help">
-            {needHelp.map(({ r, weak }) => <div class="card" key={r.nickname}><h3>{r.nickname}</h3><p>{weak.map(s => `${s.title} at ${r.mastery[s.id]}%`).join(', ')}</p></div>)}
+            {needHelp.map(({ s, weak }) => <div class="card" key={s.seat}><h3>Seat {s.seat}{s.nickname ? `, ${s.nickname}` : ''}</h3><p>{weak.map(k => `${k.title} at ${s.mastery[k.id]}%`).join(', ')}</p></div>)}
           </div>
         </>
       )}

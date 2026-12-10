@@ -14,12 +14,22 @@ export function openDb(file: string): DB {
       code TEXT PRIMARY KEY,
       teacher_key TEXT NOT NULL,
       name TEXT NOT NULL,
+      grade TEXT,
       created_at INTEGER NOT NULL
+    );
+    -- A seat is a numbered student ID in a class. The teacher keeps the list of real names on paper;
+    -- consent_at is set when the teacher has the parent's signed form. No data is stored for a seat before that.
+    CREATE TABLE IF NOT EXISTS seats (
+      class_code TEXT NOT NULL,
+      seat INTEGER NOT NULL,
+      consent_at INTEGER,
+      PRIMARY KEY (class_code, seat)
     );
     CREATE TABLE IF NOT EXISTS learners (
       id TEXT PRIMARY KEY,
       nickname TEXT NOT NULL,
       class_code TEXT,
+      seat INTEGER,
       consent_at INTEGER,
       updated_at INTEGER NOT NULL
     );
@@ -34,6 +44,8 @@ export function openDb(file: string): DB {
     CREATE INDEX IF NOT EXISTS learners_class ON learners(class_code);
   `)
   // Older databases: add columns that came later.
-  try { db.exec('ALTER TABLE learners ADD COLUMN consent_at INTEGER') } catch { /* already there */ }
+  for (const sql of ['ALTER TABLE learners ADD COLUMN consent_at INTEGER', 'ALTER TABLE learners ADD COLUMN seat INTEGER', 'ALTER TABLE classes ADD COLUMN grade TEXT']) {
+    try { db.exec(sql) } catch { /* already there */ }
+  }
   return db
 }

@@ -4,17 +4,20 @@ import { openDb } from './db.js'
 import { cleanup, createApi, loadPacks, RETENTION_MS } from './app.js'
 import { decodeAnswers, encodeAnswers } from '../src/lib/wire.js'
 
-const json = (body: unknown, method = 'POST') => ({ method, body: JSON.stringify(body), headers: { 'content-type': 'application/json' } })
+const req = (body: unknown, method = 'POST', key?: string) => ({
+  method, body: JSON.stringify(body), headers: { 'content-type': 'application/json', ...(key ? { 'x-teacher-key': key } : {}) },
+})
 const ID = 'a1b2c3d4e5f6a1b2c3d4e5f6'
+const tenAnswers = encodeAnswers(Array.from({ length: 10 }, (_, i) => ({ skill: 'add10', ok: i !== 0, at: 1_765_400_000_000 + i * 7000 })))
 
-async function classWithAna() {
+async function setup() {
   const db = openDb(':memory:')
   const api = createApi(db)
-  const made = await (await api.request('/classes', json({ name: 'Grade 1 Sampaguita' }))).json()
-  const answers = Array.from({ length: 10 }, (_, i) => ({ skill: 'add10', ok: i !== 0, at: 1_765_400_000_000 + i * 7000 }))
-  const res = await api.request('/sync', json({ id: ID, n: 'Ana', c: made.code.toLowerCase(), k: 1_765_400_000, a: encodeAnswers(answers) }))
-  assert.equal(res.status, 200)
-  return { db, api, made }
+  const made = await (await api.request('/classes', req({ name: 'Grade 1 Sampaguita', grade: 'Grade 1', seats: 3 }))).json()
+  const sync = (seat = 2, a = tenAnswers) => api.request('/sync', req({ id: ID, n: 'Ana', c: made.code.toLowerCase(), s: seat, a }))
+  const consent = (seat: number, on: boolean) => api.request(`/classes/${made.code}/seats/${seat}`, req({ consent: on }, 'PATCH', made.teacherKey))
+  const grid = async () => (await (await api.request(`/classes/${made.code}`, { headers: { 'x-teacher-key': made.teacherKey } })).json())
+  return { db, api, made, sync, consent, grid }
 }
 
 test('compact answer format round-trips and is small', () => {
@@ -29,38 +32,57 @@ test('compact answer format round-trips and is small', () => {
   assert.equal(decodeAnswers('<script>'), null)
 })
 
-test('class flow: teacher sees mastery from nicknames only', async () => {
-  const { api, made } = await classWithAna()
-  assert.equal((await api.request(`/classes/${made.code}`, { headers: { 'x-teacher-key': 'wrong' } })).status, 404)
-  const grid = await (await api.request(`/classes/${made.code}`, { headers: { 'x-teacher-key': made.teacherKey } })).json()
-  assert.deepEqual(grid.learners, [{ nickname: 'Ana', mastery: { add10: 90 } }])
-})
-
-test('no class or no consent means nothing is stored', async () => {
-  const { api, made } = await classWithAna()
-  assert.equal((await api.request('/sync', json({ id: ID, n: 'Ana', a: '' }))).status, 400)
-  assert.equal((await api.request('/sync', json({ id: ID, n: 'Ana', c: made.code, a: '' }))).status, 400)
-  assert.equal((await api.request('/sync', json({ n: 'Ana', c: made.code, k: 1 }))).status, 400)
-})
-
-test('parent can see and delete a child\'s data; teacher can delete a class', async () => {
-  const { api, made } = await classWithAna()
-  const seen = await (await api.request(`/learners/${ID}`)).json()
-  assert.equal(seen.answers.length, 10)
-  assert.equal(seen.learner.nickname, 'Ana')
-  assert.deepEqual(await (await api.request(`/learners/${ID}`, { method: 'DELETE' })).json(), { deleted: true })
+test('nothing is stored for a seat until the teacher has the signed form', async () => {
+  const { sync, consent, grid, api, made } = await setup()
+  const before = await sync()
+  assert.equal(before.status, 403)
+  assert.equal((await before.json()).pending, true)
   assert.equal((await api.request(`/learners/${ID}`)).status, 404)
+  assert.equal((await (await api.request(`/classes/${made.code}/exists?seat=2`)).json()).seat.consent, false)
 
-  const again = await classWithAna()
-  const del = await again.api.request(`/classes/${again.made.code}`, { method: 'DELETE', headers: { 'x-teacher-key': again.made.teacherKey } })
-  assert.equal(del.status, 200)
-  assert.equal((await again.api.request(`/learners/${ID}`)).status, 404)
-  assert.equal((await again.api.request(`/classes/${again.made.code}/exists`)).status, 404)
-  void made
+  assert.equal((await consent(2, true)).status, 200)
+  assert.equal((await sync()).status, 200)
+  const g = await grid()
+  assert.equal(g.seats.length, 3)
+  assert.equal(g.seats[1].nickname, 'Ana')
+  assert.deepEqual(g.seats[1].mastery, { add10: 90 })
+  assert.ok(g.seats[1].consentAt)
+  assert.equal(g.seats[0].nickname, null)
+})
+
+test('withdrawing consent deletes the seat\'s data', async () => {
+  const { sync, consent, grid, api } = await setup()
+  await consent(2, true); await sync()
+  await consent(2, false)
+  assert.equal((await api.request(`/learners/${ID}`)).status, 404)
+  assert.deepEqual((await grid()).seats[1].mastery, {})
+  assert.equal((await sync()).status, 403)
+})
+
+test('unknown class, seat, or wrong teacher key is refused', async () => {
+  const { api, made, sync } = await setup()
+  assert.equal((await sync(9)).status, 400)
+  assert.equal((await api.request('/sync', req({ id: ID, n: 'Ana', s: 1, a: '' }))).status, 400)
+  assert.equal((await api.request(`/classes/${made.code}/seats/1`, req({ consent: true }, 'PATCH', 'wrong'))).status, 404)
+  assert.equal((await api.request(`/classes/${made.code}`, { headers: { 'x-teacher-key': 'wrong' } })).status, 404)
+})
+
+test('teacher can add seats, delete a class; parent can see and delete data', async () => {
+  const { api, made, sync, consent, grid } = await setup()
+  assert.deepEqual(await (await api.request(`/classes/${made.code}/seats`, req({ count: 2 }, 'POST', made.teacherKey))).json(), { added: 2 })
+  assert.equal((await grid()).seats.at(-1).seat, 5)
+  await consent(2, true); await sync()
+  assert.equal((await (await api.request(`/learners/${ID}`)).json()).answers.length, 10)
+  assert.deepEqual(await (await api.request(`/learners/${ID}`, { method: 'DELETE' })).json(), { deleted: true })
+  await sync()
+  assert.equal((await api.request(`/classes/${made.code}`, { method: 'DELETE', headers: { 'x-teacher-key': made.teacherKey } })).status, 200)
+  assert.equal((await api.request(`/learners/${ID}`)).status, 404)
+  assert.equal((await api.request(`/classes/${made.code}/exists`)).status, 404)
 })
 
 test('inactive data is deleted after the retention period', async () => {
-  const { db, api } = await classWithAna()
+  const { db, api, sync, consent } = await setup()
+  await consent(2, true); await sync()
   cleanup(db, Date.now() + RETENTION_MS - 60_000)
   assert.equal((await api.request(`/learners/${ID}`)).status, 200)
   cleanup(db, Date.now() + RETENTION_MS + 60_000)
