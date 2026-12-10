@@ -10,6 +10,7 @@ h2,.h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
 h3{font-size:21px;margin-bottom:4px}
 p{margin:0 0 12px;max-width:66ch}
 a{color:inherit}
+.nw{white-space:nowrap}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}

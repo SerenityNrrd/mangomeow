@@ -26,7 +26,7 @@ export function Home() {
     <>
       <section class="band hero">
         <div class="wrap">
-          <h1>Free lessons from Pre-K to Grade 12, made for Filipino homes</h1>
+          <h1>Free lessons from <span class="nw">Pre-K</span> to <span class="nw">Grade 12</span>, made for Filipino homes</h1>
           <p>Short lessons in English and Filipino, practice that waits until your child truly gets it, and a clear road all the way to the college entrance test. No ads, no fees, and light on mobile data.</p>
           <div class="cta">
             <Link href="/learn" class="btn">Start learning</Link>
