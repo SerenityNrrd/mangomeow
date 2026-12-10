@@ -69,7 +69,7 @@ export function Home() {
 
       <section class="band data"><div class="wrap split">
         <div>
-          <h2>Built for 2G to LTE, not just fast Wi-Fi</h2>
+          <h2>Built for any signal, from weak LTE to 5G</h2>
           <p>Text and drawings load first. Voices come from the phone itself, so there are no audio files to download. After the first visit the app opens from the phone's memory.</p>
           {used > 0 && <p><b>This page used {formatBytes(used)} of data to load.</b></p>}
           <p class="note">Lesson sizes are design targets, not measurements yet.</p>

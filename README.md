@@ -1,6 +1,6 @@
 # MangoMeow
 
-Free home learning for Filipino children, Pre-K to Grade 12. This first release covers the Grades 1 to 3 pilot: math with Singapore-style bar models and phonics-first reading. It is built to stay light on 2G to LTE data and to keep working offline.
+Free home learning for Filipino children, Pre-K to Grade 12. This first release covers the Grades 1 to 3 pilot: math with Singapore-style bar models and phonics-first reading. It is built to stay light on data over weak LTE as well as 5G and to keep working offline.
 
 ## What is in it
 
