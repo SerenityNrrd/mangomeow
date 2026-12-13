@@ -44,11 +44,11 @@ export function App() {
     return () => removeEventListener('popstate', on)
   }, [])
   const View = ROUTES[path] ?? Home
-  const nav: [string, string][] = [['/', 'Home'], ['/learn', 'Learn'], ['/teacher', 'Teachers']]
+  const nav: [string, string][] = [['/', 'Home'], ['/learn', 'Learn'], ['/curriculum', 'Curriculum'], ['/teacher', 'Teachers']]
   return (
     <>
-      <header class="top noprint">
-        <Link href="/" class="brand"><Cat size={38} />MangoMeow</Link>
+      <header class={'top noprint' + (path === '/learn' ? ' kid' : '')}>
+        <Link href="/" class="brand"><Cat size={36} />MangoMeow</Link>
         <nav class="tabs" aria-label="Main">
           {nav.map(([href, label]) => (
             <a key={href} href={href} aria-current={path === href || (href === '/teacher' && path.startsWith('/forms')) ? 'page' : undefined} onClick={e => { e.preventDefault(); go(href) }}>{label}</a>

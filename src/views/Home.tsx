@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks'
 import { Cat, Mango } from '../Art'
 import { Link } from '../app'
+import { Bar } from '../lessons/BarLesson'
 import { bytesThisVisit, formatBytes } from '../lib/store'
 
 const ROAD = [
@@ -19,6 +20,33 @@ const DATA = [
   { t: 'Animated lesson, 5 min', v: 'about 1.5 MB', w: 100 },
 ]
 
+const TRUST = ['Follows the DepEd MATATAG curriculum', 'No ads, no fees', 'Works with no signal', 'No account needed']
+
+/** A still picture of the product, built from the real lesson parts: what a child sees, and what a teacher sees. */
+function Preview() {
+  return (
+    <div class="preview" aria-hidden="true">
+      <div class="pv-phone">
+        <div class="pv-top"><b>Adding by joining</b></div>
+        <div class="prog"><i style={{ width: '40%' }} /></div>
+        <div class="pv-stage">
+          <div class="mangos">{Array.from({ length: 8 }, (_, i) => <span key={i} style={i === 5 ? { marginLeft: 12 } : undefined}><Mango size={26} /></span>)}</div>
+          <Bar a={5} b={3} add whole="?" />
+          <div class="eq">5 + 3 = ?</div>
+          <div class="ans"><div>7</div><div class="ok">8</div><div>9</div></div>
+        </div>
+      </div>
+      <div class="pv-card pv-offline"><b>Week 1 saved</b><span>Works with no signal</span></div>
+      <div class="pv-card pv-teacher">
+        <small>Teacher view</small>
+        <div><span>Ana</span><span class="mc m">100</span><span class="mc m">90</span><span class="mc p">80</span></div>
+        <div><span>Biboy</span><span class="mc m">90</span><span class="mc p">80</span><span class="mc w">40</span></div>
+        <div><span>Carlo</span><span class="mc p">80</span><span class="mc w">70</span><span class="mc">–</span></div>
+      </div>
+    </div>
+  )
+}
+
 export function Home() {
   const [used, setUsed] = useState(0)
   useEffect(() => { const t = setTimeout(() => setUsed(bytesThisVisit()), 800); return () => clearTimeout(t) }, [])
@@ -26,43 +54,59 @@ export function Home() {
     <>
       <section class="band hero">
         <div class="wrap">
-          <h1>Free lessons from <span class="nw">Pre-K</span> to <span class="nw">Grade 12</span>,<br /> made for <span class="nw">Filipino homes</span></h1>
-          <p>Short lessons in English and Filipino, practice that waits until your child truly gets it, and a clear road all the way to the college entrance test. No ads, no fees, and light on mobile data.</p>
-          <div class="cta">
-            <Link href="/learn" class="btn">Start learning</Link>
-            <Link href="/teacher" class="btn alt">I'm a teacher</Link>
+          <div>
+            <p class="eyebrow">Free home learning · Pre-K to Grade 12</p>
+            <h1>Lessons your child <em>truly masters</em>, made for <span class="nw">Filipino homes</span></h1>
+            <p class="lead">Short lessons in English and Filipino that follow what school teaches. Your child moves on only when a skill is solid, all the way to the college entrance test.</p>
+            <div class="cta">
+              <Link href="/learn" class="btn">Start learning</Link>
+              <Link href="/teacher" class="btn alt">I'm a teacher</Link>
+            </div>
+            <ul class="trust">{TRUST.map(t => <li key={t}>{t}</li>)}</ul>
           </div>
-          <ol class="road" aria-label="Levels from Pre-K to college entrance">
-            {ROAD.map(r => (
-              <li key={r.t} class={r.pilot ? 'pilot' : r.goal ? 'goal' : ''}>
-                {r.pilot && <span class="cat"><Cat size={64} /></span>}
-                <span class="stop" />
-                <div><b>{r.t}</b><small>{r.s}</small>{r.pilot && <span class="tag">Open now</span>}</div>
-              </li>
-            ))}
-          </ol>
-          <p class="roadmore"><Link href="/curriculum">See the full curriculum map, stage by stage</Link></p>
+          <Preview />
         </div>
       </section>
 
+      <section class="band roadband"><div class="wrap">
+        <p class="eyebrow">The road</p>
+        <h2>One clear road, from first sounds to the college test</h2>
+        <p class="lead">Every stage follows the DepEd curriculum, so a child learning at home stays in step with school.</p>
+        <ol class="road" aria-label="Levels from Pre-K to college entrance">
+          {ROAD.map(r => (
+            <li key={r.t} class={r.pilot ? 'pilot' : r.goal ? 'goal' : ''}>
+              {r.pilot && <span class="cat"><Cat size={44} /></span>}
+              <span class="stop" />
+              <div><b>{r.t}</b><small>{r.s}</small>{r.pilot && <span class="tag">Open now</span>}</div>
+            </li>
+          ))}
+        </ol>
+        <p class="roadmore"><Link href="/curriculum">See the full curriculum map →</Link></p>
+      </div></section>
+
       <section class="band"><div class="wrap">
+        <p class="eyebrow">How it teaches</p>
         <h2>Every lesson follows the same four steps</h2>
-        <p>Math uses the concrete, pictorial, abstract method behind Singapore Math. Reading starts with sounds and blending before whole words.</p>
+        <p class="lead">Math uses the concrete, pictorial, abstract method behind Singapore Math. Reading starts with sounds and blending before whole words.</p>
         <div class="grid4">
           <div class="card">
-            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="10" width="48" height="34" rx="6" fill="var(--ube)" /><path d="M23 19v16l13-8z" fill="#fff" /><rect x="18" y="47" width="20" height="4" rx="2" fill="var(--ube)" /></svg>
+            <div class="ic"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="11" width="44" height="30" rx="6" fill="var(--amber)" /><path d="M24 19v14l11-7z" fill="#fff6e0" /><rect x="19" y="45" width="18" height="4" rx="2" fill="var(--amber)" /></svg></div>
+            <span class="step">Step 1</span>
             <h3>Watch</h3><p>A 3 to 5 minute story with the MangoMeow characters introduces one skill.</p>
           </div>
           <div class="card">
-            <div class="ic"><Mango size={30} /><Mango size={30} /></div>
+            <div class="ic"><Mango size={26} /><Mango size={26} /></div>
+            <span class="step">Step 2</span>
             <h3>Try it with things</h3><p>Tap and move mangoes, coins or letter tiles before any numbers appear.</p>
           </div>
           <div class="card">
-            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="20" width="30" height="16" fill="#ffc229" stroke="var(--ink)" stroke-width="2.5" /><rect x="34" y="20" width="18" height="16" fill="#43b773" stroke="var(--ink)" stroke-width="2.5" /><path d="M4 12h48" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="4 3" /></svg>
+            <div class="ic"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="22" width="29" height="16" rx="3" fill="#ffc233" stroke="#5a3a14" stroke-width="2.5" /><rect x="34" y="22" width="17" height="16" rx="3" fill="#6dc08b" stroke="#5a3a14" stroke-width="2.5" /><path d="M5 14h46" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="4 3" /></svg></div>
+            <span class="step">Step 3</span>
             <h3>Draw it</h3><p>Bar models and sound boxes turn the idea into a picture kids can reuse.</p>
           </div>
           <div class="card">
-            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="var(--leaf)" /><path d="M17 29l8 8 15-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div class="ic"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="21" fill="var(--leaf)" /><path d="M18 29l7 7 14-15" stroke="#fff6e0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            <span class="step">Step 4</span>
             <h3>Show mastery</h3><p>A 10-question unit test: 8 right unlocks the next skill, 9 marks it mastered. Passed skills come back for review after 1, 7 and 30 days.</p>
           </div>
         </div>
@@ -70,6 +114,7 @@ export function Home() {
 
       <section class="band data"><div class="wrap split">
         <div>
+          <p class="eyebrow">Light on data</p>
           <h2>Built for any signal, from weak LTE to 5G</h2>
           <p>Once a week, download the week's lessons wherever there is Wi-Fi: school, a library, a neighbour's. Then the whole week works with no mobile data at all. Answers wait on the phone and go to the teacher in one tiny batch, under 1 KB a week.</p>
           {used > 0 && <p><b>This page used {formatBytes(used)} of data to load.</b></p>}
@@ -83,11 +128,12 @@ export function Home() {
       </div></section>
 
       <section class="band"><div class="wrap">
+        <p class="eyebrow">Who it is for</p>
         <h2>For kids, parents and teachers</h2>
         <div class="grid3">
-          <div class="card"><h3>Kids</h3><p>Pick a nickname and follow your own road. Stars and streaks, no leaderboards that shame anyone.</p></div>
-          <div class="card"><h3>Parents</h3><p>No account, no email, no photos, no ads: only a nickname. Without a class code, nothing leaves the phone. See or delete your child's data any time.</p></div>
-          <div class="card"><h3>Teachers</h3><p>Make a class, share the join code, and see who has passed each skill and who needs help, without grading anything.</p></div>
+          <div class="card"><h3>Kids</h3><p>Pick a nickname and follow your own road. Stars and streaks, no leaderboards that shame anyone. Warm colors and short eye-rest breaks keep long sessions gentle.</p><Link href="/learn" class="more">Start learning →</Link></div>
+          <div class="card"><h3>Parents</h3><p>No account, no email, no photos, no ads: only a nickname. Without a class code, nothing leaves the phone. See or delete your child's data any time.</p><Link href="/curriculum" class="more">See what your child learns →</Link></div>
+          <div class="card"><h3>Teachers</h3><p>Make a class, share the join code, and see who has passed each skill and who needs help, without grading anything. Printable worksheets for every unit.</p><Link href="/teacher" class="more">Open the teacher page →</Link></div>
         </div>
       </div></section>
 

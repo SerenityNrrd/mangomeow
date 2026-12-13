@@ -1,5 +1,4 @@
 import { render } from 'preact'
-import '@fontsource/baloo-2/latin-800.css'
 import './styles.css'
 import { App } from './app'
 import { sync } from './lib/store'

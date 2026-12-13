@@ -63,8 +63,8 @@ export function Frames({ first: [y, g], second, onTap }: { first: [number, numbe
   const frame = (cells: string[], tap: boolean) => (
     <div class="tenf">
       {Array.from({ length: 10 }, (_, i) => cells[i]
-        ? tap && cells[i] === 'g' ? <button key={i} class="dot g" aria-label="Move this counter" onClick={onTap} /> : <span key={i} class={'dot ' + cells[i]} />
-        : <span key={i} class="dot" />)}
+        ? tap && cells[i] === 'g' ? <button key={i} class="ctr g" aria-label="Move this counter" onClick={onTap} /> : <span key={i} class={'ctr ' + cells[i]} />
+        : <span key={i} class="ctr" />)}
     </div>
   )
   return (

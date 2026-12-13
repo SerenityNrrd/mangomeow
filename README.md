@@ -18,7 +18,7 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 
 **Unit loop** (`src/lessons/Unit.tsx`, from the curriculum map's mastery model): quick check (5 questions; all right skips to the test), learn (concrete then pictorial), practice (hints, not scored), unit test (10 new questions). Below 80% shows the missed questions and reteaches with one of them. Only check, test and review answers are recorded, so the last 10 answers are the latest unit test. Passed units stay open and come back in mixed review after about 1, 7 and 30 days (`src/lib/review.ts`, kept on the phone). A new skill only needs an engine in `src/lessons/engines.ts`: question maker, question view, hint, plain-text form for worksheets, and a learn step.
 
-**Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. Words, syllables, letter sounds and numbers are read by recorded neural voices (Philippine English and Filipino) that come inside the packs, so they play offline. The phone's own voice is only a fallback for anything without a clip. The first visit is about 75 KB.
+**Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. Words, syllables, letter sounds and numbers are read by recorded neural voices (Philippine English and Filipino) that come inside the packs, so they play offline. The phone's own voice is only a fallback for anything without a clip. The first visit is about 80 KB (the server sends text gzipped).
 
 **Teacher sync:** only children who joined a class, with a parent, guardian or teacher's consent, send anything. Answers queue on the phone and go in one batch in a compact format of about 4 bytes per answer (`src/lib/wire.ts`), well under 1 KB a week.
 
@@ -31,6 +31,15 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 - Front end: Preact + TypeScript, built with Vite.
 - Server: Hono on Node 22, which serves the built site and a small API.
 - Database: SQLite through Node's built-in `node:sqlite`, one file at `DATABASE_PATH`. Answers are stored as one row per sync batch.
+
+## Design
+
+The look has to earn a parent's and a teacher's trust and still feel friendly to a six-year-old: a calm, warm "paper" shell with the play kept inside the lessons. The rules are at the top of `src/styles.css`.
+
+- **Type:** Lexend (made for reading fluency) for headings and lesson content; body text uses the phone's own font to save data.
+- **Low blue light:** cream paper instead of white, warm brown ink instead of black, accents from mango, leaf green and clay, a warm dark mode, and no blue or purple surfaces. Keep the blue channel of any large area low.
+- **Eye rest:** after 20 minutes of lessons the kid app pauses between lessons for 20 seconds and asks the child to look far away (the 20-20-20 rule, `RestEyes` in `src/views/Learn.tsx`). Breaks do more for tired eyes than colors do.
+- **On phones** the kid app keeps only the logo in the header, so lessons get the whole screen.
 
 ## Voices
 

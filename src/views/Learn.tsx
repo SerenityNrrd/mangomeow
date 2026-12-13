@@ -9,20 +9,30 @@ import { Review, Unit } from '../lessons/Unit'
 import { dueReviews, everPassed } from '../lib/review'
 import { connectionType, daysAgo, downloadPacks, isSaved, lessonContent, listPacks, savedPacks, WEEK_MS, weekPacks, type PackInfo } from '../lib/packs'
 
+// Eye rest: after 20 minutes of lessons, pause for 20 seconds and look far away (the 20-20-20 rule).
+const REST_EVERY_MS = 20 * 60 * 1000
+const REST_SECONDS = 20
+let restedAt = Date.now()
+
 export function Learn() {
   const [learner, setLearner] = useState<Learner | null>(getLearner())
   // A skill id, or 'review' for the mixed spaced review.
   const [lesson, setLesson] = useState<string | null>(null)
   const [showData, setShowData] = useState(false)
+  const [rest, setRest] = useState(false)
   const [, bump] = useState(0)
   useEffect(() => { void sync().then(() => bump(n => n + 1)) }, [lesson])
+  useEffect(() => { restedAt = Date.now() }, [])
+  // Only between lessons, never in the middle of a question.
+  const closeLesson = () => { setLesson(null); if (Date.now() - restedAt > REST_EVERY_MS) setRest(true) }
 
   return (
     <section class="band learn"><div class="wrap">
       <div class="phone">
-        {!learner ? <Setup onDone={setLearner} />
-          : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={() => setLesson(null)} /></div>
-          : lesson ? <LessonScreen id={lesson} onExit={() => setLesson(null)} />
+        {!learner ? <Setup onDone={l => { restedAt = Date.now(); setLearner(l) }} />
+          : rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
+          : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={closeLesson} /></div>
+          : lesson ? <LessonScreen id={lesson} onExit={closeLesson} />
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
           : <Road learner={getLearner() ?? learner} onOpen={setLesson} onData={() => setShowData(true)} />}
       </div>
@@ -170,6 +180,22 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
         ? <button class="btn danger next" onClick={async () => { if (await deleteMyData()) onDeleted(); else setErr('Could not reach the server to delete shared data. Try again when online.') }}>Yes, delete everything</button>
         : <button class="btn alt next" onClick={() => setSure(true)}>Delete all of {learner.nickname}'s data</button>}
     </div></div>
+  )
+}
+
+/** A 20-second pause for the eyes. The child can skip it, but the button is quiet until the count ends. */
+function RestEyes({ onDone }: { onDone: () => void }) {
+  const [left, setLeft] = useState(REST_SECONDS)
+  useEffect(() => { if (left <= 0) return; const t = setTimeout(() => setLeft(left - 1), 1000); return () => clearTimeout(t) }, [left])
+  return (
+    <div class="scr"><div class="les"><div class="stage done rest">
+      <Cat size={96} />
+      <h3>{left > 0 ? 'Time to rest your eyes' : 'All rested!'}</h3>
+      <p>Look at something far away, like a tree or the sky. Tumingin sa malayo.</p>
+      <div class="eq" aria-live="off">{left > 0 ? left : '✓'}</div>
+      <p class="note">You have been learning for 20 minutes. Blink, stretch, drink some water.</p>
+      <button class={'btn next' + (left > 0 ? ' alt' : '')} onClick={onDone}>{left > 0 ? 'Skip' : 'Back to my road'}</button>
+    </div></div></div>
   )
 }
 

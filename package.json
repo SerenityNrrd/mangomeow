@@ -18,7 +18,7 @@
     "test": "npm run build:server && node --test dist-server/server/*.test.js"
   },
   "dependencies": {
-    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource-variable/lexend": "^5.3.1",
     "@hono/node-server": "^1.19.19",
     "hono": "^4.13.24",
     "nodemailer": "^6.10.1",

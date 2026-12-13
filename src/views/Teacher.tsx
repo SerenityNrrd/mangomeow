@@ -78,7 +78,12 @@ export function Teacher() {
       {err && <p class="err" role="alert">{err}</p>}
       {seats && (
         <>
-          <p><b>{signed} of {seats.length} signed forms received.</b> When a form comes back signed, tap "Mark received" for that seat. To withdraw consent, tap it again: that seat's data is deleted at once.</p>
+          <div class="stats">
+            <div class="stat"><small>Signed forms</small><b>{signed}</b> <span>of {seats.length} received</span></div>
+            <div class="stat"><small>Learners joined</small><b>{seats.filter(s => s.nickname).length}</b> <span>of {seats.length} seats</span></div>
+            <div class="stat"><small>Need help this week</small><b>{seats.filter(s => SKILLS.some(k => level(s.mastery[k.id]) === 'learning')).length}</b> <span>below 80% on a skill</span></div>
+          </div>
+          <p>When a form comes back signed, tap "Mark received" for that seat. To withdraw consent, tap it again: that seat's data is deleted at once.</p>
           <Grid seats={seats} onConsent={setConsent} />
           <div class="row-actions">
             <button class="btn alt" onClick={async () => { await api('/seats', { method: 'POST', body: JSON.stringify({ count: 5 }) }); await load() }}>Add 5 seats</button>
@@ -164,7 +169,7 @@ function Grid({ seats, onConsent }: { seats: Seat[]; onConsent?: (seat: number, 
                 <td>{r.nickname ?? <span class="c n">not joined</span>}</td>
                 {SKILLS.map(s => {
                   const p = r.mastery[s.id]; const lv = level(p)
-                  return <td key={s.id} class={'c ' + (lv === 'mastered' ? 'm' : lv === 'passed' ? 'p' : lv === 'learning' ? 'w' : 'n')}>{p ? p + '%' : '–'}</td>
+                  return <td key={s.id} class={'c ' + (lv === 'mastered' ? 'm' : lv === 'passed' ? 'p' : lv === 'learning' ? 'w' : 'n')}><span>{p ? p + '%' : '–'}</span></td>
                 })}
               </tr>
             ))}

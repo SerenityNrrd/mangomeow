@@ -1,6 +1,6 @@
 # Lesson packs
 
-The app is a small base program (about 75 KB) that already works offline. All lesson content comes in packs, like expansion packs: each grade is a set of weekly packs, and a family downloads one week at a time on Wi-Fi. A child only ever holds the weeks they are on.
+The app is a small base program (about 80 KB) that already works offline. All lesson content comes in packs, like expansion packs: each grade is a set of weekly packs, and a family downloads one week at a time on Wi-Fi. A child only ever holds the weeks they are on.
 
 ## Pack file
 

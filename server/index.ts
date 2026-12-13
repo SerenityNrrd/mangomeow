@@ -1,4 +1,5 @@
 import { Hono } from 'hono'
+import { compress } from 'hono/compress'
 import { secureHeaders } from 'hono/secure-headers'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
@@ -15,6 +16,10 @@ const app = new Hono()
 // Delete data past its retention period now and once a day.
 cleanup(db)
 setInterval(() => cleanup(db), 24 * 3600 * 1000).unref()
+
+// Text (pages, scripts, styles, packs, API answers) is sent gzipped: about a third of the size on mobile data.
+// Audio and fonts are already compressed and pass through as they are.
+app.use('*', compress())
 
 // No third-party scripts, fonts, trackers or frames: the browser is told to load only from this site.
 // (No request logging here either: the server keeps no IP addresses.)
