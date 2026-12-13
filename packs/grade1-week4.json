@@ -1,0 +1,43 @@
+{
+  "id": "grade1-week4",
+  "title": "Grade 1, week 4",
+  "grade": "1",
+  "week": 4,
+  "skills": [
+    "add20"
+  ],
+  "lessons": {
+    "add20": {
+      "story": {
+        "en": "Ana has 8 mangoes. Kuya gives her 5 more.",
+        "fil": "Ilan lahat? Buuin muna ang 10.",
+        "a": 8,
+        "b": 5
+      }
+    }
+  },
+  "assets": [
+    "/packs/media/en/0.mp3",
+    "/packs/media/en/1.mp3",
+    "/packs/media/en/10.mp3",
+    "/packs/media/en/11.mp3",
+    "/packs/media/en/12.mp3",
+    "/packs/media/en/13.mp3",
+    "/packs/media/en/14.mp3",
+    "/packs/media/en/15.mp3",
+    "/packs/media/en/16.mp3",
+    "/packs/media/en/17.mp3",
+    "/packs/media/en/18.mp3",
+    "/packs/media/en/19.mp3",
+    "/packs/media/en/2.mp3",
+    "/packs/media/en/20.mp3",
+    "/packs/media/en/3.mp3",
+    "/packs/media/en/4.mp3",
+    "/packs/media/en/5.mp3",
+    "/packs/media/en/6.mp3",
+    "/packs/media/en/7.mp3",
+    "/packs/media/en/8.mp3",
+    "/packs/media/en/9.mp3",
+    "/packs/media/en/and.mp3"
+  ]
+}

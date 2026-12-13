@@ -17,6 +17,8 @@ export interface Engine {
   hint(item: Item): string
   /** The question as plain text, for the missed-items list and printed worksheets. */
   text(item: Item): string
+  /** Worksheet instruction (English, then Filipino), and whether each line gets a blank to write in. */
+  sheet: { how: string; blank: boolean }
   /** Concrete and pictorial teaching. `focus` is a missed question to reteach with. */
   Learn(p: { skill: Skill; content: any; focus?: Item; onDone: () => void }): JSX.Element
 }

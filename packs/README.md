@@ -8,9 +8,9 @@ The app is a small base program (about 75 KB) that already works offline. All le
 - The server lists every pack at `GET /api/packs` with its total size, so the app shows "about 40 KB" before downloading.
 - Skills point at their pack in `src/lib/skills.ts` (`pack: 'grade1-week1'`).
 
-## Shared media library (planned)
+## Shared media library
 
-Record each sound once and reuse it everywhere. Media goes in `/media/<kind>/<id>.<ext>`, for example `/media/sounds/a-short.opus` or `/media/words/fil/aso.opus`. Packs list the files they need in `assets`. Files are named by content, so a sound shared by many packs is downloaded once and served from the phone's cache after that.
+Each word or sound is recorded once and reused everywhere. Voice clips are in `media/<lang>/<word>.mp3` (served at `/packs/media/...`), named by the text they say (`src/lib/voice.ts`, `clipUrl`), and made by `npm run voices`, which also fills in each pack's `assets`. A clip shared by many packs, such as the numbers, is downloaded once and served from the phone's cache after that.
 
 ## Size budget
 
@@ -18,7 +18,7 @@ Record each sound once and reuse it everywhere. Media goes in `/media/<kind>/<id
 
 | Kind | Format | Target |
 | --- | --- | --- |
-| Speech (letter sounds, words, instructions) | Opus, mono, 16 to 24 kbps | about 2 to 3 KB per second |
+| Speech (letter sounds, words, instructions) | MP3, mono, 22 kHz, 32 kbps, silence trimmed | about 2 KB per word |
 | Music and effects | Opus, mono, 32 kbps, short loops | under 30 KB each |
 | Pictures and characters | SVG, or WebP at 60 to 70% quality | under 20 KB each |
 | In-app animation | Lottie or Rive vector, reusing the characters | under 200 KB per lesson |

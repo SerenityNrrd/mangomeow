@@ -1,16 +1,10 @@
 // Phonics: hear each sound, blend, then pick the word that matches the sounds.
 import { useEffect, useState } from 'preact/hooks'
 import { speak } from '../lib/speak'
+import { SOUND } from '../lib/voice'
 import type { Skill } from '../lib/skills'
 import { shuffle, type Engine, type Item } from './parts'
 
-// How each letter is shown (sound slashes) and roughly spoken by the phone's voice.
-const SOUND: Record<string, [string, string]> = {
-  a: ['/a/', 'aah'], i: ['/i/', 'ih'], b: ['/b/', 'buh'], c: ['/k/', 'kuh'], d: ['/d/', 'duh'], f: ['/f/', 'fff'],
-  g: ['/g/', 'guh'], h: ['/h/', 'huh'], j: ['/j/', 'juh'], k: ['/k/', 'kuh'], l: ['/l/', 'lll'], m: ['/m/', 'mmm'],
-  n: ['/n/', 'nnn'], p: ['/p/', 'puh'], r: ['/r/', 'rrr'], s: ['/s/', 'sss'], t: ['/t/', 'tuh'], v: ['/v/', 'vvv'],
-  w: ['/w/', 'wuh'], z: ['/z/', 'zzz'],
-}
 export const sounds = (w: string) => [...w].map(ch => SOUND[ch]?.[0] ?? ch).join(' ')
 
 /** Two wrong choices, preferring words that differ by one letter so kids must listen to every sound. */
@@ -34,6 +28,7 @@ export const phonicsEngine: Engine = {
   Ask: PhonicsAsk,
   hint: () => 'Listen to every sound, first to last.',
   text: item => sounds(item.data.word),
+  sheet: { how: 'Say each sound, then write the word. Sabihin ang bawat tunog, saka isulat ang salita.', blank: true },
   Learn: PhonicsLearn,
 }
 

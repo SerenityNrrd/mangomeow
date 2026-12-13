@@ -10,9 +10,10 @@ interface Q { a: number; b: number; add: boolean }
 
 const isAdd = (s: Skill | string) => (typeof s === 'string' ? s : s.lesson) === 'bar-add'
 
-function options(answer: number): number[] {
+/** The answer and two near misses, in order. */
+export function options(answer: number, max = 10): number[] {
   const set = new Set([answer])
-  for (const d of shuffle([-2, -1, 1, 2])) if (set.size < 3 && answer + d >= 0 && answer + d <= 10) set.add(answer + d)
+  for (const d of shuffle([-2, -1, 1, 2])) if (set.size < 3 && answer + d >= 0 && answer + d <= max) set.add(answer + d)
   return [...set].sort((x, y) => x - y)
 }
 
@@ -42,6 +43,7 @@ export const mathEngine: Engine = {
     return add ? `Almost. Count on from ${a}: add ${b} more.` : `Almost. Start at ${a} and count back ${b}.`
   },
   text(item) { const { a, b, add } = item.data as Q; return `${a} ${sign(add)} ${b} =` },
+  sheet: { how: 'Solve. Sagutin.', blank: true },
   Learn: MathLearn,
 }
 

@@ -125,7 +125,7 @@ function Round({ engine: E, items, mode, label, onDone, onExit }: { engine: Engi
       if (graded) recordAnswer(it.skill, ok)
       setResults([...results, { item: it, ok }])
     }
-    setPicked([...picked, v]); speak(String(v))
+    setPicked([...picked, v]); speak(String(v), it.data?.lang)
   }
   const say = !picked.length ? ''
     : picked[0] === it.answer ? 'Tama!'
@@ -165,6 +165,7 @@ export function Review({ onExit }: { onExit: () => void }) {
       Ask: p => { const E = engineFor(skillById(p.item.skill)!)!; return <E.Ask {...p} /> },
       hint: it => engineFor(skillById(it.skill)!)!.hint(it),
       text: it => engineFor(skillById(it.skill)!)!.text(it),
+      sheet: { how: '', blank: false },
       Learn: () => <></>,
     }
     return <Round engine={Mixed} items={items} mode="review" label="Review" onExit={onExit} onDone={rs => {

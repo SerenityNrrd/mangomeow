@@ -1,0 +1,71 @@
+{
+  "id": "grade1-week3",
+  "title": "Grade 1, week 3",
+  "grade": "1",
+  "week": 3,
+  "skills": [
+    "bond10",
+    "sight1"
+  ],
+  "lessons": {
+    "bond10": {
+      "story": {
+        "en": "Lola has 7 mangoes. She puts them in two baskets.",
+        "fil": "Ilan sa bawat basket? How many in each basket?",
+        "whole": 7
+      }
+    },
+    "sight1": {
+      "lang": "en",
+      "words": [
+        "the",
+        "a",
+        "is",
+        "I",
+        "to",
+        "and",
+        "see",
+        "my",
+        "it",
+        "in",
+        "we",
+        "you"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/0.mp3",
+    "/packs/media/en/1.mp3",
+    "/packs/media/en/10.mp3",
+    "/packs/media/en/11.mp3",
+    "/packs/media/en/12.mp3",
+    "/packs/media/en/13.mp3",
+    "/packs/media/en/14.mp3",
+    "/packs/media/en/15.mp3",
+    "/packs/media/en/16.mp3",
+    "/packs/media/en/17.mp3",
+    "/packs/media/en/18.mp3",
+    "/packs/media/en/19.mp3",
+    "/packs/media/en/2.mp3",
+    "/packs/media/en/20.mp3",
+    "/packs/media/en/3.mp3",
+    "/packs/media/en/4.mp3",
+    "/packs/media/en/5.mp3",
+    "/packs/media/en/6.mp3",
+    "/packs/media/en/7.mp3",
+    "/packs/media/en/8.mp3",
+    "/packs/media/en/9.mp3",
+    "/packs/media/en/a.mp3",
+    "/packs/media/en/and.mp3",
+    "/packs/media/en/i.mp3",
+    "/packs/media/en/in.mp3",
+    "/packs/media/en/is.mp3",
+    "/packs/media/en/it.mp3",
+    "/packs/media/en/my.mp3",
+    "/packs/media/en/see.mp3",
+    "/packs/media/en/the.mp3",
+    "/packs/media/en/to.mp3",
+    "/packs/media/en/we.mp3",
+    "/packs/media/en/you.mp3"
+  ]
+}

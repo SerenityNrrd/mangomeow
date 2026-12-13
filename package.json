@@ -14,6 +14,7 @@
     "build:web": "tsc -p tsconfig.json --noEmit && vite build && node -e \"require('fs').cpSync('packs','dist/packs',{recursive:true})\"",
     "build:server": "tsc -p tsconfig.server.json",
     "start": "node dist-server/server/index.js",
+    "voices": "npm run build:server && node dist-server/scripts/voices.js",
     "test": "npm run build:server && node --test dist-server/server/*.test.js"
   },
   "dependencies": {

@@ -5,9 +5,18 @@
     "moduleResolution": "NodeNext",
     "strict": true,
     "skipLibCheck": true,
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "outDir": "dist-server",
     "rootDir": "."
   },
-  "include": ["server", "src/lib/mastery.ts", "src/lib/skills.ts", "src/lib/wire.ts"]
+  "include": [
+    "server",
+    "scripts",
+    "src/lib/mastery.ts",
+    "src/lib/skills.ts",
+    "src/lib/wire.ts",
+    "src/lib/voice.ts"
+  ]
 }

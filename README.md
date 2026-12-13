@@ -18,7 +18,7 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 
 **Unit loop** (`src/lessons/Unit.tsx`, from the curriculum map's mastery model): quick check (5 questions; all right skips to the test), learn (concrete then pictorial), practice (hints, not scored), unit test (10 new questions). Below 80% shows the missed questions and reteaches with one of them. Only check, test and review answers are recorded, so the last 10 answers are the latest unit test. Passed units stay open and come back in mixed review after about 1, 7 and 30 days (`src/lib/review.ts`, kept on the phone). A new skill only needs an engine in `src/lessons/engines.ts`: question maker, question view, hint, plain-text form for worksheets, and a learn step.
 
-**Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. The phone's own voice reads sounds and numbers, so there are no audio files yet. The first visit is about 75 KB.
+**Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. Words, syllables, letter sounds and numbers are read by recorded neural voices (Philippine English and Filipino) that come inside the packs, so they play offline. The phone's own voice is only a fallback for anything without a clip. The first visit is about 75 KB.
 
 **Teacher sync:** only children who joined a class, with a parent, guardian or teacher's consent, send anything. Answers queue on the phone and go in one batch in a compact format of about 4 bytes per answer (`src/lib/wire.ts`), well under 1 KB a week.
 
@@ -31,6 +31,18 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 - Front end: Preact + TypeScript, built with Vite.
 - Server: Hono on Node 22, which serves the built site and a small API.
 - Database: SQLite through Node's built-in `node:sqlite`, one file at `DATABASE_PATH`. Answers are stored as one row per sync batch.
+
+## Voices
+
+Every clip is made ahead of time with Microsoft Edge's text-to-speech voices `en-PH-RosaNeural` and `fil-PH-BlessicaNeural` (see `src/lib/voice.ts`), trimmed and saved as small MP3s (about 2 KB a word) in `packs/media/<lang>/`. After adding or changing words in a pack, run:
+
+```bash
+npm run voices
+```
+
+It needs [uv](https://docs.astral.sh/uv/) (for `uvx edge-tts`) and ffmpeg. It records only missing clips and writes each pack's `assets` list. MP3 rather than Opus because every phone, iPhones included, plays it.
+
+The free Edge voice service is not an official API for other apps. Before launch, switch `record()` in `scripts/voices.ts` to Azure AI Speech, which has the same voices under a proper licence (its free tier covers far more than we need). Clips are made once, so nothing else changes.
 
 ## Run it locally
 
@@ -86,7 +98,8 @@ To back up, copy `/data/mangomeow.db` from the volume.
 ## Next steps
 
 - Lessons for the "coming soon" skills, then Kinder and Pre-K.
-- Recorded Filipino and English audio to replace the phone's voice for letter sounds.
+- Listen to the letter-sound clips (`packs/media/en/sss.mp3` and friends): text-to-speech is weak at single sounds, so these may need a real person's recording.
+- Move voice recording to Azure AI Speech before launch (see Voices).
 - Shady's folklore characters in place of the placeholder mango cat (`src/Art.tsx`).
 - Placement test per subject and the grade-band gate test (see docs/CURRICULUM.md), parent summary page.
 - DepEd competency codes on each skill, once pulled from the MATATAG guides.

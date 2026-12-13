@@ -100,7 +100,7 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
         <div><h3>Hi, {learner.nickname}!</h3><p>Tara, mag-aral tayo.{learner.className ? ` ${learner.className}, seat ${learner.seat}` : ''}</p></div>
       </div>
       <div class="chips" role="tablist">
-        {([['math', 'Math'], ['read', 'Reading']] as const).map(([k, label]) => (
+        {([['math', 'Math'], ['fil', 'Filipino'], ['read', 'English']] as const).map(([k, label]) => (
           <button key={k} role="tab" aria-selected={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
         ))}
       </div>

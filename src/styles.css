@@ -144,6 +144,18 @@ label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
 .letters{display:flex;gap:8px;justify-content:center}
 .letters button{width:68px;height:76px;border-radius:14px;border:2px solid #22190a;background:#fff;color:#22190a;font:800 42px "Baloo 2",sans-serif;cursor:pointer}
 .letters button.h{background:var(--sun)}
+.letters.syl button{width:auto;min-width:68px;padding:0 12px}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.basket{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;min-height:110px;border:3px solid #a8731f;border-top:0;border-radius:0 0 24px 24px;background:color-mix(in srgb,#a8731f 15%,transparent);padding:6px}
+.basket .mg{min-width:40px;min-height:44px}
+.bond{width:180px;color:var(--ink)}
+.frames{display:grid;gap:8px}
+.tenf{display:grid;grid-template-columns:repeat(5,40px);grid-template-rows:repeat(2,40px);border:3px solid #22190a;background:#fff;gap:0}
+.tenf>*{border:1px solid #cdbd98;display:grid;place-items:center}
+.dot::after{content:"";width:26px;height:26px;border-radius:50%}
+.dot.y::after{background:#ffc229;border:2px solid #22190a}
+.dot.g::after{background:#43b773;border:2px solid #22190a}
+button.dot{background:#fff;padding:0;cursor:pointer;min-height:40px}
 .next{margin-top:auto;width:100%}
 .btns{display:grid;gap:8px}
 .phase{font-weight:700;font-size:13px;color:var(--soft);white-space:nowrap}
@@ -215,6 +227,7 @@ select{font:16px system-ui,sans-serif;padding:12px;border-radius:12px;border:2px
 .sigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 .agree{border:2px solid #111;padding:10px 12px;font-weight:700;margin-top:12px}
 .wsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;font:700 20px "Baloo 2",sans-serif;padding-left:1.6em}
+.wsgrid.one{grid-template-columns:minmax(0,1fr)}
 .wsgrid .blank{display:inline-block;width:4em;border-bottom:2px solid #111;margin-left:6px}
 .wsbar{max-width:420px;margin:8px 0}
 .wsbar .whole{border-color:#111}

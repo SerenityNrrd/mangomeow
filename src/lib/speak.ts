@@ -1,11 +1,46 @@
-/** Reads text aloud with the phone's own voice: no audio files to download. */
-export function speak(text: string) {
+// Says words aloud with recorded neural-voice clips (made by scripts/voices.ts, shipped in the weekly packs,
+// so they play offline). If a clip is missing, the phone's own voice says it instead.
+import { clipUrl, type Lang } from './voice'
+
+// One audio element for the whole app: once a tap has started it, phones (iPhones especially)
+// let it play again later without a tap, e.g. when a question reads itself out.
+let player: HTMLAudioElement | null = null
+let queue: string[] = []
+let queueLang: Lang = 'en'
+
+function robot(text: string, lang: Lang) {
   try {
     const u = new SpeechSynthesisUtterance(text)
     u.rate = 0.8
-    u.lang = 'en-US'
+    u.lang = lang === 'fil' ? 'fil-PH' : 'en-US'
     speechSynthesis.cancel()
     speechSynthesis.speak(u)
   } catch { /* no voice on this device: the text on screen still works */ }
 }
-export const canSpeak = () => typeof speechSynthesis !== 'undefined'
+
+function playNext() {
+  const text = queue.shift()
+  if (text === undefined || !player) return
+  const lang = queueLang
+  player.src = clipUrl(text, lang)
+  player.play().catch((e: unknown) => {
+    // Blocked until the child taps, or cut off by the next word: nothing to do. Missing clip: use the phone's voice for the rest.
+    if (e instanceof DOMException && (e.name === 'NotAllowedError' || e.name === 'AbortError')) return
+    robot([text, ...queue].join(' '), lang); queue = []
+  })
+}
+
+/** Says a word, or several in a row (["4", "and", "3"]). A new call cuts off whatever is playing. */
+export function speak(text: string | string[], lang: Lang = 'en') {
+  try { speechSynthesis.cancel() } catch { /* none */ }
+  if (typeof Audio === 'undefined') return robot(Array.isArray(text) ? text.join(' ') : text, lang)
+  if (!player) {
+    player = new Audio()
+    player.preload = 'auto'
+    player.addEventListener('ended', playNext)
+  }
+  player.pause()
+  queue = Array.isArray(text) ? [...text] : [text]
+  queueLang = lang
+  playNext()
+}
