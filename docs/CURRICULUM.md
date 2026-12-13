@@ -241,6 +241,7 @@ The curriculum is written so that every lesson works without video. That decisio
 - **Text and image first.** Each lesson has a light version (text, a few compressed images, audio under about 1 MB) and an optional video. Practice items are plain text and work offline.
 - **Download a unit at a time.** Learners download lessons when they have signal, then study offline. Results sync later, the same model Kolibri uses. (In the app these are the weekly Wi-Fi packs, see [packs/README.md](../packs/README.md).)
 - **Printable sheets.** Every unit gets a 2 to 4 page PDF worksheet with answer key, for learners and teachers with no device. (In the app: `/worksheet?unit=<skill id>`, printed or saved as PDF from the browser.)
+- **Teacher lesson plans.** Every unit gets a one-week plan in DepEd's ILAW format (Intentions, Learning experience, Assessment, Ways forward, across Day 1 to Day 5), so a teacher can adapt it and hand it in. (In the app: `/plan?unit=<skill id>`.)
 
 ### YouTube channel
 
@@ -259,6 +260,7 @@ Source: YouTube Help, set your channel or video's audience.
 - [ ] Review this map with Ant: which grades and subjects Mindanao learners need most, and what teachers need to track
 - [x] Pick the pilot slice: Grade 1 to 3 reading (Filipino and English) and math, since everything later builds on them
 - [x] Write the first unit in full (lessons, practice bank, unit test, worksheet) as the template for all others: the unit loop in `src/lessons/Unit.tsx` runs every playable skill
+- [x] Give teachers a weekly lesson plan per unit in the ILAW format (`/plan`); competency codes still to be added once pulled from the curriculum guides
 - [ ] Connect the Filipino-lore characters from Google Flow and assign a character per subject
 - [ ] Ask DepEd about prior approval for using its materials in monetized content
 

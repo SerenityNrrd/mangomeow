@@ -5,7 +5,7 @@
 // - API calls are never cached: answers wait in the app's own queue instead.
 const SHELL_CACHE = 'mangomeow-shell-v2'
 const PACK_CACHE = 'mangomeow-packs'
-const PAGES = ['/', '/learn', '/teacher', '/icon.svg', '/manifest.webmanifest']
+const PAGES = ['/', '/learn', '/teacher', '/icon.svg', '/favicon.svg', '/manifest.webmanifest']
 
 /** Saves the pages plus every script, stylesheet and font they use. */
 async function cacheShell() {

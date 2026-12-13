@@ -48,6 +48,7 @@ export function Teacher() {
     <section class="band"><div class="wrap">
       <h1 class="h2">See who has mastered each skill, without grading anything</h1>
       <p>Make a class and you get a class code and numbered seats. Write each student's real name next to their seat number on your own list: MangoMeow never stores names. Send home a consent form for each seat, and mark it received when it comes back signed. Nothing is shared for a child until then.</p>
+      <p>Just want the materials? Every unit has a <Link href="/plan">weekly lesson plan in the ILAW format</Link> and a <Link href="/worksheet">printable worksheet</Link>, no class needed.</p>
       <div class="forms">
         <NewClass onMade={c => { saveTeacherClass(c); setCls(c) }} />
         <OpenClass onOpen={c => { saveTeacherClass(c); setCls(c) }} />
@@ -71,6 +72,7 @@ export function Teacher() {
         <Link href="/forms/consent" class="btn">Print consent forms</Link>
         <Link href="/forms/school" class="btn alt">Print school agreement</Link>
         <Link href="/forms/cards" class="btn alt">Print sign-in cards</Link>
+        <Link href="/plan" class="btn alt">Lesson plans</Link>
         <Link href="/worksheet" class="btn alt">Print worksheets</Link>
         <Link href="/curriculum" class="btn alt">Curriculum map</Link>
         <button class="btn alt" onClick={load}>Refresh</button>

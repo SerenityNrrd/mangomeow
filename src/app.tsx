@@ -18,8 +18,9 @@ function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
   }
 }
 const Curriculum = later(() => import('./views/Curriculum'))
+const Plan = later(() => import('./views/Plan'))
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan }
 
 export function go(path: string) {
   history.pushState(null, '', path)
@@ -37,9 +38,11 @@ export function Link({ href, class: cls, children }: { href: string; class?: str
 }
 
 export function App() {
-  const [path, setPath] = useState(location.pathname)
+  // The page is chosen by the path; the query (?unit=add10) picks what a page shows, so a new query redraws it too.
+  const [url, setUrl] = useState(location.pathname + location.search)
+  const path = url.split('?')[0]
   useEffect(() => {
-    const on = () => setPath(location.pathname)
+    const on = () => setUrl(location.pathname + location.search)
     addEventListener('popstate', on)
     return () => removeEventListener('popstate', on)
   }, [])
@@ -55,7 +58,7 @@ export function App() {
           ))}
         </nav>
       </header>
-      <main><View /></main>
+      <main><View key={url} /></main>
     </>
   )
 }

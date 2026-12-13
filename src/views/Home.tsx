@@ -136,14 +136,14 @@ export function Home() {
         <div class="grid3">
           <div class="card"><h3>Kids</h3><p>Pick a nickname and follow your own road. Stars and streaks, no leaderboards that shame anyone. Warm colors and short eye-rest breaks keep long sessions gentle.</p><Link href="/learn" class="more">Start learning →</Link></div>
           <div class="card"><h3>Parents</h3><p>No account, no email, no photos, no ads: only a nickname. Without a class code, nothing leaves the phone. See or delete your child's data any time.</p><Link href="/curriculum" class="more">See what your child learns →</Link></div>
-          <div class="card"><h3>Teachers</h3><p>Make a class, share the join code, and see who has passed each skill and who needs help, without grading anything. Printable worksheets for every unit.</p><Link href="/teacher" class="more">Open the teacher page →</Link></div>
+          <div class="card"><h3>Teachers</h3><p>Make a class, share the join code, and see who has passed each skill and who needs help, without grading anything. A ready weekly lesson plan and printable worksheets for every unit.</p><Link href="/teacher" class="more">Open the teacher page →</Link></div>
         </div>
       </div></section>
 
       <footer class="band foot"><div class="wrap footrow">
         <div><b class="footname">MangoMeow</b><p>Free home learning for Filipino children. Not a replacement for school.</p></div>
         <Link href="/learn" class="btn sun">Start learning</Link>
-        <p class="footlinks"><Link href="/curriculum">Curriculum map</Link> · <Link href="/worksheet">Worksheets</Link> · <Link href="/privacy">Privacy policy</Link></p>
+        <p class="footlinks"><Link href="/curriculum">Curriculum map</Link> · <Link href="/plan">Lesson plans</Link> · <Link href="/worksheet">Worksheets</Link> · <Link href="/privacy">Privacy policy</Link></p>
       </div></footer>
     </>
   )

@@ -12,6 +12,7 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 | `/signin` | Sign in on a new phone: open the QR code on the sign-in card with the camera, or type the code. Lost card: parent email recovery. |
 | `/curriculum` | The Pre-K to Grade 12 curriculum map for parents and teachers (full version with sources: [docs/CURRICULUM.md](docs/CURRICULUM.md)). |
 | `/worksheet?unit=<skill>` | Printable worksheet for a unit with an answer key on page 2. New questions each time. |
+| `/plan?unit=<skill>` | One-week teacher lesson plan for a unit in DepEd's ILAW format (Intentions, Learning experience, Assessment, Ways forward, Day 1 to Day 5). Prints in landscape. The teacher types their own details into the shaded fields; those stay on the device. |
 | `/privacy` | Plain-language privacy policy (draft, needs legal review). |
 
 **Mastery rule** (`src/lib/mastery.ts`, shared by the app and the server): a skill's score is the share right among the last 10 answers. 80% passes and unlocks the next skill, 90% is mastered.
@@ -31,6 +32,15 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 - Front end: Preact + TypeScript, built with Vite.
 - Server: Hono on Node 22, which serves the built site and a small API.
 - Database: SQLite through Node's built-in `node:sqlite`, one file at `DATABASE_PATH`. Answers are stored as one row per sync batch.
+
+## Lesson plans
+
+Each unit has a ready weekly plan for teachers (`src/lib/plans.ts`, shown by `src/views/Plan.tsx`), laid out like DepEd's ILAW lesson plan form so a teacher can submit it as is. The five days follow the unit loop: real things, a drawing, the numbers or letters, the unit test, then reteach and stretch. Math units share one builder and reading units another, so a new unit only needs its own wording.
+
+- The plans are MangoMeow's own starting point, not an official DepEd document. Competencies are in our words; the teacher adds the code from the curriculum guide (the codes are still on the to-do list in `docs/CURRICULUM.md`).
+- The form has a "Declaration of AI use" row. It is pre-filled to say the plan was drafted with an AI assistant and reviewed by the teacher, and the teacher can edit it.
+- Learning Context and Reflections are left for the teacher, since they are about that teacher's own class.
+- The Filipino wording in the two Filipino plans needs a teacher's review, like the Filipino word lists.
 
 ## Design
 

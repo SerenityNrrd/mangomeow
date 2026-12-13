@@ -28,7 +28,7 @@ export default function Curriculum() {
 
         <h2>How every unit works</h2>
         <ol class="loop">{LOOP.map(([t, s]) => <li key={t}><b>{t}</b><span>{s}</span></li>)}</ol>
-        <p>No phone? Every unit has a <Link href="/worksheet">printable worksheet</Link> with an answer key.</p>
+        <p>No phone? Every unit has a <Link href="/worksheet">printable worksheet</Link> with an answer key. Teachers get a <Link href="/plan">weekly lesson plan</Link> for each unit in DepEd's ILAW format.</p>
 
         <h2>The road, stage by stage</h2>
         <div class="bands">
@@ -46,7 +46,7 @@ export default function Curriculum() {
                 <>
                   <p><b>In the app now:</b></p>
                   <ul class="units">
-                    {SKILLS.map(s => <li key={s.id}>{s.title} <span class="note">{s.sub}</span> {s.lesson ? <Link href={`/worksheet?unit=${s.id}`}>Worksheet</Link> : <span class="note">coming soon</span>}</li>)}
+                    {SKILLS.map(s => <li key={s.id}>{s.title} <span class="note">{s.sub}</span> {s.lesson ? <><Link href={`/worksheet?unit=${s.id}`}>Worksheet</Link> · <Link href={`/plan?unit=${s.id}`}>Lesson plan</Link></> : <span class="note">coming soon</span>}</li>)}
                   </ul>
                 </>
               )}

@@ -1,7 +1,7 @@
 // Weekly lesson packs: download a week of lessons on Wi-Fi, then learn with no mobile data.
 // The pack's lesson content is kept in localStorage (small JSON, read instantly);
 // its media and the app itself are kept in Cache Storage, which the service worker serves offline.
-import { SKILLS } from './skills'
+import { SKILLS, skillById } from './skills'
 import { getMastery, sync } from './store'
 import { PASS } from './mastery'
 
@@ -85,3 +85,15 @@ export function removePack(id: string) {
 }
 
 export const daysAgo = (t: number) => Math.floor((Date.now() - t) / (24 * 3600 * 1000))
+
+/** Lesson content for a unit: from a saved pack, or fetched straight from the pack file (teachers may not have it saved). */
+export async function unitContent(skillId: string): Promise<any> {
+  const saved = lessonContent(skillId)
+  if (saved) return saved
+  const packId = skillById(skillId)?.pack
+  const info = (await listPacks()).find(p => p.id === packId)
+  if (!info) throw new Error('no pack')
+  const res = await fetch(info.url)
+  if (!res.ok) throw new Error('no pack')
+  return (await res.json()).lessons[skillId]
+}

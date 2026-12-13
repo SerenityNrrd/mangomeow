@@ -5,23 +5,11 @@ import { Link } from '../app'
 import { Bar } from '../lessons/BarLesson'
 import { engineFor } from '../lessons/engines'
 import type { Item } from '../lessons/parts'
-import { lessonContent, listPacks } from '../lib/packs'
+import { unitContent } from '../lib/packs'
 import { SKILLS, skillById } from '../lib/skills'
 import { MASTERED, PASS } from '../lib/mastery'
 
 const ITEMS = 12
-
-/** Lesson content from a saved pack, or fetched straight from the pack file (teachers may not have it saved). */
-async function contentFor(id: string): Promise<any> {
-  const saved = lessonContent(id)
-  if (saved) return saved
-  const packId = skillById(id)?.pack
-  const info = (await listPacks()).find(p => p.id === packId)
-  if (!info) throw new Error()
-  const res = await fetch(info.url)
-  if (!res.ok) throw new Error()
-  return (await res.json()).lessons[id]
-}
 
 export function Worksheet() {
   const id = new URLSearchParams(location.search).get('unit') ?? ''
@@ -32,7 +20,7 @@ export function Worksheet() {
   const [err, setErr] = useState('')
   useEffect(() => {
     if (!skill || !E) return
-    contentFor(skill.id).then(c => { setContent(c); setItems(E.items(skill, c, ITEMS)) }).catch(() => setErr('Could not get this unit. Check your signal and try again.'))
+    unitContent(skill.id).then(c => { setContent(c); setItems(E.items(skill, c, ITEMS)) }).catch(() => setErr('Could not get this unit. Check your signal and try again.'))
   }, [id])
 
   if (!skill || !E) {
@@ -41,6 +29,7 @@ export function Worksheet() {
         <h1 class="h2">Worksheets</h1>
         <p>One printable worksheet per unit, with an answer key on the second page. Each time you open one you get new questions.</p>
         <ul>{SKILLS.filter(s => s.lesson).map(s => <li key={s.id}><Link href={`/worksheet?unit=${s.id}`}>{s.title}</Link> <span class="note">{s.sub}</span></li>)}</ul>
+        <p>Teaching a class? Each unit also has a <Link href="/plan">weekly lesson plan</Link> in the ILAW format.</p>
       </div></section>
     )
   }
@@ -54,6 +43,7 @@ export function Worksheet() {
         <p>Two pages: the worksheet, then the answer key. Open it again for new questions.</p>
         <div class="row-actions">
           <button class="btn" disabled={!items.length} onClick={() => { try { print() } catch { /* printing blocked */ } }}>Print</button>
+          <Link href={`/plan?unit=${skill.id}`} class="btn alt">Lesson plan</Link>
           <Link href="/worksheet" class="btn alt">All worksheets</Link>
         </div>
         {err && <p class="err" role="alert">{err}</p>}
