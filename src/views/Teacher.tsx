@@ -71,6 +71,8 @@ export function Teacher() {
         <Link href="/forms/consent" class="btn">Print consent forms</Link>
         <Link href="/forms/school" class="btn alt">Print school agreement</Link>
         <Link href="/forms/cards" class="btn alt">Print sign-in cards</Link>
+        <Link href="/worksheet" class="btn alt">Print worksheets</Link>
+        <Link href="/curriculum" class="btn alt">Curriculum map</Link>
         <button class="btn alt" onClick={load}>Refresh</button>
       </div>
       {err && <p class="err" role="alert">{err}</p>}

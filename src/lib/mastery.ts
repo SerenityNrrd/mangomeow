@@ -29,3 +29,12 @@ export function masteryBySkill(answers: Answer[]): Record<string, number> {
 export type Level = 'none' | 'learning' | 'passed' | 'mastered'
 export const level = (pct: number | undefined): Level =>
   !pct ? 'none' : pct >= MASTERED ? 'mastered' : pct >= PASS ? 'passed' : 'learning'
+
+// The unit loop (docs/CURRICULUM.md, "Mastery model"): quick check, learn, practice, unit test.
+// Only quick-check, unit-test and review answers are recorded, so the last WINDOW answers are the latest unit test.
+export const QUICK_CHECK = 5
+export const PRACTICE_ITEMS = 5
+export const TEST_ITEMS = WINDOW
+/** Days to wait before each spaced review of a passed skill: about 1, 7 and 30 days. */
+export const REVIEW_DAYS = [1, 7, 30]
+export const percent = (right: number, of: number) => (of ? Math.round((right / of) * 100) : 0)

@@ -5,12 +5,13 @@ import { level, PASS } from '../lib/mastery'
 import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, pendingCount, saveLearner, sendParentEmail, sync, type Learner } from '../lib/store'
 import { SignInCard } from './SignIn'
 import { Link } from '../app'
-import { BarLesson, type BarContent } from '../lessons/BarLesson'
-import { Phonics, type PhonicsContent } from '../lessons/Phonics'
+import { Review, Unit } from '../lessons/Unit'
+import { dueReviews, everPassed } from '../lib/review'
 import { connectionType, daysAgo, downloadPacks, isSaved, lessonContent, listPacks, savedPacks, WEEK_MS, weekPacks, type PackInfo } from '../lib/packs'
 
 export function Learn() {
   const [learner, setLearner] = useState<Learner | null>(getLearner())
+  // A skill id, or 'review' for the mixed spaced review.
   const [lesson, setLesson] = useState<string | null>(null)
   const [showData, setShowData] = useState(false)
   const [, bump] = useState(0)
@@ -20,6 +21,7 @@ export function Learn() {
     <section class="band learn"><div class="wrap">
       <div class="phone">
         {!learner ? <Setup onDone={setLearner} />
+          : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={() => setLesson(null)} /></div>
           : lesson ? <LessonScreen id={lesson} onExit={() => setLesson(null)} />
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
           : <Road learner={getLearner() ?? learner} onOpen={setLesson} onData={() => setShowData(true)} />}
@@ -85,7 +87,9 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
   const [tab, setTab] = useState<Subject>('math')
   const mastery = getMastery()
   const list = SKILLS.filter(s => s.subject === tab)
-  const locked = (i: number) => i > 0 && (mastery[list[i - 1].id] ?? 0) < PASS
+  // A unit opens once the one before it is passed. Passed units stay open even if a later review slips.
+  const locked = (i: number) => i > 0 && (mastery[list[i - 1].id] ?? 0) < PASS && !everPassed(list[i - 1].id)
+  const due = dueReviews().filter(id => isSaved(skillById(id)?.pack ?? ''))
   const next = list.find((s, i) => !locked(i) && s.lesson && level(mastery[s.id]) !== 'mastered') ?? list[0]
   const pending = pendingCount()
   return (
@@ -101,10 +105,18 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
         ))}
       </div>
       <WeekCard />
+      {due.length > 0 && (
+        <div class="cont review">
+          <small>Review time</small>
+          <b>{due.slice(0, 3).map(id => skillById(id)?.title).join(', ')}</b>
+          <span>A few quick questions so what you learned sticks.</span>
+          <button class="btn" onClick={() => onOpen('review')}>Start review</button>
+        </div>
+      )}
       <div class="cont">
         <small>Next up</small>
         <b>{next.title}</b>
-        <span>{mastery[next.id] ?? 0}% now. Get 8 of 10 right to unlock the next skill.</span>
+        <span>{everPassed(next.id) ? `Passed at ${mastery[next.id] ?? 0}%. Get 9 of 10 on the unit test to master it.` : 'Quick check, learn, practice, then a 10-question unit test. Get 8 right to unlock the next skill.'}</span>
         <button class="btn" onClick={() => onOpen(next.id)}>Start lesson</button>
       </div>
       <ul class="path">
@@ -185,8 +197,7 @@ function LessonScreen({ id, onExit }: { id: string; onExit: () => void }) {
       <StatusBar />
       {!content ? (
         <div class="les"><div class="stage">{err ? <><h3>No signal</h3><p>{err}</p><button class="btn next" onClick={onExit}>Back to my road</button></> : <h3>Getting your lesson…</h3>}</div></div>
-      ) : s.lesson === 'phonics' ? <Phonics skill={s} content={content as PhonicsContent} onExit={onExit} />
-        : <BarLesson skill={s} content={content as BarContent} onExit={onExit} />}
+      ) : <Unit skill={s} content={content} onExit={onExit} />}
     </div>
   )
 }

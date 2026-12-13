@@ -1,0 +1,64 @@
+// The curriculum map for parents and teachers. Loaded only when opened, to keep the home page light.
+import { Link } from '../app'
+import { BANDS, PHONICS } from '../lib/curriculum'
+import { MASTERED, PASS, QUICK_CHECK, REVIEW_DAYS, TEST_ITEMS } from '../lib/mastery'
+import { SKILLS } from '../lib/skills'
+
+const LOOP: [string, string][] = [
+  ['Quick check', `${QUICK_CHECK} questions first. All right? Skip straight to the unit test.`],
+  ['Learn', 'Real objects first, then a drawing, then the numbers or letters.'],
+  ['Practice', 'Hints after a wrong answer, and as many tries as it takes.'],
+  ['Unit test', `${TEST_ITEMS} new questions. ${PASS}% passes and opens the next unit; ${MASTERED}% is mastered.`],
+  ['Not yet?', 'See the exact questions missed, learn them again, practice, then retry.'],
+  ['Review', `Passed units come back after about ${REVIEW_DAYS.join(', ').replace(/, (\d+)$/, ' and $1')} days so they stick.`],
+]
+
+export default function Curriculum() {
+  return (
+    <>
+      <section class="band"><div class="wrap doc wide">
+        <h1 class="h2">What your child learns, from Pre-K to Grade 12</h1>
+        <p>MangoMeow follows the DepEd curriculum (MATATAG for Kindergarten to Grade 10, the new Senior High School for Grades 11 and 12), so a child who learns at home stays in step with school. On top of it we add Singapore-style math, step-by-step phonics in Filipino and English, and moving up as soon as a skill is mastered, not when the school year ends.</p>
+        <p class="note">Version 1 of the map, December 2026. Some details are still being checked against the official DepEd curriculum guides.</p>
+
+        <h2>How every unit works</h2>
+        <ol class="loop">{LOOP.map(([t, s]) => <li key={t}><b>{t}</b><span>{s}</span></li>)}</ol>
+        <p>No phone? Every unit has a <Link href="/worksheet">printable worksheet</Link> with an answer key.</p>
+
+        <h2>The road, stage by stage</h2>
+        <div class="bands">
+          {BANDS.map(b => (
+            <article class={'card band-' + b.status} key={b.id}>
+              <header>
+                <h3>{b.title}</h3>
+                <span class="tag">{b.status === 'open' ? 'Open now' : b.status === 'goal' ? 'The goal' : 'Coming'}</span>
+              </header>
+              <p class="note">Ages {b.ages} · {b.program}</p>
+              <dl>{b.areas.map(([a, t]) => <div key={a}><dt>{a}</dt><dd>{t}</dd></div>)}</dl>
+              <p><b>To move up:</b> {b.check}</p>
+              {b.status === 'open' && (
+                <>
+                  <p><b>In the app now:</b></p>
+                  <ul class="units">
+                    {SKILLS.map(s => <li key={s.id}>{s.title} <span class="note">{s.sub}</span> {s.lesson ? <Link href={`/worksheet?unit=${s.id}`}>Worksheet</Link> : <span class="note">coming soon</span>}</li>)}
+                  </ul>
+                </>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <h2>The reading ladder</h2>
+        <p>Filipino spelling is regular, one letter, one sound, so it gives early wins. Children learn both languages side by side, with stories that only use the letters taught so far.</p>
+        <div class="scroll">
+          <table class="ladder">
+            <thead><tr><th>Step</th><th>Age</th><th>English</th><th>Filipino</th><th>To move up</th></tr></thead>
+            <tbody>{PHONICS.map((p, i) => <tr key={p.step}><td><b>{i + 1}. {p.step}</b></td><td>{p.age}</td><td>{p.en}</td><td>{p.fil}</td><td>{p.check}</td></tr>)}</tbody>
+          </table>
+        </div>
+
+        <p><Link href="/learn" class="btn">Start learning</Link></p>
+      </div></section>
+    </>
+  )
+}

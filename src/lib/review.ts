@@ -1,0 +1,54 @@
+// Spaced review: a passed skill comes back in mixed review after about 1, 7 and 30 days, so it sticks.
+// Kept on the phone only. After a sign-in on a new phone it is rebuilt from the saved answers.
+import { PASS, REVIEW_DAYS } from './mastery'
+import { SKILLS } from './skills'
+import { getAnswers, getMastery } from './store'
+
+interface Rec { /** When the current wait began. */ at: number; /** Index into REVIEW_DAYS; done when it reaches the end. */ step: number }
+
+const KEY = 'mm.review'
+const DAY = 24 * 3600 * 1000
+const read = (): Record<string, Rec> => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') } catch { return {} } }
+const write = (v: Record<string, Rec>) => { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch { /* full */ } }
+
+/** Every skill the child has ever passed, with its review schedule. */
+function records(): Record<string, Rec> {
+  const recs = read()
+  const m = getMastery()
+  let changed = false
+  for (const s of SKILLS) {
+    if (recs[s.id] || (m[s.id] ?? 0) < PASS) continue
+    // Passed before reviews existed, or on another phone: start the schedule from the last answer.
+    const last = Math.max(0, ...getAnswers().filter(a => a.skill === s.id).map(a => a.at))
+    recs[s.id] = { at: last || Date.now(), step: 0 }
+    changed = true
+  }
+  if (changed) write(recs)
+  return recs
+}
+
+/** A passed unit stays unlocked, even if a later review dips below 80%. */
+export const everPassed = (skill: string) => !!records()[skill]
+
+/** Called when a unit test is passed: the first review comes in about a day. */
+export function markPassed(skill: string, now = Date.now()) {
+  write({ ...records(), [skill]: { at: now, step: 0 } })
+}
+
+/** Skills whose review is due now, most overdue first. */
+export function dueReviews(now = Date.now()): string[] {
+  const recs = records()
+  const due = (id: string) => recs[id].at + REVIEW_DAYS[recs[id].step] * DAY
+  return Object.keys(recs)
+    .filter(id => recs[id].step < REVIEW_DAYS.length && now >= due(id))
+    .sort((a, b) => due(a) - due(b))
+}
+
+/** All right: wait for the next, longer gap. Any miss: start the gaps again from 1 day. */
+export function reviewDone(skill: string, allRight: boolean, now = Date.now()) {
+  const recs = records()
+  const r = recs[skill]
+  if (!r) return
+  recs[skill] = { at: now, step: allRight ? r.step + 1 : 0 }
+  write(recs)
+}

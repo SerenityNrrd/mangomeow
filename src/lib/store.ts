@@ -41,7 +41,7 @@ export async function deleteMyData(): Promise<boolean> {
   if (l?.classCode) {
     try { const r = await fetch(`/api/learners/${l.id}`, { method: 'DELETE' }); if (!r.ok) return false } catch { return false }
   }
-  for (const k of ['mm.learner', 'mm.answers', 'mm.queue']) try { localStorage.removeItem(k) } catch { /* ignore */ }
+  for (const k of ['mm.learner', 'mm.answers', 'mm.queue', 'mm.review']) try { localStorage.removeItem(k) } catch { /* ignore */ }
   return true
 }
 
@@ -110,6 +110,8 @@ export async function signIn(code: string): Promise<Learner> {
   // The phone now belongs to this learner: their saved answers replace whatever was here.
   write('mm.answers', (body.answers as Answer[]).sort((a, b) => a.at - b.at))
   write('mm.queue', [])
+  // Review dates are rebuilt from these answers (see review.ts).
+  try { localStorage.removeItem('mm.review') } catch { /* ignore */ }
   return l
 }
 

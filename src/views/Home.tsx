@@ -41,6 +41,7 @@ export function Home() {
               </li>
             ))}
           </ol>
+          <p class="roadmore"><Link href="/curriculum">See the full curriculum map, stage by stage</Link></p>
         </div>
       </section>
 
@@ -62,7 +63,7 @@ export function Home() {
           </div>
           <div class="card">
             <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="var(--leaf)" /><path d="M17 29l8 8 15-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <h3>Show mastery</h3><p>8 of the last 10 right unlocks the next skill, 9 of 10 marks it mastered. Old skills come back for review.</p>
+            <h3>Show mastery</h3><p>A 10-question unit test: 8 right unlocks the next skill, 9 marks it mastered. Passed skills come back for review after 1, 7 and 30 days.</p>
           </div>
         </div>
       </div></section>
@@ -93,7 +94,7 @@ export function Home() {
       <footer class="band foot"><div class="wrap footrow">
         <div><b class="footname">MangoMeow</b><p>Free home learning for Filipino children. Not a replacement for school.</p></div>
         <Link href="/learn" class="btn sun">Start learning</Link>
-        <p class="footlinks"><Link href="/privacy">Privacy policy</Link></p>
+        <p class="footlinks"><Link href="/curriculum">Curriculum map</Link> · <Link href="/worksheet">Worksheets</Link> · <Link href="/privacy">Privacy policy</Link></p>
       </div></footer>
     </>
   )

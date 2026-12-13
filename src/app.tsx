@@ -6,8 +6,20 @@ import { Teacher } from './views/Teacher'
 import { Privacy } from './views/Privacy'
 import { ConsentForms, SchoolAgreement, ClassCards } from './views/Forms'
 import { CardPage, Confirm, SignIn } from './views/SignIn'
+import { Worksheet } from './views/Worksheet'
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage }
+/** A page that is downloaded only when someone opens it. */
+function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
+  return function Later() {
+    const [View, setView] = useState<(() => preact.JSX.Element) | null>(null)
+    const [err, setErr] = useState(false)
+    useEffect(() => { load().then(m => setView(() => m.default)).catch(() => setErr(true)) }, [])
+    return View ? <View /> : <section class="band"><div class="wrap"><p>{err ? 'This page needs a signal the first time. Try again when online.' : 'Loading…'}</p></div></section>
+  }
+}
+const Curriculum = later(() => import('./views/Curriculum'))
+
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet }
 
 export function go(path: string) {
   history.pushState(null, '', path)

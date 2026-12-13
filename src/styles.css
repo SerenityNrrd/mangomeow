@@ -145,6 +145,31 @@ label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
 .letters button{width:68px;height:76px;border-radius:14px;border:2px solid #22190a;background:#fff;color:#22190a;font:800 42px "Baloo 2",sans-serif;cursor:pointer}
 .letters button.h{background:var(--sun)}
 .next{margin-top:auto;width:100%}
+.btns{display:grid;gap:8px}
+.phase{font-weight:700;font-size:13px;color:var(--soft);white-space:nowrap}
+.cont.review{background:var(--ube);color:#fff}
+.cont.review .btn{background:#fff;color:#22190a;border-color:#fff}
+.roadmore{margin:18px 0 0;font-weight:700}
+.doc.wide{max-width:1000px}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;padding:0;list-style:none;counter-reset:l}
+.loop li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;counter-increment:l}
+.loop b{display:block;font:800 19px "Baloo 2",sans-serif}
+.loop b::before{content:counter(l) ". "}
+.loop span{font-size:15px}
+.bands{display:grid;gap:14px}
+.bands header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bands .tag{font-weight:700;font-size:13px;border-radius:8px;padding:2px 8px;background:var(--line);white-space:nowrap}
+.band-open{border:2px solid var(--leaf)}
+.band-open .tag{background:var(--leaf);color:#fff}
+.band-goal .tag{background:var(--ube);color:#fff}
+.bands dl{margin:0 0 10px;display:grid;gap:6px}
+.bands dt{font-weight:700}
+.bands dd{margin:0}
+.units{margin:0;padding-left:1.2em}
+.ladder td,.ladder th{white-space:normal;text-align:left;vertical-align:top;min-width:7em}
+.missed{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:4px;font-size:16px}
+.missed li{display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:10px;padding:6px 12px}
+.missed b{color:var(--leaf)}
 /* teacher */
 .joinbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;background:var(--sun);color:#22190a;border-radius:18px;padding:18px;margin:8px 0 14px}
 .joinbox span{display:block;font-weight:700;font-size:14px}
@@ -189,6 +214,11 @@ select{font:16px system-ui,sans-serif;padding:12px;border-radius:12px;border:2px
 .sig small{font-size:12px}
 .sigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 .agree{border:2px solid #111;padding:10px 12px;font-weight:700;margin-top:12px}
+.wsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;font:700 20px "Baloo 2",sans-serif;padding-left:1.6em}
+.wsgrid .blank{display:inline-block;width:4em;border-bottom:2px solid #111;margin-left:6px}
+.wsbar{max-width:420px;margin:8px 0}
+.wsbar .whole{border-color:#111}
+.wsline,.wswords{font:700 20px "Baloo 2",sans-serif;word-spacing:.6em}
 .sheet-foot{border-top:1px solid #999;margin-top:18px;padding-top:8px;font-size:12px;color:#333}
 .signin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .signin .card{display:grid;gap:4px}

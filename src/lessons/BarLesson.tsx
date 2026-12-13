@@ -1,19 +1,14 @@
-// Singapore-style math lesson: concrete (tap mangoes), pictorial (bar model), abstract (number sentence).
-import { useMemo, useState } from 'preact/hooks'
+// Singapore-style math: concrete (tap mangoes), pictorial (bar model), abstract (number sentence).
+import { useState } from 'preact/hooks'
 import { Mango } from '../Art'
-import { recordAnswer } from '../lib/store'
 import { speak } from '../lib/speak'
 import type { Skill } from '../lib/skills'
-import { Choices, Done, LessonBar, PRACTICE, rand, shuffle } from './parts'
+import { fresh, rand, shuffle, type Engine, type Item } from './parts'
 
-interface Q { a: number; b: number; answer: number }
+export interface BarContent { story: { en: string; fil: string; a: number; b: number } }
+interface Q { a: number; b: number; add: boolean }
 
-function makeQuestions(add: boolean): Q[] {
-  return Array.from({ length: PRACTICE }, () => {
-    if (add) { const a = rand(1, 8), b = rand(1, 10 - a); return { a, b, answer: a + b } }
-    const a = rand(3, 10), b = rand(1, a - 1); return { a, b, answer: a - b }
-  })
-}
+const isAdd = (s: Skill | string) => (typeof s === 'string' ? s : s.lesson) === 'bar-add'
 
 function options(answer: number): number[] {
   const set = new Set([answer])
@@ -21,25 +16,49 @@ function options(answer: number): number[] {
   return [...set].sort((x, y) => x - y)
 }
 
-export interface BarContent { story: { en: string; fil: string; a: number; b: number } }
+function item(skill: Skill): Item {
+  const add = isAdd(skill)
+  let a: number, b: number
+  if (add) { a = rand(1, 8); b = rand(1, 10 - a) } else { a = rand(3, 10); b = rand(1, a - 1) }
+  const answer = add ? a + b : a - b
+  return { skill: skill.id, key: `${a}${add ? '+' : '-'}${b}`, options: options(answer), answer, data: { a, b, add } satisfies Q }
+}
 
-export function BarLesson({ skill, content, onExit }: { skill: Skill; content: BarContent; onExit: () => void }) {
-  const add = skill.lesson === 'bar-add'
-  const { a: sa, b: sb, en, fil } = content.story
+const sign = (add: boolean) => (add ? '+' : '−')
+
+export const mathEngine: Engine = {
+  items: (skill, _content, n) => fresh(n, () => item(skill)),
+  Ask({ item, mode }) {
+    const { a, b, add } = item.data as Q
+    return (
+      <>
+        {mode === 'practice' && <Bar a={a} b={b} add={add} whole={add ? '?' : String(a)} />}
+        <div class="eq">{a} {sign(add)} {b} = ?</div>
+      </>
+    )
+  },
+  hint(item) {
+    const { a, b, add } = item.data as Q
+    return add ? `Almost. Count on from ${a}: add ${b} more.` : `Almost. Start at ${a} and count back ${b}.`
+  },
+  text(item) { const { a, b, add } = item.data as Q; return `${a} ${sign(add)} ${b} =` },
+  Learn: MathLearn,
+}
+
+function MathLearn({ skill, content, focus, onDone }: { skill: Skill; content: BarContent; focus?: Item; onDone: () => void }) {
+  const add = isAdd(skill)
+  const f = focus?.data as Q | undefined
+  // Reteach uses a question the child missed; the first time uses the pack's story.
+  const { a: sa, b: sb, en, fil } = f
+    ? { a: f.a, b: f.b, en: add ? `Let's look again: ${f.a} mangoes and ${f.b} more.` : `Let's look again: ${f.a} mangoes, take away ${f.b}.`, fil: add ? 'Ilan lahat? How many in all?' : 'Ilan ang matitira? How many are left?' }
+    : content.story
   const count = add ? sa + sb : sa
   const [step, setStep] = useState(0)
   const [tapped, setTapped] = useState(0)
-  const [picked, setPicked] = useState<number[]>([])
-  const [firstTry, setFirstTry] = useState(0)
-  const qs = useMemo(() => makeQuestions(add), [add])
-  const total = 2 + PRACTICE
-  const nextStep = () => { setStep(step + 1); setTapped(0); setPicked([]) }
 
-  let body
   if (step === 0) {
-    // Concrete: join two groups, or take some away.
     const done = add ? tapped === count : tapped === sb
-    body = (
+    return (
       <div class="stage">
         <h3>{en}</h3>
         <p>{add ? 'Tap each mango to count them all.' : `Tap ${sb} mangoes to take them away.`}</p>
@@ -56,48 +75,23 @@ export function BarLesson({ skill, content, onExit }: { skill: Skill; content: B
         </div>
         <div class="eq">{add ? (tapped || '?') : count - tapped}</div>
         <p class="say">{done ? (add ? `Magaling! ${count} mangoes in all.` : `Magaling! ${sa - sb} mangoes are left.`) : fil}</p>
-        <button class="btn next" disabled={!done} onClick={nextStep}>Next</button>
+        <button class="btn next" disabled={!done} onClick={() => setStep(1)}>Next</button>
       </div>
     )
-  } else if (step === 1) {
-    body = (
-      <div class="stage">
-        <h3>Draw it as a bar model</h3>
-        <Bar a={sa} b={sb} add={add} whole={add ? '?' : String(sa)} />
-        <p>{add ? 'Two parts join to make the whole. Ang dalawang bahagi ay bumubuo ng kabuuan.' : 'Take a part away from the whole. What is left is the other part.'}</p>
-        <div class="eq">{add ? `${sa} + ${sb} = ${sa + sb}` : `${sa} − ${sb} = ${sa - sb}`}</div>
-        <button class="btn next" onClick={nextStep}>Now you try</button>
-      </div>
-    )
-  } else if (step < total) {
-    const q = qs[step - 2]
-    const solved = picked.includes(q.answer)
-    body = (
-      <div class="stage">
-        <h3>Question {step - 1} of {PRACTICE}</h3>
-        <Bar a={q.a} b={q.b} add={add} whole={add ? '?' : String(q.a)} />
-        <div class="eq">{q.a} {add ? '+' : '−'} {q.b} = ?</div>
-        <Choices options={options(q.answer)} answer={q.answer} picked={picked} onPick={v => {
-          if (picked.length === 0) { recordAnswer(skill.id, v === q.answer); if (v === q.answer) setFirstTry(firstTry + 1) }
-          setPicked([...picked, v]); speak(String(v))
-        }} />
-        <p class="say">{solved ? 'Tama!' : picked.length ? (add ? `Almost. Count on from ${q.a}: add ${q.b} more.` : `Almost. Start at ${q.a} and count back ${q.b}.`) : ''}</p>
-        {solved && <button class="btn next" onClick={nextStep}>{step === total - 1 ? 'Finish' : 'Next'}</button>}
-      </div>
-    )
-  } else {
-    body = <Done skill={skill} firstTry={firstTry} onExit={onExit} />
   }
   return (
-    <>
-      <LessonBar step={step} of={total} onExit={onExit} />
-      <div class="les">{body}</div>
-    </>
+    <div class="stage">
+      <h3>Draw it as a bar model</h3>
+      <Bar a={sa} b={sb} add={add} whole={add ? '?' : String(sa)} />
+      <p>{add ? 'Two parts join to make the whole. Ang dalawang bahagi ay bumubuo ng kabuuan.' : 'Take a part away from the whole. What is left is the other part.'}</p>
+      <div class="eq">{add ? `${sa} + ${sb} = ${sa + sb}` : `${sa} − ${sb} = ${sa - sb}`}</div>
+      <button class="btn next" onClick={onDone}>Now you try</button>
+    </div>
   )
 }
 
 /** Part-whole bar. For take-away the taken part is hatched. */
-function Bar({ a, b, add, whole }: { a: number; b: number; add: boolean; whole: string }) {
+export function Bar({ a, b, add, whole }: { a: number; b: number; add: boolean; whole: string }) {
   const parts = add ? [[a, String(a), 'p1'], [b, String(b), 'p2']] as const : [[a - b, '?', 'p1'], [b, String(b), 'gone']] as const
   return (
     <div class="bm" aria-label={add ? `Bar model: ${a} and ${b}, whole unknown` : `Bar model: whole ${a}, ${b} taken away`}>
