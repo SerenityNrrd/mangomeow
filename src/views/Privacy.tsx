@@ -19,6 +19,10 @@ export function Privacy() {
       <p>We store none of this until the teacher has the child's paper consent form, signed by a parent or guardian, and marks it received in the app. Until then, answers wait on the child's phone. The signed form stays with the school; we never receive it.</p>
       <p>For teachers we keep the class name and a private teacher key. We never collect real names, phone numbers, birthdays, photos, voice recordings, location, contacts or advertising IDs. The server does not record IP addresses.</p>
 
+      <h2>Voice answers (optional)</h2>
+      <p>A parent or teacher can turn on voice answers, so a child can say a math answer or read words aloud. It is off until a grown-up turns it on, and the microphone listens only after the child taps the microphone button, for a few seconds.</p>
+      <p>The phone's own speech service (Google's on Android and Chrome, Apple's on iPhone and iPad) turns the sound into words, and the sound may be sent to that company to do so, under its own privacy terms. MangoMeow never receives, records or stores a child's voice. We only get the words back on the phone, check the answer and discard them. Read-aloud practice is not scored and is not shared with anyone.</p>
+
       <h2>Signing in on another phone</h2>
       <p>A child whose progress is saved gets a sign-in card with a short code and a QR code. Anyone holding the card can sign in as that child and see their progress, so keep it like a library card. Teachers can print a new card for their class.</p>
       <p>A child without a class can have their progress saved by a parent or guardian, who types their email and opens the link we send. Opening that link is the parent's consent. We store the email only as a one-way scrambled code (a salted hash). We cannot read it back, and we use it only to send the sign-in links again if the parent asks.</p>

@@ -26,6 +26,7 @@ export const bondEngine: Engine = {
   hint: item => { const { whole, part } = item.data as Q; return `Almost. Start at ${part} and count up to ${whole}.` },
   text: item => { const { whole, part } = item.data as Q; return `${whole} = ${part} +` },
   sheet: { how: 'Find the missing part. Hanapin ang nawawalang bahagi.', blank: true },
+  input: () => ({ say: true, type: 'number' }),
   Learn: BondLearn,
 }
 

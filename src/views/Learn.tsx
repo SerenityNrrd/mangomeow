@@ -6,6 +6,9 @@ import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getM
 import { SignInCard } from './SignIn'
 import { Link } from '../app'
 import { Review, Unit } from '../lessons/Unit'
+import { ReadAloud } from '../lessons/ReadAloud'
+import { canHear, voiceOn } from '../lib/listen'
+import { VoiceSetup } from './VoiceSetup'
 import { dueReviews, everPassed } from '../lib/review'
 import { connectionType, daysAgo, downloadPacks, isSaved, lessonContent, listPacks, savedPacks, WEEK_MS, weekPacks, type PackInfo } from '../lib/packs'
 
@@ -16,7 +19,7 @@ let restedAt = Date.now()
 
 export function Learn() {
   const [learner, setLearner] = useState<Learner | null>(getLearner())
-  // A skill id, or 'review' for the mixed spaced review.
+  // A skill id, 'review' for the mixed spaced review, 'read:<skill id>' for read-aloud practice, or 'voice' for the voice switch.
   const [lesson, setLesson] = useState<string | null>(null)
   const [showData, setShowData] = useState(false)
   const [rest, setRest] = useState(false)
@@ -32,6 +35,8 @@ export function Learn() {
         {!learner ? <Setup onDone={l => { restedAt = Date.now(); setLearner(l) }} />
           : rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
           : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={closeLesson} /></div>
+          : lesson === 'voice' ? <VoiceSetup onBack={() => setLesson(null)} />
+          : lesson?.startsWith('read:') ? <LessonScreen id={lesson.slice(5)} read onExit={closeLesson} />
           : lesson ? <LessonScreen id={lesson} onExit={closeLesson} />
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
           : <Road learner={getLearner() ?? learner} onOpen={setLesson} onData={() => setShowData(true)} />}
@@ -102,6 +107,8 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
   const due = dueReviews().filter(id => isSaved(skillById(id)?.pack ?? ''))
   const next = list.find((s, i) => !locked(i) && s.lesson && level(mastery[s.id]) !== 'mastered') ?? list[0]
   const pending = pendingCount()
+  // Reading units have words to read aloud; math does not.
+  const words = next.lesson === 'phonics' || next.lesson === 'listen'
   return (
     <div class="scr">
       <StatusBar />
@@ -129,6 +136,14 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
         <span>{everPassed(next.id) ? `Passed at ${mastery[next.id] ?? 0}%. Get 9 of 10 on the unit test to master it.` : 'Quick check, learn, practice, then a 10-question unit test. Get 8 right to unlock the next skill.'}</span>
         <button class="btn" onClick={() => onOpen(next.id)}>Start lesson</button>
       </div>
+      {canHear() && words && (
+        <div class="cont quiet">
+          <small>Read aloud</small>
+          <b>{next.title}</b>
+          <span>{voiceOn() ? 'Read the words out loud. MangoMeow listens and helps.' : 'MangoMeow can listen while your child reads. A grown-up turns this on first.'}</span>
+          <button class="btn" onClick={() => onOpen(voiceOn() ? 'read:' + next.id : 'voice')}>{voiceOn() ? 'Start reading' : 'Set up voice'}</button>
+        </div>
+      )}
       <ul class="path">
         {list.map((s, i) => {
           const L = locked(i)
@@ -146,7 +161,7 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
           )
         })}
       </ul>
-      <p class="tiny">{!learner.classCode && !learner.signInCode ? (learner.emailSent ? 'Waiting for the parent to click the email link.' : 'Progress stays on this phone.') : learner.waiting ? `Waiting for your signed consent form. ${pending} answers are saved on this phone.` : !learner.classCode ? (pending ? `${pending} answers will be saved when you're online.` : 'Progress saved. You can sign in on any phone.') : pending ? `${pending} answers will go to your teacher when you're online.` : 'All progress shared with your teacher.'} <button class="linkbtn" onClick={onData}>My data</button></p>
+      <p class="tiny">{!learner.classCode && !learner.signInCode ? (learner.emailSent ? 'Waiting for the parent to click the email link.' : 'Progress stays on this phone.') : learner.waiting ? `Waiting for your signed consent form. ${pending} answers are saved on this phone.` : !learner.classCode ? (pending ? `${pending} answers will be saved when you're online.` : 'Progress saved. You can sign in on any phone.') : pending ? `${pending} answers will go to your teacher when you're online.` : 'All progress shared with your teacher.'} <button class="linkbtn" onClick={onData}>My data</button>{canHear() && <> · <button class="linkbtn" onClick={() => onOpen('voice')}>Voice answers</button></>}</p>
     </div>
   )
 }
@@ -205,7 +220,7 @@ function StatusBar() {
   return <div class="sb"><span>{navigator.onLine ? 'Online' : 'Offline, still works'}</span><span>{b ? `${formatBytes(b)} used this visit` : ''}</span></div>
 }
 
-function LessonScreen({ id, onExit }: { id: string; onExit: () => void }) {
+function LessonScreen({ id, read, onExit }: { id: string; read?: boolean; onExit: () => void }) {
   const s = skillById(id)
   const [content, setContent] = useState(() => lessonContent(id))
   const [err, setErr] = useState('')
@@ -223,7 +238,7 @@ function LessonScreen({ id, onExit }: { id: string; onExit: () => void }) {
       <StatusBar />
       {!content ? (
         <div class="les"><div class="stage">{err ? <><h3>No signal</h3><p>{err}</p><button class="btn next" onClick={onExit}>Back to my road</button></> : <h3>Getting your lesson…</h3>}</div></div>
-      ) : <Unit skill={s} content={content} onExit={onExit} />}
+      ) : read ? <ReadAloud skill={s} content={content} onExit={onExit} /> : <Unit skill={s} content={content} onExit={onExit} />}
     </div>
   )
 }

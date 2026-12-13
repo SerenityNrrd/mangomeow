@@ -29,7 +29,8 @@ app.use('*', secureHeaders({
     fontSrc: ["'self'"], connectSrc: ["'self'"], frameAncestors: ["'none'"], objectSrc: ["'none'"], baseUri: ["'self'"],
   },
   referrerPolicy: 'no-referrer',
-  permissionsPolicy: { camera: [], microphone: [], geolocation: [] },
+  // The microphone is for this site only, and only for voice answers a grown-up has turned on (src/lib/listen.ts).
+  permissionsPolicy: { camera: [], microphone: ['self'], geolocation: [] },
 }))
 
 const packsDir = './dist/packs'

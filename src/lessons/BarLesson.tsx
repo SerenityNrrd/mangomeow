@@ -44,6 +44,7 @@ export const mathEngine: Engine = {
   },
   text(item) { const { a, b, add } = item.data as Q; return `${a} ${sign(add)} ${b} =` },
   sheet: { how: 'Solve. Sagutin.', blank: true },
+  input: () => ({ say: true, type: 'number' }),
   Learn: MathLearn,
 }
 

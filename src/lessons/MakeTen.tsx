@@ -25,6 +25,7 @@ export const makeTenEngine: Engine = {
   hint: item => { const { a, b } = item.data as Q; const k = 10 - a; return `Make 10 first: ${a} + ${k} = 10. Then 10 + ${b - k} = ?` },
   text: item => { const { a, b } = item.data as Q; return `${a} + ${b} =` },
   sheet: { how: 'Make 10 first, then add. Buuin muna ang 10, saka idagdag.', blank: true },
+  input: () => ({ say: true, type: 'number' }),
   Learn: TenLearn,
 }
 

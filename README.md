@@ -33,6 +33,17 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 - Server: Hono on Node 22, which serves the built site and a small API.
 - Database: SQLite through Node's built-in `node:sqlite`, one file at `DATABASE_PATH`. Answers are stored as one row per sync batch.
 
+## Saying and typing answers
+
+Kids can answer three ways: tap a choice (always), type it (always, no signal needed), or say it (optional).
+
+- **Typing** (`src/lessons/Answer.tsx`): math answers on the number keys, and phonics words spelled out. An engine opts in with `input()`.
+- **Saying** uses the speech recognition built into the phone's browser, which is free: Chrome on Android and Safari on iPhone and iPad. Firefox cannot listen, and most phones need a signal for it. Where a phone can recognize speech on the device itself, that is used and nothing is uploaded.
+- **Read aloud** (`src/lessons/ReadAloud.tsx`): on the reading tabs, a child reads 8 words from the unit and the phone listens. They can ask for help with a word (hear it, then read it), and skip at most 2 words a round. It is practice only and never changes a score.
+- **Off until a grown-up turns it on** (`src/views/VoiceSetup.tsx`), because the phone's speech service (Google's or Apple's) may receive the sound. MangoMeow never records, stores or uploads audio; it only gets the words back.
+- **Fair to every child** (`src/lib/listen.ts`): phones mishear young voices and accents, so a spoken answer is never marked wrong by the phone alone. A clear right answer counts; a different one is offered back ("I heard 9. Is that your answer?"); anything unclear is dropped. Numbers are understood in English, Filipino and Spanish-style counting ("eight", "walo", "otso"), and a word one letter off still counts unless it is another word being taught.
+- **Limits to know:** the browser only returns words, so this checks whether the right word was heard, not how well it was pronounced. Regional languages (Cebuano, Hiligaynon, Maranao and others) are not recognized by phones yet; those children tap or type.
+
 ## Lesson plans
 
 Each unit has a ready weekly plan for teachers (`src/lib/plans.ts`, shown by `src/views/Plan.tsx`), laid out like DepEd's ILAW lesson plan form so a teacher can submit it as is. The five days follow the unit loop: real things, a drawing, the numbers or letters, the unit test, then reteach and stretch. Math units share one builder and reading units another, so a new unit only needs its own wording.

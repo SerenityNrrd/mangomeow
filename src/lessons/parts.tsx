@@ -19,6 +19,8 @@ export interface Engine {
   text(item: Item): string
   /** Worksheet instruction (English, then Filipino), and whether each line gets a blank to write in. */
   sheet: { how: string; blank: boolean }
+  /** Other ways to answer besides tapping a choice: saying it, typing it. None if left out. */
+  input?(item: Item): { say?: boolean; type?: 'number' | 'word' }
   /** Concrete and pictorial teaching. `focus` is a missed question to reteach with. */
   Learn(p: { skill: Skill; content: any; focus?: Item; onDone: () => void }): JSX.Element
 }

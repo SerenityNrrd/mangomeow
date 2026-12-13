@@ -169,6 +169,28 @@ label{font:600 14px var(--display);display:block;margin:12px 0 4px}
 .sk small{color:var(--soft);font-size:13px}
 .pct{font:600 13px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}
 .sk.m .pct{color:var(--leaf)}
+.cont.quiet{background:var(--card);color:var(--ink);border:1.5px solid var(--line2);box-shadow:none}
+.cont.quiet .btn{background:var(--leaf);color:var(--on-leaf);border-color:var(--leaf-deep);box-shadow:0 2px 0 var(--leaf-deep)}
+/* Say it, type it, and read aloud */
+.tools{display:grid;gap:8px;justify-items:center;width:100%}
+.toolrow,.heard div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tools .pill,.toolrow .pill,.againwords .pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;font-size:14px}
+.pill:disabled{opacity:.55;cursor:default}
+.pill.live,.micbtn.live{background:var(--clay-soft);border-color:var(--clay);color:var(--clay)}
+.heard{display:grid;gap:8px;justify-items:center;background:var(--pale);border-radius:14px;padding:10px 14px;width:100%}
+.heard p{margin:0;font:600 16px var(--display)}
+.typed{display:flex;gap:8px;justify-content:center;width:100%}
+.typed input{width:8em;min-height:52px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font:700 24px var(--display);text-align:center}
+.typed .btn{min-height:52px}
+.bigword{font:700 clamp(44px,14vw,64px)/1.1 var(--display);letter-spacing:.02em;padding:18px 26px;border-radius:20px;background:var(--card);border:1.5px solid var(--line2);margin:6px 0}
+.bigword.ok{background:var(--leaf-soft);border-color:var(--leaf);color:var(--leaf-deep)}
+.micbtn{display:inline-flex;align-items:center;gap:10px;min-height:64px;padding:12px 24px;border-radius:999px;border:1.5px solid var(--leaf-deep);border-bottom-width:4px;background:var(--leaf);color:var(--on-leaf);font:700 18px var(--display);cursor:pointer}
+.micbtn svg{width:26px;height:26px}
+.micbtn.live{animation:listen 1.2s ease-in-out infinite}
+@keyframes listen{50%{box-shadow:0 0 0 8px rgb(185 71 45/.18)}}
+.againwords{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mydata .chips{margin:0}
+.mydata .micbtn{justify-self:center}
 .tiny{font-size:13px;color:var(--soft);padding:4px 18px 16px;margin:0}
 .linkbtn{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;min-height:32px}
 .les{padding:4px 18px 18px;display:flex;flex-direction:column;flex:1}
@@ -360,4 +382,4 @@ td.c span{display:inline-block;min-width:3.6em;border-radius:8px;padding:3px 8px
 .road{grid-template-columns:minmax(0,1fr);gap:0}.road::before{left:11px;right:auto;top:20px;bottom:20px;width:4px;height:auto}.roadlink{display:grid;grid-template-columns:26px minmax(0,1fr) 48px;gap:14px;text-align:left;align-items:center;padding:8px 0}.road .stop{margin:0;order:1}.rtxt{order:2}.fig{order:3;height:auto;margin:0}.fig svg{width:44px;height:44px}}
 /* On a real phone, the app fills the screen instead of sitting in a card. */
 @media(max-width:600px){.learn{padding:0}.phone{border:0;border-radius:0;box-shadow:none}.scr,.setup{min-height:calc(100svh - 54px)}.top.kid .tabs{display:none}.grid4{grid-template-columns:minmax(0,1fr)}.joinbox{grid-template-columns:minmax(0,1fr)}.tabs a{padding:8px 10px;font-size:14px}.pv-offline{right:0}.pv-offline span{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

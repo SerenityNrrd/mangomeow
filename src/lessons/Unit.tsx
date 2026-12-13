@@ -10,6 +10,7 @@ import { SKILLS, skillById, type Skill } from '../lib/skills'
 import { speak } from '../lib/speak'
 import { recordAnswer } from '../lib/store'
 import { engineFor } from './engines'
+import { AnswerTools } from './Answer'
 import { Choices, LessonBar, shuffle, type Engine, type Item, type Mode } from './parts'
 
 interface Result { item: Item; ok: boolean }
@@ -125,7 +126,9 @@ function Round({ engine: E, items, mode, label, onDone, onExit }: { engine: Engi
       if (graded) recordAnswer(it.skill, ok)
       setResults([...results, { item: it, ok }])
     }
-    setPicked([...picked, v]); speak(String(v), it.data?.lang)
+    setPicked([...picked, v])
+    // A typed answer may be any word or number: only say aloud the ones that have a recorded clip.
+    if (it.options.includes(v)) speak(String(v), it.data?.lang)
   }
   const say = !picked.length ? ''
     : picked[0] === it.answer ? 'Tama!'
@@ -140,6 +143,7 @@ function Round({ engine: E, items, mode, label, onDone, onExit }: { engine: Engi
           {mode === 'check' && i === 0 && !picked.length && <p class="note">A quick check first. It’s OK not to know yet.</p>}
           <E.Ask key={i} item={it} mode={mode} />
           <Choices options={it.options} answer={it.answer} picked={picked} onPick={pick} reveal={graded} />
+          {!over && <AnswerTools key={i} item={it} input={E.input?.(it) ?? {}} onAnswer={pick} />}
           <p class="say" aria-live="polite">{say}</p>
           {over && <button class="btn next" onClick={() => { if (last) onDone(results); else { setI(i + 1); setPicked([]) } }}>{last ? 'Finish' : 'Next'}</button>}
         </div>
@@ -166,6 +170,7 @@ export function Review({ onExit }: { onExit: () => void }) {
       hint: it => engineFor(skillById(it.skill)!)!.hint(it),
       text: it => engineFor(skillById(it.skill)!)!.text(it),
       sheet: { how: '', blank: false },
+      input: it => engineFor(skillById(it.skill)!)!.input?.(it) ?? {},
       Learn: () => <></>,
     }
     return <Round engine={Mixed} items={items} mode="review" label="Review" onExit={onExit} onDone={rs => {

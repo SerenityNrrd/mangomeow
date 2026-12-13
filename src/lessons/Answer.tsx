@@ -1,0 +1,71 @@
+// Two more ways to answer besides tapping a choice: say it, or type it.
+// Saying is only offered when a grown-up has turned voice on (see lib/listen.ts) and the answer is something
+// a child can say without being told it first (a number). Typing always works, with no signal.
+import { useEffect, useRef, useState } from 'preact/hooks'
+import { listen, matchNumber, matchWord, problemText, voiceOn, voicePrefs, warm } from '../lib/listen'
+import type { Lang } from '../lib/voice'
+import type { Item } from './parts'
+
+/** How an engine's questions can be answered besides tapping. */
+export interface Input { say?: boolean; type?: 'number' | 'word' }
+
+export const Mic = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" fill="currentColor" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+const Keys = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" stroke="currentColor" stroke-width="2" fill="none" /><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+
+export function AnswerTools({ item, input, onAnswer }: { item: Item; input: Input; onAnswer: (v: string | number) => void }) {
+  const say = !!input.say && voiceOn()
+  // Math answers are said in the language the family chose; a word is said in its own language.
+  const lang: Lang = typeof item.answer === 'number' ? voicePrefs().lang : item.data?.lang ?? 'en'
+  const [listening, setListening] = useState(false)
+  const [typing, setTyping] = useState(false)
+  const [text, setText] = useState('')
+  const [offer, setOffer] = useState<string | number | null>(null)
+  const [msg, setMsg] = useState('')
+  const stop = useRef<() => void>()
+  useEffect(() => { if (say) warm(lang); return () => stop.current?.() }, [])
+  if (!say && !input.type) return null
+
+  function hear() {
+    if (listening) { stop.current?.(); setListening(false); return }
+    setMsg(''); setOffer(null); setListening(true)
+    stop.current = listen(lang, h => {
+      setListening(false)
+      if (!h.said.length) return setMsg(problemText(h.problem ?? 'silence', lang))
+      const m = typeof item.answer === 'number' ? matchNumber(h.said, item.answer) : matchWord(h.said, item.answer, item.options.map(String))
+      if (m.kind === 'right') onAnswer(item.answer)
+      // Never mark a child wrong on what the phone thinks it heard: ask first.
+      else if (m.kind === 'other') setOffer(m.value)
+      else setMsg('I did not catch that. Try again, or tap your answer.')
+    })
+  }
+  function submit(e: Event) {
+    e.preventDefault()
+    const v = text.trim().toLowerCase()
+    if (!v) return
+    onAnswer(input.type === 'number' ? Number(v) : v)
+  }
+  return (
+    <div class="tools">
+      {offer !== null ? (
+        <div class="heard">
+          <p>I heard <b>{offer}</b>. Is that your answer?</p>
+          <div><button class="pill on" onClick={() => onAnswer(offer)}>Yes</button><button class="pill" onClick={() => setOffer(null)}>No, try again</button></div>
+        </div>
+      ) : (
+        <div class="toolrow">
+          {say && <button class={'pill' + (listening ? ' live' : '')} aria-pressed={listening} onClick={hear}><Mic />{listening ? 'Listening…' : 'Say it'}</button>}
+          {input.type && <button class={'pill' + (typing ? ' on' : '')} aria-pressed={typing} onClick={() => setTyping(!typing)}><Keys />Type it</button>}
+        </div>
+      )}
+      {typing && offer === null && (
+        <form class="typed" onSubmit={submit}>
+          <input value={text} aria-label="Type your answer" autoFocus autoComplete="off" autoCapitalize="off" spellcheck={false}
+            inputMode={input.type === 'number' ? 'numeric' : 'text'} maxLength={input.type === 'number' ? 2 : 12}
+            onInput={e => setText(input.type === 'number' ? e.currentTarget.value.replace(/\D/g, '') : e.currentTarget.value)} />
+          <button class="btn" disabled={!text.trim()}>OK</button>
+        </form>
+      )}
+      {msg && <p class="note" aria-live="polite">{msg}</p>}
+    </div>
+  )
+}

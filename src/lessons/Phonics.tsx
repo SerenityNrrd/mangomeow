@@ -29,6 +29,8 @@ export const phonicsEngine: Engine = {
   hint: () => 'Listen to every sound, first to last.',
   text: item => sounds(item.data.word),
   sheet: { how: 'Say each sound, then write the word. Sabihin ang bawat tunog, saka isulat ang salita.', blank: true },
+  // The word is said aloud in the question, so saying it back proves nothing; spelling it does.
+  input: () => ({ type: 'word' }),
   Learn: PhonicsLearn,
 }
 
