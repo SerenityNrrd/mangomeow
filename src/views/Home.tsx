@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'preact/hooks'
-import { Cat, Mango } from '../Art'
+import { Grow, Mango } from '../Art'
 import { Link } from '../app'
 import { Bar } from '../lessons/BarLesson'
 import { bytesThisVisit, formatBytes } from '../lib/store'
 
+// One stop per stage of the curriculum map. `id` is that stage's card on /curriculum.
 const ROAD = [
-  { t: 'Pre-K', s: 'Ages 3 to 4, play and sounds' },
-  { t: 'Kinder', s: 'Letters, counting to 20' },
-  { t: 'Grades 1 to 3', s: 'Phonics, bar models', pilot: true },
-  { t: 'Grades 4 to 6', s: 'Fractions, reading for meaning' },
-  { t: 'Grades 7 to 10', s: 'Algebra, science, essays' },
-  { t: 'Grades 11 to 12', s: 'Core subjects, two tracks' },
-  { t: 'College test', s: 'Review and mock exams', goal: true },
+  { id: 'prek', t: 'Pre-K', s: 'Ages 3 to 4, play and sounds' },
+  { id: 'k', t: 'Kinder', s: 'Letters, counting to 20' },
+  { id: 'g1-3', t: 'Grades 1 to 3', s: 'Phonics, bar models', pilot: true },
+  { id: 'g4-6', t: 'Grades 4 to 6', s: 'Fractions, reading for meaning' },
+  { id: 'g7-10', t: 'Grades 7 to 10', s: 'Algebra, science, essays' },
+  { id: 'g11-12', t: 'Grades 11 to 12', s: 'Core subjects, two tracks' },
+  { id: 'college', t: 'College test', s: 'Review and mock exams', goal: true },
 ]
 
 const DATA = [
@@ -71,13 +72,15 @@ export function Home() {
       <section class="band roadband"><div class="wrap">
         <p class="eyebrow">The road</p>
         <h2>One clear road, from first sounds to the college test</h2>
-        <p class="lead">Every stage follows the DepEd curriculum, so a child learning at home stays in step with school.</p>
+        <p class="lead">Every stage follows the DepEd curriculum, so a child learning at home stays in step with school. Our mango grows up along the way. Tap a stage to see its plan.</p>
         <ol class="road" aria-label="Levels from Pre-K to college entrance">
-          {ROAD.map(r => (
-            <li key={r.t} class={r.pilot ? 'pilot' : r.goal ? 'goal' : ''}>
-              {r.pilot && <span class="cat"><Cat size={44} /></span>}
-              <span class="stop" />
-              <div><b>{r.t}</b><small>{r.s}</small>{r.pilot && <span class="tag">Open now</span>}</div>
+          {ROAD.map((r, i) => (
+            <li key={r.id} class={r.pilot ? 'pilot' : r.goal ? 'goal' : ''}>
+              <Link href={`/curriculum#${r.id}`} class="roadlink">
+                <span class="fig"><Grow stage={i} size={66} /></span>
+                <span class="stop" />
+                <span class="rtxt"><b>{r.t}</b><small>{r.s}</small>{r.pilot && <span class="tag">Open now</span>}</span>
+              </Link>
             </li>
           ))}
         </ol>

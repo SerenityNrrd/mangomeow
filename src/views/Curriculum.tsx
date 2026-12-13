@@ -1,5 +1,7 @@
 // The curriculum map for parents and teachers. Loaded only when opened, to keep the home page light.
+import { useEffect, useState } from 'preact/hooks'
 import { Link } from '../app'
+import { Grow } from '../Art'
 import { BANDS, PHONICS } from '../lib/curriculum'
 import { MASTERED, PASS, QUICK_CHECK, REVIEW_DAYS, TEST_ITEMS } from '../lib/mastery'
 import { SKILLS } from '../lib/skills'
@@ -14,6 +16,9 @@ const LOOP: [string, string][] = [
 ]
 
 export default function Curriculum() {
+  // Arriving from a stop on the home page's road (/curriculum#g1-3): go to that stage and mark it.
+  const [here] = useState(() => location.hash.slice(1))
+  useEffect(() => { if (here) document.getElementById(here)?.scrollIntoView() }, [])
   return (
     <>
       <section class="band"><div class="wrap doc wide">
@@ -27,9 +32,10 @@ export default function Curriculum() {
 
         <h2>The road, stage by stage</h2>
         <div class="bands">
-          {BANDS.map(b => (
-            <article class={'card band-' + b.status} key={b.id}>
+          {BANDS.map((b, i) => (
+            <article class={'card band-' + b.status + (b.id === here ? ' here' : '')} id={b.id} key={b.id}>
               <header>
+                <Grow stage={i} size={44} />
                 <h3>{b.title}</h3>
                 <span class="tag">{b.status === 'open' ? 'Open now' : b.status === 'goal' ? 'The goal' : 'Coming'}</span>
               </header>

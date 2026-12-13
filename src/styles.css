@@ -86,16 +86,20 @@ label{font:600 14px var(--display);display:block;margin:12px 0 4px}
 .mc.p{background:var(--sun-soft);color:var(--amber)}
 .mc.w{background:var(--clay-soft);color:var(--clay)}
 .roadband{background:var(--card);border-block:1px solid var(--line)}
-.road{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
-.road::before{content:"";position:absolute;left:7%;right:7%;top:11px;height:4px;border-radius:2px;background:var(--line)}
-.road li{position:relative;text-align:center;padding:0 6px}
+.road{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.road::before{content:"";position:absolute;left:7%;right:7%;top:91px;height:4px;border-radius:2px;background:var(--line)}
+.road li{position:relative;text-align:center}
+.roadlink{display:block;text-decoration:none;padding:6px 6px 8px;border-radius:14px}
+.fig{display:flex;height:66px;align-items:flex-end;justify-content:center;margin-bottom:8px;transition:transform .2s}
+.roadlink:hover .fig{transform:translateY(-5px)}
+.roadlink:hover b{color:var(--leaf);text-decoration:underline;text-underline-offset:3px}
+.rtxt{display:block}
 .stop{display:block;width:26px;height:26px;margin:0 auto 12px;border-radius:50%;background:var(--card);border:4px solid var(--line2);position:relative;z-index:1}
 .road li.pilot .stop{background:var(--leaf);border-color:var(--leaf-soft);box-shadow:0 0 0 3px var(--leaf)}
 .road li.goal .stop{background:var(--sun);border-color:var(--sun-deep)}
 .road b{display:block;font:600 16px/1.2 var(--display)}
 .road small{display:block;font-size:13px;color:var(--soft);line-height:1.4;margin-top:2px}
 .road .tag{display:inline-block;margin-top:8px;background:var(--leaf);color:var(--on-leaf);font:600 12px var(--display);border-radius:999px;padding:2px 10px}
-.road .cat{position:absolute;left:50%;top:-50px;transform:translateX(-50%);z-index:2}
 .roadmore{margin:24px 0 0;font:600 15px var(--display)}
 .roadmore a,.more{color:var(--leaf);text-underline-offset:3px}
 .grid4,.grid3{display:grid;gap:16px;margin-top:22px}
@@ -222,7 +226,10 @@ button.ctr{background:#fff6e0;padding:0;cursor:pointer;min-height:40px}
 .loop b::before{content:counter(l) ". ";color:var(--amber)}
 .loop span{font-size:15px;color:var(--soft)}
 .bands{display:grid;gap:14px}
-.bands header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bands header{display:flex;align-items:center;gap:10px}
+.bands header h3{margin:0 auto 0 0}
+.bands .card{scroll-margin-top:84px}
+.bands .here{box-shadow:0 0 0 3px var(--sun)}
 .bands .tag{font:600 12px var(--display);border-radius:999px;padding:2px 10px;background:var(--line);color:var(--soft);white-space:nowrap}
 .bands .card p{color:var(--ink)}
 .bands .card p.note{color:var(--soft)}
@@ -316,7 +323,7 @@ td.c span{display:inline-block;min-width:3.6em;border-radius:8px;padding:3px 8px
 @media print{.cards{grid-template-columns:repeat(3,1fr)}.noprint{display:none!important}body{background:#fff}.band{padding:0}.sheet{border:0;margin:0;padding:0;max-width:none;break-after:page}.sheet:last-child{break-after:auto}}
 @media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.hero .wrap{grid-template-columns:minmax(0,1fr)}.preview{margin-top:8px}}
 @media(max-width:760px){.grid3,.forms,.signin{grid-template-columns:minmax(0,1fr)}
-.road{grid-template-columns:minmax(0,1fr);gap:0}.road::before{left:11px;right:auto;top:8px;bottom:8px;width:4px;height:auto}.road li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;text-align:left;align-items:start;padding:8px 0}.road li .stop{margin:0}.road .cat{left:auto;right:0;top:0;transform:none}}
+.road{grid-template-columns:minmax(0,1fr);gap:0}.road::before{left:11px;right:auto;top:20px;bottom:20px;width:4px;height:auto}.roadlink{display:grid;grid-template-columns:26px minmax(0,1fr) 48px;gap:14px;text-align:left;align-items:center;padding:8px 0}.road .stop{margin:0;order:1}.rtxt{order:2}.fig{order:3;height:auto;margin:0}.fig svg{width:44px;height:44px}}
 /* On a real phone, the app fills the screen instead of sitting in a card. */
 @media(max-width:600px){.learn{padding:0}.phone{border:0;border-radius:0;box-shadow:none}.scr,.setup{min-height:calc(100svh - 54px)}.top.kid .tabs{display:none}.grid4{grid-template-columns:minmax(0,1fr)}.joinbox{grid-template-columns:minmax(0,1fr)}.tabs a{padding:8px 10px;font-size:14px}.pv-offline{right:0}.pv-offline span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

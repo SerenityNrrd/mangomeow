@@ -39,6 +39,7 @@ The look has to earn a parent's and a teacher's trust and still feel friendly to
 - **Type:** Lexend (made for reading fluency) for headings and lesson content; body text uses the phone's own font to save data.
 - **Low blue light:** cream paper instead of white, warm brown ink instead of black, accents from mango, leaf green and clay, a warm dark mode, and no blue or purple surfaces. Keep the blue channel of any large area low.
 - **Eye rest:** after 20 minutes of lessons the kid app pauses between lessons for 20 seconds and asks the child to look far away (the 20-20-20 rule, `RestEyes` in `src/views/Learn.tsx`). Breaks do more for tired eyes than colors do.
+- **The mascot grows up:** on the road (home page and curriculum map) it starts as a plain mango at Pre-K and gains a face, ears, whiskers and a tail stage by stage, ending as a cat in a graduation cap at the college test (`Grow` in `src/Art.tsx`). Each stop on the home page's road links to that stage's plan (`/curriculum#g1-3`).
 - **On phones** the kid app keeps only the logo in the header, so lessons get the whole screen.
 
 ## Voices
