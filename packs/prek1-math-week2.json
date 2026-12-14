@@ -1,0 +1,453 @@
+{
+  "id": "prek1-math-week2",
+  "title": "Pre-K1 math, week 2",
+  "grade": "prek1",
+  "week": 2,
+  "skills": [
+    "pk1-count10",
+    "pk1-size"
+  ],
+  "lessons": {
+    "pk1-count10": {
+      "min": 3,
+      "max": 10,
+      "dots": true,
+      "things": [
+        {
+          "pic": "math/mangga",
+          "alt": "mango",
+          "many": "mangoes",
+          "ask": {
+            "fil": "Ilan ang mangga?",
+            "en": "How many mangoes?"
+          }
+        },
+        {
+          "pic": "math/saging",
+          "alt": "banana",
+          "many": "bananas",
+          "ask": {
+            "fil": "Ilan ang saging?",
+            "en": "How many bananas?"
+          }
+        },
+        {
+          "pic": "math/sisiw",
+          "alt": "chick",
+          "many": "chicks",
+          "ask": {
+            "fil": "Ilan ang sisiw?",
+            "en": "How many chicks?"
+          }
+        },
+        {
+          "pic": "math/isda",
+          "alt": "fish",
+          "many": "fish",
+          "ask": {
+            "fil": "Ilan ang isda?",
+            "en": "How many fish?"
+          }
+        },
+        {
+          "pic": "math/gumamela",
+          "alt": "gumamela flower",
+          "many": "gumamela flowers",
+          "ask": {
+            "fil": "Ilan ang gumamela?",
+            "en": "How many gumamela flowers?"
+          }
+        },
+        {
+          "pic": "math/kalamansi",
+          "alt": "calamansi",
+          "many": "calamansi",
+          "ask": {
+            "fil": "Ilan ang kalamansi?",
+            "en": "How many calamansi?"
+          }
+        },
+        {
+          "pic": "math/kamatis",
+          "alt": "tomato",
+          "many": "tomatoes",
+          "ask": {
+            "fil": "Ilan ang kamatis?",
+            "en": "How many tomatoes?"
+          }
+        },
+        {
+          "pic": "math/karot",
+          "alt": "carrot",
+          "many": "carrots",
+          "ask": {
+            "fil": "Ilan ang karot?",
+            "en": "How many carrots?"
+          }
+        },
+        {
+          "pic": "math/lobo",
+          "alt": "balloon",
+          "many": "balloons",
+          "ask": {
+            "fil": "Ilan ang lobo?",
+            "en": "How many balloons?"
+          }
+        },
+        {
+          "pic": "math/dahon",
+          "alt": "leaf",
+          "many": "leaves",
+          "ask": {
+            "fil": "Ilan ang dahon?",
+            "en": "How many leaves?"
+          }
+        },
+        {
+          "pic": "math/itlog",
+          "alt": "egg",
+          "many": "eggs",
+          "ask": {
+            "fil": "Ilan ang itlog?",
+            "en": "How many eggs?"
+          }
+        },
+        {
+          "pic": "math/bituin",
+          "alt": "star",
+          "many": "stars",
+          "ask": {
+            "fil": "Ilan ang bituin?",
+            "en": "How many stars?"
+          }
+        },
+        {
+          "pic": "math/kendi",
+          "alt": "candy",
+          "many": "candies",
+          "ask": {
+            "fil": "Ilan ang kendi?",
+            "en": "How many candies?"
+          }
+        },
+        {
+          "pic": "math/kalabaw",
+          "alt": "carabao",
+          "many": "carabaos",
+          "ask": {
+            "fil": "Ilan ang kalabaw?",
+            "en": "How many carabaos?"
+          }
+        }
+      ],
+      "learn": {
+        "intro": {
+          "fil": "Bilangin natin. Pindutin ang bawat isa.",
+          "en": "Let's count. Touch each one."
+        },
+        "last": {
+          "fil": "Ang huling bilang ang nagsasabi kung ilan lahat.",
+          "en": "The last number tells how many in all."
+        },
+        "counts": [
+          6,
+          9
+        ]
+      },
+      "say": {
+        "en": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "How many mangoes?",
+          "How many bananas?",
+          "How many chicks?",
+          "How many fish?",
+          "How many gumamela flowers?",
+          "How many calamansi?",
+          "How many tomatoes?",
+          "How many carrots?",
+          "How many balloons?",
+          "How many leaves?",
+          "How many eggs?",
+          "How many stars?",
+          "How many candies?",
+          "How many carabaos?",
+          "Let's count. Touch each one.",
+          "The last number tells how many in all."
+        ],
+        "fil": [
+          "Tama!",
+          "Magaling!",
+          "Subukan ulit.",
+          "Ilan ang mangga?",
+          "Ilan ang saging?",
+          "Ilan ang sisiw?",
+          "Ilan ang isda?",
+          "Ilan ang gumamela?",
+          "Ilan ang kalamansi?",
+          "Ilan ang kamatis?",
+          "Ilan ang karot?",
+          "Ilan ang lobo?",
+          "Ilan ang dahon?",
+          "Ilan ang itlog?",
+          "Ilan ang bituin?",
+          "Ilan ang kendi?",
+          "Ilan ang kalabaw?",
+          "Bilangin natin. Pindutin ang bawat isa.",
+          "Ang huling bilang ang nagsasabi kung ilan lahat."
+        ]
+      },
+      "pics": [
+        "math/bituin",
+        "math/dahon",
+        "math/gumamela",
+        "math/isda",
+        "math/itlog",
+        "math/kalabaw",
+        "math/kalamansi",
+        "math/kamatis",
+        "math/karot",
+        "math/kendi",
+        "math/lobo",
+        "math/mangga",
+        "math/saging",
+        "math/sisiw"
+      ]
+    },
+    "pk1-size": {
+      "things": [
+        {
+          "pic": "math/kalabaw",
+          "alt": "carabao",
+          "many": "carabaos"
+        },
+        {
+          "pic": "math/mangga",
+          "alt": "mango",
+          "many": "mangoes"
+        },
+        {
+          "pic": "math/sisiw",
+          "alt": "chick",
+          "many": "chicks"
+        },
+        {
+          "pic": "math/isda",
+          "alt": "fish",
+          "many": "fish"
+        },
+        {
+          "pic": "math/gumamela",
+          "alt": "gumamela flower",
+          "many": "gumamela flowers"
+        },
+        {
+          "pic": "math/lobo",
+          "alt": "balloon",
+          "many": "balloons"
+        },
+        {
+          "pic": "math/saging",
+          "alt": "banana",
+          "many": "bananas"
+        },
+        {
+          "pic": "math/kamatis",
+          "alt": "tomato",
+          "many": "tomatoes"
+        },
+        {
+          "pic": "math/itlog",
+          "alt": "egg",
+          "many": "eggs"
+        },
+        {
+          "pic": "math/bituin",
+          "alt": "star",
+          "many": "stars"
+        },
+        {
+          "pic": "math/karot",
+          "alt": "carrot",
+          "many": "carrots"
+        },
+        {
+          "pic": "math/kendi",
+          "alt": "candy",
+          "many": "candies"
+        },
+        {
+          "pic": "math/bibingka",
+          "alt": "bibingka",
+          "many": "bibingka"
+        },
+        {
+          "pic": "math/dahon",
+          "alt": "leaf",
+          "many": "leaves"
+        }
+      ],
+      "ask": {
+        "big": {
+          "fil": "Alin ang malaki?",
+          "en": "Which one is big?"
+        },
+        "small": {
+          "fil": "Alin ang maliit?",
+          "en": "Which one is small?"
+        }
+      },
+      "name": {
+        "big": {
+          "fil": "malaki",
+          "en": "big"
+        },
+        "small": {
+          "fil": "maliit",
+          "en": "small"
+        }
+      },
+      "all": {
+        "big": {
+          "fil": "Hanapin lahat ng malaki.",
+          "en": "Find all the big ones."
+        },
+        "small": {
+          "fil": "Hanapin lahat ng maliit.",
+          "en": "Find all the small ones."
+        }
+      },
+      "learn": {
+        "intro": {
+          "fil": "Pindutin ang malaki at ang maliit.",
+          "en": "Touch the big one and the small one."
+        }
+      },
+      "say": {
+        "en": [
+          "Which one is big?",
+          "Which one is small?",
+          "big",
+          "small",
+          "Find all the big ones.",
+          "Find all the small ones.",
+          "Touch the big one and the small one."
+        ],
+        "fil": [
+          "Tama!",
+          "Magaling!",
+          "Subukan ulit.",
+          "Alin ang malaki?",
+          "Alin ang maliit?",
+          "malaki",
+          "maliit",
+          "Hanapin lahat ng malaki.",
+          "Hanapin lahat ng maliit.",
+          "Pindutin ang malaki at ang maliit."
+        ]
+      },
+      "pics": [
+        "math/bibingka",
+        "math/bituin",
+        "math/dahon",
+        "math/gumamela",
+        "math/isda",
+        "math/itlog",
+        "math/kalabaw",
+        "math/kamatis",
+        "math/karot",
+        "math/kendi",
+        "math/lobo",
+        "math/mangga",
+        "math/saging",
+        "math/sisiw"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/1.mp3",
+    "/packs/media/en/10.mp3",
+    "/packs/media/en/2.mp3",
+    "/packs/media/en/3.mp3",
+    "/packs/media/en/4.mp3",
+    "/packs/media/en/5.mp3",
+    "/packs/media/en/6.mp3",
+    "/packs/media/en/7.mp3",
+    "/packs/media/en/8.mp3",
+    "/packs/media/en/9.mp3",
+    "/packs/media/en/big.mp3",
+    "/packs/media/en/find-all-the-big-ones.mp3",
+    "/packs/media/en/find-all-the-small-ones.mp3",
+    "/packs/media/en/good-job.mp3",
+    "/packs/media/en/how-many-balloons.mp3",
+    "/packs/media/en/how-many-bananas.mp3",
+    "/packs/media/en/how-many-calamansi.mp3",
+    "/packs/media/en/how-many-candies.mp3",
+    "/packs/media/en/how-many-carabaos.mp3",
+    "/packs/media/en/how-many-carrots.mp3",
+    "/packs/media/en/how-many-chicks.mp3",
+    "/packs/media/en/how-many-eggs.mp3",
+    "/packs/media/en/how-many-fish.mp3",
+    "/packs/media/en/how-many-gumamela-flowers.mp3",
+    "/packs/media/en/how-many-leaves.mp3",
+    "/packs/media/en/how-many-mangoes.mp3",
+    "/packs/media/en/how-many-stars.mp3",
+    "/packs/media/en/how-many-tomatoes.mp3",
+    "/packs/media/en/let-s-count-touch-each-one.mp3",
+    "/packs/media/en/small.mp3",
+    "/packs/media/en/the-last-number-tells-how-many-in-all.mp3",
+    "/packs/media/en/touch-the-big-one-and-the-small-one.mp3",
+    "/packs/media/en/try-again.mp3",
+    "/packs/media/en/which-one-is-big.mp3",
+    "/packs/media/en/which-one-is-small.mp3",
+    "/packs/media/fil/alin-ang-malaki.mp3",
+    "/packs/media/fil/alin-ang-maliit.mp3",
+    "/packs/media/fil/ang-huling-bilang-ang-nagsasabi-kung-ilan-lahat.mp3",
+    "/packs/media/fil/bilangin-natin-pindutin-ang-bawat-isa.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-malaki.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-maliit.mp3",
+    "/packs/media/fil/ilan-ang-bituin.mp3",
+    "/packs/media/fil/ilan-ang-dahon.mp3",
+    "/packs/media/fil/ilan-ang-gumamela.mp3",
+    "/packs/media/fil/ilan-ang-isda.mp3",
+    "/packs/media/fil/ilan-ang-itlog.mp3",
+    "/packs/media/fil/ilan-ang-kalabaw.mp3",
+    "/packs/media/fil/ilan-ang-kalamansi.mp3",
+    "/packs/media/fil/ilan-ang-kamatis.mp3",
+    "/packs/media/fil/ilan-ang-karot.mp3",
+    "/packs/media/fil/ilan-ang-kendi.mp3",
+    "/packs/media/fil/ilan-ang-lobo.mp3",
+    "/packs/media/fil/ilan-ang-mangga.mp3",
+    "/packs/media/fil/ilan-ang-saging.mp3",
+    "/packs/media/fil/ilan-ang-sisiw.mp3",
+    "/packs/media/fil/magaling.mp3",
+    "/packs/media/fil/malaki.mp3",
+    "/packs/media/fil/maliit.mp3",
+    "/packs/media/fil/pindutin-ang-malaki-at-ang-maliit.mp3",
+    "/packs/media/fil/subukan-ulit.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/pics/math/bibingka.svg",
+    "/packs/media/pics/math/bituin.svg",
+    "/packs/media/pics/math/dahon.svg",
+    "/packs/media/pics/math/gumamela.svg",
+    "/packs/media/pics/math/isda.svg",
+    "/packs/media/pics/math/itlog.svg",
+    "/packs/media/pics/math/kalabaw.svg",
+    "/packs/media/pics/math/kalamansi.svg",
+    "/packs/media/pics/math/kamatis.svg",
+    "/packs/media/pics/math/karot.svg",
+    "/packs/media/pics/math/kendi.svg",
+    "/packs/media/pics/math/lobo.svg",
+    "/packs/media/pics/math/mangga.svg",
+    "/packs/media/pics/math/saging.svg",
+    "/packs/media/pics/math/sisiw.svg"
+  ]
+}

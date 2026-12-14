@@ -1,0 +1,431 @@
+{
+  "id": "prek1-read-week1",
+  "title": "Pre-K1 reading, week 1",
+  "grade": "prek1",
+  "week": 1,
+  "skills": [
+    "pk1-hayop",
+    "pk1-animals"
+  ],
+  "lessons": {
+    "pk1-hayop": {
+      "lang": "fil",
+      "ask": "Nasaan ang {w}?",
+      "alts": {
+        "aso": {
+          "ask": "Aling hayop ang nagsasabing aw aw?"
+        },
+        "pusa": {
+          "ask": "Aling hayop ang nagsasabing ngiyaw?"
+        },
+        "manok": {
+          "ask": "Aling hayop ang nagsasabing tiktilaok?"
+        },
+        "bibe": {
+          "ask": "Aling hayop ang nagsasabing kwak kwak?"
+        },
+        "baka": {
+          "ask": "Aling hayop ang nagsasabing moo?"
+        },
+        "baboy": {
+          "ask": "Aling hayop ang nagsasabing oink oink?"
+        },
+        "kambing": {
+          "ask": "Aling hayop ang nagsasabing meee?"
+        },
+        "palaka": {
+          "ask": "Aling hayop ang nagsasabing kokak?"
+        }
+      },
+      "words": [
+        {
+          "w": "aso",
+          "pic": "read/dog"
+        },
+        {
+          "w": "pusa",
+          "pic": "read/cat"
+        },
+        {
+          "w": "manok",
+          "pic": "read/chicken"
+        },
+        {
+          "w": "bibe",
+          "pic": "read/duck"
+        },
+        {
+          "w": "isda",
+          "pic": "read/fish"
+        },
+        {
+          "w": "kalabaw",
+          "pic": "read/carabao"
+        },
+        {
+          "w": "baboy",
+          "pic": "read/pig"
+        },
+        {
+          "w": "ibon",
+          "pic": "read/bird"
+        },
+        {
+          "w": "baka",
+          "pic": "read/cow"
+        },
+        {
+          "w": "kambing",
+          "pic": "read/goat"
+        },
+        {
+          "w": "kabayo",
+          "pic": "read/horse"
+        },
+        {
+          "w": "palaka",
+          "pic": "read/frog"
+        },
+        {
+          "w": "paruparo",
+          "pic": "read/butterfly"
+        },
+        {
+          "w": "bubuyog",
+          "pic": "read/bee"
+        },
+        {
+          "w": "daga",
+          "pic": "read/mouse"
+        }
+      ],
+      "say": {
+        "fil": [
+          "Pindutin ang bawat larawan para marinig ang pangalan nito.",
+          "Nasaan ang aso?",
+          "Nasaan ang pusa?",
+          "Nasaan ang manok?",
+          "Nasaan ang bibe?",
+          "Nasaan ang isda?",
+          "Nasaan ang kalabaw?",
+          "Nasaan ang baboy?",
+          "Nasaan ang ibon?",
+          "Nasaan ang baka?",
+          "Nasaan ang kambing?",
+          "Nasaan ang kabayo?",
+          "Nasaan ang palaka?",
+          "Nasaan ang paruparo?",
+          "Nasaan ang bubuyog?",
+          "Nasaan ang daga?",
+          "Aling hayop ang nagsasabing aw aw?",
+          "Aling hayop ang nagsasabing ngiyaw?",
+          "Aling hayop ang nagsasabing tiktilaok?",
+          "Aling hayop ang nagsasabing kwak kwak?",
+          "Aling hayop ang nagsasabing moo?",
+          "Aling hayop ang nagsasabing oink oink?",
+          "Aling hayop ang nagsasabing meee?",
+          "Aling hayop ang nagsasabing kokak?",
+          "aso",
+          "pusa",
+          "manok",
+          "bibe",
+          "isda",
+          "kalabaw",
+          "baboy",
+          "ibon",
+          "baka",
+          "kambing",
+          "kabayo",
+          "palaka",
+          "paruparo",
+          "bubuyog",
+          "daga"
+        ]
+      },
+      "pics": [
+        "read/bee",
+        "read/bird",
+        "read/butterfly",
+        "read/carabao",
+        "read/cat",
+        "read/chicken",
+        "read/cow",
+        "read/dog",
+        "read/duck",
+        "read/fish",
+        "read/frog",
+        "read/goat",
+        "read/horse",
+        "read/mouse",
+        "read/pig"
+      ]
+    },
+    "pk1-animals": {
+      "lang": "en",
+      "ask": "Where is the {w}?",
+      "alts": {
+        "dog": {
+          "ask": "Which animal says woof woof?"
+        },
+        "cat": {
+          "ask": "Which animal says meow?"
+        },
+        "chicken": {
+          "ask": "Which animal says cock-a-doodle-doo?"
+        },
+        "duck": {
+          "ask": "Which animal says quack quack?"
+        },
+        "cow": {
+          "ask": "Which animal says moo?"
+        },
+        "pig": {
+          "ask": "Which animal says oink oink?"
+        },
+        "goat": {
+          "ask": "Which animal says maa?"
+        },
+        "frog": {
+          "ask": "Which animal says ribbit?"
+        },
+        "bee": {
+          "ask": "Which animal says buzz?"
+        },
+        "bird": {
+          "ask": "Which animal says tweet tweet?"
+        },
+        "mouse": {
+          "ask": "Which animal says squeak?"
+        }
+      },
+      "words": [
+        {
+          "w": "dog",
+          "pic": "read/dog"
+        },
+        {
+          "w": "cat",
+          "pic": "read/cat"
+        },
+        {
+          "w": "chicken",
+          "pic": "read/chicken"
+        },
+        {
+          "w": "duck",
+          "pic": "read/duck"
+        },
+        {
+          "w": "fish",
+          "pic": "read/fish"
+        },
+        {
+          "w": "carabao",
+          "pic": "read/carabao"
+        },
+        {
+          "w": "pig",
+          "pic": "read/pig"
+        },
+        {
+          "w": "bird",
+          "pic": "read/bird"
+        },
+        {
+          "w": "cow",
+          "pic": "read/cow"
+        },
+        {
+          "w": "goat",
+          "pic": "read/goat"
+        },
+        {
+          "w": "horse",
+          "pic": "read/horse"
+        },
+        {
+          "w": "frog",
+          "pic": "read/frog"
+        },
+        {
+          "w": "butterfly",
+          "pic": "read/butterfly"
+        },
+        {
+          "w": "bee",
+          "pic": "read/bee"
+        },
+        {
+          "w": "mouse",
+          "pic": "read/mouse"
+        }
+      ],
+      "say": {
+        "en": [
+          "Tap each picture to hear its name.",
+          "Where is the dog?",
+          "Where is the cat?",
+          "Where is the chicken?",
+          "Where is the duck?",
+          "Where is the fish?",
+          "Where is the carabao?",
+          "Where is the pig?",
+          "Where is the bird?",
+          "Where is the cow?",
+          "Where is the goat?",
+          "Where is the horse?",
+          "Where is the frog?",
+          "Where is the butterfly?",
+          "Where is the bee?",
+          "Where is the mouse?",
+          "Which animal says woof woof?",
+          "Which animal says meow?",
+          "Which animal says cock-a-doodle-doo?",
+          "Which animal says quack quack?",
+          "Which animal says moo?",
+          "Which animal says oink oink?",
+          "Which animal says maa?",
+          "Which animal says ribbit?",
+          "Which animal says buzz?",
+          "Which animal says tweet tweet?",
+          "Which animal says squeak?",
+          "dog",
+          "cat",
+          "chicken",
+          "duck",
+          "fish",
+          "carabao",
+          "pig",
+          "bird",
+          "cow",
+          "goat",
+          "horse",
+          "frog",
+          "butterfly",
+          "bee",
+          "mouse"
+        ]
+      },
+      "pics": [
+        "read/bee",
+        "read/bird",
+        "read/butterfly",
+        "read/carabao",
+        "read/cat",
+        "read/chicken",
+        "read/cow",
+        "read/dog",
+        "read/duck",
+        "read/fish",
+        "read/frog",
+        "read/goat",
+        "read/horse",
+        "read/mouse",
+        "read/pig"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/bee.mp3",
+    "/packs/media/en/bird.mp3",
+    "/packs/media/en/butterfly.mp3",
+    "/packs/media/en/carabao.mp3",
+    "/packs/media/en/cat.mp3",
+    "/packs/media/en/chicken.mp3",
+    "/packs/media/en/cow.mp3",
+    "/packs/media/en/dog.mp3",
+    "/packs/media/en/duck.mp3",
+    "/packs/media/en/fish.mp3",
+    "/packs/media/en/frog.mp3",
+    "/packs/media/en/goat.mp3",
+    "/packs/media/en/good-job.mp3",
+    "/packs/media/en/horse.mp3",
+    "/packs/media/en/mouse.mp3",
+    "/packs/media/en/pig.mp3",
+    "/packs/media/en/tap-each-picture-to-hear-its-name.mp3",
+    "/packs/media/en/try-again.mp3",
+    "/packs/media/en/where-is-the-bee.mp3",
+    "/packs/media/en/where-is-the-bird.mp3",
+    "/packs/media/en/where-is-the-butterfly.mp3",
+    "/packs/media/en/where-is-the-carabao.mp3",
+    "/packs/media/en/where-is-the-cat.mp3",
+    "/packs/media/en/where-is-the-chicken.mp3",
+    "/packs/media/en/where-is-the-cow.mp3",
+    "/packs/media/en/where-is-the-dog.mp3",
+    "/packs/media/en/where-is-the-duck.mp3",
+    "/packs/media/en/where-is-the-fish.mp3",
+    "/packs/media/en/where-is-the-frog.mp3",
+    "/packs/media/en/where-is-the-goat.mp3",
+    "/packs/media/en/where-is-the-horse.mp3",
+    "/packs/media/en/where-is-the-mouse.mp3",
+    "/packs/media/en/where-is-the-pig.mp3",
+    "/packs/media/en/which-animal-says-buzz.mp3",
+    "/packs/media/en/which-animal-says-cock-a-doodle-doo.mp3",
+    "/packs/media/en/which-animal-says-maa.mp3",
+    "/packs/media/en/which-animal-says-meow.mp3",
+    "/packs/media/en/which-animal-says-moo.mp3",
+    "/packs/media/en/which-animal-says-oink-oink.mp3",
+    "/packs/media/en/which-animal-says-quack-quack.mp3",
+    "/packs/media/en/which-animal-says-ribbit.mp3",
+    "/packs/media/en/which-animal-says-squeak.mp3",
+    "/packs/media/en/which-animal-says-tweet-tweet.mp3",
+    "/packs/media/en/which-animal-says-woof-woof.mp3",
+    "/packs/media/fil/aling-hayop-ang-nagsasabing-aw-aw.mp3",
+    "/packs/media/fil/aling-hayop-ang-nagsasabing-kokak.mp3",
+    "/packs/media/fil/aling-hayop-ang-nagsasabing-kwak-kwak.mp3",
+    "/packs/media/fil/aling-hayop-ang-nagsasabing-meee.mp3",
+    "/packs/media/fil/aling-hayop-ang-nagsasabing-moo.mp3",
+    "/packs/media/fil/aling-hayop-ang-nagsasabing-ngiyaw.mp3",
+    "/packs/media/fil/aling-hayop-ang-nagsasabing-oink-oink.mp3",
+    "/packs/media/fil/aling-hayop-ang-nagsasabing-tiktilaok.mp3",
+    "/packs/media/fil/aso.mp3",
+    "/packs/media/fil/baboy.mp3",
+    "/packs/media/fil/baka.mp3",
+    "/packs/media/fil/bibe.mp3",
+    "/packs/media/fil/bubuyog.mp3",
+    "/packs/media/fil/daga.mp3",
+    "/packs/media/fil/ibon.mp3",
+    "/packs/media/fil/isda.mp3",
+    "/packs/media/fil/kabayo.mp3",
+    "/packs/media/fil/kalabaw.mp3",
+    "/packs/media/fil/kambing.mp3",
+    "/packs/media/fil/magaling.mp3",
+    "/packs/media/fil/manok.mp3",
+    "/packs/media/fil/nasaan-ang-aso.mp3",
+    "/packs/media/fil/nasaan-ang-baboy.mp3",
+    "/packs/media/fil/nasaan-ang-baka.mp3",
+    "/packs/media/fil/nasaan-ang-bibe.mp3",
+    "/packs/media/fil/nasaan-ang-bubuyog.mp3",
+    "/packs/media/fil/nasaan-ang-daga.mp3",
+    "/packs/media/fil/nasaan-ang-ibon.mp3",
+    "/packs/media/fil/nasaan-ang-isda.mp3",
+    "/packs/media/fil/nasaan-ang-kabayo.mp3",
+    "/packs/media/fil/nasaan-ang-kalabaw.mp3",
+    "/packs/media/fil/nasaan-ang-kambing.mp3",
+    "/packs/media/fil/nasaan-ang-manok.mp3",
+    "/packs/media/fil/nasaan-ang-palaka.mp3",
+    "/packs/media/fil/nasaan-ang-paruparo.mp3",
+    "/packs/media/fil/nasaan-ang-pusa.mp3",
+    "/packs/media/fil/palaka.mp3",
+    "/packs/media/fil/paruparo.mp3",
+    "/packs/media/fil/pindutin-ang-bawat-larawan-para-marinig-ang-pangalan-nito.mp3",
+    "/packs/media/fil/pusa.mp3",
+    "/packs/media/fil/subukan-ulit.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/pics/read/bee.svg",
+    "/packs/media/pics/read/bird.svg",
+    "/packs/media/pics/read/butterfly.svg",
+    "/packs/media/pics/read/carabao.svg",
+    "/packs/media/pics/read/cat.svg",
+    "/packs/media/pics/read/chicken.svg",
+    "/packs/media/pics/read/cow.svg",
+    "/packs/media/pics/read/dog.svg",
+    "/packs/media/pics/read/duck.svg",
+    "/packs/media/pics/read/fish.svg",
+    "/packs/media/pics/read/frog.svg",
+    "/packs/media/pics/read/goat.svg",
+    "/packs/media/pics/read/horse.svg",
+    "/packs/media/pics/read/mouse.svg",
+    "/packs/media/pics/read/pig.svg"
+  ]
+}

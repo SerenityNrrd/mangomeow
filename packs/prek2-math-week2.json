@@ -1,0 +1,436 @@
+{
+  "id": "prek2-math-week2",
+  "title": "Pre-K2 math, week 2",
+  "grade": "prek2",
+  "week": 2,
+  "skills": [
+    "pk2-shape",
+    "pk2-pattern"
+  ],
+  "lessons": {
+    "pk2-shape": {
+      "shapes": [
+        {
+          "id": "circle",
+          "name": {
+            "fil": "bilog",
+            "en": "circle"
+          },
+          "find": {
+            "fil": "Hanapin ang bilog.",
+            "en": "Find the circle."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng bilog.",
+            "en": "Find all the circles."
+          },
+          "things": [
+            {
+              "pic": "math/bibingka",
+              "alt": "bibingka"
+            },
+            {
+              "pic": "math/orasan",
+              "alt": "clock"
+            }
+          ]
+        },
+        {
+          "id": "square",
+          "name": {
+            "fil": "parisukat",
+            "en": "square"
+          },
+          "find": {
+            "fil": "Hanapin ang parisukat.",
+            "en": "Find the square."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng parisukat.",
+            "en": "Find all the squares."
+          },
+          "things": [
+            {
+              "pic": "math/bintana",
+              "alt": "window"
+            },
+            {
+              "pic": "math/biskwit",
+              "alt": "square biscuit"
+            }
+          ]
+        },
+        {
+          "id": "triangle",
+          "name": {
+            "fil": "tatsulok",
+            "en": "triangle"
+          },
+          "find": {
+            "fil": "Hanapin ang tatsulok.",
+            "en": "Find the triangle."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng tatsulok.",
+            "en": "Find all the triangles."
+          },
+          "things": [
+            {
+              "pic": "math/sandwich",
+              "alt": "sandwich"
+            },
+            {
+              "pic": "math/banderitas",
+              "alt": "fiesta flag"
+            }
+          ]
+        },
+        {
+          "id": "rectangle",
+          "name": {
+            "fil": "parihaba",
+            "en": "rectangle"
+          },
+          "find": {
+            "fil": "Hanapin ang parihaba.",
+            "en": "Find the rectangle."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng parihaba.",
+            "en": "Find all the rectangles."
+          },
+          "things": [
+            {
+              "pic": "math/pinto",
+              "alt": "door"
+            },
+            {
+              "pic": "math/aklat",
+              "alt": "book"
+            }
+          ]
+        }
+      ],
+      "kinds": [
+        "find",
+        "match"
+      ],
+      "match": {
+        "fil": "Hanapin ang kahugis nito.",
+        "en": "Find the same shape as this."
+      },
+      "learn": {
+        "intro": {
+          "fil": "Pindutin ang bawat hugis at pakinggan ang pangalan nito.",
+          "en": "Touch each shape and hear its name."
+        }
+      },
+      "say": {
+        "en": [
+          "circle",
+          "Find the circle.",
+          "Find all the circles.",
+          "square",
+          "Find the square.",
+          "Find all the squares.",
+          "triangle",
+          "Find the triangle.",
+          "Find all the triangles.",
+          "rectangle",
+          "Find the rectangle.",
+          "Find all the rectangles.",
+          "Find the same shape as this.",
+          "Touch each shape and hear its name."
+        ],
+        "fil": [
+          "Tama!",
+          "Magaling!",
+          "Subukan ulit.",
+          "bilog",
+          "Hanapin ang bilog.",
+          "Hanapin lahat ng bilog.",
+          "parisukat",
+          "Hanapin ang parisukat.",
+          "Hanapin lahat ng parisukat.",
+          "tatsulok",
+          "Hanapin ang tatsulok.",
+          "Hanapin lahat ng tatsulok.",
+          "parihaba",
+          "Hanapin ang parihaba.",
+          "Hanapin lahat ng parihaba.",
+          "Hanapin ang kahugis nito.",
+          "Pindutin ang bawat hugis at pakinggan ang pangalan nito."
+        ]
+      },
+      "pics": [
+        "math/aklat",
+        "math/banderitas",
+        "math/bibingka",
+        "math/bintana",
+        "math/biskwit",
+        "math/orasan",
+        "math/pinto",
+        "math/sandwich"
+      ]
+    },
+    "pk2-pattern": {
+      "units": [
+        {
+          "id": "mango",
+          "fil": "mangga",
+          "pic": "math/mangga"
+        },
+        {
+          "id": "banana",
+          "fil": "saging",
+          "pic": "math/saging"
+        },
+        {
+          "id": "chick",
+          "fil": "sisiw",
+          "pic": "math/sisiw"
+        },
+        {
+          "id": "fish",
+          "fil": "isda",
+          "pic": "math/isda"
+        },
+        {
+          "id": "calamansi",
+          "fil": "kalamansi",
+          "pic": "math/kalamansi"
+        },
+        {
+          "id": "gumamela",
+          "fil": "gumamela",
+          "pic": "math/gumamela"
+        },
+        {
+          "id": "tomato",
+          "fil": "kamatis",
+          "pic": "math/kamatis"
+        },
+        {
+          "id": "carrot",
+          "fil": "karot",
+          "pic": "math/karot"
+        },
+        {
+          "id": "egg",
+          "fil": "itlog",
+          "pic": "math/itlog"
+        },
+        {
+          "id": "star",
+          "fil": "bituin",
+          "pic": "math/bituin"
+        },
+        {
+          "id": "balloon",
+          "fil": "lobo",
+          "pic": "math/lobo"
+        },
+        {
+          "id": "leaf",
+          "fil": "dahon",
+          "pic": "math/dahon"
+        },
+        {
+          "id": "red",
+          "fil": "pula",
+          "hex": "#d6402e"
+        },
+        {
+          "id": "yellow",
+          "fil": "dilaw",
+          "hex": "#ffc233"
+        },
+        {
+          "id": "green",
+          "fil": "berde",
+          "hex": "#3f9a55"
+        },
+        {
+          "id": "orange",
+          "fil": "kahel",
+          "hex": "#f08a24"
+        },
+        {
+          "id": "blue",
+          "fil": "asul",
+          "hex": "#3f7fd0"
+        },
+        {
+          "id": "circle",
+          "fil": "bilog",
+          "shape": "circle",
+          "hex": "#ffc233"
+        },
+        {
+          "id": "square",
+          "fil": "parisukat",
+          "shape": "square",
+          "hex": "#f08a6c"
+        },
+        {
+          "id": "triangle",
+          "fil": "tatsulok",
+          "shape": "triangle",
+          "hex": "#6dc08b"
+        },
+        {
+          "id": "rectangle",
+          "fil": "parihaba",
+          "shape": "rectangle",
+          "hex": "#e8a64a"
+        }
+      ],
+      "len": [
+        4,
+        6
+      ],
+      "ask": {
+        "fil": "Ano ang susunod?",
+        "en": "What comes next?"
+      },
+      "learn": {
+        "intro": {
+          "fil": "Sabihin natin ang padron. Pindutin ang bawat isa.",
+          "en": "Let's say the pattern. Touch each one."
+        },
+        "next": {
+          "fil": "Ano ang susunod? Pindutin ang tandang pananong.",
+          "en": "What comes next? Touch the question mark."
+        }
+      },
+      "say": {
+        "en": [
+          "What comes next?",
+          "Let's say the pattern. Touch each one.",
+          "What comes next? Touch the question mark."
+        ],
+        "fil": [
+          "Tama!",
+          "Magaling!",
+          "Subukan ulit.",
+          "mangga",
+          "saging",
+          "sisiw",
+          "isda",
+          "kalamansi",
+          "gumamela",
+          "kamatis",
+          "karot",
+          "itlog",
+          "bituin",
+          "lobo",
+          "dahon",
+          "pula",
+          "dilaw",
+          "berde",
+          "kahel",
+          "asul",
+          "bilog",
+          "parisukat",
+          "tatsulok",
+          "parihaba",
+          "Ano ang susunod?",
+          "Sabihin natin ang padron. Pindutin ang bawat isa.",
+          "Ano ang susunod? Pindutin ang tandang pananong."
+        ]
+      },
+      "pics": [
+        "math/bituin",
+        "math/dahon",
+        "math/gumamela",
+        "math/isda",
+        "math/itlog",
+        "math/kalamansi",
+        "math/kamatis",
+        "math/karot",
+        "math/lobo",
+        "math/mangga",
+        "math/saging",
+        "math/sisiw"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/circle.mp3",
+    "/packs/media/en/find-all-the-circles.mp3",
+    "/packs/media/en/find-all-the-rectangles.mp3",
+    "/packs/media/en/find-all-the-squares.mp3",
+    "/packs/media/en/find-all-the-triangles.mp3",
+    "/packs/media/en/find-the-circle.mp3",
+    "/packs/media/en/find-the-rectangle.mp3",
+    "/packs/media/en/find-the-same-shape-as-this.mp3",
+    "/packs/media/en/find-the-square.mp3",
+    "/packs/media/en/find-the-triangle.mp3",
+    "/packs/media/en/good-job.mp3",
+    "/packs/media/en/let-s-say-the-pattern-touch-each-one.mp3",
+    "/packs/media/en/rectangle.mp3",
+    "/packs/media/en/square.mp3",
+    "/packs/media/en/touch-each-shape-and-hear-its-name.mp3",
+    "/packs/media/en/triangle.mp3",
+    "/packs/media/en/try-again.mp3",
+    "/packs/media/en/what-comes-next-touch-the-question-mark.mp3",
+    "/packs/media/en/what-comes-next.mp3",
+    "/packs/media/fil/ano-ang-susunod-pindutin-ang-tandang-pananong.mp3",
+    "/packs/media/fil/ano-ang-susunod.mp3",
+    "/packs/media/fil/asul.mp3",
+    "/packs/media/fil/berde.mp3",
+    "/packs/media/fil/bilog.mp3",
+    "/packs/media/fil/bituin.mp3",
+    "/packs/media/fil/dahon.mp3",
+    "/packs/media/fil/dilaw.mp3",
+    "/packs/media/fil/gumamela.mp3",
+    "/packs/media/fil/hanapin-ang-bilog.mp3",
+    "/packs/media/fil/hanapin-ang-kahugis-nito.mp3",
+    "/packs/media/fil/hanapin-ang-parihaba.mp3",
+    "/packs/media/fil/hanapin-ang-parisukat.mp3",
+    "/packs/media/fil/hanapin-ang-tatsulok.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-bilog.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-parihaba.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-parisukat.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-tatsulok.mp3",
+    "/packs/media/fil/isda.mp3",
+    "/packs/media/fil/itlog.mp3",
+    "/packs/media/fil/kahel.mp3",
+    "/packs/media/fil/kalamansi.mp3",
+    "/packs/media/fil/kamatis.mp3",
+    "/packs/media/fil/karot.mp3",
+    "/packs/media/fil/lobo.mp3",
+    "/packs/media/fil/magaling.mp3",
+    "/packs/media/fil/mangga.mp3",
+    "/packs/media/fil/parihaba.mp3",
+    "/packs/media/fil/parisukat.mp3",
+    "/packs/media/fil/pindutin-ang-bawat-hugis-at-pakinggan-ang-pangalan-nito.mp3",
+    "/packs/media/fil/pula.mp3",
+    "/packs/media/fil/sabihin-natin-ang-padron-pindutin-ang-bawat-isa.mp3",
+    "/packs/media/fil/saging.mp3",
+    "/packs/media/fil/sisiw.mp3",
+    "/packs/media/fil/subukan-ulit.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/fil/tatsulok.mp3",
+    "/packs/media/pics/math/aklat.svg",
+    "/packs/media/pics/math/banderitas.svg",
+    "/packs/media/pics/math/bibingka.svg",
+    "/packs/media/pics/math/bintana.svg",
+    "/packs/media/pics/math/biskwit.svg",
+    "/packs/media/pics/math/bituin.svg",
+    "/packs/media/pics/math/dahon.svg",
+    "/packs/media/pics/math/gumamela.svg",
+    "/packs/media/pics/math/isda.svg",
+    "/packs/media/pics/math/itlog.svg",
+    "/packs/media/pics/math/kalamansi.svg",
+    "/packs/media/pics/math/kamatis.svg",
+    "/packs/media/pics/math/karot.svg",
+    "/packs/media/pics/math/lobo.svg",
+    "/packs/media/pics/math/mangga.svg",
+    "/packs/media/pics/math/orasan.svg",
+    "/packs/media/pics/math/pinto.svg",
+    "/packs/media/pics/math/saging.svg",
+    "/packs/media/pics/math/sandwich.svg",
+    "/packs/media/pics/math/sisiw.svg"
+  ]
+}

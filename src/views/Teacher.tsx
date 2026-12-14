@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks'
-import { SKILLS } from '../lib/skills'
+import { SKILLS, type Stage } from '../lib/skills'
 import { level } from '../lib/mastery'
 import { getTeacherClass, saveTeacherClass, type TeacherClass } from '../lib/store'
 import { Link } from '../app'
@@ -15,7 +15,10 @@ const SAMPLE: Seat[] = [
   mastery: Object.fromEntries(SKILLS.map((k, i) => [k.id, (s as number[])[i]]).filter(([, p]) => p)),
 }))
 
-const GRADES = ['Kinder', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6']
+const GRADES = ['Pre-K1', 'Pre-K2', 'Kinder', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6']
+/** The app's level for a class's grade. Grades with no lessons of their own yet show Grade 1. */
+const stageFor = (grade?: string | null): Stage => (grade === 'Pre-K1' ? 'prek1' : grade === 'Pre-K2' ? 'prek2' : grade === 'Kinder' ? 'k' : 'g1')
+const skillsFor = (grade?: string | null) => SKILLS.filter(s => s.stage === stageFor(grade))
 
 export function Teacher() {
   const [cls, setCls] = useState<TeacherClass | null>(getTeacherClass())
@@ -83,10 +86,10 @@ export function Teacher() {
           <div class="stats">
             <div class="stat"><small>Signed forms</small><b>{signed}</b> <span>of {seats.length} received</span></div>
             <div class="stat"><small>Learners joined</small><b>{seats.filter(s => s.nickname).length}</b> <span>of {seats.length} seats</span></div>
-            <div class="stat"><small>Need help this week</small><b>{seats.filter(s => SKILLS.some(k => level(s.mastery[k.id]) === 'learning')).length}</b> <span>below 80% on a skill</span></div>
+            <div class="stat"><small>Need help this week</small><b>{seats.filter(s => skillsFor(cls.grade).some(k => level(s.mastery[k.id]) === 'learning')).length}</b> <span>below 80% on a skill</span></div>
           </div>
           <p>When a form comes back signed, tap "Mark received" for that seat. To withdraw consent, tap it again: that seat's data is deleted at once.</p>
-          <Grid seats={seats} onConsent={setConsent} />
+          <Grid seats={seats} onConsent={setConsent} grade={cls.grade} />
           <div class="row-actions">
             <button class="btn alt" onClick={async () => { await api('/seats', { method: 'POST', body: JSON.stringify({ count: 5 }) }); await load() }}>Add 5 seats</button>
             <button class="btn alt" onClick={() => { saveTeacherClass(null); setCls(null); setSeats(null) }}>Switch class</button>
@@ -145,8 +148,9 @@ function OpenClass({ onOpen }: { onOpen: (c: TeacherClass) => void }) {
   )
 }
 
-function Grid({ seats, onConsent }: { seats: Seat[]; onConsent?: (seat: number, on: boolean) => void }) {
+function Grid({ seats, onConsent, grade }: { seats: Seat[]; onConsent?: (seat: number, on: boolean) => void; grade?: string | null }) {
   const [confirm, setConfirm] = useState<number | null>(null)
+  const SKILLS = skillsFor(grade)
   const needHelp = seats.map(s => ({ s, weak: SKILLS.filter(k => level(s.mastery[k.id]) === 'learning') })).filter(x => x.weak.length)
   return (
     <>

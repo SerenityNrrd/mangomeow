@@ -6,9 +6,9 @@ import { Cat } from '../Art'
 import { level, MASTERED, PASS, percent, PRACTICE_ITEMS, QUICK_CHECK, REVIEW_DAYS, TEST_ITEMS } from '../lib/mastery'
 import { lessonContent } from '../lib/packs'
 import { dueReviews, everPassed, markPassed, reviewDone } from '../lib/review'
-import { SKILLS, skillById, type Skill } from '../lib/skills'
+import { isYoung, SKILLS, skillById, type Skill } from '../lib/skills'
 import { speak } from '../lib/speak'
-import { recordAnswer } from '../lib/store'
+import { recordAnswer, getLearner, learnerStage } from '../lib/store'
 import { engineFor } from './engines'
 import { AnswerTools } from './Answer'
 import { Choices, LessonBar, shuffle, type Engine, type Item, type Mode } from './parts'
@@ -29,9 +29,11 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
 
   if (phase === 'check' || phase === 'practice' || phase === 'test') {
     const size = phase === 'check' ? QUICK_CHECK : phase === 'practice' ? PRACTICE_ITEMS : TEST_ITEMS
-    const label = phase === 'check' ? 'Quick check' : phase === 'practice' ? 'Practice' : 'Unit test'
+    // Young learners and the grown-up beside them see friendlier names for the same steps.
+    const young = isYoung(skill.stage)
+    const label = phase === 'check' ? (young ? 'Warm-up' : 'Quick check') : phase === 'practice' ? (young ? 'Play' : 'Practice') : (young ? 'Show me' : 'Unit test')
     return (
-      <Round key={n} engine={E} items={E.items(skill, content, size)} mode={phase} label={label} onExit={onExit}
+      <Round key={n} engine={E} items={E.items(skill, content, size)} mode={phase} label={label} young={young} onExit={onExit}
         onDone={rs => {
           setResults(rs)
           if (phase === 'test' && percent(rs.filter(r => r.ok).length, rs.length) >= PASS) markPassed(skill.id)
@@ -112,7 +114,7 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
 }
 
 /** One round of questions. Practice lets the child try again with a hint; checks, tests and reviews take the first answer and record it. */
-function Round({ engine: E, items, mode, label, onDone, onExit }: { engine: Engine; items: Item[]; mode: Mode; label: string; onDone: (r: Result[]) => void; onExit: () => void }) {
+function Round({ engine: E, items, mode, label, young, onDone, onExit }: { engine: Engine; items: Item[]; mode: Mode; label: string; young?: boolean; onDone: (r: Result[]) => void; onExit: () => void }) {
   const [list] = useState(items)
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<(string | number)[]>([])
@@ -127,8 +129,12 @@ function Round({ engine: E, items, mode, label, onDone, onExit }: { engine: Engi
       setResults([...results, { item: it, ok }])
     }
     setPicked([...picked, v])
+    const right = v === it.answer
+    // Pre-readers hear how they did, since they can't read the words below. A wrong answer in a check or test gets no sound.
+    if (young) { if (right) speak(picked.length ? 'Magaling!' : 'Tama!', 'fil'); else if (!graded) speak('Subukan ulit.', 'fil'); return }
+    const said = E.speakOption ? E.speakOption(v, it) : it.options.includes(v) ? [String(v), it.data?.lang] as const : null
     // A typed answer may be any word or number: only say aloud the ones that have a recorded clip.
-    if (it.options.includes(v)) speak(String(v), it.data?.lang)
+    if (said) speak(said[0], said[1])
   }
   const say = !picked.length ? ''
     : picked[0] === it.answer ? 'Tama!'
@@ -142,7 +148,7 @@ function Round({ engine: E, items, mode, label, onDone, onExit }: { engine: Engi
         <div class="stage">
           {mode === 'check' && i === 0 && !picked.length && <p class="note">A quick check first. It’s OK not to know yet.</p>}
           <E.Ask key={i} item={it} mode={mode} />
-          <Choices options={it.options} answer={it.answer} picked={picked} onPick={pick} reveal={graded} />
+          <Choices options={it.options} answer={it.answer} picked={picked} onPick={pick} reveal={graded} render={E.option ? (v => E.option!(v, it)) : undefined} />
           {!over && <AnswerTools key={i} item={it} input={E.input?.(it) ?? {}} onAnswer={pick} />}
           <p class="say" aria-live="polite">{say}</p>
           {over && <button class="btn next" onClick={() => { if (last) onDone(results); else { setI(i + 1); setPicked([]) } }}>{last ? 'Finish' : 'Next'}</button>}
@@ -154,7 +160,7 @@ function Round({ engine: E, items, mode, label, onDone, onExit }: { engine: Engi
 
 /** Mixed review of the skills that are due: a few questions each. */
 export function Review({ onExit }: { onExit: () => void }) {
-  const [items] = useState(() => shuffle(dueReviews().slice(0, 3).flatMap(id => {
+  const [items] = useState(() => shuffle(dueReviews().filter(id => skillById(id)?.stage === learnerStage(getLearner())).slice(0, 3).flatMap(id => {
     const s = skillById(id); const content = lessonContent(id); const E = s && engineFor(s)
     return s && E && content ? E.items(s, content, 3) : []
   })))
@@ -170,10 +176,12 @@ export function Review({ onExit }: { onExit: () => void }) {
       hint: it => engineFor(skillById(it.skill)!)!.hint(it),
       text: it => engineFor(skillById(it.skill)!)!.text(it),
       sheet: { how: '', blank: false },
+      option: (v, it) => { const E = engineFor(skillById(it.skill)!)!; return E.option ? E.option(v, it) : <>{v}</> },
+      speakOption: (v, it) => { const E = engineFor(skillById(it.skill)!)!; return E.speakOption ? E.speakOption(v, it) : [String(v), it.data?.lang ?? 'en'] },
       input: it => engineFor(skillById(it.skill)!)!.input?.(it) ?? {},
       Learn: () => <></>,
     }
-    return <Round engine={Mixed} items={items} mode="review" label="Review" onExit={onExit} onDone={rs => {
+    return <Round engine={Mixed} items={items} mode="review" label="Review" young={items.some(it => isYoung(skillById(it.skill)!.stage))} onExit={onExit} onDone={rs => {
       for (const id of new Set(rs.map(r => r.item.skill))) reviewDone(id, rs.every(r => r.item.skill !== id || r.ok))
       setResults(rs)
     }} />

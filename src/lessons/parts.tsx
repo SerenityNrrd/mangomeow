@@ -1,5 +1,6 @@
 import type { JSX } from 'preact'
 import type { Skill } from '../lib/skills'
+import { picUrl, type Lang } from '../lib/voice'
 
 /** One question. `data` belongs to the engine that made it. */
 export interface Item { skill: string; key: string; options: (string | number)[]; answer: string | number; data: any }
@@ -21,6 +22,12 @@ export interface Engine {
   sheet: { how: string; blank: boolean }
   /** Other ways to answer besides tapping a choice: saying it, typing it. None if left out. */
   input?(item: Item): { say?: boolean; type?: 'number' | 'word' }
+  /** Draws one answer choice when the choices are pictures, colors or shapes. Plain text if left out. */
+  option?(value: string | number, item: Item): JSX.Element
+  /** What to say when a choice is tapped: [text, language], or null. Says the choice itself if left out. Ignored for young learners, who hear praise instead. */
+  speakOption?(value: string | number, item: Item): [string, Lang] | null
+  /** One question as printed on a worksheet, when plain text is not enough (pictures). `text` is used if left out. */
+  print?(item: Item): JSX.Element
   /** Concrete and pictorial teaching. `focus` is a missed question to reteach with. */
   Learn(p: { skill: Skill; content: any; focus?: Item; onDone: () => void }): JSX.Element
 }
@@ -35,14 +42,19 @@ export function LessonBar({ step, of, onExit, label }: { step: number; of: numbe
   )
 }
 
-/** Answer buttons. With `reveal`, one pick ends the question and the right answer is shown. */
-export function Choices<T extends string | number>({ options, answer, picked, onPick, reveal }: { options: T[]; answer: T; picked: T[]; onPick: (v: T) => void; reveal?: boolean }) {
+/** A picture from the packs (media/pics). Downloaded with the week's lessons, so it shows offline. */
+export function Pic({ name, alt, size = 64, class: cls }: { name: string; alt: string; size?: number; class?: string }) {
+  return <img class={'pic' + (cls ? ' ' + cls : '')} src={picUrl(name)} alt={alt} width={size} height={size} draggable={false} />
+}
+
+/** Answer buttons. With `reveal`, one pick ends the question and the right answer is shown. `render` draws a choice (pictures). */
+export function Choices<T extends string | number>({ options, answer, picked, onPick, reveal, render }: { options: T[]; answer: T; picked: T[]; onPick: (v: T) => void; reveal?: boolean; render?: (v: T) => JSX.Element }) {
   const over = picked.includes(answer) || (reveal && picked.length > 0)
   return (
     <div class="ans">
       {options.map(o => {
         const cls = o === answer && over ? 'ok' : picked.includes(o) ? (o === answer ? 'ok' : 'no') : ''
-        return <button key={o} disabled={over || picked.includes(o)} class={cls} onClick={() => onPick(o)}>{o}</button>
+        return <button key={o} disabled={over || picked.includes(o)} class={cls} onClick={() => onPick(o)}>{render ? render(o) : o}</button>
       })}
     </div>
   )

@@ -1,4 +1,5 @@
 // Everything a child does is kept on the phone first, then sent in small batches when online.
+import { skillById, type Stage } from './skills'
 import { masteryBySkill, type Answer } from './mastery'
 import { encodeAnswers } from './wire'
 
@@ -15,6 +16,8 @@ export interface Learner {
   signInCode?: string
   /** A parent confirmation email was sent for this home learner. */
   emailSent?: boolean
+  /** Level the child is on (Pre-K1 to Grade 1), chosen by a grown-up. Kept on this phone only. */
+  stage?: Stage
 }
 
 const read = <T,>(key: string, fallback: T): T => {
@@ -30,8 +33,14 @@ const newId = () => {
 }
 
 export const getLearner = () => read<Learner | null>('mm.learner', null)
-export function saveLearner(nickname: string, classCode: string | null, seat?: number, className?: string, waiting?: boolean): Learner {
-  const l: Learner = { id: getLearner()?.id ?? newId(), nickname, classCode, seat, className, waiting }
+/** The child's level. Learners from before levels existed are in Grade 1. */
+export const learnerStage = (l: Learner | null): Stage => l?.stage ?? 'g1'
+export function setStage(stage: Stage) {
+  const l = getLearner()
+  if (l) write('mm.learner', { ...l, stage })
+}
+export function saveLearner(nickname: string, classCode: string | null, seat?: number, className?: string, waiting?: boolean, stage?: Stage): Learner {
+  const l: Learner = { id: getLearner()?.id ?? newId(), nickname, classCode, seat, className, waiting, stage: stage ?? getLearner()?.stage }
   write('mm.learner', l)
   return l
 }
@@ -105,7 +114,9 @@ export async function signIn(code: string): Promise<Learner> {
   const res = await fetch('/api/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) })
   const body = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(body.error ?? 'Could not sign in. Check your signal.')
-  const l: Learner = { id: body.id, nickname: body.nickname, classCode: body.classCode, seat: body.seat ?? undefined, className: body.className ?? undefined, signInCode: body.code, waiting: false }
+  // The level isn't stored on the server: take it from the last skill they practiced.
+  const last = (body.answers as Answer[]).reduce<Answer | null>((a, b) => (!a || b.at > a.at ? b : a), null)
+  const l: Learner = { id: body.id, nickname: body.nickname, classCode: body.classCode, seat: body.seat ?? undefined, className: body.className ?? undefined, signInCode: body.code, waiting: false, stage: last ? skillById(last.skill)?.stage : undefined }
   write('mm.learner', l)
   // The phone now belongs to this learner: their saved answers replace whatever was here.
   write('mm.answers', (body.answers as Answer[]).sort((a, b) => a.at - b.at))

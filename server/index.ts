@@ -3,6 +3,7 @@ import { compress } from 'hono/compress'
 import { secureHeaders } from 'hono/secure-headers'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { openDb } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
@@ -21,11 +22,15 @@ setInterval(() => cleanup(db), 24 * 3600 * 1000).unref()
 // Audio and fonts are already compressed and pass through as they are.
 app.use('*', compress())
 
+const indexHtml = readFileSync('./dist/index.html', 'utf8')
+// The page has one inline script (it applies the accessibility settings before first paint). It is allowed by its exact hash, so no other inline script can run.
+const inlineScripts = [...indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`)
+
 // No third-party scripts, fonts, trackers or frames: the browser is told to load only from this site.
 // (No request logging here either: the server keeps no IP addresses.)
 app.use('*', secureHeaders({
   contentSecurityPolicy: {
-    defaultSrc: ["'self'"], imgSrc: ["'self'", 'data:'], styleSrc: ["'self'", "'unsafe-inline'"],
+    defaultSrc: ["'self'"], scriptSrc: ["'self'", ...inlineScripts], imgSrc: ["'self'", 'data:'], styleSrc: ["'self'", "'unsafe-inline'"],
     fontSrc: ["'self'"], connectSrc: ["'self'"], frameAncestors: ["'none'"], objectSrc: ["'none'"], baseUri: ["'self'"],
   },
   referrerPolicy: 'no-referrer',
@@ -51,7 +56,6 @@ app.use('/sw.js', async (c, next) => {
 app.use('/*', serveStatic({ root: './dist' }))
 
 // Every other path is a page of the single-page app.
-const indexHtml = readFileSync('./dist/index.html', 'utf8')
 app.get('*', c => {
   c.header('Cache-Control', 'no-cache')
   return c.html(indexHtml)

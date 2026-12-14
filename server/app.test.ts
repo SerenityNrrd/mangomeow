@@ -89,10 +89,13 @@ test('inactive data is deleted after the retention period', async () => {
   assert.equal((await api.request(`/learners/${ID}`)).status, 404)
 })
 
-test('packs are listed with their size, in week order', async () => {
+test('packs are listed with their size, by level then week', async () => {
   const packs = loadPacks('./packs')
-  assert.deepEqual(packs.map(p => p.id), ['grade1-week1', 'grade1-week2', 'grade1-week3', 'grade1-week4'])
-  assert.ok(packs[0].bytes > 100)
+  const g1 = packs.filter(p => p.grade === '1')
+  assert.deepEqual(g1.map(p => p.id), ['grade1-week1', 'grade1-week2', 'grade1-week3', 'grade1-week4'])
+  assert.ok(g1[0].bytes > 100)
+  const order = { prek1: 0, prek2: 1, k: 2, '1': 3 } as Record<string, number>
+  for (let i = 1; i < packs.length; i++) assert.ok(order[packs[i - 1].grade] <= order[packs[i].grade], 'levels in order')
   const res = await (await createApi(openDb(':memory:'), packs).request('/packs')).json()
-  assert.equal(res.packs[1].url, '/packs/grade1-week2.json')
+  assert.equal(res.packs.find((p: { id: string }) => p.id === 'grade1-week2').url, '/packs/grade1-week2.json')
 })

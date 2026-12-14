@@ -1,0 +1,519 @@
+{
+  "id": "prek1-read-week2",
+  "title": "Pre-K1 reading, week 2",
+  "grade": "prek1",
+  "week": 2,
+  "skills": [
+    "pk1-pamilya",
+    "pk1-home"
+  ],
+  "lessons": {
+    "pk1-pamilya": {
+      "lang": "fil",
+      "ask": "Nasaan ang {w}?",
+      "asks": {
+        "nanay": "Nasaan si Nanay?",
+        "tatay": "Nasaan si Tatay?",
+        "kuya": "Nasaan si Kuya?",
+        "ate": "Nasaan si Ate?",
+        "lola": "Nasaan si Lola?",
+        "lolo": "Nasaan si Lolo?"
+      },
+      "alts": {
+        "sanggol": {
+          "ask": "Sino ang pinakabata?"
+        },
+        "mata": {
+          "ask": "Alin ang ginagamit natin sa pagtingin?"
+        },
+        "ilong": {
+          "ask": "Alin ang ginagamit natin sa pag-amoy?"
+        },
+        "tainga": {
+          "ask": "Alin ang ginagamit natin sa pakikinig?"
+        },
+        "bibig": {
+          "ask": "Alin ang ginagamit natin sa pagkain?"
+        },
+        "kamay": {
+          "ask": "Alin ang ginagamit natin sa pagpalakpak?"
+        },
+        "paa": {
+          "ask": "Alin ang ginagamit natin sa paglakad?"
+        }
+      },
+      "words": [
+        {
+          "w": "nanay",
+          "pic": "read/mother",
+          "g": "pamilya"
+        },
+        {
+          "w": "tatay",
+          "pic": "read/father",
+          "g": "pamilya"
+        },
+        {
+          "w": "kuya",
+          "pic": "read/boy",
+          "g": "pamilya"
+        },
+        {
+          "w": "ate",
+          "pic": "read/girl",
+          "g": "pamilya"
+        },
+        {
+          "w": "lola",
+          "pic": "read/grandma",
+          "g": "pamilya"
+        },
+        {
+          "w": "lolo",
+          "pic": "read/grandpa",
+          "g": "pamilya"
+        },
+        {
+          "w": "sanggol",
+          "pic": "read/baby",
+          "g": "pamilya"
+        },
+        {
+          "w": "mata",
+          "pic": "read/eye",
+          "g": "katawan"
+        },
+        {
+          "w": "ilong",
+          "pic": "read/nose",
+          "g": "katawan"
+        },
+        {
+          "w": "bibig",
+          "pic": "read/mouth",
+          "g": "katawan"
+        },
+        {
+          "w": "tainga",
+          "pic": "read/ear",
+          "g": "katawan"
+        },
+        {
+          "w": "kamay",
+          "pic": "read/hand",
+          "g": "katawan"
+        },
+        {
+          "w": "paa",
+          "pic": "read/foot",
+          "g": "katawan"
+        }
+      ],
+      "say": {
+        "fil": [
+          "Pindutin ang bawat larawan para marinig ang pangalan nito.",
+          "Nasaan si Nanay?",
+          "Nasaan si Tatay?",
+          "Nasaan si Kuya?",
+          "Nasaan si Ate?",
+          "Nasaan si Lola?",
+          "Nasaan si Lolo?",
+          "Nasaan ang sanggol?",
+          "Nasaan ang mata?",
+          "Nasaan ang ilong?",
+          "Nasaan ang bibig?",
+          "Nasaan ang tainga?",
+          "Nasaan ang kamay?",
+          "Nasaan ang paa?",
+          "Sino ang pinakabata?",
+          "Alin ang ginagamit natin sa pagtingin?",
+          "Alin ang ginagamit natin sa pag-amoy?",
+          "Alin ang ginagamit natin sa pakikinig?",
+          "Alin ang ginagamit natin sa pagkain?",
+          "Alin ang ginagamit natin sa pagpalakpak?",
+          "Alin ang ginagamit natin sa paglakad?",
+          "nanay",
+          "tatay",
+          "kuya",
+          "ate",
+          "lola",
+          "lolo",
+          "sanggol",
+          "mata",
+          "ilong",
+          "bibig",
+          "tainga",
+          "kamay",
+          "paa"
+        ]
+      },
+      "pics": [
+        "read/baby",
+        "read/boy",
+        "read/ear",
+        "read/eye",
+        "read/father",
+        "read/foot",
+        "read/girl",
+        "read/grandma",
+        "read/grandpa",
+        "read/hand",
+        "read/mother",
+        "read/mouth",
+        "read/nose"
+      ]
+    },
+    "pk1-home": {
+      "lang": "en",
+      "ask": "Where is the {w}?",
+      "asks": {
+        "shoes": "Where are the shoes?",
+        "grapes": "Where are the grapes?"
+      },
+      "alts": {
+        "bed": {
+          "ask": "Which one do we sleep on?",
+          "not": [
+            "chair"
+          ]
+        },
+        "chair": {
+          "ask": "Which one do we sit on?",
+          "not": [
+            "bed"
+          ]
+        },
+        "ball": {
+          "ask": "Which one do we kick?"
+        },
+        "spoon": {
+          "ask": "Which one do we eat with?"
+        },
+        "cup": {
+          "ask": "Which one do we drink from?"
+        },
+        "clock": {
+          "ask": "Which one tells the time?"
+        },
+        "fan": {
+          "ask": "Which one keeps us cool?"
+        },
+        "hat": {
+          "ask": "Which one goes on our head?"
+        },
+        "shoes": {
+          "ask": "Which ones go on our feet?",
+          "not": [
+            "sock"
+          ]
+        },
+        "house": {
+          "ask": "Which one do we live in?"
+        },
+        "milk": {
+          "ask": "Which one do we drink?"
+        },
+        "egg": {
+          "ask": "Which one comes from a hen?"
+        }
+      },
+      "words": [
+        {
+          "w": "mango",
+          "pic": "read/mango",
+          "g": "food"
+        },
+        {
+          "w": "banana",
+          "pic": "read/banana",
+          "g": "food"
+        },
+        {
+          "w": "rice",
+          "pic": "read/rice",
+          "g": "food"
+        },
+        {
+          "w": "egg",
+          "pic": "read/egg",
+          "g": "food"
+        },
+        {
+          "w": "milk",
+          "pic": "read/milk",
+          "g": "food"
+        },
+        {
+          "w": "tomato",
+          "pic": "read/tomato",
+          "g": "food"
+        },
+        {
+          "w": "grapes",
+          "pic": "read/grapes",
+          "g": "food"
+        },
+        {
+          "w": "apple",
+          "pic": "read/apple",
+          "g": "food"
+        },
+        {
+          "w": "cup",
+          "pic": "read/cup",
+          "g": "home"
+        },
+        {
+          "w": "spoon",
+          "pic": "read/spoon",
+          "g": "home"
+        },
+        {
+          "w": "ball",
+          "pic": "read/ball",
+          "g": "home"
+        },
+        {
+          "w": "chair",
+          "pic": "read/chair",
+          "g": "home"
+        },
+        {
+          "w": "bed",
+          "pic": "read/bed",
+          "g": "home"
+        },
+        {
+          "w": "fan",
+          "pic": "read/fan",
+          "g": "home"
+        },
+        {
+          "w": "clock",
+          "pic": "read/clock",
+          "g": "home"
+        },
+        {
+          "w": "hat",
+          "pic": "read/hat",
+          "g": "home"
+        },
+        {
+          "w": "shoes",
+          "pic": "read/shoes",
+          "g": "home"
+        },
+        {
+          "w": "sock",
+          "pic": "read/sock",
+          "g": "home"
+        },
+        {
+          "w": "house",
+          "pic": "read/house",
+          "g": "home"
+        }
+      ],
+      "say": {
+        "en": [
+          "Tap each picture to hear its name.",
+          "Where is the mango?",
+          "Where is the banana?",
+          "Where is the rice?",
+          "Where is the egg?",
+          "Where is the milk?",
+          "Where is the tomato?",
+          "Where are the grapes?",
+          "Where is the apple?",
+          "Where is the cup?",
+          "Where is the spoon?",
+          "Where is the ball?",
+          "Where is the chair?",
+          "Where is the bed?",
+          "Where is the fan?",
+          "Where is the clock?",
+          "Where is the hat?",
+          "Where are the shoes?",
+          "Where is the sock?",
+          "Where is the house?",
+          "Which one do we sleep on?",
+          "Which one do we sit on?",
+          "Which one do we kick?",
+          "Which one do we eat with?",
+          "Which one do we drink from?",
+          "Which one tells the time?",
+          "Which one keeps us cool?",
+          "Which one goes on our head?",
+          "Which ones go on our feet?",
+          "Which one do we live in?",
+          "Which one do we drink?",
+          "Which one comes from a hen?",
+          "mango",
+          "banana",
+          "rice",
+          "egg",
+          "milk",
+          "tomato",
+          "grapes",
+          "apple",
+          "cup",
+          "spoon",
+          "ball",
+          "chair",
+          "bed",
+          "fan",
+          "clock",
+          "hat",
+          "shoes",
+          "sock",
+          "house"
+        ]
+      },
+      "pics": [
+        "read/apple",
+        "read/ball",
+        "read/banana",
+        "read/bed",
+        "read/chair",
+        "read/clock",
+        "read/cup",
+        "read/egg",
+        "read/fan",
+        "read/grapes",
+        "read/hat",
+        "read/house",
+        "read/mango",
+        "read/milk",
+        "read/rice",
+        "read/shoes",
+        "read/sock",
+        "read/spoon",
+        "read/tomato"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/apple.mp3",
+    "/packs/media/en/ball.mp3",
+    "/packs/media/en/banana.mp3",
+    "/packs/media/en/bed.mp3",
+    "/packs/media/en/chair.mp3",
+    "/packs/media/en/clock.mp3",
+    "/packs/media/en/cup.mp3",
+    "/packs/media/en/egg.mp3",
+    "/packs/media/en/fan.mp3",
+    "/packs/media/en/good-job.mp3",
+    "/packs/media/en/grapes.mp3",
+    "/packs/media/en/hat.mp3",
+    "/packs/media/en/house.mp3",
+    "/packs/media/en/mango.mp3",
+    "/packs/media/en/milk.mp3",
+    "/packs/media/en/rice.mp3",
+    "/packs/media/en/shoes.mp3",
+    "/packs/media/en/sock.mp3",
+    "/packs/media/en/spoon.mp3",
+    "/packs/media/en/tap-each-picture-to-hear-its-name.mp3",
+    "/packs/media/en/tomato.mp3",
+    "/packs/media/en/try-again.mp3",
+    "/packs/media/en/where-are-the-grapes.mp3",
+    "/packs/media/en/where-are-the-shoes.mp3",
+    "/packs/media/en/where-is-the-apple.mp3",
+    "/packs/media/en/where-is-the-ball.mp3",
+    "/packs/media/en/where-is-the-banana.mp3",
+    "/packs/media/en/where-is-the-bed.mp3",
+    "/packs/media/en/where-is-the-chair.mp3",
+    "/packs/media/en/where-is-the-clock.mp3",
+    "/packs/media/en/where-is-the-cup.mp3",
+    "/packs/media/en/where-is-the-egg.mp3",
+    "/packs/media/en/where-is-the-fan.mp3",
+    "/packs/media/en/where-is-the-hat.mp3",
+    "/packs/media/en/where-is-the-house.mp3",
+    "/packs/media/en/where-is-the-mango.mp3",
+    "/packs/media/en/where-is-the-milk.mp3",
+    "/packs/media/en/where-is-the-rice.mp3",
+    "/packs/media/en/where-is-the-sock.mp3",
+    "/packs/media/en/where-is-the-spoon.mp3",
+    "/packs/media/en/where-is-the-tomato.mp3",
+    "/packs/media/en/which-one-comes-from-a-hen.mp3",
+    "/packs/media/en/which-one-do-we-drink-from.mp3",
+    "/packs/media/en/which-one-do-we-drink.mp3",
+    "/packs/media/en/which-one-do-we-eat-with.mp3",
+    "/packs/media/en/which-one-do-we-kick.mp3",
+    "/packs/media/en/which-one-do-we-live-in.mp3",
+    "/packs/media/en/which-one-do-we-sit-on.mp3",
+    "/packs/media/en/which-one-do-we-sleep-on.mp3",
+    "/packs/media/en/which-one-goes-on-our-head.mp3",
+    "/packs/media/en/which-one-keeps-us-cool.mp3",
+    "/packs/media/en/which-one-tells-the-time.mp3",
+    "/packs/media/en/which-ones-go-on-our-feet.mp3",
+    "/packs/media/fil/alin-ang-ginagamit-natin-sa-pag-amoy.mp3",
+    "/packs/media/fil/alin-ang-ginagamit-natin-sa-pagkain.mp3",
+    "/packs/media/fil/alin-ang-ginagamit-natin-sa-paglakad.mp3",
+    "/packs/media/fil/alin-ang-ginagamit-natin-sa-pagpalakpak.mp3",
+    "/packs/media/fil/alin-ang-ginagamit-natin-sa-pagtingin.mp3",
+    "/packs/media/fil/alin-ang-ginagamit-natin-sa-pakikinig.mp3",
+    "/packs/media/fil/ate.mp3",
+    "/packs/media/fil/bibig.mp3",
+    "/packs/media/fil/ilong.mp3",
+    "/packs/media/fil/kamay.mp3",
+    "/packs/media/fil/kuya.mp3",
+    "/packs/media/fil/lola.mp3",
+    "/packs/media/fil/lolo.mp3",
+    "/packs/media/fil/magaling.mp3",
+    "/packs/media/fil/mata.mp3",
+    "/packs/media/fil/nanay.mp3",
+    "/packs/media/fil/nasaan-ang-bibig.mp3",
+    "/packs/media/fil/nasaan-ang-ilong.mp3",
+    "/packs/media/fil/nasaan-ang-kamay.mp3",
+    "/packs/media/fil/nasaan-ang-mata.mp3",
+    "/packs/media/fil/nasaan-ang-paa.mp3",
+    "/packs/media/fil/nasaan-ang-sanggol.mp3",
+    "/packs/media/fil/nasaan-ang-tainga.mp3",
+    "/packs/media/fil/nasaan-si-ate.mp3",
+    "/packs/media/fil/nasaan-si-kuya.mp3",
+    "/packs/media/fil/nasaan-si-lola.mp3",
+    "/packs/media/fil/nasaan-si-lolo.mp3",
+    "/packs/media/fil/nasaan-si-nanay.mp3",
+    "/packs/media/fil/nasaan-si-tatay.mp3",
+    "/packs/media/fil/paa.mp3",
+    "/packs/media/fil/pindutin-ang-bawat-larawan-para-marinig-ang-pangalan-nito.mp3",
+    "/packs/media/fil/sanggol.mp3",
+    "/packs/media/fil/sino-ang-pinakabata.mp3",
+    "/packs/media/fil/subukan-ulit.mp3",
+    "/packs/media/fil/tainga.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/fil/tatay.mp3",
+    "/packs/media/pics/read/apple.svg",
+    "/packs/media/pics/read/baby.svg",
+    "/packs/media/pics/read/ball.svg",
+    "/packs/media/pics/read/banana.svg",
+    "/packs/media/pics/read/bed.svg",
+    "/packs/media/pics/read/boy.svg",
+    "/packs/media/pics/read/chair.svg",
+    "/packs/media/pics/read/clock.svg",
+    "/packs/media/pics/read/cup.svg",
+    "/packs/media/pics/read/ear.svg",
+    "/packs/media/pics/read/egg.svg",
+    "/packs/media/pics/read/eye.svg",
+    "/packs/media/pics/read/fan.svg",
+    "/packs/media/pics/read/father.svg",
+    "/packs/media/pics/read/foot.svg",
+    "/packs/media/pics/read/girl.svg",
+    "/packs/media/pics/read/grandma.svg",
+    "/packs/media/pics/read/grandpa.svg",
+    "/packs/media/pics/read/grapes.svg",
+    "/packs/media/pics/read/hand.svg",
+    "/packs/media/pics/read/hat.svg",
+    "/packs/media/pics/read/house.svg",
+    "/packs/media/pics/read/mango.svg",
+    "/packs/media/pics/read/milk.svg",
+    "/packs/media/pics/read/mother.svg",
+    "/packs/media/pics/read/mouth.svg",
+    "/packs/media/pics/read/nose.svg",
+    "/packs/media/pics/read/rice.svg",
+    "/packs/media/pics/read/shoes.svg",
+    "/packs/media/pics/read/sock.svg",
+    "/packs/media/pics/read/spoon.svg",
+    "/packs/media/pics/read/tomato.svg"
+  ]
+}

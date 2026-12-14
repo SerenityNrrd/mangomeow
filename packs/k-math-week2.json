@@ -1,0 +1,369 @@
+{
+  "id": "k-math-week2",
+  "title": "Kindergarten math, week 2",
+  "grade": "k",
+  "week": 2,
+  "skills": [
+    "k-addsub10",
+    "k-coins"
+  ],
+  "lessons": {
+    "k-addsub10": {
+      "max": 10,
+      "kinds": [
+        "add",
+        "sub"
+      ],
+      "things": [
+        {
+          "pic": "math/mangga",
+          "alt": "mango",
+          "many": "mangoes"
+        },
+        {
+          "pic": "math/saging",
+          "alt": "banana",
+          "many": "bananas"
+        },
+        {
+          "pic": "math/sisiw",
+          "alt": "chick",
+          "many": "chicks"
+        },
+        {
+          "pic": "math/isda",
+          "alt": "fish",
+          "many": "fish"
+        },
+        {
+          "pic": "math/gumamela",
+          "alt": "gumamela flower",
+          "many": "gumamela flowers"
+        },
+        {
+          "pic": "math/kalamansi",
+          "alt": "calamansi",
+          "many": "calamansi"
+        },
+        {
+          "pic": "math/kamatis",
+          "alt": "tomato",
+          "many": "tomatoes"
+        },
+        {
+          "pic": "math/karot",
+          "alt": "carrot",
+          "many": "carrots"
+        },
+        {
+          "pic": "math/lobo",
+          "alt": "balloon",
+          "many": "balloons"
+        },
+        {
+          "pic": "math/dahon",
+          "alt": "leaf",
+          "many": "leaves"
+        },
+        {
+          "pic": "math/itlog",
+          "alt": "egg",
+          "many": "eggs"
+        },
+        {
+          "pic": "math/bituin",
+          "alt": "star",
+          "many": "stars"
+        },
+        {
+          "pic": "math/kendi",
+          "alt": "candy",
+          "many": "candies"
+        },
+        {
+          "pic": "math/kalabaw",
+          "alt": "carabao",
+          "many": "carabaos"
+        }
+      ],
+      "ask": {
+        "add": {
+          "fil": "Pagsamahin. Ilan lahat?",
+          "en": "Put them together. How many in all?"
+        },
+        "sub": {
+          "fil": "Inalis ang may ekis. Ilan ang natira?",
+          "en": "The crossed-out ones are taken away. How many are left?"
+        }
+      },
+      "learn": {
+        "add": {
+          "fil": "Pindutin ang bawat isa at bilangin lahat.",
+          "en": "Touch each one and count them all."
+        },
+        "sub": {
+          "fil": "Pindutin para alisin ang ilan. Saka bilangin ang natira.",
+          "en": "Touch to take some away. Then count the ones left."
+        }
+      },
+      "say": {
+        "en": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "and",
+          "make",
+          "take away",
+          "is",
+          "Put them together. How many in all?",
+          "The crossed-out ones are taken away. How many are left?",
+          "Touch each one and count them all.",
+          "Touch to take some away. Then count the ones left."
+        ],
+        "fil": [
+          "Tama!",
+          "Magaling!",
+          "Subukan ulit.",
+          "Pagsamahin. Ilan lahat?",
+          "Inalis ang may ekis. Ilan ang natira?",
+          "Pindutin ang bawat isa at bilangin lahat.",
+          "Pindutin para alisin ang ilan. Saka bilangin ang natira."
+        ]
+      },
+      "pics": [
+        "math/bituin",
+        "math/dahon",
+        "math/gumamela",
+        "math/isda",
+        "math/itlog",
+        "math/kalabaw",
+        "math/kalamansi",
+        "math/kamatis",
+        "math/karot",
+        "math/kendi",
+        "math/lobo",
+        "math/mangga",
+        "math/saging",
+        "math/sisiw"
+      ]
+    },
+    "k-coins": {
+      "coins": [
+        {
+          "v": 1,
+          "name": {
+            "fil": "isang piso",
+            "en": "one peso"
+          },
+          "find": {
+            "fil": "Hanapin ang isang piso.",
+            "en": "Find the one-peso coin."
+          }
+        },
+        {
+          "v": 5,
+          "name": {
+            "fil": "limang piso",
+            "en": "five pesos"
+          },
+          "find": {
+            "fil": "Hanapin ang limang piso.",
+            "en": "Find the five-peso coin."
+          }
+        },
+        {
+          "v": 10,
+          "name": {
+            "fil": "sampung piso",
+            "en": "ten pesos"
+          },
+          "find": {
+            "fil": "Hanapin ang sampung piso.",
+            "en": "Find the ten-peso coin."
+          }
+        },
+        {
+          "v": 20,
+          "name": {
+            "fil": "dalawampung piso",
+            "en": "twenty pesos"
+          },
+          "find": {
+            "fil": "Hanapin ang dalawampung piso.",
+            "en": "Find the twenty-peso coin."
+          }
+        }
+      ],
+      "kinds": [
+        "find",
+        "total",
+        "total",
+        "more"
+      ],
+      "use": [
+        1,
+        5,
+        10
+      ],
+      "maxTotal": 20,
+      "total": {
+        "fil": "Magkano lahat?",
+        "en": "How much money in all?"
+      },
+      "more": {
+        "fil": "Alin ang mas maraming pera?",
+        "en": "Which pile has more money?"
+      },
+      "learn": {
+        "intro": {
+          "fil": "Pindutin ang bawat barya at pakinggan kung magkano ito.",
+          "en": "Touch each coin and hear how much it is."
+        },
+        "on": {
+          "fil": "Sa tindahan: magsimula sa pinakamalaking barya, saka magbilang pataas.",
+          "en": "At the sari-sari store: start with the biggest coin, then count on."
+        }
+      },
+      "say": {
+        "en": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "one peso",
+          "Find the one-peso coin.",
+          "five pesos",
+          "Find the five-peso coin.",
+          "ten pesos",
+          "Find the ten-peso coin.",
+          "twenty pesos",
+          "Find the twenty-peso coin.",
+          "How much money in all?",
+          "Which pile has more money?",
+          "Touch each coin and hear how much it is.",
+          "At the sari-sari store: start with the biggest coin, then count on."
+        ],
+        "fil": [
+          "Tama!",
+          "Magaling!",
+          "Subukan ulit.",
+          "isang piso",
+          "Hanapin ang isang piso.",
+          "limang piso",
+          "Hanapin ang limang piso.",
+          "sampung piso",
+          "Hanapin ang sampung piso.",
+          "dalawampung piso",
+          "Hanapin ang dalawampung piso.",
+          "Magkano lahat?",
+          "Alin ang mas maraming pera?",
+          "Pindutin ang bawat barya at pakinggan kung magkano ito.",
+          "Sa tindahan: magsimula sa pinakamalaking barya, saka magbilang pataas."
+        ]
+      },
+      "pics": []
+    }
+  },
+  "assets": [
+    "/packs/media/en/0.mp3",
+    "/packs/media/en/1.mp3",
+    "/packs/media/en/10.mp3",
+    "/packs/media/en/11.mp3",
+    "/packs/media/en/12.mp3",
+    "/packs/media/en/13.mp3",
+    "/packs/media/en/14.mp3",
+    "/packs/media/en/15.mp3",
+    "/packs/media/en/16.mp3",
+    "/packs/media/en/17.mp3",
+    "/packs/media/en/18.mp3",
+    "/packs/media/en/19.mp3",
+    "/packs/media/en/2.mp3",
+    "/packs/media/en/20.mp3",
+    "/packs/media/en/3.mp3",
+    "/packs/media/en/4.mp3",
+    "/packs/media/en/5.mp3",
+    "/packs/media/en/6.mp3",
+    "/packs/media/en/7.mp3",
+    "/packs/media/en/8.mp3",
+    "/packs/media/en/9.mp3",
+    "/packs/media/en/and.mp3",
+    "/packs/media/en/at-the-sari-sari-store-start-with-the-biggest-coin-then-count-on.mp3",
+    "/packs/media/en/find-the-five-peso-coin.mp3",
+    "/packs/media/en/find-the-one-peso-coin.mp3",
+    "/packs/media/en/find-the-ten-peso-coin.mp3",
+    "/packs/media/en/find-the-twenty-peso-coin.mp3",
+    "/packs/media/en/five-pesos.mp3",
+    "/packs/media/en/good-job.mp3",
+    "/packs/media/en/how-much-money-in-all.mp3",
+    "/packs/media/en/is.mp3",
+    "/packs/media/en/make.mp3",
+    "/packs/media/en/one-peso.mp3",
+    "/packs/media/en/put-them-together-how-many-in-all.mp3",
+    "/packs/media/en/take-away.mp3",
+    "/packs/media/en/ten-pesos.mp3",
+    "/packs/media/en/the-crossed-out-ones-are-taken-away-how-many-are-left.mp3",
+    "/packs/media/en/touch-each-coin-and-hear-how-much-it-is.mp3",
+    "/packs/media/en/touch-each-one-and-count-them-all.mp3",
+    "/packs/media/en/touch-to-take-some-away-then-count-the-ones-left.mp3",
+    "/packs/media/en/try-again.mp3",
+    "/packs/media/en/twenty-pesos.mp3",
+    "/packs/media/en/which-pile-has-more-money.mp3",
+    "/packs/media/fil/alin-ang-mas-maraming-pera.mp3",
+    "/packs/media/fil/dalawampung-piso.mp3",
+    "/packs/media/fil/hanapin-ang-dalawampung-piso.mp3",
+    "/packs/media/fil/hanapin-ang-isang-piso.mp3",
+    "/packs/media/fil/hanapin-ang-limang-piso.mp3",
+    "/packs/media/fil/hanapin-ang-sampung-piso.mp3",
+    "/packs/media/fil/inalis-ang-may-ekis-ilan-ang-natira.mp3",
+    "/packs/media/fil/isang-piso.mp3",
+    "/packs/media/fil/limang-piso.mp3",
+    "/packs/media/fil/magaling.mp3",
+    "/packs/media/fil/magkano-lahat.mp3",
+    "/packs/media/fil/pagsamahin-ilan-lahat.mp3",
+    "/packs/media/fil/pindutin-ang-bawat-barya-at-pakinggan-kung-magkano-ito.mp3",
+    "/packs/media/fil/pindutin-ang-bawat-isa-at-bilangin-lahat.mp3",
+    "/packs/media/fil/pindutin-para-alisin-ang-ilan-saka-bilangin-ang-natira.mp3",
+    "/packs/media/fil/sa-tindahan-magsimula-sa-pinakamalaking-barya-saka-magbilang-pataas.mp3",
+    "/packs/media/fil/sampung-piso.mp3",
+    "/packs/media/fil/subukan-ulit.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/pics/math/bituin.svg",
+    "/packs/media/pics/math/dahon.svg",
+    "/packs/media/pics/math/gumamela.svg",
+    "/packs/media/pics/math/isda.svg",
+    "/packs/media/pics/math/itlog.svg",
+    "/packs/media/pics/math/kalabaw.svg",
+    "/packs/media/pics/math/kalamansi.svg",
+    "/packs/media/pics/math/kamatis.svg",
+    "/packs/media/pics/math/karot.svg",
+    "/packs/media/pics/math/kendi.svg",
+    "/packs/media/pics/math/lobo.svg",
+    "/packs/media/pics/math/mangga.svg",
+    "/packs/media/pics/math/saging.svg",
+    "/packs/media/pics/math/sisiw.svg"
+  ]
+}

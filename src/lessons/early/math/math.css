@@ -1,0 +1,108 @@
+/* Early math lessons (Pre-K1, Pre-K2, Kindergarten). Big touch targets, warm colors, no blue or purple surfaces. */
+.em-hear{display:grid;gap:6px;justify-items:center}
+.em-hear h3{font-size:22px}
+.em-hear .note{margin:0}
+.em-again{min-height:56px;font-size:17px;padding:10px 20px}
+/* Pictures to count: rows of five, each one a big target */
+.em-things{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0 auto}
+.em-t{position:relative;display:inline-grid;place-items:center;background:none;border:0;padding:3px;border-radius:14px;min-width:44px;min-height:44px;color:inherit;font:inherit}
+button.em-t{cursor:pointer}
+button.em-t:hover{background:var(--sun-soft)}
+.em-t.on{background:var(--leaf-soft);box-shadow:inset 0 0 0 2.5px var(--leaf)}
+.em-t.x .pic{opacity:.35}
+.em-t.x::after{content:"";position:absolute;inset:8px;background:linear-gradient(45deg,transparent 45%,var(--clay) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--clay) 45% 55%,transparent 55%)}
+.em-badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--leaf);color:var(--on-leaf);font:700 13px/22px var(--display);padding:0 5px}
+/* Number choices: the numeral, and dots in ten frames for pre-readers */
+.em-num{display:grid;justify-items:center;gap:4px;padding:4px 0}
+.em-num b{font:700 30px/1 var(--display)}
+.em-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.em-frame{display:grid;grid-template-columns:repeat(5,8px);gap:2px;padding:2px;border:1.5px solid var(--line2);border-radius:4px}
+.em-frame i{width:8px;height:8px;border-radius:50%}
+.em-frame i.on{background:var(--clay)}
+.ans button.ok .em-frame i.on{background:var(--on-leaf)}
+.em-total{display:grid;place-items:center;min-height:60px;background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:4px 18px}
+/* Colors and shapes */
+.em-ball{display:inline-block;border-radius:50%;border:3px solid #6b3f12;box-shadow:inset -6px -6px 0 rgb(0 0 0/.12),inset 6px 6px 0 rgb(255 255 255/.28);vertical-align:middle}
+.em-shape{display:block;margin:0 auto;overflow:visible}
+.em-ghost svg *{stroke-dasharray:10 7;stroke:var(--soft)}
+.em-hero{filter:drop-shadow(0 3px 0 rgb(70 45 10/.12))}
+.em-row3{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.em-pick{background:var(--card);border:1.5px solid var(--line2);border-bottom-width:4px;border-radius:16px;min-width:64px;min-height:64px;padding:6px;display:grid;place-items:center;cursor:pointer;color:var(--ink);font:inherit}
+.em-pick.on{background:var(--leaf-soft);border-color:var(--leaf)}
+.em-pick:disabled{cursor:default}
+.em-pick.wig{animation:em-wig .35s 2}
+@keyframes em-wig{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.em-show{display:grid;justify-items:center;gap:2px}
+.em-show b{font:700 26px var(--display)}
+.em-sort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:340px}
+.em-sort .em-pick{min-height:84px}
+/* Big and small: room for the big one, so the small one looks small */
+.em-size{display:grid;place-items:center;width:70px;height:70px}
+.ans button .em-size .pic{width:var(--s);height:var(--s)}
+.em-pair{display:flex;gap:16px;align-items:end;justify-content:center}
+.em-pair .em-pick{min-width:92px;min-height:92px}
+/* More and fewer: two groups, one above the other, as wide as the screen */
+.ans:has(.em-group){grid-template-columns:minmax(0,1fr)}
+.em-group{display:block;padding:6px 0}
+.em-group .em-things{justify-content:flex-start;max-width:none!important}
+.em-group .em-t{min-width:36px;min-height:36px;padding:1px}
+.ans button .em-group .pic{width:30px;height:30px}
+.em-match{display:grid;gap:4px;justify-content:center;align-items:center}
+.em-match .em-t{min-width:40px;min-height:44px}
+.em-match .em-t.extra{background:var(--sun-soft);box-shadow:inset 0 0 0 2.5px var(--sun-deep)}
+.em-link{justify-self:center;width:3px;height:22px;border-radius:2px}
+.em-link.on{background:var(--leaf)}
+/* Patterns */
+.em-seq{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}
+.em-u{display:grid;place-items:center;min-width:52px;min-height:56px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);padding:3px;color:var(--ink);font:inherit}
+button.em-u{cursor:pointer}
+.em-seq.grouped .em-u.a{border-radius:12px 0 0 12px;margin-left:6px;background:var(--sun-soft)}
+.em-seq.grouped .em-u.b{border-radius:0 12px 12px 0;margin-left:-4px;background:var(--sun-soft)}
+.em-u.on{box-shadow:inset 0 0 0 2.5px var(--leaf)}
+.em-u.q{font:700 30px var(--display);border:2.5px dashed var(--amber);color:var(--amber);background:var(--card);margin-left:6px}
+/* Numbers to 100 */
+.em-track{display:flex;gap:6px;justify-content:center}
+.em-track>*{min-width:64px;min-height:64px;border-radius:14px;display:grid;place-items:center;font:700 28px var(--display);border:1.5px solid var(--line2);border-bottom-width:4px;background:var(--card);color:var(--ink)}
+.em-track button{cursor:pointer}
+.em-track .me{background:var(--sun);border-color:var(--sun-deep);color:#2b2118}
+.em-track .on:not(.me){background:var(--leaf-soft);border-color:var(--leaf)}
+.em-track .q{border-style:dashed;color:var(--amber);border-color:var(--amber)}
+.em-chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;width:100%;max-width:400px}
+.em-chart button{min-height:32px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:600 13px var(--display);cursor:pointer}
+.em-chart button.row{background:var(--sun-soft)}
+.em-chart button.on{background:var(--leaf);color:var(--on-leaf);border-color:var(--leaf-deep)}
+.em-sticks{display:flex;gap:5px;align-items:end;justify-content:center;flex-wrap:wrap;min-height:70px}
+.em-sticks .ten{width:16px;height:66px;border-radius:3px;border:2px solid #6b3f12;background:repeating-linear-gradient(#e8a64a 0 4.6px,#6b3f12 4.6px 6.4px)}
+.em-sticks .one{width:6px;height:66px;border-radius:3px;background:#e8a64a;border:2px solid #6b3f12}
+.em-sticks .ten+.one{margin-left:10px}
+/* Bonds and adding: things beside a basket, or two groups with a plus */
+.em-scene{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.em-op{font:700 36px var(--display);color:var(--amber)}
+.em-new{border-radius:14px;background:var(--sun-soft);padding:2px}
+.em-basket{position:relative;display:grid;place-items:center;background:none;border:0;padding:0;cursor:default;color:inherit}
+button.em-basket{cursor:pointer}
+.em-inside{position:absolute;inset:44% 14% 10%;display:grid;place-items:center;font:700 34px var(--display);color:#2b2118}
+.em-inside.peek{opacity:.7}
+.em-inside .em-things{gap:0}
+.em-inside .em-t{min-width:0;min-height:0;padding:0}
+/* Coins: plain circles with the value, sized like real ones (bigger value, bigger coin) */
+.em-coins{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.ans:has(.em-coins.pile){grid-template-columns:minmax(0,1fr)}
+.em-coins.pile{justify-content:flex-start;gap:6px;padding:4px 0}
+/* Small coins in a pile: just the number, so it fits inside the circle */
+.em-coins.pile .em-coin small,.em-print .em-coin small{display:none}
+.em-coin{display:inline-grid;place-content:center;justify-items:center;border-radius:50%;border:3px solid #6b3f12;color:#2b2118;line-height:1;box-shadow:inset 0 0 0 4px rgb(255 255 255/.35)}
+.em-coin b{font:700 20px var(--display)}
+.em-coin small{font:600 9px var(--display);letter-spacing:.04em}
+.em-coin.c1{width:46px;height:46px;background:#d8d0c0}
+.em-coin.c5{width:52px;height:52px;background:#e6dcc6}
+.em-coin.c10{width:56px;height:56px;background:#f3c969}
+.em-coin.c20{width:62px;height:62px;background:radial-gradient(circle,#e6dcc6 0 52%,#f3c969 53%)}
+/* Worksheets: one question per row, with pictures */
+.em-print{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;vertical-align:middle}
+.em-print.col{flex-direction:column;align-items:flex-start}
+.em-print i{font:400 14px system-ui,sans-serif}
+.em-print .em-things{margin:0;gap:1px}
+.em-print .em-t{min-width:0;min-height:0;padding:1px}
+.em-circle{display:inline-flex;gap:14px;margin-left:10px;white-space:pre}
+.em-bondp .bond{width:90px;color:#444}

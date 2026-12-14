@@ -1,0 +1,629 @@
+{
+  "id": "prek2-read-week1",
+  "title": "Pre-K2 reading, week 1",
+  "grade": "prek2",
+  "week": 1,
+  "skills": [
+    "pk2-pantig",
+    "pk2-first-sound"
+  ],
+  "lessons": {
+    "pk2-pantig": {
+      "words": [
+        {
+          "w": "a·so",
+          "pic": "read/dog"
+        },
+        {
+          "w": "pu·sa",
+          "pic": "read/cat"
+        },
+        {
+          "w": "bo·la",
+          "pic": "read/ball"
+        },
+        {
+          "w": "i·bon",
+          "pic": "read/bird"
+        },
+        {
+          "w": "ka·may",
+          "pic": "read/hand"
+        },
+        {
+          "w": "sa·ging",
+          "pic": "read/banana"
+        },
+        {
+          "w": "ba·ka",
+          "pic": "read/cow"
+        },
+        {
+          "w": "is·da",
+          "pic": "read/fish"
+        },
+        {
+          "w": "lo·la",
+          "pic": "read/grandma"
+        },
+        {
+          "w": "ma·nok",
+          "pic": "read/chicken"
+        },
+        {
+          "w": "ba·boy",
+          "pic": "read/pig"
+        },
+        {
+          "w": "ba·hay",
+          "pic": "read/house"
+        },
+        {
+          "w": "a·raw",
+          "pic": "read/sun"
+        },
+        {
+          "w": "ka·la·baw",
+          "pic": "read/carabao"
+        },
+        {
+          "w": "ka·ma·tis",
+          "pic": "read/tomato"
+        },
+        {
+          "w": "sa·pa·tos",
+          "pic": "read/shoes"
+        },
+        {
+          "w": "bu·lak·lak",
+          "pic": "read/flower"
+        },
+        {
+          "w": "ka·ba·yo",
+          "pic": "read/horse"
+        },
+        {
+          "w": "pa·la·ka",
+          "pic": "read/frog"
+        },
+        {
+          "w": "o·ra·san",
+          "pic": "read/clock"
+        },
+        {
+          "w": "bu·bu·yog",
+          "pic": "read/bee"
+        },
+        {
+          "w": "kut·sa·ra",
+          "pic": "read/spoon"
+        },
+        {
+          "w": "u·pu·an",
+          "pic": "read/chair"
+        },
+        {
+          "w": "pa·ru·pa·ro",
+          "pic": "read/butterfly"
+        },
+        {
+          "w": "e·ro·pla·no",
+          "pic": "read/airplane"
+        }
+      ],
+      "say": {
+        "fil": [
+          "Ilang palakpak?",
+          "Pumalakpak sa bawat pantig.",
+          "isa",
+          "dalawa",
+          "tatlo",
+          "apat",
+          "aso",
+          "Alin ang may dalawang palakpak?",
+          "a",
+          "so",
+          "pusa",
+          "pu",
+          "sa",
+          "bola",
+          "bo",
+          "la",
+          "ibon",
+          "i",
+          "bon",
+          "kamay",
+          "ka",
+          "may",
+          "saging",
+          "ging",
+          "baka",
+          "ba",
+          "isda",
+          "is",
+          "da",
+          "lola",
+          "lo",
+          "manok",
+          "ma",
+          "nok",
+          "baboy",
+          "boy",
+          "bahay",
+          "hay",
+          "araw",
+          "raw",
+          "kalabaw",
+          "Alin ang may tatlong palakpak?",
+          "baw",
+          "kamatis",
+          "tis",
+          "sapatos",
+          "pa",
+          "tos",
+          "bulaklak",
+          "bu",
+          "lak",
+          "kabayo",
+          "yo",
+          "palaka",
+          "orasan",
+          "o",
+          "ra",
+          "san",
+          "bubuyog",
+          "yog",
+          "kutsara",
+          "kut",
+          "upuan",
+          "u",
+          "an",
+          "paruparo",
+          "Alin ang may apat na palakpak?",
+          "ru",
+          "ro",
+          "eroplano",
+          "e",
+          "pla",
+          "no"
+        ]
+      },
+      "pics": [
+        "read/airplane",
+        "read/ball",
+        "read/banana",
+        "read/bee",
+        "read/bird",
+        "read/butterfly",
+        "read/carabao",
+        "read/cat",
+        "read/chair",
+        "read/chicken",
+        "read/clock",
+        "read/cow",
+        "read/dog",
+        "read/fish",
+        "read/flower",
+        "read/frog",
+        "read/grandma",
+        "read/hand",
+        "read/horse",
+        "read/house",
+        "read/pig",
+        "read/shoes",
+        "read/spoon",
+        "read/sun",
+        "read/tomato"
+      ]
+    },
+    "pk2-first-sound": {
+      "words": [
+        {
+          "w": "mango",
+          "pic": "read/mango",
+          "s": "m"
+        },
+        {
+          "w": "moon",
+          "pic": "read/moon",
+          "s": "m"
+        },
+        {
+          "w": "milk",
+          "pic": "read/milk",
+          "s": "m"
+        },
+        {
+          "w": "mouse",
+          "pic": "read/mouse",
+          "s": "m"
+        },
+        {
+          "w": "sun",
+          "pic": "read/sun",
+          "s": "s"
+        },
+        {
+          "w": "sock",
+          "pic": "read/sock",
+          "s": "s"
+        },
+        {
+          "w": "ball",
+          "pic": "read/ball",
+          "s": "b"
+        },
+        {
+          "w": "banana",
+          "pic": "read/banana",
+          "s": "b"
+        },
+        {
+          "w": "bed",
+          "pic": "read/bed",
+          "s": "b"
+        },
+        {
+          "w": "boat",
+          "pic": "read/boat",
+          "s": "b"
+        },
+        {
+          "w": "bee",
+          "pic": "read/bee",
+          "s": "b"
+        },
+        {
+          "w": "bear",
+          "pic": "read/bear",
+          "s": "b"
+        },
+        {
+          "w": "pig",
+          "pic": "read/pig",
+          "s": "p"
+        },
+        {
+          "w": "pan",
+          "pic": "read/pan",
+          "s": "p"
+        },
+        {
+          "w": "dog",
+          "pic": "read/dog",
+          "s": "d"
+        },
+        {
+          "w": "duck",
+          "pic": "read/duck",
+          "s": "d"
+        },
+        {
+          "w": "cat",
+          "pic": "read/cat",
+          "s": "c"
+        },
+        {
+          "w": "cup",
+          "pic": "read/cup",
+          "s": "c"
+        },
+        {
+          "w": "cow",
+          "pic": "read/cow",
+          "s": "c"
+        },
+        {
+          "w": "car",
+          "pic": "read/car",
+          "s": "c"
+        },
+        {
+          "w": "fish",
+          "pic": "read/fish",
+          "s": "f"
+        },
+        {
+          "w": "fan",
+          "pic": "read/fan",
+          "s": "f"
+        },
+        {
+          "w": "frog",
+          "pic": "read/frog",
+          "s": "f"
+        },
+        {
+          "w": "hat",
+          "pic": "read/hat",
+          "s": "h"
+        },
+        {
+          "w": "horse",
+          "pic": "read/horse",
+          "s": "h"
+        },
+        {
+          "w": "house",
+          "pic": "read/house",
+          "s": "h"
+        }
+      ],
+      "say": {
+        "en": [
+          "Which picture starts with this sound?",
+          "Listen to the first sound of each word.",
+          "mmm",
+          "sss",
+          "buh",
+          "puh",
+          "duh",
+          "kuh",
+          "fff",
+          "huh",
+          "Which one starts like mango?",
+          "Which one starts like moon?",
+          "Which one starts like milk?",
+          "Which one starts like mouse?",
+          "Which one starts like sun?",
+          "Which one starts like sock?",
+          "Which one starts like ball?",
+          "Which one starts like banana?",
+          "Which one starts like bed?",
+          "Which one starts like boat?",
+          "Which one starts like bee?",
+          "Which one starts like bear?",
+          "Which one starts like pig?",
+          "Which one starts like pan?",
+          "Which one starts like dog?",
+          "Which one starts like duck?",
+          "Which one starts like cat?",
+          "Which one starts like cup?",
+          "Which one starts like cow?",
+          "Which one starts like car?",
+          "Which one starts like fish?",
+          "Which one starts like fan?",
+          "Which one starts like frog?",
+          "Which one starts like hat?",
+          "Which one starts like horse?",
+          "Which one starts like house?",
+          "mango",
+          "moon",
+          "milk",
+          "mouse",
+          "sun",
+          "sock",
+          "ball",
+          "banana",
+          "bed",
+          "boat",
+          "bee",
+          "bear",
+          "pig",
+          "pan",
+          "dog",
+          "duck",
+          "cat",
+          "cup",
+          "cow",
+          "car",
+          "fish",
+          "fan",
+          "frog",
+          "hat",
+          "horse",
+          "house"
+        ]
+      },
+      "pics": [
+        "read/ball",
+        "read/banana",
+        "read/bear",
+        "read/bed",
+        "read/bee",
+        "read/boat",
+        "read/car",
+        "read/cat",
+        "read/cow",
+        "read/cup",
+        "read/dog",
+        "read/duck",
+        "read/fan",
+        "read/fish",
+        "read/frog",
+        "read/hat",
+        "read/horse",
+        "read/house",
+        "read/mango",
+        "read/milk",
+        "read/moon",
+        "read/mouse",
+        "read/pan",
+        "read/pig",
+        "read/sock",
+        "read/sun"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/ball.mp3",
+    "/packs/media/en/banana.mp3",
+    "/packs/media/en/bear.mp3",
+    "/packs/media/en/bed.mp3",
+    "/packs/media/en/bee.mp3",
+    "/packs/media/en/boat.mp3",
+    "/packs/media/en/buh.mp3",
+    "/packs/media/en/car.mp3",
+    "/packs/media/en/cat.mp3",
+    "/packs/media/en/cow.mp3",
+    "/packs/media/en/cup.mp3",
+    "/packs/media/en/dog.mp3",
+    "/packs/media/en/duck.mp3",
+    "/packs/media/en/duh.mp3",
+    "/packs/media/en/fan.mp3",
+    "/packs/media/en/fff.mp3",
+    "/packs/media/en/fish.mp3",
+    "/packs/media/en/frog.mp3",
+    "/packs/media/en/good-job.mp3",
+    "/packs/media/en/hat.mp3",
+    "/packs/media/en/horse.mp3",
+    "/packs/media/en/house.mp3",
+    "/packs/media/en/huh.mp3",
+    "/packs/media/en/kuh.mp3",
+    "/packs/media/en/listen-to-the-first-sound-of-each-word.mp3",
+    "/packs/media/en/mango.mp3",
+    "/packs/media/en/milk.mp3",
+    "/packs/media/en/mmm.mp3",
+    "/packs/media/en/moon.mp3",
+    "/packs/media/en/mouse.mp3",
+    "/packs/media/en/pan.mp3",
+    "/packs/media/en/pig.mp3",
+    "/packs/media/en/puh.mp3",
+    "/packs/media/en/sock.mp3",
+    "/packs/media/en/sss.mp3",
+    "/packs/media/en/sun.mp3",
+    "/packs/media/en/try-again.mp3",
+    "/packs/media/en/which-one-starts-like-ball.mp3",
+    "/packs/media/en/which-one-starts-like-banana.mp3",
+    "/packs/media/en/which-one-starts-like-bear.mp3",
+    "/packs/media/en/which-one-starts-like-bed.mp3",
+    "/packs/media/en/which-one-starts-like-bee.mp3",
+    "/packs/media/en/which-one-starts-like-boat.mp3",
+    "/packs/media/en/which-one-starts-like-car.mp3",
+    "/packs/media/en/which-one-starts-like-cat.mp3",
+    "/packs/media/en/which-one-starts-like-cow.mp3",
+    "/packs/media/en/which-one-starts-like-cup.mp3",
+    "/packs/media/en/which-one-starts-like-dog.mp3",
+    "/packs/media/en/which-one-starts-like-duck.mp3",
+    "/packs/media/en/which-one-starts-like-fan.mp3",
+    "/packs/media/en/which-one-starts-like-fish.mp3",
+    "/packs/media/en/which-one-starts-like-frog.mp3",
+    "/packs/media/en/which-one-starts-like-hat.mp3",
+    "/packs/media/en/which-one-starts-like-horse.mp3",
+    "/packs/media/en/which-one-starts-like-house.mp3",
+    "/packs/media/en/which-one-starts-like-mango.mp3",
+    "/packs/media/en/which-one-starts-like-milk.mp3",
+    "/packs/media/en/which-one-starts-like-moon.mp3",
+    "/packs/media/en/which-one-starts-like-mouse.mp3",
+    "/packs/media/en/which-one-starts-like-pan.mp3",
+    "/packs/media/en/which-one-starts-like-pig.mp3",
+    "/packs/media/en/which-one-starts-like-sock.mp3",
+    "/packs/media/en/which-one-starts-like-sun.mp3",
+    "/packs/media/en/which-picture-starts-with-this-sound.mp3",
+    "/packs/media/fil/a.mp3",
+    "/packs/media/fil/alin-ang-may-apat-na-palakpak.mp3",
+    "/packs/media/fil/alin-ang-may-dalawang-palakpak.mp3",
+    "/packs/media/fil/alin-ang-may-tatlong-palakpak.mp3",
+    "/packs/media/fil/an.mp3",
+    "/packs/media/fil/apat.mp3",
+    "/packs/media/fil/araw.mp3",
+    "/packs/media/fil/aso.mp3",
+    "/packs/media/fil/ba.mp3",
+    "/packs/media/fil/baboy.mp3",
+    "/packs/media/fil/bahay.mp3",
+    "/packs/media/fil/baka.mp3",
+    "/packs/media/fil/baw.mp3",
+    "/packs/media/fil/bo.mp3",
+    "/packs/media/fil/bola.mp3",
+    "/packs/media/fil/bon.mp3",
+    "/packs/media/fil/boy.mp3",
+    "/packs/media/fil/bu.mp3",
+    "/packs/media/fil/bubuyog.mp3",
+    "/packs/media/fil/bulaklak.mp3",
+    "/packs/media/fil/da.mp3",
+    "/packs/media/fil/dalawa.mp3",
+    "/packs/media/fil/e.mp3",
+    "/packs/media/fil/eroplano.mp3",
+    "/packs/media/fil/ging.mp3",
+    "/packs/media/fil/hay.mp3",
+    "/packs/media/fil/i.mp3",
+    "/packs/media/fil/ibon.mp3",
+    "/packs/media/fil/ilang-palakpak.mp3",
+    "/packs/media/fil/is.mp3",
+    "/packs/media/fil/isa.mp3",
+    "/packs/media/fil/isda.mp3",
+    "/packs/media/fil/ka.mp3",
+    "/packs/media/fil/kabayo.mp3",
+    "/packs/media/fil/kalabaw.mp3",
+    "/packs/media/fil/kamatis.mp3",
+    "/packs/media/fil/kamay.mp3",
+    "/packs/media/fil/kut.mp3",
+    "/packs/media/fil/kutsara.mp3",
+    "/packs/media/fil/la.mp3",
+    "/packs/media/fil/lak.mp3",
+    "/packs/media/fil/lo.mp3",
+    "/packs/media/fil/lola.mp3",
+    "/packs/media/fil/ma.mp3",
+    "/packs/media/fil/magaling.mp3",
+    "/packs/media/fil/manok.mp3",
+    "/packs/media/fil/may.mp3",
+    "/packs/media/fil/no.mp3",
+    "/packs/media/fil/nok.mp3",
+    "/packs/media/fil/o.mp3",
+    "/packs/media/fil/orasan.mp3",
+    "/packs/media/fil/pa.mp3",
+    "/packs/media/fil/palaka.mp3",
+    "/packs/media/fil/paruparo.mp3",
+    "/packs/media/fil/pla.mp3",
+    "/packs/media/fil/pu.mp3",
+    "/packs/media/fil/pumalakpak-sa-bawat-pantig.mp3",
+    "/packs/media/fil/pusa.mp3",
+    "/packs/media/fil/ra.mp3",
+    "/packs/media/fil/raw.mp3",
+    "/packs/media/fil/ro.mp3",
+    "/packs/media/fil/ru.mp3",
+    "/packs/media/fil/sa.mp3",
+    "/packs/media/fil/saging.mp3",
+    "/packs/media/fil/san.mp3",
+    "/packs/media/fil/sapatos.mp3",
+    "/packs/media/fil/so.mp3",
+    "/packs/media/fil/subukan-ulit.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/fil/tatlo.mp3",
+    "/packs/media/fil/tis.mp3",
+    "/packs/media/fil/tos.mp3",
+    "/packs/media/fil/u.mp3",
+    "/packs/media/fil/upuan.mp3",
+    "/packs/media/fil/yo.mp3",
+    "/packs/media/fil/yog.mp3",
+    "/packs/media/pics/read/airplane.svg",
+    "/packs/media/pics/read/ball.svg",
+    "/packs/media/pics/read/banana.svg",
+    "/packs/media/pics/read/bear.svg",
+    "/packs/media/pics/read/bed.svg",
+    "/packs/media/pics/read/bee.svg",
+    "/packs/media/pics/read/bird.svg",
+    "/packs/media/pics/read/boat.svg",
+    "/packs/media/pics/read/butterfly.svg",
+    "/packs/media/pics/read/car.svg",
+    "/packs/media/pics/read/carabao.svg",
+    "/packs/media/pics/read/cat.svg",
+    "/packs/media/pics/read/chair.svg",
+    "/packs/media/pics/read/chicken.svg",
+    "/packs/media/pics/read/clock.svg",
+    "/packs/media/pics/read/cow.svg",
+    "/packs/media/pics/read/cup.svg",
+    "/packs/media/pics/read/dog.svg",
+    "/packs/media/pics/read/duck.svg",
+    "/packs/media/pics/read/fan.svg",
+    "/packs/media/pics/read/fish.svg",
+    "/packs/media/pics/read/flower.svg",
+    "/packs/media/pics/read/frog.svg",
+    "/packs/media/pics/read/grandma.svg",
+    "/packs/media/pics/read/hand.svg",
+    "/packs/media/pics/read/hat.svg",
+    "/packs/media/pics/read/horse.svg",
+    "/packs/media/pics/read/house.svg",
+    "/packs/media/pics/read/mango.svg",
+    "/packs/media/pics/read/milk.svg",
+    "/packs/media/pics/read/moon.svg",
+    "/packs/media/pics/read/mouse.svg",
+    "/packs/media/pics/read/pan.svg",
+    "/packs/media/pics/read/pig.svg",
+    "/packs/media/pics/read/shoes.svg",
+    "/packs/media/pics/read/sock.svg",
+    "/packs/media/pics/read/spoon.svg",
+    "/packs/media/pics/read/sun.svg",
+    "/packs/media/pics/read/tomato.svg"
+  ]
+}

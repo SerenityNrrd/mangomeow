@@ -1,7 +1,7 @@
 // Weekly lesson packs: download a week of lessons on Wi-Fi, then learn with no mobile data.
 // The pack's lesson content is kept in localStorage (small JSON, read instantly);
 // its media and the app itself are kept in Cache Storage, which the service worker serves offline.
-import { SKILLS, skillById } from './skills'
+import { SKILLS, skillById, type Stage } from './skills'
 import { getMastery, sync } from './store'
 import { PASS } from './mastery'
 
@@ -37,12 +37,19 @@ export async function listPacks(): Promise<PackInfo[]> {
   }
 }
 
-/** This week's pack is the first one with a skill the child hasn't passed; the next one comes along so they don't run out. */
-export function weekPacks(all: PackInfo[]): PackInfo[] {
+/**
+ * The packs for the child's level: this week's (the first week with a skill not yet passed) and next week's,
+ * so they don't run out. A week can have more than one pack (math, reading).
+ */
+export function weekPacks(all: PackInfo[], stage: Stage): PackInfo[] {
+  const mine = all.filter(p => p.skills.some(id => skillById(id)?.stage === stage))
+  if (!mine.length) return []
   const m = getMastery()
-  const i = all.findIndex(p => p.skills.some(s => (m[s] ?? 0) < PASS))
-  if (i < 0) return all.slice(-1)
-  return all.slice(i, i + 2)
+  const weeks = [...new Set(mine.map(p => p.week))].sort((a, b) => a - b)
+  const open = weeks.find(w => mine.some(p => p.week === w && p.skills.some(s => (m[s] ?? 0) < PASS)))
+  const at = open === undefined ? weeks.length - 1 : weeks.indexOf(open)
+  const pick = weeks.slice(at, at + 2)
+  return mine.filter(p => pick.includes(p.week))
 }
 
 /** 'wifi' | 'cellular' | 'unknown'. Only some phones (Chrome on Android) report this. */

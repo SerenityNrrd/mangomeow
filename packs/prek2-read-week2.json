@@ -1,0 +1,554 @@
+{
+  "id": "prek2-read-week2",
+  "title": "Pre-K2 reading, week 2",
+  "grade": "prek2",
+  "week": 2,
+  "skills": [
+    "pk2-rhyme",
+    "pk2-letters"
+  ],
+  "lessons": {
+    "pk2-rhyme": {
+      "words": [
+        {
+          "w": "cat",
+          "pic": "read/cat"
+        },
+        {
+          "w": "hat",
+          "pic": "read/hat"
+        },
+        {
+          "w": "moon",
+          "pic": "read/moon"
+        },
+        {
+          "w": "spoon",
+          "pic": "read/spoon"
+        },
+        {
+          "w": "goat",
+          "pic": "read/goat"
+        },
+        {
+          "w": "boat",
+          "pic": "read/boat"
+        },
+        {
+          "w": "car",
+          "pic": "read/car"
+        },
+        {
+          "w": "star",
+          "pic": "read/star"
+        },
+        {
+          "w": "bee",
+          "pic": "read/bee"
+        },
+        {
+          "w": "tree",
+          "pic": "read/tree"
+        },
+        {
+          "w": "sock",
+          "pic": "read/sock"
+        },
+        {
+          "w": "clock",
+          "pic": "read/clock"
+        },
+        {
+          "w": "fan",
+          "pic": "read/fan"
+        },
+        {
+          "w": "pan",
+          "pic": "read/pan"
+        },
+        {
+          "w": "chair",
+          "pic": "read/chair"
+        },
+        {
+          "w": "bear",
+          "pic": "read/bear"
+        },
+        {
+          "w": "dog",
+          "pic": "read/dog"
+        },
+        {
+          "w": "frog",
+          "pic": "read/frog"
+        },
+        {
+          "w": "mouse",
+          "pic": "read/mouse"
+        },
+        {
+          "w": "house",
+          "pic": "read/house"
+        }
+      ],
+      "pairs": [
+        [
+          "cat",
+          "hat"
+        ],
+        [
+          "moon",
+          "spoon"
+        ],
+        [
+          "goat",
+          "boat"
+        ],
+        [
+          "car",
+          "star"
+        ],
+        [
+          "bee",
+          "tree"
+        ],
+        [
+          "sock",
+          "clock"
+        ],
+        [
+          "fan",
+          "pan"
+        ],
+        [
+          "chair",
+          "bear"
+        ],
+        [
+          "dog",
+          "frog"
+        ],
+        [
+          "mouse",
+          "house"
+        ]
+      ],
+      "say": {
+        "en": [
+          "Rhyming words sound the same at the end. Tap each pair and listen.",
+          "Which one rhymes with cat?",
+          "Which one rhymes with hat?",
+          "Which one rhymes with moon?",
+          "Which one rhymes with spoon?",
+          "Which one rhymes with goat?",
+          "Which one rhymes with boat?",
+          "Which one rhymes with car?",
+          "Which one rhymes with star?",
+          "Which one rhymes with bee?",
+          "Which one rhymes with tree?",
+          "Which one rhymes with sock?",
+          "Which one rhymes with clock?",
+          "Which one rhymes with fan?",
+          "Which one rhymes with pan?",
+          "Which one rhymes with chair?",
+          "Which one rhymes with bear?",
+          "Which one rhymes with dog?",
+          "Which one rhymes with frog?",
+          "Which one rhymes with mouse?",
+          "Which one rhymes with house?",
+          "cat",
+          "hat",
+          "moon",
+          "spoon",
+          "goat",
+          "boat",
+          "car",
+          "star",
+          "bee",
+          "tree",
+          "sock",
+          "clock",
+          "fan",
+          "pan",
+          "chair",
+          "bear",
+          "dog",
+          "frog",
+          "mouse",
+          "house"
+        ]
+      },
+      "pics": [
+        "read/bear",
+        "read/bee",
+        "read/boat",
+        "read/car",
+        "read/cat",
+        "read/chair",
+        "read/clock",
+        "read/dog",
+        "read/fan",
+        "read/frog",
+        "read/goat",
+        "read/hat",
+        "read/house",
+        "read/moon",
+        "read/mouse",
+        "read/pan",
+        "read/sock",
+        "read/spoon",
+        "read/star",
+        "read/tree"
+      ]
+    },
+    "pk2-letters": {
+      "lang": "en",
+      "letters": [
+        {
+          "l": "a",
+          "words": [
+            {
+              "w": "apple",
+              "pic": "read/apple"
+            }
+          ]
+        },
+        {
+          "l": "b",
+          "words": [
+            {
+              "w": "ball",
+              "pic": "read/ball"
+            },
+            {
+              "w": "banana",
+              "pic": "read/banana"
+            },
+            {
+              "w": "bee",
+              "pic": "read/bee"
+            },
+            {
+              "w": "boat",
+              "pic": "read/boat"
+            },
+            {
+              "w": "bear",
+              "pic": "read/bear"
+            },
+            {
+              "w": "bed",
+              "pic": "read/bed"
+            }
+          ]
+        },
+        {
+          "l": "c",
+          "words": [
+            {
+              "w": "cat",
+              "pic": "read/cat"
+            },
+            {
+              "w": "cup",
+              "pic": "read/cup"
+            },
+            {
+              "w": "cow",
+              "pic": "read/cow"
+            },
+            {
+              "w": "car",
+              "pic": "read/car"
+            }
+          ]
+        },
+        {
+          "l": "d",
+          "words": [
+            {
+              "w": "dog",
+              "pic": "read/dog"
+            },
+            {
+              "w": "duck",
+              "pic": "read/duck"
+            }
+          ]
+        },
+        {
+          "l": "i",
+          "words": [
+            {
+              "w": "insect",
+              "pic": "read/insect"
+            }
+          ]
+        },
+        {
+          "l": "m",
+          "words": [
+            {
+              "w": "mango",
+              "pic": "read/mango"
+            },
+            {
+              "w": "moon",
+              "pic": "read/moon"
+            },
+            {
+              "w": "milk",
+              "pic": "read/milk"
+            },
+            {
+              "w": "mouse",
+              "pic": "read/mouse"
+            }
+          ]
+        },
+        {
+          "l": "n",
+          "words": [
+            {
+              "w": "nose",
+              "pic": "read/nose"
+            }
+          ]
+        },
+        {
+          "l": "p",
+          "words": [
+            {
+              "w": "pig",
+              "pic": "read/pig"
+            },
+            {
+              "w": "pan",
+              "pic": "read/pan"
+            }
+          ]
+        },
+        {
+          "l": "s",
+          "words": [
+            {
+              "w": "sun",
+              "pic": "read/sun"
+            },
+            {
+              "w": "sock",
+              "pic": "read/sock"
+            }
+          ]
+        },
+        {
+          "l": "t",
+          "words": [
+            {
+              "w": "tomato",
+              "pic": "read/tomato"
+            },
+            {
+              "w": "tree",
+              "pic": "read/tree"
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [
+          "Tap each letter to hear its name.",
+          "Find the letter A.",
+          "The letter A.",
+          "apple",
+          "Find the letter B.",
+          "The letter B.",
+          "ball",
+          "banana",
+          "bee",
+          "boat",
+          "bear",
+          "bed",
+          "Find the letter C.",
+          "The letter C.",
+          "cat",
+          "cup",
+          "cow",
+          "car",
+          "Find the letter D.",
+          "The letter D.",
+          "dog",
+          "duck",
+          "Find the letter I.",
+          "The letter I.",
+          "insect",
+          "Find the letter M.",
+          "The letter M.",
+          "mango",
+          "moon",
+          "milk",
+          "mouse",
+          "Find the letter N.",
+          "The letter N.",
+          "nose",
+          "Find the letter P.",
+          "The letter P.",
+          "pig",
+          "pan",
+          "Find the letter S.",
+          "The letter S.",
+          "sun",
+          "sock",
+          "Find the letter T.",
+          "The letter T.",
+          "tomato",
+          "tree"
+        ]
+      },
+      "pics": [
+        "read/apple",
+        "read/ball",
+        "read/banana",
+        "read/bear",
+        "read/bed",
+        "read/bee",
+        "read/boat",
+        "read/car",
+        "read/cat",
+        "read/cow",
+        "read/cup",
+        "read/dog",
+        "read/duck",
+        "read/insect",
+        "read/mango",
+        "read/milk",
+        "read/moon",
+        "read/mouse",
+        "read/nose",
+        "read/pan",
+        "read/pig",
+        "read/sock",
+        "read/sun",
+        "read/tomato",
+        "read/tree"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/apple.mp3",
+    "/packs/media/en/ball.mp3",
+    "/packs/media/en/banana.mp3",
+    "/packs/media/en/bear.mp3",
+    "/packs/media/en/bed.mp3",
+    "/packs/media/en/bee.mp3",
+    "/packs/media/en/boat.mp3",
+    "/packs/media/en/car.mp3",
+    "/packs/media/en/cat.mp3",
+    "/packs/media/en/chair.mp3",
+    "/packs/media/en/clock.mp3",
+    "/packs/media/en/cow.mp3",
+    "/packs/media/en/cup.mp3",
+    "/packs/media/en/dog.mp3",
+    "/packs/media/en/duck.mp3",
+    "/packs/media/en/fan.mp3",
+    "/packs/media/en/find-the-letter-a.mp3",
+    "/packs/media/en/find-the-letter-b.mp3",
+    "/packs/media/en/find-the-letter-c.mp3",
+    "/packs/media/en/find-the-letter-d.mp3",
+    "/packs/media/en/find-the-letter-i.mp3",
+    "/packs/media/en/find-the-letter-m.mp3",
+    "/packs/media/en/find-the-letter-n.mp3",
+    "/packs/media/en/find-the-letter-p.mp3",
+    "/packs/media/en/find-the-letter-s.mp3",
+    "/packs/media/en/find-the-letter-t.mp3",
+    "/packs/media/en/frog.mp3",
+    "/packs/media/en/goat.mp3",
+    "/packs/media/en/good-job.mp3",
+    "/packs/media/en/hat.mp3",
+    "/packs/media/en/house.mp3",
+    "/packs/media/en/insect.mp3",
+    "/packs/media/en/mango.mp3",
+    "/packs/media/en/milk.mp3",
+    "/packs/media/en/moon.mp3",
+    "/packs/media/en/mouse.mp3",
+    "/packs/media/en/nose.mp3",
+    "/packs/media/en/pan.mp3",
+    "/packs/media/en/pig.mp3",
+    "/packs/media/en/rhyming-words-sound-the-same-at-the-end-tap-each-pair-and-listen.mp3",
+    "/packs/media/en/sock.mp3",
+    "/packs/media/en/spoon.mp3",
+    "/packs/media/en/star.mp3",
+    "/packs/media/en/sun.mp3",
+    "/packs/media/en/tap-each-letter-to-hear-its-name.mp3",
+    "/packs/media/en/the-letter-a.mp3",
+    "/packs/media/en/the-letter-b.mp3",
+    "/packs/media/en/the-letter-c.mp3",
+    "/packs/media/en/the-letter-d.mp3",
+    "/packs/media/en/the-letter-i.mp3",
+    "/packs/media/en/the-letter-m.mp3",
+    "/packs/media/en/the-letter-n.mp3",
+    "/packs/media/en/the-letter-p.mp3",
+    "/packs/media/en/the-letter-s.mp3",
+    "/packs/media/en/the-letter-t.mp3",
+    "/packs/media/en/tomato.mp3",
+    "/packs/media/en/tree.mp3",
+    "/packs/media/en/try-again.mp3",
+    "/packs/media/en/which-one-rhymes-with-bear.mp3",
+    "/packs/media/en/which-one-rhymes-with-bee.mp3",
+    "/packs/media/en/which-one-rhymes-with-boat.mp3",
+    "/packs/media/en/which-one-rhymes-with-car.mp3",
+    "/packs/media/en/which-one-rhymes-with-cat.mp3",
+    "/packs/media/en/which-one-rhymes-with-chair.mp3",
+    "/packs/media/en/which-one-rhymes-with-clock.mp3",
+    "/packs/media/en/which-one-rhymes-with-dog.mp3",
+    "/packs/media/en/which-one-rhymes-with-fan.mp3",
+    "/packs/media/en/which-one-rhymes-with-frog.mp3",
+    "/packs/media/en/which-one-rhymes-with-goat.mp3",
+    "/packs/media/en/which-one-rhymes-with-hat.mp3",
+    "/packs/media/en/which-one-rhymes-with-house.mp3",
+    "/packs/media/en/which-one-rhymes-with-moon.mp3",
+    "/packs/media/en/which-one-rhymes-with-mouse.mp3",
+    "/packs/media/en/which-one-rhymes-with-pan.mp3",
+    "/packs/media/en/which-one-rhymes-with-sock.mp3",
+    "/packs/media/en/which-one-rhymes-with-spoon.mp3",
+    "/packs/media/en/which-one-rhymes-with-star.mp3",
+    "/packs/media/en/which-one-rhymes-with-tree.mp3",
+    "/packs/media/fil/magaling.mp3",
+    "/packs/media/fil/subukan-ulit.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/pics/read/apple.svg",
+    "/packs/media/pics/read/ball.svg",
+    "/packs/media/pics/read/banana.svg",
+    "/packs/media/pics/read/bear.svg",
+    "/packs/media/pics/read/bed.svg",
+    "/packs/media/pics/read/bee.svg",
+    "/packs/media/pics/read/boat.svg",
+    "/packs/media/pics/read/car.svg",
+    "/packs/media/pics/read/cat.svg",
+    "/packs/media/pics/read/chair.svg",
+    "/packs/media/pics/read/clock.svg",
+    "/packs/media/pics/read/cow.svg",
+    "/packs/media/pics/read/cup.svg",
+    "/packs/media/pics/read/dog.svg",
+    "/packs/media/pics/read/duck.svg",
+    "/packs/media/pics/read/fan.svg",
+    "/packs/media/pics/read/frog.svg",
+    "/packs/media/pics/read/goat.svg",
+    "/packs/media/pics/read/hat.svg",
+    "/packs/media/pics/read/house.svg",
+    "/packs/media/pics/read/insect.svg",
+    "/packs/media/pics/read/mango.svg",
+    "/packs/media/pics/read/milk.svg",
+    "/packs/media/pics/read/moon.svg",
+    "/packs/media/pics/read/mouse.svg",
+    "/packs/media/pics/read/nose.svg",
+    "/packs/media/pics/read/pan.svg",
+    "/packs/media/pics/read/pig.svg",
+    "/packs/media/pics/read/sock.svg",
+    "/packs/media/pics/read/spoon.svg",
+    "/packs/media/pics/read/star.svg",
+    "/packs/media/pics/read/sun.svg",
+    "/packs/media/pics/read/tomato.svg",
+    "/packs/media/pics/read/tree.svg"
+  ]
+}

@@ -26,15 +26,15 @@ export interface Plan {
   extended: string[]
 }
 
-const passMark = Math.ceil((TEST_ITEMS * PASS) / 100)
-const masterMark = Math.ceil((TEST_ITEMS * MASTERED) / 100)
+export const passMark = Math.ceil((TEST_ITEMS * PASS) / 100)
+export const masterMark = Math.ceil((TEST_ITEMS * MASTERED) / 100)
 const nextUnit = (skill: Skill) => {
   const same = SKILLS.filter(s => s.subject === skill.subject)
   return same[same.indexOf(skill) + 1]?.title
 }
 
 /** Days 4 and 5 are the same for every unit: show mastery, then reteach and stretch. */
-function lastDays(skill: Skill, o: { warm: string; objects: string; stretch: string; oral?: string }): PlanDay[] {
+export function lastDays(skill: Skill, o: { warm: string; objects: string; stretch: string; oral?: string }): PlanDay[] {
   const next = nextUnit(skill)
   return [
     {
@@ -390,6 +390,3 @@ export function planFor(skill: Skill, content: any): Plan | null {
   }
   return null
 }
-
-/** Units that have a plan. */
-export const PLANNED = new Set(['add10', 'sub10', 'bond10', 'add20', 'cvc-a', 'cvc-i', 'sight1', 'fil-pantig1', 'fil-pantig2'])

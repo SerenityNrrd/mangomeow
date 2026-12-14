@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'preact/hooks'
 import { Cat } from '../Art'
-import { SKILLS, skillById, type Subject } from '../lib/skills'
+import { SKILLS, skillById, STAGES, stageOf, type Stage, type Subject } from '../lib/skills'
 import { level, PASS } from '../lib/mastery'
-import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, pendingCount, saveLearner, sendParentEmail, sync, type Learner } from '../lib/store'
+import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, learnerStage, pendingCount, saveLearner, sendParentEmail, setStage, sync, type Learner } from '../lib/store'
 import { SignInCard } from './SignIn'
 import { Link } from '../app'
 import { Review, Unit } from '../lessons/Unit'
@@ -19,7 +19,7 @@ let restedAt = Date.now()
 
 export function Learn() {
   const [learner, setLearner] = useState<Learner | null>(getLearner())
-  // A skill id, 'review' for the mixed spaced review, 'read:<skill id>' for read-aloud practice, or 'voice' for the voice switch.
+  // A skill id, 'review' for the mixed spaced review, 'read:<skill id>' for read-aloud practice, 'voice' for the voice switch, or 'level' to change level.
   const [lesson, setLesson] = useState<string | null>(null)
   const [showData, setShowData] = useState(false)
   const [rest, setRest] = useState(false)
@@ -36,6 +36,7 @@ export function Learn() {
           : rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
           : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={closeLesson} /></div>
           : lesson === 'voice' ? <VoiceSetup onBack={() => setLesson(null)} />
+          : lesson === 'level' ? <LevelPick current={learnerStage(getLearner())} onDone={() => setLesson(null)} />
           : lesson?.startsWith('read:') ? <LessonScreen id={lesson.slice(5)} read onExit={closeLesson} />
           : lesson ? <LessonScreen id={lesson} onExit={closeLesson} />
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
@@ -49,12 +50,14 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
   const [seat, setSeat] = useState('')
+  const [stage, setStageChoice] = useState<Stage | null>(null)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   async function submit(e: Event) {
     e.preventDefault()
     const nickname = name.trim()
     if (!nickname) return setErr('Type a nickname first. Isulat muna ang palayaw.')
+    if (!stage) return setErr('Choose a level. A grown-up can change it later.')
     let className: string | undefined
     const c = code.trim().toUpperCase()
     const n = Number(seat)
@@ -71,7 +74,7 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
         waiting = !body.seat.consent
       } catch { setBusy(false); return setErr('No signal right now. Leave the class code empty and add it later.') }
     }
-    onDone(saveLearner(nickname, c || null, c ? n : undefined, className, c ? waiting : undefined))
+    onDone(saveLearner(nickname, c || null, c ? n : undefined, className, c ? waiting : undefined, stage))
   }
   return (
     <form class="setup" onSubmit={submit}>
@@ -81,6 +84,10 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
       <p>Ano ang palayaw mo? Use a nickname, not your full name.</p>
       <label for="nick">Nickname</label>
       <input id="nick" value={name} maxLength={30} autoComplete="off" onInput={e => setName(e.currentTarget.value)} />
+      <span class="lab" id="lvl">Level (a grown-up picks)</span>
+      <div class="levels" role="radiogroup" aria-labelledby="lvl">
+        {STAGES.map(s => <button type="button" key={s.id} role="radio" aria-checked={stage === s.id} class={'lvl' + (stage === s.id ? ' on' : '')} onClick={() => setStageChoice(s.id)}><b>{s.title}</b><small>{s.ages}</small></button>)}
+      </div>
       <label for="code">Class code from your teacher (optional)</label>
       <input id="code" value={code} maxLength={8} autoComplete="off" autoCapitalize="characters" onInput={e => setCode(e.currentTarget.value)} />
       {code.trim() ? (
@@ -99,29 +106,34 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
 function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (id: string) => void; onData: () => void }) {
   // Read fresh each render: a background sync may have changed it (e.g. the signed form arrived).
   const learner = getLearner() ?? first
-  const [tab, setTab] = useState<Subject>('math')
+  const stage = learnerStage(learner)
+  // Only the subjects this level has lessons in.
+  const subjects = ([['math', 'Math'], ['fil', 'Filipino'], ['read', 'English']] as const).filter(([k]) => SKILLS.some(s => s.stage === stage && s.subject === k))
+  const [picked, setTab] = useState<Subject>('math')
+  const tab = subjects.some(([k]) => k === picked) ? picked : subjects[0]?.[0] ?? 'math'
   const mastery = getMastery()
-  const list = SKILLS.filter(s => s.subject === tab)
+  const list = SKILLS.filter(s => s.subject === tab && s.stage === stage)
   // A unit opens once the one before it is passed. Passed units stay open even if a later review slips.
   const locked = (i: number) => i > 0 && (mastery[list[i - 1].id] ?? 0) < PASS && !everPassed(list[i - 1].id)
-  const due = dueReviews().filter(id => isSaved(skillById(id)?.pack ?? ''))
-  const next = list.find((s, i) => !locked(i) && s.lesson && level(mastery[s.id]) !== 'mastered') ?? list[0]
+  // Only this level's skills come back for review, so a Pre-K child never meets Grade 1 work here.
+  const due = dueReviews().filter(id => skillById(id)?.stage === stage && isSaved(skillById(id)?.pack ?? ''))
+  const next: (typeof list)[number] | undefined = list.find((s, i) => !locked(i) && s.lesson && level(mastery[s.id]) !== 'mastered') ?? list[0]
   const pending = pendingCount()
   // Reading units have words to read aloud; math does not.
-  const words = next.lesson === 'phonics' || next.lesson === 'listen'
+  const words = next?.lesson === 'phonics' || next?.lesson === 'listen'
   return (
     <div class="scr">
       <StatusBar />
       <div class="ah">
         <Cat />
-        <div><h3>Hi, {learner.nickname}!</h3><p>Tara, mag-aral tayo.{learner.className ? ` ${learner.className}, seat ${learner.seat}` : ''}</p></div>
+        <div><h3>Hi, {learner.nickname}!</h3><p>Tara, mag-aral tayo.{learner.className ? ` ${learner.className}, seat ${learner.seat}` : ''}</p><p class="lvlline">{stageOf(stage).title} · <button class="linkbtn" onClick={() => onOpen('level')}>Change level</button></p></div>
       </div>
       <div class="chips" role="tablist">
-        {([['math', 'Math'], ['fil', 'Filipino'], ['read', 'English']] as const).map(([k, label]) => (
+        {subjects.map(([k, label]) => (
           <button key={k} role="tab" aria-selected={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
         ))}
       </div>
-      <WeekCard />
+      <WeekCard stage={stage} />
       {due.length > 0 && (
         <div class="cont review">
           <small>Review time</small>
@@ -130,6 +142,9 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
           <button class="btn" onClick={() => onOpen('review')}>Start review</button>
         </div>
       )}
+      {!next ? (
+        <div class="cont quiet"><small>Coming soon</small><b>Lessons for {stageOf(stage).title}</b><span>They are being made. A grown-up can choose another level for now.</span></div>
+      ) : <>
       <div class="cont">
         <small>Next up</small>
         <b>{next.title}</b>
@@ -161,6 +176,7 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
           )
         })}
       </ul>
+      </>}
       <p class="tiny">{!learner.classCode && !learner.signInCode ? (learner.emailSent ? 'Waiting for the parent to click the email link.' : 'Progress stays on this phone.') : learner.waiting ? `Waiting for your signed consent form. ${pending} answers are saved on this phone.` : !learner.classCode ? (pending ? `${pending} answers will be saved when you're online.` : 'Progress saved. You can sign in on any phone.') : pending ? `${pending} answers will go to your teacher when you're online.` : 'All progress shared with your teacher.'} <button class="linkbtn" onClick={onData}>My data</button>{canHear() && <> · <button class="linkbtn" onClick={() => onOpen('voice')}>Voice answers</button></>}</p>
     </div>
   )
@@ -214,6 +230,24 @@ function RestEyes({ onDone }: { onDone: () => void }) {
   )
 }
 
+/** A grown-up changes the child's level. Progress on every level is kept. */
+function LevelPick({ current, onDone }: { current: Stage; onDone: () => void }) {
+  return (
+    <div class="scr"><div class="les mydata">
+      <div class="lbar"><button aria-label="Back" onClick={onDone}>‹</button><h3>Choose a level</h3></div>
+      <p><b>For a grown-up.</b> Pick the level that fits your child now. Progress on every level is kept, so you can switch back any time.</p>
+      <div class="levels col">
+        {STAGES.map(s => (
+          <button key={s.id} class={'lvl' + (current === s.id ? ' on' : '')} aria-pressed={current === s.id} onClick={() => { setStage(s.id); onDone() }}>
+            <b>{s.title}</b><small>{s.ages}{SKILLS.some(k => k.stage === s.id && k.lesson) ? '' : ' · coming soon'}</small>
+          </button>
+        ))}
+      </div>
+      <p class="note">Pre-K1, Pre-K2 and Kindergarten read every instruction aloud, so a child who can't read yet can play. Sit with them: these are made for doing together.</p>
+    </div></div>
+  )
+}
+
 function StatusBar() {
   const [b, setB] = useState(0)
   useEffect(() => { const t = setInterval(() => setB(bytesThisVisit()), 2000); setB(bytesThisVisit()); return () => clearInterval(t) }, [])
@@ -244,12 +278,12 @@ function LessonScreen({ id, read, onExit }: { id: string; read?: boolean; onExit
 }
 
 /** The weekly Wi-Fi download: this week's pack and next week's, so the child never runs out mid-week. */
-function WeekCard() {
+function WeekCard({ stage }: { stage: Stage }) {
   const [packs, setPacks] = useState<PackInfo[]>([])
   const [progress, setProgress] = useState<number | null>(null)
   const [err, setErr] = useState('')
   const [, bump] = useState(0)
-  useEffect(() => { void listPacks().then(all => setPacks(weekPacks(all))) }, [])
+  useEffect(() => { void listPacks().then(all => setPacks(weekPacks(all, stage))) }, [stage])
   if (!packs.length) return null
   const saved = savedPacks()
   const missing = packs.filter(p => !isSaved(p.id))
@@ -265,11 +299,12 @@ function WeekCard() {
     } catch { setProgress(null); setErr('The download stopped. Try again when the Wi-Fi is stronger.') }
   }
   const ready = !missing.length
+  const weeks = [...new Set(packs.map(p => p.week))]
   return (
     <div class={'week' + (ready && !stale ? ' ready' : '')}>
       <div>
         <small>{ready ? (stale ? 'Time for a new week' : 'Ready offline') : 'Download on Wi-Fi'}</small>
-        <b>{packs.length > 1 ? `Weeks ${packs[0].week} and ${packs[1].week}` : `Week ${packs[0].week}`}</b>
+        <b>{weeks.length > 1 ? `Weeks ${weeks[0]} and ${weeks[1]}` : `Week ${weeks[0]}`}</b>
         <span>
           {ready
             ? stale ? `Saved ${daysAgo(oldest)} days ago. Next time you're on Wi-Fi, tap Update.` : `Saved on this phone. Learn all week with no mobile data.`

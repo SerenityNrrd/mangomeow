@@ -1,0 +1,42 @@
+/* Early reading lessons (Pre-K1 to Kindergarten): big pictures and letters for small fingers. Classes start with er-. */
+.er-hear{min-height:56px;font-size:18px;padding-inline:26px}
+.er-more{min-height:48px}
+.er-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+/* Picture choices: as big as the button allows. */
+.ans button:has(.er-opt),.ans button:has(.er-let),.ans button:has(.er-claps){min-height:104px;padding:6px}
+.ans button .pic.er-opt{width:100%;max-width:96px;height:auto;aspect-ratio:1}
+.er-target{width:120px;height:120px}
+.er-let{font:700 44px/1 var(--display);letter-spacing:.02em}
+.er-let small{font-size:.8em;margin-left:.08em}
+.er-claps{display:grid;gap:6px;justify-items:center}
+.er-claps b{font:700 22px/1 var(--display)}
+.er-dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.er-dots i{width:16px;height:16px;border-radius:50%;background:var(--sun);border:2px solid var(--sun-deep)}
+/* Learn: cards to tap and hear */
+.er-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.er-pairs{display:grid;gap:10px;width:100%}
+.er-card{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 8px;border-radius:16px;border:1.5px solid var(--line2);border-bottom-width:4px;background:var(--card);color:var(--ink);font:600 17px var(--display);cursor:pointer}
+.er-card .pic.er-opt{width:100%;max-width:96px;height:auto;aspect-ratio:1}
+.er-card.h{background:var(--sun-soft);border-color:var(--sun-deep)}
+.er-card:active{transform:translateY(2px);border-bottom-width:2px}
+.er-pair{grid-template-columns:1fr 1fr}
+.er-pair span{grid-column:1/-1}
+.er-wordpic{min-width:160px}
+.er-tick{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);background:var(--card)}
+.er-tick.on{background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.6' stroke='%23fffaee' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;border-color:var(--leaf-deep)}
+.er-sound{min-width:120px;min-height:72px;border-radius:999px;border:1.5px solid var(--sun-deep);border-bottom-width:4px;background:var(--sun);color:#2b2118;font:700 34px var(--display);cursor:pointer;padding:6px 24px}
+.er-picbox{display:flex;align-items:center;justify-content:center;gap:14px;min-height:112px;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px;font:600 18px var(--display)}
+.er-picbox b{font-size:28px;margin-right:6px}
+.er-lettergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;width:100%}
+.er-lettergrid button{min-height:76px;border-radius:14px;border:1.5px solid var(--line2);border-bottom-width:4px;background:var(--card);color:var(--ink);cursor:pointer}
+.er-lettergrid button .er-let{font-size:36px}
+.er-lettergrid button.h{background:var(--sun);border-color:var(--sun-deep);color:#2b2118}
+.er-lettergrid button.er-focus{outline:3px dashed var(--clay);outline-offset:2px}
+/* Worksheets */
+.er-print{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;vertical-align:middle}
+.er-print .pic{width:56px;height:56px;margin:0}
+.er-print b{font:700 22px var(--display)}
+.er-letters{display:inline-flex;gap:22px}
+@media (max-width:380px){.er-let{font-size:36px}.er-hear{font-size:16px;padding-inline:18px}}
+@media (prefers-reduced-motion:reduce){.er-card:active{transform:none}}
+.er-claps.er-big .er-dots i{width:26px;height:26px}

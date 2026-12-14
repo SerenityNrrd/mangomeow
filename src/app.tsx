@@ -1,3 +1,4 @@
+import { A11y } from './A11y'
 import { useEffect, useState } from 'preact/hooks'
 import { Cat } from './Art'
 import { Home } from './views/Home'
@@ -59,6 +60,7 @@ export function App() {
         </nav>
       </header>
       <main><View key={url} /></main>
+      <A11y />
     </>
   )
 }

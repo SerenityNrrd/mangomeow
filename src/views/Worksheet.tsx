@@ -6,7 +6,7 @@ import { Bar } from '../lessons/BarLesson'
 import { engineFor } from '../lessons/engines'
 import type { Item } from '../lessons/parts'
 import { unitContent } from '../lib/packs'
-import { SKILLS, skillById } from '../lib/skills'
+import { SKILLS, skillById, stageOf } from '../lib/skills'
 import { MASTERED, PASS } from '../lib/mastery'
 
 const ITEMS = 12
@@ -28,14 +28,15 @@ export function Worksheet() {
       <section class="band"><div class="wrap">
         <h1 class="h2">Worksheets</h1>
         <p>One printable worksheet per unit, with an answer key on the second page. Each time you open one you get new questions.</p>
-        <ul>{SKILLS.filter(s => s.lesson).map(s => <li key={s.id}><Link href={`/worksheet?unit=${s.id}`}>{s.title}</Link> <span class="note">{s.sub}</span></li>)}</ul>
+        <ul>{SKILLS.filter(s => s.lesson).map(s => <li key={s.id}><Link href={`/worksheet?unit=${s.id}`}>{s.title}</Link> <span class="note">{stageOf(s.stage).title} · {s.sub}</span></li>)}</ul>
         <p>Teaching a class? Each unit also has a <Link href="/plan">weekly lesson plan</Link> in the ILAW format.</p>
       </div></section>
     )
   }
   // Only the bar model lessons have a word problem to draw.
   const story = skill.lesson === 'bar-add' || skill.lesson === 'bar-sub' ? content?.story : null
-  const words: string[] | undefined = content?.words
+  // A word list to read aloud, only for lessons whose words are plain text (phonics, syllables). Pre-K children don't read yet: their picture words stay on the screen.
+  const words: string[] | undefined = skill && skill.stage !== 'prek1' && skill.stage !== 'prek2' && Array.isArray(content?.words) && content.words.every((w: unknown) => typeof w === 'string') ? content.words : undefined
   return (
     <section class="band printable"><div class="wrap">
       <div class="noprint">
@@ -51,7 +52,7 @@ export function Worksheet() {
       {items.length > 0 && (
         <>
           <article class="sheet ws">
-            <header class="sheet-head"><b>MangoMeow</b><span>{skill.title} · {skill.sub}</span></header>
+            <header class="sheet-head"><b>MangoMeow</b><span>{stageOf(skill.stage).title} · {skill.title} · {skill.sub}</span></header>
             <div class="sigs">{['Name', 'Date'].map(l => <div class="sig" key={l}><span /><small>{l}</small></div>)}</div>
             {story && (
               <>
@@ -63,7 +64,7 @@ export function Worksheet() {
               </>
             )}
             <h3>{story ? 2 : 1}. {E.sheet.how}</h3>
-            <ol class={E.sheet.blank ? 'wsgrid' : 'wsgrid one'}>{items.map((it, i) => <li key={i}>{E.text(it)} {E.sheet.blank && <span class="blank" />}</li>)}</ol>
+            <ol class={E.sheet.blank ? 'wsgrid' : 'wsgrid one'}>{items.map((it, i) => <li key={i}>{E.print ? E.print(it) : E.text(it)} {E.sheet.blank && <span class="blank" />}</li>)}</ol>
             {words && (
               <>
                 <h3>2. Read these words to a grown-up. Basahin sa isang nakatatanda.</h3>
@@ -76,7 +77,7 @@ export function Worksheet() {
           <article class="sheet ws">
             <header class="sheet-head"><b>Answer key</b><span>{skill.title}</span></header>
             {story && <p><b>1.</b> {skill.lesson === 'bar-add' ? `${story.a} + ${story.b} = ${story.a + story.b}` : `${story.a} − ${story.b} = ${story.a - story.b}`}</p>}
-            <ol class="wsgrid">{items.map((it, i) => <li key={i}>{E.sheet.blank ? E.text(it) : 'Read aloud:'} <b>{it.answer}</b></li>)}</ol>
+            <ol class="wsgrid">{items.map((it, i) => <li key={i}>{E.sheet.blank || E.print ? E.text(it) : 'Read aloud:'} <b>{it.answer}</b></li>)}</ol>
             <p>{Math.ceil((ITEMS * PASS) / 100)} or more of {ITEMS} right: ready for the next unit. Fewer: go over the missed ones with real objects (bottle caps, sticks, mangoes) first.</p>
           </article>
         </>

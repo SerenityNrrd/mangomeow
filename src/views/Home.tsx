@@ -6,8 +6,8 @@ import { bytesThisVisit, formatBytes } from '../lib/store'
 
 // One stop per stage of the curriculum map. `id` is that stage's card on /curriculum.
 const ROAD = [
-  { id: 'prek', t: 'Pre-K', s: 'Ages 3 to 4, play and sounds' },
-  { id: 'k', t: 'Kinder', s: 'Letters, counting to 20' },
+  { id: 'prek', t: 'Pre-K', s: 'Ages 3 to 4, play and sounds', pilot: true },
+  { id: 'k', t: 'Kinder', s: 'Letters, counting to 20', pilot: true },
   { id: 'g1-3', t: 'Grades 1 to 3', s: 'Phonics, bar models', pilot: true },
   { id: 'g4-6', t: 'Grades 4 to 6', s: 'Fractions, reading for meaning' },
   { id: 'g7-10', t: 'Grades 7 to 10', s: 'Algebra, science, essays' },

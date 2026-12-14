@@ -46,7 +46,7 @@ export default function Curriculum() {
                 <>
                   <p><b>In the app now:</b></p>
                   <ul class="units">
-                    {SKILLS.map(s => <li key={s.id}>{s.title} <span class="note">{s.sub}</span> {s.lesson ? <><Link href={`/worksheet?unit=${s.id}`}>Worksheet</Link> · <Link href={`/plan?unit=${s.id}`}>Lesson plan</Link></> : <span class="note">coming soon</span>}</li>)}
+                    {SKILLS.filter(s => b.stages?.includes(s.stage)).map(s => <li key={s.id}>{s.title} <span class="note">{s.sub}</span> {s.lesson ? <><Link href={`/worksheet?unit=${s.id}`}>Worksheet</Link> · <Link href={`/plan?unit=${s.id}`}>Lesson plan</Link></> : <span class="note">coming soon</span>}</li>)}
                   </ul>
                 </>
               )}

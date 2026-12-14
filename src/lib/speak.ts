@@ -5,8 +5,7 @@ import { clipUrl, type Lang } from './voice'
 // One audio element for the whole app: once a tap has started it, phones (iPhones especially)
 // let it play again later without a tap, e.g. when a question reads itself out.
 let player: HTMLAudioElement | null = null
-let queue: string[] = []
-let queueLang: Lang = 'en'
+let queue: [string, Lang][] = []
 
 function robot(text: string, lang: Lang) {
   try {
@@ -19,28 +18,33 @@ function robot(text: string, lang: Lang) {
 }
 
 function playNext() {
-  const text = queue.shift()
-  if (text === undefined || !player) return
-  const lang = queueLang
+  const next = queue.shift()
+  if (!next || !player) return
+  const [text, lang] = next
   player.src = clipUrl(text, lang)
   player.play().catch((e: unknown) => {
     // Blocked until the child taps, or cut off by the next word: nothing to do. Missing clip: use the phone's voice for the rest.
     if (e instanceof DOMException && (e.name === 'NotAllowedError' || e.name === 'AbortError')) return
-    robot([text, ...queue].join(' '), lang); queue = []
+    robot([text, ...queue.filter(q => q[1] === lang).map(q => q[0])].join(' '), lang); queue = []
   })
 }
 
 /** Says a word, or several in a row (["4", "and", "3"]). A new call cuts off whatever is playing. */
 export function speak(text: string | string[], lang: Lang = 'en') {
+  speakAll((Array.isArray(text) ? text : [text]).map(t => [t, lang]))
+}
+
+/** Says phrases in a row, each in its own language: speakAll([['Ilan ang mangga?', 'fil'], ['How many mangoes?', 'en']]). */
+export function speakAll(parts: [string, Lang][]) {
   try { speechSynthesis.cancel() } catch { /* none */ }
-  if (typeof Audio === 'undefined') return robot(Array.isArray(text) ? text.join(' ') : text, lang)
+  if (!parts.length) return
+  if (typeof Audio === 'undefined') return robot(parts.map(p => p[0]).join(' '), parts[0][1])
   if (!player) {
     player = new Audio()
     player.preload = 'auto'
     player.addEventListener('ended', playNext)
   }
   player.pause()
-  queue = Array.isArray(text) ? [...text] : [text]
-  queueLang = lang
+  queue = [...parts]
   playNext()
 }

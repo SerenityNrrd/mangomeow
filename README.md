@@ -7,7 +7,7 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 | Page | What it does |
 | --- | --- |
 | `/` | Website: the level road from Pre-K to the college test, how lessons work, data use. |
-| `/learn` | Kid app. Nickname only, optional class code. Playable lessons: adding by joining, taking away, short a words, short i words. |
+| `/learn` | Kid app. Nickname only, optional class code. A grown-up picks the level: Pre-K1 (age 3), Pre-K2 (age 4), Kindergarten (age 5) or Grade 1. |
 | `/teacher` | Make a class, share its 6-letter code, see each learner's mastery per skill and who needs help. Delete the class. |
 | `/signin` | Sign in on a new phone: open the QR code on the sign-in card with the camera, or type the code. Lost card: parent email recovery. |
 | `/curriculum` | The Pre-K to Grade 12 curriculum map for parents and teachers (full version with sources: [docs/CURRICULUM.md](docs/CURRICULUM.md)). |
@@ -18,6 +18,12 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 **Mastery rule** (`src/lib/mastery.ts`, shared by the app and the server): a skill's score is the share right among the last 10 answers. 80% passes and unlocks the next skill, 90% is mastered.
 
 **Unit loop** (`src/lessons/Unit.tsx`, from the curriculum map's mastery model): quick check (5 questions; all right skips to the test), learn (concrete then pictorial), practice (hints, not scored), unit test (10 new questions). Below 80% shows the missed questions and reteaches with one of them. Only check, test and review answers are recorded, so the last 10 answers are the latest unit test. Passed units stay open and come back in mixed review after about 1, 7 and 30 days (`src/lib/review.ts`, kept on the phone). A new skill only needs an engine in `src/lessons/engines.ts`: question maker, question view, hint, plain-text form for worksheets, and a learn step.
+
+**Levels** (`src/lib/skills.ts`, `STAGES`): every skill belongs to one level, and the road, the week's packs, reviews and the teacher grid show only the child's level. A grown-up picks it at setup and can change it from the road ("Change level"); progress on every level is kept.
+
+- **Pre-K1, Pre-K2 and Kindergarten** (26 skills, `src/lib/skills-math-early.ts` and `skills-read-early.ts`, engines in `src/lessons/early/`): every instruction is spoken (Filipino, then English) with a big "Hear it again" button, answers are big pictures, colours, shapes, letters or numerals, and the child hears "Tama!" or "Subukan ulit." The steps are called Warm-up, Play and Show me. Math: counting, colours, shapes, big and small, more and fewer, AB patterns, numbers to 100, number bonds, adding and taking away with pictures, coins. Reading: picture words in Filipino and English, family and body, clapping syllables, first sounds, rhymes, letter names, letter sounds, ma me mi mo mu, two-syllable Filipino words, blending sat, pin, map.
+- **Every round is new:** questions are made at random from rules and pools (14 counting things, every colour and shape taught, about 15 to 25 picture words per reading skill), so a child who repeats a unit many times keeps getting new questions.
+- **Pictures** are small hand-drawn SVGs in `packs/media/pics/` (about 1 KB each) that download with the week's packs. Each lesson lists them in `pics`, and the phrases it speaks in `say`; `npm run voices` records the phrases and lists both in the pack's `assets`.
 
 **Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. Words, syllables, letter sounds and numbers are read by recorded neural voices (Philippine English and Filipino) that come inside the packs, so they play offline. The phone's own voice is only a fallback for anything without a clip. The first visit is about 80 KB (the server sends text gzipped).
 
@@ -62,6 +68,15 @@ The look has to earn a parent's and a teacher's trust and still feel friendly to
 - **Eye rest:** after 20 minutes of lessons the kid app pauses between lessons for 20 seconds and asks the child to look far away (the 20-20-20 rule, `RestEyes` in `src/views/Learn.tsx`). Breaks do more for tired eyes than colors do.
 - **The mascot grows up:** on the road (home page and curriculum map) it starts as a plain mango at Pre-K and gains a face, ears, whiskers and a tail stage by stage, ending as a cat in a graduation cap at the college test (`Grow` in `src/Art.tsx`). Each stop on the home page's road links to that stage's plan (`/curriculum#g1-3`).
 - **On phones** the kid app keeps only the logo in the header, so lessons get the whole screen.
+
+## Accessibility adjustments
+
+A round button in the lower-left corner opens a small panel (`src/A11y.tsx`): text size (Default, Large, Larger), high contrast, readable font, more spacing, underline links, stop motion (animations off, videos paused) and reset. A dot on the button shows when anything is changed.
+
+- Each setting is a `data-a11y-*` attribute on `<html>`, styled at the end of `src/styles.css`, and saved on the phone (localStorage `mm.a11y`).
+- A tiny script in `index.html`'s `<head>` puts them back before the page draws. The security policy allows only that one inline script, by its hash, which the server works out from `dist/index.html` when it starts (`server/index.ts`).
+- High contrast keeps every text and background pair at 4.5:1 or better, in light and dark mode (checked page by page; the lowest pair is about 7:1).
+- First-party only: nothing is loaded from outside the site.
 
 ## Voices
 

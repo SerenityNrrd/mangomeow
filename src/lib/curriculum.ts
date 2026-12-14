@@ -2,8 +2,12 @@
 // The docs file is the full version with sources; keep the two in step.
 // This file is only loaded by the /curriculum page, so it costs nothing on the home page or in the kid app.
 
+import type { Stage } from './skills'
+
 export interface Band {
   id: string
+  /** Levels in the app that belong to this band. */
+  stages?: Stage[]
   title: string
   ages: string
   program: string
@@ -16,7 +20,7 @@ export interface Band {
 
 export const BANDS: Band[] = [
   {
-    id: 'prek', title: 'Pre-K1 and Pre-K2', ages: '3 to 4', program: 'ECCD Council, National Early Learning Curriculum', status: 'planned',
+    id: 'prek', stages: ['prek1', 'prek2'], title: 'Pre-K1 and Pre-K2', ages: '3 to 4', program: 'ECCD Council, National Early Learning Curriculum', status: 'open',
     areas: [
       ['Early literacy', 'Stories, rhymes and songs in Filipino and English; first sounds (phonics step 1); own name; names 10 letters'],
       ['Early math', 'Counting to 10, then objects to 20; sorting by color, shape and size; more and fewer; AB patterns'],
@@ -25,7 +29,7 @@ export const BANDS: Band[] = [
     check: 'Short games a parent watches: says first sounds, counts 10 objects, continues an AB pattern. No timed tests.',
   },
   {
-    id: 'k', title: 'Kindergarten', ages: '5', program: 'DepEd MATATAG', status: 'planned',
+    id: 'k', stages: ['k'], title: 'Kindergarten', ages: '5', program: 'DepEd MATATAG', status: 'open',
     areas: [
       ['Literacy', 'Phonics steps 2 to 3: letter sounds, blending CVC words, Filipino syllables (ma, me, mi); writing letters'],
       ['Numeracy', 'Numbers to 100; number bonds to 10 with objects; add and subtract within 10; coins; days of the week'],
@@ -34,7 +38,7 @@ export const BANDS: Band[] = [
     check: 'Reads 20 CVC or 2-syllable words; adds and subtracts within 10; number bonds to 10 at 90%.',
   },
   {
-    id: 'g1-3', title: 'Grades 1 to 3', ages: '6 to 8', program: 'DepEd MATATAG', status: 'open',
+    id: 'g1-3', stages: ['g1'], title: 'Grades 1 to 3', ages: '6 to 8', program: 'DepEd MATATAG', status: 'open',
     areas: [
       ['Reading (Filipino and English)', 'Phonics steps 3 to 6, then reading with expression and summarizing; English reading formally starts in Grade 2'],
       ['Mathematics', 'Place value; add and subtract with number bonds and make-10; bar models for word problems; times tables to 10; fractions; time, money, length'],

@@ -1,0 +1,537 @@
+{
+  "id": "k-read-week1",
+  "title": "Kindergarten reading, week 1",
+  "grade": "k",
+  "week": 1,
+  "skills": [
+    "k-titik1",
+    "k-sounds1"
+  ],
+  "lessons": {
+    "k-titik1": {
+      "lang": "fil",
+      "letters": [
+        {
+          "l": "m",
+          "words": [
+            {
+              "w": "mangga",
+              "pic": "read/mango"
+            },
+            {
+              "w": "manok",
+              "pic": "read/chicken"
+            },
+            {
+              "w": "mata",
+              "pic": "read/eye"
+            }
+          ],
+          "sound": [
+            "mmm",
+            "en"
+          ]
+        },
+        {
+          "l": "s",
+          "words": [
+            {
+              "w": "saging",
+              "pic": "read/banana"
+            },
+            {
+              "w": "sapatos",
+              "pic": "read/shoes"
+            },
+            {
+              "w": "sanggol",
+              "pic": "read/baby"
+            }
+          ],
+          "sound": [
+            "sss",
+            "en"
+          ]
+        },
+        {
+          "l": "a",
+          "words": [
+            {
+              "w": "aso",
+              "pic": "read/dog"
+            },
+            {
+              "w": "araw",
+              "pic": "read/sun"
+            }
+          ],
+          "sound": [
+            "a",
+            "fil"
+          ]
+        },
+        {
+          "l": "i",
+          "words": [
+            {
+              "w": "isda",
+              "pic": "read/fish"
+            },
+            {
+              "w": "ibon",
+              "pic": "read/bird"
+            },
+            {
+              "w": "ilong",
+              "pic": "read/nose"
+            }
+          ],
+          "sound": [
+            "i",
+            "fil"
+          ]
+        },
+        {
+          "l": "o",
+          "words": [
+            {
+              "w": "orasan",
+              "pic": "read/clock"
+            }
+          ],
+          "sound": [
+            "o",
+            "fil"
+          ]
+        },
+        {
+          "l": "e",
+          "words": [
+            {
+              "w": "eroplano",
+              "pic": "read/airplane"
+            }
+          ],
+          "sound": [
+            "e",
+            "fil"
+          ]
+        },
+        {
+          "l": "u",
+          "words": [
+            {
+              "w": "ubas",
+              "pic": "read/grapes"
+            },
+            {
+              "w": "upuan",
+              "pic": "read/chair"
+            }
+          ],
+          "sound": [
+            "u",
+            "fil"
+          ]
+        },
+        {
+          "l": "b",
+          "words": [
+            {
+              "w": "bola",
+              "pic": "read/ball"
+            },
+            {
+              "w": "baka",
+              "pic": "read/cow"
+            },
+            {
+              "w": "baboy",
+              "pic": "read/pig"
+            },
+            {
+              "w": "bibe",
+              "pic": "read/duck"
+            },
+            {
+              "w": "bahay",
+              "pic": "read/house"
+            }
+          ],
+          "sound": [
+            "buh",
+            "en"
+          ]
+        }
+      ],
+      "say": {
+        "en": [
+          "mmm",
+          "sss",
+          "buh"
+        ],
+        "fil": [
+          "Pindutin ang bawat titik para marinig ang tunog nito.",
+          "Aling titik ang may ganitong tunog?",
+          "mangga",
+          "Sa anong titik nagsisimula ang mangga?",
+          "manok",
+          "Sa anong titik nagsisimula ang manok?",
+          "mata",
+          "Sa anong titik nagsisimula ang mata?",
+          "saging",
+          "Sa anong titik nagsisimula ang saging?",
+          "sapatos",
+          "Sa anong titik nagsisimula ang sapatos?",
+          "sanggol",
+          "Sa anong titik nagsisimula ang sanggol?",
+          "a",
+          "aso",
+          "Sa anong titik nagsisimula ang aso?",
+          "araw",
+          "Sa anong titik nagsisimula ang araw?",
+          "i",
+          "isda",
+          "Sa anong titik nagsisimula ang isda?",
+          "ibon",
+          "Sa anong titik nagsisimula ang ibon?",
+          "ilong",
+          "Sa anong titik nagsisimula ang ilong?",
+          "o",
+          "orasan",
+          "Sa anong titik nagsisimula ang orasan?",
+          "e",
+          "eroplano",
+          "Sa anong titik nagsisimula ang eroplano?",
+          "u",
+          "ubas",
+          "Sa anong titik nagsisimula ang ubas?",
+          "upuan",
+          "Sa anong titik nagsisimula ang upuan?",
+          "bola",
+          "Sa anong titik nagsisimula ang bola?",
+          "baka",
+          "Sa anong titik nagsisimula ang baka?",
+          "baboy",
+          "Sa anong titik nagsisimula ang baboy?",
+          "bibe",
+          "Sa anong titik nagsisimula ang bibe?",
+          "bahay",
+          "Sa anong titik nagsisimula ang bahay?"
+        ]
+      },
+      "pics": [
+        "read/airplane",
+        "read/baby",
+        "read/ball",
+        "read/banana",
+        "read/bird",
+        "read/chair",
+        "read/chicken",
+        "read/clock",
+        "read/cow",
+        "read/dog",
+        "read/duck",
+        "read/eye",
+        "read/fish",
+        "read/grapes",
+        "read/house",
+        "read/mango",
+        "read/nose",
+        "read/pig",
+        "read/shoes",
+        "read/sun"
+      ]
+    },
+    "k-sounds1": {
+      "lang": "en",
+      "letters": [
+        {
+          "l": "s",
+          "words": [
+            {
+              "w": "sun",
+              "pic": "read/sun"
+            },
+            {
+              "w": "sock",
+              "pic": "read/sock"
+            }
+          ]
+        },
+        {
+          "l": "a",
+          "words": [
+            {
+              "w": "apple",
+              "pic": "read/apple"
+            }
+          ]
+        },
+        {
+          "l": "t",
+          "words": [
+            {
+              "w": "tomato",
+              "pic": "read/tomato"
+            },
+            {
+              "w": "tree",
+              "pic": "read/tree"
+            }
+          ]
+        },
+        {
+          "l": "p",
+          "words": [
+            {
+              "w": "pig",
+              "pic": "read/pig"
+            },
+            {
+              "w": "pan",
+              "pic": "read/pan"
+            }
+          ]
+        },
+        {
+          "l": "i",
+          "words": [
+            {
+              "w": "insect",
+              "pic": "read/insect"
+            }
+          ]
+        },
+        {
+          "l": "n",
+          "words": [
+            {
+              "w": "nose",
+              "pic": "read/nose"
+            }
+          ]
+        },
+        {
+          "l": "m",
+          "words": [
+            {
+              "w": "mango",
+              "pic": "read/mango"
+            },
+            {
+              "w": "moon",
+              "pic": "read/moon"
+            },
+            {
+              "w": "milk",
+              "pic": "read/milk"
+            },
+            {
+              "w": "mouse",
+              "pic": "read/mouse"
+            }
+          ]
+        },
+        {
+          "l": "d",
+          "words": [
+            {
+              "w": "dog",
+              "pic": "read/dog"
+            },
+            {
+              "w": "duck",
+              "pic": "read/duck"
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [
+          "Tap each letter to hear its sound.",
+          "Which letter makes this sound?",
+          "sss",
+          "sun",
+          "Which letter does sun start with?",
+          "sock",
+          "Which letter does sock start with?",
+          "aah",
+          "apple",
+          "Which letter does apple start with?",
+          "tuh",
+          "tomato",
+          "Which letter does tomato start with?",
+          "tree",
+          "Which letter does tree start with?",
+          "puh",
+          "pig",
+          "Which letter does pig start with?",
+          "pan",
+          "Which letter does pan start with?",
+          "ih",
+          "insect",
+          "Which letter does insect start with?",
+          "nnn",
+          "nose",
+          "Which letter does nose start with?",
+          "mmm",
+          "mango",
+          "Which letter does mango start with?",
+          "moon",
+          "Which letter does moon start with?",
+          "milk",
+          "Which letter does milk start with?",
+          "mouse",
+          "Which letter does mouse start with?",
+          "duh",
+          "dog",
+          "Which letter does dog start with?",
+          "duck",
+          "Which letter does duck start with?"
+        ]
+      },
+      "pics": [
+        "read/apple",
+        "read/dog",
+        "read/duck",
+        "read/insect",
+        "read/mango",
+        "read/milk",
+        "read/moon",
+        "read/mouse",
+        "read/nose",
+        "read/pan",
+        "read/pig",
+        "read/sock",
+        "read/sun",
+        "read/tomato",
+        "read/tree"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/aah.mp3",
+    "/packs/media/en/apple.mp3",
+    "/packs/media/en/buh.mp3",
+    "/packs/media/en/dog.mp3",
+    "/packs/media/en/duck.mp3",
+    "/packs/media/en/duh.mp3",
+    "/packs/media/en/good-job.mp3",
+    "/packs/media/en/ih.mp3",
+    "/packs/media/en/insect.mp3",
+    "/packs/media/en/mango.mp3",
+    "/packs/media/en/milk.mp3",
+    "/packs/media/en/mmm.mp3",
+    "/packs/media/en/moon.mp3",
+    "/packs/media/en/mouse.mp3",
+    "/packs/media/en/nnn.mp3",
+    "/packs/media/en/nose.mp3",
+    "/packs/media/en/pan.mp3",
+    "/packs/media/en/pig.mp3",
+    "/packs/media/en/puh.mp3",
+    "/packs/media/en/sock.mp3",
+    "/packs/media/en/sss.mp3",
+    "/packs/media/en/sun.mp3",
+    "/packs/media/en/tap-each-letter-to-hear-its-sound.mp3",
+    "/packs/media/en/tomato.mp3",
+    "/packs/media/en/tree.mp3",
+    "/packs/media/en/try-again.mp3",
+    "/packs/media/en/tuh.mp3",
+    "/packs/media/en/which-letter-does-apple-start-with.mp3",
+    "/packs/media/en/which-letter-does-dog-start-with.mp3",
+    "/packs/media/en/which-letter-does-duck-start-with.mp3",
+    "/packs/media/en/which-letter-does-insect-start-with.mp3",
+    "/packs/media/en/which-letter-does-mango-start-with.mp3",
+    "/packs/media/en/which-letter-does-milk-start-with.mp3",
+    "/packs/media/en/which-letter-does-moon-start-with.mp3",
+    "/packs/media/en/which-letter-does-mouse-start-with.mp3",
+    "/packs/media/en/which-letter-does-nose-start-with.mp3",
+    "/packs/media/en/which-letter-does-pan-start-with.mp3",
+    "/packs/media/en/which-letter-does-pig-start-with.mp3",
+    "/packs/media/en/which-letter-does-sock-start-with.mp3",
+    "/packs/media/en/which-letter-does-sun-start-with.mp3",
+    "/packs/media/en/which-letter-does-tomato-start-with.mp3",
+    "/packs/media/en/which-letter-does-tree-start-with.mp3",
+    "/packs/media/en/which-letter-makes-this-sound.mp3",
+    "/packs/media/fil/a.mp3",
+    "/packs/media/fil/aling-titik-ang-may-ganitong-tunog.mp3",
+    "/packs/media/fil/araw.mp3",
+    "/packs/media/fil/aso.mp3",
+    "/packs/media/fil/baboy.mp3",
+    "/packs/media/fil/bahay.mp3",
+    "/packs/media/fil/baka.mp3",
+    "/packs/media/fil/bibe.mp3",
+    "/packs/media/fil/bola.mp3",
+    "/packs/media/fil/e.mp3",
+    "/packs/media/fil/eroplano.mp3",
+    "/packs/media/fil/i.mp3",
+    "/packs/media/fil/ibon.mp3",
+    "/packs/media/fil/ilong.mp3",
+    "/packs/media/fil/isda.mp3",
+    "/packs/media/fil/magaling.mp3",
+    "/packs/media/fil/mangga.mp3",
+    "/packs/media/fil/manok.mp3",
+    "/packs/media/fil/mata.mp3",
+    "/packs/media/fil/o.mp3",
+    "/packs/media/fil/orasan.mp3",
+    "/packs/media/fil/pindutin-ang-bawat-titik-para-marinig-ang-tunog-nito.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-araw.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-aso.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-baboy.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-bahay.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-baka.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-bibe.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-bola.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-eroplano.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-ibon.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-ilong.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-isda.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-mangga.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-manok.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-mata.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-orasan.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-saging.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-sanggol.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-sapatos.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-ubas.mp3",
+    "/packs/media/fil/sa-anong-titik-nagsisimula-ang-upuan.mp3",
+    "/packs/media/fil/saging.mp3",
+    "/packs/media/fil/sanggol.mp3",
+    "/packs/media/fil/sapatos.mp3",
+    "/packs/media/fil/subukan-ulit.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/fil/u.mp3",
+    "/packs/media/fil/ubas.mp3",
+    "/packs/media/fil/upuan.mp3",
+    "/packs/media/pics/read/airplane.svg",
+    "/packs/media/pics/read/apple.svg",
+    "/packs/media/pics/read/baby.svg",
+    "/packs/media/pics/read/ball.svg",
+    "/packs/media/pics/read/banana.svg",
+    "/packs/media/pics/read/bird.svg",
+    "/packs/media/pics/read/chair.svg",
+    "/packs/media/pics/read/chicken.svg",
+    "/packs/media/pics/read/clock.svg",
+    "/packs/media/pics/read/cow.svg",
+    "/packs/media/pics/read/dog.svg",
+    "/packs/media/pics/read/duck.svg",
+    "/packs/media/pics/read/eye.svg",
+    "/packs/media/pics/read/fish.svg",
+    "/packs/media/pics/read/grapes.svg",
+    "/packs/media/pics/read/house.svg",
+    "/packs/media/pics/read/insect.svg",
+    "/packs/media/pics/read/mango.svg",
+    "/packs/media/pics/read/milk.svg",
+    "/packs/media/pics/read/moon.svg",
+    "/packs/media/pics/read/mouse.svg",
+    "/packs/media/pics/read/nose.svg",
+    "/packs/media/pics/read/pan.svg",
+    "/packs/media/pics/read/pig.svg",
+    "/packs/media/pics/read/shoes.svg",
+    "/packs/media/pics/read/sock.svg",
+    "/packs/media/pics/read/sun.svg",
+    "/packs/media/pics/read/tomato.svg",
+    "/packs/media/pics/read/tree.svg"
+  ]
+}

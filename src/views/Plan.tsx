@@ -5,11 +5,16 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { Link } from '../app'
 import { unitContent } from '../lib/packs'
 import { planFor, type Plan } from '../lib/plans'
-import { SKILLS, skillById, type Subject } from '../lib/skills'
+import { earlyMathPlan } from '../lib/plans-math-early'
+import { earlyReadPlan } from '../lib/plans-read-early'
+import { SKILLS, skillById, STAGES, stageOf, type Skill, type Subject } from '../lib/skills'
 
 const DAYS = [1, 2, 3, 4, 5]
 const SUBJECTS: [Subject, string][] = [['math', 'Mathematics'], ['read', 'Reading in English'], ['fil', 'Reading in Filipino']]
-const AI_USE = 'This plan was drafted by MangoMeow with an AI assistant (Claude, by Anthropic) from its Grade 1 lessons. The teacher named above reviewed it and adapted it for this class.'
+const AI_USE = 'This plan was drafted by MangoMeow with an AI assistant (Claude, by Anthropic) from its lessons. The teacher named above reviewed it and adapted it for this class.'
+
+/** The plan for a unit: early levels have their own, Grade 1 is in plans.ts. */
+const planOf = (skill: Skill, content: any) => earlyMathPlan(skill, content) ?? earlyReadPlan(skill, content) ?? planFor(skill, content)
 
 // The teacher's own details, kept on this device so they are typed once, not on every plan.
 const KEY = 'mm.plan'
@@ -40,7 +45,7 @@ function Label({ name, hint }: { name: string; hint?: string }) {
   return <th scope="row">{name}{hint && <small>{hint}</small>}</th>
 }
 
-function Sheet({ title, sub, id, plan }: { title: string; sub: string; id: string; plan: Plan }) {
+function Sheet({ title, sub, id, plan, level }: { title: string; sub: string; id: string; plan: Plan; level: string }) {
   return (
     <article class="sheet plan">
       <table class="ilaw">
@@ -53,7 +58,7 @@ function Sheet({ title, sub, id, plan }: { title: string; sub: string; id: strin
           <tr><Label name="Lesson Title" /><td colSpan={5}><b>{title}</b> ({sub})</td></tr>
           <tr><Label name="Learning Area/s" /><td colSpan={5}><Fill text={plan.area} hint="Learning area" /></td></tr>
           <tr><Label name="Name of Teacher/s" /><td colSpan={5}><Fill save="teacher" hint="Your name" /></td></tr>
-          <tr><Label name="Grade Level and Section" /><td colSpan={5}><Fill save="section" text="Grade 1, " hint="Grade and section" /></td></tr>
+          <tr><Label name="Grade Level and Section" /><td colSpan={5}><Fill save="section" text={`${level}, `} hint="Grade and section" /></td></tr>
           <tr class="days"><Label name="No. of Sessions" />{plan.days.map((d, i) => <td key={i}><b>DAY {i + 1}</b><span>{d.title}</span></td>)}</tr>
           <tr>
             <Label name="References" hint="Books, websites, toolkits" />
@@ -114,7 +119,7 @@ export default function PlanPage() {
   const [err, setErr] = useState('')
   useEffect(() => {
     if (!skill) return
-    unitContent(skill.id).then(c => { const p = planFor(skill, c); p ? setPlan(p) : setErr('This unit has no lesson plan yet.') }).catch(() => setErr('Could not get this unit. Check your signal and try again.'))
+    unitContent(skill.id).then(c => { const p = planOf(skill, c); p ? setPlan(p) : setErr('This unit has no lesson plan yet.') }).catch(() => setErr('Could not get this unit. Check your signal and try again.'))
   }, [id])
 
   if (!skill) {
@@ -122,10 +127,15 @@ export default function PlanPage() {
       <section class="band"><div class="wrap doc">
         <h1 class="h2">Weekly lesson plans</h1>
         <p>One ready plan per unit in DepEd's ILAW format: Intentions, Learning experience, Assessment and Ways forward, across Day 1 to Day 5. Type in your name, section and what you know about your learners, then print.</p>
-        {SUBJECTS.map(([sub, name]) => (
-          <div key={sub}>
-            <h2>{name}</h2>
-            <ul class="units">{SKILLS.filter(s => s.subject === sub && s.lesson).map(s => <li key={s.id}><Link href={`/plan?unit=${s.id}`}>{s.title}</Link> <span class="note">{s.sub}</span> · <Link href={`/worksheet?unit=${s.id}`}>Worksheet</Link></li>)}</ul>
+        {STAGES.filter(st => SKILLS.some(s => s.stage === st.id && s.lesson)).map(st => (
+          <div key={st.id}>
+            <h2>{st.title} <span class="note">{st.ages}</span></h2>
+            {SUBJECTS.filter(([sub]) => SKILLS.some(s => s.stage === st.id && s.subject === sub && s.lesson)).map(([sub, name]) => (
+              <div key={sub}>
+                <h3>{name}</h3>
+                <ul class="units">{SKILLS.filter(s => s.stage === st.id && s.subject === sub && s.lesson).map(s => <li key={s.id}><Link href={`/plan?unit=${s.id}`}>{s.title}</Link> <span class="note">{s.sub}</span> · <Link href={`/worksheet?unit=${s.id}`}>Worksheet</Link></li>)}</ul>
+              </div>
+            ))}
           </div>
         ))}
         <p class="note">These plans are a starting point written by MangoMeow, not an official DepEd document. Check each one against your curriculum guide and change it for your class.</p>
@@ -149,7 +159,7 @@ export default function PlanPage() {
         </div>
         {err && <p class="err" role="alert">{err}</p>}
       </div>
-      {plan && <div class="planscroll"><Sheet title={skill.title} sub={skill.sub} id={skill.id} plan={plan} /></div>}
+      {plan && <div class="planscroll"><Sheet title={skill.title} sub={skill.sub} id={skill.id} plan={plan} level={stageOf(skill.stage).title} /></div>}
     </div></section>
   )
 }

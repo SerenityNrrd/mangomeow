@@ -1,0 +1,689 @@
+{
+  "id": "prek1-math-week1",
+  "title": "Pre-K1 math, week 1",
+  "grade": "prek1",
+  "week": 1,
+  "skills": [
+    "pk1-count5",
+    "pk1-color",
+    "pk1-shape"
+  ],
+  "lessons": {
+    "pk1-count5": {
+      "min": 1,
+      "max": 5,
+      "dots": true,
+      "things": [
+        {
+          "pic": "math/mangga",
+          "alt": "mango",
+          "many": "mangoes",
+          "ask": {
+            "fil": "Ilan ang mangga?",
+            "en": "How many mangoes?"
+          }
+        },
+        {
+          "pic": "math/saging",
+          "alt": "banana",
+          "many": "bananas",
+          "ask": {
+            "fil": "Ilan ang saging?",
+            "en": "How many bananas?"
+          }
+        },
+        {
+          "pic": "math/sisiw",
+          "alt": "chick",
+          "many": "chicks",
+          "ask": {
+            "fil": "Ilan ang sisiw?",
+            "en": "How many chicks?"
+          }
+        },
+        {
+          "pic": "math/isda",
+          "alt": "fish",
+          "many": "fish",
+          "ask": {
+            "fil": "Ilan ang isda?",
+            "en": "How many fish?"
+          }
+        },
+        {
+          "pic": "math/gumamela",
+          "alt": "gumamela flower",
+          "many": "gumamela flowers",
+          "ask": {
+            "fil": "Ilan ang gumamela?",
+            "en": "How many gumamela flowers?"
+          }
+        },
+        {
+          "pic": "math/kalamansi",
+          "alt": "calamansi",
+          "many": "calamansi",
+          "ask": {
+            "fil": "Ilan ang kalamansi?",
+            "en": "How many calamansi?"
+          }
+        },
+        {
+          "pic": "math/kamatis",
+          "alt": "tomato",
+          "many": "tomatoes",
+          "ask": {
+            "fil": "Ilan ang kamatis?",
+            "en": "How many tomatoes?"
+          }
+        },
+        {
+          "pic": "math/karot",
+          "alt": "carrot",
+          "many": "carrots",
+          "ask": {
+            "fil": "Ilan ang karot?",
+            "en": "How many carrots?"
+          }
+        },
+        {
+          "pic": "math/lobo",
+          "alt": "balloon",
+          "many": "balloons",
+          "ask": {
+            "fil": "Ilan ang lobo?",
+            "en": "How many balloons?"
+          }
+        },
+        {
+          "pic": "math/dahon",
+          "alt": "leaf",
+          "many": "leaves",
+          "ask": {
+            "fil": "Ilan ang dahon?",
+            "en": "How many leaves?"
+          }
+        },
+        {
+          "pic": "math/itlog",
+          "alt": "egg",
+          "many": "eggs",
+          "ask": {
+            "fil": "Ilan ang itlog?",
+            "en": "How many eggs?"
+          }
+        },
+        {
+          "pic": "math/bituin",
+          "alt": "star",
+          "many": "stars",
+          "ask": {
+            "fil": "Ilan ang bituin?",
+            "en": "How many stars?"
+          }
+        },
+        {
+          "pic": "math/kendi",
+          "alt": "candy",
+          "many": "candies",
+          "ask": {
+            "fil": "Ilan ang kendi?",
+            "en": "How many candies?"
+          }
+        },
+        {
+          "pic": "math/kalabaw",
+          "alt": "carabao",
+          "many": "carabaos",
+          "ask": {
+            "fil": "Ilan ang kalabaw?",
+            "en": "How many carabaos?"
+          }
+        }
+      ],
+      "learn": {
+        "intro": {
+          "fil": "Bilangin natin. Pindutin ang bawat isa.",
+          "en": "Let's count. Touch each one."
+        },
+        "last": {
+          "fil": "Ang huling bilang ang nagsasabi kung ilan lahat.",
+          "en": "The last number tells how many in all."
+        },
+        "counts": [
+          3,
+          5
+        ]
+      },
+      "say": {
+        "en": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "How many mangoes?",
+          "How many bananas?",
+          "How many chicks?",
+          "How many fish?",
+          "How many gumamela flowers?",
+          "How many calamansi?",
+          "How many tomatoes?",
+          "How many carrots?",
+          "How many balloons?",
+          "How many leaves?",
+          "How many eggs?",
+          "How many stars?",
+          "How many candies?",
+          "How many carabaos?",
+          "Let's count. Touch each one.",
+          "The last number tells how many in all."
+        ],
+        "fil": [
+          "Tama!",
+          "Magaling!",
+          "Subukan ulit.",
+          "Ilan ang mangga?",
+          "Ilan ang saging?",
+          "Ilan ang sisiw?",
+          "Ilan ang isda?",
+          "Ilan ang gumamela?",
+          "Ilan ang kalamansi?",
+          "Ilan ang kamatis?",
+          "Ilan ang karot?",
+          "Ilan ang lobo?",
+          "Ilan ang dahon?",
+          "Ilan ang itlog?",
+          "Ilan ang bituin?",
+          "Ilan ang kendi?",
+          "Ilan ang kalabaw?",
+          "Bilangin natin. Pindutin ang bawat isa.",
+          "Ang huling bilang ang nagsasabi kung ilan lahat."
+        ]
+      },
+      "pics": [
+        "math/bituin",
+        "math/dahon",
+        "math/gumamela",
+        "math/isda",
+        "math/itlog",
+        "math/kalabaw",
+        "math/kalamansi",
+        "math/kamatis",
+        "math/karot",
+        "math/kendi",
+        "math/lobo",
+        "math/mangga",
+        "math/saging",
+        "math/sisiw"
+      ]
+    },
+    "pk1-color": {
+      "colors": [
+        {
+          "id": "red",
+          "hex": "#d6402e",
+          "name": {
+            "fil": "pula",
+            "en": "red"
+          },
+          "find": {
+            "fil": "Hanapin ang kulay pula.",
+            "en": "Find the red one."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng kulay pula.",
+            "en": "Find all the red ones."
+          },
+          "things": [
+            {
+              "pic": "math/kamatis",
+              "alt": "tomato"
+            },
+            {
+              "pic": "math/gumamela",
+              "alt": "gumamela flower"
+            }
+          ]
+        },
+        {
+          "id": "yellow",
+          "hex": "#ffc233",
+          "name": {
+            "fil": "dilaw",
+            "en": "yellow"
+          },
+          "find": {
+            "fil": "Hanapin ang kulay dilaw.",
+            "en": "Find the yellow one."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng kulay dilaw.",
+            "en": "Find all the yellow ones."
+          },
+          "things": [
+            {
+              "pic": "math/saging",
+              "alt": "banana"
+            },
+            {
+              "pic": "math/sisiw",
+              "alt": "chick"
+            },
+            {
+              "pic": "math/mangga",
+              "alt": "mango"
+            },
+            {
+              "pic": "math/bituin",
+              "alt": "star"
+            }
+          ]
+        },
+        {
+          "id": "green",
+          "hex": "#3f9a55",
+          "name": {
+            "fil": "berde",
+            "en": "green"
+          },
+          "find": {
+            "fil": "Hanapin ang kulay berde.",
+            "en": "Find the green one."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng kulay berde.",
+            "en": "Find all the green ones."
+          },
+          "things": [
+            {
+              "pic": "math/dahon",
+              "alt": "leaf"
+            },
+            {
+              "pic": "math/kalamansi",
+              "alt": "calamansi"
+            }
+          ]
+        },
+        {
+          "id": "blue",
+          "hex": "#3f7fd0",
+          "name": {
+            "fil": "asul",
+            "en": "blue"
+          },
+          "find": {
+            "fil": "Hanapin ang kulay asul.",
+            "en": "Find the blue one."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng kulay asul.",
+            "en": "Find all the blue ones."
+          },
+          "things": [
+            {
+              "pic": "math/lobo",
+              "alt": "balloon"
+            },
+            {
+              "pic": "math/aklat",
+              "alt": "book"
+            }
+          ]
+        },
+        {
+          "id": "orange",
+          "hex": "#f08a24",
+          "name": {
+            "fil": "kahel",
+            "en": "orange"
+          },
+          "find": {
+            "fil": "Hanapin ang kulay kahel.",
+            "en": "Find the orange one."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng kulay kahel.",
+            "en": "Find all the orange ones."
+          },
+          "things": [
+            {
+              "pic": "math/karot",
+              "alt": "carrot"
+            },
+            {
+              "pic": "math/kendi",
+              "alt": "candy"
+            }
+          ]
+        }
+      ],
+      "kinds": [
+        "find",
+        "match"
+      ],
+      "match": {
+        "fil": "Hanapin ang kakulay nito.",
+        "en": "Find the same color as this."
+      },
+      "learn": {
+        "intro": {
+          "fil": "Pindutin ang bawat kulay at pakinggan ang pangalan nito.",
+          "en": "Touch each color and hear its name."
+        }
+      },
+      "say": {
+        "en": [
+          "red",
+          "Find the red one.",
+          "Find all the red ones.",
+          "yellow",
+          "Find the yellow one.",
+          "Find all the yellow ones.",
+          "green",
+          "Find the green one.",
+          "Find all the green ones.",
+          "blue",
+          "Find the blue one.",
+          "Find all the blue ones.",
+          "orange",
+          "Find the orange one.",
+          "Find all the orange ones.",
+          "Find the same color as this.",
+          "Touch each color and hear its name."
+        ],
+        "fil": [
+          "Tama!",
+          "Magaling!",
+          "Subukan ulit.",
+          "pula",
+          "Hanapin ang kulay pula.",
+          "Hanapin lahat ng kulay pula.",
+          "dilaw",
+          "Hanapin ang kulay dilaw.",
+          "Hanapin lahat ng kulay dilaw.",
+          "berde",
+          "Hanapin ang kulay berde.",
+          "Hanapin lahat ng kulay berde.",
+          "asul",
+          "Hanapin ang kulay asul.",
+          "Hanapin lahat ng kulay asul.",
+          "kahel",
+          "Hanapin ang kulay kahel.",
+          "Hanapin lahat ng kulay kahel.",
+          "Hanapin ang kakulay nito.",
+          "Pindutin ang bawat kulay at pakinggan ang pangalan nito."
+        ]
+      },
+      "pics": [
+        "math/aklat",
+        "math/bituin",
+        "math/dahon",
+        "math/gumamela",
+        "math/kalamansi",
+        "math/kamatis",
+        "math/karot",
+        "math/kendi",
+        "math/lobo",
+        "math/mangga",
+        "math/saging",
+        "math/sisiw"
+      ]
+    },
+    "pk1-shape": {
+      "shapes": [
+        {
+          "id": "circle",
+          "name": {
+            "fil": "bilog",
+            "en": "circle"
+          },
+          "find": {
+            "fil": "Hanapin ang bilog.",
+            "en": "Find the circle."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng bilog.",
+            "en": "Find all the circles."
+          },
+          "things": [
+            {
+              "pic": "math/bibingka",
+              "alt": "bibingka"
+            },
+            {
+              "pic": "math/orasan",
+              "alt": "clock"
+            }
+          ]
+        },
+        {
+          "id": "square",
+          "name": {
+            "fil": "parisukat",
+            "en": "square"
+          },
+          "find": {
+            "fil": "Hanapin ang parisukat.",
+            "en": "Find the square."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng parisukat.",
+            "en": "Find all the squares."
+          },
+          "things": [
+            {
+              "pic": "math/bintana",
+              "alt": "window"
+            },
+            {
+              "pic": "math/biskwit",
+              "alt": "square biscuit"
+            }
+          ]
+        },
+        {
+          "id": "triangle",
+          "name": {
+            "fil": "tatsulok",
+            "en": "triangle"
+          },
+          "find": {
+            "fil": "Hanapin ang tatsulok.",
+            "en": "Find the triangle."
+          },
+          "all": {
+            "fil": "Hanapin lahat ng tatsulok.",
+            "en": "Find all the triangles."
+          },
+          "things": [
+            {
+              "pic": "math/sandwich",
+              "alt": "sandwich"
+            },
+            {
+              "pic": "math/banderitas",
+              "alt": "fiesta flag"
+            }
+          ]
+        }
+      ],
+      "kinds": [
+        "find",
+        "find",
+        "match"
+      ],
+      "match": {
+        "fil": "Hanapin ang kahugis nito.",
+        "en": "Find the same shape as this."
+      },
+      "learn": {
+        "intro": {
+          "fil": "Pindutin ang bawat hugis at pakinggan ang pangalan nito.",
+          "en": "Touch each shape and hear its name."
+        }
+      },
+      "say": {
+        "en": [
+          "circle",
+          "Find the circle.",
+          "Find all the circles.",
+          "square",
+          "Find the square.",
+          "Find all the squares.",
+          "triangle",
+          "Find the triangle.",
+          "Find all the triangles.",
+          "Find the same shape as this.",
+          "Touch each shape and hear its name."
+        ],
+        "fil": [
+          "Tama!",
+          "Magaling!",
+          "Subukan ulit.",
+          "bilog",
+          "Hanapin ang bilog.",
+          "Hanapin lahat ng bilog.",
+          "parisukat",
+          "Hanapin ang parisukat.",
+          "Hanapin lahat ng parisukat.",
+          "tatsulok",
+          "Hanapin ang tatsulok.",
+          "Hanapin lahat ng tatsulok.",
+          "Hanapin ang kahugis nito.",
+          "Pindutin ang bawat hugis at pakinggan ang pangalan nito."
+        ]
+      },
+      "pics": [
+        "math/banderitas",
+        "math/bibingka",
+        "math/bintana",
+        "math/biskwit",
+        "math/orasan",
+        "math/sandwich"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/1.mp3",
+    "/packs/media/en/2.mp3",
+    "/packs/media/en/3.mp3",
+    "/packs/media/en/4.mp3",
+    "/packs/media/en/5.mp3",
+    "/packs/media/en/blue.mp3",
+    "/packs/media/en/circle.mp3",
+    "/packs/media/en/find-all-the-blue-ones.mp3",
+    "/packs/media/en/find-all-the-circles.mp3",
+    "/packs/media/en/find-all-the-green-ones.mp3",
+    "/packs/media/en/find-all-the-orange-ones.mp3",
+    "/packs/media/en/find-all-the-red-ones.mp3",
+    "/packs/media/en/find-all-the-squares.mp3",
+    "/packs/media/en/find-all-the-triangles.mp3",
+    "/packs/media/en/find-all-the-yellow-ones.mp3",
+    "/packs/media/en/find-the-blue-one.mp3",
+    "/packs/media/en/find-the-circle.mp3",
+    "/packs/media/en/find-the-green-one.mp3",
+    "/packs/media/en/find-the-orange-one.mp3",
+    "/packs/media/en/find-the-red-one.mp3",
+    "/packs/media/en/find-the-same-color-as-this.mp3",
+    "/packs/media/en/find-the-same-shape-as-this.mp3",
+    "/packs/media/en/find-the-square.mp3",
+    "/packs/media/en/find-the-triangle.mp3",
+    "/packs/media/en/find-the-yellow-one.mp3",
+    "/packs/media/en/good-job.mp3",
+    "/packs/media/en/green.mp3",
+    "/packs/media/en/how-many-balloons.mp3",
+    "/packs/media/en/how-many-bananas.mp3",
+    "/packs/media/en/how-many-calamansi.mp3",
+    "/packs/media/en/how-many-candies.mp3",
+    "/packs/media/en/how-many-carabaos.mp3",
+    "/packs/media/en/how-many-carrots.mp3",
+    "/packs/media/en/how-many-chicks.mp3",
+    "/packs/media/en/how-many-eggs.mp3",
+    "/packs/media/en/how-many-fish.mp3",
+    "/packs/media/en/how-many-gumamela-flowers.mp3",
+    "/packs/media/en/how-many-leaves.mp3",
+    "/packs/media/en/how-many-mangoes.mp3",
+    "/packs/media/en/how-many-stars.mp3",
+    "/packs/media/en/how-many-tomatoes.mp3",
+    "/packs/media/en/let-s-count-touch-each-one.mp3",
+    "/packs/media/en/orange.mp3",
+    "/packs/media/en/red.mp3",
+    "/packs/media/en/square.mp3",
+    "/packs/media/en/the-last-number-tells-how-many-in-all.mp3",
+    "/packs/media/en/touch-each-color-and-hear-its-name.mp3",
+    "/packs/media/en/touch-each-shape-and-hear-its-name.mp3",
+    "/packs/media/en/triangle.mp3",
+    "/packs/media/en/try-again.mp3",
+    "/packs/media/en/yellow.mp3",
+    "/packs/media/fil/ang-huling-bilang-ang-nagsasabi-kung-ilan-lahat.mp3",
+    "/packs/media/fil/asul.mp3",
+    "/packs/media/fil/berde.mp3",
+    "/packs/media/fil/bilangin-natin-pindutin-ang-bawat-isa.mp3",
+    "/packs/media/fil/bilog.mp3",
+    "/packs/media/fil/dilaw.mp3",
+    "/packs/media/fil/hanapin-ang-bilog.mp3",
+    "/packs/media/fil/hanapin-ang-kahugis-nito.mp3",
+    "/packs/media/fil/hanapin-ang-kakulay-nito.mp3",
+    "/packs/media/fil/hanapin-ang-kulay-asul.mp3",
+    "/packs/media/fil/hanapin-ang-kulay-berde.mp3",
+    "/packs/media/fil/hanapin-ang-kulay-dilaw.mp3",
+    "/packs/media/fil/hanapin-ang-kulay-kahel.mp3",
+    "/packs/media/fil/hanapin-ang-kulay-pula.mp3",
+    "/packs/media/fil/hanapin-ang-parisukat.mp3",
+    "/packs/media/fil/hanapin-ang-tatsulok.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-bilog.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-kulay-asul.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-kulay-berde.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-kulay-dilaw.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-kulay-kahel.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-kulay-pula.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-parisukat.mp3",
+    "/packs/media/fil/hanapin-lahat-ng-tatsulok.mp3",
+    "/packs/media/fil/ilan-ang-bituin.mp3",
+    "/packs/media/fil/ilan-ang-dahon.mp3",
+    "/packs/media/fil/ilan-ang-gumamela.mp3",
+    "/packs/media/fil/ilan-ang-isda.mp3",
+    "/packs/media/fil/ilan-ang-itlog.mp3",
+    "/packs/media/fil/ilan-ang-kalabaw.mp3",
+    "/packs/media/fil/ilan-ang-kalamansi.mp3",
+    "/packs/media/fil/ilan-ang-kamatis.mp3",
+    "/packs/media/fil/ilan-ang-karot.mp3",
+    "/packs/media/fil/ilan-ang-kendi.mp3",
+    "/packs/media/fil/ilan-ang-lobo.mp3",
+    "/packs/media/fil/ilan-ang-mangga.mp3",
+    "/packs/media/fil/ilan-ang-saging.mp3",
+    "/packs/media/fil/ilan-ang-sisiw.mp3",
+    "/packs/media/fil/kahel.mp3",
+    "/packs/media/fil/magaling.mp3",
+    "/packs/media/fil/parisukat.mp3",
+    "/packs/media/fil/pindutin-ang-bawat-hugis-at-pakinggan-ang-pangalan-nito.mp3",
+    "/packs/media/fil/pindutin-ang-bawat-kulay-at-pakinggan-ang-pangalan-nito.mp3",
+    "/packs/media/fil/pula.mp3",
+    "/packs/media/fil/subukan-ulit.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/fil/tatsulok.mp3",
+    "/packs/media/pics/math/aklat.svg",
+    "/packs/media/pics/math/banderitas.svg",
+    "/packs/media/pics/math/bibingka.svg",
+    "/packs/media/pics/math/bintana.svg",
+    "/packs/media/pics/math/biskwit.svg",
+    "/packs/media/pics/math/bituin.svg",
+    "/packs/media/pics/math/dahon.svg",
+    "/packs/media/pics/math/gumamela.svg",
+    "/packs/media/pics/math/isda.svg",
+    "/packs/media/pics/math/itlog.svg",
+    "/packs/media/pics/math/kalabaw.svg",
+    "/packs/media/pics/math/kalamansi.svg",
+    "/packs/media/pics/math/kamatis.svg",
+    "/packs/media/pics/math/karot.svg",
+    "/packs/media/pics/math/kendi.svg",
+    "/packs/media/pics/math/lobo.svg",
+    "/packs/media/pics/math/mangga.svg",
+    "/packs/media/pics/math/orasan.svg",
+    "/packs/media/pics/math/saging.svg",
+    "/packs/media/pics/math/sandwich.svg",
+    "/packs/media/pics/math/sisiw.svg"
+  ]
+}

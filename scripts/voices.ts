@@ -1,4 +1,4 @@
-// Records every word, syllable, letter sound and number the lessons say, with Microsoft Edge's neural voices
+// Records every word, syllable, letter sound, number and instruction the lessons say, with Microsoft Edge's neural voices
 // (Philippine English and Filipino), and lists each pack's clips in its `assets` so they download with that week.
 //
 //   npm run voices
@@ -11,14 +11,14 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { promisify } from 'node:util'
 import { SKILLS } from '../src/lib/skills.js'
-import { clipUrl, packPhrases, VOICES, type Lang } from '../src/lib/voice.js'
+import { clipUrl, packPhrases, packPics, VOICES, type Lang } from '../src/lib/voice.js'
 
 const run = promisify(execFile)
 const PACKS = 'packs'
 const EDGE = (process.env.EDGE_TTS ?? 'uvx --from edge-tts edge-tts').split(' ')
 /** A little slower than normal speech, for young learners. */
 const RATE = '-15%'
-const kinds = Object.fromEntries(SKILLS.map(s => [s.id, s.lesson]))
+const skills = Object.fromEntries(SKILLS.map(s => [s.id, { lesson: s.lesson, stage: s.stage }]))
 const tmp = mkdtempSync(join(tmpdir(), 'mm-voices-'))
 
 async function record(text: string, lang: Lang, file: string) {
@@ -34,7 +34,7 @@ const jobs = new Map<string, () => Promise<void>>()
 for (const f of readdirSync(PACKS).filter(f => f.endsWith('.json'))) {
   const path = join(PACKS, f)
   const pack = JSON.parse(readFileSync(path, 'utf8'))
-  const phrases = packPhrases(pack.lessons, kinds)
+  const phrases = packPhrases(pack.lessons, skills)
   const urls = new Set<string>()
   for (const lang of ['en', 'fil'] as const) {
     for (const text of phrases[lang]) {
@@ -43,6 +43,11 @@ for (const f of readdirSync(PACKS).filter(f => f.endsWith('.json'))) {
       const file = join(PACKS, url.replace(/^\/packs\//, ''))
       if (!existsSync(file) && !jobs.has(file)) jobs.set(file, () => record(text, lang, file).then(() => console.log(`  ${lang} ${text}`)))
     }
+  }
+  // Pictures are drawn by hand (SVG in media/pics), not recorded: list them, and warn about any that are missing.
+  for (const url of packPics(pack.lessons)) {
+    urls.add(url)
+    if (!existsSync(join(PACKS, url.replace(/^\/packs\//, '')))) console.warn(`  missing picture ${url}`)
   }
   pack.assets = [...urls].sort()
   writeFileSync(path, JSON.stringify(pack, null, 2) + '\n')
