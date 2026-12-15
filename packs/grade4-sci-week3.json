@@ -1,0 +1,561 @@
+{
+  "id": "grade4-sci-week3",
+  "title": "Grade 4 science, week 3",
+  "grade": "4",
+  "week": 3,
+  "skills": [
+    "g4-sci-energy"
+  ],
+  "lessons": {
+    "g4-sci-energy": {
+      "hear": true,
+      "mix": {
+        "sort": 1,
+        "why": 1.6
+      },
+      "learn": {
+        "fig": {
+          "k": "force",
+          "dir": "pull"
+        },
+        "lines": [
+          "A force is a push or a pull. Forces make things start, stop, speed up, slow down or turn.",
+          "Speed is how far something moves in a certain time.",
+          "Energy is what makes things move, light up, heat up or make sound.",
+          "Energy changes from one form to another. A flashlight changes stored energy into light."
+        ],
+        "fil": "puwersa (force) · galaw (motion) · enerhiya (energy) · bilis (speed)",
+        "ph": [
+          {
+            "t": "Riding the jeepney",
+            "text": "A jeepney burns fuel. The stored energy in the fuel becomes motion energy that moves the jeepney, plus heat and sound from the engine."
+          },
+          {
+            "t": "Flying a kite",
+            "text": "The motion energy of the wind lifts the kite. You pull the string to keep it steady."
+          },
+          {
+            "t": "Pandesal for breakfast",
+            "text": "The food you eat has stored energy. Your body changes it into motion energy when you walk to school, and heat that keeps you warm."
+          }
+        ]
+      },
+      "sort": [
+        {
+          "title": "Which energy?",
+          "ask": "Which kind of energy does it show most?",
+          "groups": [
+            {
+              "k": "light",
+              "en": "Light energy",
+              "tip": "It lets us see.",
+              "which": "Which one gives off light energy?"
+            },
+            {
+              "k": "sound",
+              "en": "Sound energy",
+              "tip": "We hear it. It comes from things that vibrate.",
+              "which": "Which one makes sound energy?"
+            },
+            {
+              "k": "heat",
+              "en": "Heat energy",
+              "tip": "It makes things warm or hot.",
+              "which": "Which one gives off heat energy?"
+            },
+            {
+              "k": "motion",
+              "en": "Motion energy",
+              "tip": "Every moving thing has it.",
+              "which": "Which one shows motion energy?"
+            },
+            {
+              "k": "stored",
+              "en": "Stored energy",
+              "tip": "It is kept inside, ready to be used later."
+            }
+          ],
+          "things": [
+            {
+              "t": "a glowing firefly",
+              "g": "light",
+              "x": [
+                "motion"
+              ]
+            },
+            {
+              "t": "a flashlight beam",
+              "g": "light"
+            },
+            {
+              "t": "a lit parol at Christmas",
+              "g": "light",
+              "x": [
+                "heat"
+              ]
+            },
+            {
+              "t": "a glowing light bulb",
+              "g": "light",
+              "x": [
+                "heat"
+              ]
+            },
+            {
+              "t": "a ringing school bell",
+              "g": "sound",
+              "x": [
+                "motion"
+              ]
+            },
+            {
+              "t": "a crowing rooster",
+              "g": "sound",
+              "x": [
+                "motion"
+              ]
+            },
+            {
+              "t": "a plucked guitar string",
+              "g": "sound",
+              "x": [
+                "motion"
+              ]
+            },
+            {
+              "t": "a beating drum",
+              "g": "sound",
+              "x": [
+                "motion"
+              ]
+            },
+            {
+              "t": "a barking dog",
+              "g": "sound",
+              "x": [
+                "motion"
+              ]
+            },
+            {
+              "t": "a warm clothes iron (plantsa)",
+              "g": "heat"
+            },
+            {
+              "t": "hot pandesal from the oven",
+              "g": "heat",
+              "x": [
+                "stored"
+              ]
+            },
+            {
+              "t": "a pot of hot soup",
+              "g": "heat",
+              "x": [
+                "stored"
+              ]
+            },
+            {
+              "t": "warm sand at noon",
+              "g": "heat"
+            },
+            {
+              "t": "a rolling ball",
+              "g": "motion"
+            },
+            {
+              "t": "a running carabao",
+              "g": "motion",
+              "x": [
+                "sound",
+                "heat"
+              ]
+            },
+            {
+              "t": "a flowing river",
+              "g": "motion",
+              "x": [
+                "sound"
+              ]
+            },
+            {
+              "t": "a swinging hammock (duyan)",
+              "g": "motion"
+            },
+            {
+              "t": "a moving jeepney",
+              "g": "motion",
+              "x": [
+                "sound",
+                "heat"
+              ]
+            },
+            {
+              "t": "a new battery",
+              "g": "stored"
+            },
+            {
+              "t": "a banana before you eat it",
+              "g": "stored"
+            },
+            {
+              "t": "a stretched rubber band",
+              "g": "stored"
+            },
+            {
+              "t": "a ball held at the top of the stairs",
+              "g": "stored"
+            },
+            {
+              "t": "a piece of firewood",
+              "g": "stored"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "flash",
+          "q": "A flashlight changes the stored energy in its battery mostly into what?",
+          "a": "Light energy",
+          "o": [
+            "Sound energy",
+            "Motion energy",
+            "Stored food energy"
+          ],
+          "why": "The battery’s stored energy becomes electricity, and the bulb changes it into light (and a little heat)."
+        },
+        {
+          "id": "palms",
+          "q": "You rub your palms together fast, and they get warm. Motion changes into what?",
+          "a": "Heat energy",
+          "o": [
+            "Light energy",
+            "Stored energy",
+            "Sound energy only"
+          ],
+          "why": "Rubbing makes friction, and friction changes motion energy into heat."
+        },
+        {
+          "id": "solar",
+          "q": "A solar panel on a roof changes sunlight into what?",
+          "a": "Electrical energy",
+          "o": [
+            "Sound energy",
+            "Food energy",
+            "Wind"
+          ],
+          "why": "Solar panels change light energy from the Sun into electricity."
+        },
+        {
+          "id": "food",
+          "q": "Where does your body get the energy to run and play?",
+          "a": "From the food you eat",
+          "o": [
+            "From the clothes you wear",
+            "From your shoes",
+            "From your shadow"
+          ],
+          "why": "Food has stored energy. Your body changes it into motion and heat."
+        },
+        {
+          "id": "race",
+          "q": "Ana and Ben run 50 meters. Ana takes 10 seconds and Ben takes 15 seconds. Who is faster?",
+          "a": "Ana",
+          "o": [
+            "Ben",
+            "They are just as fast.",
+            "We cannot tell."
+          ],
+          "why": "They ran the same distance. Ana took less time, so she was faster."
+        },
+        {
+          "id": "jeep",
+          "q": "In 1 hour, a jeepney goes 40 kilometers and a tricycle goes 25 kilometers. Which was faster?",
+          "a": "The jeepney",
+          "o": [
+            "The tricycle",
+            "They were just as fast.",
+            "We cannot tell."
+          ],
+          "why": "In the same time, the jeepney went farther, so its speed was greater."
+        },
+        {
+          "id": "grooves",
+          "q": "Why do tires and slippers have bumpy grooves on the bottom?",
+          "a": "To make more friction, so they do not slip",
+          "o": [
+            "To make them lighter",
+            "To make less friction",
+            "To make them look nice only"
+          ],
+          "why": "Grooves grip the ground. More friction means less slipping."
+        },
+        {
+          "id": "soap",
+          "q": "Why is it easy to slip on a wet, soapy floor?",
+          "a": "Soap and water make less friction.",
+          "o": [
+            "Soap makes more friction.",
+            "Gravity is stronger there.",
+            "The floor pushes you."
+          ],
+          "why": "Soapy water makes surfaces slide past each other easily: less friction."
+        },
+        {
+          "id": "mango",
+          "q": "Why does a ripe mango fall to the ground?",
+          "a": "Gravity pulls it down.",
+          "o": [
+            "The wind pushes it up.",
+            "Friction pulls it down.",
+            "The ground pushes it."
+          ],
+          "why": "Gravity pulls everything toward the Earth."
+        },
+        {
+          "id": "notouch",
+          "q": "Which force can move a thing without touching it?",
+          "a": "Magnetic force",
+          "o": [
+            "Friction",
+            "A push with your hand",
+            "A kick"
+          ],
+          "why": "A magnet can pull a steel pin from a distance. Friction and pushes need touching."
+        },
+        {
+          "id": "drop",
+          "q": "You let go of a ball held high. What happens to its stored energy?",
+          "a": "It becomes motion energy as the ball falls.",
+          "o": [
+            "It turns into light.",
+            "It disappears.",
+            "It stays stored."
+          ],
+          "why": "Things held up high have stored energy. As they fall, it changes into motion energy."
+        },
+        {
+          "id": "windmill",
+          "q": "What makes the blades of a windmill turn?",
+          "a": "The motion energy of the wind",
+          "o": [
+            "Sound energy",
+            "Light from the Moon",
+            "Heat from the ground"
+          ],
+          "why": "Moving air (wind) has motion energy. It pushes the blades around."
+        },
+        {
+          "id": "tirador",
+          "q": "You let go of a stretched rubber band. Its stored energy becomes what?",
+          "a": "Motion energy",
+          "o": [
+            "Light energy",
+            "Heat only",
+            "Nothing"
+          ],
+          "why": "The stored energy in the stretched band is released as motion."
+        },
+        {
+          "id": "speed",
+          "q": "What is speed?",
+          "a": "How far something moves in a certain time",
+          "o": [
+            "How heavy something is",
+            "How hot something is",
+            "How big something is"
+          ],
+          "why": "Speed compares distance and time, such as kilometers in an hour."
+        },
+        {
+          "id": "brake",
+          "q": "A tricycle driver squeezes the brakes. Which force slows the wheels?",
+          "a": "Friction",
+          "o": [
+            "Gravity",
+            "Magnetism",
+            "Sound"
+          ],
+          "why": "Brakes rub against the wheels. Rubbing makes friction, which slows them down."
+        },
+        {
+          "id": "slope",
+          "q": "Why does a bicycle speed up going down a hill without pedaling?",
+          "a": "Gravity pulls it down the slope.",
+          "o": [
+            "Friction pushes it.",
+            "The hill is magnetic.",
+            "The wind always blows downhill."
+          ],
+          "why": "Gravity pulls the bicycle down, so it speeds up on the way down."
+        },
+        {
+          "id": "distance2",
+          "q": "A carabao walks 2 kilometers in 1 hour. A boy walks 4 kilometers in 1 hour. Who is faster?",
+          "a": "The boy",
+          "o": [
+            "The carabao",
+            "They are just as fast.",
+            "We cannot tell."
+          ],
+          "why": "In the same time, the boy went farther, so he was faster."
+        },
+        {
+          "id": "sunplant",
+          "q": "Where does a plant get the energy to make its food?",
+          "a": "From sunlight",
+          "o": [
+            "From the soil only",
+            "From the wind",
+            "From the Moon"
+          ],
+          "why": "Leaves use light energy from the Sun to make food. That food is stored energy."
+        },
+        {
+          "id": "radio",
+          "q": "A battery radio is playing. The battery’s stored energy becomes what?",
+          "a": "Sound energy",
+          "o": [
+            "Light energy only",
+            "Motion energy of the radio",
+            "Food energy"
+          ],
+          "why": "The battery gives electricity, and the speaker changes it into sound."
+        },
+        {
+          "id": "bell",
+          "q": "An electric doorbell rings. Electricity changes mostly into what?",
+          "a": "Sound energy",
+          "o": [
+            "Light energy",
+            "Stored energy",
+            "Food energy"
+          ],
+          "why": "The doorbell changes electrical energy into sound."
+        }
+      ],
+      "say": {
+        "en": [
+          "A force is a push or a pull. Forces make things start, stop, speed up, slow down or turn.",
+          "Speed is how far something moves in a certain time.",
+          "Energy is what makes things move, light up, heat up or make sound.",
+          "Energy changes from one form to another. A flashlight changes stored energy into light.",
+          "Which kind of energy does it show most?",
+          "Light energy",
+          "Which one gives off light energy?",
+          "Sound energy",
+          "Which one makes sound energy?",
+          "Heat energy",
+          "Which one gives off heat energy?",
+          "Motion energy",
+          "Which one shows motion energy?",
+          "Stored energy",
+          "a glowing firefly",
+          "a flashlight beam",
+          "a lit parol at Christmas",
+          "a glowing light bulb",
+          "a ringing school bell",
+          "a crowing rooster",
+          "a plucked guitar string",
+          "a beating drum",
+          "a barking dog",
+          "a warm clothes iron (plantsa)",
+          "hot pandesal from the oven",
+          "a pot of hot soup",
+          "warm sand at noon",
+          "a rolling ball",
+          "a running carabao",
+          "a flowing river",
+          "a swinging hammock (duyan)",
+          "a moving jeepney",
+          "a new battery",
+          "a banana before you eat it",
+          "a stretched rubber band",
+          "a ball held at the top of the stairs",
+          "a piece of firewood",
+          "A flashlight changes the stored energy in its battery mostly into what?",
+          "You rub your palms together fast, and they get warm. Motion changes into what?",
+          "A solar panel on a roof changes sunlight into what?",
+          "Where does your body get the energy to run and play?",
+          "Ana and Ben run 50 meters. Ana takes 10 seconds and Ben takes 15 seconds. Who is faster?",
+          "In 1 hour, a jeepney goes 40 kilometers and a tricycle goes 25 kilometers. Which was faster?",
+          "Why do tires and slippers have bumpy grooves on the bottom?",
+          "Why is it easy to slip on a wet, soapy floor?",
+          "Why does a ripe mango fall to the ground?",
+          "Which force can move a thing without touching it?",
+          "You let go of a ball held high. What happens to its stored energy?",
+          "What makes the blades of a windmill turn?",
+          "You let go of a stretched rubber band. Its stored energy becomes what?",
+          "What is speed?",
+          "A tricycle driver squeezes the brakes. Which force slows the wheels?",
+          "Why does a bicycle speed up going down a hill without pedaling?",
+          "A carabao walks 2 kilometers in 1 hour. A boy walks 4 kilometers in 1 hour. Who is faster?",
+          "Where does a plant get the energy to make its food?",
+          "A battery radio is playing. The battery’s stored energy becomes what?",
+          "An electric doorbell rings. Electricity changes mostly into what?"
+        ],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": [
+    "/packs/media/en/a-ball-held-at-the-top-of-the-stairs.mp3",
+    "/packs/media/en/a-banana-before-you-eat-it.mp3",
+    "/packs/media/en/a-barking-dog.mp3",
+    "/packs/media/en/a-battery-radio-is-playing-the-battery-s-stored-energy-becomes-what.mp3",
+    "/packs/media/en/a-beating-drum.mp3",
+    "/packs/media/en/a-carabao-walks-2-kilometers-in-1-hour-a-boy-walks-4-kilometers-in-1-hour-who-is-faster.mp3",
+    "/packs/media/en/a-crowing-rooster.mp3",
+    "/packs/media/en/a-flashlight-beam.mp3",
+    "/packs/media/en/a-flashlight-changes-the-stored-energy-in-its-battery-mostly-into-what.mp3",
+    "/packs/media/en/a-flowing-river.mp3",
+    "/packs/media/en/a-force-is-a-push-or-a-pull-forces-make-things-start-stop-speed-up-slow-down-or-turn.mp3",
+    "/packs/media/en/a-glowing-firefly.mp3",
+    "/packs/media/en/a-glowing-light-bulb.mp3",
+    "/packs/media/en/a-lit-parol-at-christmas.mp3",
+    "/packs/media/en/a-moving-jeepney.mp3",
+    "/packs/media/en/a-new-battery.mp3",
+    "/packs/media/en/a-piece-of-firewood.mp3",
+    "/packs/media/en/a-plucked-guitar-string.mp3",
+    "/packs/media/en/a-pot-of-hot-soup.mp3",
+    "/packs/media/en/a-ringing-school-bell.mp3",
+    "/packs/media/en/a-rolling-ball.mp3",
+    "/packs/media/en/a-running-carabao.mp3",
+    "/packs/media/en/a-solar-panel-on-a-roof-changes-sunlight-into-what.mp3",
+    "/packs/media/en/a-stretched-rubber-band.mp3",
+    "/packs/media/en/a-swinging-hammock-duyan.mp3",
+    "/packs/media/en/a-tricycle-driver-squeezes-the-brakes-which-force-slows-the-wheels.mp3",
+    "/packs/media/en/a-warm-clothes-iron-plantsa.mp3",
+    "/packs/media/en/an-electric-doorbell-rings-electricity-changes-mostly-into-what.mp3",
+    "/packs/media/en/ana-and-ben-run-50-meters-ana-takes-10-seconds-and-ben-takes-15-seconds-who-is-faster.mp3",
+    "/packs/media/en/energy-changes-from-one-form-to-another-a-flashlight-changes-stored-energy-into-light.mp3",
+    "/packs/media/en/energy-is-what-makes-things-move-light-up-heat-up-or-make-sound.mp3",
+    "/packs/media/en/heat-energy.mp3",
+    "/packs/media/en/hot-pandesal-from-the-oven.mp3",
+    "/packs/media/en/in-1-hour-a-jeepney-goes-40-kilometers-and-a-tricycle-goes-25-kilometers-which-was-faster.mp3",
+    "/packs/media/en/light-energy.mp3",
+    "/packs/media/en/motion-energy.mp3",
+    "/packs/media/en/sound-energy.mp3",
+    "/packs/media/en/speed-is-how-far-something-moves-in-a-certain-time.mp3",
+    "/packs/media/en/stored-energy.mp3",
+    "/packs/media/en/warm-sand-at-noon.mp3",
+    "/packs/media/en/what-is-speed.mp3",
+    "/packs/media/en/what-makes-the-blades-of-a-windmill-turn.mp3",
+    "/packs/media/en/where-does-a-plant-get-the-energy-to-make-its-food.mp3",
+    "/packs/media/en/where-does-your-body-get-the-energy-to-run-and-play.mp3",
+    "/packs/media/en/which-force-can-move-a-thing-without-touching-it.mp3",
+    "/packs/media/en/which-kind-of-energy-does-it-show-most.mp3",
+    "/packs/media/en/which-one-gives-off-heat-energy.mp3",
+    "/packs/media/en/which-one-gives-off-light-energy.mp3",
+    "/packs/media/en/which-one-makes-sound-energy.mp3",
+    "/packs/media/en/which-one-shows-motion-energy.mp3",
+    "/packs/media/en/why-do-tires-and-slippers-have-bumpy-grooves-on-the-bottom.mp3",
+    "/packs/media/en/why-does-a-bicycle-speed-up-going-down-a-hill-without-pedaling.mp3",
+    "/packs/media/en/why-does-a-ripe-mango-fall-to-the-ground.mp3",
+    "/packs/media/en/why-is-it-easy-to-slip-on-a-wet-soapy-floor.mp3",
+    "/packs/media/en/you-let-go-of-a-ball-held-high-what-happens-to-its-stored-energy.mp3",
+    "/packs/media/en/you-let-go-of-a-stretched-rubber-band-its-stored-energy-becomes-what.mp3",
+    "/packs/media/en/you-rub-your-palms-together-fast-and-they-get-warm-motion-changes-into-what.mp3"
+  ]
+}

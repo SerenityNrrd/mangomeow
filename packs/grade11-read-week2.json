@@ -1,0 +1,948 @@
+{
+  "id": "grade11-read-week2",
+  "title": "Grade 11 reading, week 2",
+  "grade": "11",
+  "week": 2,
+  "skills": [
+    "g11-ec-writing",
+    "g11-mk-wastong"
+  ],
+  "lessons": {
+    "g11-ec-writing": {
+      "lang": "en",
+      "notes": [
+        {
+          "h": "Thesis statement",
+          "p": "One sentence that states the essay's main claim. It is specific, arguable, and usually ends the introduction.",
+          "kinds": [
+            "thesis"
+          ]
+        },
+        {
+          "h": "Coherence",
+          "p": "Ideas connect smoothly. Transitions show how: as a result (effect), however (contrast), in addition (adding), for example (example), next (sequence).",
+          "kinds": [
+            "transition"
+          ]
+        },
+        {
+          "h": "Unity",
+          "p": "Every sentence in a paragraph supports its topic sentence. Cut any sentence that wanders off the topic.",
+          "kinds": [
+            "unity"
+          ]
+        },
+        {
+          "h": "Revising sentences",
+          "p": "Keep lists parallel, make verbs agree with their subjects, cut repeated words, keep modifiers next to what they describe, and fix run-ons.",
+          "kinds": [
+            "revise"
+          ]
+        },
+        {
+          "h": "Register",
+          "p": "Formal writing (letters, reports, papers) uses complete sentences, precise words and no slang. Informal writing is for friends and casual messages.",
+          "kinds": [
+            "register"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "thesis",
+          "name": "Thesis statements",
+          "tip": "A strong thesis is a specific claim someone could disagree with, not a fact, a question or an announcement.",
+          "items": [
+            {
+              "q": "Which is the strongest thesis statement for an essay about school canteens?",
+              "a": "Public school canteens should replace sugary drinks with water and fresh fruit to improve learners' health.",
+              "o": [
+                "This essay is about school canteens.",
+                "Many schools have canteens.",
+                "What do learners buy in school canteens?"
+              ],
+              "why": "A strong thesis makes a specific claim that can be argued and supported. The others announce a topic, state a plain fact, or ask a question."
+            },
+            {
+              "q": "Which is the strongest thesis statement for an essay about typhoon preparedness?",
+              "a": "Barangays that hold regular evacuation drills save more lives, so every coastal barangay should hold drills before typhoon season.",
+              "o": [
+                "Typhoons are strong winds with heavy rain.",
+                "In this essay I will talk about typhoons.",
+                "Typhoons happen in the Philippines every year."
+              ],
+              "why": "It names a clear position and the reason for it. The others are facts or announcements."
+            },
+            {
+              "q": "Which thesis statement is too broad?",
+              "a": "Technology has changed the world.",
+              "o": [
+                "Offline learning apps can help learners in areas with weak signal keep up with lessons.",
+                "Requiring helmets for motorcycle passengers in our town has reduced head injuries.",
+                "Our barangay should ban single-use plastic at the weekly market."
+              ],
+              "why": "“Technology has changed the world” covers far too much for one essay. The others are focused enough to support with evidence."
+            },
+            {
+              "q": "Which is the best thesis for an essay comparing online and face-to-face classes?",
+              "a": "Face-to-face classes build stronger study habits than online classes for most Grade 11 learners, mainly because of daily routine and direct feedback.",
+              "o": [
+                "Online classes and face-to-face classes are both classes.",
+                "Some learners like online classes and some do not.",
+                "Classes can be online or face-to-face."
+              ],
+              "why": "It takes a side, limits the scope (Grade 11 learners) and previews the reasons."
+            },
+            {
+              "q": "Which thesis statement is arguable rather than a plain fact?",
+              "a": "Senior high schools should require a short course on personal finance.",
+              "o": [
+                "The peso is the currency of the Philippines.",
+                "Senior high school has two grade levels.",
+                "Interest is money paid for the use of money."
+              ],
+              "why": "An arguable thesis is one that reasonable people could disagree with. The others are simply true."
+            },
+            {
+              "q": "A writer's thesis is: “Learning a second language improves memory.” Which sentence would best support it?",
+              "a": "In one study, bilingual adults scored higher on memory tests than adults who spoke one language.",
+              "o": [
+                "English is spoken in many countries.",
+                "Learning a language can be fun.",
+                "My cousin speaks three languages."
+              ],
+              "why": "Evidence must connect directly to the claim. A study result on memory does; the others are unrelated or only an anecdote."
+            },
+            {
+              "q": "Which revision makes this thesis more specific? “Social media is bad.”",
+              "a": "Heavy use of social media late at night can harm teenagers' sleep and their school performance.",
+              "o": [
+                "Social media is very, very bad.",
+                "Social media is bad for everyone everywhere.",
+                "Social media is bad, and I will explain why."
+              ],
+              "why": "The revision names who is affected, how, and when, so it can be supported with evidence."
+            },
+            {
+              "q": "Where is the thesis statement usually placed in a short academic essay?",
+              "a": "At the end of the introduction",
+              "o": [
+                "In the title only",
+                "In the middle of the conclusion",
+                "In a footnote"
+              ],
+              "why": "The introduction leads the reader to the thesis, which usually comes at its end and guides the rest of the essay."
+            }
+          ]
+        },
+        {
+          "id": "transition",
+          "name": "Coherence and transitions",
+          "tip": "Ask how the two ideas connect: effect, contrast, adding, example, or sequence.",
+          "items": [
+            {
+              "q": "Choose the best transition: “The river overflowed during the night. ____, several families were evacuated.”",
+              "a": "As a result",
+              "o": [
+                "However",
+                "For example",
+                "In contrast"
+              ],
+              "why": "The second sentence is an effect of the first, so a cause-and-effect transition fits."
+            },
+            {
+              "q": "Choose the best transition: “Many learners prefer printed books. ____, e-books are cheaper and easier to carry.”",
+              "a": "On the other hand",
+              "o": [
+                "Therefore",
+                "In addition",
+                "For instance"
+              ],
+              "why": "The second sentence gives a contrasting point."
+            },
+            {
+              "q": "Choose the best transition: “Mangroves protect coastlines from storm surges. ____, they serve as nurseries for many kinds of fish.”",
+              "a": "In addition",
+              "o": [
+                "Nevertheless",
+                "As a result",
+                "In conclusion"
+              ],
+              "why": "The second sentence adds another benefit."
+            },
+            {
+              "q": "Choose the best transition: “Some foods are rich in vitamin C. ____, guava and malunggay contain large amounts of it.”",
+              "a": "For example",
+              "o": [
+                "However",
+                "As a result",
+                "Meanwhile"
+              ],
+              "why": "The second sentence gives examples of the first."
+            },
+            {
+              "q": "Choose the best transition: “The team practiced every day for a month. ____, they lost the final game.”",
+              "a": "Nevertheless",
+              "o": [
+                "Therefore",
+                "Similarly",
+                "For example"
+              ],
+              "why": "The result is unexpected given the effort, so a contrast transition fits."
+            },
+            {
+              "q": "Choose the best transition: “First, rinse the rice. ____, add water up to the first joint of your finger.”",
+              "a": "Next",
+              "o": [
+                "Finally",
+                "In contrast",
+                "As a result"
+              ],
+              "why": "This is a sequence of steps, and the second step follows the first."
+            },
+            {
+              "q": "Choose the best transition to begin a final paragraph that sums up an essay.",
+              "a": "In conclusion",
+              "o": [
+                "For instance",
+                "In addition",
+                "On the other hand"
+              ],
+              "why": "“In conclusion” signals the summary at the end."
+            },
+            {
+              "q": "Choose the best transition: “Rice prices rose sharply in the region. ____, many families bought less meat.”",
+              "a": "Consequently",
+              "o": [
+                "Likewise",
+                "In contrast",
+                "For instance"
+              ],
+              "why": "Families buying less meat is a consequence of higher prices."
+            }
+          ]
+        },
+        {
+          "id": "unity",
+          "name": "Unity",
+          "tip": "Find the topic of the paragraph, then look for the sentence that is about something else.",
+          "items": [
+            {
+              "q": "Which sentence does NOT belong in this paragraph?",
+              "a": "Basketball is the most popular sport in the Philippines.",
+              "o": [
+                "Wash your hands with soap for at least 20 seconds.",
+                "Handwashing removes germs that cause diarrhea and colds.",
+                "It is one of the cheapest ways to prevent disease."
+              ],
+              "why": "Every other sentence is about handwashing. The basketball sentence breaks the unity of the paragraph.",
+              "ctx": "(1) Handwashing is one of the cheapest ways to prevent disease. (2) It removes germs that cause diarrhea and colds. (3) Basketball is the most popular sport in the Philippines. (4) Wash your hands with soap for at least 20 seconds."
+            },
+            {
+              "q": "Which sentence does NOT belong in this paragraph?",
+              "a": "My favorite color is green.",
+              "o": [
+                "Solar panels turn sunlight into electricity.",
+                "Many islands far from the power grid now use them.",
+                "They reduce the need for diesel generators."
+              ],
+              "why": "The paragraph is about solar panels on remote islands. A personal favorite color does not fit.",
+              "ctx": "(1) Solar panels turn sunlight into electricity. (2) Many islands far from the power grid now use them. (3) My favorite color is green. (4) They reduce the need for diesel generators."
+            },
+            {
+              "q": "Which sentence does NOT belong in this paragraph?",
+              "a": "The library also sells snacks during recess.",
+              "o": [
+                "Students can borrow up to three books for one week.",
+                "Late returns cost one peso a day.",
+                "Reference books may only be read inside the library."
+              ],
+              "why": "The paragraph explains borrowing rules. Snacks are a different topic.",
+              "ctx": "(1) The library has simple borrowing rules. (2) Students can borrow up to three books for one week. (3) Late returns cost one peso a day. (4) The library also sells snacks during recess. (5) Reference books may only be read inside the library."
+            },
+            {
+              "q": "Which sentence does NOT belong in this paragraph?",
+              "a": "Jeepneys are often painted in bright colors.",
+              "o": [
+                "Air pollution can cause asthma and other lung problems.",
+                "Children and older people are most at risk.",
+                "Wearing a mask on busy roads can reduce what we breathe in."
+              ],
+              "why": "The paragraph is about air pollution and health. The colors of jeepneys are off-topic.",
+              "ctx": "(1) Air pollution can cause asthma and other lung problems. (2) Children and older people are most at risk. (3) Jeepneys are often painted in bright colors. (4) Wearing a mask on busy roads can reduce what we breathe in."
+            },
+            {
+              "q": "Which sentence would best END this paragraph? “Sleep helps the brain store what we learned during the day. Teenagers need about eight to ten hours a night. Yet many stay up late on their phones.”",
+              "a": "So putting the phone away an hour before bed may help learners remember their lessons.",
+              "o": [
+                "Phones were invented in the nineteenth century.",
+                "Some teenagers like to play basketball.",
+                "Breakfast is the most important meal."
+              ],
+              "why": "A good closing sentence ties back to the main idea (sleep and learning). The others introduce new topics."
+            },
+            {
+              "q": "Which sentence is the best TOPIC sentence for a paragraph listing ways to save water at home?",
+              "a": "There are simple ways to save water at home.",
+              "o": [
+                "Water covers most of Earth's surface.",
+                "Take shorter showers.",
+                "My family uses a water dispenser."
+              ],
+              "why": "A topic sentence states what the whole paragraph is about. “Take shorter showers” is one supporting detail."
+            }
+          ]
+        },
+        {
+          "id": "revise",
+          "name": "Revising sentences",
+          "tip": "Check parallel form, subject-verb agreement, repeated words, modifiers and run-ons.",
+          "items": [
+            {
+              "q": "Which is the best revision of this sentence?",
+              "a": "Ana likes reading, swimming and cooking.",
+              "o": [
+                "Ana likes reading, swimming and to cook.",
+                "Ana likes to read, swimming and cooking.",
+                "Ana likes reading, to swim and cook."
+              ],
+              "why": "Items in a list should have the same form (parallel structure): reading, swimming, cooking.",
+              "ctx": "“Ana likes reading, swimming and to cook.”"
+            },
+            {
+              "q": "Which is the best revision of this sentence?",
+              "a": "Each of the learners has a module.",
+              "o": [
+                "Each of the learners have a module.",
+                "Each of the learners having a module.",
+                "Each of the learners have modules."
+              ],
+              "why": "The subject is “each”, which is singular, so the verb is “has”.",
+              "ctx": "“Each of the learners have a module.”"
+            },
+            {
+              "q": "Which is the best revision of this wordy sentence?",
+              "a": "We will meet at 3:00 p.m.",
+              "o": [
+                "We will meet at 3:00 p.m. in the afternoon.",
+                "At this point in time, we will meet at 3:00 p.m. in the afternoon.",
+                "We will be meeting together at 3:00 p.m. in the afternoon time."
+              ],
+              "why": "“p.m.” already means afternoon, and “at this point in time” adds nothing. Cut the repeated words.",
+              "ctx": "“At this point in time, we will meet at 3:00 p.m. in the afternoon.”"
+            },
+            {
+              "q": "Which revision fixes the dangling modifier?",
+              "a": "Walking to school, I saw a rainbow over the rice fields.",
+              "o": [
+                "Walking to school, a rainbow appeared over the rice fields.",
+                "A rainbow, walking to school, appeared over the rice fields.",
+                "Walking to school, the rice fields had a rainbow."
+              ],
+              "why": "The opening phrase must describe the subject that follows. A rainbow was not walking to school; I was.",
+              "ctx": "“Walking to school, a rainbow appeared over the rice fields.”"
+            },
+            {
+              "q": "Which revision fixes this run-on sentence?",
+              "a": "The rain stopped. We went out to play.",
+              "o": [
+                "The rain stopped we went out to play.",
+                "The rain stopped, we went out to play.",
+                "The rain stopped and, we went out to play."
+              ],
+              "why": "Two complete sentences need a period, a semicolon, or a comma with a joining word. A comma alone makes a comma splice.",
+              "ctx": "“The rain stopped we went out to play.”"
+            },
+            {
+              "q": "Which revision makes the pronoun clear?",
+              "a": "When Carlo met Paolo, Carlo thanked him for the notes.",
+              "o": [
+                "When Carlo met Paolo, he thanked him for the notes.",
+                "When Carlo met Paolo, they thanked him for the notes.",
+                "When Carlo met Paolo, he thanked he for the notes."
+              ],
+              "why": "In the original, “he” could mean either boy. Naming Carlo makes it clear who thanked whom.",
+              "ctx": "“When Carlo met Paolo, he thanked him for the notes.”"
+            },
+            {
+              "q": "Which is the best revision of this sentence?",
+              "a": "Neither the teacher nor the learners were ready for the drill.",
+              "o": [
+                "Neither the teacher nor the learners was ready for the drill.",
+                "Neither the teacher or the learners were ready for the drill.",
+                "Neither the teacher nor the learners is ready for the drill yesterday."
+              ],
+              "why": "With “neither … nor”, the verb agrees with the nearer subject, “learners”, so “were”.",
+              "ctx": "“Neither the teacher nor the learners was ready for the drill.”"
+            },
+            {
+              "q": "Which revision is clearest and most concise?",
+              "a": "The committee decided to postpone the fair.",
+              "o": [
+                "The committee made a decision to make a postponement of the fair.",
+                "The committee, after deciding, decided to postpone the fair.",
+                "A decision was made by the committee regarding the postponing of the fair."
+              ],
+              "why": "Use strong verbs (decided, postpone) instead of noun phrases (made a decision, make a postponement).",
+              "ctx": "“The committee made a decision to make a postponement of the fair.”"
+            },
+            {
+              "q": "Which sentence uses the correct verb tense?",
+              "a": "Yesterday, Mika finished her research paper.",
+              "o": [
+                "Yesterday, Mika finishes her research paper.",
+                "Yesterday, Mika will finish her research paper.",
+                "Yesterday, Mika is finishing her research paper."
+              ],
+              "why": "“Yesterday” calls for the past tense: finished."
+            },
+            {
+              "q": "Which revision corrects the comparison?",
+              "a": "This year's harvest is better than last year's.",
+              "o": [
+                "This year's harvest is more better than last year's.",
+                "This year's harvest is best than last year's.",
+                "This year's harvest is more good than last year's."
+              ],
+              "why": "Comparing two things uses “better”, never “more better”."
+            }
+          ]
+        },
+        {
+          "id": "register",
+          "name": "Formal and informal register",
+          "tip": "Formal writing is polite, complete and precise, with no slang or fillers.",
+          "items": [
+            {
+              "q": "Which sentence is most appropriate for a formal letter to a school principal?",
+              "a": "I respectfully request permission to use the gym for our class program.",
+              "o": [
+                "Can we use the gym? Thanks!",
+                "Hey, sir, gym tayo ha.",
+                "We need the gym, so please let us use it ASAP."
+              ],
+              "why": "Formal register uses complete sentences, polite expressions and no slang or abbreviations like ASAP."
+            },
+            {
+              "q": "Which sentence is written in an INFORMAL register?",
+              "a": "Grabe, the exam was super hard!",
+              "o": [
+                "The examination was more difficult than expected.",
+                "Many examinees found the test challenging.",
+                "The results of the examination will be released on Monday."
+              ],
+              "why": "“Grabe” and “super hard” are casual expressions suited to talking with friends, not to formal writing."
+            },
+            {
+              "q": "Which sentence fits an academic research paper best?",
+              "a": "The results suggest that daily reading improves vocabulary.",
+              "o": [
+                "I think reading is super good for your vocab.",
+                "Reading is awesome, everyone should do it!",
+                "You know, reading makes you smarter, right?"
+              ],
+              "why": "Academic writing is objective and careful: “The results suggest…” instead of personal, casual claims."
+            },
+            {
+              "q": "Which is the most appropriate closing for a formal email?",
+              "a": "Respectfully yours,",
+              "o": [
+                "Bye na!",
+                "See ya,",
+                "Love lots,"
+              ],
+              "why": "Respectfully yours (or Sincerely, or Very truly yours) is a formal closing."
+            },
+            {
+              "q": "A learner writes in a report: “The kids were like totally bored during the seminar.” Which is the best formal revision?",
+              "a": "The participants appeared uninterested during the seminar.",
+              "o": [
+                "The kids were bored to death.",
+                "The kids were like, so bored.",
+                "The seminar was boring for the kids, period."
+              ],
+              "why": "Formal writing avoids fillers (like, totally) and exaggeration, and uses precise words."
+            },
+            {
+              "q": "Which sentence avoids contractions, as many formal documents do?",
+              "a": "The applicant does not meet the age requirement.",
+              "o": [
+                "The applicant doesn't meet the age requirement.",
+                "The applicant didn't meet the age requirement.",
+                "The applicant won't meet the age requirement."
+              ],
+              "why": "Contractions (doesn't, didn't, won't) are common in speech and informal writing; formal documents often spell them out."
+            },
+            {
+              "q": "Which is the best way to begin a formal speech at a graduation ceremony?",
+              "a": "Good morning, honored guests, teachers, parents and fellow graduates.",
+              "o": [
+                "Hi guys, what's up?",
+                "Yo, everybody, listen up!",
+                "Okay, so, um, let's start."
+              ],
+              "why": "A formal occasion calls for a respectful greeting that addresses the audience properly."
+            },
+            {
+              "q": "Which word choice is most appropriate in a formal report? “The flood ____ many houses.”",
+              "a": "damaged",
+              "o": [
+                "messed up",
+                "wrecked big time",
+                "totally trashed"
+              ],
+              "why": "“Damaged” is precise and neutral. The others are slang or exaggerated."
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g11-mk-wastong": {
+      "lang": "fil",
+      "notes": [
+        {
+          "h": "Ng at nang",
+          "p": "Ng: bago ang pangngalan, layon o may-ari (bumili ng isda, anak ng magsasaka). Nang: kasingkahulugan ng noong o upang, bago ang pang-abay na pamaraan (nang mabilis), at sa pagitan ng inuulit na salita (kain nang kain).",
+          "kinds": [
+            "ngnang"
+          ]
+        },
+        {
+          "h": "Din/rin, daw/raw",
+          "p": "D pagkatapos ng katinig (masarap daw, mabait din). R pagkatapos ng patinig at ng w o y (masustansiya raw, ikaw rin, matibay raw).",
+          "kinds": [
+            "dinrin"
+          ]
+        },
+        {
+          "h": "May at mayroon",
+          "p": "May: bago ang pangngalan, pandiwa, pang-uri at “mga” (may sakit, may mga bisita). Mayroon: bago ang panghalip o ingklitik (mayroon siyang, mayroon pa ba), at kapag nag-iisa bilang sagot.",
+          "kinds": [
+            "maymay"
+          ]
+        },
+        {
+          "h": "Magkahawig na salita",
+          "p": "Walisin ang dahon, walisan ang bakuran. Operahan ang tao, operahin ang bahagi ng katawan. Hatiin ang keyk, hatian si Ana. Isara ang pinto, tumayo sa pintuan.",
+          "kinds": [
+            "words"
+          ]
+        },
+        {
+          "h": "Akademikong pagsulat",
+          "p": "Pormal, obhetibo at may batayan. May malinaw na tesis, binabanggit ang sanggunian, at iniiwasan ang balbal at paglalahat na walang patunay.",
+          "kinds": [
+            "akad"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "ngnang",
+          "name": "Ng at nang",
+          "tip": "Ng bago ang pangngalan o layon. Nang kapag ibig sabihin ay noong o upang, bago ang pang-abay, o sa pagitan ng inuulit na salita.",
+          "items": [
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “ng” at “nang”?",
+              "a": "Nang dumating ang bagyo, nawalan ng kuryente ang buong bayan.",
+              "o": [
+                "Nang dumating ang bagyo, nawalan nang kuryente ang buong bayan.",
+                "Ng dumating ang bagyo, nawalan ng kuryente ang buong bayan.",
+                "Ng dumating ang bagyo, nawalan nang kuryente ang buong bayan."
+              ],
+              "why": "“Nang” ang ginagamit kapag kasingkahulugan ng “noong” (Nang dumating…). “Ng” ang ginagamit bago ang pangngalang layon (nawalan ng kuryente)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto?",
+              "a": "Tumakbo nang mabilis si Ana upang makahabol sa dyip.",
+              "o": [
+                "Tumakbo ng mabilis si Ana upang makahabol sa dyip.",
+                "Tumakbo ng mabilis si Ana upang makahabol nang dyip.",
+                "Tumakbo nang mabilis si Ana upang makahabol nang dyip."
+              ],
+              "why": "“Nang” ang ginagamit bago ang pang-abay na naglalarawan kung paano (tumakbo nang mabilis). “Makahabol sa dyip” ang wastong pang-ukol."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “ng” at “nang”?",
+              "a": "Kain nang kain ng mangga ang bata.",
+              "o": [
+                "Kain ng kain ng mangga ang bata.",
+                "Kain ng kain nang mangga ang bata.",
+                "Kain nang kain nang mangga ang bata."
+              ],
+              "why": "“Nang” ang inilalagay sa pagitan ng inuulit na pandiwa (kain nang kain). “Ng” ang ginagamit bago ang layon (ng mangga)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “ng” at “nang”?",
+              "a": "Bumili si Lola ng isda nang maaga para sariwa pa.",
+              "o": [
+                "Bumili si Lola ng isda ng maaga para sariwa pa.",
+                "Bumili si Lola nang isda ng maaga para sariwa pa.",
+                "Bumili si Lola nang isda nang maaga para sariwa pa."
+              ],
+              "why": "“Ng” bago ang bagay na binili (ng isda). “Nang” bago ang pang-abay na nagsasabi kung kailan o paano (nang maaga)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “ng” at “nang”?",
+              "a": "Mag-aral ka nang mabuti nang makapasa ka sa pagsusulit.",
+              "o": [
+                "Mag-aral ka ng mabuti ng makapasa ka sa pagsusulit.",
+                "Mag-aral ka ng mabuti nang makapasa ka sa pagsusulit.",
+                "Mag-aral ka nang mabuti ng makapasa ka sa pagsusulit."
+              ],
+              "why": "Ang unang “nang” ay bago ang pang-abay na pamaraan (nang mabuti). Ang ikalawa ay kasingkahulugan ng “upang” (nang makapasa)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “ng” at “nang”?",
+              "a": "Inayos ng mga mag-aaral ang silid nang tahimik.",
+              "o": [
+                "Inayos ng mga mag-aaral ang silid ng tahimik.",
+                "Inayos nang mga mag-aaral ang silid ng tahimik.",
+                "Inayos nang mga mag-aaral ang silid nang tahimik."
+              ],
+              "why": "“Ng” ang nagpapakilala sa gumawa ng kilos (inayos ng mga mag-aaral). “Nang” bago ang pang-abay na pamaraan (nang tahimik)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “ng” at “nang”?",
+              "a": "Ang anak ng magsasaka ay nag-aral nang masipag.",
+              "o": [
+                "Ang anak ng magsasaka ay nag-aral ng masipag.",
+                "Ang anak nang magsasaka ay nag-aral ng masipag.",
+                "Ang anak nang magsasaka ay nag-aral nang masipag."
+              ],
+              "why": "“Ng” ang nagsasaad ng pag-aari (anak ng magsasaka). “Nang” bago ang pang-abay (nag-aral nang masipag)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “ng” at “nang”?",
+              "a": "Sumigaw nang malakas ang tindero ng isda.",
+              "o": [
+                "Sumigaw ng malakas ang tindero ng isda.",
+                "Sumigaw ng malakas ang tindero nang isda.",
+                "Sumigaw nang malakas ang tindero nang isda."
+              ],
+              "why": "“Nang” bago ang pang-abay na pamaraan (sumigaw nang malakas). “Ng” sa pagitan ng dalawang pangngalan (tindero ng isda)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “ng” at “nang”?",
+              "a": "Tanong nang tanong ang bata tungkol sa kuwento ng kaniyang lolo.",
+              "o": [
+                "Tanong ng tanong ang bata tungkol sa kuwento ng kaniyang lolo.",
+                "Tanong ng tanong ang bata tungkol sa kuwento nang kaniyang lolo.",
+                "Tanong nang tanong ang bata tungkol sa kuwento nang kaniyang lolo."
+              ],
+              "why": "“Nang” sa pagitan ng inuulit na salita (tanong nang tanong). “Ng” para sa pag-aari (kuwento ng kaniyang lolo)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “ng” at “nang”?",
+              "a": "Uminom siya ng maraming tubig nang matapos ang laro.",
+              "o": [
+                "Uminom siya ng maraming tubig ng matapos ang laro.",
+                "Uminom siya nang maraming tubig ng matapos ang laro.",
+                "Uminom siya nang maraming tubig nang matapos ang laro."
+              ],
+              "why": "“Ng” bago ang layon (ng maraming tubig). “Nang” na kasingkahulugan ng “noong” (nang matapos ang laro)."
+            }
+          ]
+        },
+        {
+          "id": "dinrin",
+          "name": "Din/rin, daw/raw",
+          "tip": "Tingnan ang huling titik ng salitang nauuna: katinig → d; patinig, w o y → r.",
+          "items": [
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng d at r (din/rin, daw/raw, dito/rito, doon/roon)?",
+              "a": "Masarap daw ang adobo, at masustansiya raw ang sinigang.",
+              "o": [
+                "Masarap daw ang adobo, at masustansiya daw ang sinigang.",
+                "Masarap raw ang adobo, at masustansiya daw ang sinigang.",
+                "Masarap raw ang adobo, at masustansiya raw ang sinigang."
+              ],
+              "why": "Pagkatapos ng katinig, d ang ginagamit (masarap daw). Pagkatapos ng patinig, r (masustansiya raw)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng d at r (din/rin, daw/raw, dito/rito, doon/roon)?",
+              "a": "Malakas daw ang ulan bukas, kaya maghanda raw tayo.",
+              "o": [
+                "Malakas daw ang ulan bukas, kaya maghanda daw tayo.",
+                "Malakas raw ang ulan bukas, kaya maghanda daw tayo.",
+                "Malakas raw ang ulan bukas, kaya maghanda raw tayo."
+              ],
+              "why": "“Malakas” ay nagtatapos sa katinig, kaya daw. “Maghanda” ay nagtatapos sa patinig, kaya raw."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng d at r (din/rin, daw/raw, dito/rito, doon/roon)?",
+              "a": "Galing sila rito kanina, at babalik dito si Ana mamaya.",
+              "o": [
+                "Galing sila dito kanina, at babalik dito si Ana mamaya.",
+                "Galing sila dito kanina, at babalik rito si Ana mamaya.",
+                "Galing sila rito kanina, at babalik rito si Ana mamaya."
+              ],
+              "why": "“Sila” ay nagtatapos sa patinig, kaya rito. “Babalik” ay nagtatapos sa katinig, kaya dito."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng d at r (din/rin, daw/raw, dito/rito, doon/roon)?",
+              "a": "Mabait din si Ramon, at masipag din siya.",
+              "o": [
+                "Mabait din si Ramon, at masipag rin siya.",
+                "Mabait rin si Ramon, at masipag din siya.",
+                "Mabait rin si Ramon, at masipag rin siya."
+              ],
+              "why": "Ang “mabait” at “masipag” ay parehong nagtatapos sa katinig, kaya din ang ginagamit sa dalawa."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng d at r (din/rin, daw/raw, dito/rito, doon/roon)?",
+              "a": "Luma na raw ang bahay ni Lola, ngunit matibay raw ito.",
+              "o": [
+                "Luma na daw ang bahay ni Lola, ngunit matibay daw ito.",
+                "Luma na daw ang bahay ni Lola, ngunit matibay raw ito.",
+                "Luma na raw ang bahay ni Lola, ngunit matibay daw ito."
+              ],
+              "why": "Ang “na” ay nagtatapos sa patinig, at ang “matibay” ay nagtatapos sa malapatinig na y, kaya raw ang ginagamit sa dalawa."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng d at r (din/rin, daw/raw, dito/rito, doon/roon)?",
+              "a": "Nagpunta kami roon noong Pasko, at dumalaw rin ang mga pinsan namin.",
+              "o": [
+                "Nagpunta kami doon noong Pasko, at dumalaw din ang mga pinsan namin.",
+                "Nagpunta kami doon noong Pasko, at dumalaw rin ang mga pinsan namin.",
+                "Nagpunta kami roon noong Pasko, at dumalaw din ang mga pinsan namin."
+              ],
+              "why": "Ang “kami” ay nagtatapos sa patinig, kaya roon. Ang “dumalaw” ay nagtatapos sa malapatinig na w, kaya rin."
+            }
+          ]
+        },
+        {
+          "id": "maymay",
+          "name": "May at mayroon",
+          "tip": "Ano ang kasunod? Pangngalan, pandiwa o “mga” → may. Panghalip o ingklitik (ba, pa, daw) → mayroon.",
+          "items": [
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “may” at “mayroon”?",
+              "a": "Mayroon siyang bagong bisikleta, at may helmet pa.",
+              "o": [
+                "May siyang bagong bisikleta, at may helmet pa.",
+                "May siyang bagong bisikleta, at mayroon helmet pa.",
+                "Mayroon siyang bagong bisikleta, at mayroon helmet pa."
+              ],
+              "why": "“Mayroon” ang ginagamit bago ang panghalip (mayroon siyang). “May” bago ang pangngalan (may helmet)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “may” at “mayroon”?",
+              "a": "May mga bisita kami mamaya, pero mayroon pa ba tayong bigas?",
+              "o": [
+                "May mga bisita kami mamaya, pero may pa ba tayong bigas?",
+                "Mayroon mga bisita kami mamaya, pero may pa ba tayong bigas?",
+                "Mayroon mga bisita kami mamaya, pero mayroon pa ba tayong bigas?"
+              ],
+              "why": "“May” bago ang “mga” (may mga bisita). “Mayroon” bago ang ingklitik na “pa” (mayroon pa ba)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “may” at “mayroon”?",
+              "a": "Mayroon ka bang payong? may sira ang akin.",
+              "o": [
+                "May ka bang payong? may sira ang akin.",
+                "May ka bang payong? mayroon sira ang akin.",
+                "Mayroon ka bang payong? mayroon sira ang akin."
+              ],
+              "why": "“Mayroon” bago ang panghalip na “ka” (mayroon ka bang). “May” bago ang pangngalan (may sira)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “may” at “mayroon”?",
+              "a": "May sakit si Lolo, kaya mayroon kaming dalang gamot.",
+              "o": [
+                "May sakit si Lolo, kaya may kaming dalang gamot.",
+                "Mayroon sakit si Lolo, kaya may kaming dalang gamot.",
+                "Mayroon sakit si Lolo, kaya mayroon kaming dalang gamot."
+              ],
+              "why": "“May” bago ang pangngalan (may sakit). “Mayroon” bago ang panghalip na “kami” (mayroon kaming)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng “may” at “mayroon”?",
+              "a": "May pasok ba bukas? mayroon daw, sabi ng guro.",
+              "o": [
+                "May pasok ba bukas? may daw, sabi ng guro.",
+                "Mayroon pasok ba bukas? may daw, sabi ng guro.",
+                "Mayroon pasok ba bukas? mayroon daw, sabi ng guro."
+              ],
+              "why": "“May” bago ang pangngalan (may pasok). “Mayroon” kapag sinusundan ng ingklitik o nag-iisa bilang sagot (Mayroon daw)."
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "name": "Wastong gamit ng salita",
+          "tip": "Ang hulaping -in ay madalas tumutukoy sa bagay na tinatanggal o binabago; ang -an ay sa lugar o taong tumatanggap ng kilos.",
+          "items": [
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng mga salita?",
+              "a": "Subukin mo ang bagong resipe, at subukan mo kung sino ang kumukuha ng ulam sa kusina.",
+              "o": [
+                "Subukin mo ang bagong resipe, at subukin mo kung sino ang kumukuha ng ulam sa kusina.",
+                "Subukan mo ang bagong resipe, at subukin mo kung sino ang kumukuha ng ulam sa kusina.",
+                "Subukan mo ang bagong resipe, at subukan mo kung sino ang kumukuha ng ulam sa kusina."
+              ],
+              "why": "Ayon sa gabay sa wastong gamit: subukin = tikman o suriin kung mabuti (subukin ang resipe); subukan = palihim na tingnan o manmanan (subukan kung sino ang kumukuha)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng mga salita?",
+              "a": "Isara mo ang pinto; nakatayo pa si Biboy sa pintuan.",
+              "o": [
+                "Isara mo ang pinto; nakatayo pa si Biboy sa pinto.",
+                "Isara mo ang pintuan; nakatayo pa si Biboy sa pinto.",
+                "Isara mo ang pintuan; nakatayo pa si Biboy sa pintuan."
+              ],
+              "why": "Ang pinto ay ang mismong isinasara o binubuksan. Ang pintuan ay ang daanan o puwang kung saan nakalagay ang pinto."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng mga salita?",
+              "a": "Walisin mo ang mga tuyong dahon, at walisan mo rin ang bakuran.",
+              "o": [
+                "Walisin mo ang mga tuyong dahon, at walisin mo rin ang bakuran.",
+                "Walisan mo ang mga tuyong dahon, at walisin mo rin ang bakuran.",
+                "Walisan mo ang mga tuyong dahon, at walisan mo rin ang bakuran."
+              ],
+              "why": "Walisin ang bagay na inaalis (walisin ang dahon). Walisan ang lugar na nililinis (walisan ang bakuran)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng mga salita?",
+              "a": "Ooperahan si Lolo bukas; ooperahin ang kaniyang katarata.",
+              "o": [
+                "Ooperahin si Lolo bukas; ooperahin ang kaniyang katarata.",
+                "Ooperahin si Lolo bukas; ooperahan ang kaniyang katarata.",
+                "Ooperahan si Lolo bukas; ooperahan ang kaniyang katarata."
+              ],
+              "why": "Operahan ang tao (ooperahan si Lolo). Operahin ang bahagi ng katawan o ang sakit (ooperahin ang katarata)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng mga salita?",
+              "a": "Pahiran mo ng mantikilya ang tinapay, at pahirin mo ang natapong gatas sa mesa.",
+              "o": [
+                "Pahirin mo ng mantikilya ang tinapay, at pahirin mo ang natapong gatas sa mesa.",
+                "Pahirin mo ng mantikilya ang tinapay, at pahiran mo ang natapong gatas sa mesa.",
+                "Pahiran mo ng mantikilya ang tinapay, at pahiran mo ang natapong gatas sa mesa."
+              ],
+              "why": "Pahiran = lagyan o pahiran ng isang bagay (pahiran ng mantikilya). Pahirin = alisin sa pamamagitan ng pagpunas (pahirin ang natapon)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng mga salita?",
+              "a": "Hatiin mo ang keyk sa walong piraso, at hatian mo si Ana.",
+              "o": [
+                "Hatiin mo ang keyk sa walong piraso, at hatiin mo si Ana.",
+                "Hatian mo ang keyk sa walong piraso, at hatiin mo si Ana.",
+                "Hatian mo ang keyk sa walong piraso, at hatian mo si Ana."
+              ],
+              "why": "Hatiin ang bagay na pinaghahati-hati (hatiin ang keyk). Hatian ang taong binibigyan ng bahagi (hatian si Ana)."
+            },
+            {
+              "q": "Aling pangungusap ang wasto ang gamit ng mga salita?",
+              "a": "Pumunta kami sa bahay nina Carlo at Biboy, at doon namin nakita ang aso nila.",
+              "o": [
+                "Pumunta kami sa bahay nina Carlo at Biboy, at doon namin nakita ang aso nina.",
+                "Pumunta kami sa bahay nila Carlo at Biboy, at doon namin nakita ang aso nina.",
+                "Pumunta kami sa bahay nila Carlo at Biboy, at doon namin nakita ang aso nila."
+              ],
+              "why": "“Nina” ang pantukoy bago ang dalawa o higit pang pangalan (nina Carlo at Biboy). “Nila” ay panghalip (ang aso nila)."
+            }
+          ]
+        },
+        {
+          "id": "akad",
+          "name": "Akademikong pagsulat",
+          "tip": "Piliin ang pormal, obhetibo at may batayan.",
+          "items": [
+            {
+              "q": "Alin ang pinakaangkop na tesis para sa sanaysay tungkol sa paggamit ng Filipino sa pagtuturo ng agham?",
+              "a": "Dapat gamitin ang Filipino sa pagtuturo ng agham sa senior high school upang mas maunawaan ng mga mag-aaral ang mahihirap na konsepto.",
+              "o": [
+                "Ang Filipino ay ang wikang pambansa ng Pilipinas.",
+                "Tatalakayin ng sanaysay na ito ang Filipino at agham.",
+                "Ano ang kaugnayan ng Filipino sa agham?"
+              ],
+              "why": "Ang mahusay na tesis ay tiyak na posisyong mapangangatwiranan. Ang iba ay katotohanan lamang, anunsiyo ng paksa, o tanong."
+            },
+            {
+              "q": "Aling pangungusap ang angkop sa akademikong sulatin?",
+              "a": "Ipinakikita ng datos na tumaas ang bilang ng mga mag-aaral na nagbabasa araw-araw.",
+              "o": [
+                "Grabe, sobrang dami na ng nagbabasa ngayon!",
+                "Feeling ko, mas marami nang nagbabasa.",
+                "Basta, marami nang nagbabasa, promise."
+              ],
+              "why": "Obhetibo at may batayan ang akademikong pahayag. Iwasan ang balbal (grabe, feeling ko, promise)."
+            },
+            {
+              "q": "Aling pahayag ang wastong pagbanggit ng sanggunian?",
+              "a": "Ayon kay Santos (2021), mas natututo ang mga mag-aaral kapag sariling wika ang ginagamit sa pagtuturo.",
+              "o": [
+                "Sabi ng isang tao sa internet, mas natututo raw ang mga bata.",
+                "Natututo ang mga mag-aaral sa sariling wika; alam naman iyan ng lahat.",
+                "Mas natututo ang mga mag-aaral, sabi ng kapitbahay ko."
+              ],
+              "why": "Binabanggit ang may-akda at taon ng sanggunian upang masuri ng mambabasa ang pinagmulan ng impormasyon."
+            },
+            {
+              "q": "Ano ang pangunahing katangian ng akademikong pagsulat?",
+              "a": "Obhetibo, pormal at may batayan",
+              "o": [
+                "Personal, mapagbiro at walang batayan",
+                "Maikli at puno ng emoji",
+                "Paulit-ulit at maligoy"
+              ],
+              "why": "Ang akademikong sulatin ay gumagamit ng pormal na wika at sinusuportahan ng datos at sanggunian."
+            },
+            {
+              "q": "Aling pamagat ang pinakaangkop sa isang pananaliksik?",
+              "a": "Ang Epekto ng Paggamit ng Social Media sa Oras ng Tulog ng mga Mag-aaral sa Baitang 11",
+              "o": [
+                "Social Media: Wow!",
+                "Bakit Ako Laging Puyat?",
+                "Kuwento ng Aking Cellphone"
+              ],
+              "why": "Ang pamagat ng pananaliksik ay tiyak: binabanggit ang paksa, ang sinusuri at ang mga kalahok."
+            },
+            {
+              "q": "Alin ang pinakamahusay na buod ng talata?",
+              "a": "Lumilipat sa gulay ang maraming magsasaka dahil mabilis itong anihin at ibenta, bagaman mas madali itong masira.",
+              "o": [
+                "Mas mahalaga ang palay kaysa sa gulay.",
+                "Maraming palengke sa lalawigan.",
+                "Dapat ipagbawal ang pagtatanim ng gulay."
+              ],
+              "why": "Ang buod ay maikli ngunit taglay ang pangunahing ideya at mahahalagang detalye ng buong talata.",
+              "ctx": "Maraming magsasaka sa lalawigan ang lumilipat sa pagtatanim ng gulay dahil mas mabilis itong anihin kaysa sa palay. Mas mabilis din nilang naibebenta ang gulay sa palengke. Gayunman, mas malaki ang panganib dahil madaling masira ang gulay kapag hindi agad naibenta."
+            },
+            {
+              "q": "Ano ang mas pormal na kapalit ng salitang may salungguhit? “<<Nag-cram>> ang mga mag-aaral bago ang pagsusulit.”",
+              "a": "Nagmadaling nag-aral",
+              "o": [
+                "Nagpetiks",
+                "Nag-chill",
+                "Nagliwaliw"
+              ],
+              "why": "Ang “nag-cram” ay impormal. Ang “nagmadaling nag-aral” ay pormal at may parehong kahulugan; ang iba ay balbal o iba ang kahulugan."
+            },
+            {
+              "q": "Sa akademikong sulatin, alin ang dapat iwasan?",
+              "a": "Mga salitang balbal at paglalahat na walang batayan",
+              "o": [
+                "Malinaw na tesis",
+                "Pagbanggit sa mga sanggunian",
+                "Maayos na pagkakasunod ng mga ideya"
+              ],
+              "why": "Binabawasan ng balbal at ng paglalahat na walang batayan ang kredibilidad ng sulatin."
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,742 @@
+{
+  "id": "grade10-sci-week2",
+  "title": "Grade 10 science, week 2",
+  "grade": "10",
+  "week": 2,
+  "skills": [
+    "g10-sci-waves",
+    "g10-sci-plates"
+  ],
+  "lessons": {
+    "g10-sci-waves": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          3
+        ],
+        [
+          "waveq",
+          3
+        ],
+        [
+          "wavefig",
+          3
+        ],
+        [
+          "seq",
+          2
+        ],
+        [
+          "sort",
+          2
+        ],
+        [
+          "trend",
+          1
+        ]
+      ],
+      "seq": [
+        {
+          "name": "em",
+          "steps": [
+            "radio waves",
+            "microwaves",
+            "infrared",
+            "visible light",
+            "ultraviolet",
+            "X-rays",
+            "gamma rays"
+          ],
+          "next": "The electromagnetic spectrum is listed from longest to shortest wavelength. What comes right after {x}?",
+          "ends": [
+            {
+              "q": "Which of these has the longest wavelength?",
+              "end": "first"
+            },
+            {
+              "q": "Which of these has the highest frequency?",
+              "end": "last"
+            },
+            {
+              "q": "Which of these carries the most energy?",
+              "end": "last"
+            },
+            {
+              "q": "Which of these has the lowest frequency?",
+              "end": "first"
+            }
+          ],
+          "why": "From longest wavelength (lowest frequency, least energy) to shortest (highest frequency, most energy): radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays."
+        }
+      ],
+      "sort": [
+        {
+          "name": "uses",
+          "ask": "Which of these uses {cat}?",
+          "back": "{X}: which kind of electromagnetic wave does it use?",
+          "tip": "Radio: broadcasting. Microwaves: cooking, radar. Infrared: heat and remotes. Visible: seeing. Ultraviolet: sunburn, black lights. X-rays: seeing inside the body.",
+          "cats": {
+            "radio waves": [
+              "FM and AM radio broadcasting",
+              "TV broadcasting from a tower"
+            ],
+            "microwaves": [
+              "heating food in a microwave oven",
+              "radar that tracks ships and planes"
+            ],
+            "infrared": [
+              "a TV remote control",
+              "a thermal camera that sees body heat"
+            ],
+            "visible light": [
+              "seeing the colors of a rainbow",
+              "reading a book by a lamp"
+            ],
+            "ultraviolet": [
+              "getting a sunburn",
+              "checking peso bills under a black light"
+            ],
+            "X-rays": [
+              "taking a picture of a broken bone",
+              "checking bags at the airport"
+            ]
+          },
+          "why": {
+            "radio waves": "Radio waves have the longest wavelengths and carry signals over long distances.",
+            "microwaves": "Microwaves heat water in food and bounce off objects for radar.",
+            "infrared": "Infrared is given off by warm things and used in remotes.",
+            "visible light": "Visible light is the only part our eyes can see.",
+            "ultraviolet": "Ultraviolet from the sun can burn skin and make some inks glow.",
+            "X-rays": "X-rays pass through soft tissue but not bone or metal."
+          }
+        }
+      ],
+      "trend": [
+        {
+          "name": "magnet",
+          "setup": "{name} wraps insulated wire around an iron nail, connects it to a 1.5 V battery for a few seconds, and counts the paper clips it picks up, using more turns of wire each time.",
+          "x": {
+            "label": "turns of wire",
+            "unit": "turns",
+            "vals": [
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "label": "paper clips picked up",
+            "unit": "clips",
+            "start": [
+              2,
+              3
+            ],
+            "step": [
+              1,
+              2
+            ]
+          },
+          "dir": 1,
+          "iv": "the number of turns of wire",
+          "dv": "the number of paper clips picked up",
+          "ctrl": [
+            "the battery used",
+            "the nail used"
+          ],
+          "concl": "More turns of wire make a stronger electromagnet.",
+          "wrongConcl": [
+            "More turns of wire make a weaker electromagnet.",
+            "The number of turns has no effect.",
+            "The paper clips make the nail magnetic."
+          ]
+        }
+      ],
+      "bank": [
+        {
+          "q": "A wave carries…",
+          "a": "energy from one place to another",
+          "o": [
+            "matter from one place to another",
+            "only water",
+            "only sound"
+          ],
+          "why": "The water in a wave mostly bobs in place; the energy travels on."
+        },
+        {
+          "q": "In a transverse wave, the particles move…",
+          "a": "at right angles to the direction the wave travels",
+          "o": [
+            "in the same direction the wave travels",
+            "only in circles",
+            "not at all"
+          ],
+          "why": "Shake a rope up and down: the wave travels along it."
+        },
+        {
+          "q": "Sound is a longitudinal wave. It cannot travel through…",
+          "a": "a vacuum (empty space)",
+          "o": [
+            "water",
+            "steel",
+            "air"
+          ],
+          "why": "Sound needs particles to push on. Space has none."
+        },
+        {
+          "q": "How are electromagnetic waves different from sound?",
+          "a": "They can travel through empty space",
+          "o": [
+            "They need air to travel",
+            "They are always slower",
+            "They cannot carry energy"
+          ],
+          "why": "Sunlight reaches us across empty space."
+        },
+        {
+          "q": "In a vacuum, all electromagnetic waves travel at…",
+          "a": "the same speed, about 300,000 km per second",
+          "o": [
+            "different speeds, radio fastest",
+            "the speed of sound",
+            "no speed at all"
+          ],
+          "why": "All EM waves travel at the speed of light in a vacuum."
+        },
+        {
+          "q": "Frequency is measured in…",
+          "a": "hertz (Hz)",
+          "o": [
+            "meters",
+            "newtons",
+            "joules"
+          ],
+          "why": "1 Hz is one wave per second."
+        },
+        {
+          "q": "A wave’s frequency goes up while its speed stays the same. Its wavelength…",
+          "a": "gets shorter",
+          "o": [
+            "gets longer",
+            "stays the same",
+            "doubles"
+          ],
+          "why": "v = f λ. With v fixed, a bigger f needs a smaller λ.",
+          "u": 1
+        },
+        {
+          "q": "Who found that an electric current makes a compass needle move, linking electricity and magnetism?",
+          "a": "Hans Christian Ørsted",
+          "o": [
+            "Isaac Newton",
+            "Charles Darwin",
+            "Galileo Galilei"
+          ],
+          "why": "In 1820 Ørsted showed that a current makes a magnetic field.",
+          "t": "em"
+        },
+        {
+          "q": "Moving a magnet in and out of a coil of wire makes a current. This is called…",
+          "a": "electromagnetic induction",
+          "o": [
+            "static electricity",
+            "reflection",
+            "conduction of heat"
+          ],
+          "why": "Michael Faraday discovered it; generators work this way.",
+          "t": "em"
+        },
+        {
+          "q": "A generator changes…",
+          "a": "kinetic (motion) energy into electrical energy",
+          "o": [
+            "electrical energy into motion",
+            "light into sound",
+            "heat into magnetism"
+          ],
+          "why": "Turning a coil in a magnetic field induces a current.",
+          "t": "em"
+        },
+        {
+          "q": "An electric motor changes…",
+          "a": "electrical energy into motion",
+          "o": [
+            "motion into electrical energy",
+            "sound into light",
+            "heat into electricity"
+          ],
+          "why": "A current in a coil inside a magnetic field makes the coil turn.",
+          "t": "em"
+        },
+        {
+          "q": "Which makes an electromagnet stronger?",
+          "a": "more turns of wire and an iron core",
+          "o": [
+            "fewer turns and a wooden core",
+            "a plastic core",
+            "less current"
+          ],
+          "why": "More turns, more current and an iron core all make a stronger field.",
+          "t": "em"
+        },
+        {
+          "q": "Who predicted from his equations that light is an electromagnetic wave?",
+          "a": "James Clerk Maxwell",
+          "o": [
+            "Heinrich Hertz",
+            "Thomas Edison",
+            "Albert Einstein"
+          ],
+          "why": "Maxwell’s equations joined electricity, magnetism and light."
+        },
+        {
+          "q": "Heinrich Hertz is known for…",
+          "a": "making and detecting radio waves in the laboratory",
+          "o": [
+            "discovering the electron",
+            "inventing the light bulb",
+            "discovering gravity"
+          ],
+          "why": "His experiments proved Maxwell right; the unit of frequency is named after him."
+        },
+        {
+          "q": "Why should X-ray exposure be kept low?",
+          "a": "High-energy waves can damage living cells",
+          "o": [
+            "X-rays are too loud",
+            "X-rays make bones heavier",
+            "X-rays are a kind of sound"
+          ],
+          "why": "X-rays and gamma rays carry enough energy to harm cells and DNA."
+        },
+        {
+          "q": "An FM station broadcasts at 100 MHz (100,000,000 Hz). Radio waves travel at 300,000,000 m/s. What is the wavelength?",
+          "a": "3 m",
+          "o": [
+            "0.3 m",
+            "30 m",
+            "300 m"
+          ],
+          "why": "λ = v ÷ f = 300,000,000 ÷ 100,000,000 = 3 m.",
+          "u": 1
+        }
+      ],
+      "learn": [
+        {
+          "h": "Parts of a wave",
+          "p": [
+            "This wave has an amplitude of 2 cm and a wavelength of 8 cm."
+          ],
+          "fig": {
+            "f": "wave",
+            "amp": 2,
+            "wl": 8,
+            "waves": 2,
+            "unit": "cm",
+            "per": 1
+          },
+          "terms": [
+            [
+              "Crest and trough",
+              "The top and bottom of a wave."
+            ],
+            [
+              "Amplitude",
+              "From the middle line up to a crest."
+            ],
+            [
+              "Wavelength (λ)",
+              "One whole wave: crest to the next crest."
+            ],
+            [
+              "Frequency (f)",
+              "Waves per second, in hertz (Hz)."
+            ]
+          ],
+          "tags": [
+            "wavefig",
+            "bank"
+          ]
+        },
+        {
+          "h": "The wave equation",
+          "p": [],
+          "steps": [
+            "Wave speed = frequency × wavelength: v = f λ.",
+            "A rope wave with f = 4 Hz and λ = 2 m: v = 4 × 2 = 8 m/s.",
+            "To find f: f = v ÷ λ. To find λ: λ = v ÷ f."
+          ],
+          "tags": [
+            "waveq"
+          ]
+        },
+        {
+          "h": "The electromagnetic spectrum",
+          "p": [
+            "All EM waves travel at the speed of light, even through empty space.",
+            "From radio to gamma rays, the wavelength gets shorter and the frequency and energy get higher."
+          ],
+          "fig": {
+            "f": "strip",
+            "names": [
+              "radio waves",
+              "microwaves",
+              "infrared",
+              "visible light",
+              "ultraviolet",
+              "X-rays",
+              "gamma rays"
+            ]
+          },
+          "tags": [
+            "seq",
+            "sort"
+          ]
+        },
+        {
+          "h": "Electricity and magnetism",
+          "p": [
+            "A current makes a magnetic field (Ørsted). A coil around an iron core makes an electromagnet; more turns or more current make it stronger.",
+            "A moving magnet near a coil makes a current (induction): this is how generators work.",
+            "Motors use magnetism to turn electrical energy into motion."
+          ],
+          "tags": [
+            "trend",
+            "em"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "A nail electromagnet",
+        "need": [
+          "a large iron nail",
+          "about 1 m of thin insulated wire",
+          "one 1.5 V dry cell (size D or AA)",
+          "tape",
+          "paper clips"
+        ],
+        "steps": [
+          "Leaving loose ends, wrap the wire 10 times around the nail.",
+          "With a grown-up, tape the bare wire ends to the two ends of the battery for a few seconds. Count the paper clips the nail picks up.",
+          "Disconnect. Wrap 10 more turns and test again. Repeat up to 50 turns.",
+          "Make a table of turns and paper clips."
+        ],
+        "safe": "Use only a 1.5 V dry cell, never a wall socket or a car battery. Connect for a few seconds only: the wire and battery can get warm.",
+        "see": "More turns of wire pick up more paper clips: a stronger electromagnet."
+      }
+    },
+    "g10-sci-plates": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          4
+        ],
+        [
+          "boundary",
+          4
+        ],
+        [
+          "pspeed",
+          2
+        ],
+        [
+          "sort",
+          2
+        ]
+      ],
+      "sort": [
+        {
+          "name": "where",
+          "ask": "Which of these formed at {acat}?",
+          "back": "{X} formed at which type of plate boundary?",
+          "tip": "Ridges and rift valleys: plates moving apart. Trenches and folded mountains: plates moving together. Long sideways faults: plates sliding past.",
+          "cats": {
+            "divergent boundary": [
+              "the Mid-Atlantic Ridge",
+              "the East African Rift Valley"
+            ],
+            "convergent boundary": [
+              "the Philippine Trench",
+              "the Himalaya mountains",
+              "the Manila Trench",
+              "the Mariana Trench"
+            ],
+            "transform boundary": [
+              "the San Andreas Fault in California"
+            ]
+          },
+          "why": {
+            "divergent boundary": "The plates move apart and new crust forms.",
+            "convergent boundary": "The plates move together: one sinks, or the crust crumples up.",
+            "transform boundary": "The plates slide past each other."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "Who proposed continental drift and the supercontinent Pangaea?",
+          "a": "Alfred Wegener",
+          "o": [
+            "Harry Hess",
+            "Charles Darwin",
+            "Isaac Newton"
+          ],
+          "why": "Wegener proposed in 1912 that the continents were once joined."
+        },
+        {
+          "q": "Which was evidence for continental drift?",
+          "a": "fossils of the same reptile found in both South America and Africa",
+          "o": [
+            "continents having different names",
+            "oceans being salty",
+            "mountains being tall"
+          ],
+          "why": "A small freshwater reptile could not have swum across an ocean; the continents must once have been joined."
+        },
+        {
+          "q": "Seafloor spreading means…",
+          "a": "new ocean floor forms at mid-ocean ridges and moves away from them",
+          "o": [
+            "the sea floor is slowly sinking into the core",
+            "oceans are getting deeper because of rain",
+            "sand spreads across the sea floor"
+          ],
+          "why": "Harry Hess proposed it in the 1960s."
+        },
+        {
+          "q": "Rocks of the ocean floor are youngest…",
+          "a": "near the mid-ocean ridges",
+          "o": [
+            "near the continents",
+            "only in the deepest trenches",
+            "everywhere the same"
+          ],
+          "why": "New crust forms at the ridge, so the rock gets older farther away."
+        },
+        {
+          "q": "What is thought to move the plates?",
+          "a": "convection currents in the mantle, along with the pull of sinking plates",
+          "o": [
+            "the Moon’s gravity only",
+            "ocean waves",
+            "wind blowing on the continents"
+          ],
+          "why": "Hot mantle rock slowly rises and cooler rock sinks; sinking plates also pull the rest along."
+        },
+        {
+          "q": "The rigid outer layer of the Earth that is broken into plates is the…",
+          "a": "lithosphere",
+          "o": [
+            "asthenosphere",
+            "outer core",
+            "inner core"
+          ],
+          "why": "The lithosphere is the crust plus the stiff top of the mantle."
+        },
+        {
+          "q": "The plates move over a hot, soft layer of the mantle called the…",
+          "a": "asthenosphere",
+          "o": [
+            "lithosphere",
+            "atmosphere",
+            "inner core"
+          ],
+          "why": "The asthenosphere can flow very slowly, so plates can slide over it."
+        },
+        {
+          "q": "Most earthquakes and volcanoes are found…",
+          "a": "along plate boundaries",
+          "o": [
+            "in the middle of plates",
+            "only near the equator",
+            "only in deserts"
+          ],
+          "why": "That is where plates push, pull and grind against each other."
+        },
+        {
+          "q": "When an ocean plate meets a continental plate, which one sinks, and why?",
+          "a": "The ocean plate, because it is denser",
+          "o": [
+            "The continental plate, because it is thicker",
+            "Neither ever sinks",
+            "Both sink together"
+          ],
+          "why": "Ocean crust is made of dense basalt; continents are lighter."
+        },
+        {
+          "q": "Subduction is…",
+          "a": "one plate sinking under another into the mantle",
+          "o": [
+            "two plates moving apart",
+            "a plate melting at the surface",
+            "the rising of a mountain range only"
+          ],
+          "why": "Subduction zones make trenches and volcanoes."
+        },
+        {
+          "q": "The Philippines lies between which two large plates?",
+          "a": "the Philippine Sea Plate and the Eurasian Plate",
+          "o": [
+            "the African and South American Plates",
+            "the Pacific and North American Plates",
+            "the Indian and Antarctic Plates"
+          ],
+          "why": "The islands sit in a squeezed zone between these two plates."
+        },
+        {
+          "q": "The Philippine Fault Zone, which runs from Luzon to Mindanao, is mainly a…",
+          "a": "strike-slip fault: blocks slide past each other sideways",
+          "o": [
+            "normal fault: one block drops down",
+            "mid-ocean ridge",
+            "subduction trench"
+          ],
+          "why": "Its blocks mostly slide sideways past each other."
+        },
+        {
+          "q": "Magnetic stripes on the ocean floor are mirror images on both sides of a ridge. This supports…",
+          "a": "seafloor spreading",
+          "o": [
+            "the Earth getting smaller",
+            "continents never moving",
+            "the oceans being the same age everywhere"
+          ],
+          "why": "Rock forms at the ridge and records the Earth’s magnetic field as it moves away on both sides.",
+          "u": 1
+        },
+        {
+          "q": "About how fast do plates move?",
+          "a": "a few centimeters a year, about as fast as fingernails grow",
+          "o": [
+            "as fast as a car on a highway",
+            "as fast as a walking person",
+            "as fast as sound"
+          ],
+          "why": "Slow, but over millions of years it adds up to thousands of kilometers."
+        },
+        {
+          "q": "Pangaea began to break apart about…",
+          "a": "200 million years ago",
+          "o": [
+            "2,000 years ago",
+            "20 years ago",
+            "20 billion years ago"
+          ],
+          "why": "It started breaking up in the age of the dinosaurs, roughly 200 million years ago."
+        },
+        {
+          "q": "The Earth’s layers, from the outside in, are…",
+          "a": "crust, mantle, outer core, inner core",
+          "o": [
+            "core, mantle, crust",
+            "mantle, crust, core",
+            "crust, inner core, mantle, outer core"
+          ],
+          "why": "The thin crust sits on the thick mantle; the core is at the center."
+        }
+      ],
+      "learn": [
+        {
+          "h": "Plates on the move",
+          "p": [
+            "The lithosphere is broken into plates that move a few centimeters a year over the softer asthenosphere.",
+            "Wegener’s continental drift: the continents were once joined as Pangaea (fitting coastlines, matching fossils and rocks).",
+            "Hess’s seafloor spreading: new crust forms at mid-ocean ridges and moves away."
+          ],
+          "tags": [
+            "bank",
+            "pspeed"
+          ]
+        },
+        {
+          "h": "Divergent and transform boundaries",
+          "p": [
+            "Here two ocean plates move apart and magma rises between them."
+          ],
+          "fig": {
+            "f": "plate",
+            "kind": "div"
+          },
+          "terms": [
+            [
+              "Divergent",
+              "Plates move apart; magma rises; ridges and rift valleys form."
+            ],
+            [
+              "Transform",
+              "Plates slide past; long faults and earthquakes, no volcanoes."
+            ]
+          ],
+          "tags": [
+            "boundary",
+            "sort"
+          ]
+        },
+        {
+          "h": "Convergent boundaries",
+          "p": [
+            "Here an ocean plate sinks under a continent."
+          ],
+          "fig": {
+            "f": "plate",
+            "kind": "oc"
+          },
+          "terms": [
+            [
+              "Ocean–continent",
+              "The denser ocean plate sinks: a trench offshore and volcanoes on land."
+            ],
+            [
+              "Ocean–ocean",
+              "One plate sinks: a trench and an arc of volcanic islands."
+            ],
+            [
+              "Continent–continent",
+              "Neither sinks: high folded mountains, like the Himalayas."
+            ]
+          ],
+          "tags": [
+            "boundary",
+            "sort"
+          ]
+        },
+        {
+          "h": "The Philippines on the move",
+          "p": [
+            "The Philippines lies between the Philippine Sea Plate and the Eurasian Plate.",
+            "The Philippine Trench to the east and the Manila Trench to the west are subduction zones. They help explain our volcanoes and earthquakes.",
+            "The Philippine Fault Zone runs through the islands from Luzon to Mindanao."
+          ],
+          "tags": [
+            "bank"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Cracker plates",
+        "need": [
+          "4 plain crackers (biskwit)",
+          "a thick spread such as mashed banana or jam on a plate (the soft mantle)",
+          "a glass of water"
+        ],
+        "steps": [
+          "Lay two crackers on the spread, touching. Push them slowly apart: what opens between them? (divergent)",
+          "Lay two crackers touching and slide them past each other: notice the rough, jerky motion. (transform)",
+          "Dip the edge of one cracker in water for a second. Push the two together: one edge crumples up. (convergent)"
+        ],
+        "safe": "This is a model, not a snack. Check for food allergies. Wash hands before and after.",
+        "see": "Moving apart opens a gap where the spread (magma) rises; pushing together crumples the softened edge like folded mountains."
+      }
+    }
+  },
+  "assets": []
+}

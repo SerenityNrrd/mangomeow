@@ -15,9 +15,9 @@ const SAMPLE: Seat[] = [
   mastery: Object.fromEntries(SKILLS.map((k, i) => [k.id, (s as number[])[i]]).filter(([, p]) => p)),
 }))
 
-const GRADES = ['Pre-K1', 'Pre-K2', 'Kinder', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6']
+const GRADES = ['Pre-K1', 'Pre-K2', 'Kinder', ...Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`)]
 /** The app's level for a class's grade. Grades with no lessons of their own yet show Grade 1. */
-const stageFor = (grade?: string | null): Stage => (grade === 'Pre-K1' ? 'prek1' : grade === 'Pre-K2' ? 'prek2' : grade === 'Kinder' ? 'k' : 'g1')
+const stageFor = (grade?: string | null): Stage => (grade === 'Pre-K1' ? 'prek1' : grade === 'Pre-K2' ? 'prek2' : grade === 'Kinder' ? 'k' : /^Grade (\d+)$/.test(grade ?? '') ? (`g${grade!.slice(6)}` as Stage) : 'g1')
 const skillsFor = (grade?: string | null) => SKILLS.filter(s => s.stage === stageFor(grade))
 
 export function Teacher() {

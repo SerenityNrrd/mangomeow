@@ -1,0 +1,68 @@
+{
+  "id": "grade10-math-week3",
+  "title": "Grade 10 math, week 3",
+  "grade": "10",
+  "week": 3,
+  "skills": [
+    "g10-counting"
+  ],
+  "lessons": {
+    "g10-counting": {
+      "kinds": [
+        "perm",
+        "perm",
+        "comb",
+        "comb",
+        "fact",
+        "circ",
+        "letters",
+        "pairs",
+        "fcp"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Counting principle",
+          "body": [
+            "If one choice can be made in m ways and the next in n ways, together they can be made in m × n ways."
+          ],
+          "ex": "fcp"
+        },
+        {
+          "head": "Permutations: order matters",
+          "body": [
+            "Arranging r of n different things in order: P(n, r) = n!/(n − r)!. President, vice president and secretary are different jobs, so order matters.",
+            "Around a circle: (n − 1)!. With repeated letters, divide by the factorial of each repeat count."
+          ],
+          "ex": "perm"
+        },
+        {
+          "head": "Combinations: order does not matter",
+          "body": [
+            "Choosing a group of r from n: C(n, r) = n!/(r!(n − r)!). A committee of Ana, Biboy and Carlo is the same in any order."
+          ],
+          "ex": "comb"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

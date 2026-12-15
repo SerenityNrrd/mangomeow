@@ -1,0 +1,134 @@
+{
+  "id": "grade7-math-week2",
+  "title": "Grade 7 math, week 2",
+  "grade": "7",
+  "week": 2,
+  "skills": [
+    "g7-linear-eq",
+    "g7-inequalities"
+  ],
+  "lessons": {
+    "g7-linear-eq": {
+      "kinds": [
+        "one",
+        "one",
+        "both",
+        "both",
+        "paren",
+        "frac",
+        "word",
+        "word",
+        "word",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Keep it balanced",
+          "body": [
+            "An equation is like a balance. Whatever you do to one side, do to the other side too.",
+            "Undo in reverse order: first undo adding or subtracting, then undo multiplying or dividing. Check by putting your answer back in."
+          ],
+          "ex": "one"
+        },
+        {
+          "head": "x on both sides",
+          "body": [
+            "Move the x terms to one side and the numbers to the other. When a term crosses the equals sign, its sign changes (you are subtracting it from both sides)."
+          ],
+          "ex": "both"
+        },
+        {
+          "head": "Brackets and fractions",
+          "body": [
+            "Distribute first to remove brackets. To clear a fraction, multiply both sides by its denominator."
+          ],
+          "ex": "paren"
+        },
+        {
+          "head": "Word problems",
+          "body": [
+            "1. Let x be the thing you are asked for. 2. Write the other amounts using x. 3. Write the equation from the facts. 4. Solve, then answer the question that was asked."
+          ],
+          "ex": "word"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g7-inequalities": {
+      "kinds": [
+        "solve",
+        "solve",
+        "both",
+        "graph",
+        "graph",
+        "read",
+        "which",
+        "word",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Inequalities",
+          "body": [
+            "x > 3 means every number greater than 3. On a number line, draw an open circle at 3 (3 is not included) and shade to the right.",
+            "For ≥ and ≤, the circle is filled because the number itself is included."
+          ],
+          "ex": "graph"
+        },
+        {
+          "head": "Solving: one new rule",
+          "body": [
+            "Solve it like an equation. But when you multiply or divide both sides by a negative number, flip the inequality sign.",
+            "Example: −2x < 6 becomes x > −3."
+          ],
+          "ex": "solve"
+        },
+        {
+          "head": "Word problems",
+          "body": [
+            "\"At most\" means ≤ and \"at least\" means ≥. The answer is often a whole number, so round down for \"at most\" and round up for \"at least\"."
+          ],
+          "ex": "word"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

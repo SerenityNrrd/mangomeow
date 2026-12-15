@@ -1,0 +1,69 @@
+/* Grades 4 to 6 reading lessons: passages, sentences, paragraphs and essays. Classes start with r46-.
+   Calm and plain for older learners. Colours come from the app's tokens, so high-contrast mode works. */
+/* Sentence-long choices: one per row, left aligned. Short ones (a word, a kind) sit three or four across. */
+.ans:has(.r46-opt){grid-template-columns:minmax(0,1fr)}
+.ans button:has(.r46-opt){font:500 16px/1.4 var(--display);text-align:left;padding:10px 14px;min-height:52px}
+.ans:has(.r46-w){grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.ans button:has(.r46-w){font:600 17px/1.25 var(--display);padding:6px 8px;overflow-wrap:anywhere}
+/* Passages */
+.r46-story{width:100%;background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:12px 16px;text-align:left}
+.r46-story h4{font:700 18px var(--display);margin:0 0 6px}
+.r46-story p{font:400 17px/1.65 var(--display);margin:0 0 .6em;max-width:none;color:var(--ink)}
+.r46-story p:last-child{margin-bottom:0}
+.r46-line{border-radius:5px;transition:background .2s}
+.r46-line.on{background:var(--sun-soft);box-shadow:0 0 0 3px var(--sun-soft)}
+.r46-q{font-size:18px;text-align:left;width:100%;margin:4px 0 0}
+.r46-steps{text-align:left;margin:0;padding-left:22px;font-size:15px}
+/* The "what this skill is" card at the start of Learn */
+.r46-teach{width:100%;text-align:left;display:grid;gap:10px;font-size:16px;line-height:1.5}
+.r46-teach p{margin:0;max-width:none}
+.r46-teach dl{margin:0;display:grid;gap:8px}
+.r46-teach dl>div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.r46-teach dt{font:700 16px var(--display);color:var(--ink)}
+.r46-teach dd{margin:2px 0 0;color:var(--ink)}
+.r46-eg{margin:6px 0 0;font-style:italic;max-width:none}
+.r46-tip{background:var(--sun-soft);color:var(--ink);border-radius:10px;padding:8px 12px}
+.r46-table{border-collapse:collapse;width:100%;font-size:15px}
+.r46-table th,.r46-table td{border:1px solid var(--line2);padding:6px 8px;text-align:left;color:var(--ink)}
+.r46-table th{background:var(--card);font-family:var(--display)}
+/* Sentences, marked words and clues */
+.r46-sent{font:500 19px/1.55 var(--display);max-width:36ch;margin:0;color:var(--ink)}
+.r46-blank{display:inline-block;width:4.2em;border-bottom:3px solid var(--amber);margin:0 .15em;vertical-align:baseline}
+.r46-mark{text-decoration-thickness:3px;text-underline-offset:4px;font-weight:700}
+.r46-clue{background:var(--sun-soft);color:var(--ink);border-radius:4px;padding:0 2px}
+/* Parts of speech */
+.r46-png{color:var(--leaf)}
+.r46-pd{color:var(--clay)}
+.r46-ph,.r46-pu{color:var(--amber)}
+.r46-tapwords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:none}
+.r46-tapword{display:grid;justify-items:center;min-height:52px;min-width:44px;padding:4px 10px;border-radius:12px;border:1.5px solid var(--line2);border-bottom-width:3px;background:var(--card);color:var(--ink);font:600 18px var(--display);cursor:pointer}
+.r46-tapword small{font:600 11px var(--display);letter-spacing:.03em;text-transform:uppercase}
+.r46-tapword.r46-png{background:var(--leaf-soft);border-color:var(--leaf);color:var(--ink)}
+.r46-tapword.r46-pd{background:var(--clay-soft);border-color:var(--clay);color:var(--ink)}
+.r46-tapword.r46-ph,.r46-tapword.r46-pu{background:var(--sun-soft);border-color:var(--amber);color:var(--ink)}
+.r46-tapword.r46-pu{border-style:dashed}
+.r46-tapword.plain{color:var(--soft)}
+/* Paragraphs and essays */
+.r46-given{width:100%;text-align:left;border-left:4px solid var(--leaf);background:var(--card);border-radius:0 12px 12px 0;padding:8px 12px}
+.r46-given small{font:600 12px var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.r46-given p{margin:2px 0 0;font:500 17px/1.5 var(--display);max-width:none}
+.r46-gap{color:var(--soft);font-weight:700}
+.r46-listed{width:100%;text-align:left;margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:16px;line-height:1.45}
+.r46-listed li{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
+.r46-built{min-height:64px}
+.r46-topic{font-weight:600}
+.r46-end{font-style:italic}
+.r46-pile{display:grid;gap:8px;width:100%}
+.r46-chip{text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line2);border-bottom-width:3px;background:var(--card);color:var(--ink);font:500 16px/1.4 var(--display);cursor:pointer}
+.r46-chip.gone{text-decoration:line-through;color:var(--soft);cursor:default}
+.r46-essay{display:grid;gap:8px;width:100%}
+.r46-part{display:grid;gap:4px;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font:400 15px/1.55 var(--display);cursor:pointer}
+.r46-part small{font:700 12px var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--amber)}
+.r46-part.on{border-color:var(--leaf)}
+.r46-part em{font-style:normal;font-weight:600;color:var(--leaf)}
+/* Worksheets */
+.r46-print{display:grid;gap:4px}
+.r46-pstory{display:grid;gap:4px;font-size:13px;line-height:1.5;border-left:3px solid #999;padding-left:8px}
+.r46-popts{display:flex;flex-wrap:wrap;gap:4px 18px}
+/* Rule tables fit a phone: smaller type, and they scroll sideways rather than push the page wider. */
+@media (max-width:480px){.r46-table{font-size:13px;display:block;overflow-x:auto}.r46-table th,.r46-table td{padding:4px 5px}}

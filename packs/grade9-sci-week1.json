@@ -1,0 +1,794 @@
+{
+  "id": "grade9-sci-week1",
+  "title": "Grade 9 science, week 1",
+  "grade": "9",
+  "week": 1,
+  "skills": [
+    "g9-sci-body",
+    "g9-sci-genetics"
+  ],
+  "lessons": {
+    "g9-sci-body": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          4
+        ],
+        [
+          "seq",
+          4
+        ],
+        [
+          "pulse",
+          2
+        ],
+        [
+          "trend",
+          2
+        ]
+      ],
+      "seq": [
+        {
+          "name": "blood",
+          "steps": [
+            "vena cava",
+            "right atrium",
+            "right ventricle",
+            "pulmonary artery",
+            "lungs",
+            "pulmonary vein",
+            "left atrium",
+            "left ventricle",
+            "aorta"
+          ],
+          "next": "Blood flows from the {x}. Where does it go next?",
+          "prev": "Where does blood come from just before it reaches the {x}?",
+          "why": "Body → vena cava → right atrium → right ventricle → pulmonary artery → lungs → pulmonary vein → left atrium → left ventricle → aorta → body."
+        },
+        {
+          "name": "air",
+          "steps": [
+            "nose",
+            "pharynx (throat)",
+            "larynx (voice box)",
+            "trachea (windpipe)",
+            "bronchi",
+            "bronchioles",
+            "alveoli (air sacs)"
+          ],
+          "next": "Air you breathe in passes through the {x}. Where does it go next?",
+          "prev": "Where is the air just before it reaches the {x}?",
+          "why": "Nose → pharynx (throat) → larynx (voice box) → trachea (windpipe) → bronchi → bronchioles → alveoli (air sacs)."
+        }
+      ],
+      "trend": [
+        {
+          "name": "exercise",
+          "setup": "{name} does jumping jacks for different numbers of minutes and takes the pulse right after each time, resting in between.",
+          "x": {
+            "label": "time exercising",
+            "unit": "min",
+            "vals": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "y": {
+            "label": "pulse",
+            "unit": "beats per minute",
+            "start": [
+              33,
+              38
+            ],
+            "step": [
+              3,
+              5
+            ],
+            "mult": 2
+          },
+          "dir": 1,
+          "iv": "the time spent exercising",
+          "dv": "the pulse rate",
+          "ctrl": [
+            "the person tested",
+            "how fast the jumping jacks are done"
+          ],
+          "concl": "The longer the exercise, the faster the heart beats.",
+          "wrongConcl": [
+            "Exercise slows the heart down.",
+            "Exercise has no effect on the pulse.",
+            "The pulse is fastest before exercise."
+          ]
+        },
+        {
+          "name": "walk",
+          "setup": "{name} walks on a flat road at different speeds and counts breaths per minute at each speed.",
+          "x": {
+            "label": "walking speed",
+            "unit": "km/h",
+            "vals": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "y": {
+            "label": "breathing rate",
+            "unit": "breaths per minute",
+            "start": [
+              7,
+              8
+            ],
+            "step": [
+              1,
+              1
+            ],
+            "mult": 2
+          },
+          "dir": 1,
+          "iv": "the walking speed",
+          "dv": "the breathing rate",
+          "ctrl": [
+            "the person tested",
+            "the time spent walking at each speed"
+          ],
+          "concl": "Breathing gets faster when the body works harder.",
+          "wrongConcl": [
+            "Breathing slows down when walking faster.",
+            "Walking speed has no effect on breathing.",
+            "People stop breathing at high speeds."
+          ]
+        }
+      ],
+      "bank": [
+        {
+          "q": "Which blood vessels carry blood away from the heart?",
+          "a": "arteries",
+          "o": [
+            "veins",
+            "capillaries",
+            "alveoli"
+          ],
+          "why": "Arteries carry blood away from the heart; veins carry it back."
+        },
+        {
+          "q": "Where does the exchange of gases and food between blood and body cells happen?",
+          "a": "in the capillaries",
+          "o": [
+            "in the aorta",
+            "in the veins",
+            "in the heart valves"
+          ],
+          "why": "Capillary walls are one cell thick, so materials pass through easily."
+        },
+        {
+          "q": "Which chamber of the heart pumps blood out to the whole body?",
+          "a": "left ventricle",
+          "o": [
+            "right ventricle",
+            "left atrium",
+            "right atrium"
+          ],
+          "why": "The left ventricle pushes blood into the aorta and out to the body."
+        },
+        {
+          "q": "Why is the wall of the left ventricle thicker than the right?",
+          "a": "It pumps blood all around the body, which needs more force",
+          "o": [
+            "It holds more air",
+            "It pumps blood only to the lungs",
+            "It makes red blood cells"
+          ],
+          "why": "The right ventricle only pumps to the nearby lungs. The left must push blood through the whole body.",
+          "u": 1
+        },
+        {
+          "q": "What do the valves in the heart and veins do?",
+          "a": "Keep blood flowing in one direction",
+          "o": [
+            "Make blood cells",
+            "Add oxygen to the blood",
+            "Slow down the heartbeat"
+          ],
+          "why": "Valves close behind the blood so it cannot flow backward."
+        },
+        {
+          "q": "Which blood cells carry oxygen?",
+          "a": "red blood cells",
+          "o": [
+            "white blood cells",
+            "platelets",
+            "plasma"
+          ],
+          "why": "Red blood cells contain hemoglobin, which carries oxygen."
+        },
+        {
+          "q": "Which part of the blood helps it clot when you get a cut?",
+          "a": "platelets",
+          "o": [
+            "red blood cells",
+            "white blood cells",
+            "plasma water"
+          ],
+          "why": "Platelets gather at a wound and help form a clot."
+        },
+        {
+          "q": "In the alveoli, oxygen moves…",
+          "a": "from the air into the blood",
+          "o": [
+            "from the blood into the air",
+            "into the stomach",
+            "out through the skin"
+          ],
+          "why": "Oxygen passes into the blood in the capillaries around each air sac; carbon dioxide passes out."
+        },
+        {
+          "q": "When you breathe in, the diaphragm…",
+          "a": "contracts and moves down, making room for air",
+          "o": [
+            "relaxes and moves up",
+            "stops moving",
+            "pushes air out"
+          ],
+          "why": "The chest gets bigger, pressure inside drops, and air rushes in."
+        },
+        {
+          "q": "Which gas do we breathe out more of than we breathe in?",
+          "a": "carbon dioxide",
+          "o": [
+            "oxygen",
+            "helium",
+            "hydrogen"
+          ],
+          "why": "Cells make carbon dioxide as waste when they release energy from food."
+        },
+        {
+          "q": "Why does your heart beat faster when you run?",
+          "a": "Muscles need more oxygen and food, and must get rid of more carbon dioxide",
+          "o": [
+            "The heart gets scared",
+            "Running makes blood thicker",
+            "The lungs stop working"
+          ],
+          "why": "Working muscles use more oxygen, so the heart pumps faster to supply it."
+        },
+        {
+          "q": "The pulmonary artery is unusual among arteries because it carries…",
+          "a": "blood low in oxygen, to the lungs",
+          "o": [
+            "blood rich in oxygen, to the body",
+            "air to the lungs",
+            "blood from the lungs to the heart"
+          ],
+          "why": "Arteries carry blood away from the heart; this one takes oxygen-poor blood to the lungs.",
+          "u": 1
+        },
+        {
+          "q": "Which habit harms the lungs most directly?",
+          "a": "smoking",
+          "o": [
+            "drinking water",
+            "walking every day",
+            "sleeping well"
+          ],
+          "why": "Smoke damages the airways and alveoli and causes lung disease."
+        },
+        {
+          "q": "High blood pressure is made worse by…",
+          "a": "eating too much salt and not exercising",
+          "o": [
+            "drinking enough water",
+            "eating fruits and vegetables",
+            "sleeping 8 hours"
+          ],
+          "why": "Too much salt, smoking, stress and too little exercise raise blood pressure."
+        },
+        {
+          "q": "How do the circulatory and respiratory systems work together?",
+          "a": "The lungs load oxygen into the blood, and the heart pumps it to every cell",
+          "o": [
+            "The heart breathes for the lungs",
+            "The lungs pump blood",
+            "They do not work together"
+          ],
+          "why": "Breathing brings in oxygen; circulation delivers it and carries carbon dioxide back to be breathed out."
+        },
+        {
+          "q": "Tiny hairs (cilia) and mucus in the airways…",
+          "a": "trap dust and germs and move them out",
+          "o": [
+            "make oxygen",
+            "pump blood",
+            "digest food"
+          ],
+          "why": "Mucus catches dirt; cilia sweep it up and out of the airways."
+        },
+        {
+          "q": "How many chambers does the human heart have?",
+          "a": "four",
+          "o": [
+            "two",
+            "three",
+            "six"
+          ],
+          "why": "Two atria on top and two ventricles below."
+        },
+        {
+          "q": "Which blood vessel carries oxygen-rich blood from the lungs to the heart?",
+          "a": "pulmonary vein",
+          "o": [
+            "pulmonary artery",
+            "vena cava",
+            "aorta"
+          ],
+          "why": "Veins carry blood to the heart; the pulmonary vein brings fresh blood from the lungs."
+        }
+      ],
+      "learn": [
+        {
+          "h": "The heart",
+          "p": [
+            "The heart is a muscle with four chambers: two atria on top, two ventricles below.",
+            "The right side pumps blood to the lungs. The left side pumps it to the whole body.",
+            "Valves keep blood flowing one way. Arteries carry blood away from the heart; veins carry it back; capillaries join them."
+          ],
+          "tags": [
+            "bank"
+          ]
+        },
+        {
+          "h": "The path of blood",
+          "p": [
+            "From the body, blood goes through the right side of the heart to the lungs, then back through the left side to the body."
+          ],
+          "fig": {
+            "f": "strip",
+            "names": [
+              "vena cava",
+              "right atrium",
+              "right ventricle",
+              "pulmonary artery",
+              "lungs",
+              "pulmonary vein",
+              "left atrium",
+              "left ventricle",
+              "aorta"
+            ]
+          },
+          "tags": [
+            "seq",
+            "blood"
+          ]
+        },
+        {
+          "h": "Breathing",
+          "p": [
+            "Breathing in: the diaphragm contracts and moves down, and air rushes in.",
+            "In the alveoli, oxygen goes into the blood and carbon dioxide comes out."
+          ],
+          "fig": {
+            "f": "strip",
+            "names": [
+              "nose",
+              "pharynx (throat)",
+              "larynx (voice box)",
+              "trachea (windpipe)",
+              "bronchi",
+              "bronchioles",
+              "alveoli (air sacs)"
+            ]
+          },
+          "tags": [
+            "seq",
+            "air"
+          ]
+        },
+        {
+          "h": "Taking a pulse",
+          "p": [],
+          "steps": [
+            "Press two fingers (not the thumb) on the inside of the wrist.",
+            "Count the beats for 15 seconds.",
+            "Multiply by 4 for beats per minute: 18 beats in 15 s is 72 per minute.",
+            "For 10 seconds, multiply by 6. For 30 seconds, multiply by 2."
+          ],
+          "tags": [
+            "pulse",
+            "trend"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Pulse before and after exercise",
+        "need": [
+          "a clock or phone that shows seconds",
+          "paper and pencil"
+        ],
+        "steps": [
+          "Sit still for 2 minutes. Find your pulse on the inside of your wrist with two fingers.",
+          "Count the beats for 15 seconds and multiply by 4.",
+          "Do jumping jacks for 1 minute, then take your pulse again at once.",
+          "Take it every minute until it is back near your resting rate. Draw a line graph."
+        ],
+        "safe": "Ask a grown-up first if you have a heart or breathing condition. Stop if you feel dizzy or unwell.",
+        "see": "The pulse rises with exercise and slowly comes back down. A fit heart recovers faster."
+      }
+    },
+    "g9-sci-genetics": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          4
+        ],
+        [
+          "punnett",
+          6
+        ]
+      ],
+      "traits": [
+        {
+          "org": "pea plants",
+          "one": "plant",
+          "trait": "stems",
+          "dom": "tall",
+          "rec": "short",
+          "A": "T"
+        },
+        {
+          "org": "pea plants",
+          "one": "plant",
+          "trait": "seeds",
+          "dom": "yellow",
+          "rec": "green",
+          "A": "Y"
+        },
+        {
+          "org": "pea plants",
+          "one": "plant",
+          "trait": "seeds",
+          "dom": "round",
+          "rec": "wrinkled",
+          "A": "R"
+        },
+        {
+          "org": "pea plants",
+          "one": "plant",
+          "trait": "flowers",
+          "dom": "purple",
+          "rec": "white",
+          "A": "P"
+        },
+        {
+          "org": "pea plants",
+          "one": "plant",
+          "trait": "pods",
+          "dom": "green",
+          "rec": "yellow",
+          "A": "G"
+        },
+        {
+          "org": "pea plants",
+          "one": "plant",
+          "trait": "pods",
+          "dom": "inflated",
+          "rec": "constricted",
+          "A": "I"
+        },
+        {
+          "org": "guinea pigs",
+          "one": "guinea pig",
+          "trait": "fur",
+          "dom": "black",
+          "rec": "white",
+          "A": "B"
+        }
+      ],
+      "bank": [
+        {
+          "q": "Different forms of the same gene are called…",
+          "a": "alleles",
+          "o": [
+            "chromosomes",
+            "traits",
+            "cells"
+          ],
+          "why": "T (tall) and t (short) are two alleles of the same gene."
+        },
+        {
+          "q": "An organism with two identical alleles, like TT or tt, is…",
+          "a": "homozygous",
+          "o": [
+            "heterozygous",
+            "a mutant",
+            "a hybrid"
+          ],
+          "why": "Homo- means same."
+        },
+        {
+          "q": "An organism with two different alleles, like Tt, is…",
+          "a": "heterozygous",
+          "o": [
+            "homozygous",
+            "recessive",
+            "purebred"
+          ],
+          "why": "Hetero- means different."
+        },
+        {
+          "q": "An organism’s genotype is…",
+          "a": "its pair of alleles, such as Tt",
+          "o": [
+            "what it looks like",
+            "where it lives",
+            "how old it is"
+          ],
+          "why": "Genotype is the genes; phenotype is the trait you can see."
+        },
+        {
+          "q": "An organism’s phenotype is…",
+          "a": "the trait you can see or measure, such as tall",
+          "o": [
+            "its pair of alleles",
+            "its number of chromosomes",
+            "its parents’ names"
+          ],
+          "why": "Phenotype is the visible trait. TT and Tt plants both have the tall phenotype."
+        },
+        {
+          "q": "A recessive trait shows only when…",
+          "a": "the organism has two recessive alleles",
+          "o": [
+            "the organism has one recessive allele",
+            "the organism is heterozygous",
+            "a dominant allele is present"
+          ],
+          "why": "A dominant allele hides the recessive one, so only tt is short."
+        },
+        {
+          "q": "Who is called the father of genetics for his work with pea plants?",
+          "a": "Gregor Mendel",
+          "o": [
+            "Charles Darwin",
+            "Robert Hooke",
+            "Louis Pasteur"
+          ],
+          "why": "Mendel crossed thousands of pea plants and found the rules of inheritance."
+        },
+        {
+          "q": "Genes are found on…",
+          "a": "chromosomes, which are made of DNA",
+          "o": [
+            "the cell wall",
+            "the cell membrane",
+            "the vacuole"
+          ],
+          "why": "Chromosomes in the nucleus carry genes made of DNA."
+        },
+        {
+          "q": "How many chromosomes are in each human body cell?",
+          "a": "46 (23 pairs)",
+          "o": [
+            "23",
+            "48",
+            "92"
+          ],
+          "why": "Body cells have 46. Egg and sperm cells have 23 each."
+        },
+        {
+          "q": "Which pair of sex chromosomes does a human male usually have?",
+          "a": "XY",
+          "o": [
+            "XX",
+            "YY",
+            "X only"
+          ],
+          "why": "Females are usually XX and males XY."
+        },
+        {
+          "q": "What is the chance that a baby will be a boy?",
+          "a": "about 50%",
+          "o": [
+            "25%",
+            "75%",
+            "100% if the first child was a girl"
+          ],
+          "why": "Half the father’s sperm carry X and half carry Y. Each birth is a new 50:50 chance."
+        },
+        {
+          "q": "Whose sex chromosome decides whether a baby is a boy or a girl?",
+          "a": "the father’s (X or Y in the sperm)",
+          "o": [
+            "the mother’s",
+            "both equally",
+            "neither: it is the environment"
+          ],
+          "why": "Eggs always carry X. A sperm with X makes a girl; with Y, a boy."
+        },
+        {
+          "q": "A red four o’clock flower is crossed with a white one, and all the offspring are pink. This is…",
+          "a": "incomplete dominance",
+          "o": [
+            "codominance",
+            "complete dominance",
+            "a mutation"
+          ],
+          "why": "Neither allele fully hides the other, so the result is a blend.",
+          "t": "nonmendel"
+        },
+        {
+          "q": "A person with blood type AB shows both A and B. This is an example of…",
+          "a": "codominance",
+          "o": [
+            "incomplete dominance",
+            "a recessive trait",
+            "a mutation"
+          ],
+          "why": "Both alleles show fully, side by side.",
+          "t": "nonmendel"
+        },
+        {
+          "q": "Two pink four o’clock flowers (incomplete dominance) are crossed. What fraction of the offspring are expected to be red?",
+          "a": "1/4",
+          "o": [
+            "1/2",
+            "3/4",
+            "none"
+          ],
+          "why": "RW × RW gives RR, RW, RW, WW: one red, two pink, one white.",
+          "u": 1,
+          "t": "nonmendel"
+        },
+        {
+          "q": "Two heterozygous tall pea plants (Tt × Tt) produce 400 offspring. About how many are short?",
+          "a": "about 100",
+          "o": [
+            "about 200",
+            "about 300",
+            "none"
+          ],
+          "why": "One in four is tt. 400 ÷ 4 = 100.",
+          "u": 1
+        },
+        {
+          "q": "A tall pea plant could be TT or Tt. It is crossed with a short plant (tt). Some offspring are short. The tall parent must be…",
+          "a": "Tt",
+          "o": [
+            "TT",
+            "tt",
+            "impossible to tell"
+          ],
+          "why": "A short offspring needs a t from each parent, so the tall parent carries t.",
+          "u": 1
+        },
+        {
+          "q": "A change in the DNA of a gene is called…",
+          "a": "a mutation",
+          "o": [
+            "a phenotype",
+            "an allele pair",
+            "a Punnett square"
+          ],
+          "why": "Mutations change the DNA code and can create new alleles."
+        },
+        {
+          "q": "Color blindness is caused by a recessive allele on the X chromosome. Why is it more common in males?",
+          "a": "Males have only one X, so one recessive allele is enough",
+          "o": [
+            "Males have two X chromosomes",
+            "The Y chromosome causes it",
+            "Females cannot carry the allele"
+          ],
+          "why": "Females need the allele on both X chromosomes; males need it on their only X.",
+          "u": 1,
+          "t": "nonmendel"
+        }
+      ],
+      "learn": [
+        {
+          "h": "Genes and alleles",
+          "p": [],
+          "terms": [
+            [
+              "Gene",
+              "A part of DNA that controls a trait."
+            ],
+            [
+              "Allele",
+              "One form of a gene: T (tall) or t (short)."
+            ],
+            [
+              "Dominant",
+              "Shows when at least one copy is there (T)."
+            ],
+            [
+              "Recessive",
+              "Shows only with two copies (tt)."
+            ],
+            [
+              "Genotype",
+              "The pair of alleles: TT, Tt or tt."
+            ],
+            [
+              "Phenotype",
+              "What you see: tall or short."
+            ]
+          ],
+          "tags": [
+            "bank"
+          ]
+        },
+        {
+          "h": "Making a Punnett square",
+          "p": [],
+          "fig": {
+            "f": "punnett",
+            "top": [
+              "T",
+              "t"
+            ],
+            "side": [
+              "T",
+              "t"
+            ],
+            "boxes": [
+              "TT",
+              "Tt",
+              "Tt",
+              "tt"
+            ]
+          },
+          "steps": [
+            "Write one parent’s alleles across the top and the other’s down the side.",
+            "Fill each box with one letter from the top and one from the side.",
+            "Each box is a 1 in 4 (25%) chance.",
+            "Tt × Tt gives TT, Tt, Tt, tt: 3 tall to 1 short, or 75% tall."
+          ],
+          "tags": [
+            "punnett"
+          ]
+        },
+        {
+          "h": "Beyond simple dominance",
+          "p": [
+            "Incomplete dominance: red × white four o’clock flowers give pink offspring.",
+            "Codominance: both alleles show, like blood type AB.",
+            "Females are usually XX and males XY, so the father’s sperm decides a baby’s sex."
+          ],
+          "tags": [
+            "nonmendel"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Coin-toss crosses",
+        "need": [
+          "2 coins",
+          "masking tape and a pen",
+          "paper and pencil"
+        ],
+        "steps": [
+          "Stick tape on both sides of each coin. Write T on one side and t on the other: each coin is a Tt parent.",
+          "Toss both coins together. The two letters that land up are one offspring.",
+          "Do 40 tosses and tally TT, Tt and tt.",
+          "Compare with the Punnett square for Tt × Tt."
+        ],
+        "safe": "Coins are small: keep them away from young children.",
+        "see": "Close to 1 TT : 2 Tt : 1 tt, so about 3 tall to 1 short. More tosses come closer to the square."
+      }
+    }
+  },
+  "assets": []
+}

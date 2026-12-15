@@ -1,0 +1,868 @@
+{
+  "id": "grade5-sci-week1",
+  "title": "Grade 5 science, week 1",
+  "grade": "5",
+  "week": 1,
+  "skills": [
+    "g5-sci-body",
+    "g5-sci-mixtures"
+  ],
+  "lessons": {
+    "g5-sci-body": {
+      "mix": {
+        "label": 1.8,
+        "sort": 1.2,
+        "why": 1.2
+      },
+      "learn": {
+        "fig": {
+          "k": "body"
+        },
+        "lines": [
+          "Organs that work together for one job make a body system.",
+          "The digestive system breaks down food. The respiratory system brings in oxygen.",
+          "The circulatory system (heart and blood) carries oxygen and food to every part of the body.",
+          "The nervous system (brain and nerves) controls the body. Bones hold you up, and muscles move you."
+        ],
+        "ph": [
+          {
+            "t": "After a game of patintero",
+            "text": "You breathe fast and your heart pounds. Your muscles need more oxygen, so your lungs take in more air and your heart pumps blood faster to carry it."
+          },
+          {
+            "t": "A plate of rice, fish and gulay",
+            "text": "You chew the food, the stomach mixes it, and the small intestine takes in its nutrients. Vegetables give fiber that helps the large intestine."
+          },
+          {
+            "t": "Wearing a helmet",
+            "text": "The skull protects the brain, but a hard fall can still hurt it. That is why riders on motorcycles and bicycles wear helmets."
+          }
+        ]
+      },
+      "label": [
+        {
+          "title": "Organs of the body",
+          "kind": "parts",
+          "fig": {
+            "k": "body"
+          },
+          "nameQ": "Which organ is marked?",
+          "parts": [
+            {
+              "k": "brain",
+              "en": "brain",
+              "does": "controlling the body and letting you think, feel and remember",
+              "jobQ": "Which organ controls the whole body and lets you think?",
+              "whatQ": "What is the job of the brain?",
+              "hint": "It is inside the skull."
+            },
+            {
+              "k": "lungs",
+              "en": "lungs",
+              "does": "taking in oxygen from the air and letting out carbon dioxide",
+              "jobQ": "Which organs take in oxygen when you breathe in?",
+              "whatQ": "What is the job of the lungs?",
+              "hint": "There are two of them, filling most of the chest."
+            },
+            {
+              "k": "heart",
+              "en": "heart",
+              "does": "pumping blood all around the body",
+              "jobQ": "Which organ pumps blood all around the body?",
+              "whatQ": "What is the job of the heart?",
+              "hint": "It sits between the lungs, a little to the left."
+            },
+            {
+              "k": "stomach",
+              "en": "stomach",
+              "does": "mixing food with strong juices to break it down",
+              "jobQ": "Which organ mixes food with strong juices to break it down?",
+              "whatQ": "What is the job of the stomach?",
+              "hint": "Food goes here right after the food pipe."
+            },
+            {
+              "k": "small intestine",
+              "en": "small intestine",
+              "does": "taking nutrients from digested food into the blood",
+              "jobQ": "Which organ takes the nutrients from digested food into the blood?",
+              "whatQ": "What is the job of the small intestine?",
+              "hint": "It is a long, thin tube coiled up in the belly."
+            },
+            {
+              "k": "large intestine",
+              "en": "large intestine",
+              "does": "taking water out of what is left of the food",
+              "jobQ": "Which organ takes water out of leftover food?",
+              "whatQ": "What is the job of the large intestine?",
+              "hint": "It is a wide tube that goes around the coiled one."
+            }
+          ]
+        },
+        {
+          "title": "The path of food",
+          "kind": "chain",
+          "fig": {
+            "k": "chain"
+          },
+          "missQ": "Which part of the path of food is missing?",
+          "nextQ": "Food leaves the {x}. Where does it go next?",
+          "parts": [
+            {
+              "k": "mouth",
+              "en": "mouth",
+              "does": "teeth chew the food and saliva makes it soft",
+              "jobQ": "Where does digestion begin, with teeth and saliva?"
+            },
+            {
+              "k": "eso",
+              "en": "esophagus (food pipe)",
+              "does": "a tube that squeezes food down to the stomach",
+              "jobQ": "Which tube carries food from the mouth to the stomach?"
+            },
+            {
+              "k": "stomach",
+              "en": "stomach",
+              "does": "food is mixed with strong juices",
+              "jobQ": "Where is food mixed with strong juices?"
+            },
+            {
+              "k": "small",
+              "en": "small intestine",
+              "does": "nutrients pass into the blood",
+              "jobQ": "Where do the nutrients from food pass into the blood?"
+            },
+            {
+              "k": "large",
+              "en": "large intestine",
+              "does": "water is taken out of the leftovers",
+              "jobQ": "Where is water taken out of the leftovers?"
+            }
+          ]
+        },
+        {
+          "title": "The path of air",
+          "kind": "chain",
+          "fig": {
+            "k": "chain"
+          },
+          "missQ": "Which part of the path of air is missing?",
+          "parts": [
+            {
+              "k": "nose",
+              "en": "nose",
+              "does": "air comes in and is cleaned and warmed"
+            },
+            {
+              "k": "wind",
+              "en": "windpipe (trachea)",
+              "does": "a tube that carries air down to the chest"
+            },
+            {
+              "k": "lungs",
+              "en": "lungs",
+              "does": "oxygen passes into the blood"
+            }
+          ]
+        }
+      ],
+      "sort": [
+        {
+          "title": "Which body system?",
+          "ask": "Which body system is it part of?",
+          "groups": [
+            {
+              "k": "dig",
+              "en": "Digestive",
+              "tip": "It breaks down food so the body can use it.",
+              "which": "Which one is part of the digestive system?"
+            },
+            {
+              "k": "resp",
+              "en": "Respiratory",
+              "tip": "It brings in oxygen and lets out carbon dioxide.",
+              "which": "Which one is part of the respiratory system?"
+            },
+            {
+              "k": "circ",
+              "en": "Circulatory",
+              "tip": "It carries blood, oxygen and nutrients around the body.",
+              "which": "Which one is part of the circulatory system?"
+            },
+            {
+              "k": "nerv",
+              "en": "Nervous",
+              "tip": "It sends messages and controls the body.",
+              "which": "Which one is part of the nervous system?"
+            },
+            {
+              "k": "skel",
+              "en": "Skeletal",
+              "tip": "Bones that hold up and protect the body.",
+              "which": "Which one is part of the skeletal system?"
+            },
+            {
+              "k": "musc",
+              "en": "Muscular",
+              "tip": "Muscles that pull on bones to move the body.",
+              "which": "Which one is part of the muscular system?"
+            }
+          ],
+          "things": [
+            {
+              "t": "stomach",
+              "g": "dig"
+            },
+            {
+              "t": "small intestine",
+              "g": "dig"
+            },
+            {
+              "t": "large intestine",
+              "g": "dig"
+            },
+            {
+              "t": "esophagus",
+              "g": "dig"
+            },
+            {
+              "t": "teeth",
+              "g": "dig",
+              "x": [
+                "skel"
+              ]
+            },
+            {
+              "t": "lungs",
+              "g": "resp"
+            },
+            {
+              "t": "windpipe",
+              "g": "resp"
+            },
+            {
+              "t": "nose",
+              "g": "resp",
+              "x": [
+                "nerv"
+              ]
+            },
+            {
+              "t": "heart",
+              "g": "circ",
+              "x": [
+                "musc"
+              ]
+            },
+            {
+              "t": "blood vessels",
+              "g": "circ"
+            },
+            {
+              "t": "blood",
+              "g": "circ"
+            },
+            {
+              "t": "brain",
+              "g": "nerv"
+            },
+            {
+              "t": "spinal cord",
+              "g": "nerv"
+            },
+            {
+              "t": "nerves",
+              "g": "nerv"
+            },
+            {
+              "t": "skull",
+              "g": "skel"
+            },
+            {
+              "t": "ribs",
+              "g": "skel"
+            },
+            {
+              "t": "backbone",
+              "g": "skel",
+              "x": [
+                "nerv"
+              ]
+            },
+            {
+              "t": "biceps (arm muscle)",
+              "g": "musc"
+            },
+            {
+              "t": "calf muscles",
+              "g": "musc"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "run",
+          "q": "Why do you breathe faster when you run?",
+          "a": "Your muscles need more oxygen.",
+          "o": [
+            "Your stomach needs more food.",
+            "Your bones are getting longer.",
+            "Your brain is sleeping."
+          ],
+          "why": "Working muscles use more oxygen, so the lungs take in more air and the heart beats faster."
+        },
+        {
+          "id": "chew",
+          "q": "Why should you chew your food well?",
+          "a": "Small pieces are easier to digest.",
+          "o": [
+            "It makes the food heavier.",
+            "It sends food to the lungs.",
+            "It makes your teeth longer."
+          ],
+          "why": "Chewing breaks food into small pieces, so the stomach and intestines can break it down more easily."
+        },
+        {
+          "id": "ribs",
+          "q": "Which organs do the ribs protect?",
+          "a": "The heart and lungs",
+          "o": [
+            "The brain",
+            "The stomach only",
+            "The small intestine"
+          ],
+          "why": "The ribs form a cage around the chest, around the heart and lungs."
+        },
+        {
+          "id": "skull",
+          "q": "Which organ does the skull protect?",
+          "a": "The brain",
+          "o": [
+            "The heart",
+            "The lungs",
+            "The stomach"
+          ],
+          "why": "The skull is a hard case of bone around the brain."
+        },
+        {
+          "id": "smoke",
+          "q": "Why is smoking very harmful?",
+          "a": "Smoke damages the lungs.",
+          "o": [
+            "Smoke makes bones stronger.",
+            "Smoke helps digestion.",
+            "Smoke cleans the blood."
+          ],
+          "why": "Cigarette smoke harms the lungs and can cause serious diseases, even for people who only breathe it in nearby."
+        },
+        {
+          "id": "pull",
+          "q": "How do muscles move your bones?",
+          "a": "They pull on them.",
+          "o": [
+            "They push the bones away.",
+            "They melt the bones.",
+            "They pump blood into the bones."
+          ],
+          "why": "Muscles can only pull. They work in pairs: one pulls the arm up, another pulls it back down."
+        },
+        {
+          "id": "beat",
+          "q": "Your heart beats faster when you play. Why?",
+          "a": "To carry more oxygen to your muscles",
+          "o": [
+            "To make more saliva",
+            "To grow taller",
+            "To digest food faster"
+          ],
+          "why": "Blood carries oxygen. A faster heartbeat sends more of it to working muscles."
+        },
+        {
+          "id": "kidney",
+          "q": "Which organs clean the blood and make urine?",
+          "a": "The kidneys",
+          "o": [
+            "The lungs",
+            "The stomach",
+            "The heart"
+          ],
+          "why": "The two kidneys filter waste out of the blood. The waste leaves the body as urine."
+        },
+        {
+          "id": "wash",
+          "q": "Why should you wash your hands before eating?",
+          "a": "To keep germs out of your body",
+          "o": [
+            "To make the food taste salty",
+            "To help your bones grow",
+            "To make you breathe faster"
+          ],
+          "why": "Germs on hands can get into the mouth with food and cause sickness like diarrhea."
+        },
+        {
+          "id": "fiber",
+          "q": "Which food habit helps your digestive system?",
+          "a": "Eating fruits and vegetables, and drinking water",
+          "o": [
+            "Eating only chips and candy",
+            "Skipping all meals",
+            "Drinking only soft drinks"
+          ],
+          "why": "Fiber from fruits and vegetables, and enough water, help food move through the intestines."
+        },
+        {
+          "id": "oxygen",
+          "q": "What does the blood carry from the lungs to the rest of the body?",
+          "a": "Oxygen",
+          "o": [
+            "Urine",
+            "Bones",
+            "Saliva"
+          ],
+          "why": "The lungs put oxygen into the blood, and the heart pumps it all around the body."
+        },
+        {
+          "id": "hot",
+          "q": "You touch a hot pot and pull your hand away fast. Which system helped?",
+          "a": "The nervous system",
+          "o": [
+            "The digestive system",
+            "The skeletal system only",
+            "The respiratory system"
+          ],
+          "why": "Nerves sent a message about the heat, and a quick message back told your muscles to move."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g5-sci-mixtures": {
+      "mix": {
+        "sort": 1.8,
+        "why": 1.2
+      },
+      "learn": {
+        "fig": {
+          "k": "filter"
+        },
+        "lines": [
+          "A mixture is two or more things put together, where each one keeps its own properties.",
+          "In a solution, one thing dissolves evenly in another, like sugar in water.",
+          "We can separate mixtures: by hand, with a magnet, a sieve, a filter, or by letting water evaporate.",
+          "Pick the method that fits: a filter holds back solid bits, but it cannot catch dissolved salt."
+        ],
+        "ph": [
+          {
+            "t": "Salt from the sea",
+            "text": "In Pangasinan and other coastal towns, salt makers let seawater sit in shallow beds under the sun. The water evaporates and the salt stays behind."
+          },
+          {
+            "t": "Cleaning rice before cooking",
+            "text": "Lola spreads uncooked rice on a bilao and picks out small stones by hand. Then she tosses the rice so the light husks blow away."
+          },
+          {
+            "t": "Making coffee",
+            "text": "Brewed coffee passes through a filter. The water and coffee flavor go through, and the coffee grounds stay behind."
+          }
+        ]
+      },
+      "sort": [
+        {
+          "title": "How would you separate it?",
+          "ask": "What is the best way to separate this mixture?",
+          "groups": [
+            {
+              "k": "hand",
+              "en": "Picking by hand",
+              "tip": "Take out big pieces one by one."
+            },
+            {
+              "k": "magnet",
+              "en": "Using a magnet",
+              "tip": "A magnet pulls out things made of iron or steel."
+            },
+            {
+              "k": "filter",
+              "en": "Filtering",
+              "tip": "A filter lets liquid through but holds back solid bits."
+            },
+            {
+              "k": "evap",
+              "en": "Evaporating",
+              "tip": "Heat or sun dries up the water, and the dissolved solid is left."
+            },
+            {
+              "k": "sieve",
+              "en": "Sieving",
+              "tip": "A sieve lets small bits through and holds back big ones."
+            },
+            {
+              "k": "winnow",
+              "en": "Winnowing",
+              "tip": "Tossing grain in the wind blows away the light husks."
+            },
+            {
+              "k": "decant",
+              "en": "Decanting",
+              "tip": "Let solids settle, then gently pour off the liquid on top."
+            }
+          ],
+          "things": [
+            {
+              "t": "small stones mixed in uncooked rice",
+              "g": "hand",
+              "x": [
+                "sieve",
+                "winnow"
+              ]
+            },
+            {
+              "t": "a few big seeds in a bowl of grated coconut",
+              "g": "hand",
+              "x": [
+                "sieve"
+              ]
+            },
+            {
+              "t": "iron nails mixed with sand",
+              "g": "magnet",
+              "x": [
+                "hand",
+                "sieve"
+              ]
+            },
+            {
+              "t": "steel pins dropped into a box of uncooked rice",
+              "g": "magnet",
+              "x": [
+                "hand",
+                "sieve"
+              ]
+            },
+            {
+              "t": "iron filings mixed with sawdust",
+              "g": "magnet",
+              "x": [
+                "sieve"
+              ]
+            },
+            {
+              "t": "sand stirred into water",
+              "g": "filter",
+              "x": [
+                "decant",
+                "evap"
+              ]
+            },
+            {
+              "t": "coffee grounds in brewed coffee",
+              "g": "filter",
+              "x": [
+                "decant",
+                "sieve"
+              ]
+            },
+            {
+              "t": "salt dissolved in seawater",
+              "g": "evap"
+            },
+            {
+              "t": "sugar dissolved in water",
+              "g": "evap"
+            },
+            {
+              "t": "small pebbles mixed with fine sand",
+              "g": "sieve",
+              "x": [
+                "hand"
+              ]
+            },
+            {
+              "t": "lumps in a bag of flour",
+              "g": "sieve",
+              "x": [
+                "hand"
+              ]
+            },
+            {
+              "t": "light rice husks (ipa) mixed with rice grains",
+              "g": "winnow",
+              "x": [
+                "hand",
+                "sieve"
+              ]
+            },
+            {
+              "t": "muddy water where the mud has settled to the bottom",
+              "g": "decant",
+              "x": [
+                "filter",
+                "evap"
+              ]
+            },
+            {
+              "t": "water on top of rice that has settled after washing",
+              "g": "decant",
+              "x": [
+                "filter",
+                "sieve"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Does it dissolve in water?",
+          "ask": "Does it dissolve in water?",
+          "groups": [
+            {
+              "k": "dis",
+              "en": "Dissolves",
+              "tip": "It mixes in evenly and seems to disappear.",
+              "which": "Which one dissolves in water?"
+            },
+            {
+              "k": "not",
+              "en": "Does not dissolve",
+              "tip": "You can still see it, or it settles or floats.",
+              "which": "Which one does NOT dissolve in water?"
+            }
+          ],
+          "things": [
+            {
+              "t": "salt",
+              "g": "dis"
+            },
+            {
+              "t": "sugar",
+              "g": "dis"
+            },
+            {
+              "t": "powdered juice",
+              "g": "dis"
+            },
+            {
+              "t": "instant coffee powder",
+              "g": "dis"
+            },
+            {
+              "t": "vinegar",
+              "g": "dis"
+            },
+            {
+              "t": "baking soda",
+              "g": "dis"
+            },
+            {
+              "t": "sand",
+              "g": "not"
+            },
+            {
+              "t": "cooking oil",
+              "g": "not"
+            },
+            {
+              "t": "pebbles",
+              "g": "not"
+            },
+            {
+              "t": "chalk dust",
+              "g": "not"
+            },
+            {
+              "t": "rice grains",
+              "g": "not"
+            },
+            {
+              "t": "sawdust",
+              "g": "not"
+            },
+            {
+              "t": "monggo seeds",
+              "g": "not"
+            },
+            {
+              "t": "iron filings",
+              "g": "not"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "stir",
+          "q": "Mika wants sugar to dissolve faster in her water. What should she do?",
+          "a": "Stir it.",
+          "o": [
+            "Put the glass in the dark.",
+            "Add sand.",
+            "Cover it with paper."
+          ],
+          "why": "Stirring moves the water around the sugar, so it dissolves faster."
+        },
+        {
+          "id": "warm",
+          "q": "In which water does sugar dissolve fastest?",
+          "a": "Warm water",
+          "o": [
+            "Cold water",
+            "Ice water",
+            "Frozen water"
+          ],
+          "why": "Sugar dissolves faster in warm water than in cold water."
+        },
+        {
+          "id": "oil",
+          "q": "Cooking oil is poured into water and left alone. What happens?",
+          "a": "The oil floats on top of the water.",
+          "o": [
+            "The oil dissolves.",
+            "The oil sinks to the bottom.",
+            "The water turns into oil."
+          ],
+          "why": "Oil does not dissolve in water. It is lighter, so it floats as a layer on top."
+        },
+        {
+          "id": "filtersalt",
+          "q": "Why can’t a filter take the salt out of seawater?",
+          "a": "The salt is dissolved, so it passes through.",
+          "o": [
+            "Salt is too big.",
+            "Salt is magnetic.",
+            "Seawater is a solid."
+          ],
+          "why": "Dissolved salt is spread out in tiny bits that go through the filter. Evaporation leaves it behind."
+        },
+        {
+          "id": "safe",
+          "q": "Muddy water is filtered through cloth and looks clear. Is it safe to drink?",
+          "a": "Not yet. It may still have germs, so boil it first.",
+          "o": [
+            "Yes, clear water is always safe.",
+            "Yes, cloth kills all germs.",
+            "No, filtered water can never be used."
+          ],
+          "why": "Filtering removes dirt you can see, but not all germs. Boiling the water kills germs."
+        },
+        {
+          "id": "halo",
+          "q": "Why is halo-halo a mixture?",
+          "a": "Its parts are mixed but each keeps its own properties.",
+          "o": [
+            "Everything melts into one new thing.",
+            "It has only one ingredient.",
+            "It is a pure solid."
+          ],
+          "why": "In halo-halo you can still see and taste the beans, fruits, ice and milk. Each keeps its properties."
+        },
+        {
+          "id": "solution",
+          "q": "Which of these is a solution?",
+          "a": "Salt water",
+          "o": [
+            "Sand and water",
+            "Oil and water",
+            "Pebbles and rice"
+          ],
+          "why": "Salt dissolves evenly in water, so salt water is a solution."
+        },
+        {
+          "id": "magnetwhy",
+          "q": "Why can a magnet separate iron nails from sand?",
+          "a": "The magnet pulls iron but not sand.",
+          "o": [
+            "The magnet pulls sand but not iron.",
+            "The magnet melts the sand.",
+            "The magnet makes the nails dissolve."
+          ],
+          "why": "Magnets pull things made of iron or steel. Sand is not pulled."
+        },
+        {
+          "id": "evapsugar",
+          "q": "Ana leaves a saucer of sugar water in the sun for days. What is left?",
+          "a": "Sugar crystals on the saucer",
+          "o": [
+            "Nothing at all",
+            "Sand",
+            "Pure water"
+          ],
+          "why": "The water evaporates, but the dissolved sugar cannot. It stays behind."
+        },
+        {
+          "id": "settle",
+          "q": "Muddy water is left still for an hour. What happens to the mud?",
+          "a": "It settles to the bottom.",
+          "o": [
+            "It dissolves completely.",
+            "It floats to the top.",
+            "It turns into salt."
+          ],
+          "why": "Mud does not dissolve. Heavy bits slowly sink and settle."
+        },
+        {
+          "id": "sandwater",
+          "q": "Sand is stirred into a glass of water. What is true after a few minutes?",
+          "a": "The sand settles at the bottom.",
+          "o": [
+            "The sand dissolves completely.",
+            "The water turns into sand.",
+            "The sand floats on top."
+          ],
+          "why": "Sand does not dissolve. It is heavier than water, so it sinks and settles."
+        },
+        {
+          "id": "coffee",
+          "q": "Why does the coffee filter hold back the grounds but let the coffee through?",
+          "a": "The grounds are too big to pass through the filter’s tiny holes.",
+          "o": [
+            "The grounds are magnetic.",
+            "The coffee is a solid.",
+            "The filter dissolves the grounds."
+          ],
+          "why": "A filter has tiny holes. Liquid and dissolved bits pass through; bigger solid bits stay."
+        },
+        {
+          "id": "juice",
+          "q": "Powdered juice is stirred into water until it is all one color. What is it now?",
+          "a": "A solution",
+          "o": [
+            "A pure solid",
+            "A mixture you can separate with a sieve",
+            "A gas"
+          ],
+          "why": "The powder dissolved evenly in the water, so it is a solution."
+        },
+        {
+          "id": "mixdef",
+          "q": "Which is true about every mixture?",
+          "a": "Its parts keep their own properties.",
+          "o": [
+            "Its parts become one new substance.",
+            "It is always a liquid.",
+            "It cannot be separated."
+          ],
+          "why": "In a mixture, the parts are only mixed. Each keeps its own properties, so they can be separated."
+        },
+        {
+          "id": "winnowwhy",
+          "q": "Why does tossing rice on a bilao in the wind remove the husks?",
+          "a": "The husks are light, so the wind blows them away.",
+          "o": [
+            "The husks are heavy and sink.",
+            "The rice is magnetic.",
+            "The husks dissolve in air."
+          ],
+          "why": "Winnowing works because husks are much lighter than rice grains."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

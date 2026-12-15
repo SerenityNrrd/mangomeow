@@ -1,0 +1,1911 @@
+{
+  "id": "grade6-read-week1",
+  "title": "Grade 6 reading, week 1",
+  "grade": "6",
+  "week": 1,
+  "skills": [
+    "g6-inference",
+    "g6-fil-hinuha"
+  ],
+  "lessons": {
+    "g6-inference": {
+      "lang": "en",
+      "titles": true,
+      "teach": {
+        "title": "Inference, purpose and conclusions",
+        "intro": "Good readers understand more than the words on the page. They use clues in the text and what they already know.",
+        "points": [
+          [
+            "Inference",
+            "A smart guess from clues. Text clue + what I know = inference."
+          ],
+          [
+            "Drawing a conclusion",
+            "A judgment that all the facts point to. Check every clue: does it fit?"
+          ],
+          [
+            "Author’s purpose",
+            "Why the author wrote it: to inform (give facts), to persuade (make you agree or act), or to entertain (tell a story, make you laugh)."
+          ]
+        ]
+      },
+      "passages": [
+        {
+          "id": "chair",
+          "title": "The Empty Chair",
+          "paras": [
+            [
+              "For the third day in a row, the chair beside Mika was empty.",
+              "Ma’am Santos looked at it and sighed before she started the lesson.",
+              "Mika copied the notes on the board twice: once in her own notebook and once on clean sheets of paper."
+            ],
+            [
+              "After class, she folded the extra sheets carefully and put them in an envelope.",
+              "On the front she wrote “For Jessa: Get well soon!” and drew a small sun.",
+              "Then she asked Ma’am Santos for Jessa’s address."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Why has the chair beside Mika been empty?",
+              "a": "Jessa has been sick and absent.",
+              "o": [
+                "Jessa moved to a new seat.",
+                "The chair is broken.",
+                "Ma’am Santos took the chair away."
+              ],
+              "at": [
+                "Get well soon"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did Mika copy the notes twice?",
+              "a": "To give Jessa the lessons she missed",
+              "o": [
+                "Because she made mistakes the first time",
+                "To sell the notes",
+                "Because Ma’am Santos punished her"
+              ],
+              "at": [
+                "copied the notes"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "What kind of friend is Mika?",
+              "a": "Thoughtful and caring",
+              "o": [
+                "Careless and forgetful",
+                "Jealous and unkind",
+                "Shy and lazy"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "What will Mika most likely do next?",
+              "a": "Bring or send the envelope to Jessa’s home",
+              "o": [
+                "Throw the envelope away",
+                "Give the notes to Ma’am Santos",
+                "Sit in Jessa’s chair"
+              ],
+              "at": [
+                "address"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ma’am Santos sighed when she looked at the chair. What does this suggest?",
+              "a": "She was worried about Jessa.",
+              "o": [
+                "She was angry at Mika.",
+                "She was excited to start.",
+                "She wanted a new chair."
+              ],
+              "at": [
+                "sighed"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "What is the author’s main purpose?",
+              "a": "To entertain with a story about friendship",
+              "o": [
+                "To persuade readers to copy their notes",
+                "To inform readers about school chairs",
+                "To explain how to address an envelope"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bayong",
+          "title": "Bring Back the Bayong",
+          "paras": [
+            [
+              "Every week, a Filipino family brings home dozens of plastic bags from the market.",
+              "Most of them are used once and thrown away.",
+              "Many end up in canals, rivers and the sea, where they can stay for hundreds of years."
+            ],
+            [
+              "There is a better way, and our grandparents already knew it: the bayong.",
+              "This sturdy bag woven from buri or pandan leaves can carry heavy loads and last for years.",
+              "Buying one also supports local weavers."
+            ],
+            [
+              "So the next time you go to the palengke, leave the plastic behind.",
+              "Bring a bayong, and help keep our waters clean."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "What is the author’s purpose?",
+              "a": "To persuade readers to use a bayong instead of plastic bags",
+              "o": [
+                "To entertain readers with a story about the market",
+                "To explain how plastic bags are made",
+                "To tell the history of the palengke"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "What is a bayong made from?",
+              "a": "Woven buri or pandan leaves",
+              "o": [
+                "Plastic",
+                "Cloth from a factory",
+                "Bamboo sticks"
+              ],
+              "at": [
+                "woven from buri"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this passage, sturdy means…",
+              "a": "strong",
+              "o": [
+                "colorful",
+                "light",
+                "new"
+              ],
+              "at": [
+                "sturdy"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why does the author mention our grandparents?",
+              "a": "To show that the bayong is an old, proven idea",
+              "o": [
+                "To show that grandparents dislike plastic",
+                "To ask readers to visit their grandparents",
+                "To show that the palengke is old"
+              ],
+              "at": [
+                "grandparents"
+              ]
+            },
+            {
+              "t": "support",
+              "q": "Which detail shows a benefit of the bayong itself?",
+              "a": "It can carry heavy loads and last for years.",
+              "o": [
+                "Plastic bags end up in the sea.",
+                "Families bring home dozens of bags.",
+                "The palengke is open every week."
+              ],
+              "at": [
+                "heavy loads"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "Which statement would the author most likely agree with?",
+              "a": "Small changes in daily habits can help the environment.",
+              "o": [
+                "Plastic bags are the best way to carry things.",
+                "Weavers should stop making bayong.",
+                "The sea can easily clean itself."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reef",
+          "title": "Gardens Under the Sea",
+          "paras": [
+            [
+              "A coral reef may look like a garden of colorful rocks, but corals are actually animals.",
+              "Each coral is made of many tiny creatures that build hard skeletons around themselves.",
+              "Over many years, these skeletons pile up to form a reef."
+            ],
+            [
+              "Reefs are home to thousands of kinds of fish, crabs and other sea life.",
+              "They also protect the shore by slowing down strong waves.",
+              "The Tubbataha Reefs in the Sulu Sea are so rich in life that they are protected by law and have been named a World Heritage Site."
+            ],
+            [
+              "Sadly, many reefs are in danger.",
+              "Fishing with dynamite or poison destroys corals, and warmer seas can turn them white and weak.",
+              "A damaged reef can take many years to grow back."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "What is the author’s main purpose?",
+              "a": "To inform readers about coral reefs and the dangers they face",
+              "o": [
+                "To entertain readers with a story about a fish",
+                "To persuade readers to go fishing",
+                "To describe a garden of rocks on land"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "What are corals?",
+              "a": "Animals",
+              "o": [
+                "Rocks",
+                "Plants",
+                "Seaweed"
+              ],
+              "at": [
+                "actually animals"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "What would most likely happen to many fish if a reef were destroyed?",
+              "a": "They would lose their home.",
+              "o": [
+                "They would grow bigger.",
+                "They would move onto land.",
+                "Nothing would change for them."
+              ],
+              "at": [
+                "home to thousands"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "What can turn corals white and weak?",
+              "a": "Warmer seas",
+              "o": [
+                "Strong waves",
+                "Colorful fish",
+                "Cold rain"
+              ],
+              "at": [
+                "warmer seas"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Why are the Tubbataha Reefs protected by law?",
+              "a": "They are very rich in sea life.",
+              "o": [
+                "They have no fish.",
+                "They are close to Manila.",
+                "They are made of rocks."
+              ],
+              "at": [
+                "so rich in life"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "Which conclusion does the passage support?",
+              "a": "Reefs are important and must be protected.",
+              "o": [
+                "Reefs grow back in a few days.",
+                "Dynamite fishing helps reefs grow.",
+                "Corals are a kind of rock."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rooster",
+          "title": "Kapitan the Rooster",
+          "paras": [
+            [
+              "Lolo Ben was proud of his rooster, Kapitan.",
+              "“He is the best alarm clock in the barangay,” Lolo liked to say.",
+              "Every morning at exactly five o’clock, Kapitan crowed so loudly that the windows shook."
+            ],
+            [
+              "One weekend, our family visited Lolo’s farm and stayed the night.",
+              "At two o’clock in the morning, Kapitan began to crow.",
+              "He crowed again at three, and again at four.",
+              "At breakfast, my father yawned and said, “Lolo, I think your alarm clock needs new batteries.”",
+              "Lolo just laughed and gave Kapitan an extra handful of corn."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "What is the author’s main purpose?",
+              "a": "To entertain readers with a funny family story",
+              "o": [
+                "To inform readers about how roosters crow",
+                "To persuade readers to buy alarm clocks",
+                "To teach readers how to raise chickens"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "What did the father mean when he said the alarm clock needs new batteries?",
+              "a": "The rooster was crowing at the wrong times.",
+              "o": [
+                "Lolo’s clock was broken.",
+                "He wanted to buy batteries.",
+                "The rooster was sick."
+              ],
+              "at": [
+                "new batteries"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did the father yawn at breakfast?",
+              "a": "The rooster had woken him many times in the night.",
+              "o": [
+                "He was bored by Lolo’s stories.",
+                "He was hungry.",
+                "He had worked on the farm all night."
+              ],
+              "at": [
+                "two o’clock"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "The author says Kapitan crowed “so loudly that the windows shook.” Why?",
+              "a": "To show how very loud Kapitan was",
+              "o": [
+                "To show that the house was old",
+                "To show that there was an earthquake",
+                "To show that the windows were open"
+              ],
+              "at": [
+                "windows shook"
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How does Lolo feel about Kapitan, even after that night?",
+              "a": "He is still fond of him.",
+              "o": [
+                "He is angry at him.",
+                "He wants to sell him.",
+                "He is afraid of him."
+              ],
+              "at": [
+                "extra handful of corn"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "terminal",
+          "title": "The Bus to Iloilo",
+          "paras": [
+            [
+              "Mika held her ticket so tightly that it began to crumple.",
+              "Around her, the bus terminal was crowded with people carrying boxes tied with string and bags of pasalubong.",
+              "A voice on the speaker announced the bus to Iloilo."
+            ],
+            [
+              "Her mother knelt and fixed Mika’s collar for the third time.",
+              "“Ate Joy will sit beside you the whole way, and Lola will be waiting at the station,” she said softly. “Call me as soon as you arrive.”",
+              "Mika nodded, but she did not let go of her mother’s hand until the conductor called their names."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Where is Mika most likely going?",
+              "a": "To visit her Lola in Iloilo",
+              "o": [
+                "To school in the city",
+                "To the beach with her mother",
+                "To a market to buy pasalubong"
+              ],
+              "at": [
+                "Lola will be waiting",
+                "bus to Iloilo"
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How does Mika most likely feel?",
+              "a": "Nervous about leaving her mother",
+              "o": [
+                "Bored and sleepy",
+                "Angry at her cousin",
+                "Excited to go shopping"
+              ],
+              "at": [
+                "so tightly",
+                "did not let go"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why does Mika’s mother fix Mika’s collar three times?",
+              "a": "She is worried and wants to take care of Mika.",
+              "o": [
+                "The collar is broken.",
+                "The conductor told her to.",
+                "She is in a hurry to leave."
+              ],
+              "at": [
+                "third time"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Who will travel with Mika?",
+              "a": "Ate Joy",
+              "o": [
+                "Her mother",
+                "Lola",
+                "The conductor"
+              ],
+              "at": [
+                "Ate Joy"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this story, pasalubong are…",
+              "a": "gifts brought home from a trip",
+              "o": [
+                "bus tickets",
+                "boxes of string",
+                "announcements"
+              ],
+              "at": [
+                "pasalubong"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "What is the author’s main purpose?",
+              "a": "To entertain with a story about a girl’s trip",
+              "o": [
+                "To inform readers about bus schedules",
+                "To persuade readers to visit Iloilo",
+                "To teach readers how to buy a ticket"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "letter",
+          "title": "A Letter to Kapitan Reyes",
+          "paras": [
+            [
+              "Dear Kapitan Reyes,"
+            ],
+            [
+              "We are the Grade 6 pupils of Mabini Elementary School.",
+              "Every morning, more than three hundred children cross the highway in front of our school.",
+              "There is no pedestrian lane and no traffic sign, and the vehicles drive very fast.",
+              "Last month, a Grade 2 pupil was almost hit by a motorcycle."
+            ],
+            [
+              "We respectfully ask the barangay to paint a pedestrian lane and to assign a tanod to help us cross in the morning and afternoon.",
+              "A few cans of paint and an hour of a tanod’s time each day could save a life."
+            ],
+            [
+              "Respectfully yours,",
+              "The Grade 6 pupils of Mabini Elementary School"
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "What is the purpose of this letter?",
+              "a": "To persuade the barangay captain to make the crossing safer",
+              "o": [
+                "To entertain the captain with a funny story",
+                "To inform the captain about the pupils’ grades",
+                "To thank the captain for a new road"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "What do the pupils ask for?",
+              "a": "A pedestrian lane and a tanod to help them cross",
+              "o": [
+                "A new school building",
+                "A faster road",
+                "More motorcycles"
+              ],
+              "at": [
+                "respectfully ask"
+              ]
+            },
+            {
+              "t": "support",
+              "q": "Which detail shows that the problem is serious?",
+              "a": "A Grade 2 pupil was almost hit by a motorcycle.",
+              "o": [
+                "We are the Grade 6 pupils of Mabini Elementary School.",
+                "Respectfully yours,",
+                "Dear Kapitan Reyes,"
+              ],
+              "at": [
+                "almost hit"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why do the pupils say a few cans of paint and an hour of a tanod’s time could save a life?",
+              "a": "To show that their request is easy and cheap to grant",
+              "o": [
+                "To ask for free paint for their art class",
+                "To show that they like painting",
+                "To complain about the price of paint"
+              ],
+              "at": [
+                "few cans of paint"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this letter, assign means…",
+              "a": "give a job to",
+              "o": [
+                "take away",
+                "pay for",
+                "paint"
+              ],
+              "at": [
+                "assign"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "What can you conclude about the Grade 6 pupils?",
+              "a": "They care about the safety of younger children.",
+              "o": [
+                "They want the road closed forever.",
+                "They do not like the tanod.",
+                "They are not allowed to cross the road."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vigan",
+          "title": "A Walk in Vigan",
+          "paras": [
+            [
+              "Walking down Calle Crisologo in Vigan feels like stepping back in time.",
+              "The street is paved with stones, and on both sides stand old houses with wide wooden windows and thick walls of brick.",
+              "Many of these houses were built more than two hundred years ago, during the Spanish period."
+            ],
+            [
+              "Instead of cars, horse-drawn carriages called kalesa carry visitors up and down the street.",
+              "In nearby workshops, potters shape clay jars called burnay by hand, the same way it has been done for generations.",
+              "Because the city has kept so much of its past, Vigan has been named a World Heritage City."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "What is the author’s main purpose?",
+              "a": "To inform readers about the old city of Vigan",
+              "o": [
+                "To persuade readers never to ride a kalesa",
+                "To entertain readers with a story about a potter",
+                "To explain how to make bricks"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "What are burnay?",
+              "a": "Clay jars shaped by hand",
+              "o": [
+                "Horse-drawn carriages",
+                "Old wooden windows",
+                "Stone streets"
+              ],
+              "at": [
+                "burnay"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "What does “stepping back in time” mean in this passage?",
+              "a": "The street looks much as it did long ago.",
+              "o": [
+                "Visitors walk backward.",
+                "The clocks in Vigan are slow.",
+                "The street is very dark."
+              ],
+              "at": [
+                "stepping back in time"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Why was Vigan named a World Heritage City?",
+              "a": "It has kept so much of its past.",
+              "o": [
+                "It has the most cars.",
+                "It has many new buildings.",
+                "It is the largest city in the country."
+              ],
+              "at": [
+                "Because the city"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "Which statement does the passage support?",
+              "a": "The people of Vigan value their history.",
+              "o": [
+                "Vigan has no visitors.",
+                "The old houses will soon be torn down.",
+                "Pottery is no longer made in Vigan."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this passage, a kalesa is…",
+              "a": "a carriage pulled by a horse",
+              "o": [
+                "a clay jar",
+                "a stone street",
+                "a wooden window"
+              ],
+              "at": [
+                "kalesa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tomatoes",
+          "title": "The Tomato Mystery",
+          "paras": [
+            [
+              "Every morning, Biboy counted the tomatoes in his small garden.",
+              "On Monday there were twelve ripe ones; on Tuesday there were only eight.",
+              "The stems were not broken, and there were no footprints in the soft soil near the fence."
+            ],
+            [
+              "On Wednesday, Biboy woke up early and hid behind the water drum.",
+              "Just as the sun came up, he heard a flapping sound above the plants.",
+              "Then he saw small holes pecked in the tomatoes, and a few gray feathers on the ground."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "conclude",
+              "q": "What was most likely taking the tomatoes?",
+              "a": "Birds",
+              "o": [
+                "A neighbor",
+                "Biboy’s little sister",
+                "A goat"
+              ],
+              "at": [
+                "flapping",
+                "feathers"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why does the author say there were no footprints near the fence?",
+              "a": "To show that the thief probably did not walk in",
+              "o": [
+                "To show that the soil was dry",
+                "To show that Biboy forgot to water",
+                "To show that the fence was new"
+              ],
+              "at": [
+                "no footprints"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "How many ripe tomatoes were missing by Tuesday?",
+              "a": "Four",
+              "o": [
+                "Eight",
+                "Twelve",
+                "Two"
+              ],
+              "at": [
+                "twelve ripe"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did Biboy hide behind the water drum?",
+              "a": "To find out what was taking the tomatoes",
+              "o": [
+                "To play a game with his sister",
+                "To stay out of the rain",
+                "To get water for his plants"
+              ],
+              "at": [
+                "hid behind"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "What kind of person is Biboy?",
+              "a": "Careful and curious",
+              "o": [
+                "Lazy and careless",
+                "Angry and rude",
+                "Shy and fearful"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "What is the author’s main purpose?",
+              "a": "To entertain readers with a small mystery",
+              "o": [
+                "To persuade readers to grow tomatoes",
+                "To inform readers about kinds of birds",
+                "To explain how to build a fence"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "newkid",
+          "title": "Puto Maya",
+          "paras": [
+            [
+              "On his first day at his new school in Quezon City, Dodong stood at the door of the classroom and did not move.",
+              "His classmates were talking fast in Filipino and laughing at jokes he did not understand.",
+              "At home in Bohol, he had spoken Bisaya all his life."
+            ],
+            [
+              "At recess, he sat alone and opened his lunch box.",
+              "A girl named Rhea sat beside him and pointed at his food.",
+              "“Is that puto maya?” she asked. “My Lola makes that! She is from Cebu.”",
+              "For the first time that day, Dodong smiled."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "feel",
+              "q": "How did Dodong feel at the start of his first day?",
+              "a": "Shy and out of place",
+              "o": [
+                "Proud and excited",
+                "Angry and loud",
+                "Sleepy and bored"
+              ],
+              "at": [
+                "did not move"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did Dodong not understand his classmates’ jokes?",
+              "a": "He was used to speaking Bisaya, not Filipino.",
+              "o": [
+                "He could not hear well.",
+                "The jokes were in English.",
+                "He was not listening."
+              ],
+              "at": [
+                "spoken Bisaya"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did Dodong smile at the end?",
+              "a": "He found someone he could share something with.",
+              "o": [
+                "He finished his lunch.",
+                "Recess was over.",
+                "The teacher praised him."
+              ],
+              "at": [
+                "smiled"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "What will most likely happen next?",
+              "a": "Dodong and Rhea will become friends.",
+              "o": [
+                "Dodong will go back to Bohol that day.",
+                "Rhea will take Dodong’s lunch.",
+                "Dodong will stop eating puto maya."
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Where is Rhea’s Lola from?",
+              "a": "Cebu",
+              "o": [
+                "Bohol",
+                "Quezon City",
+                "Iloilo"
+              ],
+              "at": [
+                "from Cebu"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "What is the author’s main purpose?",
+              "a": "To entertain with a story about making a new friend",
+              "o": [
+                "To inform readers about the food of Cebu",
+                "To persuade readers to learn Bisaya",
+                "To explain how to pack a lunch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reading",
+          "title": "Twenty Minutes a Day",
+          "paras": [
+            [
+              "What if you could visit a coral reef, solve a mystery, and meet a hero from history, all before dinner?",
+              "A good book lets you do all of that."
+            ],
+            [
+              "Reading for just twenty minutes a day can make a big difference.",
+              "Children who read every day learn many new words, and they understand their lessons better.",
+              "Reading also builds patience, because a story asks you to follow it to the end."
+            ],
+            [
+              "You do not need to buy books to start.",
+              "Visit the school library, borrow from a friend, or ask your barangay if it has a reading corner.",
+              "Pick a book tonight, and turn the first page."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "What is the author’s main purpose?",
+              "a": "To persuade readers to read every day",
+              "o": [
+                "To inform readers about the history of books",
+                "To entertain readers with a mystery story",
+                "To describe a coral reef"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why does the passage begin with a question?",
+              "a": "To catch the reader’s interest",
+              "o": [
+                "Because the author does not know the answer",
+                "To test the reader’s math",
+                "To end the passage quickly"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "How long does the author suggest reading each day?",
+              "a": "About twenty minutes",
+              "o": [
+                "Two hours",
+                "Five minutes",
+                "All day"
+              ],
+              "at": [
+                "twenty minutes"
+              ]
+            },
+            {
+              "t": "support",
+              "q": "Which reason does the author give for reading daily?",
+              "a": "Readers learn many new words.",
+              "o": [
+                "Books are expensive.",
+                "Libraries close early.",
+                "Stories are always short."
+              ],
+              "at": [
+                "new words"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this passage, patience means…",
+              "a": "the ability to keep going calmly without giving up",
+              "o": [
+                "the ability to run fast",
+                "a kind of book",
+                "a feeling of anger"
+              ],
+              "at": [
+                "patience"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "Which of these would the author most likely agree with?",
+              "a": "Every child can find a way to read, even without money.",
+              "o": [
+                "Only rich children can read.",
+                "Reading is a waste of time.",
+                "Books should be read only at school."
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g6-fil-hinuha": {
+      "lang": "fil",
+      "titles": true,
+      "teach": {
+        "title": "Hinuha, layunin at konklusyon",
+        "intro": "Mahusay na mambabasa ang nakauunawa nang higit sa nakasulat. Ginagamit niya ang mga palatandaan sa teksto at ang alam na niya.",
+        "points": [
+          [
+            "Hinuha",
+            "Matalinong hula mula sa mga palatandaan. Palatandaan sa teksto + alam ko na = hinuha."
+          ],
+          [
+            "Konklusyon",
+            "Pasyang itinuturo ng lahat ng detalye. Suriin ang bawat palatandaan: tugma ba?"
+          ],
+          [
+            "Layunin ng may-akda",
+            "Kung bakit isinulat: magbigay ng impormasyon, manghikayat (para sumang-ayon o kumilos ka), o manlibang (magkuwento, magpatawa)."
+          ]
+        ]
+      },
+      "passages": [
+        {
+          "id": "pagbabalik",
+          "title": "Ang Pagbabalik",
+          "paras": [
+            [
+              "Maagang nagising si Lito kahit Sabado.",
+              "Nilinis niya ang kanyang silid, nagsuot ng pinakamagandang damit, at paulit-ulit na sumilip sa bintana.",
+              "Sa mesa, may nakahandang pansit at isang malaking karatulang may nakasulat na “Maligayang Pagbabalik, Tatay!”"
+            ],
+            [
+              "Bandang tanghali, huminto ang isang taxi sa tapat ng kanilang bahay.",
+              "Bumaba ang isang lalaking bitbit ang isang malaking kahon na may tatak ng eroplanong galing sa Dubai.",
+              "Tumakbo si Lito palabas at yumakap nang mahigpit, at hindi siya bumitiw nang matagal."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Bakit maagang nagising at naghanda si Lito?",
+              "a": "Darating ang kanyang tatay mula sa ibang bansa.",
+              "o": [
+                "May pasok siya sa paaralan.",
+                "Kaarawan niya.",
+                "May bisita ang kanyang nanay mula sa probinsiya."
+              ],
+              "at": [
+                "Maligayang Pagbabalik"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Saan malamang nagtrabaho ang tatay ni Lito?",
+              "a": "Sa Dubai",
+              "o": [
+                "Sa bukid",
+                "Sa kanilang barangay",
+                "Sa paaralan ni Lito"
+              ],
+              "at": [
+                "Dubai"
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang nararamdaman ni Lito habang naghihintay?",
+              "a": "Sabik at masaya",
+              "o": [
+                "Takot at nalilito",
+                "Galit at nagtatampo",
+                "Inaantok at walang gana"
+              ],
+              "at": [
+                "paulit-ulit na sumilip"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng “hindi siya bumitiw nang matagal”?",
+              "a": "Matagal na hindi nakita ni Lito ang tatay at labis niya itong na-miss.",
+              "o": [
+                "Nasaktan si Lito.",
+                "Ayaw ni Lito sa kahon.",
+                "Natatakot si Lito sa taxi."
+              ],
+              "at": [
+                "hindi siya bumitiw"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng bitbit?",
+              "a": "dala-dala sa kamay",
+              "o": [
+                "binili",
+                "itinapon",
+                "binuksan"
+              ],
+              "at": [
+                "bitbit"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Manlibang sa pamamagitan ng kuwento ng pagbabalik ng isang ama",
+              "o": [
+                "Magbigay ng impormasyon tungkol sa Dubai",
+                "Manghikayat na sumakay ng taxi",
+                "Magturo kung paano gumawa ng karatula"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gulayan",
+          "title": "Magtanim Tayo!",
+          "paras": [
+            [
+              "Mahal na ang gulay sa palengke, at hindi natin alam kung anong kemikal ang ginamit dito.",
+              "Bakit hindi tayo magtanim ng sarili nating gulay sa bakuran?"
+            ],
+            [
+              "Hindi kailangan ng malawak na lupa.",
+              "Maaaring magtanim ng pechay, kamatis at sili sa mga lumang lata, timba o bote.",
+              "Sa loob lamang ng ilang linggo, may maaani ka nang sariwang pechay."
+            ],
+            [
+              "Makatitipid ang pamilya, magiging mas malusog ang ating kinakain, at magiging luntian pa ang ating paligid.",
+              "Kaya simulan na natin ngayon: kumuha ng isang lata, lagyan ng lupa, at magtanim!"
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Manghikayat na magtanim ng gulay sa bakuran",
+              "o": [
+                "Manlibang sa isang nakatutuwang kuwento",
+                "Magbigay ng kasaysayan ng palengke",
+                "Ilarawan ang buhay ng isang magsasaka"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Saan maaaring magtanim kung walang malawak na lupa?",
+              "a": "Sa mga lumang lata, timba o bote",
+              "o": [
+                "Sa bubong ng bahay",
+                "Sa loob ng ref",
+                "Sa gitna ng kalsada"
+              ],
+              "at": [
+                "lumang lata"
+              ]
+            },
+            {
+              "t": "support",
+              "q": "Aling dahilan ang ibinigay ng may-akda?",
+              "a": "Makatitipid ang pamilya.",
+              "o": [
+                "Masarap mamili sa palengke.",
+                "Mahirap magtanim ng pechay.",
+                "Kailangan ng malawak na lupa."
+              ],
+              "at": [
+                "Makatitipid"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit nagsimula ang may-akda sa isang tanong?",
+              "a": "Para pag-isipin at kumbinsihin ang mambabasa",
+              "o": [
+                "Dahil hindi niya alam ang sagot",
+                "Para tapusin agad ang teksto",
+                "Para magbigay ng pagsusulit"
+              ],
+              "at": [
+                "Bakit hindi tayo"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "Alin ang malamang na sasang-ayunan ng may-akda?",
+              "a": "Kayang magtanim ng gulay kahit maliit ang bakuran.",
+              "o": [
+                "Dapat bumili na lamang ng gulay sa palengke.",
+                "Hindi masustansiya ang pechay.",
+                "Mahirap at magastos ang pagtatanim."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng luntian?",
+              "a": "berde dahil maraming halaman",
+              "o": [
+                "marumi",
+                "maingay",
+                "tuyo"
+              ],
+              "at": [
+                "luntian"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "taal",
+          "title": "Ang Bulkang Taal",
+          "paras": [
+            [
+              "Nasa gitna ng isang malaking lawa sa Batangas ang Bulkang Taal.",
+              "Isa ito sa pinakamaliit na bulkan sa mundo, ngunit isa rin sa pinakaaktibo sa ating bansa.",
+              "Napapaligiran ito ng Lawa ng Taal, kaya isa rin itong pulo."
+            ],
+            [
+              "Maraming beses nang pumutok ang Taal.",
+              "Noong 2020, nagbuga ito ng makapal na abo na umabot hanggang sa Kamaynilaan.",
+              "Libu-libong pamilya ang inilikas, at araw-araw na itong binabantayan ng PHIVOLCS."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Magbigay ng impormasyon tungkol sa Bulkang Taal",
+              "o": [
+                "Manghikayat na tumira malapit sa bulkan",
+                "Manlibang sa isang kuwentong-bayan",
+                "Magturo kung paano lumangoy sa lawa"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Saan matatagpuan ang Bulkang Taal?",
+              "a": "Sa gitna ng isang lawa sa Batangas",
+              "o": [
+                "Sa tuktok ng Bundok Apo",
+                "Sa gitna ng Kamaynilaan",
+                "Sa baybayin ng Albay"
+              ],
+              "at": [
+                "gitna ng isang malaking lawa"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit binabantayan ng PHIVOLCS ang bulkan araw-araw?",
+              "a": "Para makapagbabala agad kung muli itong puputok",
+              "o": [
+                "Para bilangin ang mga turista",
+                "Para linisin ang lawa",
+                "Para magtanim sa paligid nito"
+              ],
+              "at": [
+                "binabantayan"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Ano ang naging bunga ng pagputok noong 2020?",
+              "a": "Libu-libong pamilya ang inilikas.",
+              "o": [
+                "Lumaki ang bulkan.",
+                "Natuyo ang buong lawa.",
+                "Walang naapektuhan."
+              ],
+              "at": [
+                "inilikas"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "Anong konklusyon ang sinusuportahan ng teksto?",
+              "a": "Kahit maliit, mapanganib ang Bulkang Taal.",
+              "o": [
+                "Hindi na puputok muli ang Taal.",
+                "Pinakamalaking bulkan sa mundo ang Taal.",
+                "Walang nakatira malapit sa Taal."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng nagbuga?",
+              "a": "naglabas nang malakas",
+              "o": [
+                "kumain",
+                "natulog",
+                "lumamig"
+              ],
+              "at": [
+                "nagbuga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "payong",
+          "title": "Ang Lumang Payong",
+          "paras": [
+            [
+              "Kupas na ang kulay ng payong ni Lola Caring, at may tagpi na ang isang bahagi nito.",
+              "Ilang beses na siyang binilhan ng bago ng kanyang mga apo, ngunit nakatago pa rin sa aparador ang mga iyon.",
+              "Tuwing umuulan, ang lumang payong pa rin ang dala niya papunta sa simbahan."
+            ],
+            [
+              "Isang hapon, tinanong siya ni Ella kung bakit.",
+              "Ngumiti si Lola at marahang hinaplos ang hawakan ng payong.",
+              "“Ito ang huling regalo sa akin ng iyong Lolo,” mahina niyang sabi."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Bakit hindi ginagamit ni Lola ang mga bagong payong?",
+              "a": "Mahalaga sa kanya ang lumang payong dahil regalo ito ni Lolo.",
+              "o": [
+                "Hindi niya gusto ang kulay ng mga bago.",
+                "Sira ang mga bagong payong.",
+                "Hindi umuulan sa kanilang bayan."
+              ],
+              "at": [
+                "huling regalo"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang mahihinuha tungkol kay Lolo?",
+              "a": "Pumanaw na siya.",
+              "o": [
+                "Nasa simbahan siya.",
+                "Bumili siya ng bagong payong.",
+                "Siya ang gumawa ng payong."
+              ],
+              "at": [
+                "huling regalo"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng kupas?",
+              "a": "luma at hindi na matingkad ang kulay",
+              "o": [
+                "bago at makintab",
+                "basa at marumi",
+                "malaki at mabigat"
+              ],
+              "at": [
+                "Kupas"
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang nararamdaman ni Lola habang hinahaplos ang payong?",
+              "a": "Pangungulila at pagmamahal",
+              "o": [
+                "Galit at inis",
+                "Takot at pag-aalala",
+                "Pagkainip at pagod"
+              ],
+              "at": [
+                "hinaplos"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Saan dinadala ni Lola ang payong kapag umuulan?",
+              "a": "Sa simbahan",
+              "o": [
+                "Sa palengke",
+                "Sa paaralan",
+                "Sa bukid"
+              ],
+              "at": [
+                "simbahan"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Manlibang at magpadama ng damdamin sa isang kuwento",
+              "o": [
+                "Manghikayat na bumili ng bagong payong",
+                "Magbigay ng impormasyon tungkol sa ulan",
+                "Magturo kung paano magtagpi ng payong"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bibingka",
+          "title": "Nasaan ang Bibingka?",
+          "paras": [
+            [
+              "Naghanda si Nanay ng isang bilaong bibingka para sa bisita at iniwan ito sa mesa.",
+              "Pagbalik niya mula sa tindahan, kulang na ng dalawang piraso ang bibingka.",
+              "Nasa paaralan pa ang magkapatid na sina Biboy at Ana, at mahimbing namang natutulog si Tatay."
+            ],
+            [
+              "Sa sahig, may maliliit na mumo ng bibingka na papunta sa ilalim ng sofa.",
+              "Nang silipin ni Nanay, nakita niya si Muning na dinidilaan ang kanyang paa.",
+              "May piraso pa ng dahon ng saging na nakadikit sa kanyang balbas."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "conclude",
+              "q": "Sino ang malamang na kumain ng bibingka?",
+              "a": "Si Muning na pusa",
+              "o": [
+                "Si Biboy",
+                "Si Tatay",
+                "Ang bisita"
+              ],
+              "at": [
+                "Muning"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit binanggit ng may-akda na nasa paaralan ang magkapatid?",
+              "a": "Para ipakitang hindi sila ang kumain",
+              "o": [
+                "Para ipakitang masipag sila",
+                "Para sabihing gutom sila",
+                "Para ipakitang malapit ang paaralan"
+              ],
+              "at": [
+                "Nasa paaralan"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng dahon ng saging sa balbas ni Muning?",
+              "a": "Galing siya sa bibingkang nakalagay sa dahon ng saging.",
+              "o": [
+                "Kumain siya ng saging.",
+                "Naglaro siya sa hardin.",
+                "Natulog siya sa ilalim ng puno."
+              ],
+              "at": [
+                "dahon ng saging"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Ilang piraso ng bibingka ang nawala?",
+              "a": "Dalawa",
+              "o": [
+                "Isa",
+                "Tatlo",
+                "Lahat"
+              ],
+              "at": [
+                "dalawang piraso"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang bilao?",
+              "a": "Malapad at bilog na lalagyang yari sa kawayan",
+              "o": [
+                "Isang uri ng kakanin",
+                "Isang mesa",
+                "Isang kahon"
+              ],
+              "at": [
+                "bilaong"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Manlibang sa pamamagitan ng isang maikling misteryo",
+              "o": [
+                "Magturo kung paano magluto ng bibingka",
+                "Manghikayat na mag-alaga ng pusa",
+                "Magbigay ng impormasyon tungkol sa mga pusa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ella",
+          "title": "Ang Unang Araw ni Ella",
+          "paras": [
+            [
+              "Unang araw ni Ella sa bagong paaralan sa Davao.",
+              "Lumipat ang kanilang pamilya mula sa Maynila dahil nadestino roon ang kanyang nanay na nars.",
+              "Habang nakapila sa flag ceremony, nakayuko lamang si Ella at mahigpit na hawak ang strap ng kanyang bag."
+            ],
+            [
+              "Sa silid-aralan, pinatayo siya ng guro para magpakilala.",
+              "Mahina at nanginginig ang kanyang boses, at halos hindi siya marinig.",
+              "Pagkaupo niya, isang batang lalaki ang nag-abot sa kanya ng durian candy.",
+              "“Para sa iyo, para matamis ang unang araw mo,” sabi nito.",
+              "Bahagyang ngumiti si Ella at, sa unang pagkakataon, tumingin siya sa paligid."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "feel",
+              "q": "Ano ang nararamdaman ni Ella sa simula ng araw?",
+              "a": "Nahihiya at kinakabahan",
+              "o": [
+                "Masaya at maingay",
+                "Galit at naiinis",
+                "Inaantok at nababagot"
+              ],
+              "at": [
+                "nakayuko"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit lumipat ng paaralan si Ella?",
+              "a": "Nadestino sa Davao ang kanyang nanay.",
+              "o": [
+                "Napaalis siya sa dating paaralan.",
+                "Gusto niya ng durian.",
+                "Nagbakasyon ang pamilya."
+              ],
+              "at": [
+                "nadestino"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng pagtingin ni Ella sa paligid sa huli?",
+              "a": "Nagsisimula na siyang maging panatag sa bagong paaralan.",
+              "o": [
+                "Hinahanap niya ang kanyang nanay.",
+                "Gusto na niyang umuwi.",
+                "Naghahanap pa siya ng kendi."
+              ],
+              "at": [
+                "tumingin siya sa paligid"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong katangian ng batang lalaki ang ipinakita?",
+              "a": "Palakaibigan at maalalahanin",
+              "o": [
+                "Mayabang at magulo",
+                "Mahiyain at tahimik",
+                "Madamot at masungit"
+              ],
+              "at": [
+                "nag-abot"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng nadestino?",
+              "a": "inilipat sa ibang lugar para magtrabaho",
+              "o": [
+                "nagbakasyon",
+                "nagkasakit",
+                "umuwi sa probinsiya"
+              ],
+              "at": [
+                "nadestino"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Manlibang sa kuwento ng isang batang nakahanap ng kaibigan",
+              "o": [
+                "Magbigay ng impormasyon tungkol sa Davao",
+                "Manghikayat na kumain ng durian",
+                "Magturo kung paano magpakilala"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ilog",
+          "title": "Ibalik ang Linis ng Ilog",
+          "paras": [
+            [
+              "Noong bata pa ang aking lola, naliligo pa sila at nanghuhuli ng hipon sa ilog ng aming bayan.",
+              "Ngayon, maitim na ang tubig nito at may masangsang na amoy.",
+              "Puno ito ng plastik, lumang gulong at iba pang basura."
+            ],
+            [
+              "Tayo rin ang may gawa nito, kaya tayo rin ang makapagbabago nito.",
+              "Huwag tayong magtapon ng basura sa ilog o sa kanal na dumadaloy rito.",
+              "Sumali tayo sa paglilinis ng barangay tuwing Sabado.",
+              "Kung sama-sama tayong kikilos, muling lilinaw ang ating ilog."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Manghikayat na pangalagaan at linisin ang ilog",
+              "o": [
+                "Manlibang sa kuwento ng isang lola",
+                "Magturo kung paano manghuli ng hipon",
+                "Ilarawan ang isang magandang paliguan"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit binanggit ng may-akda ang kanyang lola?",
+              "a": "Para ipakitang malinis ang ilog noon",
+              "o": [
+                "Para ipakilala ang kanyang pamilya",
+                "Para turuan tayong manghuli ng hipon",
+                "Para ipakitang matanda na ang ilog"
+              ],
+              "at": [
+                "Noong bata pa"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng masangsang?",
+              "a": "napakabaho",
+              "o": [
+                "napakabango",
+                "malamig",
+                "matamis"
+              ],
+              "at": [
+                "masangsang"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Kailan ang paglilinis ng barangay?",
+              "a": "Tuwing Sabado",
+              "o": [
+                "Tuwing Lunes",
+                "Tuwing gabi",
+                "Tuwing pista"
+              ],
+              "at": [
+                "Sabado"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "Ano ang pinaniniwalaan ng may-akda?",
+              "a": "Lilinis muli ang ilog kung magtutulungan ang lahat.",
+              "o": [
+                "Wala nang pag-asa ang ilog.",
+                "Ang pamahalaan lamang ang dapat maglinis.",
+                "Mas mabuting lumipat na lamang ng bayan."
+              ],
+              "at": [
+                "sama-sama"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Ayon sa teksto, ano ang sanhi ng pagdumi ng ilog?",
+              "a": "Mga basurang itinatapon ng mga tao",
+              "o": [
+                "Malakas na ulan",
+                "Mga hipon at isda",
+                "Init ng araw"
+              ],
+              "at": [
+                "Puno ito ng plastik",
+                "Tayo rin ang may gawa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pahiyas",
+          "title": "Ang Pista ng Pahiyas",
+          "paras": [
+            [
+              "Tuwing ika-15 ng Mayo, nagiging makulay ang buong bayan ng Lucban sa Quezon dahil sa Pahiyas.",
+              "Ipinagdiriwang ito bilang pasasalamat kay San Isidro Labrador, ang patron ng mga magsasaka, sa masaganang ani."
+            ],
+            [
+              "Pinalalamutian ng mga tao ang kanilang mga bahay ng gulay, prutas, palay at makukulay na kiping.",
+              "Ang kiping ay manipis na palamuting gawa sa giniling na bigas, na hinuhulma sa dahon at kinukulayan.",
+              "Libu-libong turista ang dumarayo para makita ang mga bahay at tikman ang pansit habhab at longganisang Lucban.",
+              "Kaya isa ang Pahiyas sa pinakamakulay na pista sa buong bansa."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Magbigay ng impormasyon tungkol sa Pista ng Pahiyas",
+              "o": [
+                "Manghikayat na huwag pumunta sa Lucban",
+                "Manlibang sa kuwento ng isang magsasaka",
+                "Magturo kung paano magtanim ng palay"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Kailan ipinagdiriwang ang Pahiyas?",
+              "a": "Tuwing ika-15 ng Mayo",
+              "o": [
+                "Tuwing Pasko",
+                "Tuwing ika-1 ng Enero",
+                "Tuwing ika-12 ng Hunyo"
+              ],
+              "at": [
+                "ika-15 ng Mayo"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Saan gawa ang kiping?",
+              "a": "Sa giniling na bigas",
+              "o": [
+                "Sa papel",
+                "Sa plastik",
+                "Sa tela"
+              ],
+              "at": [
+                "giniling na bigas"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit kaya gulay, prutas at palay ang ipinampapalamuti sa mga bahay?",
+              "a": "Para ipakita ang pasasalamat sa masaganang ani",
+              "o": [
+                "Para ibenta sa mga turista",
+                "Dahil wala silang ibang dekorasyon",
+                "Para pakainin ang mga hayop"
+              ],
+              "at": [
+                "pasasalamat"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng dumarayo?",
+              "a": "nanggagaling sa malayo para pumunta",
+              "o": [
+                "umaalis",
+                "natutulog",
+                "nagluluto"
+              ],
+              "at": [
+                "dumarayo"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "Anong konklusyon ang sinusuportahan ng teksto?",
+              "a": "Mahalaga ang pagsasaka sa buhay at kultura ng Lucban.",
+              "o": [
+                "Walang magsasaka sa Lucban.",
+                "Hindi mahalaga ang ani sa Lucban.",
+                "Tuwing Pasko lamang may turista sa Lucban."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bantay",
+          "title": "Ang Matapang na si Bantay",
+          "paras": [
+            [
+              "Si Bantay ang pinakamalaking aso sa aming kalye.",
+              "Malakas ang kanyang tahol, at takot sa kanya ang lahat ng nagdaraang tindero.",
+              "Ngunit may isang nilalang na kinatatakutan si Bantay: ang maliit na kuting ng kapitbahay na si Mingming."
+            ],
+            [
+              "Tuwing dumaraan si Mingming sa bakod, biglang tumatahimik si Bantay at nagtatago sa likod ni Tatay.",
+              "Isang umaga, umupo pa si Mingming mismo sa kainan ni Bantay.",
+              "Naghintay si Bantay sa malayo, nakababa ang tainga at buntot, hanggang matapos kumain ang kuting.",
+              "Natawa na lamang kami sa aming “matapang” na bantay."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Manlibang sa isang nakatutuwang kuwento",
+              "o": [
+                "Magbigay ng impormasyon tungkol sa pag-aalaga ng aso",
+                "Manghikayat na mag-alaga ng pusa",
+                "Magturo kung paano magtayo ng bakod"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit nasa panipi ang salitang “matapang” sa huling pangungusap?",
+              "a": "Dahil hindi pala talaga matapang si Bantay",
+              "o": [
+                "Dahil pangalan ito ng aso",
+                "Dahil ito ang salita ng kuting",
+                "Dahil siya ang pinakamatapang sa lahat"
+              ],
+              "at": [
+                "“matapang”"
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang nararamdaman ni Bantay kapag nakikita si Mingming?",
+              "a": "Takot",
+              "o": [
+                "Galit",
+                "Gutom",
+                "Saya"
+              ],
+              "at": [
+                "nagtatago"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng nakababang tainga at buntot ni Bantay?",
+              "a": "Natatakot o nahihiya siya.",
+              "o": [
+                "Masayang-masaya siya.",
+                "Gutom na gutom siya.",
+                "Handa siyang makipag-away."
+              ],
+              "at": [
+                "nakababa ang tainga"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Sino si Mingming?",
+              "a": "Ang maliit na kuting ng kapitbahay",
+              "o": [
+                "Ang aso ng kapitbahay",
+                "Ang bunsong kapatid",
+                "Isang tindero"
+              ],
+              "at": [
+                "kuting ng kapitbahay"
+              ]
+            },
+            {
+              "t": "conclude",
+              "q": "Ano ang nakatutuwa sa kuwento?",
+              "a": "Takot ang malaking aso sa maliit na kuting.",
+              "o": [
+                "Takot ang kuting sa mga tindero.",
+                "Walang aso sa kalye.",
+                "Mabait ang lahat ng tindero."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mang-isko",
+          "title": "Si Mang Isko at ang Signal No. 2",
+          "paras": [
+            [
+              "Bago pa sumikat ang araw, gising na si Mang Isko, gaya ng nakagawian niya sa loob ng tatlumpung taon.",
+              "Ngunit sa halip na ihanda ang lambat, nakinig siya nang mabuti sa radyo.",
+              "Itinaas na ng PAGASA ang Signal No. 2 sa kanilang lalawigan."
+            ],
+            [
+              "Tiningnan niya ang maiitim na ulap at ang malalaking alon sa dalampasigan.",
+              "Hinila niya ang kanyang bangka nang mas malayo sa tubig at itinali ito sa puno ng niyog.",
+              "Pagkatapos, kinatok niya ang mga kapitbahay na mangingisda para ipaalam ang balita."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "conclude",
+              "q": "Bakit hindi nangisda si Mang Isko nang araw na iyon?",
+              "a": "May paparating na bagyo.",
+              "o": [
+                "Wala siyang lambat.",
+                "Sira ang kanyang bangka.",
+                "Pista sa kanilang bayan."
+              ],
+              "at": [
+                "Signal No. 2"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit itinali ni Mang Isko ang bangka sa puno ng niyog?",
+              "a": "Para hindi ito matangay ng alon at hangin",
+              "o": [
+                "Para ibenta ito",
+                "Para pinturahan ito",
+                "Para gawin itong silungan"
+              ],
+              "at": [
+                "itinali"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong katangian ni Mang Isko ang ipinakita?",
+              "a": "Maingat at nagmamalasakit sa kapwa",
+              "o": [
+                "Pabaya at padalos-dalos",
+                "Tamad at walang pakialam",
+                "Mayabang at matigas ang ulo"
+              ],
+              "at": [
+                "kinatok niya"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng “gaya ng nakagawian niya sa loob ng tatlumpung taon”?",
+              "a": "Matagal na siyang mangingisda.",
+              "o": [
+                "Tatlumpung taong gulang siya.",
+                "Bago pa lamang siyang mangingisda.",
+                "Tatlumpu ang kanyang bangka."
+              ],
+              "at": [
+                "tatlumpung taon"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng nakagawian?",
+              "a": "palagiang ginagawa",
+              "o": [
+                "bihirang ginagawa",
+                "bagong natutuhan",
+                "kinatatakutan"
+              ],
+              "at": [
+                "nakagawian"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng may-akda?",
+              "a": "Manlibang sa kuwento ng isang maingat na mangingisda",
+              "o": [
+                "Manghikayat na bumili ng radyo",
+                "Magbigay ng impormasyon tungkol sa paggawa ng bangka",
+                "Magturo kung paano manghuli ng isda"
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

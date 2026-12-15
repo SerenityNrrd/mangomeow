@@ -1,0 +1,1910 @@
+{
+  "id": "grade5-read-week1",
+  "title": "Grade 5 reading, week 1",
+  "grade": "5",
+  "week": 1,
+  "skills": [
+    "g5-text-structure",
+    "g5-fil-kuwentong-bayan"
+  ],
+  "lessons": {
+    "g5-text-structure": {
+      "lang": "en",
+      "titles": true,
+      "teach": {
+        "title": "Text types and structures",
+        "intro": "Writers choose a kind of text, then organize it in a way that fits what they want to say. Knowing the pattern helps you find the important ideas.",
+        "points": [
+          [
+            "Narrative",
+            "Tells a story: characters, a setting, and events, usually in time order."
+          ],
+          [
+            "Informational",
+            "Gives facts about a topic. It is organized by one of the structures below."
+          ],
+          [
+            "Sequence",
+            "Steps or events in order. Signal words: first, next, then, after that, finally."
+          ],
+          [
+            "Cause and effect",
+            "Why something happens and what happens because of it. Signal words: because, so, as a result, that is why."
+          ],
+          [
+            "Compare and contrast",
+            "How things are alike and different. Signal words: both, also, but, however, while, on the other hand."
+          ],
+          [
+            "Problem and solution",
+            "A problem, then what was done to fix it."
+          ],
+          [
+            "Description",
+            "Tells what something is like: how it looks, its size, its parts."
+          ]
+        ]
+      },
+      "passages": [
+        {
+          "id": "parol",
+          "title": "How to Make a Simple Parol",
+          "paras": [
+            [
+              "A parol is a star-shaped lantern that Filipinos hang at Christmas.",
+              "You can make a simple one with bamboo sticks, paper and glue."
+            ],
+            [
+              "First, cut five bamboo sticks of the same length.",
+              "Next, tie them together at the ends to form a star.",
+              "Then, cover the star with colored paper and glue the edges.",
+              "After that, add two long paper tails at the bottom.",
+              "Finally, hang your parol near a window where everyone can see it."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "structure",
+              "q": "How is the second paragraph organized?",
+              "a": "Sequence",
+              "o": [
+                "Cause and effect",
+                "Compare and contrast",
+                "Problem and solution",
+                "Description"
+              ]
+            },
+            {
+              "t": "type",
+              "q": "What kind of text is this?",
+              "a": "Informational: it gives facts about a topic",
+              "o": [
+                "Narrative: it tells a story with characters and events",
+                "A poem: it is written in lines and stanzas",
+                "A letter: it is written to a person and signed"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What do you do right after tying the sticks together?",
+              "a": "Cover the star with colored paper.",
+              "o": [
+                "Cut five bamboo sticks.",
+                "Hang the parol near a window.",
+                "Add two paper tails."
+              ],
+              "at": [
+                "Then, cover"
+              ]
+            },
+            {
+              "t": "structure",
+              "q": "Which words help you see the order of the steps?",
+              "a": "First, next, then, after that, finally",
+              "o": [
+                "Because, so, as a result",
+                "Both, but, however",
+                "For example, such as"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "What is a parol?",
+              "a": "A star-shaped Christmas lantern",
+              "o": [
+                "A kind of kite",
+                "A bamboo house",
+                "A Christmas song"
+              ],
+              "at": [
+                "star-shaped"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flood",
+          "title": "Why Our Street Floods",
+          "paras": [
+            [
+              "Every rainy season, the street in front of our school floods after a heavy rain.",
+              "One cause is the trash that people throw on the ground.",
+              "When it rains, the water carries plastic wrappers and bottles into the canals."
+            ],
+            [
+              "As a result, the canals get clogged, and the rainwater has nowhere to go.",
+              "The water then rises onto the street.",
+              "Because of the flood, some pupils cannot get to school, and others get sick from walking in dirty water."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "structure",
+              "q": "How is this passage organized?",
+              "a": "Cause and effect",
+              "o": [
+                "Sequence",
+                "Compare and contrast",
+                "Description"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "What clogs the canals?",
+              "a": "Trash carried by the rainwater",
+              "o": [
+                "Too many trees",
+                "Big rocks from the mountain",
+                "Fish from the river"
+              ],
+              "at": [
+                "plastic wrappers"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "What is one effect of the flood?",
+              "a": "Some pupils cannot get to school.",
+              "o": [
+                "People throw trash on the ground.",
+                "It rains every day.",
+                "The canals are cleaned."
+              ],
+              "at": [
+                "Because of the flood"
+              ]
+            },
+            {
+              "t": "structure",
+              "q": "Which words signal cause and effect in this passage?",
+              "a": "As a result, because of",
+              "o": [
+                "First, next, finally",
+                "Both, unlike",
+                "For example, such as"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "What would most likely help stop the flooding?",
+              "a": "Keeping trash out of the canals",
+              "o": [
+                "Building more roads",
+                "Planting rice on the street",
+                "Closing the school"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fish",
+          "title": "Bangus and Tilapia",
+          "paras": [
+            [
+              "Bangus and tilapia are two of the most popular fish on Filipino tables.",
+              "Both are raised in fishponds, and both are cheap and easy to cook."
+            ],
+            [
+              "However, they are different in some ways.",
+              "Bangus, or milkfish, can live in salt water and in brackish water, where the sea meets a river.",
+              "Tilapia usually lives in fresh water, like lakes and rivers.",
+              "Bangus has many small bones, while tilapia has fewer bones that are easy to remove."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "structure",
+              "q": "How is this passage organized?",
+              "a": "Compare and contrast",
+              "o": [
+                "Sequence",
+                "Cause and effect",
+                "Problem and solution",
+                "Description"
+              ]
+            },
+            {
+              "t": "compare",
+              "q": "How are bangus and tilapia alike?",
+              "a": "Both are raised in fishponds.",
+              "o": [
+                "Both live only in the sea.",
+                "Both have many small bones.",
+                "Both live only in lakes."
+              ],
+              "at": [
+                "Both are raised"
+              ]
+            },
+            {
+              "t": "compare",
+              "q": "How is tilapia different from bangus?",
+              "a": "It has fewer bones.",
+              "o": [
+                "It lives in salt water.",
+                "It has many small bones.",
+                "It is never cooked."
+              ],
+              "at": [
+                "fewer bones"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this passage, brackish water is…",
+              "a": "water where the sea meets a river",
+              "o": [
+                "very hot water",
+                "water from a faucet",
+                "rainwater in a drum"
+              ],
+              "at": [
+                "brackish"
+              ]
+            },
+            {
+              "t": "structure",
+              "q": "Which words show a contrast?",
+              "a": "However, while",
+              "o": [
+                "First, finally",
+                "As a result, so",
+                "For example, such as"
+              ]
+            },
+            {
+              "t": "type",
+              "q": "What kind of text is this?",
+              "a": "Informational: it gives facts about a topic",
+              "o": [
+                "Narrative: it tells a story with characters and events",
+                "A poem: it is written in lines and stanzas",
+                "A letter: it is written to a person and signed"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "election",
+          "title": "The New Class President",
+          "paras": [
+            [
+              "On the first Monday of the school year, Ma’am Cruz’s Grade 5 class held an election.",
+              "Ana did not want to run, but her classmates chose her as a candidate."
+            ],
+            [
+              "That night, she could not sleep.",
+              "She wrote a short speech and practiced it in front of the mirror.",
+              "The next morning, her hands shook as she spoke to the class.",
+              "She promised to listen to everyone and to keep the room clean."
+            ],
+            [
+              "When the votes were counted, Ana had won.",
+              "She took a deep breath, smiled, and thanked her classmates."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "What kind of text is this?",
+              "a": "Narrative: it tells a story with characters and events",
+              "o": [
+                "Informational: it gives facts about a topic",
+                "A poem: it is written in lines and stanzas",
+                "A letter: it is written to a person and signed"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What did Ana do the night before the vote?",
+              "a": "She wrote and practiced a speech.",
+              "o": [
+                "She counted the votes.",
+                "She thanked her classmates.",
+                "She cleaned the room."
+              ],
+              "at": [
+                "wrote a short speech"
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How did Ana feel when she gave her speech?",
+              "a": "Nervous",
+              "o": [
+                "Bored",
+                "Angry",
+                "Sleepy"
+              ],
+              "at": [
+                "hands shook"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What happened last?",
+              "a": "Ana thanked her classmates.",
+              "o": [
+                "Ana wrote a speech.",
+                "The class held an election.",
+                "Ana practiced in front of the mirror."
+              ],
+              "at": [
+                "thanked"
+              ]
+            },
+            {
+              "t": "structure",
+              "q": "How are the events in this story told?",
+              "a": "In the order they happened",
+              "o": [
+                "From the last event to the first",
+                "As a list of facts about elections",
+                "As a comparison of two pupils"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this story, a candidate is…",
+              "a": "a person chosen to run in an election",
+              "o": [
+                "a person who counts the votes",
+                "a kind of speech",
+                "a teacher who watches the class"
+              ],
+              "at": [
+                "candidate"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plastic",
+          "title": "Less Plastic at Lakandula School",
+          "paras": [
+            [
+              "Lakandula Elementary School had a big problem.",
+              "Every day, the canteen used hundreds of plastic cups, straws and bags.",
+              "The trash bins overflowed, and plastic blew into the river nearby."
+            ],
+            [
+              "The pupils and teachers decided to act.",
+              "The canteen stopped giving out straws and plastic bags.",
+              "Pupils began to bring their own water bottles and lunch boxes.",
+              "Clean plastic that was left was packed tightly into bottles to make ecobricks for garden benches."
+            ],
+            [
+              "After three months, the school had much less trash, and the river near it was cleaner."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "structure",
+              "q": "How is this passage organized?",
+              "a": "Problem and solution",
+              "o": [
+                "Sequence",
+                "Compare and contrast",
+                "Description"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "What was the school’s problem?",
+              "a": "Too much plastic trash",
+              "o": [
+                "Too few pupils",
+                "No canteen",
+                "A broken bridge"
+              ],
+              "at": [
+                "hundreds of plastic"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Which was part of the solution?",
+              "a": "Pupils brought their own water bottles.",
+              "o": [
+                "The canteen sold more straws.",
+                "Pupils threw plastic in the river.",
+                "The school closed its garden."
+              ],
+              "at": [
+                "own water bottles"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this passage, overflowed means…",
+              "a": "were so full that things spilled out",
+              "o": [
+                "were empty",
+                "were painted",
+                "were stolen"
+              ],
+              "at": [
+                "overflowed"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "What was the result of the school’s plan?",
+              "a": "There was much less trash, and the river was cleaner.",
+              "o": [
+                "The bins overflowed.",
+                "The canteen closed.",
+                "More plastic blew into the river."
+              ],
+              "at": [
+                "After three months"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hills",
+          "title": "The Chocolate Hills",
+          "paras": [
+            [
+              "The Chocolate Hills are one of the most famous sights in Bohol.",
+              "There are more than a thousand of them, spread over several towns.",
+              "Most of them are round and look almost the same, like giant mounds of earth.",
+              "They are covered with grass."
+            ],
+            [
+              "In the rainy season, the grass is green.",
+              "In the dry season, the grass turns brown, and the hills look like rows of chocolate drops.",
+              "That is how they got their name."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "structure",
+              "q": "How is this passage mostly organized?",
+              "a": "Description",
+              "o": [
+                "Sequence",
+                "Compare and contrast",
+                "Problem and solution"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "How many Chocolate Hills are there?",
+              "a": "More than a thousand",
+              "o": [
+                "About ten",
+                "Exactly one hundred",
+                "Only two"
+              ],
+              "at": [
+                "more than a thousand"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Why are they called the Chocolate Hills?",
+              "a": "Their grass turns brown in the dry season.",
+              "o": [
+                "They are made of chocolate.",
+                "Chocolate is sold on top of them.",
+                "They are near a chocolate factory."
+              ],
+              "at": [
+                "turns brown"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this passage, mounds are…",
+              "a": "rounded piles or small hills",
+              "o": [
+                "deep holes",
+                "flat roads",
+                "tall trees"
+              ],
+              "at": [
+                "mounds"
+              ]
+            },
+            {
+              "t": "type",
+              "q": "What kind of text is this?",
+              "a": "Informational: it gives facts about a topic",
+              "o": [
+                "Narrative: it tells a story with characters and events",
+                "A poem: it is written in lines and stanzas",
+                "A letter: it is written to a person and signed"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "smoke",
+          "title": "Smoke in the Air",
+          "paras": [
+            [
+              "In some places, people still burn their trash in the yard.",
+              "Burning plastic and rubber releases thick, harmful smoke."
+            ],
+            [
+              "When people breathe this smoke, they may cough and have trouble breathing.",
+              "Children and older people get sick most easily.",
+              "The smoke also makes the air dirty for the whole neighborhood.",
+              "For these reasons, burning trash in the open is against the law in the Philippines."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "structure",
+              "q": "How is this passage organized?",
+              "a": "Cause and effect",
+              "o": [
+                "Sequence",
+                "Compare and contrast",
+                "Description"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "What can happen when people breathe the smoke?",
+              "a": "They may cough and have trouble breathing.",
+              "o": [
+                "They get stronger.",
+                "They sleep better.",
+                "They feel hungry."
+              ],
+              "at": [
+                "cough"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Why is burning trash in the open against the law?",
+              "a": "The smoke harms people and dirties the air.",
+              "o": [
+                "Trash is too heavy to burn.",
+                "Fire is too bright at night.",
+                "Yards are too small."
+              ],
+              "at": [
+                "For these reasons"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Who gets sick most easily?",
+              "a": "Children and older people",
+              "o": [
+                "Farmers only",
+                "Teachers",
+                "Drivers"
+              ],
+              "at": [
+                "most easily"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this passage, releases means…",
+              "a": "lets out",
+              "o": [
+                "keeps in",
+                "cleans",
+                "buys"
+              ],
+              "at": [
+                "releases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mosquito",
+          "title": "From Egg to Mosquito",
+          "paras": [
+            [
+              "A mosquito goes through four stages in its life.",
+              "First, a female mosquito lays her eggs on or near still water.",
+              "In a few days, the eggs hatch into larvae, which wiggle in the water.",
+              "Next, each larva turns into a pupa, which rests near the surface.",
+              "Finally, an adult mosquito comes out of the pupa and flies away."
+            ],
+            [
+              "The whole cycle can take only about a week or two.",
+              "That is why we should empty old tires, cans and flower pots that hold rainwater."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "structure",
+              "q": "How is the first paragraph organized?",
+              "a": "Sequence",
+              "o": [
+                "Cause and effect",
+                "Compare and contrast",
+                "Problem and solution",
+                "Description"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Which stage comes right after the egg?",
+              "a": "Larva",
+              "o": [
+                "Pupa",
+                "Adult",
+                "Another egg"
+              ],
+              "at": [
+                "hatch into larvae"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Where does the female mosquito lay her eggs?",
+              "a": "On or near still water",
+              "o": [
+                "On tree leaves",
+                "In dry sand",
+                "Only inside houses"
+              ],
+              "at": [
+                "lays her eggs"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why should we empty old cans and tires that hold rainwater?",
+              "a": "So mosquitoes cannot lay eggs in them",
+              "o": [
+                "So the cans can be sold",
+                "So the rain will stop",
+                "So the tires can roll"
+              ],
+              "at": [
+                "That is why"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "How long can the whole cycle take?",
+              "a": "About a week or two",
+              "o": [
+                "About a year",
+                "About ten years",
+                "One hour"
+              ],
+              "at": [
+                "whole cycle"
+              ]
+            },
+            {
+              "t": "type",
+              "q": "What kind of text is this?",
+              "a": "Informational: it gives facts about a topic",
+              "o": [
+                "Narrative: it tells a story with characters and events",
+                "A poem: it is written in lines and stanzas",
+                "A letter: it is written to a person and signed"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seasons",
+          "title": "Two Seasons",
+          "paras": [
+            [
+              "The Philippines has two main seasons: the dry season and the rainy season.",
+              "Both seasons are warm, because the country is near the equator."
+            ],
+            [
+              "The dry season usually lasts from about December to May.",
+              "During these months, there is little rain, and many days are sunny and hot.",
+              "On the other hand, the rainy season usually lasts from about June to November.",
+              "During the rainy season, there is a lot of rain, and typhoons often pass.",
+              "Many farmers plant rice at the start of the rainy season, while many families go to the beach in the dry season."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "structure",
+              "q": "How is this passage organized?",
+              "a": "Compare and contrast",
+              "o": [
+                "Sequence",
+                "Cause and effect",
+                "Problem and solution",
+                "Description"
+              ]
+            },
+            {
+              "t": "compare",
+              "q": "How are the two seasons alike?",
+              "a": "Both are warm.",
+              "o": [
+                "Both have a lot of rain.",
+                "Both have many typhoons.",
+                "Both last from June to November."
+              ],
+              "at": [
+                "Both seasons are warm"
+              ]
+            },
+            {
+              "t": "compare",
+              "q": "How is the rainy season different from the dry season?",
+              "a": "It has a lot of rain, and typhoons often pass.",
+              "o": [
+                "It is sunny and dry.",
+                "It is when many families go to the beach.",
+                "It lasts from December to May."
+              ],
+              "at": [
+                "a lot of rain"
+              ]
+            },
+            {
+              "t": "structure",
+              "q": "Which words signal a contrast?",
+              "a": "On the other hand, while",
+              "o": [
+                "First, finally",
+                "As a result, so",
+                "For example, such as"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "When do many farmers plant rice?",
+              "a": "At the start of the rainy season",
+              "o": [
+                "In the middle of the dry season",
+                "Only in December",
+                "At the end of May"
+              ],
+              "at": [
+                "plant rice"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kite",
+          "title": "The Kite That Came Back",
+          "paras": [
+            [
+              "Carlo spent a whole Saturday making a kite from bamboo sticks and old newspaper.",
+              "In the afternoon, he flew it in the open field near his house."
+            ],
+            [
+              "Suddenly, a strong wind snapped the string, and the kite floated away over the rice fields.",
+              "Carlo ran after it until it disappeared behind the trees.",
+              "He walked home slowly, kicking stones on the road."
+            ],
+            [
+              "That evening, a farmer knocked on their door.",
+              "He was holding a torn kite with Carlo’s name written on its tail.",
+              "“I think this belongs to you,” he said with a smile."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "What kind of text is this?",
+              "a": "Narrative: it tells a story with characters and events",
+              "o": [
+                "Informational: it gives facts about a topic",
+                "A poem: it is written in lines and stanzas",
+                "A letter: it is written to a person and signed"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Why did the kite float away?",
+              "a": "A strong wind snapped the string.",
+              "o": [
+                "Carlo let it go.",
+                "A bird pulled it.",
+                "The bamboo broke."
+              ],
+              "at": [
+                "snapped"
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How did Carlo feel as he walked home?",
+              "a": "Sad",
+              "o": [
+                "Excited",
+                "Proud",
+                "Scared"
+              ],
+              "at": [
+                "kicking stones"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "How did the farmer know whose kite it was?",
+              "a": "Carlo’s name was written on the tail.",
+              "o": [
+                "He saw Carlo make it.",
+                "Carlo called him on the phone.",
+                "Carlo’s mother told him."
+              ],
+              "at": [
+                "name written"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What happened just before Carlo walked home?",
+              "a": "He ran after the kite until it disappeared.",
+              "o": [
+                "A farmer knocked on the door.",
+                "He flew the kite for the first time.",
+                "He made the kite."
+              ],
+              "at": [
+                "ran after"
+              ]
+            },
+            {
+              "t": "structure",
+              "q": "How is this story told?",
+              "a": "In the order the events happened",
+              "o": [
+                "From the last event to the first",
+                "As a list of facts about kites",
+                "As a comparison of two kites"
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g5-fil-kuwentong-bayan": {
+      "lang": "fil",
+      "titles": false,
+      "teach": {
+        "title": "Mga kuwento ng ating bayan",
+        "intro": "Bago pa nagkaroon ng mga aklat, ipinapasa na ng ating mga ninuno ang mga kuwento nang pasalita. Tatlo sa mga uri nito:",
+        "points": [
+          [
+            "Alamat",
+            "Nagpapaliwanag kung paano nagsimula o nagkaroon ng isang bagay, halaman, hayop o lugar. Madalas itong nagsisimula sa “Noong unang panahon…”"
+          ],
+          [
+            "Pabula",
+            "Kuwento ng mga hayop na nagsasalita at kumikilos na parang tao. Laging may aral."
+          ],
+          [
+            "Kuwentong-bayan",
+            "Kuwento ng mga karaniwang tao sa isang bayan o nayon, gaya ni Juan Tamad. Ipinasa-pasa ito nang pasalita at madalas ay may aral o nakatutuwa."
+          ],
+          [
+            "Basahin nang mabuti",
+            "Tingnan ang mga tauhan, ang tagpuan, ang mga pangyayari at ang aral."
+          ]
+        ]
+      },
+      "tips": {
+        "type": "Ang alamat ay nagpapaliwanag kung paano nagsimula ang isang bagay. Ang pabula ay kuwento ng mga hayop na kumikilos na parang tao. Ang kuwentong-bayan ay kuwento ng mga karaniwang tao sa isang bayan.",
+        "main": "Isipin kung ano ang nais ipaliwanag o ipakita ng buong kuwento, hindi lamang ng isang bahagi."
+      },
+      "passages": [
+        {
+          "id": "pinya",
+          "title": "Ang Alamat ng Pinya",
+          "paras": [
+            [
+              "Noong unang panahon, may isang batang nagngangalang Pina na nakatira kasama ang kanyang ina sa isang maliit na bahay sa nayon.",
+              "Mahal na mahal siya ng kanyang ina, kaya hindi siya pinagagawa ng mabibigat na gawain.",
+              "Lumaki si Pina na tamad, at lagi siyang nagtatanong kung nasaan ang mga bagay na nasa harap lang naman niya."
+            ],
+            [
+              "Isang araw, nagkasakit ang ina at inutusan niya si Pina na magluto ng lugaw.",
+              "Hindi mahanap ni Pina ang sandok, kaya tinawag na naman niya ang kanyang ina.",
+              "Napagod ang ina at nasabi niya, “Sana’y magkaroon ka ng maraming mata para makita mo ang lahat ng hinahanap mo!”",
+              "Mula noon, hindi na nakita si Pina.",
+              "Makalipas ang ilang araw, may tumubong kakaibang halaman sa bakuran, at ang bunga nito ay napapalibutan ng maraming “mata.”",
+              "Naalala ng ina ang kanyang nasabi, kaya tinawag niya ang bunga na pinya."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Alamat",
+              "o": [
+                "Pabula",
+                "Kuwentong-bayan",
+                "Balita"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong ugali ni Pina ang ipinakikita sa simula ng kuwento?",
+              "a": "Tamad at palaasa sa ina",
+              "o": [
+                "Masipag at matulungin",
+                "Matapang at malakas",
+                "Mahiyain at tahimik"
+              ],
+              "at": [
+                "tamad"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit hindi pinagagawa si Pina ng mabibigat na gawain?",
+              "a": "Mahal na mahal siya ng kanyang ina.",
+              "o": [
+                "May sakit si Pina.",
+                "Maliit ang kanilang bahay.",
+                "Ayaw ng kanilang mga kapitbahay."
+              ],
+              "at": [
+                "Mahal na mahal"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang nangyari matapos masabi ng ina ang kanyang hiling?",
+              "a": "Hindi na nakita si Pina.",
+              "o": [
+                "Nagluto si Pina ng lugaw.",
+                "Gumaling agad ang ina.",
+                "Lumipat sila ng bahay."
+              ],
+              "at": [
+                "hindi na nakita"
+              ]
+            },
+            {
+              "t": "main",
+              "q": "Ano ang ipinaliliwanag ng kuwento?",
+              "a": "Kung paano nagkaroon ng pinya",
+              "o": [
+                "Kung paano magluto ng lugaw",
+                "Kung bakit nagkakasakit ang tao",
+                "Kung saan nakatira si Pina ngayon"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang aral ng kuwento?",
+              "a": "Maging masipag at matutong maghanap nang mabuti.",
+              "o": [
+                "Huwag kumain ng pinya.",
+                "Laging magtanong sa ina.",
+                "Magtanim ng maraming halaman."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kawayan",
+          "title": "Ang Alamat ng Kawayan",
+          "paras": [
+            [
+              "Noong unang panahon, sa paanan ng bundok, may dalawang magkapatid na puno: si Tayog at si Yumi.",
+              "Mataas at matigas si Tayog, at ipinagmamalaki niyang hindi siya yumuyuko kahit kanino.",
+              "Si Yumi naman ay payat at mababa, ngunit mabait at mapagpakumbaba."
+            ],
+            [
+              "Isang gabi, dumating ang napakalakas na bagyo.",
+              "Nanatiling tuwid si Tayog at hinarap ang hangin, kaya nabali ang kanyang katawan.",
+              "Yumuko naman si Yumi hanggang lupa, at nang tumila ang bagyo, muli siyang tumayo nang buo.",
+              "Mula noon, tinawag ng mga tao ang mga punong tulad ni Yumi na kawayan, ang punong yumuyuko sa hangin ngunit hindi nababali."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Alamat",
+              "o": [
+                "Pabula",
+                "Kuwentong-bayan",
+                "Balita"
+              ]
+            },
+            {
+              "t": "compare",
+              "q": "Paano naiiba si Yumi kay Tayog?",
+              "a": "Mapagpakumbaba si Yumi, mayabang si Tayog.",
+              "o": [
+                "Mas matangkad si Yumi.",
+                "Mas matigas si Yumi.",
+                "Magkapareho sila ng ugali."
+              ],
+              "at": [
+                "mapagpakumbaba"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit nabali si Tayog?",
+              "a": "Ayaw niyang yumuko sa malakas na hangin.",
+              "o": [
+                "Pinutol siya ng magsasaka.",
+                "Kinain siya ng mga hayop.",
+                "Natuyo siya sa init."
+              ],
+              "at": [
+                "nabali ang kanyang katawan"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang ginawa ni Yumi nang tumila ang bagyo?",
+              "a": "Muli siyang tumayo nang buo.",
+              "o": [
+                "Nabali siya.",
+                "Umalis siya sa bundok.",
+                "Lumaki siya nang napakataas."
+              ],
+              "at": [
+                "tumila"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang aral ng kuwento?",
+              "a": "Nakapagliligtas ang pagpapakumbaba; nakapagpapahamak ang kayabangan.",
+              "o": [
+                "Dapat laging tumayo nang tuwid.",
+                "Masama ang bagyo.",
+                "Mas mabuti ang matangkad kaysa sa payat."
+              ]
+            },
+            {
+              "t": "main",
+              "q": "Ano ang ipinaliliwanag ng kuwento?",
+              "a": "Kung bakit yumuyuko ang kawayan ngunit hindi nababali",
+              "o": [
+                "Kung paano nabubuo ang bagyo",
+                "Kung bakit mataas ang bundok",
+                "Kung saan nakatira ang magkapatid ngayon"
+              ]
+            },
+            {
+              "t": "setting",
+              "q": "Saan naganap ang kuwento?",
+              "a": "Sa paanan ng bundok",
+              "o": [
+                "Sa gitna ng dagat",
+                "Sa loob ng paaralan",
+                "Sa palengke"
+              ],
+              "at": [
+                "paanan"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alitaptap",
+          "title": "Ang Alamat ng Alitaptap",
+          "paras": [
+            [
+              "Noong unang panahon, walang ilaw sa gabi sa nayon ng Liwayway, at madalas maligaw ang mga batang naglalaro sa gubat.",
+              "Doon nakatira si Tala, isang batang babae na laging may dalang maliit na lampara.",
+              "Tuwing may batang naliligaw, sinusundo niya ito at inihahatid pauwi."
+            ],
+            [
+              "Isang gabi, sinundo ni Tala ang isang batang naligaw sa kailaliman ng gubat.",
+              "Nakauwi ang bata, ngunit hindi na nakabalik si Tala.",
+              "Kinabukasan ng gabi, nakita ng mga taga-nayon ang daan-daang maliliit na ilaw na lumilipad sa gubat.",
+              "Naniwala sila na si Tala iyon, kaya tinawag nila ang mga kulisap na may ilaw na alitaptap.",
+              "Hanggang ngayon, sinasabing ginagabayan pa rin ng mga alitaptap ang mga naliligaw sa dilim."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Alamat",
+              "o": [
+                "Pabula",
+                "Kuwentong-bayan",
+                "Balita"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong ugali ni Tala?",
+              "a": "Matulungin at matapang",
+              "o": [
+                "Madamot at matatakutin",
+                "Tamad at pabaya",
+                "Mayabang at maingay"
+              ],
+              "at": [
+                "sinusundo"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang laging dala ni Tala?",
+              "a": "Isang maliit na lampara",
+              "o": [
+                "Isang basket ng prutas",
+                "Isang lambat",
+                "Isang kampana"
+              ],
+              "at": [
+                "lampara"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang nakita ng mga taga-nayon kinabukasan ng gabi?",
+              "a": "Daan-daang maliliit na ilaw na lumilipad",
+              "o": [
+                "Si Tala na pauwi",
+                "Isang malaking apoy",
+                "Isang bagong buwan"
+              ],
+              "at": [
+                "daan-daang"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng naliligaw?",
+              "a": "hindi alam ang daan pauwi",
+              "o": [
+                "natutulog sa gubat",
+                "naglalaro sa ilog",
+                "kumakain sa bahay"
+              ],
+              "at": [
+                "Tuwing may batang naliligaw"
+              ]
+            },
+            {
+              "t": "main",
+              "q": "Ano ang ipinaliliwanag ng kuwento?",
+              "a": "Kung saan nagmula ang alitaptap",
+              "o": [
+                "Kung paano gumawa ng lampara",
+                "Kung bakit madilim sa gubat",
+                "Kung paano naglalaro ang mga bata"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang aral ng kuwento?",
+              "a": "Hindi nalilimutan ang pagtulong sa kapwa.",
+              "o": [
+                "Masayang maglaro sa gubat.",
+                "Mas mabuti ang may lampara kaysa may kaibigan.",
+                "Laging matulog nang maaga."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kalamansi",
+          "title": "Ang Alamat ng Kalamansi",
+          "paras": [
+            [
+              "Noong unang panahon, may isang dalagang nagngangalang Kala na kilala sa kanyang matalas na dila.",
+              "Maasim ang kanyang mga salita, at madalas niyang pintasan ang luto at gawa ng iba.",
+              "Ngunit kapag may nagkakasakit sa nayon, siya ang unang dumarating na may dalang gamot at mainit na inumin."
+            ],
+            [
+              "Nang tumanda si Kala, ibinilin niya na ilibing siya sa tabi ng balon ng nayon.",
+              "Pagkalipas ng isang taon, may tumubong maliit na puno roon na may bilog, berde at maasim na bunga.",
+              "Napansin ng mga tao na gumagaan ang pakiramdam ng inuubo kapag uminom ng katas nito na may mainit na tubig at pulot.",
+              "Tinawag nila itong kalamansi, bilang pag-alala kay Kala: maasim sa dila ngunit mabuti sa katawan."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Alamat",
+              "o": [
+                "Pabula",
+                "Kuwentong-bayan",
+                "Balita"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Paano mailalarawan si Kala?",
+              "a": "Matalas magsalita ngunit maalalahanin sa maysakit",
+              "o": [
+                "Malambing magsalita ngunit tamad",
+                "Tahimik at madamot",
+                "Masayahin at pabaya"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Saan inilibing si Kala?",
+              "a": "Sa tabi ng balon ng nayon",
+              "o": [
+                "Sa gitna ng palayan",
+                "Sa tabi ng dagat",
+                "Sa loob ng simbahan"
+              ],
+              "at": [
+                "balon"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit kalamansi ang itinawag sa puno?",
+              "a": "Bilang pag-alala kay Kala",
+              "o": [
+                "Dahil maliit ang bunga nito",
+                "Dahil berde ang dahon nito",
+                "Dahil malapit ito sa balon"
+              ],
+              "at": [
+                "pag-alala"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ibig sabihin ng “maasim sa dila ngunit mabuti sa katawan”?",
+              "a": "Tulad ni Kala, hindi matamis ang dating ngunit mabuti ang naidudulot.",
+              "o": [
+                "Hindi dapat kainin ang kalamansi.",
+                "Matamis ang bunga ng kalamansi.",
+                "Masama ang ugali ng lahat ng tao sa nayon."
+              ],
+              "at": [
+                "maasim sa dila"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang aral ng kuwento?",
+              "a": "Tingnan ang mabuting gawa ng tao, hindi lamang ang kanyang mga salita.",
+              "o": [
+                "Masamang uminom ng katas ng prutas.",
+                "Dapat laging pumintas sa luto ng iba.",
+                "Huwag lumapit sa balon."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng ibinilin?",
+              "a": "ipinakiusap bago umalis o pumanaw",
+              "o": [
+                "ipinagbili",
+                "ibinaon sa lupa",
+                "ikinuwento sa bata"
+              ],
+              "at": [
+                "ibinilin"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pagong-matsing",
+          "title": "Si Pagong at si Matsing",
+          "paras": [
+            [
+              "Minsan, nakakita ang magkaibigang Pagong at Matsing ng isang puno ng saging na lumulutang sa ilog.",
+              "Hinati nila ito sa dalawa.",
+              "Pinili ni Matsing ang itaas na bahagi na may mga dahon, dahil akala niya ay mas mabilis itong mamumunga.",
+              "Napunta kay Pagong ang ibabang bahagi na may ugat."
+            ],
+            [
+              "Itinanim nila ang kani-kanilang bahagi.",
+              "Namatay ang kay Matsing, ngunit lumaki at namunga ang kay Pagong.",
+              "Dahil hindi makaakyat si Pagong, nakiusap siya kay Matsing na pitasin ang mga saging.",
+              "Umakyat si Matsing, ngunit kinain niya ang lahat ng hinog na saging at hindi binigyan si Pagong.",
+              "Kaya naglagay si Pagong ng matutulis na tinik sa paligid ng puno, at nasugatan si Matsing pagbaba niya."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Pabula",
+              "o": [
+                "Alamat",
+                "Kuwentong-bayan",
+                "Balita"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit pinili ni Matsing ang itaas na bahagi ng puno?",
+              "a": "Akala niya ay mas mabilis itong mamumunga.",
+              "o": [
+                "Mas mabigat ito.",
+                "Iyon ang gusto ni Pagong.",
+                "Mas maganda ang kulay nito."
+              ],
+              "at": [
+                "akala niya"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang nangyari sa itinanim ni Matsing?",
+              "a": "Namatay ito.",
+              "o": [
+                "Namunga ito nang marami.",
+                "Ibinigay niya ito kay Pagong.",
+                "Lumutang ito sa ilog."
+              ],
+              "at": [
+                "Namatay"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong ugali ang ipinakita ni Matsing?",
+              "a": "Madamot at mapanlamang",
+              "o": [
+                "Mapagbigay at tapat",
+                "Masipag at matiyaga",
+                "Mahiyain at mabait"
+              ],
+              "at": [
+                "kinain niya ang lahat"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang aral ng pabula?",
+              "a": "Huwag manlamang sa kapwa, dahil may kapalit ang kasakiman.",
+              "o": [
+                "Huwag magtanim ng saging.",
+                "Mas magaling umakyat ang matsing.",
+                "Laging kumain ng saging."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng nakiusap?",
+              "a": "humingi ng tulong nang magalang",
+              "o": [
+                "nag-utos nang pasigaw",
+                "nagalit",
+                "tumakbo palayo"
+              ],
+              "at": [
+                "nakiusap"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kabayo-kalabaw",
+          "title": "Ang Kabayo at ang Kalabaw",
+          "paras": [
+            [
+              "Sa isang malawak na bukid, nakatira ang isang kabayong mabilis tumakbo at isang kalabaw na mabagal ngunit malakas.",
+              "Araw-araw, pinagtatawanan ng kabayo ang kalabaw.",
+              "“Ang bagal mo! Sa putikan ka lang may silbi,” pang-aasar niya."
+            ],
+            [
+              "Isang hapon, bumuhos ang malakas na ulan at umapaw ang ilog.",
+              "Naipit ang kabayo sa malalim na putik at hindi makaalis.",
+              "Dahan-dahang lumapit ang kalabaw at, gamit ang isang lubid, hinila niya palabas ang kabayo.",
+              "Mula noon, hindi na nang-asar ang kabayo, at naging magkaibigan sila."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Pabula",
+              "o": [
+                "Alamat",
+                "Kuwentong-bayan",
+                "Balita"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong ugali ng kabayo sa simula ng kuwento?",
+              "a": "Mapang-asar at mayabang",
+              "o": [
+                "Matulungin at mabait",
+                "Tahimik at mahiyain",
+                "Masipag at mapagpakumbaba"
+              ],
+              "at": [
+                "pinagtatawanan"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit hindi makaalis ang kabayo?",
+              "a": "Naipit siya sa malalim na putik.",
+              "o": [
+                "Nakatali siya sa puno.",
+                "Natutulog siya.",
+                "Pagod na pagod siya sa pagtakbo."
+              ],
+              "at": [
+                "Naipit"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Paano tinulungan ng kalabaw ang kabayo?",
+              "a": "Hinila niya ito palabas gamit ang lubid.",
+              "o": [
+                "Tumawag siya ng magsasaka.",
+                "Itinulak niya ito sa ilog.",
+                "Iniwan niya ito."
+              ],
+              "at": [
+                "hinila"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang aral ng pabula?",
+              "a": "Huwag maliitin ang iba; may kanya-kanyang galing ang bawat isa.",
+              "o": [
+                "Mas mabuti ang mabilis kaysa sa malakas.",
+                "Huwag lumabas kapag umuulan.",
+                "Laging maglaro sa bukid."
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang nangyari sa huli?",
+              "a": "Naging magkaibigan ang kabayo at ang kalabaw.",
+              "o": [
+                "Nag-away sila.",
+                "Umalis ang kalabaw sa bukid.",
+                "Natalo ang kabayo sa isang karera."
+              ],
+              "at": [
+                "naging magkaibigan"
+              ]
+            },
+            {
+              "t": "setting",
+              "q": "Saan naganap ang kuwento?",
+              "a": "Sa isang malawak na bukid",
+              "o": [
+                "Sa isang palengke",
+                "Sa gitna ng dagat",
+                "Sa isang paaralan"
+              ],
+              "at": [
+                "malawak na bukid"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "uwak-maya",
+          "title": "Ang Uwak at ang Maya",
+          "paras": [
+            [
+              "Nagtayo ang isang maliit na maya ng pugad sa sanga ng punong mangga.",
+              "Isang araw, dumapo ang isang malaking uwak at sinabing kanya ang sanga dahil siya ang mas malaki.",
+              "Hindi lumaban ang maya at lumipat na lamang sa kalapit na kawayanan, ngunit nanatili siyang mahinahon."
+            ],
+            [
+              "Makalipas ang ilang araw, isang ahas ang dahan-dahang umakyat sa punong mangga.",
+              "Ang maya ang unang nakakita sa ahas, at sumigaw siya nang malakas para balaan ang uwak.",
+              "Nakalipad ang uwak bago pa siya maabot ng ahas.",
+              "Nahiya ang uwak sa kanyang ginawa at humingi siya ng tawad sa maya.",
+              "Mula noon, magkasama na silang nanirahan sa punong mangga."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Pabula",
+              "o": [
+                "Alamat",
+                "Kuwentong-bayan",
+                "Balita"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong ugali ng maya?",
+              "a": "Mahinahon at mapagpatawad",
+              "o": [
+                "Mayabang at madamot",
+                "Matatakutin at tamad",
+                "Magagalitin at maingay"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit sinabi ng uwak na kanya ang sanga?",
+              "a": "Dahil siya ang mas malaki",
+              "o": [
+                "Dahil siya ang naunang dumating",
+                "Dahil binili niya ito",
+                "Dahil ibinigay ito ng maya"
+              ],
+              "at": [
+                "mas malaki"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Paano nakaligtas ang uwak sa ahas?",
+              "a": "Binalaan siya ng maya.",
+              "o": [
+                "Nilabanan niya ang ahas.",
+                "Natulog ang ahas.",
+                "Itinaboy ng tao ang ahas."
+              ],
+              "at": [
+                "balaan"
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang naramdaman ng uwak pagkatapos siyang iligtas ng maya?",
+              "a": "Nahiya siya.",
+              "o": [
+                "Nagalit siya.",
+                "Ipinagmalaki niya ang sarili.",
+                "Nainip siya."
+              ],
+              "at": [
+                "Nahiya"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang aral ng pabula?",
+              "a": "Mas mabuti ang magbahagi at tumulong kaysa mang-api.",
+              "o": [
+                "Dapat laging lumaban ang maliit.",
+                "Mapanganib ang punong mangga.",
+                "Huwag magtayo ng pugad."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "palaka",
+          "title": "Ang Palakang Mayabang",
+          "paras": [
+            [
+              "Sa isang lawa, may palakang laging nagmamayabang na siya ang pinakamagaling umawit.",
+              "Tuwing gabi, pinatatahimik niya ang ibang palaka para siya lamang ang marinig.",
+              "Napagod ang ibang palaka at isa-isa silang lumipat sa kabilang lawa."
+            ],
+            [
+              "Isang gabi, umawit nang malakas ang mayabang na palaka, ngunit walang sumagot o pumalakpak.",
+              "Napansin niyang mag-isa na lamang siya.",
+              "Pinuntahan niya ang kabilang lawa at humingi ng tawad sa mga kasama.",
+              "Mula noon, sabay-sabay na silang umaawit tuwing gabi."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Pabula",
+              "o": [
+                "Alamat",
+                "Kuwentong-bayan",
+                "Balita"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong ugali ng palaka sa simula ng kuwento?",
+              "a": "Mayabang",
+              "o": [
+                "Mapagpakumbaba",
+                "Mahiyain",
+                "Matulungin"
+              ],
+              "at": [
+                "nagmamayabang"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit lumipat ang ibang palaka sa kabilang lawa?",
+              "a": "Napagod sila sa pagpapatahimik sa kanila.",
+              "o": [
+                "Natuyo ang kanilang lawa.",
+                "May ahas sa lawa.",
+                "Gusto nilang maglakbay."
+              ],
+              "at": [
+                "Napagod"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang ginawa ng palaka nang mapansin niyang mag-isa na siya?",
+              "a": "Humingi siya ng tawad sa mga kasama.",
+              "o": [
+                "Umawit siya nang mas malakas.",
+                "Natulog siya.",
+                "Lumipat siya sa ilog."
+              ],
+              "at": [
+                "humingi ng tawad"
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang malamang na naramdaman ng palaka nang walang sumagot sa kanyang awit?",
+              "a": "Nalungkot siya.",
+              "o": [
+                "Natuwa siya.",
+                "Lalo siyang nagmalaki.",
+                "Natakot siya sa ahas."
+              ],
+              "at": [
+                "mag-isa na lamang"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang aral ng pabula?",
+              "a": "Walang saysay ang pagmamayabang; mas masaya ang may kasama.",
+              "o": [
+                "Dapat laging umawit nang malakas.",
+                "Mas maganda ang kabilang lawa.",
+                "Huwag umawit sa gabi."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "juan-tamad",
+          "title": "Si Juan Tamad at ang Bayabas",
+          "paras": [
+            [
+              "Sa isang nayon, may isang binatang kilala sa tawag na Juan Tamad.",
+              "Isang hapon, nakakita siya ng puno ng bayabas na hitik sa hinog na bunga.",
+              "Sa halip na umakyat o kumuha ng panungkit, humiga siya sa ilalim ng puno at ibinuka ang kanyang bibig.",
+              "“Hihintayin ko na lang na mahulog ang bayabas sa aking bibig,” sabi niya."
+            ],
+            [
+              "Lumipas ang maghapon, ngunit walang bayabas na nahulog.",
+              "Dumating ang gabi, at gutom na gutom pa rin si Juan.",
+              "Kinabukasan, nakita niyang inuubos na ng mga ibon at paniki ang mga bunga.",
+              "Hanggang ngayon, ikinukuwento ng matatanda si Juan Tamad para paalalahanan ang mga bata na huwag maging tamad."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Kuwentong-bayan",
+              "o": [
+                "Alamat",
+                "Pabula",
+                "Balita"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang ginawa ni Juan sa ilalim ng puno?",
+              "a": "Humiga siya at ibinuka ang kanyang bibig.",
+              "o": [
+                "Umakyat siya sa puno.",
+                "Gumamit siya ng panungkit.",
+                "Nagtanim siya ng bayabas."
+              ],
+              "at": [
+                "ibinuka"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit gutom pa rin si Juan pagsapit ng gabi?",
+              "a": "Naghintay lang siya, at walang bayabas na nahulog.",
+              "o": [
+                "Kinain ng ibon ang kanyang hapunan.",
+                "Maasim ang bayabas.",
+                "Nagluto siya ng lugaw."
+              ],
+              "at": [
+                "walang bayabas na nahulog"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng hitik?",
+              "a": "punong-puno",
+              "o": [
+                "walang laman",
+                "sira-sira",
+                "napakaliit"
+              ],
+              "at": [
+                "hitik"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang aral ng kuwento?",
+              "a": "Kailangang kumilos at magsikap para makamit ang gusto.",
+              "o": [
+                "Masarap ang bayabas.",
+                "Huwag humiga sa ilalim ng puno.",
+                "Mas matalino ang mga ibon."
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Bakit ikinukuwento ng matatanda ang tungkol kay Juan Tamad?",
+              "a": "Para paalalahanan ang mga bata na huwag maging tamad",
+              "o": [
+                "Para turuan ang mga bata na umakyat sa puno",
+                "Para magbenta ng bayabas",
+                "Para takutin ang mga ibon"
+              ],
+              "at": [
+                "paalalahanan"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong ugali ni Juan ang ipinakita sa kuwento?",
+              "a": "Tamad",
+              "o": [
+                "Masipag",
+                "Matapang",
+                "Mapagbigay"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mangingisda",
+          "title": "Ang Matalinong Mangingisda",
+          "paras": [
+            [
+              "Sa isang baybaying nayon, may dalawang mangingisdang nag-aaway dahil sa isang malaking isdang nahuli sa pagitan ng kanilang mga lambat.",
+              "“Akin ito, dahil nasa lambat ko ang ulo!” sigaw ng isa.",
+              "“Akin ito, dahil nasa lambat ko ang buntot!” sigaw naman ng isa pa."
+            ],
+            [
+              "Lumapit si Mang Islaw, ang pinakamatandang mangingisda sa nayon.",
+              "Hiniwa niya ang isda sa tatlo at ibinigay ang ulo sa isa at ang buntot sa isa pa.",
+              "Iniuwi naman niya ang malaking gitnang bahagi.",
+              "“Bayad ito sa aking paghatol,” nakangiti niyang sabi.",
+              "Natawa ang buong nayon, at natuto ang dalawa na mas mabuti ang maghati nang maayos kaysa mag-away."
+            ]
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng kuwento ito?",
+              "a": "Kuwentong-bayan",
+              "o": [
+                "Alamat",
+                "Pabula",
+                "Balita"
+              ]
+            },
+            {
+              "t": "cause",
+              "q": "Bakit nag-aaway ang dalawang mangingisda?",
+              "a": "Pareho nilang inaangkin ang isang malaking isda.",
+              "o": [
+                "Nasira ang kanilang bangka.",
+                "Wala silang nahuling isda.",
+                "Nawala ang kanilang lambat."
+              ],
+              "at": [
+                "nag-aaway"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Sino si Mang Islaw?",
+              "a": "Ang pinakamatandang mangingisda sa nayon",
+              "o": [
+                "Ang may-ari ng palengke",
+                "Ang kapitan ng barangay",
+                "Ang anak ng isang mangingisda"
+              ],
+              "at": [
+                "pinakamatandang"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang ginawa ni Mang Islaw sa gitnang bahagi ng isda?",
+              "a": "Iniuwi niya ito.",
+              "o": [
+                "Ibinigay niya ito sa unang mangingisda.",
+                "Itinapon niya ito sa dagat.",
+                "Ipinagbili niya ito sa palengke."
+              ],
+              "at": [
+                "Iniuwi"
+              ]
+            },
+            {
+              "t": "lesson",
+              "q": "Ano ang natutuhan ng dalawang mangingisda?",
+              "a": "Mas mabuti ang maghati nang maayos kaysa mag-away.",
+              "o": [
+                "Huwag nang mangisda sa dagat.",
+                "Laging kunin ang ulo ng isda.",
+                "Mas masarap ang buntot ng isda."
+              ],
+              "at": [
+                "natuto ang dalawa"
+              ]
+            },
+            {
+              "t": "setting",
+              "q": "Saan naganap ang kuwento?",
+              "a": "Sa isang baybaying nayon",
+              "o": [
+                "Sa bundok",
+                "Sa lungsod",
+                "Sa paaralan"
+              ],
+              "at": [
+                "baybaying"
+              ]
+            },
+            {
+              "t": "trait",
+              "q": "Anong katangian ni Mang Islaw ang ipinakita?",
+              "a": "Matalino at palabiro",
+              "o": [
+                "Tamad at mahiyain",
+                "Malungkot at tahimik",
+                "Mahina at matatakutin"
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

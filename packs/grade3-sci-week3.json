@@ -1,0 +1,569 @@
+{
+  "id": "grade3-sci-week3",
+  "title": "Grade 3 science, week 3",
+  "grade": "3",
+  "week": 3,
+  "skills": [
+    "g3-sci-force"
+  ],
+  "lessons": {
+    "g3-sci-force": {
+      "hear": true,
+      "mix": {
+        "sort": 1,
+        "why": 1.6
+      },
+      "learn": {
+        "fig": {
+          "k": "force",
+          "dir": "push"
+        },
+        "lines": [
+          "A force is a push or a pull.",
+          "A push moves a thing away from you. A pull moves a thing toward you.",
+          "A force can make a thing start, stop, speed up, change direction or change shape.",
+          "Gravity pulls things down. Friction slows moving things down."
+        ],
+        "fil": "puwersa (force) · tulak (push) · hila (pull)",
+        "ph": [
+          {
+            "t": "Pushing the kariton",
+            "text": "At the palengke, a vendor pushes a heavy kariton of vegetables. A full kariton needs a bigger push than an empty one."
+          },
+          {
+            "t": "Tug of war at the fiesta",
+            "text": "Two teams pull a rope at the barangay fiesta. If both pull with the same force, the rope does not move. The stronger pull wins."
+          },
+          {
+            "t": "Sipa in the schoolyard",
+            "text": "When you kick a sipa, your push makes it move up. Gravity pulls it back down, so you kick again."
+          }
+        ]
+      },
+      "sort": [
+        {
+          "title": "Push or pull?",
+          "ask": "Is it a push or a pull?",
+          "groups": [
+            {
+              "k": "push",
+              "en": "Push",
+              "fil": "Tulak",
+              "tip": "It moves a thing away from you.",
+              "which": "Which one is a push?"
+            },
+            {
+              "k": "pull",
+              "en": "Pull",
+              "fil": "Hila",
+              "tip": "It moves a thing toward you.",
+              "which": "Which one is a pull?"
+            }
+          ],
+          "things": [
+            {
+              "t": "kicking a ball",
+              "g": "push"
+            },
+            {
+              "t": "pushing a cart at the palengke",
+              "g": "push"
+            },
+            {
+              "t": "pressing a doorbell",
+              "g": "push"
+            },
+            {
+              "t": "pushing a friend on a swing",
+              "g": "push"
+            },
+            {
+              "t": "throwing a ball",
+              "g": "push"
+            },
+            {
+              "t": "closing a drawer",
+              "g": "push"
+            },
+            {
+              "t": "pressing clay flat",
+              "g": "push"
+            },
+            {
+              "t": "pushing a stalled jeepney",
+              "g": "push"
+            },
+            {
+              "t": "pressing a key on a keyboard",
+              "g": "push"
+            },
+            {
+              "t": "opening a drawer",
+              "g": "pull"
+            },
+            {
+              "t": "pulling a kite string",
+              "g": "pull"
+            },
+            {
+              "t": "pulling a wagon by its handle",
+              "g": "pull"
+            },
+            {
+              "t": "pulling weeds out of the ground",
+              "g": "pull"
+            },
+            {
+              "t": "pulling up a pail from a well",
+              "g": "pull"
+            },
+            {
+              "t": "playing tug of war",
+              "g": "pull"
+            },
+            {
+              "t": "pulling on your socks",
+              "g": "pull"
+            },
+            {
+              "t": "opening a refrigerator door",
+              "g": "pull"
+            },
+            {
+              "t": "pulling a fishing net into a bangka",
+              "g": "pull"
+            },
+            {
+              "t": "a carabao pulling a cart",
+              "g": "pull"
+            },
+            {
+              "t": "push picture 1",
+              "g": "push",
+              "fig": {
+                "k": "force",
+                "dir": "push"
+              },
+              "ask": "Is the child pushing or pulling the cart?",
+              "why": "The child is behind the cart and moves it away. That is a push."
+            },
+            {
+              "t": "push picture 2",
+              "g": "push",
+              "fig": {
+                "k": "force",
+                "dir": "push",
+                "flip": true
+              },
+              "ask": "Is the child pushing or pulling the cart?",
+              "why": "The child is behind the cart and moves it away. That is a push."
+            },
+            {
+              "t": "pull picture 1",
+              "g": "pull",
+              "fig": {
+                "k": "force",
+                "dir": "pull"
+              },
+              "ask": "Is the child pushing or pulling the cart?",
+              "why": "The child is in front, holding a rope, and moves the cart closer. That is a pull."
+            },
+            {
+              "t": "pull picture 2",
+              "g": "pull",
+              "fig": {
+                "k": "force",
+                "dir": "pull",
+                "flip": true
+              },
+              "ask": "Is the child pushing or pulling the cart?",
+              "why": "The child is in front, holding a rope, and moves the cart closer. That is a pull."
+            }
+          ]
+        },
+        {
+          "title": "Which force is it?",
+          "ask": "Which force is at work?",
+          "groups": [
+            {
+              "k": "grav",
+              "en": "Gravity",
+              "tip": "It pulls things down toward the ground.",
+              "which": "Which one shows gravity?"
+            },
+            {
+              "k": "fric",
+              "en": "Friction",
+              "tip": "It slows things down when they rub on something.",
+              "which": "Which one shows friction?"
+            },
+            {
+              "k": "mag",
+              "en": "Magnetism",
+              "tip": "A magnet pulls iron and steel, even without touching.",
+              "which": "Which one shows a magnet pulling?"
+            }
+          ],
+          "things": [
+            {
+              "t": "a mango falling from the tree",
+              "g": "grav"
+            },
+            {
+              "t": "rain falling to the ground",
+              "g": "grav"
+            },
+            {
+              "t": "a ball rolling down a hill",
+              "g": "grav"
+            },
+            {
+              "t": "a slipper dropping from the stairs",
+              "g": "grav"
+            },
+            {
+              "t": "brakes slowing a bicycle",
+              "g": "fric"
+            },
+            {
+              "t": "a sliding slipper stopping on the floor",
+              "g": "fric"
+            },
+            {
+              "t": "rubbing hands to make them warm",
+              "g": "fric"
+            },
+            {
+              "t": "a ball slowing down on grass",
+              "g": "fric"
+            },
+            {
+              "t": "a magnet picking up pins",
+              "g": "mag"
+            },
+            {
+              "t": "a ref magnet holding up a paper",
+              "g": "mag"
+            },
+            {
+              "t": "a magnet pulling a paper clip across a table",
+              "g": "mag"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "kick",
+          "q": "Biboy kicks a ball softly, then hard. Which kick sends the ball farther?",
+          "a": "The hard kick",
+          "o": [
+            "The soft kick",
+            "Both go the same distance",
+            "Neither kick moves it"
+          ],
+          "why": "A bigger push makes a thing move faster and farther."
+        },
+        {
+          "id": "stops",
+          "q": "A ball rolls across the floor and slowly stops. What slows it down?",
+          "a": "Friction from the floor",
+          "o": [
+            "The ball gets tired.",
+            "Gravity pushes it up.",
+            "The air turns into water."
+          ],
+          "why": "Friction happens when things rub. The floor rubbing on the ball slows it down."
+        },
+        {
+          "id": "grass",
+          "q": "A marble rolls farther on a smooth tile floor than on grass. Why?",
+          "a": "Grass rubs on it more and slows it.",
+          "o": [
+            "Grass pushes it faster.",
+            "Tiles pull it backward.",
+            "Marbles like tiles."
+          ],
+          "why": "Rough surfaces like grass make more friction than smooth ones, so the marble stops sooner."
+        },
+        {
+          "id": "drop",
+          "q": "Mika drops her slipper from the stairs. Which way does it fall?",
+          "a": "Down, pulled by gravity",
+          "o": [
+            "Up, toward the sky",
+            "Sideways, toward the wall",
+            "It floats in the air."
+          ],
+          "why": "Gravity pulls everything down toward the ground."
+        },
+        {
+          "id": "up",
+          "q": "Carlo throws a ball up into the air. Why does it come back down?",
+          "a": "Gravity pulls it down.",
+          "o": [
+            "The wind pushes it down.",
+            "The ball wants to go home.",
+            "The sky is full."
+          ],
+          "why": "Gravity is a pull toward the Earth. It pulls the ball back down."
+        },
+        {
+          "id": "direction",
+          "q": "A ball rolls toward Ana. She kicks it back. What did her kick change?",
+          "a": "The direction of the ball",
+          "o": [
+            "The color of the ball",
+            "The size of the ball",
+            "Nothing at all"
+          ],
+          "why": "A force can change the direction a thing is moving."
+        },
+        {
+          "id": "clay",
+          "q": "Lito presses a ball of clay with his hand. What does the push change?",
+          "a": "Its shape",
+          "o": [
+            "Its color",
+            "Its smell",
+            "Its weight"
+          ],
+          "why": "A force can change the shape of soft things like clay."
+        },
+        {
+          "id": "heavy",
+          "q": "Which of these needs the biggest push to move?",
+          "a": "A cart full of rice sacks",
+          "o": [
+            "An empty cart",
+            "A paper cup",
+            "A feather"
+          ],
+          "why": "Heavier things need a bigger force to start moving."
+        },
+        {
+          "id": "magnet",
+          "q": "A magnet moves a paper clip toward it without touching it. Is this a push or a pull?",
+          "a": "A pull",
+          "o": [
+            "A push",
+            "No force at all",
+            "Gravity going up"
+          ],
+          "why": "The paper clip moves toward the magnet, so the magnet pulls it."
+        },
+        {
+          "id": "equal",
+          "q": "Two children push a box from opposite sides, just as hard. What happens?",
+          "a": "The box does not move.",
+          "o": [
+            "It moves fast to the left.",
+            "It jumps up.",
+            "It breaks in half."
+          ],
+          "why": "Equal pushes in opposite directions cancel out, so the box stays still."
+        },
+        {
+          "id": "brake",
+          "q": "The jeepney driver steps on the brake. What happens to the jeepney?",
+          "a": "It slows down and stops.",
+          "o": [
+            "It goes faster.",
+            "It turns around.",
+            "It goes up a hill."
+          ],
+          "why": "Brakes make friction on the wheels. This force slows the jeepney down."
+        },
+        {
+          "id": "swing",
+          "q": "Why must you push a swing again and again to keep it going?",
+          "a": "Without pushes, it slows and stops.",
+          "o": [
+            "A swing gets heavier.",
+            "Gravity stops working.",
+            "The swing gets tired."
+          ],
+          "why": "Friction and air slow the swing down. Each push keeps it moving."
+        },
+        {
+          "id": "toycar",
+          "q": "Which push makes a toy car roll the fastest?",
+          "a": "A strong push",
+          "o": [
+            "A weak push",
+            "A tiny tap",
+            "No push"
+          ],
+          "why": "The stronger the push, the faster a thing moves."
+        },
+        {
+          "id": "rollers",
+          "q": "A heavy box will not slide on the floor. What helps it move more easily?",
+          "a": "Putting it on wheels",
+          "o": [
+            "Painting it red",
+            "Making it heavier",
+            "Pushing it more softly"
+          ],
+          "why": "Wheels roll, so there is less friction than when the box rubs on the floor."
+        },
+        {
+          "id": "what",
+          "q": "What is a force?",
+          "a": "A push or a pull",
+          "o": [
+            "A kind of food",
+            "A color",
+            "A sound"
+          ],
+          "why": "Every force is a push or a pull."
+        },
+        {
+          "id": "stopball",
+          "q": "How can you stop a ball that is rolling toward you?",
+          "a": "Push against it the other way.",
+          "o": [
+            "Push it the same way.",
+            "Shout at it.",
+            "Close your eyes."
+          ],
+          "why": "A force in the opposite direction slows a moving thing and can stop it."
+        }
+      ],
+      "say": {
+        "en": [
+          "A force is a push or a pull.",
+          "A push moves a thing away from you. A pull moves a thing toward you.",
+          "A force can make a thing start, stop, speed up, change direction or change shape.",
+          "Gravity pulls things down. Friction slows moving things down.",
+          "Is it a push or a pull?",
+          "Push",
+          "Which one is a push?",
+          "Pull",
+          "Which one is a pull?",
+          "kicking a ball",
+          "pushing a cart at the palengke",
+          "pressing a doorbell",
+          "pushing a friend on a swing",
+          "throwing a ball",
+          "closing a drawer",
+          "pressing clay flat",
+          "pushing a stalled jeepney",
+          "pressing a key on a keyboard",
+          "opening a drawer",
+          "pulling a kite string",
+          "pulling a wagon by its handle",
+          "pulling weeds out of the ground",
+          "pulling up a pail from a well",
+          "playing tug of war",
+          "pulling on your socks",
+          "opening a refrigerator door",
+          "pulling a fishing net into a bangka",
+          "a carabao pulling a cart",
+          "Is the child pushing or pulling the cart?",
+          "Which force is at work?",
+          "Gravity",
+          "Which one shows gravity?",
+          "Friction",
+          "Which one shows friction?",
+          "Magnetism",
+          "Which one shows a magnet pulling?",
+          "a mango falling from the tree",
+          "rain falling to the ground",
+          "a ball rolling down a hill",
+          "a slipper dropping from the stairs",
+          "brakes slowing a bicycle",
+          "a sliding slipper stopping on the floor",
+          "rubbing hands to make them warm",
+          "a ball slowing down on grass",
+          "a magnet picking up pins",
+          "a ref magnet holding up a paper",
+          "a magnet pulling a paper clip across a table",
+          "Biboy kicks a ball softly, then hard. Which kick sends the ball farther?",
+          "A ball rolls across the floor and slowly stops. What slows it down?",
+          "A marble rolls farther on a smooth tile floor than on grass. Why?",
+          "Mika drops her slipper from the stairs. Which way does it fall?",
+          "Carlo throws a ball up into the air. Why does it come back down?",
+          "A ball rolls toward Ana. She kicks it back. What did her kick change?",
+          "Lito presses a ball of clay with his hand. What does the push change?",
+          "Which of these needs the biggest push to move?",
+          "A magnet moves a paper clip toward it without touching it. Is this a push or a pull?",
+          "Two children push a box from opposite sides, just as hard. What happens?",
+          "The jeepney driver steps on the brake. What happens to the jeepney?",
+          "Why must you push a swing again and again to keep it going?",
+          "Which push makes a toy car roll the fastest?",
+          "A heavy box will not slide on the floor. What helps it move more easily?",
+          "What is a force?",
+          "How can you stop a ball that is rolling toward you?"
+        ],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": [
+    "/packs/media/en/a-ball-rolling-down-a-hill.mp3",
+    "/packs/media/en/a-ball-rolls-across-the-floor-and-slowly-stops-what-slows-it-down.mp3",
+    "/packs/media/en/a-ball-rolls-toward-ana-she-kicks-it-back-what-did-her-kick-change.mp3",
+    "/packs/media/en/a-ball-slowing-down-on-grass.mp3",
+    "/packs/media/en/a-carabao-pulling-a-cart.mp3",
+    "/packs/media/en/a-force-can-make-a-thing-start-stop-speed-up-change-direction-or-change-shape.mp3",
+    "/packs/media/en/a-force-is-a-push-or-a-pull.mp3",
+    "/packs/media/en/a-heavy-box-will-not-slide-on-the-floor-what-helps-it-move-more-easily.mp3",
+    "/packs/media/en/a-magnet-moves-a-paper-clip-toward-it-without-touching-it-is-this-a-push-or-a-pull.mp3",
+    "/packs/media/en/a-magnet-picking-up-pins.mp3",
+    "/packs/media/en/a-magnet-pulling-a-paper-clip-across-a-table.mp3",
+    "/packs/media/en/a-mango-falling-from-the-tree.mp3",
+    "/packs/media/en/a-marble-rolls-farther-on-a-smooth-tile-floor-than-on-grass-why.mp3",
+    "/packs/media/en/a-push-moves-a-thing-away-from-you-a-pull-moves-a-thing-toward-you.mp3",
+    "/packs/media/en/a-ref-magnet-holding-up-a-paper.mp3",
+    "/packs/media/en/a-sliding-slipper-stopping-on-the-floor.mp3",
+    "/packs/media/en/a-slipper-dropping-from-the-stairs.mp3",
+    "/packs/media/en/biboy-kicks-a-ball-softly-then-hard-which-kick-sends-the-ball-farther.mp3",
+    "/packs/media/en/brakes-slowing-a-bicycle.mp3",
+    "/packs/media/en/carlo-throws-a-ball-up-into-the-air-why-does-it-come-back-down.mp3",
+    "/packs/media/en/closing-a-drawer.mp3",
+    "/packs/media/en/friction.mp3",
+    "/packs/media/en/gravity-pulls-things-down-friction-slows-moving-things-down.mp3",
+    "/packs/media/en/gravity.mp3",
+    "/packs/media/en/how-can-you-stop-a-ball-that-is-rolling-toward-you.mp3",
+    "/packs/media/en/is-it-a-push-or-a-pull.mp3",
+    "/packs/media/en/is-the-child-pushing-or-pulling-the-cart.mp3",
+    "/packs/media/en/kicking-a-ball.mp3",
+    "/packs/media/en/lito-presses-a-ball-of-clay-with-his-hand-what-does-the-push-change.mp3",
+    "/packs/media/en/magnetism.mp3",
+    "/packs/media/en/mika-drops-her-slipper-from-the-stairs-which-way-does-it-fall.mp3",
+    "/packs/media/en/opening-a-drawer.mp3",
+    "/packs/media/en/opening-a-refrigerator-door.mp3",
+    "/packs/media/en/playing-tug-of-war.mp3",
+    "/packs/media/en/pressing-a-doorbell.mp3",
+    "/packs/media/en/pressing-a-key-on-a-keyboard.mp3",
+    "/packs/media/en/pressing-clay-flat.mp3",
+    "/packs/media/en/pull.mp3",
+    "/packs/media/en/pulling-a-fishing-net-into-a-bangka.mp3",
+    "/packs/media/en/pulling-a-kite-string.mp3",
+    "/packs/media/en/pulling-a-wagon-by-its-handle.mp3",
+    "/packs/media/en/pulling-on-your-socks.mp3",
+    "/packs/media/en/pulling-up-a-pail-from-a-well.mp3",
+    "/packs/media/en/pulling-weeds-out-of-the-ground.mp3",
+    "/packs/media/en/push.mp3",
+    "/packs/media/en/pushing-a-cart-at-the-palengke.mp3",
+    "/packs/media/en/pushing-a-friend-on-a-swing.mp3",
+    "/packs/media/en/pushing-a-stalled-jeepney.mp3",
+    "/packs/media/en/rain-falling-to-the-ground.mp3",
+    "/packs/media/en/rubbing-hands-to-make-them-warm.mp3",
+    "/packs/media/en/the-jeepney-driver-steps-on-the-brake-what-happens-to-the-jeepney.mp3",
+    "/packs/media/en/throwing-a-ball.mp3",
+    "/packs/media/en/two-children-push-a-box-from-opposite-sides-just-as-hard-what-happens.mp3",
+    "/packs/media/en/what-is-a-force.mp3",
+    "/packs/media/en/which-force-is-at-work.mp3",
+    "/packs/media/en/which-of-these-needs-the-biggest-push-to-move.mp3",
+    "/packs/media/en/which-one-is-a-pull.mp3",
+    "/packs/media/en/which-one-is-a-push.mp3",
+    "/packs/media/en/which-one-shows-a-magnet-pulling.mp3",
+    "/packs/media/en/which-one-shows-friction.mp3",
+    "/packs/media/en/which-one-shows-gravity.mp3",
+    "/packs/media/en/which-push-makes-a-toy-car-roll-the-fastest.mp3",
+    "/packs/media/en/why-must-you-push-a-swing-again-and-again-to-keep-it-going.mp3"
+  ]
+}

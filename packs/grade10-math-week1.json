@@ -1,0 +1,126 @@
+{
+  "id": "grade10-math-week1",
+  "title": "Grade 10 math, week 1",
+  "grade": "10",
+  "week": 1,
+  "skills": [
+    "g10-sequences",
+    "g10-polynomials"
+  ],
+  "lessons": {
+    "g10-sequences": {
+      "kinds": [
+        "arnth",
+        "arnth",
+        "arsum",
+        "geonth",
+        "geosum",
+        "inf",
+        "means",
+        "which",
+        "formula",
+        "word",
+        "word",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Arithmetic sequences",
+          "body": [
+            "Each term adds the same common difference d. aₙ = a₁ + (n − 1)d.",
+            "The sum of n terms is Sₙ = n(a₁ + aₙ)/2: pair the first and last terms."
+          ],
+          "ex": "arnth"
+        },
+        {
+          "head": "Geometric sequences",
+          "body": [
+            "Each term multiplies by the same common ratio r. aₙ = a₁ × r^(n − 1).",
+            "Sum of n terms: Sₙ = a₁(rⁿ − 1)/(r − 1). If −1 < r < 1, the infinite sum is a₁/(1 − r)."
+          ],
+          "ex": "geonth"
+        },
+        {
+          "head": "Which kind?",
+          "body": [
+            "Check differences (same: arithmetic) and ratios (same: geometric). Some sequences are neither."
+          ],
+          "ex": "which"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g10-polynomials": {
+      "kinds": [
+        "rem",
+        "rem",
+        "findk",
+        "quot",
+        "quot",
+        "which",
+        "power"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Synthetic division",
+          "body": [
+            "To divide by x − a, write the coefficients (with 0 for any missing power). Bring the first down, multiply by a, add to the next, and repeat. The last number is the remainder."
+          ],
+          "ex": "quot"
+        },
+        {
+          "head": "The remainder theorem",
+          "body": [
+            "When P(x) is divided by x − a, the remainder is P(a). No division needed. For x + 2, use a = −2."
+          ],
+          "ex": "rem"
+        },
+        {
+          "head": "The factor theorem",
+          "body": [
+            "x − a is a factor of P(x) exactly when P(a) = 0."
+          ],
+          "ex": "findk"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

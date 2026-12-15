@@ -1,0 +1,1095 @@
+{
+  "id": "grade7-sci-week1",
+  "title": "Grade 7 science, week 1",
+  "grade": "7",
+  "week": 1,
+  "skills": [
+    "g7-sci-method",
+    "g7-sci-cells"
+  ],
+  "lessons": {
+    "g7-sci-method": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          4
+        ],
+        [
+          "vars",
+          3
+        ],
+        [
+          "trend",
+          4
+        ]
+      ],
+      "exps": [
+        {
+          "setup": "{name} wants to know if the amount of sunlight changes how tall pechay plants grow. Four pots get 0, 2, 4 and 6 hours of sunlight a day. After two weeks, {name} measures each plant.",
+          "iv": "the hours of sunlight",
+          "dv": "the height of the plants",
+          "ctrl": [
+            "the amount of water",
+            "the kind of soil",
+            "the size of the pots"
+          ]
+        },
+        {
+          "setup": "{name} tests whether salt makes ice melt faster. Equal ice cubes get 0, 1, 2 and 3 teaspoons of salt, and {name} times how long each takes to melt.",
+          "iv": "the amount of salt",
+          "dv": "the time to melt",
+          "ctrl": [
+            "the size of the ice cubes",
+            "the room temperature",
+            "the kind of salt"
+          ]
+        },
+        {
+          "setup": "{name} drops the same ball from 50 cm, 100 cm and 150 cm onto the same floor and measures how high it bounces.",
+          "iv": "the drop height",
+          "dv": "the bounce height",
+          "ctrl": [
+            "the ball used",
+            "the floor surface",
+            "how the ball is let go"
+          ]
+        },
+        {
+          "setup": "{name} drops one sugar cube into water at 20 °C, 40 °C and 60 °C, stirs the same way each time, and times how long it takes to dissolve.",
+          "iv": "the water temperature",
+          "dv": "the time to dissolve",
+          "ctrl": [
+            "the amount of water",
+            "the size of the sugar cube",
+            "the stirring"
+          ]
+        },
+        {
+          "setup": "{name} rolls a toy car down a ramp raised to 10 cm, 20 cm and 30 cm and measures how far it rolls across the floor.",
+          "iv": "the ramp height",
+          "dv": "the distance the car rolls",
+          "ctrl": [
+            "the toy car",
+            "the floor surface",
+            "the length of the ramp"
+          ]
+        },
+        {
+          "setup": "{name} puts bread slices in a dry box, a damp box and a wet box and counts the days until mold appears.",
+          "iv": "how moist the bread is",
+          "dv": "the days until mold appears",
+          "ctrl": [
+            "the kind of bread",
+            "the size of the slices",
+            "where the boxes are kept"
+          ]
+        },
+        {
+          "setup": "{name} gives mongo seeds 5 mL, 10 mL or 20 mL of water a day and counts how many sprout in a week.",
+          "iv": "the amount of water",
+          "dv": "the number of seeds that sprout",
+          "ctrl": [
+            "the number of seeds in each cup",
+            "the kind of seeds",
+            "the kind of cup"
+          ]
+        },
+        {
+          "setup": "{name} swings a pendulum on strings 20 cm, 40 cm and 60 cm long and counts the swings in 30 seconds.",
+          "iv": "the length of the string",
+          "dv": "the number of swings in 30 seconds",
+          "ctrl": [
+            "the weight hanging on the string",
+            "how far it is pulled back",
+            "the time counted"
+          ]
+        },
+        {
+          "setup": "{name} paints three tin cans black, white and silver, fills each with the same amount of water, leaves them in the sun, and measures the water temperature after an hour.",
+          "iv": "the color of the can",
+          "dv": "the water temperature",
+          "ctrl": [
+            "the amount of water",
+            "the time in the sun",
+            "the size of the cans"
+          ]
+        },
+        {
+          "setup": "{name} soaks cloth strips in water and hangs them in the shade, in the sun and in front of a fan, then times how long each takes to dry.",
+          "iv": "where the cloth is hung",
+          "dv": "the drying time",
+          "ctrl": [
+            "the kind of cloth",
+            "the size of the strips",
+            "the amount of water soaked up"
+          ]
+        },
+        {
+          "setup": "{name} adds 1, 2 and 3 spoons of baking soda to the same amount of vinegar and measures how high the foam rises.",
+          "iv": "the amount of baking soda",
+          "dv": "the height of the foam",
+          "ctrl": [
+            "the amount of vinegar",
+            "the size of the cup",
+            "the kind of vinegar"
+          ]
+        },
+        {
+          "setup": "{name} waters tomato plants with tap water, rainwater and water from a canal, and measures their height after three weeks.",
+          "iv": "the kind of water",
+          "dv": "the height of the plants",
+          "ctrl": [
+            "the amount of water each day",
+            "the kind of soil",
+            "the amount of sunlight"
+          ]
+        }
+      ],
+      "trend": [
+        {
+          "name": "dissolve",
+          "setup": "{name} times how long a sugar cube takes to dissolve in water at different temperatures. Everything else is kept the same.",
+          "x": {
+            "label": "water temperature",
+            "unit": "°C",
+            "vals": [
+              20,
+              30,
+              40,
+              50,
+              60
+            ]
+          },
+          "y": {
+            "label": "time to dissolve",
+            "unit": "s",
+            "start": [
+              70,
+              90
+            ],
+            "step": [
+              4,
+              6
+            ]
+          },
+          "dir": -1,
+          "iv": "the water temperature",
+          "dv": "the time to dissolve",
+          "ctrl": [
+            "the amount of water",
+            "the size of the sugar cube"
+          ],
+          "concl": "Sugar dissolves faster in warmer water.",
+          "wrongConcl": [
+            "Sugar dissolves faster in colder water.",
+            "Temperature does not change how fast sugar dissolves.",
+            "Warm water makes sugar cubes bigger."
+          ]
+        },
+        {
+          "name": "sunlight",
+          "setup": "{name} grows mongo seedlings with different hours of sunlight a day and measures them after a week.",
+          "x": {
+            "label": "hours of sunlight",
+            "unit": "h",
+            "vals": [
+              0,
+              2,
+              4,
+              6,
+              8
+            ]
+          },
+          "y": {
+            "label": "height",
+            "unit": "cm",
+            "start": [
+              2,
+              3
+            ],
+            "step": [
+              1,
+              2
+            ]
+          },
+          "dir": 1,
+          "iv": "the hours of sunlight",
+          "dv": "the height of the seedlings",
+          "ctrl": [
+            "the amount of water",
+            "the kind of soil"
+          ],
+          "concl": "In this test, seedlings that got more sunlight grew taller.",
+          "wrongConcl": [
+            "Seedlings grow best in the dark.",
+            "Sunlight has no effect on growth.",
+            "Seedlings need 0 hours of sunlight."
+          ]
+        },
+        {
+          "name": "bounce",
+          "setup": "{name} drops the same rubber ball from different heights onto the same floor and measures how high it bounces.",
+          "x": {
+            "label": "drop height",
+            "unit": "cm",
+            "vals": [
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "y": {
+            "label": "bounce height",
+            "unit": "cm",
+            "start": [
+              10,
+              14
+            ],
+            "step": [
+              5,
+              6
+            ]
+          },
+          "dir": 1,
+          "iv": "the drop height",
+          "dv": "the bounce height",
+          "ctrl": [
+            "the ball used",
+            "the floor surface"
+          ],
+          "concl": "The higher the drop, the higher the bounce.",
+          "wrongConcl": [
+            "The higher the drop, the lower the bounce.",
+            "Drop height does not affect the bounce.",
+            "The ball bounces higher than it was dropped."
+          ]
+        },
+        {
+          "name": "ramp",
+          "setup": "{name} lets a toy car roll down a ramp set at different heights and measures how far it rolls on the floor.",
+          "x": {
+            "label": "ramp height",
+            "unit": "cm",
+            "vals": [
+              5,
+              10,
+              15,
+              20,
+              25
+            ]
+          },
+          "y": {
+            "label": "distance rolled",
+            "unit": "cm",
+            "start": [
+              40,
+              60
+            ],
+            "step": [
+              10,
+              15
+            ]
+          },
+          "dir": 1,
+          "iv": "the ramp height",
+          "dv": "the distance rolled",
+          "ctrl": [
+            "the toy car",
+            "the floor surface"
+          ],
+          "concl": "A higher ramp makes the car roll farther.",
+          "wrongConcl": [
+            "A higher ramp makes the car roll a shorter distance.",
+            "Ramp height has no effect.",
+            "The car rolls farthest from the lowest ramp."
+          ]
+        },
+        {
+          "name": "ice",
+          "setup": "{name} sprinkles different amounts of salt on equal ice cubes and times how long each takes to melt.",
+          "x": {
+            "label": "salt",
+            "unit": "teaspoons",
+            "vals": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "y": {
+            "label": "time to melt",
+            "unit": "min",
+            "start": [
+              40,
+              50
+            ],
+            "step": [
+              2,
+              3
+            ]
+          },
+          "dir": -1,
+          "iv": "the amount of salt",
+          "dv": "the time to melt",
+          "ctrl": [
+            "the size of the ice cubes",
+            "the room temperature"
+          ],
+          "concl": "More salt made the ice melt faster.",
+          "wrongConcl": [
+            "More salt made the ice melt slower.",
+            "Salt has no effect on melting.",
+            "Salt turns ice into sugar."
+          ]
+        },
+        {
+          "name": "foam",
+          "setup": "{name} adds different amounts of baking soda to the same amount of vinegar and measures how high the foam rises.",
+          "x": {
+            "label": "baking soda",
+            "unit": "spoons",
+            "vals": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "y": {
+            "label": "foam height",
+            "unit": "cm",
+            "start": [
+              2,
+              3
+            ],
+            "step": [
+              1,
+              2
+            ]
+          },
+          "dir": 1,
+          "iv": "the amount of baking soda",
+          "dv": "the foam height",
+          "ctrl": [
+            "the amount of vinegar",
+            "the size of the cup"
+          ],
+          "concl": "In this test, more baking soda made more foam.",
+          "wrongConcl": [
+            "More baking soda made less foam.",
+            "Baking soda has no effect on the foam.",
+            "The foam comes only from the cup."
+          ]
+        }
+      ],
+      "bank": [
+        {
+          "q": "What is a hypothesis?",
+          "a": "A testable guess that answers the question",
+          "o": [
+            "A proven fact",
+            "The list of materials",
+            "The last step of the report"
+          ],
+          "why": "A hypothesis is a possible answer you can test, often written “If …, then …”."
+        },
+        {
+          "q": "Which is a testable hypothesis?",
+          "a": "If pechay gets more sunlight, then it will grow taller.",
+          "o": [
+            "Pechay is the best vegetable.",
+            "Plants are beautiful.",
+            "Sunlight is nicest in the morning."
+          ],
+          "why": "It names what will be changed (sunlight) and what will be measured (height), so an experiment can test it."
+        },
+        {
+          "q": "Why do scientists repeat an experiment several times?",
+          "a": "To check that the results are reliable",
+          "o": [
+            "To use up the materials",
+            "To change the hypothesis each time",
+            "To make the report longer"
+          ],
+          "why": "One result could be a fluke. Repeating it shows whether the results agree."
+        },
+        {
+          "q": "What is a control group?",
+          "a": "A group that does not get the thing being tested, used for comparison",
+          "o": [
+            "The group that gets the most of the thing being tested",
+            "The person who checks the work",
+            "The variable that is measured"
+          ],
+          "why": "The control group shows what happens without the change, so you can compare."
+        },
+        {
+          "q": "In a fair test, how many variables are changed on purpose at a time?",
+          "a": "One",
+          "o": [
+            "Two",
+            "All of them",
+            "None"
+          ],
+          "why": "Change only one thing. Then you know that thing caused any difference in the results."
+        },
+        {
+          "q": "Mika’s results do not support her hypothesis. What should she do?",
+          "a": "Report the results honestly and try a new hypothesis",
+          "o": [
+            "Change the data to fit the hypothesis",
+            "Throw the results away",
+            "Say the experiment proved her right"
+          ],
+          "why": "Results that do not support a hypothesis are still useful. Scientists report them honestly and test new ideas."
+        },
+        {
+          "q": "Which is an observation, not an inference?",
+          "a": "The leaf is yellow and has brown spots.",
+          "o": [
+            "The plant is sick because it lacks water.",
+            "The plant will die next week.",
+            "Someone forgot to water the plant."
+          ],
+          "why": "An observation is what you see, hear, smell, touch or measure. An inference is an explanation you draw from it."
+        },
+        {
+          "q": "Which is a qualitative observation?",
+          "a": "The solution turned pink.",
+          "o": [
+            "The solution is at 25 °C.",
+            "There are 50 mL of solution.",
+            "The solution has a mass of 60 g."
+          ],
+          "why": "Qualitative observations describe qualities (color, smell, texture). Quantitative ones use numbers."
+        },
+        {
+          "q": "Which is a quantitative observation?",
+          "a": "The seedling is 4 cm tall.",
+          "o": [
+            "The seedling is green.",
+            "The seedling looks healthy.",
+            "The seedling smells fresh."
+          ],
+          "why": "Quantitative means it uses a number and a unit."
+        },
+        {
+          "q": "Which tool measures the volume of a liquid most precisely?",
+          "a": "A graduated cylinder",
+          "o": [
+            "A beaker",
+            "A ruler",
+            "A thermometer"
+          ],
+          "why": "A graduated cylinder is narrow with fine markings. A beaker’s markings are only rough."
+        },
+        {
+          "q": "What is the SI unit of mass?",
+          "a": "kilogram",
+          "o": [
+            "meter",
+            "liter",
+            "newton"
+          ],
+          "why": "Mass is measured in kilograms (or grams). Meters are for length, liters for volume, newtons for force."
+        },
+        {
+          "q": "Which graph best shows how a plant’s height changes over 10 days?",
+          "a": "A line graph",
+          "o": [
+            "A pie chart",
+            "A map",
+            "A table of names"
+          ],
+          "why": "A line graph shows how something changes over time."
+        },
+        {
+          "q": "On a graph, where does the independent variable usually go?",
+          "a": "On the x-axis (across)",
+          "o": [
+            "On the y-axis (up and down)",
+            "Only in the title",
+            "Nowhere"
+          ],
+          "why": "The independent variable goes across (x-axis). The dependent variable goes up (y-axis)."
+        },
+        {
+          "q": "What is a conclusion for?",
+          "a": "To say whether the results support the hypothesis",
+          "o": [
+            "To list the materials",
+            "To ask the first question",
+            "To give the safety rules"
+          ],
+          "why": "The conclusion sums up what the results showed about the hypothesis."
+        },
+        {
+          "q": "Ana tests one plant with fertilizer and one without. Why is this test weak?",
+          "a": "One plant may differ by chance; more plants give more reliable results",
+          "o": [
+            "Plants do not need fertilizer",
+            "Two plants are too many to measure",
+            "Fertilizer only works on many plants at once"
+          ],
+          "why": "A bigger sample makes it less likely that the result is just chance.",
+          "u": 1
+        },
+        {
+          "q": "Which safety rule is correct?",
+          "a": "Never taste chemicals, even ones that look harmless",
+          "o": [
+            "Smell chemicals by putting your nose right over the container",
+            "Eat snacks at the work table",
+            "Pour leftover chemicals back into the bottle"
+          ],
+          "why": "Never taste. To smell, wave the air gently toward your nose. Keep food away and never return chemicals to the bottle."
+        },
+        {
+          "q": "Question: “Does the temperature of water affect how much salt dissolves?” What is the dependent variable?",
+          "a": "The amount of salt that dissolves",
+          "o": [
+            "The temperature of the water",
+            "The kind of container",
+            "The kind of spoon"
+          ],
+          "why": "The amount of salt that dissolves is measured; it may depend on the temperature."
+        },
+        {
+          "q": "Data that do not support a hypothesis are…",
+          "a": "still useful, because they show the hypothesis may be wrong",
+          "o": [
+            "useless and should be erased",
+            "proof that science does not work",
+            "a reason to stop doing science"
+          ],
+          "why": "Science moves forward by testing ideas, including ones that turn out wrong."
+        }
+      ],
+      "learn": [
+        {
+          "h": "Asking and testing",
+          "p": [
+            "Science starts with a question you can test, like “Does salt make ice melt faster?”",
+            "A hypothesis is a testable guess: “If I add more salt, then the ice will melt faster.”",
+            "An experiment tests the hypothesis. The results support it or they do not. Both are useful."
+          ],
+          "tags": [
+            "bank"
+          ]
+        },
+        {
+          "h": "Three kinds of variables",
+          "p": [
+            "A fair test changes only one thing at a time, so you know what caused the result."
+          ],
+          "terms": [
+            [
+              "Independent",
+              "What you change on purpose (the amount of salt)."
+            ],
+            [
+              "Dependent",
+              "What you measure (the time to melt)."
+            ],
+            [
+              "Controlled",
+              "What you keep the same (ice size, room, kind of salt)."
+            ]
+          ],
+          "tags": [
+            "vars",
+            "trend"
+          ]
+        },
+        {
+          "h": "Reading results",
+          "p": [
+            "The independent variable goes in the first column of a table, or across the bottom of a graph.",
+            "Look for a pattern: does the result go up, go down, or stay the same?",
+            "To predict between two rows, go halfway between their results.",
+            "A result that breaks the pattern should be checked: repeat that trial."
+          ],
+          "tags": [
+            "trend"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Does salt make ice melt faster?",
+        "need": [
+          "4 ice cubes of the same size",
+          "4 small plates or saucers",
+          "salt",
+          "a teaspoon",
+          "a clock or phone timer",
+          "paper and pencil"
+        ],
+        "steps": [
+          "Label the plates 0, 1, 2 and 3 (teaspoons of salt).",
+          "Put one ice cube on each plate at the same time, in the same room.",
+          "Sprinkle the labelled amount of salt on each cube.",
+          "Check every 5 minutes and write down when each cube has fully melted.",
+          "Make a table, then say which variable you changed, which you measured and which you kept the same."
+        ],
+        "safe": "Do not taste the salty water. Wipe up spills so no one slips.",
+        "see": "The cubes with more salt should melt sooner. If one result does not fit the pattern, repeat that trial."
+      }
+    },
+    "g7-sci-cells": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          4
+        ],
+        [
+          "cell",
+          4
+        ],
+        [
+          "mag",
+          2
+        ],
+        [
+          "seq",
+          1
+        ],
+        [
+          "sort",
+          2
+        ]
+      ],
+      "seq": [
+        {
+          "name": "levels",
+          "steps": [
+            "cell",
+            "tissue",
+            "organ",
+            "organ system",
+            "organism"
+          ],
+          "next": "Living things are organized from small to large. What level comes right after {x}?",
+          "prev": "From small to large, what level comes right before {x}?",
+          "ends": [
+            {
+              "q": "Which of these is the largest level of organization?",
+              "end": "last"
+            },
+            {
+              "q": "Which of these is the smallest level of organization?",
+              "end": "first"
+            }
+          ],
+          "why": "From smallest to largest: cell → tissue → organ → organ system → organism."
+        }
+      ],
+      "sort": [
+        {
+          "name": "levels",
+          "ask": "Which of these is {acat}?",
+          "back": "{X} is an example of which level of organization?",
+          "tip": "Cell: one unit. Tissue: many similar cells. Organ: tissues working together. Organ system: organs working together. Organism: the whole living thing.",
+          "cats": {
+            "cell": [
+              "a red blood cell",
+              "a nerve cell",
+              "an onion skin cell",
+              "a cheek cell"
+            ],
+            "tissue": [
+              "muscle tissue",
+              "nerve tissue",
+              "skin tissue"
+            ],
+            "organ": [
+              "the heart",
+              "a lung",
+              "the stomach",
+              "a leaf",
+              "the brain"
+            ],
+            "organ system": [
+              "the digestive system",
+              "the circulatory system",
+              "the nervous system",
+              "the respiratory system"
+            ],
+            "organism": [
+              "a carabao",
+              "a mango tree",
+              "a frog",
+              "a person"
+            ]
+          },
+          "why": {
+            "cell": "A cell is the smallest unit of life.",
+            "tissue": "A tissue is a group of similar cells doing one job.",
+            "organ": "An organ is made of different tissues working together.",
+            "organ system": "An organ system is a group of organs working together.",
+            "organism": "An organism is a whole living thing."
+          }
+        },
+        {
+          "name": "parts",
+          "ask": "Which of these is found in {cat}?",
+          "back": "{X}: where is this found?",
+          "cats": {
+            "plant cells only": [
+              "the cell wall",
+              "chloroplasts",
+              "a large central vacuole"
+            ],
+            "both plant and animal cells": [
+              "the nucleus",
+              "the cell membrane",
+              "mitochondria",
+              "cytoplasm"
+            ]
+          },
+          "why": {
+            "plant cells only": "Plant cells have a cell wall, chloroplasts and a large vacuole; animal cells do not.",
+            "both plant and animal cells": "Plant and animal cells both have a nucleus, a cell membrane, cytoplasm and mitochondria."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "Who first used the word “cell” after looking at cork under a microscope?",
+          "a": "Robert Hooke",
+          "o": [
+            "Anton van Leeuwenhoek",
+            "Charles Darwin",
+            "Gregor Mendel"
+          ],
+          "why": "In 1665 Robert Hooke saw tiny boxes in cork and called them cells."
+        },
+        {
+          "q": "Which idea is part of the cell theory?",
+          "a": "All living things are made of one or more cells.",
+          "o": [
+            "All cells have a cell wall.",
+            "Cells can form from non-living things.",
+            "Only animals are made of cells."
+          ],
+          "why": "Cell theory: all living things are made of cells, the cell is the basic unit of life, and cells come from other cells."
+        },
+        {
+          "q": "Where is most of the DNA in a plant or animal cell?",
+          "a": "In the nucleus",
+          "o": [
+            "In the cell wall",
+            "In the vacuole",
+            "In the cell membrane"
+          ],
+          "why": "The nucleus holds the DNA, the instructions that control the cell."
+        },
+        {
+          "q": "Why can plant cells make their own food while animal cells cannot?",
+          "a": "Plant cells have chloroplasts",
+          "o": [
+            "Plant cells have a nucleus",
+            "Plant cells have a cell membrane",
+            "Plant cells have no mitochondria"
+          ],
+          "why": "Chloroplasts use light energy to make food (photosynthesis). Animal cells have none."
+        },
+        {
+          "q": "Which cell part is called the “powerhouse of the cell”?",
+          "a": "mitochondrion",
+          "o": [
+            "nucleus",
+            "vacuole",
+            "cell wall"
+          ],
+          "why": "Mitochondria release energy from food in cellular respiration."
+        },
+        {
+          "q": "Bacteria are prokaryotes. How are their cells different from plant and animal cells?",
+          "a": "They have no nucleus",
+          "o": [
+            "They have no DNA",
+            "They are always bigger",
+            "They all have chloroplasts"
+          ],
+          "why": "Prokaryotic cells have DNA, but it is not inside a nucleus."
+        },
+        {
+          "q": "Which is a one-celled (unicellular) organism?",
+          "a": "an amoeba",
+          "o": [
+            "a mushroom",
+            "a frog",
+            "a hibiscus plant"
+          ],
+          "why": "An amoeba is a single cell that does everything to stay alive."
+        },
+        {
+          "q": "On which part of the microscope do you place the slide?",
+          "a": "the stage",
+          "o": [
+            "the eyepiece",
+            "the objective lens",
+            "the base"
+          ],
+          "why": "The slide rests on the stage and is held by the stage clips."
+        },
+        {
+          "q": "With the low-power objective, which knob do you use first to focus?",
+          "a": "the coarse adjustment knob",
+          "o": [
+            "the fine adjustment knob",
+            "the diaphragm",
+            "the arm"
+          ],
+          "why": "The coarse knob moves the stage a lot to find the image. Use the fine knob after that.",
+          "t": "scope"
+        },
+        {
+          "q": "Under high power, which knob should you use to focus?",
+          "a": "the fine adjustment knob",
+          "o": [
+            "the coarse adjustment knob",
+            "the stage clip",
+            "the base"
+          ],
+          "why": "At high power the lens is close to the slide. The coarse knob could crack the slide.",
+          "t": "scope"
+        },
+        {
+          "q": "Which part controls how much light passes through the specimen?",
+          "a": "the diaphragm",
+          "o": [
+            "the eyepiece",
+            "the arm",
+            "the coarse adjustment knob"
+          ],
+          "why": "The diaphragm opens and closes to let in more or less light.",
+          "t": "scope"
+        },
+        {
+          "q": "How should you carry a microscope?",
+          "a": "One hand on the arm and the other under the base",
+          "o": [
+            "By the eyepiece with one hand",
+            "By the stage with one hand",
+            "Upside down by the base"
+          ],
+          "why": "Holding the arm and base keeps it steady so it does not fall apart or drop.",
+          "t": "scope"
+        },
+        {
+          "q": "Which objective lens should you start with?",
+          "a": "the lowest power",
+          "o": [
+            "the highest power",
+            "any lens, it does not matter",
+            "no lens at all"
+          ],
+          "why": "Low power shows a wider area, so it is easier to find the specimen first.",
+          "t": "scope"
+        },
+        {
+          "q": "Why add a drop of iodine to an onion skin slide?",
+          "a": "To stain cell parts so they are easier to see",
+          "o": [
+            "To kill germs on the slide",
+            "To make the cells grow",
+            "To glue the slide to the stage"
+          ],
+          "why": "A stain colors parts like the nucleus, so they stand out.",
+          "t": "scope"
+        },
+        {
+          "q": "You switch from the 10× to the 40× objective. What happens to what you see?",
+          "a": "You see a smaller area, but bigger",
+          "o": [
+            "You see a larger area",
+            "Nothing changes",
+            "The image disappears for good"
+          ],
+          "why": "Higher power makes things look bigger, so less of the slide fits in view.",
+          "u": 1,
+          "t": "scope"
+        },
+        {
+          "q": "What is a tissue?",
+          "a": "A group of similar cells working together",
+          "o": [
+            "One single cell",
+            "A group of different organs",
+            "An organism with one cell"
+          ],
+          "why": "Similar cells doing one job form a tissue, like muscle tissue."
+        },
+        {
+          "q": "Which statement about cells is correct?",
+          "a": "Nerve cells and muscle cells have different shapes because they do different jobs.",
+          "o": [
+            "All cells in the body have the same shape.",
+            "Nerve cells are round so they can roll.",
+            "Only plant cells have special jobs."
+          ],
+          "why": "A cell’s shape fits its job: long nerve cells carry signals; muscle cells can contract."
+        },
+        {
+          "q": "Under a microscope you see cells with cell walls and chloroplasts. The sample most likely came from…",
+          "a": "a leaf",
+          "o": [
+            "a cheek scraping",
+            "a drop of blood",
+            "chicken meat"
+          ],
+          "why": "Cell walls and chloroplasts are found in plant cells, and leaves are full of chloroplasts.",
+          "u": 1
+        }
+      ],
+      "learn": [
+        {
+          "h": "Cells are the units of life",
+          "p": [
+            "Every living thing is made of cells: bacteria and amoebas of one cell, people and mango trees of millions.",
+            "New cells come only from cells that already exist.",
+            "Similar cells form tissues, tissues form organs, and organs form organ systems."
+          ],
+          "tags": [
+            "seq",
+            "sort",
+            "bank"
+          ]
+        },
+        {
+          "h": "Inside a plant cell",
+          "p": [
+            "Plant cells have a cell wall, chloroplasts and a large vacuole, as well as the parts animal cells have."
+          ],
+          "fig": {
+            "f": "cell",
+            "kind": "plant"
+          },
+          "parts": [
+            {
+              "id": "cell wall",
+              "name": "Cell wall",
+              "does": "Gives a plant cell a firm shape and support."
+            },
+            {
+              "id": "cell membrane",
+              "name": "Cell membrane",
+              "does": "Controls what goes into and out of the cell."
+            },
+            {
+              "id": "nucleus",
+              "name": "Nucleus",
+              "does": "Holds the DNA and controls the cell."
+            },
+            {
+              "id": "cytoplasm",
+              "name": "Cytoplasm",
+              "does": "Is the jelly-like fluid where much of the cell’s work happens."
+            },
+            {
+              "id": "mitochondrion",
+              "name": "Mitochondrion",
+              "does": "Releases energy from food (cellular respiration)."
+            },
+            {
+              "id": "chloroplast",
+              "name": "Chloroplast",
+              "does": "Makes food using light energy (photosynthesis)."
+            },
+            {
+              "id": "vacuole",
+              "name": "Vacuole",
+              "does": "Stores water and other materials."
+            }
+          ],
+          "tags": [
+            "cell"
+          ]
+        },
+        {
+          "h": "Inside an animal cell",
+          "p": [
+            "Animal cells have no cell wall and no chloroplasts. Animals get food by eating."
+          ],
+          "fig": {
+            "f": "cell",
+            "kind": "animal"
+          },
+          "parts": [
+            {
+              "id": "cell membrane",
+              "name": "Cell membrane",
+              "does": "Controls what goes into and out of the cell."
+            },
+            {
+              "id": "nucleus",
+              "name": "Nucleus",
+              "does": "Holds the DNA and controls the cell."
+            },
+            {
+              "id": "cytoplasm",
+              "name": "Cytoplasm",
+              "does": "Is the jelly-like fluid where much of the cell’s work happens."
+            },
+            {
+              "id": "mitochondrion",
+              "name": "Mitochondrion",
+              "does": "Releases energy from food (cellular respiration)."
+            }
+          ],
+          "tags": [
+            "cell"
+          ]
+        },
+        {
+          "h": "Using a microscope",
+          "p": [],
+          "steps": [
+            "Carry it with one hand on the arm and one under the base.",
+            "Start with the lowest-power objective and the coarse knob.",
+            "Switch to a higher power, then focus only with the fine knob.",
+            "Total magnification = eyepiece × objective: 10× × 40× = 400×."
+          ],
+          "tags": [
+            "mag",
+            "scope"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "A cell in a bag",
+        "need": [
+          "a clear plastic bag with a zipper",
+          "water",
+          "a small round fruit such as a calamansi (nucleus)",
+          "a few beans (mitochondria)",
+          "a few green peas or leaves cut small (chloroplasts)",
+          "a small box that the bag fits in (cell wall)"
+        ],
+        "steps": [
+          "Half fill the bag with water: this is the cytoplasm, and the bag is the cell membrane.",
+          "Add the calamansi as the nucleus and the beans as mitochondria. Close the bag: this is an animal cell.",
+          "Add the green pieces as chloroplasts and put the bag in the box: now it is a plant cell.",
+          "Explain each part and its job to the grown-up."
+        ],
+        "safe": "Wash your hands before and after. Do not eat the food afterwards. Clean up spilled water.",
+        "see": "Only the plant cell model has a cell wall (the box) and chloroplasts (the green pieces)."
+      }
+    }
+  },
+  "assets": []
+}

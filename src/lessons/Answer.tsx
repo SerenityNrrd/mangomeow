@@ -42,7 +42,8 @@ export function AnswerTools({ item, input, onAnswer }: { item: Item; input: Inpu
     e.preventDefault()
     const v = text.trim().toLowerCase()
     if (!v) return
-    onAnswer(input.type === 'number' ? Number(v) : v)
+    // "4,352" and "4 352" are the same number.
+    onAnswer(input.type === 'number' ? Number(v.replace(/[,\s]/g, '')) : v)
   }
   return (
     <div class="tools">
@@ -60,8 +61,8 @@ export function AnswerTools({ item, input, onAnswer }: { item: Item; input: Inpu
       {typing && offer === null && (
         <form class="typed" onSubmit={submit}>
           <input value={text} aria-label="Type your answer" autoFocus autoComplete="off" autoCapitalize="off" spellcheck={false}
-            inputMode={input.type === 'number' ? 'numeric' : 'text'} maxLength={input.type === 'number' ? 2 : 12}
-            onInput={e => setText(input.type === 'number' ? e.currentTarget.value.replace(/\D/g, '') : e.currentTarget.value)} />
+            inputMode={input.type === 'number' ? 'decimal' : 'text'} maxLength={input.type === 'number' ? 10 : 24}
+            onInput={e => setText(input.type === 'number' ? e.currentTarget.value.replace(/[^\d.,\s-]/g, '') : e.currentTarget.value)} />
           <button class="btn" disabled={!text.trim()}>OK</button>
         </form>
       )}

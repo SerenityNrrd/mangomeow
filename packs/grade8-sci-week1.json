@@ -1,0 +1,766 @@
+{
+  "id": "grade8-sci-week1",
+  "title": "Grade 8 science, week 1",
+  "grade": "8",
+  "week": 1,
+  "skills": [
+    "g8-sci-ecosystems",
+    "g8-sci-atoms"
+  ],
+  "lessons": {
+    "g8-sci-ecosystems": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          4
+        ],
+        [
+          "chain",
+          4
+        ],
+        [
+          "energy10",
+          2
+        ],
+        [
+          "sort",
+          2
+        ]
+      ],
+      "chains": [
+        {
+          "where": "a rice field",
+          "names": [
+            "rice plant",
+            "grasshopper",
+            "frog",
+            "snake",
+            "hawk"
+          ]
+        },
+        {
+          "where": "the open sea",
+          "names": [
+            "phytoplankton",
+            "zooplankton",
+            "anchovy",
+            "tuna",
+            "shark"
+          ]
+        },
+        {
+          "where": "a forest",
+          "names": [
+            "mango tree",
+            "caterpillar",
+            "maya bird",
+            "snake"
+          ]
+        },
+        {
+          "where": "a pond",
+          "names": [
+            "algae",
+            "snail",
+            "duck"
+          ]
+        },
+        {
+          "where": "a mangrove forest",
+          "names": [
+            "mangrove tree",
+            "crab",
+            "heron"
+          ]
+        },
+        {
+          "where": "a grassland",
+          "names": [
+            "grass",
+            "grasshopper",
+            "lizard",
+            "hawk"
+          ]
+        },
+        {
+          "where": "a coral reef",
+          "names": [
+            "algae",
+            "parrotfish",
+            "lapu-lapu (grouper)",
+            "shark"
+          ]
+        },
+        {
+          "where": "a cornfield",
+          "names": [
+            "corn plant",
+            "rat",
+            "owl"
+          ]
+        }
+      ],
+      "sort": [
+        {
+          "name": "relations",
+          "ask": "Which of these is an example of {cat}?",
+          "back": "{X}: which kind of relationship is this?",
+          "tip": "Ask who gains and who loses: both gain (mutualism); one gains, the other is not affected (commensalism); one gains by harming its host (parasitism); one eats the other (predation); both lose a little (competition).",
+          "cats": {
+            "mutualism": [
+              "a bee drinking nectar and carrying pollen between flowers",
+              "a clownfish living among the tentacles of a sea anemone",
+              "bacteria in the roots of mongo plants supplying nitrogen to the plant"
+            ],
+            "commensalism": [
+              "an orchid growing on a tree branch",
+              "barnacles riding on a whale",
+              "a bird building its nest in a tree"
+            ],
+            "parasitism": [
+              "a tick sucking blood from a dog",
+              "lice living in a person’s hair",
+              "a tapeworm living in a pig’s intestine"
+            ],
+            "predation": [
+              "an owl catching a rat",
+              "a frog eating a grasshopper",
+              "a snake swallowing a frog"
+            ],
+            "competition": [
+              "two kinds of birds feeding on the fruit of the same tree",
+              "weeds and rice plants taking the same water and sunlight",
+              "two kinds of fish in a pond eating the same insects"
+            ]
+          },
+          "why": {
+            "mutualism": "Both living things gain.",
+            "commensalism": "One gains; the other is neither helped nor harmed.",
+            "parasitism": "One lives on or in the other and harms it.",
+            "predation": "One animal hunts and eats the other.",
+            "competition": "Both need the same limited resource, so each gets less."
+          }
+        },
+        {
+          "name": "factors",
+          "ask": "Which of these is {acat}?",
+          "back": "{X}: living or non-living part of the ecosystem?",
+          "tip": "Biotic means living or once living. Abiotic means never living: light, water, air, soil minerals, temperature.",
+          "cats": {
+            "biotic (living) factor": [
+              "bacteria in the soil",
+              "grass",
+              "earthworms",
+              "fungi on a log"
+            ],
+            "abiotic (non-living) factor": [
+              "sunlight",
+              "temperature",
+              "minerals in the soil",
+              "rainfall"
+            ]
+          },
+          "why": {
+            "biotic (living) factor": "It is a living thing.",
+            "abiotic (non-living) factor": "It is a non-living part of the environment."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "In most ecosystems, where does the energy come from first?",
+          "a": "the sun",
+          "o": [
+            "the soil",
+            "water",
+            "decomposers"
+          ],
+          "why": "Producers capture sunlight; the energy then passes along food chains."
+        },
+        {
+          "q": "Which organisms break down dead plants and animals and return nutrients to the soil?",
+          "a": "decomposers",
+          "o": [
+            "producers",
+            "herbivores",
+            "predators"
+          ],
+          "why": "Decomposers such as bacteria and fungi recycle nutrients."
+        },
+        {
+          "q": "Which is a decomposer?",
+          "a": "a mushroom",
+          "o": [
+            "a grasshopper",
+            "a rice plant",
+            "a hawk"
+          ],
+          "why": "Mushrooms are fungi that feed on dead matter and break it down."
+        },
+        {
+          "q": "Why are there usually far fewer hawks than grasshoppers in a rice field?",
+          "a": "Energy is lost at each level, so less is left for animals at the top",
+          "o": [
+            "Hawks are lazier",
+            "Grasshoppers live longer",
+            "Hawks do not need energy"
+          ],
+          "why": "Only about 10% of the energy passes up each level, so the top can feed only a few animals.",
+          "u": 1
+        },
+        {
+          "q": "An animal that eats only plants is a…",
+          "a": "herbivore",
+          "o": [
+            "carnivore",
+            "omnivore",
+            "decomposer"
+          ],
+          "why": "Herbivores eat plants; carnivores eat animals; omnivores eat both."
+        },
+        {
+          "q": "A person who eats rice, vegetables and fish is…",
+          "a": "an omnivore",
+          "o": [
+            "a herbivore",
+            "a carnivore",
+            "a producer"
+          ],
+          "why": "Eating both plants and animals makes you an omnivore."
+        },
+        {
+          "q": "In photosynthesis, plants take in carbon dioxide and give off…",
+          "a": "oxygen",
+          "o": [
+            "nitrogen",
+            "carbon monoxide",
+            "methane"
+          ],
+          "why": "Plants use light, water and carbon dioxide to make sugar, and release oxygen.",
+          "t": "cycle"
+        },
+        {
+          "q": "Which process returns carbon dioxide to the air?",
+          "a": "respiration by plants and animals",
+          "o": [
+            "photosynthesis",
+            "condensation",
+            "freezing"
+          ],
+          "why": "Living things break down food in respiration and breathe out carbon dioxide. Burning fuel does too.",
+          "t": "cycle"
+        },
+        {
+          "q": "In the water cycle, what is it called when water vapor cools and forms clouds?",
+          "a": "condensation",
+          "o": [
+            "evaporation",
+            "precipitation",
+            "transpiration"
+          ],
+          "why": "Cooling vapor condenses into tiny droplets that make clouds.",
+          "t": "cycle"
+        },
+        {
+          "q": "In the water cycle, rain, hail and snow are called…",
+          "a": "precipitation",
+          "o": [
+            "evaporation",
+            "condensation",
+            "transpiration"
+          ],
+          "why": "Precipitation is water falling from clouds.",
+          "t": "cycle"
+        },
+        {
+          "q": "Water given off through the leaves of plants is called…",
+          "a": "transpiration",
+          "o": [
+            "condensation",
+            "precipitation",
+            "filtration"
+          ],
+          "why": "Plants take up water through roots and release vapor from their leaves.",
+          "t": "cycle"
+        },
+        {
+          "q": "Plants cannot use nitrogen gas from the air directly. How does nitrogen get into plants?",
+          "a": "Bacteria change it into forms that roots can absorb",
+          "o": [
+            "Leaves breathe it in",
+            "Animals hand it to plants",
+            "It falls only as snow"
+          ],
+          "why": "Nitrogen-fixing bacteria, many living in the roots of beans and other legumes, change nitrogen gas into forms plants can use.",
+          "t": "cycle"
+        },
+        {
+          "q": "What is a population?",
+          "a": "All the members of one species living in one area",
+          "o": [
+            "All the living and non-living things in an area",
+            "All the different species in an area",
+            "One single organism"
+          ],
+          "why": "A population is one species in one place, like all the frogs in a rice field."
+        },
+        {
+          "q": "What is a community?",
+          "a": "All the populations of different species living in one area",
+          "o": [
+            "All the members of one species",
+            "Only the non-living things in an area",
+            "One family of animals"
+          ],
+          "why": "A community is all the living things in an area. Add the non-living parts and you have an ecosystem."
+        },
+        {
+          "q": "Cutting down the mangroves along a coast most likely leads to…",
+          "a": "fewer young fish and crabs, and worse damage from storm surges",
+          "o": [
+            "more fish, because mangroves block them",
+            "no change to the coast",
+            "cleaner water"
+          ],
+          "why": "Mangroves shelter young fish and crabs and break the force of waves and storm surges.",
+          "u": 1
+        },
+        {
+          "q": "A food web is better than a single food chain at showing that…",
+          "a": "most animals eat, and are eaten by, more than one kind of organism",
+          "o": [
+            "energy goes from top predators down to plants",
+            "plants eat animals",
+            "only one animal lives in each ecosystem"
+          ],
+          "why": "Real feeding links cross over each other, like a web."
+        },
+        {
+          "q": "Fertilizer runs off into a lake and algae grow very fast. When the algae die and rot, many fish die. Why?",
+          "a": "Decay uses up the oxygen in the water",
+          "o": [
+            "Algae eat the fish",
+            "The water gets too cold",
+            "Fish are allergic to green water"
+          ],
+          "why": "Bacteria that rot the dead algae use up dissolved oxygen, so fish suffocate.",
+          "u": 1
+        }
+      ],
+      "learn": [
+        {
+          "h": "Who eats whom",
+          "p": [
+            "Producers (plants, algae) make food from sunlight.",
+            "Consumers eat other living things. Herbivores eat plants, carnivores eat animals, omnivores eat both.",
+            "Decomposers (bacteria, fungi) break down dead things and return nutrients to the soil.",
+            "Arrows point from the food to the eater: the way the energy goes."
+          ],
+          "fig": {
+            "f": "chain",
+            "names": [
+              "rice plant",
+              "grasshopper",
+              "frog",
+              "snake",
+              "hawk"
+            ]
+          },
+          "tags": [
+            "chain"
+          ]
+        },
+        {
+          "h": "Energy flows",
+          "p": [
+            "Only about 10% of the energy at one level passes to the next. The rest is used for living or lost as heat.",
+            "10,000 kJ in rice plants → about 1,000 kJ in grasshoppers → about 100 kJ in frogs → about 10 kJ in snakes.",
+            "That is why there are fewer animals at the top of a food chain."
+          ],
+          "tags": [
+            "energy10"
+          ]
+        },
+        {
+          "h": "Matter cycles",
+          "p": [],
+          "terms": [
+            [
+              "Water cycle",
+              "Evaporation, condensation, precipitation, runoff; plants add transpiration."
+            ],
+            [
+              "Carbon cycle",
+              "Photosynthesis takes in CO₂; respiration and burning give it back."
+            ],
+            [
+              "Nitrogen cycle",
+              "Bacteria change nitrogen in the air into forms plants can use."
+            ]
+          ],
+          "tags": [
+            "cycle",
+            "bank"
+          ]
+        },
+        {
+          "h": "Living together",
+          "p": [],
+          "terms": [
+            [
+              "Mutualism",
+              "Both gain: bee and flower."
+            ],
+            [
+              "Commensalism",
+              "One gains, the other is not affected: orchid on a tree."
+            ],
+            [
+              "Parasitism",
+              "One gains, the other is harmed: tick on a dog."
+            ],
+            [
+              "Predation",
+              "One hunts and eats the other: owl and rat."
+            ],
+            [
+              "Competition",
+              "Both need the same limited thing."
+            ]
+          ],
+          "tags": [
+            "sort"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "What rots and what does not",
+        "need": [
+          "a clear jar or a cut plastic bottle",
+          "garden soil",
+          "a piece of banana peel",
+          "a leaf",
+          "a small piece of plastic wrapper",
+          "water"
+        ],
+        "steps": [
+          "Fill the jar halfway with damp soil.",
+          "Place the peel, the leaf and the plastic against the side of the jar where you can see them, and cover them with a little soil.",
+          "Cover the jar loosely and keep it in the shade.",
+          "Look once a day for two weeks and draw what you see."
+        ],
+        "safe": "Keep the jar covered. Do not open it close to your face or smell it. Wash your hands after touching it.",
+        "see": "Decomposers break down the peel first, then the leaf. The plastic does not rot: it stays in the environment."
+      }
+    },
+    "g8-sci-atoms": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          3
+        ],
+        [
+          "atom",
+          4
+        ],
+        [
+          "ptable",
+          3
+        ],
+        [
+          "ion",
+          2
+        ]
+      ],
+      "bank": [
+        {
+          "q": "Which particle has a positive charge?",
+          "a": "proton",
+          "o": [
+            "electron",
+            "neutron",
+            "molecule"
+          ],
+          "why": "Protons are positive, electrons negative, neutrons have no charge."
+        },
+        {
+          "q": "Which particle has no charge?",
+          "a": "neutron",
+          "o": [
+            "proton",
+            "electron",
+            "ion"
+          ],
+          "why": "Neutrons are neutral. They sit in the nucleus with the protons."
+        },
+        {
+          "q": "Where are the electrons found?",
+          "a": "Moving around the nucleus in energy levels (shells)",
+          "o": [
+            "Inside the nucleus",
+            "Stuck to the neutrons",
+            "Outside the atom"
+          ],
+          "why": "The nucleus holds protons and neutrons; electrons move around it."
+        },
+        {
+          "q": "Which particle has the smallest mass?",
+          "a": "electron",
+          "o": [
+            "proton",
+            "neutron",
+            "nucleus"
+          ],
+          "why": "An electron is about 1/1,836 of the mass of a proton."
+        },
+        {
+          "q": "Who showed with the gold foil experiment that an atom has a tiny, dense, positive nucleus?",
+          "a": "Ernest Rutherford",
+          "o": [
+            "John Dalton",
+            "J. J. Thomson",
+            "Dmitri Mendeleev"
+          ],
+          "why": "Most particles went straight through the foil, but a few bounced back from a tiny dense center."
+        },
+        {
+          "q": "Who discovered the electron and pictured the atom like a “plum pudding”?",
+          "a": "J. J. Thomson",
+          "o": [
+            "Niels Bohr",
+            "Ernest Rutherford",
+            "John Dalton"
+          ],
+          "why": "Thomson pictured negative electrons scattered in a ball of positive charge."
+        },
+        {
+          "q": "Who proposed that electrons move in fixed energy levels around the nucleus?",
+          "a": "Niels Bohr",
+          "o": [
+            "John Dalton",
+            "J. J. Thomson",
+            "Dmitri Mendeleev"
+          ],
+          "why": "Bohr’s model puts electrons in shells at set distances from the nucleus."
+        },
+        {
+          "q": "Who arranged the elements in a table and left gaps for elements not yet discovered?",
+          "a": "Dmitri Mendeleev",
+          "o": [
+            "Niels Bohr",
+            "Ernest Rutherford",
+            "Marie Curie"
+          ],
+          "why": "Mendeleev predicted the properties of missing elements, and later they were found."
+        },
+        {
+          "q": "The modern periodic table is arranged in order of…",
+          "a": "atomic number",
+          "o": [
+            "the date each element was found",
+            "alphabetical order",
+            "color"
+          ],
+          "why": "Elements go in order of the number of protons."
+        },
+        {
+          "q": "Atoms of the same element with different numbers of neutrons are called…",
+          "a": "isotopes",
+          "o": [
+            "ions",
+            "molecules",
+            "compounds"
+          ],
+          "why": "Isotopes: same protons, different neutrons, so different mass numbers."
+        },
+        {
+          "q": "Carbon-12 and carbon-14 are isotopes. What is different about them?",
+          "a": "the number of neutrons",
+          "o": [
+            "the number of protons",
+            "the element",
+            "the number of electrons in a neutral atom"
+          ],
+          "why": "Both have 6 protons. Carbon-12 has 6 neutrons; carbon-14 has 8.",
+          "u": 1
+        },
+        {
+          "q": "Elements in the same group have the same number of…",
+          "a": "valence electrons",
+          "o": [
+            "neutrons",
+            "electron shells",
+            "protons"
+          ],
+          "why": "Same outer electrons, so they react in similar ways.",
+          "t": "pt"
+        },
+        {
+          "q": "Elements in the same period have the same number of…",
+          "a": "electron shells (energy levels)",
+          "o": [
+            "valence electrons",
+            "protons",
+            "neutrons"
+          ],
+          "why": "Each period (row) adds one new shell.",
+          "t": "pt"
+        },
+        {
+          "q": "Which group holds the noble gases, which hardly react at all?",
+          "a": "Group 18",
+          "o": [
+            "Group 1",
+            "Group 2",
+            "Group 17"
+          ],
+          "why": "Noble gases have full outer shells, so they rarely react.",
+          "t": "pt"
+        },
+        {
+          "q": "Group 1 metals like sodium and potassium are…",
+          "a": "very reactive",
+          "o": [
+            "unreactive",
+            "gases at room temperature",
+            "noble gases"
+          ],
+          "why": "With one valence electron to lose, they react easily, even with water.",
+          "t": "pt"
+        },
+        {
+          "q": "Which element is a metalloid?",
+          "a": "silicon",
+          "o": [
+            "sodium",
+            "chlorine",
+            "argon"
+          ],
+          "why": "Silicon has properties between metals and nonmetals; it is used in computer chips.",
+          "t": "pt"
+        },
+        {
+          "q": "Most elements on the left side of the periodic table are…",
+          "a": "metals",
+          "o": [
+            "nonmetals",
+            "noble gases",
+            "metalloids"
+          ],
+          "why": "Metals are on the left and in the middle; nonmetals on the right.",
+          "t": "pt"
+        },
+        {
+          "q": "An atom becomes a positive ion when it…",
+          "a": "loses electrons",
+          "o": [
+            "gains electrons",
+            "loses protons",
+            "gains neutrons"
+          ],
+          "why": "Fewer electrons than protons means more positive charge."
+        }
+      ],
+      "learn": [
+        {
+          "h": "Inside an atom",
+          "p": [
+            "The nucleus is tiny and holds protons and neutrons. Electrons move around it in shells."
+          ],
+          "fig": {
+            "f": "atom",
+            "top": "6 p",
+            "bottom": "6 n",
+            "shells": [
+              2,
+              4
+            ]
+          },
+          "terms": [
+            [
+              "Proton",
+              "Positive (+), in the nucleus."
+            ],
+            [
+              "Neutron",
+              "No charge, in the nucleus."
+            ],
+            [
+              "Electron",
+              "Negative (−), around the nucleus."
+            ]
+          ],
+          "tags": [
+            "bank"
+          ]
+        },
+        {
+          "h": "Counting particles",
+          "p": [],
+          "steps": [
+            "Atomic number = number of protons. It tells which element it is.",
+            "Mass number = protons + neutrons.",
+            "Neutrons = mass number − atomic number. Sodium-23: 23 − 11 = 12 neutrons.",
+            "In a neutral atom, electrons = protons.",
+            "Shells fill 2, then 8, then 8: sodium is 2, 8, 1, so it has 1 valence electron."
+          ],
+          "tags": [
+            "atom"
+          ]
+        },
+        {
+          "h": "Ions",
+          "p": [
+            "An ion has more or fewer electrons than protons.",
+            "Charge = protons − electrons.",
+            "Sodium loses 1 electron: 11 p, 10 e, charge 1+. Chlorine gains 1: 17 p, 18 e, charge 1−."
+          ],
+          "tags": [
+            "ion"
+          ]
+        },
+        {
+          "h": "The periodic table",
+          "p": [
+            "Rows are periods: elements in a row have the same number of shells.",
+            "Columns are groups: same number of valence electrons, so similar properties.",
+            "Groups 1 and 2: valence electrons = group number. Groups 13 to 18: group number minus 10."
+          ],
+          "fig": {
+            "f": "ptable",
+            "mark": 11
+          },
+          "tags": [
+            "ptable",
+            "pt"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Atoms from beans",
+        "need": [
+          "three kinds of seeds or beans: red beans (protons), mongo (neutrons), rice grains (electrons)",
+          "paper plates or paper",
+          "a pen"
+        ],
+        "steps": [
+          "Draw a small circle (the nucleus) and two or three bigger rings (shells) on each plate.",
+          "Build carbon: 6 red beans and 6 mongo in the nucleus, then 2 rice grains on the first ring and 4 on the second.",
+          "Build sodium (11 p, 12 n; electrons 2, 8, 1) and chlorine (17 p, 18 n; electrons 2, 8, 7).",
+          "Take one rice grain from sodium and give it to chlorine. Say the charge of each."
+        ],
+        "safe": "Do not put seeds in your mouth or nose. Keep them away from small children.",
+        "see": "Sodium becomes 1+ (11 protons, 10 electrons) and chlorine becomes 1− (17 protons, 18 electrons)."
+      }
+    }
+  },
+  "assets": []
+}

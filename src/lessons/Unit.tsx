@@ -16,6 +16,9 @@ import { Choices, LessonBar, shuffle, type Engine, type Item, type Mode } from '
 interface Result { item: Item; ok: boolean }
 type Phase = 'check' | 'checked' | 'learn' | 'practice' | 'ready' | 'test' | 'result'
 
+/** A negative answer is shown with a true minus sign (−6), as the lessons print it. */
+const shown = (v: unknown) => (typeof v === 'number' && v < 0 ? `−${-v}` : String(v))
+
 export function Unit({ skill, content, onExit }: { skill: Skill; content: any; onExit: () => void }) {
   const E = engineFor(skill)!
   // A unit already passed skips the quick check and goes straight to learning and practice.
@@ -90,7 +93,7 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
         {lv !== 'learning' && <p class="note">It comes back for a short review in about {REVIEW_DAYS[0]} day, so it sticks.</p>}
         {missed.length > 0 && (
           <ul class="missed" aria-label="Questions to look at again">
-            {missed.map((r, i) => <li key={i}><span>{E.text(r.item)}</span> <b>{r.item.answer}</b></li>)}
+            {missed.map((r, i) => <li key={i}><span>{E.text(r.item)}</span> <b>{shown(r.item.answer)}</b></li>)}
           </ul>
         )}
         <div class="btns next">
@@ -139,7 +142,7 @@ function Round({ engine: E, items, mode, label, young, onDone, onExit }: { engin
   const say = !picked.length ? ''
     : picked[0] === it.answer ? 'Tama!'
       : picked.includes(it.answer) ? 'Yes, that’s it.'
-        : graded ? `Not this time. It is ${it.answer}.` : E.hint(it)
+        : graded ? `Not this time. It is ${shown(it.answer)}.` : E.hint(it)
   const last = i === list.length - 1
   return (
     <>

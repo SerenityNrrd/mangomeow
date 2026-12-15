@@ -1,0 +1,595 @@
+{
+  "id": "grade11-sci-week1",
+  "title": "Grade 11 science, week 1",
+  "grade": "11",
+  "week": 1,
+  "skills": [
+    "g11-gs-earth-life"
+  ],
+  "lessons": {
+    "g11-gs-earth-life": {
+      "lang": "en",
+      "notes": [
+        {
+          "h": "Earth's subsystems",
+          "p": "Geosphere, hydrosphere, atmosphere and biosphere interact all the time: rain, soil and living things affect one another.",
+          "kinds": [
+            "earth",
+            "rocks"
+          ]
+        },
+        {
+          "h": "A restless country",
+          "p": "The Philippines lies on the Pacific Ring of Fire, where plates meet. That is why it has many earthquakes, volcanoes and some tsunamis. PHIVOLCS monitors them; PAGASA monitors weather.",
+          "kinds": [
+            "tect",
+            "weather"
+          ]
+        },
+        {
+          "h": "Cells",
+          "p": "All living things are made of cells. Mitochondria release energy; chloroplasts (in plants) capture light; the nucleus keeps the DNA.",
+          "kinds": [
+            "cells",
+            "photo"
+          ]
+        },
+        {
+          "h": "Heredity",
+          "p": "Genes come in versions called alleles. A dominant allele (T) hides a recessive one (t). A Punnett square shows the possible offspring; each box is 25%.",
+          "kinds": [
+            "hered",
+            "punnett"
+          ]
+        },
+        {
+          "h": "Energy flow",
+          "p": "Producers make food from sunlight. At each step up a food chain, only about 10% of the energy is passed on.",
+          "kinds": [
+            "eco",
+            "energy"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "earth",
+          "name": "Earth's subsystems",
+          "tip": "Geosphere = rock and soil, hydrosphere = water, atmosphere = air, biosphere = living things.",
+          "items": [
+            {
+              "q": "Which subsystem of Earth includes all living things?",
+              "a": "Biosphere",
+              "o": [
+                "Geosphere",
+                "Hydrosphere",
+                "Atmosphere"
+              ],
+              "why": "Earth's four subsystems: geosphere (rock and soil), hydrosphere (water), atmosphere (air) and biosphere (living things)."
+            },
+            {
+              "q": "Rain falls on a mountain, soaks into the soil and is taken up by trees. Which subsystems are interacting?",
+              "a": "Atmosphere, hydrosphere, geosphere and biosphere",
+              "o": [
+                "Only the hydrosphere",
+                "Only the atmosphere and the biosphere",
+                "Only the geosphere"
+              ],
+              "why": "Rain comes from the atmosphere, water is the hydrosphere, soil is the geosphere, and trees are the biosphere."
+            },
+            {
+              "q": "Which gas makes up most of Earth's atmosphere?",
+              "a": "Nitrogen",
+              "o": [
+                "Oxygen",
+                "Carbon dioxide",
+                "Hydrogen"
+              ],
+              "why": "Dry air is about 78% nitrogen and 21% oxygen. Carbon dioxide is a small fraction of 1%."
+            },
+            {
+              "q": "Most of Earth's water is found in…",
+              "a": "the oceans",
+              "o": [
+                "rivers and lakes",
+                "glaciers in the Philippines",
+                "underground pipes"
+              ],
+              "why": "About 97% of Earth's water is salt water in the oceans."
+            }
+          ]
+        },
+        {
+          "id": "rocks",
+          "name": "Rocks and minerals",
+          "tip": "Igneous: cooled melted rock. Sedimentary: layers of sediment. Metamorphic: changed by heat and pressure.",
+          "items": [
+            {
+              "q": "Rock that forms when magma or lava cools and hardens is called…",
+              "a": "igneous rock",
+              "o": [
+                "sedimentary rock",
+                "metamorphic rock",
+                "fossil rock"
+              ],
+              "why": "Igneous rocks (like basalt and granite) form from cooled molten rock."
+            },
+            {
+              "q": "Which rock type most often contains fossils?",
+              "a": "Sedimentary rock",
+              "o": [
+                "Igneous rock",
+                "Metamorphic rock",
+                "Volcanic glass"
+              ],
+              "why": "Sedimentary rock forms in layers from sediments, which can bury and keep the remains of living things."
+            },
+            {
+              "q": "Marble forms when limestone is changed by heat and pressure. Marble is a…",
+              "a": "metamorphic rock",
+              "o": [
+                "sedimentary rock",
+                "igneous rock",
+                "mineral"
+              ],
+              "why": "Metamorphic rocks form when existing rocks are changed by heat and pressure without melting."
+            },
+            {
+              "q": "On the Mohs scale, which mineral is the hardest?",
+              "a": "Diamond",
+              "o": [
+                "Talc",
+                "Quartz",
+                "Gypsum"
+              ],
+              "why": "The Mohs scale goes from 1 (talc, softest) to 10 (diamond, hardest)."
+            },
+            {
+              "q": "In the rock cycle, what turns rock into sediment?",
+              "a": "Weathering and erosion",
+              "o": [
+                "Melting",
+                "Cooling of lava",
+                "Heat and pressure deep underground"
+              ],
+              "why": "Wind, water and ice break rock into small pieces (weathering) and carry them away (erosion)."
+            }
+          ]
+        },
+        {
+          "id": "tect",
+          "name": "Plate tectonics and hazards",
+          "tip": "Think about plates meeting along the Ring of Fire, and what keeps people safe.",
+          "items": [
+            {
+              "q": "Why does the Philippines have many earthquakes and volcanoes?",
+              "a": "It lies along the Pacific Ring of Fire, where tectonic plates meet.",
+              "o": [
+                "It is close to the equator.",
+                "It has many islands.",
+                "It receives many typhoons."
+              ],
+              "why": "The Ring of Fire is a belt of plate boundaries around the Pacific Ocean, with frequent earthquakes and volcanic eruptions."
+            },
+            {
+              "q": "The Philippine Trench, east of the country, is formed where…",
+              "a": "one plate sinks beneath another (subduction)",
+              "o": [
+                "two plates move apart and new crust forms",
+                "a river cuts deep into the land",
+                "a volcano collapses"
+              ],
+              "why": "Deep ocean trenches form at subduction zones, where an oceanic plate goes down under another plate."
+            },
+            {
+              "q": "What is the difference between magnitude and intensity of an earthquake?",
+              "a": "Magnitude measures energy released; intensity describes the effects at a place.",
+              "o": [
+                "Magnitude describes damage; intensity measures energy.",
+                "They mean exactly the same thing.",
+                "Magnitude is measured only at sea."
+              ],
+              "why": "One earthquake has one magnitude, but its intensity differs from place to place. PHIVOLCS uses a 10-level intensity scale."
+            },
+            {
+              "q": "The West Valley Fault runs through parts of Metro Manila. What is a fault?",
+              "a": "A crack in Earth's crust along which rocks have moved",
+              "o": [
+                "A volcano that no longer erupts",
+                "A deep part of the ocean",
+                "A river that dries up in summer"
+              ],
+              "why": "Movement along a fault releases energy as an earthquake."
+            },
+            {
+              "q": "Which is a natural warning sign of a possible tsunami after a strong earthquake near the coast?",
+              "a": "The sea suddenly pulls back, exposing the sea floor.",
+              "o": [
+                "The sky turns orange.",
+                "Birds sing more loudly.",
+                "The tide rises slowly over a whole day."
+              ],
+              "why": "A sudden drop in sea level is a warning: move to high ground at once, without waiting for an official alert."
+            },
+            {
+              "q": "Which government agency monitors volcanoes and earthquakes in the Philippines?",
+              "a": "PHIVOLCS",
+              "o": [
+                "PAGASA",
+                "DepEd",
+                "COMELEC"
+              ],
+              "why": "PHIVOLCS (Philippine Institute of Volcanology and Seismology) monitors volcanoes, earthquakes and tsunamis. PAGASA handles weather."
+            },
+            {
+              "q": "During an earthquake inside a classroom, what is the safest first action?",
+              "a": "Duck, cover and hold under a sturdy table.",
+              "o": [
+                "Run out of the building at once.",
+                "Stand next to the windows.",
+                "Use the elevator to go down."
+              ],
+              "why": "Most injuries come from falling objects and broken glass. Duck, cover and hold until the shaking stops, then evacuate calmly."
+            },
+            {
+              "q": "Mount Pinatubo's 1991 eruption sent ash and gas high into the atmosphere. What happened to world temperatures afterward?",
+              "a": "They dropped slightly for about a year or two.",
+              "o": [
+                "They rose sharply for ten years.",
+                "They did not change at all anywhere.",
+                "They became colder only in Luzon."
+              ],
+              "why": "Sulfur gases formed tiny droplets in the upper atmosphere that reflected sunlight, cooling the planet slightly for a while."
+            }
+          ]
+        },
+        {
+          "id": "weather",
+          "name": "Weather, climate and typhoons",
+          "tip": "Weather is short-term; climate is the long-term pattern. Recall what PAGASA signals and monsoons mean.",
+          "items": [
+            {
+              "q": "What is the difference between weather and climate?",
+              "a": "Weather is the condition of the air over hours or days; climate is the usual pattern over many years.",
+              "o": [
+                "Weather is in the city; climate is in the province.",
+                "They are the same thing.",
+                "Climate changes every hour; weather stays the same for years."
+              ],
+              "why": "A rainy afternoon is weather. Having a wet and a dry season every year is climate."
+            },
+            {
+              "q": "Which part of a typhoon is calm, with light winds and sometimes clear sky?",
+              "a": "The eye",
+              "o": [
+                "The eyewall",
+                "The outer rain bands",
+                "The storm surge"
+              ],
+              "why": "The eye is calm, but the strongest winds are in the eyewall just around it, so the storm is not over when the eye passes."
+            },
+            {
+              "q": "What is a storm surge?",
+              "a": "An abnormal rise of sea water pushed onto the shore by a storm's winds",
+              "o": [
+                "Heavy rain falling on mountains",
+                "A strong wind that blows inland",
+                "A sudden earthquake under the sea"
+              ],
+              "why": "Storm surges can flood coastal areas within minutes and are among the deadliest effects of typhoons."
+            },
+            {
+              "q": "Habagat, the southwest monsoon, usually brings…",
+              "a": "heavy rains to the western parts of the country",
+              "o": [
+                "cold, dry air from Siberia",
+                "snow to the mountains",
+                "a long dry season"
+              ],
+              "why": "Habagat brings moist air and heavy rain, mainly from June to September. Amihan, the northeast monsoon, brings cooler, drier air."
+            },
+            {
+              "q": "During an El Niño, the Philippines usually experiences…",
+              "a": "less rain than normal, and drought in some areas",
+              "o": [
+                "more typhoons than ever",
+                "snow in Baguio",
+                "colder temperatures all year"
+              ],
+              "why": "El Niño often brings below-normal rainfall to the Philippines, which can hurt rice and corn harvests."
+            },
+            {
+              "q": "PAGASA raises Tropical Cyclone Wind Signal No. 4 over a province. What does a higher signal number mean?",
+              "a": "Stronger winds are expected in that area.",
+              "o": [
+                "More rain is certain.",
+                "The typhoon is moving away.",
+                "Classes are automatically cancelled everywhere in the country."
+              ],
+              "why": "Wind signals (1 to 5) describe the expected wind strength in an area. Higher numbers mean stronger, more dangerous winds."
+            }
+          ]
+        },
+        {
+          "id": "cells",
+          "name": "Cells",
+          "tip": "Match each cell part to its job, and remember which parts only plant cells have.",
+          "items": [
+            {
+              "q": "Which cell part releases energy from food through cellular respiration?",
+              "a": "Mitochondrion",
+              "o": [
+                "Cell wall",
+                "Chloroplast",
+                "Vacuole"
+              ],
+              "why": "Mitochondria break down glucose with oxygen to release usable energy (ATP)."
+            },
+            {
+              "q": "Which structures are found in plant cells but not in animal cells?",
+              "a": "Cell wall and chloroplasts",
+              "o": [
+                "Nucleus and cell membrane",
+                "Mitochondria and ribosomes",
+                "Cytoplasm and DNA"
+              ],
+              "why": "Plant cells have a rigid cell wall and chloroplasts for photosynthesis. Both plant and animal cells have a nucleus, membrane, mitochondria and ribosomes."
+            },
+            {
+              "q": "Where is most of a plant or animal cell's DNA kept?",
+              "a": "In the nucleus",
+              "o": [
+                "In the cell wall",
+                "In the vacuole",
+                "Outside the cell"
+              ],
+              "why": "The nucleus holds the chromosomes, which are made of DNA."
+            },
+            {
+              "q": "Bacteria are prokaryotes. This means they…",
+              "a": "have no nucleus",
+              "o": [
+                "have many nuclei",
+                "are made of many cells",
+                "make their own food by photosynthesis only"
+              ],
+              "why": "Prokaryotic cells keep their DNA in the cytoplasm, not inside a nucleus."
+            },
+            {
+              "q": "Which statement is part of the cell theory?",
+              "a": "All living things are made of one or more cells.",
+              "o": [
+                "All cells have chloroplasts.",
+                "Cells form from non-living matter every day.",
+                "Only animals are made of cells."
+              ],
+              "why": "The cell theory: all living things are made of cells, the cell is the basic unit of life, and cells come from existing cells."
+            }
+          ]
+        },
+        {
+          "id": "photo",
+          "name": "Photosynthesis and respiration",
+          "tip": "Photosynthesis stores energy in glucose using light; respiration releases it using oxygen.",
+          "items": [
+            {
+              "q": "What are the raw materials of photosynthesis?",
+              "a": "Carbon dioxide and water, with energy from light",
+              "o": [
+                "Oxygen and glucose",
+                "Nitrogen and soil",
+                "Glucose and water"
+              ],
+              "why": "6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂."
+            },
+            {
+              "q": "Which gas do plants release during photosynthesis?",
+              "a": "Oxygen",
+              "o": [
+                "Carbon dioxide",
+                "Nitrogen",
+                "Methane"
+              ],
+              "why": "Oxygen is a product of photosynthesis. It comes from splitting water."
+            },
+            {
+              "q": "Where in a plant cell does photosynthesis happen?",
+              "a": "In the chloroplasts",
+              "o": [
+                "In the mitochondria",
+                "In the nucleus",
+                "In the cell wall"
+              ],
+              "why": "Chloroplasts contain chlorophyll, which captures light energy."
+            },
+            {
+              "q": "Which process do BOTH plants and animals carry out to get energy from glucose?",
+              "a": "Cellular respiration",
+              "o": [
+                "Photosynthesis",
+                "Transpiration",
+                "Germination"
+              ],
+              "why": "Plants make glucose by photosynthesis, but plants and animals both break it down by respiration to release energy."
+            },
+            {
+              "q": "A sealed jar with a plant and a snail is kept in the dark for days. Why might the snail die first?",
+              "a": "Without light, the plant cannot make oxygen, but both still use it.",
+              "o": [
+                "The plant eats the snail.",
+                "The dark makes the water too hot.",
+                "Snails need sunlight to digest food."
+              ],
+              "why": "Photosynthesis needs light. In the dark, the plant and the snail both respire and use up the oxygen."
+            }
+          ]
+        },
+        {
+          "id": "hered",
+          "name": "Heredity and DNA",
+          "tip": "A pairs with T, C with G. Recessive traits show only with two recessive alleles.",
+          "items": [
+            {
+              "q": "In DNA, adenine (A) always pairs with…",
+              "a": "thymine (T)",
+              "o": [
+                "guanine (G)",
+                "cytosine (C)",
+                "uracil (U)"
+              ],
+              "why": "DNA base pairs: A with T, and C with G."
+            },
+            {
+              "q": "Humans normally have how many chromosomes in each body cell?",
+              "a": "46 (23 pairs)",
+              "o": [
+                "23 (one set)",
+                "48 (24 pairs)",
+                "92 (46 pairs)"
+              ],
+              "why": "Body cells have 46 chromosomes: 23 from each parent. Egg and sperm cells have 23."
+            },
+            {
+              "q": "A trait that shows up only when an organism has two copies of the allele is called…",
+              "a": "recessive",
+              "o": [
+                "dominant",
+                "mutated",
+                "acquired"
+              ],
+              "why": "A recessive allele is hidden when a dominant allele is present. It shows only in a homozygous recessive organism (such as tt)."
+            },
+            {
+              "q": "What is a mutation?",
+              "a": "A change in the DNA sequence",
+              "o": [
+                "A new organ grown by an animal",
+                "A trait learned during life",
+                "A cell dividing into two"
+              ],
+              "why": "Mutations change the DNA. Some are harmful, many have no effect, and a few can be helpful."
+            }
+          ]
+        },
+        {
+          "id": "eco",
+          "name": "Ecosystems and evolution",
+          "tip": "Producers, consumers, decomposers; helpful traits become more common over generations.",
+          "items": [
+            {
+              "q": "In a rice field, which organisms are the producers?",
+              "a": "The rice plants and other green plants",
+              "o": [
+                "The rats",
+                "The snakes",
+                "The fungi"
+              ],
+              "why": "Producers make their own food by photosynthesis. Consumers eat other organisms."
+            },
+            {
+              "q": "What is the role of decomposers such as fungi and bacteria?",
+              "a": "They break down dead matter and return nutrients to the soil.",
+              "o": [
+                "They make food from sunlight.",
+                "They hunt large animals.",
+                "They pollinate flowers."
+              ],
+              "why": "Without decomposers, dead matter would pile up and nutrients would not be recycled."
+            },
+            {
+              "q": "The Philippine eagle and the tamaraw are found nowhere else in the world. Such species are called…",
+              "a": "endemic",
+              "o": [
+                "invasive",
+                "extinct",
+                "domesticated"
+              ],
+              "why": "Endemic species live naturally in only one place. Losing their habitat there can make them extinct."
+            },
+            {
+              "q": "In a population of beetles, green ones are hidden from birds on leaves, while brown ones are eaten more often. After many generations, what is most likely?",
+              "a": "Most beetles will be green.",
+              "o": [
+                "Most beetles will be brown.",
+                "The beetles will all become birds.",
+                "The number of each color will stay exactly equal."
+              ],
+              "why": "This is natural selection: individuals with helpful traits survive and reproduce more, so those traits become more common."
+            },
+            {
+              "q": "Why do energy pyramids get narrower toward the top?",
+              "a": "Only about 10% of the energy passes from one level to the next.",
+              "o": [
+                "Animals at the top eat less food.",
+                "Top predators are always small.",
+                "Producers use no energy."
+              ],
+              "why": "Most energy at each level is used for life processes or lost as heat, so less is left for the next level."
+            }
+          ]
+        }
+      ],
+      "gens": [
+        "punnett",
+        "energy"
+      ],
+      "traits": [
+        {
+          "org": "pea plant",
+          "dom": "tall",
+          "rec": "short",
+          "L": "T"
+        },
+        {
+          "org": "pea plant",
+          "dom": "purple flowers",
+          "rec": "white flowers",
+          "L": "P"
+        },
+        {
+          "org": "pea plant",
+          "dom": "round seeds",
+          "rec": "wrinkled seeds",
+          "L": "R"
+        },
+        {
+          "org": "pea plant",
+          "dom": "yellow seeds",
+          "rec": "green seeds",
+          "L": "Y"
+        },
+        {
+          "org": "guinea pig",
+          "dom": "black fur",
+          "rec": "white fur",
+          "L": "B"
+        }
+      ],
+      "chains": [
+        [
+          "grasses",
+          "grasshoppers",
+          "frogs",
+          "snakes"
+        ],
+        [
+          "rice plants",
+          "rice field rats",
+          "snakes",
+          "hawks"
+        ],
+        [
+          "phytoplankton",
+          "zooplankton",
+          "small fish",
+          "tuna"
+        ]
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

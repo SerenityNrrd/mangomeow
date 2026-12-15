@@ -1,0 +1,625 @@
+{
+  "id": "grade8-sci-week2",
+  "title": "Grade 8 science, week 2",
+  "grade": "8",
+  "week": 2,
+  "skills": [
+    "g8-sci-forces",
+    "g8-sci-quakes"
+  ],
+  "lessons": {
+    "g8-sci-forces": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          3
+        ],
+        [
+          "fma",
+          3
+        ],
+        [
+          "net",
+          3
+        ],
+        [
+          "weight",
+          2
+        ],
+        [
+          "sort",
+          3
+        ]
+      ],
+      "sort": [
+        {
+          "name": "laws",
+          "ask": "Which of these best shows {cat}?",
+          "back": "{X}: which of Newton’s laws does this best show?",
+          "tip": "First law: things keep doing what they were doing. Second law: more force or less mass gives more acceleration. Third law: a push back for every push.",
+          "cats": {
+            "the first law (inertia)": [
+              "passengers lurching forward when a jeepney stops suddenly",
+              "a coin on a card dropping into a cup when the card is flicked away",
+              "a ball on the floor staying still until someone kicks it"
+            ],
+            "the second law (F = ma)": [
+              "an empty cart speeding up faster than a full one when pushed equally hard",
+              "a harder kick making a ball speed up more",
+              "a truck needing a bigger force than a tricycle to speed up the same way"
+            ],
+            "the third law (action and reaction)": [
+              "a swimmer pushing water back to move forward",
+              "air rushing out of a balloon as the balloon flies the other way",
+              "a small boat moving back as you jump from it onto the dock",
+              "a rocket pushing gas down as it rises"
+            ]
+          },
+          "why": {
+            "the first law (inertia)": "An object keeps its state of rest or motion unless a net force acts on it.",
+            "the second law (F = ma)": "Acceleration depends on the net force and the mass: a = F ÷ m.",
+            "the third law (action and reaction)": "Every action force has an equal and opposite reaction force."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "What is a force?",
+          "a": "a push or a pull",
+          "o": [
+            "the mass of an object",
+            "the speed of an object",
+            "the color of an object"
+          ],
+          "why": "A force is a push or a pull on an object."
+        },
+        {
+          "q": "What unit is used for force?",
+          "a": "newton (N)",
+          "o": [
+            "kilogram (kg)",
+            "joule (J)",
+            "meter per second (m/s)"
+          ],
+          "why": "Force is measured in newtons, named after Isaac Newton."
+        },
+        {
+          "q": "What is inertia?",
+          "a": "The tendency of an object to resist a change in its motion",
+          "o": [
+            "A force that pulls things down",
+            "The speed of an object",
+            "A kind of friction"
+          ],
+          "why": "Objects at rest tend to stay at rest; moving objects tend to keep moving."
+        },
+        {
+          "q": "Which has the most inertia?",
+          "a": "a loaded truck",
+          "o": [
+            "an empty tricycle",
+            "a bicycle",
+            "a basketball"
+          ],
+          "why": "Inertia depends on mass. The loaded truck has the most mass."
+        },
+        {
+          "q": "What is the difference between mass and weight?",
+          "a": "Mass is the amount of matter; weight is the pull of gravity on it",
+          "o": [
+            "They are the same thing",
+            "Weight never changes; mass does",
+            "Mass is measured in newtons"
+          ],
+          "why": "Mass in kg stays the same everywhere. Weight in N depends on gravity."
+        },
+        {
+          "q": "An astronaut travels to the Moon. What happens to her mass?",
+          "a": "It stays the same",
+          "o": [
+            "It becomes about one-sixth",
+            "It becomes zero",
+            "It doubles"
+          ],
+          "why": "Her mass does not change. Her weight drops to about one-sixth because the Moon’s gravity is weaker."
+        },
+        {
+          "q": "When the forces on an object are balanced, the object…",
+          "a": "keeps its motion: stays at rest or moves at a steady velocity",
+          "o": [
+            "always speeds up",
+            "always stops",
+            "moves in a circle"
+          ],
+          "why": "Balanced forces mean a net force of zero, so the motion does not change."
+        },
+        {
+          "q": "Friction is a force that…",
+          "a": "opposes motion between surfaces that touch",
+          "o": [
+            "always speeds things up",
+            "acts only in water",
+            "pulls objects toward the Earth"
+          ],
+          "why": "Friction acts against sliding or rolling between surfaces."
+        },
+        {
+          "q": "Why do seatbelts protect passengers when a vehicle stops suddenly?",
+          "a": "They supply the force that stops the body, which would keep moving forward by inertia",
+          "o": [
+            "They make the vehicle stop faster",
+            "They remove the passenger’s inertia",
+            "They push the vehicle backward"
+          ],
+          "why": "Without a seatbelt, the body keeps moving forward (first law) until something hard stops it."
+        },
+        {
+          "q": "A carabao pulls a cart. By the third law, the cart pulls back on the carabao with a force that is…",
+          "a": "equal in size and opposite in direction",
+          "o": [
+            "smaller",
+            "bigger",
+            "in the same direction"
+          ],
+          "why": "Action and reaction are always equal and opposite, and they act on different objects.",
+          "u": 1
+        },
+        {
+          "q": "If the net force on an object doubles and its mass stays the same, its acceleration…",
+          "a": "doubles",
+          "o": [
+            "halves",
+            "stays the same",
+            "becomes four times as big"
+          ],
+          "why": "a = F ÷ m. Twice the force, twice the acceleration."
+        },
+        {
+          "q": "The same net force pushes a 2 kg cart and a 4 kg cart. The 2 kg cart’s acceleration is…",
+          "a": "twice the 4 kg cart’s",
+          "o": [
+            "half the 4 kg cart’s",
+            "the same",
+            "four times the 4 kg cart’s"
+          ],
+          "why": "a = F ÷ m. Half the mass, twice the acceleration.",
+          "u": 1
+        },
+        {
+          "q": "Which reduces friction?",
+          "a": "putting oil on a squeaky hinge",
+          "o": [
+            "adding grooves to shoe soles",
+            "sprinkling sand on a slippery path",
+            "using tires with deep treads"
+          ],
+          "why": "Oil lets surfaces slide past each other more easily."
+        },
+        {
+          "q": "A book rests on a table. Which force balances its weight?",
+          "a": "the upward push of the table",
+          "o": [
+            "friction",
+            "the book’s inertia",
+            "air resistance"
+          ],
+          "why": "The table pushes up (the normal force) as hard as gravity pulls down."
+        }
+      ],
+      "learn": [
+        {
+          "h": "Forces",
+          "p": [
+            "A force is a push or a pull, measured in newtons (N).",
+            "Forces in the same direction add. Opposite forces subtract.",
+            "Balanced forces (net force 0) do not change motion. Unbalanced forces do: here the net force is 20 N to the right."
+          ],
+          "fig": {
+            "f": "forces",
+            "left": 30,
+            "right": 10,
+            "obj": "Box"
+          },
+          "tags": [
+            "net"
+          ]
+        },
+        {
+          "h": "Newton’s three laws",
+          "p": [],
+          "terms": [
+            [
+              "First law",
+              "An object stays at rest or keeps moving in a straight line unless a net force acts (inertia)."
+            ],
+            [
+              "Second law",
+              "F = m × a: more force, more acceleration; more mass, less acceleration."
+            ],
+            [
+              "Third law",
+              "Every action has an equal and opposite reaction."
+            ]
+          ],
+          "tags": [
+            "sort",
+            "bank"
+          ]
+        },
+        {
+          "h": "Using F = m × a",
+          "p": [],
+          "steps": [
+            "A net force of 100 N pushes a 50 kg box.",
+            "a = F ÷ m = 100 ÷ 50 = 2 m/s².",
+            "To find the force: F = m × a. To find the mass: m = F ÷ a."
+          ],
+          "tags": [
+            "fma"
+          ]
+        },
+        {
+          "h": "Mass and weight",
+          "p": [
+            "Mass (kg) is the amount of matter. It is the same everywhere.",
+            "Weight (N) is the pull of gravity: W = m × g.",
+            "On Earth g is about 9.8 m/s². These lessons round it to 10: a 50 kg sack of rice weighs about 500 N."
+          ],
+          "tags": [
+            "weight"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "The coin and the card",
+        "need": [
+          "a drinking glass",
+          "a playing card or a small piece of stiff cardboard",
+          "a coin",
+          "a toy car",
+          "a few more coins to load the car"
+        ],
+        "steps": [
+          "Put the card on top of the glass and the coin on the card.",
+          "Flick the card quickly sideways. Watch the coin.",
+          "Give the empty toy car a gentle push and see how far it goes. Tape some coins on it and push with the same strength.",
+          "Say which of Newton’s laws each part shows."
+        ],
+        "safe": "Coins are small: keep them away from young children. Flick the card away from people’s faces.",
+        "see": "The coin drops into the glass because of inertia (first law). The loaded car speeds up less with the same push (second law)."
+      }
+    },
+    "g8-sci-quakes": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          5
+        ],
+        [
+          "fault",
+          3
+        ],
+        [
+          "quake",
+          2
+        ],
+        [
+          "sort",
+          1
+        ]
+      ],
+      "sort": [
+        {
+          "name": "ready",
+          "ask": "Which should you do {cat}?",
+          "back": "When should you do this: {x}?",
+          "tip": "Before: prepare. During: protect yourself. After: check, stay alert, listen to officials.",
+          "cats": {
+            "before an earthquake": [
+              "prepare a go-bag with water, food and a flashlight",
+              "fasten tall cabinets to the wall",
+              "agree on where the family will meet"
+            ],
+            "during an earthquake": [
+              "Duck, Cover and Hold under a sturdy table",
+              "stay away from glass windows",
+              "if outdoors, move to an open area away from buildings and posts"
+            ],
+            "after an earthquake": [
+              "check for injuries and gas leaks",
+              "be ready for aftershocks",
+              "listen for official updates from PHIVOLCS"
+            ]
+          },
+          "why": {
+            "before an earthquake": "Getting ready ahead of time saves lives.",
+            "during an earthquake": "Protect yourself from falling and flying objects while the ground shakes.",
+            "after an earthquake": "Stay alert for hazards and aftershocks, and follow official advice."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "The point inside the Earth where an earthquake starts is the…",
+          "a": "focus (hypocenter)",
+          "o": [
+            "epicenter",
+            "fault scarp",
+            "crater"
+          ],
+          "why": "The focus is underground, where the rocks first slip."
+        },
+        {
+          "q": "The point on the surface directly above where an earthquake starts is the…",
+          "a": "epicenter",
+          "o": [
+            "focus",
+            "mantle",
+            "core"
+          ],
+          "why": "The epicenter is right above the focus."
+        },
+        {
+          "q": "A fault is…",
+          "a": "a break in the Earth’s crust where blocks of rock have moved",
+          "o": [
+            "a crack in a wall",
+            "a kind of volcano",
+            "a wave in the ocean"
+          ],
+          "why": "Earthquakes happen when rocks suddenly slip along faults."
+        },
+        {
+          "q": "What is the difference between magnitude and intensity?",
+          "a": "Magnitude is the energy released; intensity is how strongly the shaking is felt in a place",
+          "o": [
+            "They mean the same thing",
+            "Magnitude is the damage; intensity is the depth",
+            "Intensity is measured only at the epicenter"
+          ],
+          "why": "Each earthquake has one magnitude but many intensities, one for each place.",
+          "t": "int"
+        },
+        {
+          "q": "One earthquake has one magnitude. Why can it have many intensities?",
+          "a": "Shaking differs from place to place, usually weaker farther from the epicenter",
+          "o": [
+            "Each town measures a different earthquake",
+            "Magnitude changes every minute",
+            "Intensity is chosen at random"
+          ],
+          "why": "Distance, depth and the kind of ground change how strongly each place shakes.",
+          "u": 1,
+          "t": "int"
+        },
+        {
+          "q": "The PHIVOLCS Earthquake Intensity Scale (PEIS) goes from…",
+          "a": "Intensity I to Intensity X",
+          "o": [
+            "1 to 5",
+            "I to XII",
+            "0 to 100"
+          ],
+          "why": "PEIS has ten levels, from I (scarcely perceptible) to X (completely devastating).",
+          "t": "int"
+        },
+        {
+          "q": "On the PHIVOLCS scale, which intensity is shaking so light that few people notice it?",
+          "a": "Intensity I",
+          "o": [
+            "Intensity VII",
+            "Intensity IX",
+            "Intensity X"
+          ],
+          "why": "Intensity I is scarcely perceptible; the numbers go up as shaking gets stronger.",
+          "t": "int"
+        },
+        {
+          "q": "Which reported intensity would most likely come with damaged buildings?",
+          "a": "Intensity VIII",
+          "o": [
+            "Intensity I",
+            "Intensity II",
+            "Intensity III"
+          ],
+          "why": "Low intensities are felt but cause little or no damage. Damage grows at the high end of the scale.",
+          "t": "int"
+        },
+        {
+          "q": "Which Philippine government agency monitors earthquakes and volcanoes?",
+          "a": "PHIVOLCS",
+          "o": [
+            "PAGASA",
+            "DepEd",
+            "NAMRIA"
+          ],
+          "why": "PHIVOLCS watches earthquakes and volcanoes. PAGASA handles weather."
+        },
+        {
+          "q": "The West Valley Fault runs through…",
+          "a": "Metro Manila and nearby provinces",
+          "o": [
+            "Davao and Cotabato",
+            "Ilocos and Cagayan",
+            "Palawan"
+          ],
+          "why": "It runs about 100 km through Bulacan, Rizal, Metro Manila, Cavite and Laguna.",
+          "t": "wvf"
+        },
+        {
+          "q": "PHIVOLCS warns that a big movement of the West Valley Fault could cause an earthquake of about magnitude…",
+          "a": "7.2",
+          "o": [
+            "2.0",
+            "4.0",
+            "10.5"
+          ],
+          "why": "Studies of the fault estimate it could produce an earthquake of about magnitude 7.2, often called “the Big One”.",
+          "t": "wvf"
+        },
+        {
+          "q": "The West Valley Fault is mainly which kind of fault?",
+          "a": "strike-slip: the blocks move sideways past each other",
+          "o": [
+            "normal: one block drops straight down",
+            "reverse: one block is pushed up over the other",
+            "not a fault: it is a river valley"
+          ],
+          "why": "Its blocks mainly slide sideways past each other.",
+          "t": "wvf"
+        },
+        {
+          "q": "An active fault is one that…",
+          "a": "has moved in recent geologic time and may move again",
+          "o": [
+            "has never moved",
+            "is filled with lava",
+            "exists only under the sea"
+          ],
+          "why": "PHIVOLCS calls a fault active if it has moved in about the last 10,000 years."
+        },
+        {
+          "q": "What does “Duck, Cover and Hold” mean?",
+          "a": "Get down, take cover under a sturdy table, and hold on until the shaking stops",
+          "o": [
+            "Run outside right away",
+            "Stand in a doorway and wait",
+            "Hide under the bed and sleep"
+          ],
+          "why": "Getting low under something sturdy protects you from falling objects."
+        },
+        {
+          "q": "At the beach you feel a strong earthquake, then the sea pulls far back from the shore. What should you do?",
+          "a": "Go to high ground right away: a tsunami may be coming",
+          "o": [
+            "Walk out to look at the sea floor",
+            "Wait for the water to come back",
+            "Go swimming"
+          ],
+          "why": "A sudden drop in the sea after a strong quake is a natural tsunami warning."
+        },
+        {
+          "q": "Why do earthquakes happen along faults?",
+          "a": "Stress builds up in the rocks until they suddenly slip, sending out waves",
+          "o": [
+            "Lava pushes the faults open",
+            "The Moon pulls the rocks apart",
+            "Rain makes the ground move"
+          ],
+          "why": "Rocks bend under stress until they break or slip; the stored energy travels as seismic waves."
+        },
+        {
+          "q": "Which seismic waves arrive first at a seismic station?",
+          "a": "P waves (primary waves)",
+          "o": [
+            "S waves (secondary waves)",
+            "surface waves",
+            "tsunami waves"
+          ],
+          "why": "P waves are the fastest seismic waves."
+        },
+        {
+          "q": "During strong shaking, wet sandy ground can act like a liquid, and buildings may sink or tilt. This is called…",
+          "a": "liquefaction",
+          "o": [
+            "evaporation",
+            "erosion",
+            "condensation"
+          ],
+          "why": "Shaking makes loose, water-soaked soil lose its strength."
+        }
+      ],
+      "learn": [
+        {
+          "h": "What happens in an earthquake",
+          "p": [
+            "Rocks along a fault are pushed or pulled. Stress builds up until they suddenly slip.",
+            "The energy spreads out as seismic waves.",
+            "The focus is where it starts underground. The epicenter is the point on the surface above it."
+          ],
+          "tags": [
+            "bank"
+          ]
+        },
+        {
+          "h": "Kinds of faults",
+          "p": [
+            "This is a normal fault: the block above the slanted fault slid down."
+          ],
+          "fig": {
+            "f": "fault",
+            "kind": "normal"
+          },
+          "terms": [
+            [
+              "Normal fault",
+              "Rocks pulled apart (tension): the upper block slides down."
+            ],
+            [
+              "Reverse fault",
+              "Rocks pushed together (compression): the upper block is pushed up."
+            ],
+            [
+              "Strike-slip fault",
+              "Rocks slide past each other sideways (shear)."
+            ]
+          ],
+          "tags": [
+            "fault"
+          ]
+        },
+        {
+          "h": "Magnitude and intensity",
+          "p": [
+            "Magnitude is the energy released: one number for each earthquake.",
+            "Intensity is how strongly it was felt in one place. PHIVOLCS uses Intensity I (scarcely perceptible) up to Intensity X (completely devastating).",
+            "Shaking is usually strongest near the epicenter and weaker farther away."
+          ],
+          "tags": [
+            "quake",
+            "int"
+          ]
+        },
+        {
+          "h": "Our own faults",
+          "p": [
+            "The Philippines has many active faults. The West Valley Fault runs through Metro Manila and nearby provinces.",
+            "PHIVOLCS warns that a big movement of this fault could cause an earthquake of about magnitude 7.2.",
+            "Be ready: a go-bag, a family plan, and Duck, Cover and Hold when the shaking starts."
+          ],
+          "tags": [
+            "sort",
+            "wvf"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "A shake table and a family plan",
+        "need": [
+          "a tray or a flat box lid",
+          "4 round pencils or marbles",
+          "paper cups, small boxes or blocks",
+          "tape",
+          "paper and pencil"
+        ],
+        "steps": [
+          "Put the tray on the pencils so it can roll. Build two small towers on it, one taped together with cross braces and one not.",
+          "Shake the tray gently side to side, then harder. Which tower stands longer?",
+          "With the family, list what goes in a go-bag and agree where to meet after an earthquake.",
+          "Practice Duck, Cover and Hold under a sturdy table."
+        ],
+        "safe": "Build only small, light towers. Keep marbles away from small children.",
+        "see": "The braced tower survives stronger shaking. A ready family knows what to do before, during and after."
+      }
+    }
+  },
+  "assets": []
+}

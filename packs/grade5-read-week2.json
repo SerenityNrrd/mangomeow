@@ -1,0 +1,885 @@
+{
+  "id": "grade5-read-week2",
+  "title": "Grade 5 reading, week 2",
+  "grade": "5",
+  "week": 2,
+  "skills": [
+    "g5-context-clues",
+    "g5-fil-konteksto"
+  ],
+  "lessons": {
+    "g5-context-clues": {
+      "kind": "label",
+      "lang": "en",
+      "teach": {
+        "title": "Word meaning from context clues",
+        "intro": "When you meet a new word, do not stop. The words around it (its context) often tell you what it means.",
+        "points": [
+          [
+            "How to use them",
+            "Find the new word, look for the clue nearby, then try your meaning in the sentence. Does it make sense?"
+          ]
+        ]
+      },
+      "ask": {
+        "label": "What kind of clue helps you understand the underlined word?",
+        "which": "Which sentence has {a} {kind} clue?",
+        "meaning": "What does {word} mean?"
+      },
+      "weights": {
+        "label": 1,
+        "which": 0.5,
+        "meaning": 4
+      },
+      "kinds": [
+        {
+          "id": "syn",
+          "name": "Synonym",
+          "tip": "Synonym clue: another word nearby means almost the same thing."
+        },
+        {
+          "id": "ant",
+          "name": "Antonym",
+          "tip": "Antonym clue: a word nearby means the opposite. Look for but, unlike, instead of, not."
+        },
+        {
+          "id": "def",
+          "name": "Definition",
+          "tip": "Definition clue: the sentence tells what the word means. Look for is, which means, or, is called, and commas or dashes."
+        },
+        {
+          "id": "ex",
+          "name": "Example",
+          "tip": "Example clue: the sentence gives examples. Look for such as, like, for example, including."
+        }
+      ],
+      "items": [
+        {
+          "l": "syn",
+          "s": "The lechon at the fiesta was enormous; it was so huge that it filled the whole table.",
+          "w": "enormous",
+          "c": "so huge",
+          "m": "very big",
+          "mo": [
+            "very small",
+            "very hot",
+            "very old"
+          ]
+        },
+        {
+          "l": "syn",
+          "s": "Mika was famished after the long hike, and her brother was just as hungry.",
+          "w": "famished",
+          "c": "just as hungry",
+          "m": "very hungry",
+          "mo": [
+            "very sleepy",
+            "very happy",
+            "very wet"
+          ]
+        },
+        {
+          "l": "syn",
+          "s": "The old bridge was fragile. It was so weak that only one person could cross at a time.",
+          "w": "fragile",
+          "c": "so weak",
+          "m": "easily broken",
+          "mo": [
+            "very strong",
+            "very long",
+            "newly painted"
+          ]
+        },
+        {
+          "l": "syn",
+          "s": "Biboy felt drowsy in the hot afternoon, so sleepy that he yawned again and again.",
+          "w": "drowsy",
+          "c": "so sleepy",
+          "m": "ready to fall asleep",
+          "mo": [
+            "wide awake",
+            "very angry",
+            "full of energy"
+          ]
+        },
+        {
+          "l": "syn",
+          "s": "The teacher asked us to be precise, so we gave exact measurements.",
+          "w": "precise",
+          "c": "exact",
+          "m": "exact and careful",
+          "mo": [
+            "quick and messy",
+            "loud and funny",
+            "late and slow"
+          ]
+        },
+        {
+          "l": "syn",
+          "s": "The rescuers were courageous, and everyone praised them for being so brave.",
+          "w": "courageous",
+          "c": "so brave",
+          "m": "brave",
+          "mo": [
+            "afraid",
+            "tired",
+            "careless"
+          ]
+        },
+        {
+          "l": "syn",
+          "s": "The streets were deserted at noon; they were empty because of the heat.",
+          "w": "deserted",
+          "c": "empty",
+          "m": "empty of people",
+          "mo": [
+            "full of people",
+            "very noisy",
+            "newly built"
+          ]
+        },
+        {
+          "l": "syn",
+          "s": "The farmers were weary after the harvest, too tired even to eat dinner.",
+          "w": "weary",
+          "c": "too tired",
+          "m": "very tired",
+          "mo": [
+            "very hungry",
+            "very happy",
+            "very fast"
+          ]
+        },
+        {
+          "l": "ant",
+          "s": "Unlike his noisy brother, Carlo is quiet and reserved.",
+          "w": "reserved",
+          "c": "Unlike his noisy brother",
+          "m": "quiet and keeps to himself",
+          "mo": [
+            "loud and wild",
+            "rude to others",
+            "always joking"
+          ]
+        },
+        {
+          "l": "ant",
+          "s": "The first road was smooth, but the road to the farm was rugged and full of rocks.",
+          "w": "rugged",
+          "c": "smooth, but",
+          "m": "rough and uneven",
+          "mo": [
+            "flat and even",
+            "wide and new",
+            "short and straight"
+          ]
+        },
+        {
+          "l": "ant",
+          "s": "Instead of being idle during vacation, Mika kept busy helping at the store.",
+          "w": "idle",
+          "c": "kept busy",
+          "m": "not doing anything",
+          "mo": [
+            "very busy",
+            "far away",
+            "sick in bed"
+          ]
+        },
+        {
+          "l": "ant",
+          "s": "The water in the river was murky, unlike the clear water of the spring.",
+          "w": "murky",
+          "c": "unlike the clear water",
+          "m": "dark and dirty-looking",
+          "mo": [
+            "clean and clear",
+            "cold and fresh",
+            "shallow and warm"
+          ]
+        },
+        {
+          "l": "ant",
+          "s": "The puppy was timid at first, but after a week it became bold and playful.",
+          "w": "timid",
+          "c": "but after a week it became bold",
+          "m": "shy and easily scared",
+          "mo": [
+            "brave and bold",
+            "big and strong",
+            "noisy and rude"
+          ]
+        },
+        {
+          "l": "ant",
+          "s": "The guest was not rude at all; in fact, he was courteous to everyone.",
+          "w": "courteous",
+          "c": "not rude at all",
+          "m": "polite",
+          "mo": [
+            "rude",
+            "late",
+            "angry"
+          ]
+        },
+        {
+          "l": "ant",
+          "s": "In the dry season the field is barren, but in the rainy season it is full of green plants.",
+          "w": "barren",
+          "c": "but in the rainy season it is full of green plants",
+          "m": "with no plants growing",
+          "mo": [
+            "full of flowers",
+            "very wet",
+            "crowded with people"
+          ]
+        },
+        {
+          "l": "ant",
+          "s": "Lola’s old radio is sturdy, unlike the new one that broke after a week.",
+          "w": "sturdy",
+          "c": "unlike the new one that broke",
+          "m": "strong and hard to break",
+          "mo": [
+            "easy to break",
+            "very small",
+            "very loud"
+          ]
+        },
+        {
+          "l": "def",
+          "s": "The Philippines is an archipelago, a group of many islands.",
+          "w": "archipelago",
+          "c": "a group of many islands",
+          "m": "a group of many islands",
+          "mo": [
+            "a very tall mountain",
+            "a large lake",
+            "a busy city"
+          ]
+        },
+        {
+          "l": "def",
+          "s": "The farmer used a sickle, which is a tool with a curved blade for cutting rice.",
+          "w": "sickle",
+          "c": "which is a tool with a curved blade",
+          "m": "a tool with a curved blade",
+          "mo": [
+            "a kind of rice",
+            "a wooden cart",
+            "a water pump"
+          ]
+        },
+        {
+          "l": "def",
+          "s": "Bats are nocturnal, which means they are active at night.",
+          "w": "nocturnal",
+          "c": "which means they are active at night",
+          "m": "active at night",
+          "mo": [
+            "active in the morning",
+            "living in water",
+            "eating only fruit"
+          ]
+        },
+        {
+          "l": "def",
+          "s": "The town held a pageant, a show where people dress up and parade, during the fiesta.",
+          "w": "pageant",
+          "c": "a show where people dress up and parade",
+          "m": "a show where people dress up and parade",
+          "mo": [
+            "a big meal",
+            "a kind of church",
+            "a school test"
+          ]
+        },
+        {
+          "l": "def",
+          "s": "Mang Pedro is a carpenter, a person who builds and fixes things made of wood.",
+          "w": "carpenter",
+          "c": "a person who builds and fixes things made of wood",
+          "m": "a person who builds things from wood",
+          "mo": [
+            "a person who sells fish",
+            "a person who drives a jeepney",
+            "a person who teaches"
+          ]
+        },
+        {
+          "l": "def",
+          "s": "The doctor said Biboy had a fracture, or a crack in a bone.",
+          "w": "fracture",
+          "c": "or a crack in a bone",
+          "m": "a crack in a bone",
+          "mo": [
+            "a bad cough",
+            "a cut on the skin",
+            "a high fever"
+          ]
+        },
+        {
+          "l": "def",
+          "s": "Herbivores are animals that eat only plants.",
+          "w": "Herbivores",
+          "c": "animals that eat only plants",
+          "m": "animals that eat only plants",
+          "mo": [
+            "animals that eat only meat",
+            "animals that live in water",
+            "animals that fly"
+          ]
+        },
+        {
+          "l": "def",
+          "s": "The wind carried the seeds far away; this spreading of seeds is called dispersal.",
+          "w": "dispersal",
+          "c": "this spreading of seeds is called",
+          "m": "the spreading of seeds",
+          "mo": [
+            "the eating of seeds",
+            "the planting of trees",
+            "the cooking of rice"
+          ]
+        },
+        {
+          "l": "ex",
+          "s": "Our garden has many legumes, such as monggo, sitaw and peanuts.",
+          "w": "legumes",
+          "c": "such as monggo, sitaw and peanuts",
+          "m": "plants like beans and peas",
+          "mo": [
+            "kinds of fish",
+            "sweet fruits",
+            "flowers"
+          ]
+        },
+        {
+          "l": "ex",
+          "s": "Lola keeps many utensils in the kitchen, like spoons, ladles and spatulas.",
+          "w": "utensils",
+          "c": "like spoons, ladles and spatulas",
+          "m": "tools used for cooking and eating",
+          "mo": [
+            "kinds of food",
+            "pieces of furniture",
+            "toys"
+          ]
+        },
+        {
+          "l": "ex",
+          "s": "Reptiles, for example snakes, lizards and turtles, have dry, scaly skin.",
+          "w": "Reptiles",
+          "c": "for example snakes, lizards and turtles",
+          "m": "animals with dry, scaly skin",
+          "mo": [
+            "birds with feathers",
+            "insects with six legs",
+            "fish with fins"
+          ]
+        },
+        {
+          "l": "ex",
+          "s": "Mika enjoys many beverages, such as calamansi juice, salabat and buko juice.",
+          "w": "beverages",
+          "c": "such as calamansi juice, salabat and buko juice",
+          "m": "drinks",
+          "mo": [
+            "snacks",
+            "fruits",
+            "songs"
+          ]
+        },
+        {
+          "l": "ex",
+          "s": "Wear safety gear, such as a helmet and knee pads, when you ride a bike.",
+          "w": "gear",
+          "c": "such as a helmet and knee pads",
+          "m": "things you wear or use for a job or activity",
+          "mo": [
+            "a kind of bicycle",
+            "a song",
+            "a road"
+          ]
+        },
+        {
+          "l": "ex",
+          "s": "Disasters, including earthquakes, typhoons and floods, can happen in our country.",
+          "w": "Disasters",
+          "c": "including earthquakes, typhoons and floods",
+          "m": "terrible events that cause great damage",
+          "mo": [
+            "happy celebrations",
+            "school holidays",
+            "weather reports"
+          ]
+        },
+        {
+          "l": "ex",
+          "s": "The market sells many citrus fruits, like calamansi, dalandan and pomelo.",
+          "w": "citrus",
+          "c": "like calamansi, dalandan and pomelo",
+          "m": "juicy, sour fruits like oranges and lemons",
+          "mo": [
+            "fruits with hard shells",
+            "vegetables that grow underground",
+            "fruits that are always red"
+          ]
+        },
+        {
+          "l": "ex",
+          "s": "Our class studied amphibians, for example frogs, toads and salamanders.",
+          "w": "amphibians",
+          "c": "for example frogs, toads and salamanders",
+          "m": "animals like frogs that live in water and on land",
+          "mo": [
+            "animals with feathers",
+            "plants that grow in water",
+            "insects that fly"
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g5-fil-konteksto": {
+      "kind": "label",
+      "lang": "fil",
+      "teach": {
+        "title": "Kahulugan ng salita mula sa konteksto",
+        "intro": "Kapag may bagong salita, huwag tumigil. Kadalasan, sinasabi ng mga salita sa paligid nito (ang konteksto) kung ano ang kahulugan nito.",
+        "points": [
+          [
+            "Paano gamitin",
+            "Hanapin ang bagong salita at ang palatandaan sa paligid nito. Subukan ang iyong sagot sa pangungusap: may saysay ba?"
+          ]
+        ]
+      },
+      "ask": {
+        "label": "Anong uri ng palatandaan ang tumutulong para maunawaan ang salitang may salungguhit?",
+        "which": "Aling pangungusap ang may palatandaang {kind}?",
+        "meaning": "Ano ang kahulugan ng {word}?"
+      },
+      "weights": {
+        "label": 1,
+        "which": 0.5,
+        "meaning": 4
+      },
+      "kinds": [
+        {
+          "id": "kasing",
+          "name": "Kasingkahulugan",
+          "tip": "Kasingkahulugan: may salita sa paligid na halos pareho ang kahulugan."
+        },
+        {
+          "id": "kasalungat",
+          "name": "Kasalungat",
+          "tip": "Kasalungat: may salita sa paligid na kabaligtaran ang kahulugan. Hanapin ang ngunit, pero, samantalang, hindi tulad ng, sa halip na."
+        },
+        {
+          "id": "depinisyon",
+          "name": "Depinisyon",
+          "tip": "Depinisyon: tuwirang sinasabi ng pangungusap ang kahulugan. Hanapin ang ay, o, at ang paliwanag pagkatapos ng kuwit."
+        },
+        {
+          "id": "halimbawa",
+          "name": "Halimbawa",
+          "tip": "Halimbawa: nagbibigay ang pangungusap ng mga halimbawa. Hanapin ang tulad ng, gaya ng, halimbawa ay."
+        }
+      ],
+      "items": [
+        {
+          "l": "kasing",
+          "s": "Maalwan na ang buhay nila ngayon; maginhawa na sila dahil sa sipag ni Mang Tonyo.",
+          "w": "Maalwan",
+          "c": "maginhawa",
+          "m": "maginhawa",
+          "mo": [
+            "mahirap",
+            "malungkot",
+            "magulo"
+          ]
+        },
+        {
+          "l": "kasing",
+          "s": "Napakarikit ng dalaga sa pista; talagang napakaganda niya sa kanyang baro.",
+          "w": "Napakarikit",
+          "c": "napakaganda",
+          "m": "napakaganda",
+          "mo": [
+            "napakatangkad",
+            "napakaingay",
+            "napakapayat"
+          ]
+        },
+        {
+          "l": "kasing",
+          "s": "Masigasig si Ana sa pag-aaral; masipag siyang gumawa ng takdang-aralin araw-araw.",
+          "w": "Masigasig",
+          "c": "masipag",
+          "m": "masipag at puspusan",
+          "mo": [
+            "tamad",
+            "maingay",
+            "mahiyain"
+          ]
+        },
+        {
+          "l": "kasing",
+          "s": "Nagimbal ang mga tao sa lakas ng lindol; talagang nagulat at natakot sila.",
+          "w": "Nagimbal",
+          "c": "nagulat at natakot",
+          "m": "nagulat at natakot",
+          "mo": [
+            "natuwa",
+            "nainip",
+            "nakatulog"
+          ]
+        },
+        {
+          "l": "kasing",
+          "s": "Payapa ang nayon sa gabi; tahimik ang lahat ng kalye.",
+          "w": "Payapa",
+          "c": "tahimik",
+          "m": "tahimik at walang gulo",
+          "mo": [
+            "maingay",
+            "magulo",
+            "mainit"
+          ]
+        },
+        {
+          "l": "kasing",
+          "s": "Hapong-hapo si Tatay pagkauwi mula sa bukid; pagod na pagod siya sa maghapong pag-aararo.",
+          "w": "Hapong-hapo",
+          "c": "pagod na pagod",
+          "m": "pagod na pagod",
+          "mo": [
+            "gutom na gutom",
+            "tuwang-tuwa",
+            "galit na galit"
+          ]
+        },
+        {
+          "l": "kasing",
+          "s": "Malamlam ang ilaw ng lumang lampara; mahina at malabo ang liwanag nito.",
+          "w": "Malamlam",
+          "c": "mahina at malabo",
+          "m": "mahina at malabo ang liwanag",
+          "mo": [
+            "napakaliwanag",
+            "makulay",
+            "mainit"
+          ]
+        },
+        {
+          "l": "kasing",
+          "s": "Sakim ang mayamang mangangalakal; madamot siya at ayaw magbahagi kahit kaunti.",
+          "w": "Sakim",
+          "c": "madamot",
+          "m": "madamot",
+          "mo": [
+            "mapagbigay",
+            "masayahin",
+            "matalino"
+          ]
+        },
+        {
+          "l": "kasalungat",
+          "s": "Maramot ang mayamang lalaki, hindi tulad ng kanyang kapatid na mapagbigay sa lahat.",
+          "w": "Maramot",
+          "c": "hindi tulad ng kanyang kapatid na mapagbigay",
+          "m": "ayaw magbigay",
+          "mo": [
+            "mapagbigay",
+            "masipag",
+            "matulungin"
+          ]
+        },
+        {
+          "l": "kasalungat",
+          "s": "Marupok ang lumang upuan, ngunit matibay ang bagong upuang gawa ni Lolo.",
+          "w": "Marupok",
+          "c": "ngunit matibay",
+          "m": "madaling masira",
+          "mo": [
+            "matibay",
+            "mabigat",
+            "maganda"
+          ]
+        },
+        {
+          "l": "kasalungat",
+          "s": "Akala ko ay makupad ang pagong, pero mabilis pala itong lumangoy sa tubig.",
+          "w": "makupad",
+          "c": "pero mabilis",
+          "m": "mabagal",
+          "mo": [
+            "mabilis",
+            "malakas",
+            "maliit"
+          ]
+        },
+        {
+          "l": "kasalungat",
+          "s": "Mapanglaw ang bahay nang umalis ang pamilya, ngunit naging masaya at masigla ito nang bumalik sila.",
+          "w": "Mapanglaw",
+          "c": "ngunit naging masaya at masigla",
+          "m": "malungkot at tahimik",
+          "mo": [
+            "masaya at maingay",
+            "malinis at bago",
+            "malaki at mataas"
+          ]
+        },
+        {
+          "l": "kasalungat",
+          "s": "Lanta na ang mga gulay sa mesa, hindi tulad ng sariwang gulay sa palengke.",
+          "w": "Lanta",
+          "c": "hindi tulad ng sariwang gulay",
+          "m": "hindi na sariwa",
+          "mo": [
+            "bagong pitas",
+            "malinis",
+            "mahal"
+          ]
+        },
+        {
+          "l": "kasalungat",
+          "s": "Mahinahon si Ate kapag may problema, samantalang magagalitin naman si Kuya.",
+          "w": "Mahinahon",
+          "c": "samantalang magagalitin naman si Kuya",
+          "m": "kalmado at hindi madaling magalit",
+          "mo": [
+            "magagalitin",
+            "maingay",
+            "pabaya"
+          ]
+        },
+        {
+          "l": "kasalungat",
+          "s": "Sa halip na maging duwag, naging matapang si Biboy at hinarap niya ang aso.",
+          "w": "duwag",
+          "c": "naging matapang",
+          "m": "matatakutin",
+          "mo": [
+            "matapang",
+            "malakas",
+            "masaya"
+          ]
+        },
+        {
+          "l": "kasalungat",
+          "s": "Ang dating salat na pamilya ay sagana na ngayon sa pagkain at kabuhayan.",
+          "w": "salat",
+          "c": "sagana na ngayon",
+          "m": "kulang sa mga pangangailangan",
+          "mo": [
+            "sagana",
+            "masaya",
+            "malusog"
+          ]
+        },
+        {
+          "l": "depinisyon",
+          "s": "Ang bakawan ay punong tumutubo sa tabing-dagat at sa maalat na tubig.",
+          "w": "bakawan",
+          "c": "ay punong tumutubo sa tabing-dagat",
+          "m": "punong tumutubo sa tabing-dagat",
+          "mo": [
+            "isang uri ng isda",
+            "bahay sa bukid",
+            "sasakyang pandagat"
+          ]
+        },
+        {
+          "l": "depinisyon",
+          "s": "Ang mananahi ay taong gumagawa at nag-aayos ng damit.",
+          "w": "mananahi",
+          "c": "ay taong gumagawa at nag-aayos ng damit",
+          "m": "taong gumagawa at nag-aayos ng damit",
+          "mo": [
+            "taong nagluluto",
+            "taong nagtitinda ng isda",
+            "taong nagtatanim"
+          ]
+        },
+        {
+          "l": "depinisyon",
+          "s": "Nagdala si Nanay ng banga, isang malaking palayok na lalagyan ng tubig.",
+          "w": "banga",
+          "c": "isang malaking palayok na lalagyan ng tubig",
+          "m": "malaking palayok na lalagyan ng tubig",
+          "mo": [
+            "maliit na basket",
+            "lumang kumot",
+            "uri ng tinapay"
+          ]
+        },
+        {
+          "l": "depinisyon",
+          "s": "Ang dalampasigan ay ang bahagi ng lupa na katabi ng dagat.",
+          "w": "dalampasigan",
+          "c": "ay ang bahagi ng lupa na katabi ng dagat",
+          "m": "lupang katabi ng dagat",
+          "mo": [
+            "tuktok ng bundok",
+            "gitna ng gubat",
+            "loob ng bahay"
+          ]
+        },
+        {
+          "l": "depinisyon",
+          "s": "Ang taludtod ay isang linya ng tula.",
+          "w": "taludtod",
+          "c": "ay isang linya ng tula",
+          "m": "isang linya ng tula",
+          "mo": [
+            "pamagat ng aklat",
+            "isang awit",
+            "isang talata"
+          ]
+        },
+        {
+          "l": "depinisyon",
+          "s": "Paborito ni Kuya ang agham, ang pag-aaral tungkol sa kalikasan at sa mga bagay sa ating paligid.",
+          "w": "agham",
+          "c": "ang pag-aaral tungkol sa kalikasan",
+          "m": "pag-aaral tungkol sa kalikasan at sa paligid",
+          "mo": [
+            "pag-aaral ng mga numero",
+            "pag-aaral ng musika",
+            "pag-aaral ng nakaraan"
+          ]
+        },
+        {
+          "l": "depinisyon",
+          "s": "Si Aling Rosa ay isang manghahabi, taong gumagawa ng tela gamit ang habihan.",
+          "w": "manghahabi",
+          "c": "taong gumagawa ng tela gamit ang habihan",
+          "m": "taong gumagawa ng tela",
+          "mo": [
+            "taong nanghuhuli ng isda",
+            "taong nagluluto ng kakanin",
+            "taong nag-aayos ng bahay"
+          ]
+        },
+        {
+          "l": "depinisyon",
+          "s": "Ang alkalde, o punong-bayan, ang namumuno sa isang bayan.",
+          "w": "alkalde",
+          "c": "o punong-bayan, ang namumuno sa isang bayan",
+          "m": "punong-bayan",
+          "mo": [
+            "guro sa paaralan",
+            "pari sa simbahan",
+            "tindera sa palengke"
+          ]
+        },
+        {
+          "l": "halimbawa",
+          "s": "Maraming lamang-ugat sa palengke, tulad ng kamote, gabi at singkamas.",
+          "w": "lamang-ugat",
+          "c": "tulad ng kamote, gabi at singkamas",
+          "m": "mga halamang ang ugat ang kinakain",
+          "mo": [
+            "mga uri ng isda",
+            "mga matamis na prutas",
+            "mga dahon ng gulay"
+          ]
+        },
+        {
+          "l": "halimbawa",
+          "s": "Mahilig si Lolo sa mga kakanin gaya ng puto, suman at bibingka.",
+          "w": "kakanin",
+          "c": "gaya ng puto, suman at bibingka",
+          "m": "mga pagkaing gawa sa bigas o malagkit",
+          "mo": [
+            "mga inumin",
+            "mga laruan",
+            "mga gulay"
+          ]
+        },
+        {
+          "l": "halimbawa",
+          "s": "Nakita namin ang iba’t ibang mamalya sa parke, halimbawa ay kalabaw, aso at unggoy.",
+          "w": "mamalya",
+          "c": "halimbawa ay kalabaw, aso at unggoy",
+          "m": "uri ng hayop na tulad ng kalabaw at aso",
+          "mo": [
+            "mga ibon",
+            "mga isda",
+            "mga kulisap"
+          ]
+        },
+        {
+          "l": "halimbawa",
+          "s": "Dala ni Nanay ang mga kagamitan sa kusina, gaya ng kaldero, sandok at kawali.",
+          "w": "kagamitan",
+          "c": "gaya ng kaldero, sandok at kawali",
+          "m": "mga bagay na ginagamit sa isang gawain",
+          "mo": [
+            "mga pagkain",
+            "mga damit",
+            "mga halaman"
+          ]
+        },
+        {
+          "l": "halimbawa",
+          "s": "Maraming sakuna ang dumaraan sa ating bansa, tulad ng bagyo, lindol at baha.",
+          "w": "sakuna",
+          "c": "tulad ng bagyo, lindol at baha",
+          "m": "mapaminsalang pangyayari",
+          "mo": [
+            "masayang pagdiriwang",
+            "uri ng pagkain",
+            "bakasyon sa paaralan"
+          ]
+        },
+        {
+          "l": "halimbawa",
+          "s": "Maraming kulisap sa hardin, halimbawa ay langgam, tipaklong at paru-paro.",
+          "w": "kulisap",
+          "c": "halimbawa ay langgam, tipaklong at paru-paro",
+          "m": "maliliit na hayop tulad ng langgam at tipaklong",
+          "mo": [
+            "mga bulaklak",
+            "mga ibon",
+            "mga isda"
+          ]
+        },
+        {
+          "l": "halimbawa",
+          "s": "Tumutugtog ang banda ng iba’t ibang instrumento, tulad ng tambol, plawta at trumpeta.",
+          "w": "instrumento",
+          "c": "tulad ng tambol, plawta at trumpeta",
+          "m": "mga gamit sa pagtugtog ng musika",
+          "mo": [
+            "mga gamit sa pagluluto",
+            "mga laruan ng bata",
+            "mga kasuotan"
+          ]
+        },
+        {
+          "l": "halimbawa",
+          "s": "Kumain ka ng mga gulay na luntian, gaya ng malunggay, kangkong at pechay.",
+          "w": "luntian",
+          "c": "gaya ng malunggay, kangkong at pechay",
+          "m": "kulay berde",
+          "mo": [
+            "kulay pula",
+            "kulay dilaw",
+            "kulay itim"
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

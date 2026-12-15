@@ -1,0 +1,694 @@
+{
+  "id": "grade2-read-week2",
+  "title": "Grade 2 reading, week 2",
+  "grade": "2",
+  "week": 2,
+  "skills": [
+    "g2-blends",
+    "g2-fil-panlapi"
+  ],
+  "lessons": {
+    "g2-blends": {
+      "lang": "en",
+      "groups": [
+        {
+          "label": "st",
+          "sound": [
+            "sss",
+            "tuh"
+          ],
+          "tip": {
+            "en": "In a blend you hear both sounds, quickly: /s/ /t/, stop. At the end too: nest."
+          },
+          "words": [
+            "st.o.p",
+            "st.e.p",
+            "st.e.m",
+            "st.i.ck",
+            "n.e.st",
+            "f.a.st",
+            "b.e.st",
+            "l.a.st",
+            "m.u.st",
+            "v.e.st"
+          ]
+        },
+        {
+          "label": "bl",
+          "sound": [
+            "buh",
+            "lll"
+          ],
+          "tip": {
+            "en": "Keep both sounds: /b/ /l/, black. Do not drop the l."
+          },
+          "words": [
+            "bl.a.ck",
+            "bl.o.b",
+            "bl.e.d",
+            "bl.i.n.k",
+            "bl.e.n.d",
+            "bl.o.t",
+            "bl.u.sh"
+          ]
+        },
+        {
+          "label": "sp",
+          "sound": [
+            "sss",
+            "puh"
+          ],
+          "tip": {
+            "en": "Two sounds, fast: /s/ /p/, spin."
+          },
+          "words": [
+            "sp.i.n",
+            "sp.o.t",
+            "sp.i.ll",
+            "sp.e.ll",
+            "sp.i.t",
+            "c.r.i.sp"
+          ]
+        },
+        {
+          "label": "fl",
+          "sound": [
+            "fff",
+            "lll"
+          ],
+          "tip": {
+            "en": "Two sounds, fast: /f/ /l/, flag."
+          },
+          "words": [
+            "fl.a.g",
+            "fl.a.t",
+            "fl.i.p",
+            "fl.e.d",
+            "fl.o.ck",
+            "fl.o.p"
+          ]
+        },
+        {
+          "label": "gr",
+          "sound": [
+            "guh",
+            "rrr"
+          ],
+          "tip": {
+            "en": "Two sounds, fast: /g/ /r/, grin."
+          },
+          "words": [
+            "gr.a.b",
+            "gr.i.n",
+            "gr.i.p",
+            "gr.a.ss",
+            "gr.i.ll",
+            "gr.a.n.d"
+          ]
+        },
+        {
+          "label": "tr",
+          "sound": [
+            "tuh",
+            "rrr"
+          ],
+          "tip": {
+            "en": "Two sounds, fast: /t/ /r/, trip."
+          },
+          "words": [
+            "tr.i.p",
+            "tr.a.p",
+            "tr.i.m",
+            "tr.u.ck",
+            "tr.o.t",
+            "tr.a.sh"
+          ]
+        }
+      ],
+      "words": [
+        "stop",
+        "step",
+        "stem",
+        "stick",
+        "nest",
+        "fast",
+        "best",
+        "last",
+        "must",
+        "vest",
+        "black",
+        "blob",
+        "bled",
+        "blink",
+        "blend",
+        "blot",
+        "blush",
+        "spin",
+        "spot",
+        "spill",
+        "spell",
+        "spit",
+        "crisp",
+        "flag",
+        "flat",
+        "flip",
+        "fled",
+        "flock",
+        "flop",
+        "grab",
+        "grin",
+        "grip",
+        "grass",
+        "grill",
+        "grand",
+        "trip",
+        "trap",
+        "trim",
+        "truck",
+        "trot",
+        "trash"
+      ],
+      "say": {
+        "en": [
+          "sss",
+          "tuh",
+          "stop",
+          "aw",
+          "puh",
+          "step",
+          "eh",
+          "stem",
+          "mmm",
+          "stick",
+          "ih",
+          "kuh",
+          "nest",
+          "nnn",
+          "fast",
+          "fff",
+          "aah",
+          "best",
+          "buh",
+          "last",
+          "lll",
+          "must",
+          "uh",
+          "vest",
+          "vvv",
+          "black",
+          "blob",
+          "bled",
+          "duh",
+          "blink",
+          "blend",
+          "blot",
+          "blush",
+          "shh",
+          "spin",
+          "spot",
+          "spill",
+          "spell",
+          "spit",
+          "crisp",
+          "rrr",
+          "flag",
+          "guh",
+          "flat",
+          "flip",
+          "fled",
+          "flock",
+          "flop",
+          "grab",
+          "grin",
+          "grip",
+          "grass",
+          "grill",
+          "grand",
+          "trip",
+          "trap",
+          "trim",
+          "truck",
+          "trot",
+          "trash"
+        ],
+        "fil": []
+      }
+    },
+    "g2-fil-panlapi": {
+      "lang": "fil",
+      "affixes": [
+        {
+          "a": "mag-",
+          "kind": "prefix",
+          "how": "Unlapi: idinudugtong sa unahan ng salitang-ugat. mag + laro = maglaro.",
+          "build": "Idagdag ang mag- sa unahan ng “{root}”.",
+          "spot": "Aling salita ang may unlaping mag-?"
+        },
+        {
+          "a": "-um-",
+          "kind": "infix",
+          "how": "Gitlapi: isinisingit pagkatapos ng unang katinig. k + um + ain = kumain. Kung patinig ang simula, nasa unahan ito: um + inom = uminom.",
+          "build": "Isingit ang -um- sa “{root}”.",
+          "spot": "Aling salita ang may gitlaping -um-?"
+        },
+        {
+          "a": "-in-",
+          "kind": "infix",
+          "how": "Gitlapi rin: isinisingit pagkatapos ng unang katinig. s + in + ulat = sinulat.",
+          "build": "Isingit ang -in- sa “{root}”.",
+          "spot": "Aling salita ang may gitlaping -in-?"
+        }
+      ],
+      "words": [
+        {
+          "w": "maglaro",
+          "root": "laro",
+          "aff": [
+            "mag-"
+          ],
+          "wrong": [
+            "laromag"
+          ]
+        },
+        {
+          "w": "maglinis",
+          "root": "linis",
+          "aff": [
+            "mag-"
+          ],
+          "wrong": [
+            "linismag"
+          ]
+        },
+        {
+          "w": "magluto",
+          "root": "luto",
+          "aff": [
+            "mag-"
+          ],
+          "wrong": [
+            "lutomag"
+          ]
+        },
+        {
+          "w": "magbasa",
+          "root": "basa",
+          "aff": [
+            "mag-"
+          ],
+          "wrong": [
+            "basamag"
+          ]
+        },
+        {
+          "w": "magsulat",
+          "root": "sulat",
+          "aff": [
+            "mag-"
+          ],
+          "wrong": [
+            "sulatmag"
+          ]
+        },
+        {
+          "w": "magdilig",
+          "root": "dilig",
+          "aff": [
+            "mag-"
+          ],
+          "wrong": [
+            "diligmag"
+          ]
+        },
+        {
+          "w": "magtanim",
+          "root": "tanim",
+          "aff": [
+            "mag-"
+          ],
+          "wrong": [
+            "tanimmag"
+          ]
+        },
+        {
+          "w": "maglaba",
+          "root": "laba",
+          "aff": [
+            "mag-"
+          ],
+          "wrong": [
+            "labamag"
+          ]
+        },
+        {
+          "w": "magwalis",
+          "root": "walis",
+          "aff": [
+            "mag-"
+          ],
+          "wrong": [
+            "walismag"
+          ]
+        },
+        {
+          "w": "kumain",
+          "root": "kain",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "umkain"
+          ]
+        },
+        {
+          "w": "bumili",
+          "root": "bili",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "umbili"
+          ]
+        },
+        {
+          "w": "sumulat",
+          "root": "sulat",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "umsulat"
+          ]
+        },
+        {
+          "w": "tumakbo",
+          "root": "takbo",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "umtakbo"
+          ]
+        },
+        {
+          "w": "lumangoy",
+          "root": "langoy",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "umlangoy"
+          ]
+        },
+        {
+          "w": "sumayaw",
+          "root": "sayaw",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "umsayaw"
+          ]
+        },
+        {
+          "w": "kumanta",
+          "root": "kanta",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "umkanta"
+          ]
+        },
+        {
+          "w": "lumakad",
+          "root": "lakad",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "umlakad"
+          ]
+        },
+        {
+          "w": "pumasok",
+          "root": "pasok",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "umpasok"
+          ]
+        },
+        {
+          "w": "uminom",
+          "root": "inom",
+          "aff": [
+            "-um-"
+          ],
+          "wrong": [
+            "inomum",
+            "inumom"
+          ]
+        },
+        {
+          "w": "kinain",
+          "root": "kain",
+          "aff": [
+            "-in-"
+          ],
+          "wrong": [
+            "inkain"
+          ]
+        },
+        {
+          "w": "binili",
+          "root": "bili",
+          "aff": [
+            "-in-"
+          ],
+          "wrong": [
+            "inbili"
+          ]
+        },
+        {
+          "w": "sinulat",
+          "root": "sulat",
+          "aff": [
+            "-in-"
+          ],
+          "wrong": [
+            "insulat"
+          ]
+        },
+        {
+          "w": "binasa",
+          "root": "basa",
+          "aff": [
+            "-in-"
+          ],
+          "wrong": [
+            "inbasa"
+          ]
+        },
+        {
+          "w": "tinanim",
+          "root": "tanim",
+          "aff": [
+            "-in-"
+          ],
+          "wrong": [
+            "intanim"
+          ]
+        },
+        {
+          "w": "dinilig",
+          "root": "dilig",
+          "aff": [
+            "-in-"
+          ],
+          "wrong": [
+            "indilig"
+          ]
+        },
+        {
+          "w": "kinanta",
+          "root": "kanta",
+          "aff": [
+            "-in-"
+          ],
+          "wrong": [
+            "inkanta"
+          ]
+        },
+        {
+          "w": "winalis",
+          "root": "walis",
+          "aff": [
+            "-in-"
+          ],
+          "wrong": [
+            "inwalis"
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": [
+          "maglaro",
+          "laro",
+          "maglinis",
+          "linis",
+          "magluto",
+          "luto",
+          "magbasa",
+          "basa",
+          "magsulat",
+          "sulat",
+          "magdilig",
+          "dilig",
+          "magtanim",
+          "tanim",
+          "maglaba",
+          "laba",
+          "magwalis",
+          "walis",
+          "kumain",
+          "kain",
+          "bumili",
+          "bili",
+          "sumulat",
+          "tumakbo",
+          "takbo",
+          "lumangoy",
+          "langoy",
+          "sumayaw",
+          "sayaw",
+          "kumanta",
+          "kanta",
+          "lumakad",
+          "lakad",
+          "pumasok",
+          "pasok",
+          "uminom",
+          "inom",
+          "kinain",
+          "binili",
+          "sinulat",
+          "binasa",
+          "tinanim",
+          "dinilig",
+          "kinanta",
+          "winalis"
+        ]
+      }
+    }
+  },
+  "assets": [
+    "/packs/media/en/aah.mp3",
+    "/packs/media/en/aw.mp3",
+    "/packs/media/en/best.mp3",
+    "/packs/media/en/black.mp3",
+    "/packs/media/en/bled.mp3",
+    "/packs/media/en/blend.mp3",
+    "/packs/media/en/blink.mp3",
+    "/packs/media/en/blob.mp3",
+    "/packs/media/en/blot.mp3",
+    "/packs/media/en/blush.mp3",
+    "/packs/media/en/buh.mp3",
+    "/packs/media/en/crisp.mp3",
+    "/packs/media/en/duh.mp3",
+    "/packs/media/en/eh.mp3",
+    "/packs/media/en/fast.mp3",
+    "/packs/media/en/fff.mp3",
+    "/packs/media/en/flag.mp3",
+    "/packs/media/en/flat.mp3",
+    "/packs/media/en/fled.mp3",
+    "/packs/media/en/flip.mp3",
+    "/packs/media/en/flock.mp3",
+    "/packs/media/en/flop.mp3",
+    "/packs/media/en/grab.mp3",
+    "/packs/media/en/grand.mp3",
+    "/packs/media/en/grass.mp3",
+    "/packs/media/en/grill.mp3",
+    "/packs/media/en/grin.mp3",
+    "/packs/media/en/grip.mp3",
+    "/packs/media/en/guh.mp3",
+    "/packs/media/en/ih.mp3",
+    "/packs/media/en/kuh.mp3",
+    "/packs/media/en/last.mp3",
+    "/packs/media/en/lll.mp3",
+    "/packs/media/en/mmm.mp3",
+    "/packs/media/en/must.mp3",
+    "/packs/media/en/nest.mp3",
+    "/packs/media/en/nnn.mp3",
+    "/packs/media/en/puh.mp3",
+    "/packs/media/en/rrr.mp3",
+    "/packs/media/en/shh.mp3",
+    "/packs/media/en/spell.mp3",
+    "/packs/media/en/spill.mp3",
+    "/packs/media/en/spin.mp3",
+    "/packs/media/en/spit.mp3",
+    "/packs/media/en/spot.mp3",
+    "/packs/media/en/sss.mp3",
+    "/packs/media/en/stem.mp3",
+    "/packs/media/en/step.mp3",
+    "/packs/media/en/stick.mp3",
+    "/packs/media/en/stop.mp3",
+    "/packs/media/en/trap.mp3",
+    "/packs/media/en/trash.mp3",
+    "/packs/media/en/trim.mp3",
+    "/packs/media/en/trip.mp3",
+    "/packs/media/en/trot.mp3",
+    "/packs/media/en/truck.mp3",
+    "/packs/media/en/tuh.mp3",
+    "/packs/media/en/uh.mp3",
+    "/packs/media/en/vest.mp3",
+    "/packs/media/en/vvv.mp3",
+    "/packs/media/fil/basa.mp3",
+    "/packs/media/fil/bili.mp3",
+    "/packs/media/fil/binasa.mp3",
+    "/packs/media/fil/binili.mp3",
+    "/packs/media/fil/bumili.mp3",
+    "/packs/media/fil/dilig.mp3",
+    "/packs/media/fil/dinilig.mp3",
+    "/packs/media/fil/inom.mp3",
+    "/packs/media/fil/kain.mp3",
+    "/packs/media/fil/kanta.mp3",
+    "/packs/media/fil/kinain.mp3",
+    "/packs/media/fil/kinanta.mp3",
+    "/packs/media/fil/kumain.mp3",
+    "/packs/media/fil/kumanta.mp3",
+    "/packs/media/fil/laba.mp3",
+    "/packs/media/fil/lakad.mp3",
+    "/packs/media/fil/langoy.mp3",
+    "/packs/media/fil/laro.mp3",
+    "/packs/media/fil/linis.mp3",
+    "/packs/media/fil/lumakad.mp3",
+    "/packs/media/fil/lumangoy.mp3",
+    "/packs/media/fil/luto.mp3",
+    "/packs/media/fil/magbasa.mp3",
+    "/packs/media/fil/magdilig.mp3",
+    "/packs/media/fil/maglaba.mp3",
+    "/packs/media/fil/maglaro.mp3",
+    "/packs/media/fil/maglinis.mp3",
+    "/packs/media/fil/magluto.mp3",
+    "/packs/media/fil/magsulat.mp3",
+    "/packs/media/fil/magtanim.mp3",
+    "/packs/media/fil/magwalis.mp3",
+    "/packs/media/fil/pasok.mp3",
+    "/packs/media/fil/pumasok.mp3",
+    "/packs/media/fil/sayaw.mp3",
+    "/packs/media/fil/sinulat.mp3",
+    "/packs/media/fil/sulat.mp3",
+    "/packs/media/fil/sumayaw.mp3",
+    "/packs/media/fil/sumulat.mp3",
+    "/packs/media/fil/takbo.mp3",
+    "/packs/media/fil/tanim.mp3",
+    "/packs/media/fil/tinanim.mp3",
+    "/packs/media/fil/tumakbo.mp3",
+    "/packs/media/fil/uminom.mp3",
+    "/packs/media/fil/walis.mp3",
+    "/packs/media/fil/winalis.mp3"
+  ]
+}

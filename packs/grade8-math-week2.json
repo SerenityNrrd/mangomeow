@@ -1,0 +1,133 @@
+{
+  "id": "grade8-math-week2",
+  "title": "Grade 8 math, week 2",
+  "grade": "8",
+  "week": 2,
+  "skills": [
+    "g8-systems",
+    "g8-probability"
+  ],
+  "lessons": {
+    "g8-systems": {
+      "kinds": [
+        "sub",
+        "sub",
+        "elim",
+        "elim",
+        "value",
+        "graph",
+        "count",
+        "word",
+        "word",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "What a solution means",
+          "body": [
+            "A solution of a system is a pair (x, y) that makes both equations true. On a graph, it is where the two lines cross."
+          ],
+          "ex": "graph"
+        },
+        {
+          "head": "Substitution",
+          "body": [
+            "When one equation says y = …, put that expression in place of y in the other equation. Solve for x, then find y."
+          ],
+          "ex": "sub"
+        },
+        {
+          "head": "Elimination",
+          "body": [
+            "Add or subtract the equations so one letter cancels. Multiply an equation first if the numbers do not match."
+          ],
+          "ex": "elim"
+        },
+        {
+          "head": "Word problems",
+          "body": [
+            "Two unknowns need two facts. Write one equation for each fact (for example, how many tickets, and how much money)."
+          ],
+          "ex": "word"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g8-probability": {
+      "kinds": [
+        "bag",
+        "bag",
+        "die",
+        "die",
+        "two",
+        "spinner",
+        "complement",
+        "raffle",
+        "count",
+        "expect"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Probability",
+          "body": [
+            "When all outcomes are equally likely, P(event) = favourable outcomes ÷ all outcomes. It is always from 0 (impossible) to 1 (certain)."
+          ],
+          "ex": "bag"
+        },
+        {
+          "head": "Two things at once",
+          "body": [
+            "List or multiply: two coins give 4 outcomes (HH, HT, TH, TT); two dice give 6 × 6 = 36. The sums of two dice are not equally likely."
+          ],
+          "ex": "two"
+        },
+        {
+          "head": "Not happening",
+          "body": [
+            "P(not A) = 1 − P(A).",
+            "Expected count = probability × number of tries."
+          ],
+          "ex": "complement"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

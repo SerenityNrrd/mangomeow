@@ -1,0 +1,897 @@
+{
+  "id": "grade3-read-week1",
+  "title": "Grade 3 reading, week 1",
+  "grade": "3",
+  "week": 1,
+  "skills": [
+    "g3-r-vowels",
+    "g3-fil-salita"
+  ],
+  "lessons": {
+    "g3-r-vowels": {
+      "lang": "en",
+      "groups": [
+        {
+          "label": "ar",
+          "sound": [
+            "ar"
+          ],
+          "tip": {
+            "en": "When r comes after a, they say /ar/ together: car, farm."
+          },
+          "words": [
+            "c.ar",
+            "f.ar.m",
+            "p.ar.k",
+            "s.t.ar",
+            "j.ar",
+            "c.ar.d",
+            "b.ar.n",
+            "d.ar.k",
+            "sh.ar.k",
+            "ar.m",
+            "c.ar.t",
+            "y.ar.d"
+          ]
+        },
+        {
+          "label": "or",
+          "sound": [
+            "or"
+          ],
+          "tip": {
+            "en": "When r comes after o, they say /or/ together: fork, corn."
+          },
+          "words": [
+            "f.or.k",
+            "c.or.n",
+            "h.or.n",
+            "b.or.n",
+            "s.t.or.m",
+            "s.p.or.t",
+            "sh.or.t",
+            "t.or.n",
+            "c.or.d",
+            "p.or.k",
+            "f.or.t",
+            "n.or.th"
+          ]
+        },
+        {
+          "label": "er",
+          "sound": [
+            "err"
+          ],
+          "tip": {
+            "en": "When r comes after e, they say /er/ together: her, fern. You often hear it at the end: sister."
+          },
+          "words": [
+            "h.er",
+            "f.er.n",
+            "h.er.d",
+            "t.er.m",
+            "v.er.b",
+            "g.er.m",
+            "p.er.ch",
+            "s.i.s.t.er",
+            "w.i.n.t.er",
+            "l.e.tt.er",
+            "a.f.t.er",
+            "u.n.d.er"
+          ]
+        }
+      ],
+      "decoys": {
+        "farm": [
+          "form"
+        ],
+        "cart": [
+          "cat"
+        ],
+        "her": [
+          "hen"
+        ],
+        "herd": [
+          "hard"
+        ],
+        "short": [
+          "shot"
+        ],
+        "sport": [
+          "spot"
+        ]
+      },
+      "words": [
+        "car",
+        "farm",
+        "park",
+        "star",
+        "jar",
+        "card",
+        "barn",
+        "dark",
+        "shark",
+        "arm",
+        "cart",
+        "yard",
+        "fork",
+        "corn",
+        "horn",
+        "born",
+        "storm",
+        "sport",
+        "short",
+        "torn",
+        "cord",
+        "pork",
+        "fort",
+        "north",
+        "her",
+        "fern",
+        "herd",
+        "term",
+        "verb",
+        "germ",
+        "perch",
+        "sister",
+        "winter",
+        "letter",
+        "after",
+        "under"
+      ],
+      "say": {
+        "en": [
+          "ar",
+          "car",
+          "kuh",
+          "farm",
+          "fff",
+          "mmm",
+          "park",
+          "puh",
+          "star",
+          "sss",
+          "tuh",
+          "jar",
+          "juh",
+          "card",
+          "duh",
+          "barn",
+          "buh",
+          "nnn",
+          "dark",
+          "shark",
+          "shh",
+          "arm",
+          "cart",
+          "yard",
+          "yuh",
+          "or",
+          "fork",
+          "corn",
+          "horn",
+          "huh",
+          "born",
+          "storm",
+          "sport",
+          "short",
+          "torn",
+          "cord",
+          "pork",
+          "fort",
+          "north",
+          "thuh",
+          "err",
+          "her",
+          "fern",
+          "herd",
+          "term",
+          "verb",
+          "vvv",
+          "germ",
+          "guh",
+          "perch",
+          "chuh",
+          "sister",
+          "ih",
+          "winter",
+          "wuh",
+          "letter",
+          "lll",
+          "eh",
+          "after",
+          "aah",
+          "under",
+          "uh",
+          "form",
+          "cat",
+          "hen",
+          "hard",
+          "shot",
+          "spot"
+        ],
+        "fil": []
+      }
+    },
+    "g3-fil-salita": {
+      "lang": "fil",
+      "affixes": [
+        {
+          "a": "buo",
+          "kind": "redup",
+          "how": "(pag-uulit na buo): inuulit ang buong salitang-ugat, may gitling sa gitna. araw → araw-araw.",
+          "build": "Ulitin ang buong salitang “{root}”.",
+          "spot": "Aling salita ang inulit nang buo?"
+        },
+        {
+          "a": "parsyal",
+          "kind": "redup",
+          "how": "(pag-uulit na parsyal): inuulit ang unang pantig, ang katinig at patinig lamang. takbo → tatakbo. Ipinapakitang gagawin pa lang ang kilos.",
+          "build": "Ulitin ang unang pantig ng “{root}”.",
+          "spot": "Aling salita ang inulit ang unang pantig?"
+        },
+        {
+          "a": "hiram",
+          "kind": "letter",
+          "how": "(mga hiram na titik): ang c, f, j, q, v, x at z ay ginagamit sa mga pangalan at hiram na salita. Cebu, Filipino, jacket, Quezon, video, taxi, zipper.",
+          "spot": "Aling salita ang may hiram na titik (c, f, j, q, v, x o z)?"
+        }
+      ],
+      "words": [
+        {
+          "w": "araw-araw",
+          "root": "araw",
+          "aff": [
+            "buo"
+          ],
+          "mean": "tuwing araw",
+          "wrong": [
+            "arawaraw",
+            "aaraw"
+          ]
+        },
+        {
+          "w": "gabi-gabi",
+          "root": "gabi",
+          "aff": [
+            "buo"
+          ],
+          "mean": "tuwing gabi",
+          "wrong": [
+            "gabigabi",
+            "gagabi"
+          ]
+        },
+        {
+          "w": "isa-isa",
+          "root": "isa",
+          "aff": [
+            "buo"
+          ],
+          "mean": "isa-isa, hindi sabay-sabay",
+          "wrong": [
+            "isaisa",
+            "isa isa"
+          ]
+        },
+        {
+          "w": "sama-sama",
+          "root": "sama",
+          "aff": [
+            "buo"
+          ],
+          "mean": "magkakasama ang lahat",
+          "wrong": [
+            "samasama",
+            "sama sama"
+          ]
+        },
+        {
+          "w": "dahan-dahan",
+          "root": "dahan",
+          "aff": [
+            "buo"
+          ],
+          "mean": "mabagal at maingat",
+          "wrong": [
+            "dahandahan",
+            "dadahan"
+          ]
+        },
+        {
+          "w": "sabay-sabay",
+          "root": "sabay",
+          "aff": [
+            "buo"
+          ],
+          "mean": "nang magkakasabay",
+          "wrong": [
+            "sabaysabay",
+            "sabay sabay"
+          ]
+        },
+        {
+          "w": "bahay-bahay",
+          "root": "bahay",
+          "aff": [
+            "buo"
+          ],
+          "mean": "sa bawat bahay",
+          "wrong": [
+            "bahaybahay",
+            "babahay"
+          ]
+        },
+        {
+          "w": "taon-taon",
+          "root": "taon",
+          "aff": [
+            "buo"
+          ],
+          "mean": "tuwing taon",
+          "wrong": [
+            "taontaon",
+            "tataon"
+          ]
+        },
+        {
+          "w": "linggo-linggo",
+          "root": "linggo",
+          "aff": [
+            "buo"
+          ],
+          "mean": "tuwing linggo",
+          "wrong": [
+            "linggolinggo",
+            "lilinggo"
+          ]
+        },
+        {
+          "w": "iba-iba",
+          "root": "iba",
+          "aff": [
+            "buo"
+          ],
+          "mean": "hindi magkakapareho",
+          "wrong": [
+            "ibaiba",
+            "iba iba"
+          ]
+        },
+        {
+          "w": "sari-sari",
+          "root": "sari",
+          "aff": [
+            "buo"
+          ],
+          "mean": "iba’t ibang uri",
+          "wrong": [
+            "sarisari",
+            "sasari"
+          ]
+        },
+        {
+          "w": "tatakbo",
+          "root": "takbo",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "takbo-takbo",
+            "taktakbo"
+          ]
+        },
+        {
+          "w": "kakain",
+          "root": "kain",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "kain-kain",
+            "kaikain"
+          ]
+        },
+        {
+          "w": "lalangoy",
+          "root": "langoy",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "langoy-langoy",
+            "langlangoy"
+          ]
+        },
+        {
+          "w": "iinom",
+          "root": "inom",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "inom-inom",
+            "inomnom"
+          ]
+        },
+        {
+          "w": "babasa",
+          "root": "basa",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "basa-basa",
+            "basbasa"
+          ]
+        },
+        {
+          "w": "susulat",
+          "root": "sulat",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "sulat-sulat",
+            "sulsulat"
+          ]
+        },
+        {
+          "w": "sasayaw",
+          "root": "sayaw",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "sayaw-sayaw",
+            "saysayaw"
+          ]
+        },
+        {
+          "w": "lalakad",
+          "root": "lakad",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "lakad-lakad",
+            "laklakad"
+          ]
+        },
+        {
+          "w": "bibili",
+          "root": "bili",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "bili-bili",
+            "bilbili"
+          ]
+        },
+        {
+          "w": "kakanta",
+          "root": "kanta",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "kanta-kanta",
+            "kankanta"
+          ]
+        },
+        {
+          "w": "aawit",
+          "root": "awit",
+          "aff": [
+            "parsyal"
+          ],
+          "wrong": [
+            "awit-awit",
+            "awawit"
+          ]
+        },
+        {
+          "w": "Cebu",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "c"
+        },
+        {
+          "w": "Cavite",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "c"
+        },
+        {
+          "w": "computer",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "c"
+        },
+        {
+          "w": "Filipino",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "f"
+        },
+        {
+          "w": "folder",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "f"
+        },
+        {
+          "w": "Felipe",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "f"
+        },
+        {
+          "w": "jacket",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "j"
+        },
+        {
+          "w": "jogging",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "j"
+        },
+        {
+          "w": "jam",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "j"
+        },
+        {
+          "w": "Quezon",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "q"
+        },
+        {
+          "w": "quiz",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "q"
+        },
+        {
+          "w": "Quiapo",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "q"
+        },
+        {
+          "w": "video",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "v"
+        },
+        {
+          "w": "Vigan",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "v"
+        },
+        {
+          "w": "van",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "v"
+        },
+        {
+          "w": "taxi",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "x"
+        },
+        {
+          "w": "Felix",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "x"
+        },
+        {
+          "w": "xerox",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "x"
+        },
+        {
+          "w": "zipper",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "z"
+        },
+        {
+          "w": "zoo",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "z"
+        },
+        {
+          "w": "pizza",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "z"
+        },
+        {
+          "w": "zebra",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "z"
+        },
+        {
+          "w": "Zamboanga",
+          "aff": [
+            "hiram"
+          ],
+          "letter": "z"
+        }
+      ],
+      "alts": {
+        "c": [
+          "k",
+          "s"
+        ],
+        "f": [
+          "p",
+          "b"
+        ],
+        "j": [
+          "h",
+          "dy"
+        ],
+        "q": [
+          "k",
+          "g"
+        ],
+        "v": [
+          "b",
+          "p"
+        ],
+        "x": [
+          "ks",
+          "s"
+        ],
+        "z": [
+          "s",
+          "j"
+        ]
+      },
+      "say": {
+        "en": [],
+        "fil": [
+          "araw-araw",
+          "araw",
+          "gabi-gabi",
+          "gabi",
+          "isa-isa",
+          "isa",
+          "sama-sama",
+          "sama",
+          "dahan-dahan",
+          "dahan",
+          "sabay-sabay",
+          "sabay",
+          "bahay-bahay",
+          "bahay",
+          "taon-taon",
+          "taon",
+          "linggo-linggo",
+          "linggo",
+          "iba-iba",
+          "iba",
+          "sari-sari",
+          "sari",
+          "tatakbo",
+          "takbo",
+          "kakain",
+          "kain",
+          "lalangoy",
+          "langoy",
+          "iinom",
+          "inom",
+          "babasa",
+          "basa",
+          "susulat",
+          "sulat",
+          "sasayaw",
+          "sayaw",
+          "lalakad",
+          "lakad",
+          "bibili",
+          "bili",
+          "kakanta",
+          "kanta",
+          "aawit",
+          "awit",
+          "Cebu",
+          "Cavite",
+          "computer",
+          "Filipino",
+          "folder",
+          "Felipe",
+          "jacket",
+          "jogging",
+          "jam",
+          "Quezon",
+          "quiz",
+          "Quiapo",
+          "video",
+          "Vigan",
+          "van",
+          "taxi",
+          "Felix",
+          "xerox",
+          "zipper",
+          "zoo",
+          "pizza",
+          "zebra",
+          "Zamboanga"
+        ]
+      }
+    }
+  },
+  "assets": [
+    "/packs/media/en/aah.mp3",
+    "/packs/media/en/after.mp3",
+    "/packs/media/en/ar.mp3",
+    "/packs/media/en/arm.mp3",
+    "/packs/media/en/barn.mp3",
+    "/packs/media/en/born.mp3",
+    "/packs/media/en/buh.mp3",
+    "/packs/media/en/car.mp3",
+    "/packs/media/en/card.mp3",
+    "/packs/media/en/cart.mp3",
+    "/packs/media/en/cat.mp3",
+    "/packs/media/en/chuh.mp3",
+    "/packs/media/en/cord.mp3",
+    "/packs/media/en/corn.mp3",
+    "/packs/media/en/dark.mp3",
+    "/packs/media/en/duh.mp3",
+    "/packs/media/en/eh.mp3",
+    "/packs/media/en/err.mp3",
+    "/packs/media/en/farm.mp3",
+    "/packs/media/en/fern.mp3",
+    "/packs/media/en/fff.mp3",
+    "/packs/media/en/fork.mp3",
+    "/packs/media/en/form.mp3",
+    "/packs/media/en/fort.mp3",
+    "/packs/media/en/germ.mp3",
+    "/packs/media/en/guh.mp3",
+    "/packs/media/en/hard.mp3",
+    "/packs/media/en/hen.mp3",
+    "/packs/media/en/her.mp3",
+    "/packs/media/en/herd.mp3",
+    "/packs/media/en/horn.mp3",
+    "/packs/media/en/huh.mp3",
+    "/packs/media/en/ih.mp3",
+    "/packs/media/en/jar.mp3",
+    "/packs/media/en/juh.mp3",
+    "/packs/media/en/kuh.mp3",
+    "/packs/media/en/letter.mp3",
+    "/packs/media/en/lll.mp3",
+    "/packs/media/en/mmm.mp3",
+    "/packs/media/en/nnn.mp3",
+    "/packs/media/en/north.mp3",
+    "/packs/media/en/or.mp3",
+    "/packs/media/en/park.mp3",
+    "/packs/media/en/perch.mp3",
+    "/packs/media/en/pork.mp3",
+    "/packs/media/en/puh.mp3",
+    "/packs/media/en/shark.mp3",
+    "/packs/media/en/shh.mp3",
+    "/packs/media/en/short.mp3",
+    "/packs/media/en/shot.mp3",
+    "/packs/media/en/sister.mp3",
+    "/packs/media/en/sport.mp3",
+    "/packs/media/en/spot.mp3",
+    "/packs/media/en/sss.mp3",
+    "/packs/media/en/star.mp3",
+    "/packs/media/en/storm.mp3",
+    "/packs/media/en/term.mp3",
+    "/packs/media/en/thuh.mp3",
+    "/packs/media/en/torn.mp3",
+    "/packs/media/en/tuh.mp3",
+    "/packs/media/en/uh.mp3",
+    "/packs/media/en/under.mp3",
+    "/packs/media/en/verb.mp3",
+    "/packs/media/en/vvv.mp3",
+    "/packs/media/en/winter.mp3",
+    "/packs/media/en/wuh.mp3",
+    "/packs/media/en/yard.mp3",
+    "/packs/media/en/yuh.mp3",
+    "/packs/media/fil/aawit.mp3",
+    "/packs/media/fil/araw-araw.mp3",
+    "/packs/media/fil/araw.mp3",
+    "/packs/media/fil/awit.mp3",
+    "/packs/media/fil/babasa.mp3",
+    "/packs/media/fil/bahay-bahay.mp3",
+    "/packs/media/fil/bahay.mp3",
+    "/packs/media/fil/basa.mp3",
+    "/packs/media/fil/bibili.mp3",
+    "/packs/media/fil/bili.mp3",
+    "/packs/media/fil/cavite.mp3",
+    "/packs/media/fil/cebu.mp3",
+    "/packs/media/fil/computer.mp3",
+    "/packs/media/fil/dahan-dahan.mp3",
+    "/packs/media/fil/dahan.mp3",
+    "/packs/media/fil/felipe.mp3",
+    "/packs/media/fil/felix.mp3",
+    "/packs/media/fil/filipino.mp3",
+    "/packs/media/fil/folder.mp3",
+    "/packs/media/fil/gabi-gabi.mp3",
+    "/packs/media/fil/gabi.mp3",
+    "/packs/media/fil/iba-iba.mp3",
+    "/packs/media/fil/iba.mp3",
+    "/packs/media/fil/iinom.mp3",
+    "/packs/media/fil/inom.mp3",
+    "/packs/media/fil/isa-isa.mp3",
+    "/packs/media/fil/isa.mp3",
+    "/packs/media/fil/jacket.mp3",
+    "/packs/media/fil/jam.mp3",
+    "/packs/media/fil/jogging.mp3",
+    "/packs/media/fil/kain.mp3",
+    "/packs/media/fil/kakain.mp3",
+    "/packs/media/fil/kakanta.mp3",
+    "/packs/media/fil/kanta.mp3",
+    "/packs/media/fil/lakad.mp3",
+    "/packs/media/fil/lalakad.mp3",
+    "/packs/media/fil/lalangoy.mp3",
+    "/packs/media/fil/langoy.mp3",
+    "/packs/media/fil/linggo-linggo.mp3",
+    "/packs/media/fil/linggo.mp3",
+    "/packs/media/fil/pizza.mp3",
+    "/packs/media/fil/quezon.mp3",
+    "/packs/media/fil/quiapo.mp3",
+    "/packs/media/fil/quiz.mp3",
+    "/packs/media/fil/sabay-sabay.mp3",
+    "/packs/media/fil/sabay.mp3",
+    "/packs/media/fil/sama-sama.mp3",
+    "/packs/media/fil/sama.mp3",
+    "/packs/media/fil/sari-sari.mp3",
+    "/packs/media/fil/sari.mp3",
+    "/packs/media/fil/sasayaw.mp3",
+    "/packs/media/fil/sayaw.mp3",
+    "/packs/media/fil/sulat.mp3",
+    "/packs/media/fil/susulat.mp3",
+    "/packs/media/fil/takbo.mp3",
+    "/packs/media/fil/taon-taon.mp3",
+    "/packs/media/fil/taon.mp3",
+    "/packs/media/fil/tatakbo.mp3",
+    "/packs/media/fil/taxi.mp3",
+    "/packs/media/fil/van.mp3",
+    "/packs/media/fil/video.mp3",
+    "/packs/media/fil/vigan.mp3",
+    "/packs/media/fil/xerox.mp3",
+    "/packs/media/fil/zamboanga.mp3",
+    "/packs/media/fil/zebra.mp3",
+    "/packs/media/fil/zipper.mp3",
+    "/packs/media/fil/zoo.mp3"
+  ]
+}

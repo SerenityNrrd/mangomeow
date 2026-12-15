@@ -1,0 +1,532 @@
+{
+  "id": "grade3-sci-week2",
+  "title": "Grade 3 science, week 2",
+  "grade": "3",
+  "week": 2,
+  "skills": [
+    "g3-sci-matter"
+  ],
+  "lessons": {
+    "g3-sci-matter": {
+      "hear": true,
+      "mix": {
+        "sort": 1.4,
+        "label": 0.8,
+        "why": 1.2
+      },
+      "learn": {
+        "fig": {
+          "k": "states"
+        },
+        "lines": [
+          "Matter is anything that takes up space and has weight.",
+          "A solid keeps its own shape.",
+          "A liquid flows and takes the shape of its container.",
+          "A gas spreads out to fill all the space it is in."
+        ],
+        "fil": "solido (solid) · likido (liquid) · gas (gas)",
+        "ph": [
+          {
+            "t": "Halo-halo on a hot day",
+            "text": "Shaved ice is a solid. Leave halo-halo on the table and the ice melts into water, a liquid. That is why it gets watery."
+          },
+          {
+            "t": "Clothes on the sampayan",
+            "text": "Wet clothes on the line dry in the sun. The water in them turns into water vapor, a gas, and goes into the air."
+          },
+          {
+            "t": "Ice candy",
+            "text": "Juice is a liquid. Put it in small plastic bags in the freezer, and it freezes into ice candy, a solid."
+          }
+        ]
+      },
+      "sort": [
+        {
+          "title": "Solid, liquid or gas?",
+          "ask": "Is it a solid, a liquid or a gas?",
+          "groups": [
+            {
+              "k": "solid",
+              "en": "Solid",
+              "fil": "Solido",
+              "tip": "It keeps its own shape.",
+              "which": "Which one is a solid?",
+              "not": "Which one is NOT a solid?"
+            },
+            {
+              "k": "liquid",
+              "en": "Liquid",
+              "fil": "Likido",
+              "tip": "It flows and takes the shape of its container.",
+              "which": "Which one is a liquid?",
+              "not": "Which one is NOT a liquid?"
+            },
+            {
+              "k": "gas",
+              "en": "Gas",
+              "fil": "Gas",
+              "tip": "It spreads out to fill all the space.",
+              "which": "Which one is a gas?"
+            }
+          ],
+          "things": [
+            {
+              "t": "an ice cube",
+              "g": "solid"
+            },
+            {
+              "t": "a rock",
+              "g": "solid"
+            },
+            {
+              "t": "a spoon",
+              "g": "solid"
+            },
+            {
+              "t": "a coin",
+              "g": "solid"
+            },
+            {
+              "t": "a book",
+              "g": "solid"
+            },
+            {
+              "t": "a banana",
+              "g": "solid"
+            },
+            {
+              "t": "a chair",
+              "g": "solid"
+            },
+            {
+              "t": "a piece of chalk",
+              "g": "solid"
+            },
+            {
+              "t": "a wooden block",
+              "g": "solid"
+            },
+            {
+              "t": "a seashell",
+              "g": "solid"
+            },
+            {
+              "t": "a marble",
+              "g": "solid"
+            },
+            {
+              "t": "a spoonful of salt",
+              "g": "solid",
+              "why": "Each grain of salt is a tiny solid. You can pour the grains, but each grain keeps its own shape."
+            },
+            {
+              "t": "a cup of rice grains",
+              "g": "solid",
+              "why": "Each grain of rice is a solid. You can pour grains, but each grain keeps its own shape."
+            },
+            {
+              "t": "water",
+              "g": "liquid"
+            },
+            {
+              "t": "cooking oil",
+              "g": "liquid"
+            },
+            {
+              "t": "milk",
+              "g": "liquid"
+            },
+            {
+              "t": "vinegar (suka)",
+              "g": "liquid"
+            },
+            {
+              "t": "soy sauce (toyo)",
+              "g": "liquid"
+            },
+            {
+              "t": "fruit juice",
+              "g": "liquid"
+            },
+            {
+              "t": "coconut water",
+              "g": "liquid"
+            },
+            {
+              "t": "honey",
+              "g": "liquid"
+            },
+            {
+              "t": "shampoo",
+              "g": "liquid"
+            },
+            {
+              "t": "fish sauce (patis)",
+              "g": "liquid"
+            },
+            {
+              "t": "rainwater",
+              "g": "liquid"
+            },
+            {
+              "t": "the air inside a balloon",
+              "g": "gas"
+            },
+            {
+              "t": "the air in a bicycle tire",
+              "g": "gas"
+            },
+            {
+              "t": "the air in a basketball",
+              "g": "gas"
+            },
+            {
+              "t": "the air inside a soap bubble",
+              "g": "gas"
+            },
+            {
+              "t": "the air we breathe out",
+              "g": "gas"
+            },
+            {
+              "t": "water vapor in the air",
+              "g": "gas"
+            },
+            {
+              "t": "the bubbles in a soft drink",
+              "g": "gas"
+            },
+            {
+              "t": "the air in a salbabida",
+              "g": "gas"
+            }
+          ]
+        }
+      ],
+      "label": [
+        {
+          "title": "Tiny particles in matter",
+          "kind": "parts",
+          "mix": true,
+          "fig": {
+            "k": "states"
+          },
+          "nameQ": "Which state of matter is in the marked box?",
+          "parts": [
+            {
+              "k": "solid",
+              "en": "Solid",
+              "does": "keeping its own shape",
+              "jobQ": "Which state of matter keeps its own shape?",
+              "hint": "Look for particles packed tightly in rows."
+            },
+            {
+              "k": "liquid",
+              "en": "Liquid",
+              "does": "flowing and taking the shape of its container",
+              "jobQ": "Which state of matter flows and takes the shape of its container?",
+              "hint": "Look for particles close together at the bottom, free to slide."
+            },
+            {
+              "k": "gas",
+              "en": "Gas",
+              "does": "spreading out to fill all the space",
+              "jobQ": "Which state of matter spreads out to fill a whole room?",
+              "hint": "Look for particles far apart, all over the box."
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "ice",
+          "q": "Ana left an ice cube on a plate in the sun. What happened after a while?",
+          "a": "It melted into water.",
+          "o": [
+            "It turned into a rock.",
+            "It got bigger.",
+            "It turned into salt."
+          ],
+          "why": "Heat melts ice. The solid ice becomes liquid water."
+        },
+        {
+          "id": "freeze",
+          "q": "Mother puts water in the freezer overnight. What does the water become?",
+          "a": "Ice, a solid",
+          "o": [
+            "Steam, a gas",
+            "Oil, a liquid",
+            "Juice, a liquid"
+          ],
+          "why": "When water gets very cold, it freezes into ice, a solid."
+        },
+        {
+          "id": "clothes",
+          "q": "Wet clothes dry on the sampayan. Where does the water go?",
+          "a": "Into the air as water vapor",
+          "o": [
+            "Deep inside the clothes",
+            "It turns into ice.",
+            "It turns into soap."
+          ],
+          "why": "The sun’s heat makes the water evaporate. It becomes water vapor, a gas, in the air."
+        },
+        {
+          "id": "glass",
+          "q": "Drops form on the outside of a glass of cold water. Where do the drops come from?",
+          "a": "Water vapor in the air cools into water.",
+          "o": [
+            "Water leaks through the glass.",
+            "The glass is melting.",
+            "The ice makes new water."
+          ],
+          "why": "Air has water vapor in it. When it touches the cold glass, it cools and turns back into liquid drops."
+        },
+        {
+          "id": "pour",
+          "q": "Water is poured from a tall glass into a bowl. What happens to its shape?",
+          "a": "It takes the shape of the bowl.",
+          "o": [
+            "It keeps the shape of the glass.",
+            "It turns into a solid.",
+            "It turns into a gas."
+          ],
+          "why": "A liquid flows and takes the shape of its container."
+        },
+        {
+          "id": "rockbox",
+          "q": "A rock is put into a big box. What happens to its shape?",
+          "a": "It keeps its own shape.",
+          "o": [
+            "It spreads out to fill the box.",
+            "It takes the shape of the box.",
+            "It melts."
+          ],
+          "why": "A solid keeps its own shape, whatever container it is in."
+        },
+        {
+          "id": "ball",
+          "q": "Air is pumped into a basketball. Where does the air go?",
+          "a": "It spreads out to fill the whole ball.",
+          "o": [
+            "It stays in one corner.",
+            "It turns into water.",
+            "It becomes a solid."
+          ],
+          "why": "A gas spreads out to fill all the space it is in."
+        },
+        {
+          "id": "choco",
+          "q": "A chocolate bar in Biboy’s pocket became soft and runny. What change is this?",
+          "a": "A solid melting into a liquid",
+          "o": [
+            "A liquid freezing into a solid",
+            "A liquid turning into a gas",
+            "A gas turning into a liquid"
+          ],
+          "why": "His body heat and the hot day melted the solid chocolate."
+        },
+        {
+          "id": "puddle",
+          "q": "A puddle on the road is gone after a sunny afternoon. What happened?",
+          "a": "The water evaporated into the air.",
+          "o": [
+            "The water froze into ice.",
+            "The road drank the water.",
+            "The water turned into sand."
+          ],
+          "why": "The sun heats the water and it evaporates: it becomes water vapor, a gas."
+        },
+        {
+          "id": "squeeze",
+          "q": "Which one is the easiest to squeeze into a smaller space?",
+          "a": "Air in a closed plastic bottle",
+          "o": [
+            "Water in a closed bottle",
+            "A stone",
+            "A block of wood"
+          ],
+          "why": "The particles of a gas are far apart, so they can be pushed closer together."
+        },
+        {
+          "id": "halo",
+          "q": "Halo-halo left on the table becomes watery. Why?",
+          "a": "The shaved ice melted.",
+          "o": [
+            "The milk froze.",
+            "The sugar turned into gas.",
+            "The glass leaked."
+          ],
+          "why": "Shaved ice is a solid. In the warm air it melts into liquid water."
+        },
+        {
+          "id": "kettle",
+          "q": "Water boils in a kettle. What does the boiling water turn into?",
+          "a": "Water vapor, a gas",
+          "o": [
+            "Ice, a solid",
+            "Salt, a solid",
+            "Oil, a liquid"
+          ],
+          "why": "Heating water until it boils turns it into water vapor, a gas."
+        },
+        {
+          "id": "matter",
+          "q": "Which of these is matter?",
+          "a": "The air in a balloon",
+          "o": [
+            "A shadow",
+            "A dream",
+            "A song"
+          ],
+          "why": "Matter takes up space and has weight. Air fills the balloon, so it is matter."
+        },
+        {
+          "id": "icecandy",
+          "q": "Juice in the freezer turns into ice candy. What change is this?",
+          "a": "A liquid freezing into a solid",
+          "o": [
+            "A solid melting into a liquid",
+            "A liquid turning into a gas",
+            "A gas turning into a solid"
+          ],
+          "why": "Cold makes the liquid juice freeze into a solid."
+        }
+      ],
+      "say": {
+        "en": [
+          "Matter is anything that takes up space and has weight.",
+          "A solid keeps its own shape.",
+          "A liquid flows and takes the shape of its container.",
+          "A gas spreads out to fill all the space it is in.",
+          "Is it a solid, a liquid or a gas?",
+          "Solid",
+          "Which one is a solid?",
+          "Which one is NOT a solid?",
+          "Liquid",
+          "Which one is a liquid?",
+          "Which one is NOT a liquid?",
+          "Gas",
+          "Which one is a gas?",
+          "an ice cube",
+          "a rock",
+          "a spoon",
+          "a coin",
+          "a book",
+          "a banana",
+          "a chair",
+          "a piece of chalk",
+          "a wooden block",
+          "a seashell",
+          "a marble",
+          "a spoonful of salt",
+          "a cup of rice grains",
+          "water",
+          "cooking oil",
+          "milk",
+          "vinegar (suka)",
+          "soy sauce (toyo)",
+          "fruit juice",
+          "coconut water",
+          "honey",
+          "shampoo",
+          "fish sauce (patis)",
+          "rainwater",
+          "the air inside a balloon",
+          "the air in a bicycle tire",
+          "the air in a basketball",
+          "the air inside a soap bubble",
+          "the air we breathe out",
+          "water vapor in the air",
+          "the bubbles in a soft drink",
+          "the air in a salbabida",
+          "Which state of matter is in the marked box?",
+          "Which state of matter keeps its own shape?",
+          "Which state of matter flows and takes the shape of its container?",
+          "Which state of matter spreads out to fill a whole room?",
+          "Ana left an ice cube on a plate in the sun. What happened after a while?",
+          "Mother puts water in the freezer overnight. What does the water become?",
+          "Wet clothes dry on the sampayan. Where does the water go?",
+          "Drops form on the outside of a glass of cold water. Where do the drops come from?",
+          "Water is poured from a tall glass into a bowl. What happens to its shape?",
+          "A rock is put into a big box. What happens to its shape?",
+          "Air is pumped into a basketball. Where does the air go?",
+          "A chocolate bar in Biboy’s pocket became soft and runny. What change is this?",
+          "A puddle on the road is gone after a sunny afternoon. What happened?",
+          "Which one is the easiest to squeeze into a smaller space?",
+          "Halo-halo left on the table becomes watery. Why?",
+          "Water boils in a kettle. What does the boiling water turn into?",
+          "Which of these is matter?",
+          "Juice in the freezer turns into ice candy. What change is this?"
+        ],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": [
+    "/packs/media/en/a-banana.mp3",
+    "/packs/media/en/a-book.mp3",
+    "/packs/media/en/a-chair.mp3",
+    "/packs/media/en/a-chocolate-bar-in-biboy-s-pocket-became-soft-and-runny-what-change-is-this.mp3",
+    "/packs/media/en/a-coin.mp3",
+    "/packs/media/en/a-cup-of-rice-grains.mp3",
+    "/packs/media/en/a-gas-spreads-out-to-fill-all-the-space-it-is-in.mp3",
+    "/packs/media/en/a-liquid-flows-and-takes-the-shape-of-its-container.mp3",
+    "/packs/media/en/a-marble.mp3",
+    "/packs/media/en/a-piece-of-chalk.mp3",
+    "/packs/media/en/a-puddle-on-the-road-is-gone-after-a-sunny-afternoon-what-happened.mp3",
+    "/packs/media/en/a-rock-is-put-into-a-big-box-what-happens-to-its-shape.mp3",
+    "/packs/media/en/a-rock.mp3",
+    "/packs/media/en/a-seashell.mp3",
+    "/packs/media/en/a-solid-keeps-its-own-shape.mp3",
+    "/packs/media/en/a-spoon.mp3",
+    "/packs/media/en/a-spoonful-of-salt.mp3",
+    "/packs/media/en/a-wooden-block.mp3",
+    "/packs/media/en/air-is-pumped-into-a-basketball-where-does-the-air-go.mp3",
+    "/packs/media/en/an-ice-cube.mp3",
+    "/packs/media/en/ana-left-an-ice-cube-on-a-plate-in-the-sun-what-happened-after-a-while.mp3",
+    "/packs/media/en/coconut-water.mp3",
+    "/packs/media/en/cooking-oil.mp3",
+    "/packs/media/en/drops-form-on-the-outside-of-a-glass-of-cold-water-where-do-the-drops-come-from.mp3",
+    "/packs/media/en/fish-sauce-patis.mp3",
+    "/packs/media/en/fruit-juice.mp3",
+    "/packs/media/en/gas.mp3",
+    "/packs/media/en/halo-halo-left-on-the-table-becomes-watery-why.mp3",
+    "/packs/media/en/honey.mp3",
+    "/packs/media/en/is-it-a-solid-a-liquid-or-a-gas.mp3",
+    "/packs/media/en/juice-in-the-freezer-turns-into-ice-candy-what-change-is-this.mp3",
+    "/packs/media/en/liquid.mp3",
+    "/packs/media/en/matter-is-anything-that-takes-up-space-and-has-weight.mp3",
+    "/packs/media/en/milk.mp3",
+    "/packs/media/en/mother-puts-water-in-the-freezer-overnight-what-does-the-water-become.mp3",
+    "/packs/media/en/rainwater.mp3",
+    "/packs/media/en/shampoo.mp3",
+    "/packs/media/en/solid.mp3",
+    "/packs/media/en/soy-sauce-toyo.mp3",
+    "/packs/media/en/the-air-in-a-basketball.mp3",
+    "/packs/media/en/the-air-in-a-bicycle-tire.mp3",
+    "/packs/media/en/the-air-in-a-salbabida.mp3",
+    "/packs/media/en/the-air-inside-a-balloon.mp3",
+    "/packs/media/en/the-air-inside-a-soap-bubble.mp3",
+    "/packs/media/en/the-air-we-breathe-out.mp3",
+    "/packs/media/en/the-bubbles-in-a-soft-drink.mp3",
+    "/packs/media/en/vinegar-suka.mp3",
+    "/packs/media/en/water-boils-in-a-kettle-what-does-the-boiling-water-turn-into.mp3",
+    "/packs/media/en/water-is-poured-from-a-tall-glass-into-a-bowl-what-happens-to-its-shape.mp3",
+    "/packs/media/en/water-vapor-in-the-air.mp3",
+    "/packs/media/en/water.mp3",
+    "/packs/media/en/wet-clothes-dry-on-the-sampayan-where-does-the-water-go.mp3",
+    "/packs/media/en/which-of-these-is-matter.mp3",
+    "/packs/media/en/which-one-is-a-gas.mp3",
+    "/packs/media/en/which-one-is-a-liquid.mp3",
+    "/packs/media/en/which-one-is-a-solid.mp3",
+    "/packs/media/en/which-one-is-not-a-liquid.mp3",
+    "/packs/media/en/which-one-is-not-a-solid.mp3",
+    "/packs/media/en/which-one-is-the-easiest-to-squeeze-into-a-smaller-space.mp3",
+    "/packs/media/en/which-state-of-matter-flows-and-takes-the-shape-of-its-container.mp3",
+    "/packs/media/en/which-state-of-matter-is-in-the-marked-box.mp3",
+    "/packs/media/en/which-state-of-matter-keeps-its-own-shape.mp3",
+    "/packs/media/en/which-state-of-matter-spreads-out-to-fill-a-whole-room.mp3"
+  ]
+}

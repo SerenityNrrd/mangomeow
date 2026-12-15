@@ -1,0 +1,355 @@
+{
+  "id": "grade9-sci-week3",
+  "title": "Grade 9 science, week 3",
+  "grade": "9",
+  "week": 3,
+  "skills": [
+    "g9-sci-volcano"
+  ],
+  "lessons": {
+    "g9-sci-volcano": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          5
+        ],
+        [
+          "lapse",
+          2
+        ],
+        [
+          "rain",
+          2
+        ],
+        [
+          "sort",
+          2
+        ]
+      ],
+      "sort": [
+        {
+          "name": "types",
+          "ask": "Which of these is {acat}?",
+          "back": "{X} is which type of volcano?",
+          "tip": "Composite: steep, layered, explosive. Shield: wide and gentle, runny lava. Cinder cone: small and steep, loose cinders.",
+          "cats": {
+            "composite volcano (stratovolcano)": [
+              "Mayon Volcano",
+              "Mount Pinatubo",
+              "Kanlaon Volcano"
+            ],
+            "shield volcano": [
+              "Mauna Loa in Hawaii",
+              "Kilauea in Hawaii"
+            ],
+            "cinder cone": [
+              "Parícutin in Mexico"
+            ]
+          },
+          "why": {
+            "composite volcano (stratovolcano)": "A steep cone of layers of lava and ash, from sticky magma; its eruptions can be explosive.",
+            "shield volcano": "A wide, gently sloping volcano built by runny lava flows.",
+            "cinder cone": "A small, steep cone made of loose cinders thrown out of a single vent."
+          }
+        },
+        {
+          "name": "weather",
+          "ask": "Which statement describes {cat}?",
+          "back": "“{X}” Is this about weather or climate?",
+          "tip": "Weather is now, today or this week. Climate is the usual pattern over many years.",
+          "cats": {
+            "weather": [
+              "It is raining in Iloilo this afternoon.",
+              "A typhoon signal is up in Samar tomorrow.",
+              "It is 33 °C in Manila right now."
+            ],
+            "climate": [
+              "Baguio is cool most of the year.",
+              "The Philippines has a wet season and a dry season.",
+              "Deserts get very little rain year after year."
+            ]
+          },
+          "why": {
+            "weather": "Weather is the state of the air at one place and time.",
+            "climate": "Climate is the usual weather pattern of a place over many years."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "Magma that reaches the Earth’s surface is called…",
+          "a": "lava",
+          "o": [
+            "ash",
+            "pumice",
+            "lahar"
+          ],
+          "why": "Underground it is magma; once it comes out it is lava."
+        },
+        {
+          "q": "Which magma usually causes the most explosive eruptions?",
+          "a": "thick, sticky magma with a lot of silica and gas",
+          "o": [
+            "runny magma with little gas",
+            "magma with no gas at all",
+            "cool water"
+          ],
+          "why": "Gas trapped in sticky magma builds pressure until it bursts out."
+        },
+        {
+          "q": "Which is a warning sign that a volcano may erupt soon?",
+          "a": "more volcanic earthquakes and swelling of the ground",
+          "o": [
+            "a full moon",
+            "cooler weather",
+            "more birds singing"
+          ],
+          "why": "Rising magma cracks rock and pushes up the ground; PHIVOLCS watches for these signs."
+        },
+        {
+          "q": "PHIVOLCS gives volcanoes alert levels. A higher alert level means…",
+          "a": "a greater chance of a dangerous eruption",
+          "o": [
+            "the volcano is getting quieter",
+            "the volcano is taller",
+            "it will rain soon"
+          ],
+          "why": "Alert levels rise as signs of unrest grow, so people know when to prepare or leave."
+        },
+        {
+          "q": "Pyroclastic flows are…",
+          "a": "fast-moving clouds of hot gas, ash and rock rushing down a volcano",
+          "o": [
+            "slow rivers of runny lava",
+            "cool mudflows after rain",
+            "clouds of steam over the sea"
+          ],
+          "why": "They are among the deadliest volcanic hazards because they are so hot and fast."
+        },
+        {
+          "q": "A lahar is…",
+          "a": "a flow of volcanic debris mixed with water",
+          "o": [
+            "a kind of lava rock",
+            "a volcano’s crater",
+            "an earthquake under a volcano"
+          ],
+          "why": "After the 1991 Pinatubo eruption, rain turned ash into lahars that buried towns for years."
+        },
+        {
+          "q": "How can volcanoes be useful?",
+          "a": "They give fertile soil and geothermal energy",
+          "o": [
+            "They stop typhoons",
+            "They cool the climate forever",
+            "They make rivers flow uphill"
+          ],
+          "why": "Volcanic ash weathers into rich soil, and underground heat can make electricity."
+        },
+        {
+          "q": "What is the difference between weather and climate?",
+          "a": "Weather is day to day; climate is the usual pattern over many years",
+          "o": [
+            "They mean the same thing",
+            "Weather is only rain; climate is only heat",
+            "Climate changes every hour"
+          ],
+          "why": "A rainy day is weather. A rainy season every year is climate.",
+          "t": "climate"
+        },
+        {
+          "q": "Why is Baguio cooler than Manila?",
+          "a": "It is at a much higher altitude",
+          "o": [
+            "It is closer to the equator",
+            "It is next to the sea",
+            "It gets more sunlight"
+          ],
+          "why": "Air gets cooler as you go higher. Baguio is about 1,500 m above sea level.",
+          "t": "climate"
+        },
+        {
+          "q": "Why are places near the equator usually warm?",
+          "a": "Sunlight strikes them more directly all year",
+          "o": [
+            "They are closer to the sun",
+            "They have more volcanoes",
+            "They have no wind"
+          ],
+          "why": "Direct sunlight spreads over a smaller area, so it heats more.",
+          "t": "climate"
+        },
+        {
+          "q": "How does the sea affect the climate of a nearby town?",
+          "a": "It keeps temperatures milder: not too hot, not too cold",
+          "o": [
+            "It makes summers hotter",
+            "It makes it snow",
+            "It has no effect"
+          ],
+          "why": "Water heats and cools slowly, so coastal places have smaller temperature swings.",
+          "t": "climate"
+        },
+        {
+          "q": "Amihan, the northeast monsoon, usually brings…",
+          "a": "cool, dry air from about November to February",
+          "o": [
+            "heavy rain from June to September",
+            "hot, dry air in April",
+            "snow"
+          ],
+          "why": "Amihan blows from the northeast and brings the cooler months.",
+          "t": "climate"
+        },
+        {
+          "q": "Habagat, the southwest monsoon, usually brings…",
+          "a": "heavy rain from about June to September",
+          "o": [
+            "cool, dry air in December",
+            "snow in the mountains",
+            "no rain at all"
+          ],
+          "why": "Habagat brings moist air from the southwest and the rainy season.",
+          "t": "climate"
+        },
+        {
+          "q": "El Niño in the Philippines usually brings…",
+          "a": "less rain than usual, sometimes drought",
+          "o": [
+            "more typhoons and floods every time",
+            "snow in the mountains",
+            "no change at all"
+          ],
+          "why": "El Niño warms the central Pacific and usually leaves the Philippines drier.",
+          "t": "climate"
+        },
+        {
+          "q": "La Niña in the Philippines usually brings…",
+          "a": "more rain than usual",
+          "o": [
+            "less rain than usual",
+            "snow",
+            "colder sea water near our shores only"
+          ],
+          "why": "La Niña usually means wetter conditions and more rain.",
+          "t": "climate"
+        },
+        {
+          "q": "Greenhouse gases like carbon dioxide warm the Earth because they…",
+          "a": "trap heat that the Earth gives off",
+          "o": [
+            "block all sunlight",
+            "make more oxygen",
+            "cool the oceans"
+          ],
+          "why": "They let sunlight in but slow down heat escaping to space.",
+          "t": "climate"
+        },
+        {
+          "q": "Which human activity adds the most carbon dioxide to the air?",
+          "a": "burning fossil fuels like coal and gasoline",
+          "o": [
+            "planting trees",
+            "using solar panels",
+            "recycling paper"
+          ],
+          "why": "Burning fuel releases carbon that was stored underground for millions of years.",
+          "t": "climate"
+        },
+        {
+          "q": "Which is an expected effect of climate change on the Philippines?",
+          "a": "stronger storms, rising sea levels and changing rainfall",
+          "o": [
+            "snow in Manila every year",
+            "no more typhoons",
+            "the sea level dropping"
+          ],
+          "why": "A warmer world holds more energy and water, and melting ice raises the sea.",
+          "t": "climate"
+        }
+      ],
+      "learn": [
+        {
+          "h": "How volcanoes work",
+          "p": [
+            "Magma is melted rock underground. When it comes out, it is lava.",
+            "Sticky magma with lots of gas makes explosive eruptions. Runny magma makes lava flows.",
+            "Hazards: ashfall, pyroclastic flows, lava flows and lahars. PHIVOLCS raises the alert level as warning signs grow."
+          ],
+          "tags": [
+            "bank"
+          ]
+        },
+        {
+          "h": "Types of volcanoes",
+          "p": [],
+          "terms": [
+            [
+              "Composite (stratovolcano)",
+              "Steep, layered cone: Mayon, Pinatubo, Kanlaon."
+            ],
+            [
+              "Shield",
+              "Wide and gently sloping, from runny lava: Mauna Loa in Hawaii."
+            ],
+            [
+              "Cinder cone",
+              "Small, steep cone of loose cinders."
+            ]
+          ],
+          "tags": [
+            "sort"
+          ]
+        },
+        {
+          "h": "What shapes climate",
+          "p": [
+            "Latitude: near the equator, sunlight is more direct, so it is warm all year.",
+            "Altitude: air gets about 6 °C cooler for every 1,000 m up. That is why Baguio is cooler than Manila.",
+            "Nearness to the sea, ocean currents, mountains and monsoon winds also matter."
+          ],
+          "tags": [
+            "lapse",
+            "climate"
+          ]
+        },
+        {
+          "h": "Our seasons and a changing climate",
+          "p": [
+            "The Philippines has a dry season and a wet season. Amihan (northeast monsoon) is cool and dry; Habagat (southwest monsoon) brings heavy rain.",
+            "El Niño usually brings less rain; La Niña brings more.",
+            "Burning fossil fuels adds greenhouse gases, which trap heat and warm the planet."
+          ],
+          "tags": [
+            "rain",
+            "climate"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "A sticky and a runny eruption",
+        "need": [
+          "two small plastic bottles or cups",
+          "sand or soil to build two cones",
+          "baking soda",
+          "vinegar",
+          "dishwashing liquid",
+          "a tray"
+        ],
+        "steps": [
+          "On the tray, build a sand cone around each bottle.",
+          "Put 1 spoon of baking soda in each bottle. Add a squirt of dishwashing liquid to one of them.",
+          "Pour a little vinegar into both at the same time.",
+          "Compare the two “eruptions”: which is foamier and slower, which is runnier?"
+        ],
+        "safe": "Do it outside or on the tray. Keep vinegar away from eyes. Do not taste anything.",
+        "see": "The soapy one is thick and foamy, like sticky magma; the other runs like runny lava. It is only a model: real eruptions are driven by gas in hot magma."
+      }
+    }
+  },
+  "assets": []
+}

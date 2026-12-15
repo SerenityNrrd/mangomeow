@@ -1,0 +1,365 @@
+{
+  "id": "grade4-read-week3",
+  "title": "Grade 4 reading, week 3",
+  "grade": "4",
+  "week": 3,
+  "skills": [
+    "g4-paragraph",
+    "g4-fil-talata"
+  ],
+  "lessons": {
+    "g4-paragraph": {
+      "kind": "para",
+      "lang": "en",
+      "teach": {
+        "title": "Building a paragraph",
+        "intro": "A paragraph is a group of sentences about one topic. Good paragraphs are built the same way.",
+        "points": [
+          [
+            "Topic sentence",
+            "Comes first and tells what the whole paragraph is about."
+          ],
+          [
+            "Supporting sentences",
+            "Give details, examples or steps about the topic, in a sensible order. Order words help: first, next, then, finally."
+          ],
+          [
+            "Closing sentence",
+            "Sums up the paragraph or says the topic again in new words."
+          ],
+          [
+            "Stay on topic",
+            "A sentence about something else does not belong, even if it is true."
+          ]
+        ]
+      },
+      "paras": [
+        {
+          "id": "rice",
+          "ordered": true,
+          "topic": "Cooking rice in a pot is easy if you follow the steps.",
+          "body": [
+            "First, wash the rice in water two or three times.",
+            "Next, put the rice in a pot and add the right amount of water.",
+            "Then, cook it over low heat until the water is gone.",
+            "Finally, let it rest for a few minutes before you open the lid."
+          ],
+          "end": "Follow these steps, and you will have soft, delicious rice.",
+          "off": "Rice is grown in many provinces of the Philippines."
+        },
+        {
+          "id": "plant",
+          "ordered": true,
+          "topic": "Planting a seedling takes only a few steps.",
+          "body": [
+            "First, dig a hole a little bigger than the roots.",
+            "Next, set the seedling in the hole carefully.",
+            "Then, cover the roots with soil and press it down.",
+            "Finally, water the seedling well."
+          ],
+          "end": "With care, your seedling will grow into a healthy plant.",
+          "off": "My cousin has a big farm with many goats."
+        },
+        {
+          "id": "morning",
+          "ordered": true,
+          "topic": "Biboy has the same routine every school morning.",
+          "body": [
+            "At five o’clock, he wakes up and makes his bed.",
+            "At a quarter past five, he takes a bath and puts on his uniform.",
+            "At half past five, he eats breakfast with his family.",
+            "At six o’clock, he walks to school with his sister."
+          ],
+          "end": "Because of his routine, Biboy is never late.",
+          "off": "His favorite subject is science."
+        },
+        {
+          "id": "wash",
+          "ordered": true,
+          "topic": "Washing your hands the right way keeps germs away.",
+          "body": [
+            "First, wet your hands with clean water.",
+            "Next, rub soap on your palms, fingers and nails.",
+            "Then, rinse off all the soap.",
+            "Finally, dry your hands with a clean towel."
+          ],
+          "end": "Clean hands help you and your family stay healthy.",
+          "off": "Our school has a new basketball court."
+        },
+        {
+          "id": "parol",
+          "ordered": true,
+          "topic": "Our family makes a parol every December.",
+          "body": [
+            "First, Tatay ties bamboo sticks into a star shape.",
+            "Next, we cover the frame with colored paper.",
+            "Then, my sister glues paper tails to the bottom of the covered star.",
+            "At last, we hang the parol by the window."
+          ],
+          "end": "Making the parol together is our favorite Christmas tradition.",
+          "off": "Many people go to the mall in December."
+        },
+        {
+          "id": "trip",
+          "ordered": true,
+          "topic": "Our class trip to the museum was full of fun.",
+          "body": [
+            "In the morning, we rode a bus to the city.",
+            "When we arrived, a guide showed us old pots and tools.",
+            "After lunch, we drew pictures of what we saw.",
+            "In the late afternoon, we rode the bus back to school."
+          ],
+          "end": "It was a day we will never forget.",
+          "off": "My uncle drives a bus in Manila."
+        },
+        {
+          "id": "carabao",
+          "topic": "The carabao is a great help to farmers.",
+          "body": [
+            "It pulls the plow through muddy rice fields.",
+            "It carries heavy loads on a cart.",
+            "It works for many hours without complaining."
+          ],
+          "end": "No wonder many people call it the farmer’s best friend.",
+          "off": "Cats like to sleep in warm places."
+        },
+        {
+          "id": "library",
+          "topic": "Our school library is a wonderful place.",
+          "body": [
+            "It has hundreds of books about animals, history and science.",
+            "It is quiet, so pupils can read and study well.",
+            "The librarian helps us find the books we need."
+          ],
+          "end": "I visit the library whenever I can.",
+          "off": "The canteen sells banana cue at recess."
+        },
+        {
+          "id": "friend",
+          "topic": "Mika is a good friend.",
+          "body": [
+            "She shares her snacks when I forget mine.",
+            "She helps me when I do not understand a lesson.",
+            "She keeps my secrets and never laughs at me."
+          ],
+          "end": "I am lucky to have a friend like Mika.",
+          "off": "Mika’s father works in Dubai."
+        },
+        {
+          "id": "rainy",
+          "topic": "The rainy season brings changes to our town.",
+          "body": [
+            "Rice fields turn green as farmers plant again.",
+            "Streets get muddy, and some low places flood.",
+            "Children wear boots and carry umbrellas to school."
+          ],
+          "end": "Our town looks and feels different when the rains come.",
+          "off": "Summer vacation starts in April or May."
+        },
+        {
+          "id": "mango",
+          "topic": "Mangoes are one of the best fruits in the Philippines.",
+          "body": [
+            "Ripe mangoes are sweet and juicy.",
+            "Green mangoes are sour and taste great with bagoong.",
+            "Mangoes can be made into shakes, jams and dried snacks."
+          ],
+          "end": "There is a mango treat for everyone.",
+          "off": "Bananas grow in bunches."
+        },
+        {
+          "id": "saving",
+          "topic": "There are many good reasons to save money.",
+          "body": [
+            "Savings can pay for something you need in an emergency.",
+            "You can use savings to buy something special later.",
+            "Saving teaches you to wait and to plan ahead."
+          ],
+          "end": "Even a few pesos a day can make a difference.",
+          "off": "Coins are made of metal."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g4-fil-talata": {
+      "kind": "para",
+      "lang": "fil",
+      "teach": {
+        "title": "Pagbuo ng talata",
+        "intro": "Ang talata ay pangkat ng mga pangungusap na tungkol sa iisang paksa. Ganito binubuo ang mahusay na talata.",
+        "points": [
+          [
+            "Pangungusap na pantopiko",
+            "Karaniwang nauuna. Sinasabi nito kung tungkol saan ang buong talata."
+          ],
+          [
+            "Mga pansuportang pangungusap",
+            "Nagbibigay ng detalye, halimbawa o hakbang tungkol sa paksa, sa maayos na pagkakasunod-sunod. Nakatutulong ang mga hudyat: una, sunod, pagkatapos, sa huli."
+          ],
+          [
+            "Pangwakas na pangungusap",
+            "Nagbubuod ng talata o muling nagsasabi ng paksa sa ibang salita."
+          ],
+          [
+            "Manatili sa paksa",
+            "Hindi kabilang ang pangungusap na tungkol sa ibang bagay, kahit totoo pa ito."
+          ]
+        ]
+      },
+      "paras": [
+        {
+          "id": "sinangag",
+          "ordered": true,
+          "topic": "Madali lang gumawa ng sinangag.",
+          "body": [
+            "Una, painitin ang mantika sa kawali.",
+            "Sunod, igisa ang dinikdik na bawang hanggang pumula.",
+            "Pagkatapos, ilagay ang kanin at haluin nang mabuti.",
+            "Sa huli, lagyan ito ng kaunting asin ayon sa panlasa."
+          ],
+          "end": "Masarap na almusal ang sinangag kapag tama ang paggawa.",
+          "off": "Maraming palay ang inaani tuwing Oktubre."
+        },
+        {
+          "id": "sipilyo",
+          "ordered": true,
+          "topic": "Ganito ang tamang pagsisipilyo ng ngipin.",
+          "body": [
+            "Una, basain ang sipilyo at lagyan ito ng kaunting toothpaste.",
+            "Sunod, sipilyuhin ang harap, likod at ibabaw ng mga ngipin.",
+            "Pagkatapos, magmumog ng malinis na tubig.",
+            "Sa huli, hugasan at patuyuin ang sipilyo."
+          ],
+          "end": "Sa ganitong paraan, mananatiling malinis at malusog ang iyong mga ngipin.",
+          "off": "Maraming taon ang pag-aaral para maging dentista."
+        },
+        {
+          "id": "sabado",
+          "ordered": true,
+          "topic": "Abala ang araw ni Mika tuwing Sabado.",
+          "body": [
+            "Sa umaga, tinutulungan niya si Nanay sa paglalaba.",
+            "Sa tanghali, sabay-sabay silang kumakain ng tanghalian.",
+            "Sa hapon, nag-eensayo siya ng sayaw sa plaza.",
+            "Sa gabi, nagbabasa siya ng aklat bago matulog."
+          ],
+          "end": "Pagod man, masaya si Mika sa kanyang Sabado.",
+          "off": "Nasa ikaanim na baitang ang kapatid ni Mika."
+        },
+        {
+          "id": "monggo",
+          "ordered": true,
+          "topic": "Ganito magpatubo ng buto ng monggo sa baso.",
+          "body": [
+            "Una, lagyan ng basang bulak ang baso.",
+            "Sunod, ilatag ang mga buto ng monggo sa ibabaw ng bulak.",
+            "Pagkatapos, ilagay ang baso malapit sa bintanang inaabot ng araw.",
+            "Sa huli, diligan ito araw-araw at hintaying tumubo."
+          ],
+          "end": "Sa loob ng ilang araw, makikita mo nang sumisibol ang monggo.",
+          "off": "Masarap ang ginisang monggo tuwing Biyernes."
+        },
+        {
+          "id": "dalaw",
+          "ordered": true,
+          "topic": "Naging masaya ang aming pagdalaw kay Lola sa probinsiya.",
+          "body": [
+            "Maaga kaming sumakay ng bus mula sa lungsod.",
+            "Pagdating namin, sinalubong kami ni Lola ng mahigpit na yakap.",
+            "Pagkatapos kumain, namitas kami ng bayabas sa likod-bahay.",
+            "Kinagabihan, nagkuwento si Lola tungkol sa kanyang kabataan."
+          ],
+          "end": "Hindi namin malilimutan ang pagdalaw na iyon.",
+          "off": "Maraming bus ang bumibiyahe sa EDSA."
+        },
+        {
+          "id": "pinggan",
+          "ordered": true,
+          "topic": "Ganito ang tamang paghuhugas ng pinggan.",
+          "body": [
+            "Una, simutin ang tirang pagkain papunta sa basurahan.",
+            "Sunod, sabunin ang mga pinggan gamit ang espongha.",
+            "Pagkatapos, banlawan ang mga ito ng malinis na tubig.",
+            "Sa huli, patuyuin ang mga pinggan sa lalagyan."
+          ],
+          "end": "Malinis at ligtas nang gamitin ang mga pinggan.",
+          "off": "Gawa sa luwad ang ilang lumang palayok."
+        },
+        {
+          "id": "niyog",
+          "topic": "Maraming pakinabang ang niyog.",
+          "body": [
+            "Iniinom ang sabaw ng buko kapag mainit ang panahon.",
+            "Ginagawang gata ang kinayod na laman nito.",
+            "Ginagawang walis-tingting ang tadyang ng mga dahon nito."
+          ],
+          "end": "Tunay na kapaki-pakinabang ang bawat bahagi ng niyog.",
+          "off": "Mabilis umakyat sa puno ang mga unggoy."
+        },
+        {
+          "id": "biboy",
+          "topic": "Mabait na kaibigan si Biboy.",
+          "body": [
+            "Ipinahihiram niya ang kanyang lapis sa kaklaseng wala nito.",
+            "Tinutulungan niya ang mga kaibigang nahihirapan sa aralin.",
+            "Hindi siya nanunukso ng kapwa."
+          ],
+          "end": "Kaya marami ang gustong makipagkaibigan sa kanya.",
+          "off": "Drayber ng traysikel ang tatay ni Biboy."
+        },
+        {
+          "id": "tag-araw",
+          "topic": "Masaya ang tag-araw para sa mga bata.",
+          "body": [
+            "Walang pasok, kaya mahaba ang oras ng paglalaro.",
+            "Madalas silang maligo sa ilog o sa dagat.",
+            "Kumakain sila ng malamig na halo-halo tuwing hapon."
+          ],
+          "end": "Kaya sabik ang mga bata tuwing sasapit ang tag-araw.",
+          "off": "Kailangan ng mga magsasaka ang ulan para sa palay."
+        },
+        {
+          "id": "kamay",
+          "topic": "Mahalaga ang paghuhugas ng kamay.",
+          "body": [
+            "Natatanggal nito ang mga mikrobyong nagdudulot ng sakit.",
+            "Naiiwasan nating mahawa ng sakit ang ating pamilya.",
+            "Mas ligtas kumain kapag malinis ang kamay."
+          ],
+          "end": "Kaya ugaliin nating maghugas ng kamay.",
+          "off": "May bagong gripo sa aming kusina."
+        },
+        {
+          "id": "bayan",
+          "topic": "Maraming maipagmamalaki sa aming bayan.",
+          "body": [
+            "Malinis at malinaw ang ilog na dumaraan dito.",
+            "Kilala ang aming bayan sa masasarap na kakanin.",
+            "Magiliw at matulungin ang mga tao rito."
+          ],
+          "end": "Kaya ipinagmamalaki ko ang aming bayan.",
+          "off": "Malayo ang Maynila sa maraming probinsiya."
+        },
+        {
+          "id": "kuryente",
+          "topic": "May mga simpleng paraan para makatipid sa kuryente sa bahay.",
+          "body": [
+            "Patayin ang ilaw kapag walang tao sa silid.",
+            "Hugutin sa saksakan ang mga gamit na hindi ginagamit.",
+            "Buksan ang mga bintana sa araw sa halip na magbukas ng ilaw."
+          ],
+          "end": "Malaki ang matitipid ng pamilya sa maliliit na gawaing ito.",
+          "off": "Mainit ang panahon tuwing Abril."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,1054 @@
+{
+  "id": "grade5-sci-week2",
+  "title": "Grade 5 science, week 2",
+  "grade": "5",
+  "week": 2,
+  "skills": [
+    "g5-sci-energy",
+    "g5-sci-weather"
+  ],
+  "lessons": {
+    "g5-sci-energy": {
+      "mix": {
+        "sort": 1,
+        "why": 2
+      },
+      "learn": {
+        "fig": {
+          "k": "shadow"
+        },
+        "lines": [
+          "Heat moves from hotter things to cooler things. Metals let heat through easily; wood, cloth and plastic do not.",
+          "Light travels in straight lines. When something blocks it, a shadow forms. Mirrors reflect light.",
+          "Sound is made when things vibrate. It travels through air, water and solids, but not through empty space."
+        ],
+        "ph": [
+          {
+            "t": "The sandok and the kaldero",
+            "text": "A steel spoon left in hot sinigang soon feels hot, but a wooden sandok does not. Metal is a conductor of heat; wood is an insulator."
+          },
+          {
+            "t": "Shadow play at night",
+            "text": "Hold your hands in front of a flashlight and you can make a dog or a bird on the wall. Your hands block the light, so a shadow forms."
+          },
+          {
+            "t": "Thunder after lightning",
+            "text": "In a thunderstorm you see the flash first and hear the thunder after. Light travels much faster than sound."
+          }
+        ]
+      },
+      "sort": [
+        {
+          "title": "Conductor or insulator of heat?",
+          "ask": "Does heat pass through it easily?",
+          "groups": [
+            {
+              "k": "cond",
+              "en": "Heat conductor",
+              "tip": "Heat passes through it easily. Most metals are conductors.",
+              "which": "Which one is a good conductor of heat?"
+            },
+            {
+              "k": "ins",
+              "en": "Heat insulator",
+              "tip": "Heat does not pass through it easily: wood, cloth, plastic, rubber.",
+              "which": "Which one is a good heat insulator?"
+            }
+          ],
+          "things": [
+            {
+              "t": "a steel spoon",
+              "g": "cond"
+            },
+            {
+              "t": "an aluminum pot",
+              "g": "cond"
+            },
+            {
+              "t": "an iron frying pan (kawali)",
+              "g": "cond"
+            },
+            {
+              "t": "a copper wire",
+              "g": "cond"
+            },
+            {
+              "t": "a steel ladle",
+              "g": "cond"
+            },
+            {
+              "t": "a wooden spoon (sandok)",
+              "g": "ins"
+            },
+            {
+              "t": "a cloth pot holder",
+              "g": "ins"
+            },
+            {
+              "t": "a plastic handle",
+              "g": "ins"
+            },
+            {
+              "t": "a styrofoam cup",
+              "g": "ins"
+            },
+            {
+              "t": "a rubber glove",
+              "g": "ins"
+            },
+            {
+              "t": "a coconut shell bowl",
+              "g": "ins"
+            }
+          ]
+        },
+        {
+          "title": "Where does the light come from?",
+          "ask": "What kind of light source is it?",
+          "groups": [
+            {
+              "k": "nat",
+              "en": "Natural",
+              "tip": "It gives off light by itself, not made by people.",
+              "which": "Which one is a natural source of light?"
+            },
+            {
+              "k": "art",
+              "en": "Made by people",
+              "tip": "People made it to give light.",
+              "which": "Which light source is made by people?"
+            }
+          ],
+          "things": [
+            {
+              "t": "the Sun",
+              "g": "nat"
+            },
+            {
+              "t": "a firefly (alitaptap)",
+              "g": "nat"
+            },
+            {
+              "t": "lightning",
+              "g": "nat"
+            },
+            {
+              "t": "the stars",
+              "g": "nat"
+            },
+            {
+              "t": "a flashlight",
+              "g": "art"
+            },
+            {
+              "t": "a light bulb",
+              "g": "art"
+            },
+            {
+              "t": "a candle",
+              "g": "art"
+            },
+            {
+              "t": "a cellphone screen",
+              "g": "art"
+            },
+            {
+              "t": "a parol with lights",
+              "g": "art"
+            },
+            {
+              "t": "a kerosene lamp (gasera)",
+              "g": "art"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "cool",
+          "q": "A bowl of hot soup is left on the table. Why does it cool down?",
+          "a": "Heat moves from the soup to the cooler air.",
+          "o": [
+            "Cold moves from the air into the soup.",
+            "The bowl eats the heat.",
+            "The soup makes its own cold."
+          ],
+          "why": "Heat always moves from hotter things to cooler things until they are the same temperature."
+        },
+        {
+          "id": "spoon",
+          "q": "A metal spoon in hot soup soon feels hot. Why?",
+          "a": "Metal conducts heat well.",
+          "o": [
+            "Metal is an insulator.",
+            "The spoon makes its own heat.",
+            "Metal blocks heat."
+          ],
+          "why": "Heat travels along the metal from the soup to your hand."
+        },
+        {
+          "id": "white",
+          "q": "Why are light-colored clothes cooler to wear on a sunny day?",
+          "a": "They reflect more sunlight.",
+          "o": [
+            "They absorb more sunlight.",
+            "They make their own wind.",
+            "They are always thinner."
+          ],
+          "why": "Light colors bounce back much of the sunlight. Dark colors absorb more of it and get warmer."
+        },
+        {
+          "id": "moon",
+          "q": "Why can we see the Moon at night?",
+          "a": "It reflects light from the Sun.",
+          "o": [
+            "It makes its own light.",
+            "It is on fire.",
+            "Street lights shine on it."
+          ],
+          "why": "The Moon gives off no light of its own. Sunlight bounces off it."
+        },
+        {
+          "id": "shadow",
+          "q": "Why does your body make a shadow on a sunny day?",
+          "a": "Your body blocks the sunlight.",
+          "o": [
+            "Your body gives off dark light.",
+            "Light goes around you.",
+            "The ground makes shadows by itself."
+          ],
+          "why": "Light travels in straight lines. Where your body blocks it, there is a shadow."
+        },
+        {
+          "id": "noon",
+          "q": "When is your shadow shortest on a sunny day?",
+          "a": "Around noon",
+          "o": [
+            "Early morning",
+            "Late afternoon",
+            "It is always the same."
+          ],
+          "why": "At noon the Sun is high overhead, so shadows are short. Morning and afternoon shadows are long."
+        },
+        {
+          "id": "mirror",
+          "q": "What does a mirror do to light?",
+          "a": "It reflects (bounces) the light back.",
+          "o": [
+            "It absorbs all of it.",
+            "It makes new light.",
+            "It turns light into sound."
+          ],
+          "why": "A smooth, shiny mirror reflects light, so you can see your image."
+        },
+        {
+          "id": "pencil",
+          "q": "A pencil in a glass of water looks bent. Why?",
+          "a": "Light bends when it passes from water into air.",
+          "o": [
+            "Water melts the pencil.",
+            "The glass is broken.",
+            "The pencil is really bent."
+          ],
+          "why": "Light changes direction (refracts) when it goes from one material into another."
+        },
+        {
+          "id": "sound",
+          "q": "How is sound made?",
+          "a": "By things vibrating",
+          "o": [
+            "By things getting colder",
+            "By light bouncing",
+            "By things standing still"
+          ],
+          "why": "A guitar string, a drum skin and your vocal cords all vibrate to make sound."
+        },
+        {
+          "id": "wall",
+          "q": "You can hear music from the next room with the door closed. What does this show?",
+          "a": "Sound can travel through solids.",
+          "o": [
+            "Sound travels only through air.",
+            "Walls make their own sound.",
+            "Sound cannot travel through walls."
+          ],
+          "why": "Sound travels through solids, liquids and gases."
+        },
+        {
+          "id": "space",
+          "q": "Why do astronauts in space need radios to talk to each other?",
+          "a": "Sound cannot travel through empty space.",
+          "o": [
+            "Space is too noisy.",
+            "Their voices are too soft.",
+            "Light blocks sound in space."
+          ],
+          "why": "Sound needs matter (like air) to travel through. Space has almost none."
+        },
+        {
+          "id": "echo",
+          "q": "You shout near a cliff and hear your voice again. What is this?",
+          "a": "An echo: sound bouncing back",
+          "o": [
+            "A shadow: sound being blocked",
+            "A mirror: light bouncing back",
+            "Thunder from far away"
+          ],
+          "why": "Sound reflects off hard surfaces. The reflected sound is an echo."
+        },
+        {
+          "id": "pitch",
+          "q": "Which guitar string makes the higher sound?",
+          "a": "A thin, tight string",
+          "o": [
+            "A thick, loose string",
+            "They all sound the same.",
+            "A string that is not plucked"
+          ],
+          "why": "Thin, tight strings vibrate faster, which makes a higher pitch."
+        },
+        {
+          "id": "thunder",
+          "q": "Why do we see lightning before we hear its thunder?",
+          "a": "Light travels much faster than sound.",
+          "o": [
+            "Sound travels faster than light.",
+            "Thunder happens first.",
+            "Our ears are slower than our eyes."
+          ],
+          "why": "Light reaches us almost at once. Sound is much slower, so the thunder arrives later."
+        },
+        {
+          "id": "parol",
+          "q": "Why are parol lights easy to see from far away at night?",
+          "a": "Light travels in straight lines to our eyes, and the night is dark.",
+          "o": [
+            "Parol lights make sound.",
+            "Light only travels at night.",
+            "The Moon makes them brighter."
+          ],
+          "why": "Light travels straight out in every direction. In the dark, nothing else competes with it."
+        },
+        {
+          "id": "clear",
+          "q": "Which lets the most light pass through?",
+          "a": "Clear glass",
+          "o": [
+            "A wooden board",
+            "A cardboard box",
+            "A metal plate"
+          ],
+          "why": "Clear glass is transparent: almost all light passes through."
+        },
+        {
+          "id": "drum",
+          "q": "You hit a drum harder. What happens to the sound?",
+          "a": "It gets louder.",
+          "o": [
+            "It gets softer.",
+            "It stops.",
+            "It becomes light."
+          ],
+          "why": "A harder hit makes bigger vibrations, which make a louder sound."
+        },
+        {
+          "id": "tin",
+          "q": "Why does a metal roof feel very hot at noon?",
+          "a": "It absorbs the Sun’s heat and conducts it well.",
+          "o": [
+            "It makes its own heat.",
+            "It reflects all the heat.",
+            "It is an insulator."
+          ],
+          "why": "Metal heats up quickly in the sun and passes the heat along, so it feels hot."
+        },
+        {
+          "id": "holder",
+          "q": "Why do cooks use a cloth pot holder to lift a hot kaldero?",
+          "a": "Cloth is a heat insulator.",
+          "o": [
+            "Cloth is a heat conductor.",
+            "Cloth makes the pot cooler.",
+            "Cloth reflects sound."
+          ],
+          "why": "Heat does not pass easily through cloth, so it protects the hand."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g5-sci-weather": {
+      "mix": {
+        "read": 2.2,
+        "why": 1
+      },
+      "learn": {
+        "fig": {
+          "k": "signals"
+        },
+        "lines": [
+          "Weather is the air at one time and place. Climate is the usual weather of a place over many years.",
+          "The Philippines has a tropical climate: warm all year, with a wet season and a dry season.",
+          "Typhoons form over warm ocean water. PAGASA raises wind signals 1 to 5: the higher the number, the stronger the wind."
+        ],
+        "ph": [
+          {
+            "t": "Habagat rains",
+            "text": "From about June to September, the southwest monsoon (habagat) brings heavy rains, especially to the western side of the country. Streets in some towns flood."
+          },
+          {
+            "t": "Cool amihan mornings",
+            "text": "From about November to February, the northeast monsoon (amihan) brings cooler air. Mornings in Baguio and other high places can feel cold."
+          },
+          {
+            "t": "Getting ready for a typhoon",
+            "text": "When PAGASA raises a wind signal, families tie down loose roofs, charge phones, store clean water and prepare a go-bag. They follow the barangay if it says to evacuate."
+          }
+        ]
+      },
+      "read": [
+        {
+          "id": "wc",
+          "title": "Weather and climate",
+          "lines": [
+            "Weather is what the air is like at one place and time.",
+            "It can be sunny in the morning and rainy by afternoon.",
+            "Climate is the usual pattern of weather in a place over many years.",
+            "Scientists find it by looking at about 30 years of weather records.",
+            "The Philippines has a tropical climate: it is warm all year, with a wet season and a dry season."
+          ],
+          "qs": [
+            {
+              "q": "What is the difference between weather and climate?",
+              "a": "Weather is now; climate is the usual pattern over many years.",
+              "o": [
+                "They mean exactly the same thing.",
+                "Weather lasts for many years; climate changes every hour.",
+                "Climate is only about rain."
+              ],
+              "at": [
+                0,
+                2
+              ]
+            },
+            {
+              "q": "Which sentence tells about weather, not climate?",
+              "a": "It is raining in Iloilo this afternoon.",
+              "o": [
+                "The Philippines is warm all year.",
+                "Our country has a wet season and a dry season every year.",
+                "Baguio is usually cooler than Manila."
+              ]
+            },
+            {
+              "q": "What kind of climate does the Philippines have?",
+              "a": "Tropical",
+              "o": [
+                "Polar",
+                "Desert",
+                "Snowy"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "q": "About how many years of records are used to describe a climate?",
+              "a": "About 30 years",
+              "o": [
+                "About 1 week",
+                "About 1 day",
+                "About 1 month"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "title": "How a typhoon forms",
+          "lines": [
+            "Typhoons are born over warm ocean water.",
+            "The warm, wet air rises and forms huge clouds.",
+            "As more air rushes in, the storm begins to spin.",
+            "At its center is a calm area called the eye.",
+            "The strongest winds blow in a ring around the eye.",
+            "A typhoon gets weaker when it moves over land or cooler water."
+          ],
+          "qs": [
+            {
+              "q": "Where do typhoons form?",
+              "a": "Over warm ocean water",
+              "o": [
+                "Over high mountains",
+                "Over cold, icy seas",
+                "Over dry deserts"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "What is the eye of a typhoon?",
+              "a": "The calm area at its center",
+              "o": [
+                "The area with the strongest winds",
+                "A big wave on the shore",
+                "The first cloud that forms"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "q": "Where are the strongest winds?",
+              "a": "In a ring around the eye",
+              "o": [
+                "Inside the eye",
+                "Far outside the storm",
+                "Only on land"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "q": "Why does a typhoon weaken over land?",
+              "a": "It loses the warm ocean water that feeds it.",
+              "o": [
+                "Land makes it spin faster.",
+                "Trees push it back to sea.",
+                "It gets more rain over land."
+              ],
+              "at": [
+                0,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "signal",
+          "title": "Wind signals",
+          "lines": [
+            "When a tropical cyclone comes near, PAGASA raises wind signals for the places in its path.",
+            "The signals are numbered from 1 to 5.",
+            "The higher the number, the stronger the winds that are expected, and the greater the danger.",
+            "Signal number 5 means extreme winds, like those of a super typhoon.",
+            "Classes and work may be suspended, so families should listen to official news.",
+            "If the barangay tells people to evacuate, they should go early, not wait for the wind."
+          ],
+          "qs": [
+            {
+              "q": "Who raises the wind signals?",
+              "a": "PAGASA",
+              "o": [
+                "The barangay captain",
+                "The school principal",
+                "The jeepney drivers"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "What does a higher signal number mean?",
+              "a": "Stronger winds and greater danger",
+              "o": [
+                "Weaker winds and less danger",
+                "More sunshine",
+                "The typhoon is leaving"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "q": "Which signal means the strongest winds?",
+              "a": "Signal number 5",
+              "o": [
+                "Signal number 1",
+                "Signal number 2",
+                "Signal number 3"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "q": "When should a family evacuate?",
+              "a": "Early, when the barangay tells them to",
+              "o": [
+                "Only after the roof blows off",
+                "Never",
+                "When the typhoon has passed"
+              ],
+              "at": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "monsoon",
+          "title": "Habagat and amihan",
+          "lines": [
+            "Two big seasonal winds, called monsoons, shape the weather in the Philippines.",
+            "The habagat, or southwest monsoon, blows from about June to September.",
+            "It brings heavy rains, especially to the western parts of the country.",
+            "The amihan, or northeast monsoon, blows from about November to February.",
+            "It brings cooler air, and rain to some eastern places."
+          ],
+          "qs": [
+            {
+              "q": "What is another name for the habagat?",
+              "a": "The southwest monsoon",
+              "o": [
+                "The northeast monsoon",
+                "A super typhoon",
+                "A tsunami"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "q": "What does the amihan usually bring?",
+              "a": "Cooler air",
+              "o": [
+                "The hottest days of the year",
+                "Snow",
+                "Earthquakes"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "q": "About when does the habagat blow?",
+              "a": "June to September",
+              "o": [
+                "November to February",
+                "Only in December",
+                "All year long"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "q": "What is a monsoon?",
+              "a": "A big seasonal wind",
+              "o": [
+                "A kind of volcano",
+                "A small rain cloud",
+                "A kind of earthquake"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "Storm surge",
+          "lines": [
+            "In a strong typhoon, powerful winds push seawater toward the shore.",
+            "The sea can rise very quickly and rush far inland.",
+            "This is called a storm surge.",
+            "In November 2013, Typhoon Yolanda caused a deadly storm surge in Tacloban, Leyte.",
+            "Since then, coastal towns watch storm surge warnings closely and evacuate people early."
+          ],
+          "qs": [
+            {
+              "q": "What causes a storm surge?",
+              "a": "Strong winds pushing seawater toward the shore",
+              "o": [
+                "An earthquake under the sea",
+                "Rain falling on mountains",
+                "The Moon disappearing"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "Which typhoon caused a deadly storm surge in Tacloban?",
+              "a": "Yolanda",
+              "o": [
+                "Habagat",
+                "Amihan",
+                "Pinatubo"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "q": "What do coastal towns do now when a storm surge is possible?",
+              "a": "Watch the warnings and evacuate people early",
+              "o": [
+                "Go to the beach to watch",
+                "Ignore the warnings",
+                "Wait until the water comes"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "q": "Who is in the most danger from a storm surge?",
+              "a": "People living near the coast",
+              "o": [
+                "People on high mountains",
+                "People far inland",
+                "People in another country"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "enso",
+          "title": "El Niño and La Niña",
+          "lines": [
+            "Every few years, the ocean in the Pacific becomes warmer or cooler than usual.",
+            "During El Niño, many parts of the Philippines get less rain than normal.",
+            "Rice fields can dry up, and towns may run short of water.",
+            "During La Niña, many places get more rain than normal.",
+            "This can cause floods and landslides."
+          ],
+          "qs": [
+            {
+              "q": "What usually happens in the Philippines during El Niño?",
+              "a": "Less rain than normal",
+              "o": [
+                "More rain than normal",
+                "Snow in the mountains",
+                "Stronger earthquakes"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "q": "Which problem can La Niña bring?",
+              "a": "Floods and landslides",
+              "o": [
+                "Dry rice fields",
+                "Water shortages",
+                "Volcano eruptions"
+              ],
+              "at": [
+                3,
+                4
+              ]
+            },
+            {
+              "q": "Why might farmers worry during El Niño?",
+              "a": "Their fields may dry up.",
+              "o": [
+                "Their fields may flood.",
+                "Their carabaos may freeze.",
+                "The sea may rise."
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pagasa",
+          "title": "PAGASA and rainfall warnings",
+          "lines": [
+            "PAGASA is the government weather agency of the Philippines.",
+            "It gives forecasts, typhoon warnings and rainfall warnings.",
+            "Heavy rainfall warnings use colors: yellow, orange and red.",
+            "Yellow means flooding is possible in low places.",
+            "Orange means flooding is a threat, so people should be ready.",
+            "Red means serious flooding is expected, and people in danger areas should evacuate."
+          ],
+          "qs": [
+            {
+              "q": "What does PAGASA do?",
+              "a": "It gives weather forecasts and warnings.",
+              "o": [
+                "It builds roads.",
+                "It runs the schools.",
+                "It sells rain gear."
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "q": "Which rainfall warning is the most serious?",
+              "a": "Red",
+              "o": [
+                "Yellow",
+                "Orange",
+                "Green"
+              ],
+              "at": [
+                5
+              ]
+            },
+            {
+              "q": "A red rainfall warning is raised for your low-lying area. What should you do?",
+              "a": "Evacuate as told by the barangay",
+              "o": [
+                "Play in the street",
+                "Go to the river to look",
+                "Do nothing"
+              ],
+              "at": [
+                5
+              ]
+            },
+            {
+              "q": "What does a yellow warning mean?",
+              "a": "Flooding is possible in low places.",
+              "o": [
+                "Serious flooding is expected everywhere.",
+                "There is no rain at all.",
+                "A typhoon has hit."
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gobag",
+          "title": "A family go-bag",
+          "lines": [
+            "A go-bag is a bag packed before a disaster, ready to grab.",
+            "It holds drinking water, food that needs no cooking, and a flashlight with spare batteries.",
+            "It also has a first-aid kit, medicines, a whistle and a battery radio.",
+            "Copies of important papers are kept dry in a plastic bag.",
+            "Each family member should know where the go-bag is kept."
+          ],
+          "qs": [
+            {
+              "q": "What is a go-bag?",
+              "a": "A bag packed before a disaster, ready to grab",
+              "o": [
+                "A bag for going to school",
+                "A bag for buying food at the palengke",
+                "A bag for sleeping in"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "Why does a go-bag have food that needs no cooking?",
+              "a": "There may be no electricity or gas to cook.",
+              "o": [
+                "Cooked food is not allowed.",
+                "It is heavier.",
+                "It tastes better."
+              ]
+            },
+            {
+              "q": "Why are important papers kept in a plastic bag?",
+              "a": "To keep them dry",
+              "o": [
+                "To make them heavier",
+                "To make them glow",
+                "To hide them from the family"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "q": "Which of these belongs in a go-bag?",
+              "a": "A whistle",
+              "o": [
+                "A television",
+                "A heavy table",
+                "A pet goldfish bowl"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "many",
+          "title": "Why we get many typhoons",
+          "lines": [
+            "The Philippines lies beside the warm western Pacific Ocean.",
+            "Warm ocean water feeds tropical cyclones.",
+            "On average, about 20 tropical cyclones enter the Philippine Area of Responsibility each year.",
+            "PAGASA gives each one a local name when it enters this area.",
+            "Not every one makes landfall, but all of them are watched closely."
+          ],
+          "qs": [
+            {
+              "q": "Why does the Philippines get many typhoons?",
+              "a": "It lies beside a warm ocean that feeds them.",
+              "o": [
+                "It has many volcanoes.",
+                "It has cold winters.",
+                "It is far from any ocean."
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "q": "About how many tropical cyclones enter the area each year?",
+              "a": "About 20",
+              "o": [
+                "About 2",
+                "About 200",
+                "About 2,000"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "q": "When does a tropical cyclone get a local name?",
+              "a": "When it enters the Philippine Area of Responsibility",
+              "o": [
+                "When it reaches Manila",
+                "When it ends",
+                "When it becomes an earthquake"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "change",
+          "title": "A warming world",
+          "lines": [
+            "Burning coal, oil and gas puts gases into the air that trap heat.",
+            "Because of this, the Earth’s average temperature is slowly rising.",
+            "Scientists expect higher seas and stronger heavy rains in the years ahead.",
+            "This is a big risk for low coastal barangays in the Philippines.",
+            "People can help by planting trees, saving electricity, and walking or biking when they can."
+          ],
+          "qs": [
+            {
+              "q": "What is making the Earth slowly warmer?",
+              "a": "Gases from burning coal, oil and gas",
+              "o": [
+                "The Moon coming closer",
+                "Too many rainbows",
+                "Planting trees"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "q": "Why are low coastal barangays at risk?",
+              "a": "The sea level is expected to rise.",
+              "o": [
+                "They will get snow.",
+                "They are too far from the sea.",
+                "They have too many trees."
+              ],
+              "at": [
+                2,
+                3
+              ]
+            },
+            {
+              "q": "Which action helps?",
+              "a": "Planting trees",
+              "o": [
+                "Leaving lights on all day",
+                "Burning plastic",
+                "Cutting down forests"
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "which-climate",
+          "q": "Which statement is about climate?",
+          "a": "Our town is warm and rainy most of the year.",
+          "o": [
+            "It is cloudy right now.",
+            "It rained hard this morning.",
+            "Tomorrow will be windy."
+          ],
+          "why": "Climate is the usual weather over many years. The others are about one day."
+        },
+        {
+          "id": "signal-up",
+          "q": "The wind signal for your province goes from 2 to 3. What does that mean?",
+          "a": "Stronger winds are expected.",
+          "o": [
+            "The typhoon is leaving.",
+            "The winds will be weaker.",
+            "The rain has stopped."
+          ],
+          "why": "A higher signal number means stronger winds and greater danger."
+        },
+        {
+          "id": "warmsea",
+          "q": "What gives a typhoon its strength?",
+          "a": "Warm ocean water",
+          "o": [
+            "Cold mountain air",
+            "Dry land",
+            "The Moon"
+          ],
+          "why": "Warm, wet air over the ocean rises and feeds the storm. Over land it weakens."
+        },
+        {
+          "id": "tsunami-vs",
+          "q": "How is a storm surge different from a tsunami?",
+          "a": "Wind causes a storm surge; an earthquake under the sea causes a tsunami.",
+          "o": [
+            "They are both caused by rain.",
+            "A storm surge comes from a volcano.",
+            "There is no difference."
+          ],
+          "why": "A storm surge is pushed by typhoon winds. A tsunami is caused by a sudden movement of the sea floor."
+        },
+        {
+          "id": "dry",
+          "q": "In which months is the dry season, roughly?",
+          "a": "December to May",
+          "o": [
+            "June to November",
+            "Only in August",
+            "All year long"
+          ],
+          "why": "The dry season is roughly December to May; the wet season is roughly June to November."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

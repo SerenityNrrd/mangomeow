@@ -1,0 +1,153 @@
+{
+  "id": "grade4-math-week2",
+  "title": "Grade 4 math, week 2",
+  "grade": "4",
+  "week": 2,
+  "skills": [
+    "g4-fracadd",
+    "g4-decimals"
+  ],
+  "lessons": {
+    "g4-fracadd": {
+      "kinds": [
+        "like",
+        "unlike",
+        "unlike",
+        "mixed",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "like": "Magkapareho ang denominator.",
+        "unlike": "Gawing magkapareho muna ang denominator.",
+        "mixed": "Mixed number: buong bilang at fraction.",
+        "add": "Pagsamahin.",
+        "sub": "Ibawas."
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "add",
+          "form": "like",
+          "en": "{name} bought {a} kg of pork and {b} kg of chicken at the palengke. How many kilograms of meat did {name} buy in all?",
+          "unit": "kg"
+        },
+        {
+          "op": "sub",
+          "form": "like",
+          "en": "A bottle had {a} L of cooking oil. Lola used {b} L for frying. How much oil is left, in liters?",
+          "unit": "L"
+        },
+        {
+          "op": "add",
+          "form": "unlike",
+          "en": "{name} walked {a} km to school and then {b} km to the market. How far did {name} walk in all?",
+          "unit": "km"
+        },
+        {
+          "op": "sub",
+          "form": "unlike",
+          "en": "A rope is {a} m long. {name} cuts off {b} m. How long is the rope now?",
+          "unit": "m"
+        },
+        {
+          "op": "add",
+          "form": "mixed",
+          "en": "{name} read for {a} hours on Saturday and {b} hours on Sunday. How many hours did {name} read in all?",
+          "unit": "hours"
+        },
+        {
+          "op": "sub",
+          "form": "mixed",
+          "en": "A sack had {a} kg of rice. The family cooked {b} kg this week. How much rice is left?",
+          "unit": "kg"
+        },
+        {
+          "op": "add",
+          "form": "unlike",
+          "en": "{name} painted {a} of a wall in the morning and {b} of it in the afternoon. How much of the wall is painted?",
+          "unit": "of the wall"
+        },
+        {
+          "op": "sub",
+          "form": "unlike",
+          "en": "There was {a} of a bibingka on the table. {name} ate {b} of the whole bibingka. How much of the bibingka is left?",
+          "unit": "of the bibingka"
+        },
+        {
+          "op": "add",
+          "form": "mixed",
+          "en": "A tailor used {a} m of cloth for a barong and {b} m for a skirt. How many meters of cloth did the tailor use?",
+          "unit": "m"
+        },
+        {
+          "op": "sub",
+          "form": "mixed",
+          "en": "The trip to the province takes {a} hours. The family has travelled for {b} hours. How many more hours is the trip?",
+          "unit": "hours"
+        },
+        {
+          "op": "add",
+          "form": "like",
+          "en": "{name} drank {a} of a glass of buko juice and {name2} drank {b} of a glass. How many glasses did they drink in all?",
+          "unit": "glasses"
+        },
+        {
+          "op": "sub",
+          "form": "like",
+          "en": "{name} needs {a} cups of flour for pandesal and has only {b} cup. How many more cups of flour are needed?",
+          "unit": "cups"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g4-decimals": {
+      "kinds": [
+        "grid",
+        "fracdec",
+        "decfrac",
+        "place",
+        "value",
+        "compare",
+        "compare",
+        "money"
+      ],
+      "cue": {
+        "grid": "Anong decimal ang may kulay?",
+        "fracdec": "Isulat bilang decimal.",
+        "decfrac": "Aling fraction ang katumbas?",
+        "place": "Aling digit ang nasa puwestong ito?",
+        "value": "Ano ang halaga ng digit?",
+        "compare": "Alin ang pinakamalaki?",
+        "least": "Alin ang pinakamaliit?",
+        "money": "Isulat sa piso.",
+        "centavos": "Ilang sentimo?"
+      },
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

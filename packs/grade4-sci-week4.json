@@ -1,0 +1,522 @@
+{
+  "id": "grade4-sci-week4",
+  "title": "Grade 4 science, week 4",
+  "grade": "4",
+  "week": 4,
+  "skills": [
+    "g4-sci-earth"
+  ],
+  "lessons": {
+    "g4-sci-earth": {
+      "hear": true,
+      "mix": {
+        "label": 1.2,
+        "sort": 1.4,
+        "why": 1.2
+      },
+      "learn": {
+        "fig": {
+          "k": "soil"
+        },
+        "lines": [
+          "Soil is made of tiny bits of rock, water, air, and humus from dead plants and animals.",
+          "Under the ground are layers: humus, topsoil, subsoil, and solid bedrock.",
+          "Sandy soil drains fast. Clay soil holds water. Loam is a good mix for most crops.",
+          "Water, wind, heat and roots slowly break rocks into soil. This is weathering."
+        ],
+        "fil": "lupa (soil) · bato (rock) · luad (clay) · buhangin (sand)",
+        "ph": [
+          {
+            "t": "The rice terraces",
+            "text": "In the Cordillera, the Ifugao built rice terraces like giant steps on the mountains long ago. The steps hold water and keep the soil from washing down the slopes."
+          },
+          {
+            "t": "Palayok from clay",
+            "text": "In some towns, potters shape sticky clay into palayok (clay pots), then dry and bake them until they are hard."
+          },
+          {
+            "t": "Compost in the garden",
+            "text": "A family buries vegetable peels and dry leaves in a compost pit. In a few months they become dark, rich humus for the garden."
+          }
+        ]
+      },
+      "label": [
+        {
+          "title": "Layers of soil",
+          "kind": "parts",
+          "fig": {
+            "k": "soil"
+          },
+          "nameQ": "Which layer is marked?",
+          "parts": [
+            {
+              "k": "humus",
+              "en": "humus",
+              "does": "a thin layer of rotting leaves and dead plants",
+              "jobQ": "Which top layer is made of rotting leaves and dead plants?",
+              "whatQ": "Which describes the humus?",
+              "hint": "It is the thin layer right under the grass."
+            },
+            {
+              "k": "topsoil",
+              "en": "topsoil",
+              "does": "dark, rich soil where most plant roots grow",
+              "jobQ": "Which layer is dark and rich, where most plant roots grow?",
+              "whatQ": "Which describes the topsoil?",
+              "hint": "It is the second layer from the top."
+            },
+            {
+              "k": "subsoil",
+              "en": "subsoil",
+              "does": "lighter soil with clay and small stones, and fewer roots",
+              "jobQ": "Which layer is under the topsoil and has clay and small stones?",
+              "whatQ": "Which describes the subsoil?",
+              "hint": "It is the third layer, just above the solid rock."
+            },
+            {
+              "k": "bedrock",
+              "en": "bedrock",
+              "does": "solid rock deep under all the soil",
+              "jobQ": "Which layer is solid rock at the very bottom?",
+              "whatQ": "Which describes the bedrock?",
+              "hint": "It is at the very bottom."
+            }
+          ]
+        }
+      ],
+      "sort": [
+        {
+          "title": "Kinds of soil",
+          "ask": "Which kind of soil is it?",
+          "groups": [
+            {
+              "k": "sandy",
+              "en": "Sandy soil",
+              "fil": "Mabuhangin",
+              "tip": "Gritty and loose. Water drains through it fast."
+            },
+            {
+              "k": "clay",
+              "en": "Clay soil",
+              "fil": "Luad",
+              "tip": "Sticky when wet, hard when dry. It holds water and drains slowly."
+            },
+            {
+              "k": "loam",
+              "en": "Loam",
+              "tip": "A mix of sand, clay and humus. Good for most crops."
+            }
+          ],
+          "things": [
+            {
+              "t": "It feels rough and gritty, and water runs through it fast.",
+              "g": "sandy"
+            },
+            {
+              "t": "It is found on beaches and holds very little water.",
+              "g": "sandy"
+            },
+            {
+              "t": "Plants in it dry out quickly because water drains away.",
+              "g": "sandy"
+            },
+            {
+              "t": "It is sticky when wet and cracks when dry.",
+              "g": "clay"
+            },
+            {
+              "t": "Potters shape it into palayok.",
+              "g": "clay"
+            },
+            {
+              "t": "Rainwater stays on top of it in puddles for a long time.",
+              "g": "clay"
+            },
+            {
+              "t": "It is dark and crumbly, with sand, clay and humus in it.",
+              "g": "loam"
+            },
+            {
+              "t": "Farmers like it best for growing vegetables.",
+              "g": "loam"
+            },
+            {
+              "t": "It holds enough water but still lets air reach the roots.",
+              "g": "loam"
+            }
+          ]
+        },
+        {
+          "title": "Kinds of rock",
+          "ask": "What kind of rock is it?",
+          "groups": [
+            {
+              "k": "ign",
+              "en": "Igneous",
+              "tip": "It forms when hot melted rock (magma or lava) cools and hardens."
+            },
+            {
+              "k": "sed",
+              "en": "Sedimentary",
+              "tip": "It forms from layers of sand, mud or shells pressed together over a long time."
+            },
+            {
+              "k": "met",
+              "en": "Metamorphic",
+              "tip": "It forms when rock is changed by great heat and pressure deep underground."
+            }
+          ],
+          "things": [
+            {
+              "t": "pumice, a light rock full of holes, from a volcano",
+              "g": "ign"
+            },
+            {
+              "t": "basalt, a dark rock from cooled lava",
+              "g": "ign"
+            },
+            {
+              "t": "granite, from magma that cooled slowly underground",
+              "g": "ign"
+            },
+            {
+              "t": "sandstone, made of sand grains stuck together",
+              "g": "sed"
+            },
+            {
+              "t": "limestone, often made from old shells and coral",
+              "g": "sed"
+            },
+            {
+              "t": "shale, made from mud pressed into thin layers",
+              "g": "sed"
+            },
+            {
+              "t": "marble, made when limestone is heated and squeezed underground",
+              "g": "met"
+            },
+            {
+              "t": "slate, made when shale is heated and squeezed underground",
+              "g": "met"
+            }
+          ]
+        },
+        {
+          "title": "Weathering or erosion?",
+          "ask": "Is this weathering or erosion?",
+          "groups": [
+            {
+              "k": "wea",
+              "en": "Weathering",
+              "tip": "Rock is slowly broken into smaller pieces where it is.",
+              "which": "Which one is weathering?"
+            },
+            {
+              "k": "ero",
+              "en": "Erosion",
+              "tip": "Water or wind carries soil and rock bits away to another place.",
+              "which": "Which one is erosion?"
+            }
+          ],
+          "things": [
+            {
+              "t": "plant roots slowly cracking a big rock",
+              "g": "wea"
+            },
+            {
+              "t": "hot days and cool nights cracking a stone",
+              "g": "wea"
+            },
+            {
+              "t": "rainwater slowly dissolving the surface of a limestone rock",
+              "g": "wea"
+            },
+            {
+              "t": "moss slowly breaking the surface of a rock",
+              "g": "wea"
+            },
+            {
+              "t": "a river carrying soil out to the sea",
+              "g": "ero"
+            },
+            {
+              "t": "wind blowing sand off a beach",
+              "g": "ero"
+            },
+            {
+              "t": "heavy rain washing soil down a bare hill",
+              "g": "ero"
+            },
+            {
+              "t": "waves carrying sand away from the shore",
+              "g": "ero"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "terraces",
+          "q": "Why are the rice terraces built like steps on the mountain?",
+          "a": "To hold water and keep soil from washing away",
+          "o": [
+            "To give the rice more shade",
+            "To help carabaos climb faster",
+            "To make the mountain taller"
+          ],
+          "why": "Flat steps hold water for the rice and stop rain from carrying the soil down the slope."
+        },
+        {
+          "id": "trees",
+          "q": "Why do people plant trees on bare hillsides?",
+          "a": "Roots hold the soil and help prevent landslides.",
+          "o": [
+            "Trees make the soil sandy.",
+            "Trees make more rain fall on the hill.",
+            "Roots break the hill apart."
+          ],
+          "why": "Tree roots hold soil together, so heavy rain is less likely to wash it away."
+        },
+        {
+          "id": "weather",
+          "q": "Over many years, what can break big rocks into small pieces?",
+          "a": "Water, wind, heat and plant roots",
+          "o": [
+            "Nothing, rocks never change",
+            "Only people with hammers",
+            "Moonlight"
+          ],
+          "why": "This slow breaking of rocks is called weathering. It makes the bits that become soil."
+        },
+        {
+          "id": "erosion",
+          "q": "Heavy rain washes soil from a bare hill into the river. What is this called?",
+          "a": "Erosion",
+          "o": [
+            "Evaporation",
+            "Melting",
+            "Freezing"
+          ],
+          "why": "Erosion is when water or wind carries soil and rock bits away."
+        },
+        {
+          "id": "humus",
+          "q": "How does humus help plants grow?",
+          "a": "It adds nutrients to the soil.",
+          "o": [
+            "It makes the soil hard as rock.",
+            "It keeps water out.",
+            "It blocks the sunlight."
+          ],
+          "why": "Humus comes from rotting plants and animals. It gives the soil food (nutrients) for plants."
+        },
+        {
+          "id": "sandy",
+          "q": "Why is sandy soil hard for growing most vegetables?",
+          "a": "Water drains away too fast.",
+          "o": [
+            "It holds too much water.",
+            "It is too sticky.",
+            "It is made of metal."
+          ],
+          "why": "Sandy soil has big grains with big spaces, so water runs through quickly."
+        },
+        {
+          "id": "compost",
+          "q": "What can a family add to garden soil to make it richer?",
+          "a": "Compost from peels and dry leaves",
+          "o": [
+            "Plastic bags",
+            "Broken glass",
+            "Old batteries"
+          ],
+          "why": "Compost rots into humus, which adds nutrients. Plastic, glass and batteries harm the soil."
+        },
+        {
+          "id": "marble",
+          "q": "Romblon is famous for a rock used in floors and statues. Which rock is it?",
+          "a": "Marble",
+          "o": [
+            "Pumice",
+            "Sandstone",
+            "Shale"
+          ],
+          "why": "Romblon is known for its marble, a metamorphic rock."
+        },
+        {
+          "id": "pumice",
+          "q": "Which rock is light and full of holes, so it can float on water?",
+          "a": "Pumice",
+          "o": [
+            "Marble",
+            "Granite",
+            "Slate"
+          ],
+          "why": "Pumice forms from frothy lava full of gas bubbles, so it is very light."
+        },
+        {
+          "id": "plastic",
+          "q": "Why should plastic not be buried in garden soil?",
+          "a": "It does not rot, so it stays for a very long time.",
+          "o": [
+            "It turns into humus quickly.",
+            "It makes plants grow faster.",
+            "It turns into rock."
+          ],
+          "why": "Plastic does not break down like leaves do. It stays in the soil for many years."
+        },
+        {
+          "id": "kaingin",
+          "q": "Why is clearing and burning mountain forests (kaingin) harmful to the soil?",
+          "a": "Bare soil is easily washed away by rain.",
+          "o": [
+            "It makes the soil too wet.",
+            "It turns the soil into marble.",
+            "It makes more trees grow."
+          ],
+          "why": "Without trees and roots, rain carries the topsoil away. This is erosion."
+        }
+      ],
+      "say": {
+        "en": [
+          "Soil is made of tiny bits of rock, water, air, and humus from dead plants and animals.",
+          "Under the ground are layers: humus, topsoil, subsoil, and solid bedrock.",
+          "Sandy soil drains fast. Clay soil holds water. Loam is a good mix for most crops.",
+          "Water, wind, heat and roots slowly break rocks into soil. This is weathering.",
+          "Which kind of soil is it?",
+          "Sandy soil",
+          "Clay soil",
+          "Loam",
+          "It feels rough and gritty, and water runs through it fast.",
+          "It is found on beaches and holds very little water.",
+          "Plants in it dry out quickly because water drains away.",
+          "It is sticky when wet and cracks when dry.",
+          "Potters shape it into palayok.",
+          "Rainwater stays on top of it in puddles for a long time.",
+          "It is dark and crumbly, with sand, clay and humus in it.",
+          "Farmers like it best for growing vegetables.",
+          "It holds enough water but still lets air reach the roots.",
+          "What kind of rock is it?",
+          "Igneous",
+          "Sedimentary",
+          "Metamorphic",
+          "pumice, a light rock full of holes, from a volcano",
+          "basalt, a dark rock from cooled lava",
+          "granite, from magma that cooled slowly underground",
+          "sandstone, made of sand grains stuck together",
+          "limestone, often made from old shells and coral",
+          "shale, made from mud pressed into thin layers",
+          "marble, made when limestone is heated and squeezed underground",
+          "slate, made when shale is heated and squeezed underground",
+          "Is this weathering or erosion?",
+          "Weathering",
+          "Which one is weathering?",
+          "Erosion",
+          "Which one is erosion?",
+          "plant roots slowly cracking a big rock",
+          "hot days and cool nights cracking a stone",
+          "rainwater slowly dissolving the surface of a limestone rock",
+          "moss slowly breaking the surface of a rock",
+          "a river carrying soil out to the sea",
+          "wind blowing sand off a beach",
+          "heavy rain washing soil down a bare hill",
+          "waves carrying sand away from the shore",
+          "Which layer is marked?",
+          "humus",
+          "Which top layer is made of rotting leaves and dead plants?",
+          "Which describes the humus?",
+          "topsoil",
+          "Which layer is dark and rich, where most plant roots grow?",
+          "Which describes the topsoil?",
+          "subsoil",
+          "Which layer is under the topsoil and has clay and small stones?",
+          "Which describes the subsoil?",
+          "bedrock",
+          "Which layer is solid rock at the very bottom?",
+          "Which describes the bedrock?",
+          "Why are the rice terraces built like steps on the mountain?",
+          "Why do people plant trees on bare hillsides?",
+          "Over many years, what can break big rocks into small pieces?",
+          "Heavy rain washes soil from a bare hill into the river. What is this called?",
+          "How does humus help plants grow?",
+          "Why is sandy soil hard for growing most vegetables?",
+          "What can a family add to garden soil to make it richer?",
+          "Romblon is famous for a rock used in floors and statues. Which rock is it?",
+          "Which rock is light and full of holes, so it can float on water?",
+          "Why should plastic not be buried in garden soil?",
+          "Why is clearing and burning mountain forests (kaingin) harmful to the soil?"
+        ],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": [
+    "/packs/media/en/a-river-carrying-soil-out-to-the-sea.mp3",
+    "/packs/media/en/basalt-a-dark-rock-from-cooled-lava.mp3",
+    "/packs/media/en/bedrock.mp3",
+    "/packs/media/en/clay-soil.mp3",
+    "/packs/media/en/erosion.mp3",
+    "/packs/media/en/farmers-like-it-best-for-growing-vegetables.mp3",
+    "/packs/media/en/granite-from-magma-that-cooled-slowly-underground.mp3",
+    "/packs/media/en/heavy-rain-washes-soil-from-a-bare-hill-into-the-river-what-is-this-called.mp3",
+    "/packs/media/en/heavy-rain-washing-soil-down-a-bare-hill.mp3",
+    "/packs/media/en/hot-days-and-cool-nights-cracking-a-stone.mp3",
+    "/packs/media/en/how-does-humus-help-plants-grow.mp3",
+    "/packs/media/en/humus.mp3",
+    "/packs/media/en/igneous.mp3",
+    "/packs/media/en/is-this-weathering-or-erosion.mp3",
+    "/packs/media/en/it-feels-rough-and-gritty-and-water-runs-through-it-fast.mp3",
+    "/packs/media/en/it-holds-enough-water-but-still-lets-air-reach-the-roots.mp3",
+    "/packs/media/en/it-is-dark-and-crumbly-with-sand-clay-and-humus-in-it.mp3",
+    "/packs/media/en/it-is-found-on-beaches-and-holds-very-little-water.mp3",
+    "/packs/media/en/it-is-sticky-when-wet-and-cracks-when-dry.mp3",
+    "/packs/media/en/limestone-often-made-from-old-shells-and-coral.mp3",
+    "/packs/media/en/loam.mp3",
+    "/packs/media/en/marble-made-when-limestone-is-heated-and-squeezed-underground.mp3",
+    "/packs/media/en/metamorphic.mp3",
+    "/packs/media/en/moss-slowly-breaking-the-surface-of-a-rock.mp3",
+    "/packs/media/en/over-many-years-what-can-break-big-rocks-into-small-pieces.mp3",
+    "/packs/media/en/plant-roots-slowly-cracking-a-big-rock.mp3",
+    "/packs/media/en/plants-in-it-dry-out-quickly-because-water-drains-away.mp3",
+    "/packs/media/en/potters-shape-it-into-palayok.mp3",
+    "/packs/media/en/pumice-a-light-rock-full-of-holes-from-a-volcano.mp3",
+    "/packs/media/en/rainwater-slowly-dissolving-the-surface-of-a-limestone-rock.mp3",
+    "/packs/media/en/rainwater-stays-on-top-of-it-in-puddles-for-a-long-time.mp3",
+    "/packs/media/en/romblon-is-famous-for-a-rock-used-in-floors-and-statues-which-rock-is-it.mp3",
+    "/packs/media/en/sandstone-made-of-sand-grains-stuck-together.mp3",
+    "/packs/media/en/sandy-soil-drains-fast-clay-soil-holds-water-loam-is-a-good-mix-for-most-crops.mp3",
+    "/packs/media/en/sandy-soil.mp3",
+    "/packs/media/en/sedimentary.mp3",
+    "/packs/media/en/shale-made-from-mud-pressed-into-thin-layers.mp3",
+    "/packs/media/en/slate-made-when-shale-is-heated-and-squeezed-underground.mp3",
+    "/packs/media/en/soil-is-made-of-tiny-bits-of-rock-water-air-and-humus-from-dead-plants-and-animals.mp3",
+    "/packs/media/en/subsoil.mp3",
+    "/packs/media/en/topsoil.mp3",
+    "/packs/media/en/under-the-ground-are-layers-humus-topsoil-subsoil-and-solid-bedrock.mp3",
+    "/packs/media/en/water-wind-heat-and-roots-slowly-break-rocks-into-soil-this-is-weathering.mp3",
+    "/packs/media/en/waves-carrying-sand-away-from-the-shore.mp3",
+    "/packs/media/en/weathering.mp3",
+    "/packs/media/en/what-can-a-family-add-to-garden-soil-to-make-it-richer.mp3",
+    "/packs/media/en/what-kind-of-rock-is-it.mp3",
+    "/packs/media/en/which-describes-the-bedrock.mp3",
+    "/packs/media/en/which-describes-the-humus.mp3",
+    "/packs/media/en/which-describes-the-subsoil.mp3",
+    "/packs/media/en/which-describes-the-topsoil.mp3",
+    "/packs/media/en/which-kind-of-soil-is-it.mp3",
+    "/packs/media/en/which-layer-is-dark-and-rich-where-most-plant-roots-grow.mp3",
+    "/packs/media/en/which-layer-is-marked.mp3",
+    "/packs/media/en/which-layer-is-solid-rock-at-the-very-bottom.mp3",
+    "/packs/media/en/which-layer-is-under-the-topsoil-and-has-clay-and-small-stones.mp3",
+    "/packs/media/en/which-one-is-erosion.mp3",
+    "/packs/media/en/which-one-is-weathering.mp3",
+    "/packs/media/en/which-rock-is-light-and-full-of-holes-so-it-can-float-on-water.mp3",
+    "/packs/media/en/which-top-layer-is-made-of-rotting-leaves-and-dead-plants.mp3",
+    "/packs/media/en/why-are-the-rice-terraces-built-like-steps-on-the-mountain.mp3",
+    "/packs/media/en/why-do-people-plant-trees-on-bare-hillsides.mp3",
+    "/packs/media/en/why-is-clearing-and-burning-mountain-forests-kaingin-harmful-to-the-soil.mp3",
+    "/packs/media/en/why-is-sandy-soil-hard-for-growing-most-vegetables.mp3",
+    "/packs/media/en/why-should-plastic-not-be-buried-in-garden-soil.mp3",
+    "/packs/media/en/wind-blowing-sand-off-a-beach.mp3"
+  ]
+}

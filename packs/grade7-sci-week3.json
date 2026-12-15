@@ -1,0 +1,417 @@
+{
+  "id": "grade7-sci-week3",
+  "title": "Grade 7 science, week 3",
+  "grade": "7",
+  "week": 3,
+  "skills": [
+    "g7-sci-earth"
+  ],
+  "lessons": {
+    "g7-sci-earth": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          5
+        ],
+        [
+          "latlong",
+          3
+        ],
+        [
+          "sort",
+          3
+        ]
+      ],
+      "sort": [
+        {
+          "name": "rocks",
+          "ask": "Which of these is {acat}?",
+          "back": "{X} is which kind of rock?",
+          "tip": "Igneous: cooled magma or lava. Sedimentary: pressed layers. Metamorphic: changed by heat and pressure.",
+          "cats": {
+            "igneous rock": [
+              "basalt",
+              "granite",
+              "pumice",
+              "obsidian"
+            ],
+            "sedimentary rock": [
+              "sandstone",
+              "limestone",
+              "shale",
+              "conglomerate"
+            ],
+            "metamorphic rock": [
+              "marble",
+              "slate",
+              "gneiss",
+              "quartzite"
+            ]
+          },
+          "why": {
+            "igneous rock": "It forms when magma or lava cools and hardens.",
+            "sedimentary rock": "It forms when layers of sediment are pressed and cemented together.",
+            "metamorphic rock": "It forms when heat and pressure change another rock."
+          }
+        },
+        {
+          "name": "process",
+          "ask": "Which of these is an example of {cat}?",
+          "back": "{X}: which process is this?",
+          "tip": "Weathering breaks rock where it is. Erosion carries pieces away. Deposition drops them somewhere new.",
+          "cats": {
+            "weathering": [
+              "tree roots cracking a rock",
+              "rain slowly dissolving limestone",
+              "a rock splitting after many hot days and cool nights"
+            ],
+            "erosion": [
+              "a river carrying soil downstream",
+              "wind blowing sand off a beach",
+              "waves wearing away a cliff"
+            ],
+            "deposition": [
+              "a river dropping sand and mud at its mouth to make a delta",
+              "sand piling up into a sand bar",
+              "mud settling on a flooded rice field"
+            ]
+          },
+          "why": {
+            "weathering": "Rock breaks down where it is, without being carried away.",
+            "erosion": "Broken pieces are carried away by water, wind, waves or ice.",
+            "deposition": "Carried pieces are dropped and pile up in a new place."
+          }
+        },
+        {
+          "name": "resources",
+          "ask": "Which of these is {acat}?",
+          "back": "{X}: renewable or nonrenewable?",
+          "tip": "Renewable resources are replaced by nature in a human lifetime. Nonrenewable ones take millions of years to form.",
+          "cats": {
+            "renewable resource": [
+              "sunlight",
+              "wind",
+              "geothermal heat",
+              "trees that are replanted"
+            ],
+            "nonrenewable resource": [
+              "coal",
+              "petroleum",
+              "natural gas",
+              "copper ore"
+            ]
+          },
+          "why": {
+            "renewable resource": "Nature replaces it quickly enough for people to keep using it.",
+            "nonrenewable resource": "It took millions of years to form, so once used up it is gone."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "The Philippines is an archipelago. What does that mean?",
+          "a": "It is a group of many islands",
+          "o": [
+            "It is one large island",
+            "It is part of a continent",
+            "It is a chain of mountains under the sea"
+          ],
+          "why": "An archipelago is a group or chain of islands."
+        },
+        {
+          "q": "About how many islands make up the Philippines?",
+          "a": "more than 7,000",
+          "o": [
+            "about 700",
+            "about 70",
+            "more than 70,000"
+          ],
+          "why": "The Philippines has more than 7,000 islands (about 7,641 by a 2017 count)."
+        },
+        {
+          "q": "What are the three main island groups of the Philippines?",
+          "a": "Luzon, Visayas and Mindanao",
+          "o": [
+            "Luzon, Palawan and Mindanao",
+            "Luzon, Samar and Leyte",
+            "Mindoro, Visayas and Sulu"
+          ],
+          "why": "The three main groups are Luzon in the north, the Visayas in the middle and Mindanao in the south."
+        },
+        {
+          "q": "Which large body of water lies east of the Philippines?",
+          "a": "the Pacific Ocean",
+          "o": [
+            "the West Philippine Sea",
+            "the Indian Ocean",
+            "the Celebes Sea"
+          ],
+          "why": "The Philippine Sea, part of the Pacific Ocean, is to the east. The Celebes Sea is to the south."
+        },
+        {
+          "q": "Which body of water lies west of the Philippines?",
+          "a": "the West Philippine Sea",
+          "o": [
+            "the Philippine Sea",
+            "the Atlantic Ocean",
+            "the Arctic Ocean"
+          ],
+          "why": "The West Philippine Sea (part of the South China Sea) is to the west."
+        },
+        {
+          "q": "In which part of the world is the Philippines?",
+          "a": "Southeast Asia",
+          "o": [
+            "East Africa",
+            "South America",
+            "Northern Europe"
+          ],
+          "why": "The Philippines is in Southeast Asia, in the western Pacific."
+        },
+        {
+          "q": "The Philippines lies between the equator and the Tropic of Cancer. What kind of climate does it have?",
+          "a": "tropical",
+          "o": [
+            "polar",
+            "desert all year",
+            "four seasons with snow"
+          ],
+          "why": "Near the equator the sun is high all year, so the climate is warm (tropical)."
+        },
+        {
+          "q": "Why does the Philippines have many volcanoes and earthquakes?",
+          "a": "It lies on the Pacific Ring of Fire, where plates meet",
+          "o": [
+            "It is close to the equator",
+            "It has many rivers",
+            "It is surrounded by water"
+          ],
+          "why": "The Ring of Fire circles the Pacific where plates meet; most volcanoes and earthquakes happen there."
+        },
+        {
+          "q": "Lines of latitude measure distance…",
+          "a": "north or south of the equator",
+          "o": [
+            "east or west of the prime meridian",
+            "above sea level",
+            "from the center of the Earth"
+          ],
+          "why": "Latitude goes from 0° at the equator to 90° at the poles.",
+          "t": "grid"
+        },
+        {
+          "q": "Lines of longitude measure distance…",
+          "a": "east or west of the prime meridian",
+          "o": [
+            "north or south of the equator",
+            "below sea level",
+            "between two islands"
+          ],
+          "why": "Longitude goes from 0° at the prime meridian to 180° east or west.",
+          "t": "grid"
+        },
+        {
+          "q": "Which line has a latitude of 0°?",
+          "a": "the equator",
+          "o": [
+            "the prime meridian",
+            "the Tropic of Cancer",
+            "the International Date Line"
+          ],
+          "why": "The equator is 0° latitude. The prime meridian is 0° longitude.",
+          "t": "grid"
+        },
+        {
+          "q": "Why are typhoons common in the Philippines?",
+          "a": "It lies in the western Pacific, where many typhoons form over warm ocean water",
+          "o": [
+            "It is far from any ocean",
+            "Its mountains make typhoons",
+            "Typhoons only form over land"
+          ],
+          "why": "Typhoons form over warm ocean water. Many in the western Pacific move toward the Philippines."
+        },
+        {
+          "q": "Mayon Volcano, famous for its nearly perfect cone, is in which province?",
+          "a": "Albay",
+          "o": [
+            "Batangas",
+            "Zambales",
+            "Camiguin"
+          ],
+          "why": "Mayon is in Albay, in the Bicol Region."
+        },
+        {
+          "q": "Taal Volcano is in which province?",
+          "a": "Batangas",
+          "o": [
+            "Albay",
+            "Sorsogon",
+            "Pampanga"
+          ],
+          "why": "Taal Volcano sits in Taal Lake in Batangas."
+        },
+        {
+          "q": "Mount Pinatubo had one of the largest eruptions of the 20th century in which year?",
+          "a": "1991",
+          "o": [
+            "1814",
+            "1968",
+            "2020"
+          ],
+          "why": "Pinatubo erupted in June 1991."
+        },
+        {
+          "q": "The Chocolate Hills of Bohol are made mostly of…",
+          "a": "limestone",
+          "o": [
+            "granite",
+            "volcanic glass",
+            "coal"
+          ],
+          "why": "They are mostly limestone, a sedimentary rock from old sea life, shaped by rain and erosion."
+        },
+        {
+          "q": "What is the highest mountain in the Philippines?",
+          "a": "Mount Apo",
+          "o": [
+            "Mount Pulag",
+            "Mayon Volcano",
+            "Mount Banahaw"
+          ],
+          "why": "Mount Apo in Mindanao is the highest, at about 2,950 m."
+        },
+        {
+          "q": "Which Philippine resource is a fossil fuel?",
+          "a": "coal from Semirara Island",
+          "o": [
+            "geothermal steam in Albay",
+            "water behind a dam",
+            "sunlight on solar panels"
+          ],
+          "why": "Coal formed from ancient plants over millions of years. It is nonrenewable."
+        },
+        {
+          "q": "Soil forms mainly from…",
+          "a": "weathered rock mixed with decayed plants and animals",
+          "o": [
+            "melted lava only",
+            "sea water",
+            "ice"
+          ],
+          "why": "Weathering breaks rock into bits; decayed living things (humus) mix in to make soil."
+        },
+        {
+          "q": "Which rock forms when frothy lava cools quickly and traps gas bubbles?",
+          "a": "pumice",
+          "o": [
+            "marble",
+            "limestone",
+            "slate"
+          ],
+          "why": "Pumice is a light igneous rock full of holes from gas bubbles; it can even float."
+        }
+      ],
+      "learn": [
+        {
+          "h": "Where the Philippines is",
+          "p": [
+            "An archipelago of more than 7,000 islands in Southeast Asia, in three groups: Luzon, Visayas and Mindanao.",
+            "The Pacific Ocean (Philippine Sea) is to the east, the West Philippine Sea to the west and the Celebes Sea to the south.",
+            "It sits on the Pacific Ring of Fire, so it has many volcanoes and earthquakes, and it lies in the path of many typhoons."
+          ],
+          "tags": [
+            "bank"
+          ]
+        },
+        {
+          "h": "Latitude and longitude",
+          "p": [
+            "Latitude lines run east to west and tell how far north or south of the equator (0°).",
+            "Longitude lines run north to south and tell how far east or west of the prime meridian (0°).",
+            "Say latitude first. Manila is at about 14.6°N, 121°E. On the grid, A is at 14°N, 120°E."
+          ],
+          "fig": {
+            "f": "grid",
+            "lat0": 10,
+            "lon0": 116,
+            "step": 2,
+            "size": 4,
+            "pts": [
+              {
+                "k": "A",
+                "lat": 14,
+                "lon": 120
+              },
+              {
+                "k": "B",
+                "lat": 12,
+                "lon": 124
+              }
+            ]
+          },
+          "tags": [
+            "latlong",
+            "grid"
+          ]
+        },
+        {
+          "h": "Rocks change",
+          "p": [
+            "Igneous rock forms from cooled magma or lava: basalt, pumice.",
+            "Sedimentary rock forms from pressed layers of sediment: sandstone, limestone.",
+            "Metamorphic rock forms when heat and pressure change rock: marble, like the marble of Romblon."
+          ],
+          "tags": [
+            "sort"
+          ]
+        },
+        {
+          "h": "Shaping the land",
+          "p": [],
+          "terms": [
+            [
+              "Weathering",
+              "Rock breaks down in place: roots, rain, heat and cold."
+            ],
+            [
+              "Erosion",
+              "Water, wind and waves carry the pieces away."
+            ],
+            [
+              "Deposition",
+              "The pieces are dropped in a new place: deltas, sand bars."
+            ]
+          ],
+          "tags": [
+            "sort"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Rain on a hill: erosion in a tray",
+        "need": [
+          "a baking tray or a box lid",
+          "soil or sand",
+          "a handful of grass, leaves or dry rice straw",
+          "a plastic cup with small holes poked in the bottom",
+          "a cup of water",
+          "a book to tilt the tray"
+        ],
+        "steps": [
+          "Pile damp soil at one end of the tray to make a hill. Tilt the tray on a book.",
+          "Cover half the hill with grass or leaves. Leave the other half bare.",
+          "Hold the holey cup over the hill and pour water into it to make “rain”.",
+          "Watch where the soil goes and where it piles up at the bottom."
+        ],
+        "safe": "Do it outside or over newspaper. Wash your hands after handling soil.",
+        "see": "More soil washes off the bare side (erosion) and settles at the bottom (deposition). Plants hold soil in place."
+      }
+    }
+  },
+  "assets": []
+}

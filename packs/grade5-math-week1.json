@@ -1,0 +1,242 @@
+{
+  "id": "grade5-math-week1",
+  "title": "Grade 5 math, week 1",
+  "grade": "5",
+  "week": 1,
+  "skills": [
+    "g5-fracmul",
+    "g5-decops"
+  ],
+  "lessons": {
+    "g5-fracmul": {
+      "kinds": [
+        "ofwhole",
+        "mul",
+        "mulwhole",
+        "divwhole",
+        "divfrac",
+        "divff",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "ofwhole": "Hanapin ang bahagi ng bilang.",
+        "of": "Hanapin ang bahagi ng bilang.",
+        "mul": "I-multiply ang mga fraction.",
+        "mulwhole": "I-multiply ang buong bilang at ang fraction.",
+        "divwhole": "Ilang bahagi ang kasya?",
+        "divfrac": "Hatiin nang pantay.",
+        "divff": "Panatilihin, palitan, baligtarin."
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "of",
+          "en": "{name} gets a weekly allowance of {w} and saves {f} of it. How much does {name} save?",
+          "money": true,
+          "wholes": [
+            100,
+            500
+          ]
+        },
+        {
+          "op": "of",
+          "en": "There are {w} pupils in Grade 5. {f} of them walk to school. How many pupils walk to school?",
+          "wholes": [
+            24,
+            48
+          ],
+          "unit": "pupils"
+        },
+        {
+          "op": "of",
+          "en": "A sack holds {w} kg of rice. {f} of it was sold at the palengke. How many kilograms were sold?",
+          "wholes": [
+            20,
+            60
+          ],
+          "unit": "kg"
+        },
+        {
+          "op": "of",
+          "en": "A school bag costs {w}. During the sale it costs only {f} of the price. What is the sale price?",
+          "money": true,
+          "wholes": [
+            200,
+            800
+          ]
+        },
+        {
+          "op": "mul",
+          "en": "{name} had {f} of a cassava cake and gave {g} of that piece to Lola. What part of the whole cake did Lola get?",
+          "unit": "of the cake"
+        },
+        {
+          "op": "mul",
+          "en": "{f} of the floor of the barangay hall is tiled. {g} of the tiled part has red tiles. What part of the whole floor has red tiles?",
+          "unit": "of the floor"
+        },
+        {
+          "op": "mulwhole",
+          "en": "Each pupil needs {f} m of ribbon for a project. How many meters of ribbon do {n} pupils need?",
+          "unit": "m"
+        },
+        {
+          "op": "mulwhole",
+          "en": "{name} drinks {f} L of water every hour on a hot day. How many liters is that in {n} hours?",
+          "unit": "L"
+        },
+        {
+          "op": "divwhole",
+          "en": "{name} has {w} kg of sugar and puts it into bags of {f} kg each. How many bags can be filled?",
+          "unit": "bags"
+        },
+        {
+          "op": "divwhole",
+          "en": "A ribbon {w} m long is cut into pieces that are each {f} m long. How many pieces are there?",
+          "unit": "pieces"
+        },
+        {
+          "op": "divfrac",
+          "en": "{f} of a leche flan is shared equally by {n} friends. What part of the whole leche flan does each friend get?",
+          "unit": "of the leche flan"
+        },
+        {
+          "op": "divfrac",
+          "en": "{f} kg of peanuts is packed equally into {n} bags. How many kilograms are in each bag?",
+          "unit": "kg"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g5-decops": {
+      "kinds": [
+        "add",
+        "sub",
+        "mul",
+        "mul10",
+        "div",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "add": "Ihanay ang mga decimal point.",
+        "sub": "Ihanay ang mga decimal point.",
+        "mul": "Bilangin ang decimal places.",
+        "mul10": "Ilipat ang decimal point.",
+        "div": "Ilagay ang decimal point sa tapat.",
+        "total": "Magkano lahat?",
+        "change": "Magkano ang sukli?",
+        "times": "Magkano lahat?",
+        "perkg": "Magkano lahat?",
+        "share": "Magkano ang bawat isa?",
+        "diff": "Gaano kalaki ang pagkakaiba?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "total",
+          "en": "At the palengke, {name} buys fish for {a} and vegetables for {b}. How much does {name} spend?",
+          "money": true
+        },
+        {
+          "op": "change",
+          "en": "{name} buys rice for {a} and eggs for {b}, and pays with {bill}. How much change does {name} get?",
+          "money": true
+        },
+        {
+          "op": "times",
+          "en": "One pack of pancit canton costs {p}. How much do {n} packs cost?",
+          "money": true
+        },
+        {
+          "op": "perkg",
+          "en": "Tomatoes cost {p} per kilogram. How much do {kg} kg of tomatoes cost?",
+          "money": true
+        },
+        {
+          "op": "share",
+          "en": "{n} friends share the cost of a pizza that costs {t}. How much does each friend pay?",
+          "money": true
+        },
+        {
+          "op": "diff",
+          "en": "A bamboo pole is {a} m long. {name} cuts off {b} m. How long is the pole now?",
+          "unit": "m"
+        },
+        {
+          "op": "perkg",
+          "en": "Galunggong costs {p} per kilogram. {name} buys {kg} kg. How much does {name} pay?",
+          "money": true
+        },
+        {
+          "op": "times",
+          "en": "A notebook costs {p}. How much do {n} notebooks cost?",
+          "money": true
+        },
+        {
+          "op": "change",
+          "en": "{name} buys a shirt for {a} and a pair of socks for {b}, and pays with {bill}. How much change does {name} get?",
+          "money": true
+        },
+        {
+          "op": "diff",
+          "en": "The school is {a} km from the plaza. The market is {b} km from the plaza. How much farther from the plaza is the school?",
+          "unit": "km"
+        },
+        {
+          "op": "share",
+          "en": "{t} is shared equally among {n} cousins. How much does each cousin get?",
+          "money": true
+        },
+        {
+          "op": "total",
+          "en": "{name} pays {a} for a load of water and {b} for a load of LPG. How much does {name} pay in all?",
+          "money": true
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

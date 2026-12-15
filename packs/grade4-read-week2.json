@@ -1,0 +1,837 @@
+{
+  "id": "grade4-read-week2",
+  "title": "Grade 4 reading, week 2",
+  "grade": "4",
+  "week": 2,
+  "skills": [
+    "g4-agreement",
+    "g4-fil-bahagi"
+  ],
+  "lessons": {
+    "g4-agreement": {
+      "kind": "agree",
+      "lang": "en",
+      "verbs": [
+        {
+          "base": "walk",
+          "s": "walks",
+          "ed": "walked",
+          "ing": "walking",
+          "rest": [
+            "to school",
+            "to the market",
+            "home after class"
+          ]
+        },
+        {
+          "base": "cook",
+          "s": "cooks",
+          "ed": "cooked",
+          "ing": "cooking",
+          "rest": [
+            "rice for dinner",
+            "adobo for the family",
+            "breakfast"
+          ]
+        },
+        {
+          "base": "play",
+          "s": "plays",
+          "ed": "played",
+          "ing": "playing",
+          "rest": [
+            "basketball in the plaza",
+            "the guitar",
+            "games with friends"
+          ]
+        },
+        {
+          "base": "help",
+          "s": "helps",
+          "ed": "helped",
+          "ing": "helping",
+          "rest": [
+            "Lola in the kitchen",
+            "the teacher after class",
+            "the neighbors"
+          ]
+        },
+        {
+          "base": "clean",
+          "s": "cleans",
+          "ed": "cleaned",
+          "ing": "cleaning",
+          "rest": [
+            "the classroom",
+            "the yard",
+            "the windows"
+          ]
+        },
+        {
+          "base": "plant",
+          "s": "plants",
+          "ed": "planted",
+          "ing": "planting",
+          "rest": [
+            "vegetables in the garden",
+            "trees near the river",
+            "rice in the field"
+          ]
+        },
+        {
+          "base": "watch",
+          "s": "watches",
+          "ed": "watched",
+          "ing": "watching",
+          "rest": [
+            "the news",
+            "the parade",
+            "a movie at home"
+          ]
+        },
+        {
+          "base": "wash",
+          "s": "washes",
+          "ed": "washed",
+          "ing": "washing",
+          "rest": [
+            "the dishes",
+            "the clothes",
+            "the jeepney"
+          ]
+        },
+        {
+          "base": "carry",
+          "s": "carries",
+          "ed": "carried",
+          "ing": "carrying",
+          "rest": [
+            "the heavy bags",
+            "water from the well",
+            "a basket of mangoes"
+          ]
+        },
+        {
+          "base": "study",
+          "s": "studies",
+          "ed": "studied",
+          "ing": "studying",
+          "rest": [
+            "for the test",
+            "in the library",
+            "with a classmate"
+          ]
+        },
+        {
+          "base": "fix",
+          "s": "fixes",
+          "ed": "fixed",
+          "ing": "fixing",
+          "rest": [
+            "the broken chair",
+            "the bicycle",
+            "the roof"
+          ]
+        },
+        {
+          "base": "go",
+          "s": "goes",
+          "ed": "went",
+          "ing": "going",
+          "rest": [
+            "to church",
+            "to the palengke",
+            "to the library"
+          ]
+        },
+        {
+          "base": "eat",
+          "s": "eats",
+          "ed": "ate",
+          "ing": "eating",
+          "rest": [
+            "lunch at noon",
+            "fresh mangoes",
+            "pandesal for breakfast"
+          ]
+        },
+        {
+          "base": "buy",
+          "s": "buys",
+          "ed": "bought",
+          "ing": "buying",
+          "rest": [
+            "bread at the bakery",
+            "fish at the market",
+            "a new notebook"
+          ]
+        },
+        {
+          "base": "write",
+          "s": "writes",
+          "ed": "wrote",
+          "ing": "writing",
+          "rest": [
+            "a letter to Lola",
+            "a story",
+            "in a diary"
+          ]
+        },
+        {
+          "base": "sing",
+          "s": "sings",
+          "ed": "sang",
+          "ing": "singing",
+          "rest": [
+            "in the choir",
+            "the national anthem",
+            "a song for Mama"
+          ]
+        },
+        {
+          "base": "swim",
+          "s": "swims",
+          "ed": "swam",
+          "ing": "swimming",
+          "rest": [
+            "in the river",
+            "at the beach",
+            "in the pool"
+          ]
+        },
+        {
+          "base": "bring",
+          "s": "brings",
+          "ed": "brought",
+          "ing": "bringing",
+          "rest": [
+            "snacks to school",
+            "an umbrella",
+            "flowers for the teacher"
+          ]
+        },
+        {
+          "base": "catch",
+          "s": "catches",
+          "ed": "caught",
+          "ing": "catching",
+          "rest": [
+            "fish in the sea",
+            "the ball",
+            "the early jeepney"
+          ]
+        },
+        {
+          "base": "sweep",
+          "s": "sweeps",
+          "ed": "swept",
+          "ing": "sweeping",
+          "rest": [
+            "the floor",
+            "the dry leaves",
+            "the front steps"
+          ]
+        },
+        {
+          "base": "ride",
+          "s": "rides",
+          "ed": "rode",
+          "ing": "riding",
+          "rest": [
+            "a bicycle to school",
+            "the tricycle",
+            "a jeepney to town"
+          ]
+        },
+        {
+          "base": "feed",
+          "s": "feeds",
+          "ed": "fed",
+          "ing": "feeding",
+          "rest": [
+            "the chickens",
+            "the dog",
+            "the baby"
+          ]
+        },
+        {
+          "base": "make",
+          "s": "makes",
+          "ed": "made",
+          "ing": "making",
+          "rest": [
+            "a parol",
+            "a kite",
+            "sandwiches"
+          ]
+        },
+        {
+          "base": "take",
+          "s": "takes",
+          "ed": "took",
+          "ing": "taking",
+          "rest": [
+            "a bath",
+            "the bus to Manila",
+            "photos at the fiesta"
+          ]
+        },
+        {
+          "base": "drink",
+          "s": "drinks",
+          "ed": "drank",
+          "ing": "drinking",
+          "rest": [
+            "a glass of milk",
+            "fresh buko juice",
+            "warm salabat"
+          ]
+        },
+        {
+          "base": "teach",
+          "s": "teaches",
+          "ed": "taught",
+          "ing": "teaching",
+          "rest": [
+            "the younger children",
+            "a song to the class",
+            "math"
+          ]
+        }
+      ],
+      "one": [
+        "Ana",
+        "Biboy",
+        "Lola Nena",
+        "My little brother",
+        "Our teacher",
+        "The girl in the red dress",
+        "The boy with the blue bag",
+        "My aunt from Cebu",
+        "The leader of the scouts",
+        "Mang Tonyo",
+        "My best friend",
+        "The captain of the team"
+      ],
+      "many": [
+        "Ana and Biboy",
+        "My cousins",
+        "The pupils in my class",
+        "The farmers",
+        "Carlo and his sister",
+        "The friends of my brother",
+        "Our neighbors",
+        "The girls in the choir",
+        "My parents",
+        "Mika and Lola"
+      ],
+      "times": {
+        "past": [
+          "Yesterday,",
+          "Last Sunday,",
+          "Last night,",
+          "Two days ago,",
+          "Last week,"
+        ],
+        "now": [
+          "Every day,",
+          "Every morning,",
+          "On Saturdays,",
+          "Every afternoon,",
+          "Often,"
+        ],
+        "future": [
+          "Tomorrow,",
+          "Next week,",
+          "Next Sunday,",
+          "Later,"
+        ],
+        "ing": [
+          "Right now,",
+          "At this moment,",
+          "This very minute,"
+        ],
+        "wasing": [
+          "At eight last night,",
+          "When the rain started,",
+          "All morning yesterday,"
+        ]
+      },
+      "has": [
+        "a new bag",
+        "two pet cats",
+        "a garden of herbs",
+        "a bicycle",
+        "many books at home",
+        "a big family"
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g4-fil-bahagi": {
+      "kind": "bahagi",
+      "lang": "fil",
+      "sentences": [
+        {
+          "s": "Kumain si Ana ng matamis na mangga.",
+          "pd": [
+            "Kumain"
+          ],
+          "png": [
+            "Ana",
+            "mangga"
+          ],
+          "pu": [
+            "matamis"
+          ]
+        },
+        {
+          "s": "Siya ay naglinis ng maruming silid.",
+          "ph": [
+            "Siya"
+          ],
+          "pd": [
+            "naglinis"
+          ],
+          "pu": [
+            "maruming"
+          ],
+          "png": [
+            "silid"
+          ]
+        },
+        {
+          "s": "Naglaro ang masasayang bata sa plaza.",
+          "pd": [
+            "Naglaro"
+          ],
+          "pu": [
+            "masasayang"
+          ],
+          "png": [
+            "bata",
+            "plaza"
+          ]
+        },
+        {
+          "s": "Bumili kami ng sariwang isda sa palengke.",
+          "pd": [
+            "Bumili"
+          ],
+          "ph": [
+            "kami"
+          ],
+          "pu": [
+            "sariwang"
+          ],
+          "png": [
+            "isda",
+            "palengke"
+          ]
+        },
+        {
+          "s": "Malaki ang bahay nila sa probinsiya.",
+          "pu": [
+            "Malaki"
+          ],
+          "png": [
+            "bahay",
+            "probinsiya"
+          ],
+          "ph": [
+            "nila"
+          ]
+        },
+        {
+          "s": "Tumahol ang itim na aso sa kanila.",
+          "pd": [
+            "Tumahol"
+          ],
+          "pu": [
+            "itim"
+          ],
+          "png": [
+            "aso"
+          ],
+          "ph": [
+            "kanila"
+          ]
+        },
+        {
+          "s": "Sumulat ako ng mahabang liham para kay Lola.",
+          "pd": [
+            "Sumulat"
+          ],
+          "ph": [
+            "ako"
+          ],
+          "pu": [
+            "mahabang"
+          ],
+          "png": [
+            "liham",
+            "Lola"
+          ]
+        },
+        {
+          "s": "Matalino ang guro namin sa Filipino.",
+          "pu": [
+            "Matalino"
+          ],
+          "png": [
+            "guro",
+            "Filipino"
+          ],
+          "ph": [
+            "namin"
+          ]
+        },
+        {
+          "s": "Nagluto si Nanay ng masarap na adobo.",
+          "pd": [
+            "Nagluto"
+          ],
+          "png": [
+            "Nanay",
+            "adobo"
+          ],
+          "pu": [
+            "masarap"
+          ]
+        },
+        {
+          "s": "Ikaw ba ang naghugas ng mga pinggan?",
+          "ph": [
+            "Ikaw"
+          ],
+          "pd": [
+            "naghugas"
+          ],
+          "png": [
+            "pinggan"
+          ]
+        },
+        {
+          "s": "Pumitas si Mika ng mabangong sampaguita.",
+          "pd": [
+            "Pumitas"
+          ],
+          "png": [
+            "Mika",
+            "sampaguita"
+          ],
+          "pu": [
+            "mabangong"
+          ]
+        },
+        {
+          "s": "Sila ay nagtanim ng maliliit na puno sa bakuran.",
+          "ph": [
+            "Sila"
+          ],
+          "pd": [
+            "nagtanim"
+          ],
+          "pu": [
+            "maliliit"
+          ],
+          "png": [
+            "puno",
+            "bakuran"
+          ]
+        },
+        {
+          "s": "Uminom ang pagod na kalabaw sa ilog.",
+          "pd": [
+            "Uminom"
+          ],
+          "pu": [
+            "pagod"
+          ],
+          "png": [
+            "kalabaw",
+            "ilog"
+          ]
+        },
+        {
+          "s": "Tayo ay maglilinis ng malawak na dalampasigan bukas.",
+          "ph": [
+            "Tayo"
+          ],
+          "pd": [
+            "maglilinis"
+          ],
+          "pu": [
+            "malawak"
+          ],
+          "png": [
+            "dalampasigan"
+          ]
+        },
+        {
+          "s": "Binasa niya ang bagong aklat sa aklatan.",
+          "pd": [
+            "Binasa"
+          ],
+          "ph": [
+            "niya"
+          ],
+          "pu": [
+            "bagong"
+          ],
+          "png": [
+            "aklat",
+            "aklatan"
+          ]
+        },
+        {
+          "s": "Mahaba ang buhok ng kapatid ko.",
+          "pu": [
+            "Mahaba"
+          ],
+          "png": [
+            "buhok",
+            "kapatid"
+          ],
+          "ph": [
+            "ko"
+          ]
+        },
+        {
+          "s": "Lumangoy kami sa malinaw na dagat.",
+          "pd": [
+            "Lumangoy"
+          ],
+          "ph": [
+            "kami"
+          ],
+          "pu": [
+            "malinaw"
+          ],
+          "png": [
+            "dagat"
+          ]
+        },
+        {
+          "s": "Nagbigay ang mabait na doktor ng gamot kay Biboy.",
+          "pd": [
+            "Nagbigay"
+          ],
+          "pu": [
+            "mabait"
+          ],
+          "png": [
+            "doktor",
+            "gamot",
+            "Biboy"
+          ]
+        },
+        {
+          "s": "Ito ang pulang bag ni Carlo.",
+          "ph": [
+            "Ito"
+          ],
+          "pu": [
+            "pulang"
+          ],
+          "png": [
+            "bag",
+            "Carlo"
+          ]
+        },
+        {
+          "s": "Sumayaw sila sa makulay na parada.",
+          "pd": [
+            "Sumayaw"
+          ],
+          "ph": [
+            "sila"
+          ],
+          "pu": [
+            "makulay"
+          ],
+          "png": [
+            "parada"
+          ]
+        },
+        {
+          "s": "Tinulungan ko ang matandang babae sa kalsada.",
+          "pd": [
+            "Tinulungan"
+          ],
+          "ph": [
+            "ko"
+          ],
+          "pu": [
+            "matandang"
+          ],
+          "png": [
+            "babae",
+            "kalsada"
+          ]
+        },
+        {
+          "s": "Naghanda si Lola ng masarap na pansit.",
+          "pd": [
+            "Naghanda"
+          ],
+          "png": [
+            "Lola",
+            "pansit"
+          ],
+          "pu": [
+            "masarap"
+          ]
+        },
+        {
+          "s": "Sumakay kami sa mahabang dyip.",
+          "pd": [
+            "Sumakay"
+          ],
+          "ph": [
+            "kami"
+          ],
+          "pu": [
+            "mahabang"
+          ],
+          "png": [
+            "dyip"
+          ]
+        },
+        {
+          "s": "Nagdala siya ng malamig na tubig para sa guro.",
+          "pd": [
+            "Nagdala"
+          ],
+          "ph": [
+            "siya"
+          ],
+          "pu": [
+            "malamig"
+          ],
+          "png": [
+            "tubig",
+            "guro"
+          ]
+        },
+        {
+          "s": "Itinayo ni Lolo ang matibay na bahay-kubo.",
+          "pd": [
+            "Itinayo"
+          ],
+          "png": [
+            "Lolo",
+            "bahay-kubo"
+          ],
+          "pu": [
+            "matibay"
+          ]
+        },
+        {
+          "s": "Pinakain nila ang gutom na pusa.",
+          "pd": [
+            "Pinakain"
+          ],
+          "ph": [
+            "nila"
+          ],
+          "pu": [
+            "gutom"
+          ],
+          "png": [
+            "pusa"
+          ]
+        },
+        {
+          "s": "Umakyat si Jose sa mataas na puno ng niyog.",
+          "pd": [
+            "Umakyat"
+          ],
+          "png": [
+            "Jose",
+            "puno",
+            "niyog"
+          ],
+          "pu": [
+            "mataas"
+          ]
+        },
+        {
+          "s": "Masisipag ang mga mag-aaral sa aming klase.",
+          "pu": [
+            "Masisipag"
+          ],
+          "png": [
+            "mag-aaral",
+            "klase"
+          ],
+          "ph": [
+            "aming"
+          ]
+        },
+        {
+          "s": "Kayo ba ang gumuhit ng magandang larawan?",
+          "ph": [
+            "Kayo"
+          ],
+          "pd": [
+            "gumuhit"
+          ],
+          "pu": [
+            "magandang"
+          ],
+          "png": [
+            "larawan"
+          ]
+        },
+        {
+          "s": "Natulog ang sanggol sa malambot na kama.",
+          "pd": [
+            "Natulog"
+          ],
+          "png": [
+            "sanggol",
+            "kama"
+          ],
+          "pu": [
+            "malambot"
+          ]
+        },
+        {
+          "s": "Ako ang nagdilig ng mga halaman sa hardin.",
+          "ph": [
+            "Ako"
+          ],
+          "pd": [
+            "nagdilig"
+          ],
+          "png": [
+            "halaman",
+            "hardin"
+          ]
+        },
+        {
+          "s": "Nagwalis si Kuya ng tuyong dahon sa bakuran.",
+          "pd": [
+            "Nagwalis"
+          ],
+          "png": [
+            "Kuya",
+            "dahon",
+            "bakuran"
+          ],
+          "pu": [
+            "tuyong"
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

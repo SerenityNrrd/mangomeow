@@ -1,0 +1,51 @@
+/* Grade 7 to 10 reading (English and Filipino): a calm, plain look for older learners. Classes start with r710-. */
+.r710-stage{align-items:stretch;text-align:left}
+.r710-stage>.btn{align-self:center}
+/* Choices: full lines, one per row, left-aligned */
+.ans:has(.r710-opt){grid-template-columns:minmax(0,1fr)}
+.ans button:has(.r710-opt){font:500 16px/1.4 var(--display);text-align:left;padding:11px 14px;min-height:52px}
+.r710-opt{display:block}
+/* The passage card */
+.r710-text{width:100%;background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:14px 16px;text-align:left}
+.r710-text.long{max-height:52vh;overflow-y:auto;overscroll-behavior:contain}
+.r710-text:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.r710-text h4{font:700 18px/1.3 var(--display);margin:0 0 4px}
+.r710-src{font-size:13px;font-style:italic;color:var(--soft);margin:0 0 8px}
+.r710-quote{margin:0 0 10px;padding:6px 12px;border-left:3px solid var(--amber);font-style:italic}
+.r710-quote p{margin:0;font-size:15px}
+.r710-quote cite{font-size:12px;color:var(--soft);font-style:normal}
+.r710-para{font:400 16.5px/1.65 var(--display);margin:0 0 10px;max-width:none;border-radius:6px}
+.r710-para:last-child{margin-bottom:0}
+.r710-para.on{background:var(--sun-soft);box-shadow:0 0 0 4px var(--sun-soft)}
+.r710-pn{display:inline-block;min-width:1.5em;margin-right:6px;font:700 12px/1.5 var(--display);color:var(--amber);vertical-align:1px}
+/* Question head */
+.r710-qhead{width:100%;display:grid;gap:6px;text-align:left}
+.r710-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.r710-tags span{font:600 12px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:4px 9px}
+.r710-tags .r710-u{color:var(--amber);border-color:var(--amber)}
+.r710-q{font-size:18px;line-height:1.35;margin:0}
+.r710-snip{font:500 18px/1.55 var(--display);background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;margin:0}
+.r710-blank{display:inline-block;width:4.2em;border-bottom:2.5px solid var(--amber);margin:0 .2em;vertical-align:baseline}
+.r710-say{text-align:left;font-weight:500;line-height:1.45}
+/* Learn */
+.r710-guide{background:var(--card);border-radius:14px;padding:12px 16px}
+.r710-guide h3{margin:0 0 6px}
+.r710-guide ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;line-height:1.5}
+.r710-card{background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.r710-card h3{margin:0}
+.r710-card p{font-size:16px;line-height:1.55}
+.r710-ex{border-left:3px solid var(--leaf);padding-left:10px;font-style:italic}
+.r710-tip{font-size:15px;line-height:1.5;background:var(--card);border-radius:12px;padding:10px 12px;margin:0}
+.r710-chars{background:var(--card);border-radius:14px;padding:10px 14px}
+.r710-chars summary{font:700 16px var(--display);cursor:pointer;min-height:32px}
+.r710-chars dl{margin:8px 0 0;display:grid;gap:6px}
+.r710-chars dt{font-weight:700;display:inline}
+.r710-chars dt::after{content:': '}
+.r710-chars dd{display:inline;margin:0}
+.r710-watch{display:flex;align-items:center;justify-content:center;gap:12px;font:700 22px var(--display)}
+/* Worksheets */
+.r710-print{display:grid;gap:4px}
+.r710-pstory{display:grid;gap:4px;font-size:12.5px;line-height:1.5;border-left:3px solid #999;padding-left:8px;margin-bottom:4px}
+.r710-pquote{font-style:italic}
+.r710-psnip{font-style:italic}
+.r710-popts{display:grid;gap:2px}

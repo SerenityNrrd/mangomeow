@@ -1,0 +1,116 @@
+/* Grade 2 and 3 math lessons. Warm colors only (no blue or purple surfaces); drawings use the brown outline #6b3f12. */
+.m23-q{display:grid;gap:8px;justify-items:center;width:100%}
+.m23-ask{font:600 19px/1.35 var(--display);max-width:34ch;text-wrap:pretty}
+.m23-fil{font-size:15px;color:var(--soft);margin-top:-4px!important}
+.m23-hear{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.m23-hear .pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;font-size:14px}
+.m23-eq{margin-top:4px}
+/* Base-ten blocks */
+.m23-blocks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-end;max-width:100%}
+.m23-bg{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;justify-content:center;max-width:260px}
+.m23-bg.p0{max-width:64px}
+.m23-b3{width:46px;height:46px}
+.m23-b2{width:40px;height:40px}
+.m23-b1{width:7px;height:40px}
+.m23-b0{width:9px;height:9px}
+.m23-gone{position:relative;opacity:.35}
+.m23-gone::after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 44%,var(--clay) 44% 56%,transparent 56%)}
+.m23-mat{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:var(--card);border:1.5px solid var(--line2);border-radius:16px;padding:12px;width:100%}
+.m23-op{font:700 32px var(--display);color:var(--amber)}
+.m23-adds{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.m23-add{display:grid;grid-template-columns:auto auto;gap:4px;justify-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 8px}
+.m23-add small{grid-column:1/-1;font:600 13px var(--display)}
+.m23-add .pill{min-width:48px;min-height:44px;font-size:20px}
+/* Place-value chart and a number with one digit marked */
+.m23-chart{border-collapse:collapse;background:var(--card);font-family:var(--display)}
+.m23-chart th,.m23-chart td{border:1.5px solid var(--line2);padding:4px 10px;text-align:center}
+.m23-chart th{font:600 12px var(--display);color:var(--soft)}
+.m23-chart td{font:700 26px var(--display)}
+.m23-chart .on{background:var(--sun-soft)}
+.m23-charts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.m23-mark{color:var(--clay);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+/* Arrays, plates, piles */
+.m23-array{display:grid;gap:4px;justify-items:center}
+.m23-row{display:flex;gap:4px}
+.m23-row i{border-radius:50%;background:var(--card);border:2px solid #6b3f12}
+.m23-row i.on{background:#ffc233}
+.m23-array>span>.m23-row i{background:#f08a6c}
+.m23-rowbtn{background:none;border:0;padding:3px 6px;border-radius:10px;cursor:pointer;min-height:32px}
+.m23-rowbtn:hover{background:var(--sun-soft)}
+.m23-plates{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.m23-plate{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-content:center;min-width:72px;min-height:72px;max-width:104px;padding:8px;border-radius:50%;background:var(--card);border:3px solid #c98a2a;box-shadow:inset 0 0 0 5px var(--sun-soft);color:inherit;font:inherit}
+.m23-plate.bag{border-radius:10px 10px 22px 22px;border-color:#a8731f;box-shadow:none;background:color-mix(in srgb,#a8731f 14%,var(--card))}
+button.m23-plate{cursor:pointer}
+button.m23-plate:hover{border-color:var(--leaf)}
+.m23-pile{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:320px}
+.m23-pile .x{opacity:.3}
+.m23-rem{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.m23-left{display:grid;justify-items:center;border:2px dashed var(--amber);border-radius:14px;padding:6px}
+/* Fractions */
+.m23-frac{display:inline-grid;justify-items:center;line-height:1.05;vertical-align:middle;font-family:var(--display);font-weight:700}
+.m23-frac b:first-child{border-bottom:3px solid currentColor;padding:0 4px}
+.m23-frac.big{font-size:40px}
+.m23-fraceq{display:flex;gap:14px;align-items:center;justify-content:center}
+.m23-fraceq small{font:600 18px var(--display);color:var(--soft)}
+.m23-strips{display:grid;gap:8px;justify-items:center;max-width:100%}
+.m23-strip{display:flex;height:40px;max-width:calc(100vw - 120px);border:2.5px solid #6b3f12;border-radius:6px;overflow:hidden;background:#fff6e0}
+.m23-strip>i,.m23-strip>button{flex:1;border:0;border-right:2px solid #6b3f12;background:#fff6e0;padding:0}
+.m23-strip>:last-of-type{border-right:0}
+.m23-strip>button{cursor:pointer;min-width:24px}
+.m23-strip>.on{background:#ffc233}
+.m23-stripw{display:flex;align-items:center;gap:8px;max-width:100%}
+.m23-stripw small{width:44px;flex:none;text-align:left;font:700 15px var(--display);color:var(--ink)}
+.m23-shape{display:block}
+/* A, B, C picture choices; clocks; graphs */
+.m23-abc{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.m23-abc figure{margin:0;display:grid;justify-items:center;gap:4px;background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:8px 10px}
+.m23-abc figcaption{font:700 18px var(--display)}
+.m23-clock{display:block}
+.m23-four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:360px}
+.m23-tile{display:grid;justify-items:center;gap:2px;background:var(--card);border:1.5px solid var(--line2);border-bottom-width:4px;border-radius:14px;padding:8px;cursor:pointer;color:var(--ink);font:inherit}
+.m23-tile b{font:700 20px var(--display)}
+.m23-tile small{font-size:13px;color:var(--soft)}
+.m23-perim{width:100%;max-width:340px;height:auto;color:var(--ink)}
+.m23-graph{width:100%;max-width:380px;height:auto;color:var(--ink)}
+.m23-graph [role=button]:focus-visible rect{stroke:var(--leaf);stroke-width:4}
+.m23-tally{border-collapse:collapse;font-family:var(--display)}
+.m23-tally th,.m23-tally td{padding:4px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.m23-tally td:nth-child(2){font:700 20px var(--display);letter-spacing:1px;min-width:90px}
+.m23-tally s{margin-right:6px}
+/* Column method */
+.m23-col{display:grid;gap:2px 0;justify-items:center;font:700 32px/1.2 var(--display);background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:8px 16px}
+.m23-col .h{font:600 13px var(--display);color:var(--soft)}
+.m23-col small{font:700 16px var(--display);color:var(--clay);min-height:20px}
+.m23-col .op{color:var(--amber)}
+.m23-col .rule{grid-column:1/-1;justify-self:stretch;border-top:3px solid var(--ink)}
+.m23-col .ans{color:var(--leaf)}
+.m23-col .p1{background:color-mix(in srgb,#6dc08b 16%,transparent)}
+.m23-col .p2{background:color-mix(in srgb,#ffc233 18%,transparent)}
+.m23-col>*{width:100%;text-align:center}
+/* Bar models */
+.m23-bm{width:100%;display:grid;gap:8px}
+.m23-whole{border:1.5px dashed var(--soft);border-bottom:0;border-radius:8px 8px 0 0;font:700 16px var(--display);padding:2px;color:var(--ink)}
+.m23-bmrow{display:grid;grid-template-columns:minmax(0,auto) 1fr auto;gap:6px;align-items:center}
+.m23-bmrow .who{font:600 13px var(--display);color:var(--soft);max-width:7em;text-align:right;overflow-wrap:anywhere}
+.m23-bmrow .bars{display:flex;height:46px;border:2px solid #5a3a14;border-radius:8px;overflow:hidden}
+.m23-bmrow .bars div{display:grid;place-items:center;font:700 18px/1.05 var(--display);color:#2b2118;min-width:0;overflow:hidden;text-align:center;padding:0 2px;overflow-wrap:anywhere}
+/* A narrow part's label ("35% = ?") wraps in smaller type instead of running into its neighbour. */
+@media (max-width:480px){.m23-bmrow .bars div{font-size:14px}}
+.m23-bmrow .bars div+div{border-left:2px solid #5a3a14}
+.m23-bmrow .p1{background:#ffc233}
+.m23-bmrow .p2{background:#6dc08b}
+.m23-bmrow .gone{background:repeating-linear-gradient(45deg,#fff6e0 0 6px,#e8d7b0 6px 12px)}
+.m23-bmrow .gap{background:transparent;border:2px dashed #5a3a14!important;color:var(--ink)!important}
+.m23-bmrow .tot{font:700 16px var(--display);background:var(--sun-soft);border-radius:8px;padding:2px 8px}
+.m23-ops{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.m23-ops .btn.ok{background:var(--leaf);color:var(--on-leaf);border-color:var(--leaf-deep)}
+.m23-ops .btn.no{background:var(--clay-soft);color:var(--clay);border-color:var(--clay)}
+/* Worksheets */
+.m23-print{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.m23-print svg{max-width:220px;height:auto}
+@media (max-width:420px){.m23-ask{font-size:17px}.m23-col{font-size:28px}.m23-plate{min-width:62px;min-height:62px}}
+/* Bar values the child has tapped, as small chips */
+.m23-heard{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0;padding:0}
+.m23-heard li{background:var(--card);border:1.5px solid var(--line2);border-radius:999px;padding:4px 12px;font:500 15px var(--display)}
+.m23-heard b{font-weight:700}
+.eq.long{font-size:clamp(20px,6.5vw,32px)}

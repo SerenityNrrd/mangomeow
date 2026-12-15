@@ -1,0 +1,1798 @@
+{
+  "id": "grade9-read-week1",
+  "title": "Grade 9 reading, week 1",
+  "grade": "9",
+  "week": 1,
+  "skills": [
+    "g9-eng-critical",
+    "g9-fil-noli"
+  ],
+  "lessons": {
+    "g9-eng-critical": {
+      "lang": "en",
+      "timed": true,
+      "guide": {
+        "title": "Reading critically",
+        "points": [
+          "Tone is the writer's attitude toward the subject (admiring, bitter, playful, mocking). Mood is the feeling the text creates in you (eerie, peaceful, tense).",
+          "Point of view: who tells the story, and how much do they know? A first-person narrator may be unreliable: notice when their words and actions do not match.",
+          "Author's purpose: to inform, to persuade, to entertain, to express feeling, or to criticize. Look at what the text mostly does.",
+          "Irony: the opposite of what is expected or said. Satire uses irony and exaggeration to criticize.",
+          "Entrance-test questions often ask what \"can be inferred\", what the author \"would most likely agree with\", or what a word \"most nearly means\". Choose what the text supports, not what you merely believe.",
+          "Several passages here are our own summaries of public-domain classics, with at most a line quoted from the original."
+        ]
+      },
+      "passages": [
+        {
+          "id": "tell-tale",
+          "title": "The Tell-Tale Heart",
+          "src": "Our summary of the short story by Edgar Allan Poe (1843).",
+          "quote": {
+            "text": "True!—nervous—very, very dreadfully nervous I had been and am; but why will you say that I am mad?",
+            "from": "Edgar Allan Poe, \"The Tell-Tale Heart\""
+          },
+          "paras": [
+            "The story is told by a man who insists, again and again, that he is not mad. He lives with an old man who has never wronged him. Yet the narrator cannot stand the old man's pale, filmy eye, which he compares to a vulture's, and he decides to kill him to be rid of it forever.",
+            "Proud of his own caution, he describes how he opened the old man's door each midnight for a week, slowly, silently, shining a thin ray of lantern light on the sleeping face. On the eighth night the old man wakes. The narrator hears what he believes is the old man's heart beating louder and louder, and he kills him, then hides the body beneath the floorboards.",
+            "Police officers arrive after a neighbor reports a shriek. Calm and confident, the narrator welcomes them and even places his chair over the very spot where the body lies. But soon he hears the beating again, growing louder, until he is sure the officers hear it too and are mocking him. At last he screams out his confession."
+          ],
+          "qs": [
+            {
+              "t": "pov",
+              "q": "The story is told from the point of view of…",
+              "a": "the murderer himself, in the first person",
+              "o": [
+                "the old man",
+                "one of the police officers",
+                "an outside narrator who knows everyone's thoughts"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "The narrator's repeated claim that he is not mad most likely serves to…",
+              "a": "make readers doubt his sanity even more",
+              "o": [
+                "prove to readers that he is a doctor",
+                "show that the old man was the real criminal",
+                "explain why the police arrived"
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "The beating heart the narrator hears at the end is best explained as…",
+              "a": "his own guilt and panic",
+              "o": [
+                "the old man coming back to life",
+                "the police officers' footsteps",
+                "a clock hidden in the room"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "mood",
+              "q": "Which word best describes the mood of the story?",
+              "a": "dread",
+              "o": [
+                "cheerfulness",
+                "calm",
+                "nostalgia"
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Which detail shows that the narrator is overconfident?",
+              "a": "He places his chair over the spot where the body is hidden.",
+              "o": [
+                "He lives with an old man.",
+                "A neighbor reports a shriek.",
+                "He compares the eye to a vulture's."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, \"caution\" most nearly means…",
+              "a": "care to avoid being noticed",
+              "o": [
+                "fear of the dark",
+                "kindness",
+                "a written warning"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hope",
+          "title": "\"Hope\" Is the Thing with Feathers",
+          "src": "Our reading of the poem by Emily Dickinson (written about 1861).",
+          "quote": {
+            "text": "\"Hope\" is the thing with feathers - / That perches in the soul -",
+            "from": "Emily Dickinson"
+          },
+          "paras": [
+            "In this short poem, Dickinson pictures hope as a small bird that lives inside the soul. It sings a tune without words, and it never stops singing.",
+            "The song is sweetest, the speaker says, in the middle of a strong wind; only a terrible storm could trouble the little bird that has kept so many people warm. The speaker has heard it in the coldest land and on the strangest sea.",
+            "The poem ends with a quiet surprise: in all that time, even in the worst conditions, the bird has never asked the speaker for a single crumb."
+          ],
+          "qs": [
+            {
+              "t": "figure",
+              "q": "Comparing hope to a bird is an example of…",
+              "a": "metaphor",
+              "o": [
+                "simile",
+                "onomatopoeia",
+                "understatement"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "main",
+              "q": "The central idea of the poem is that hope…",
+              "a": "stays with us through hard times and asks nothing in return",
+              "o": [
+                "is easy to lose in a storm",
+                "can be bought with crumbs",
+                "belongs only to people who travel"
+              ],
+              "u": true
+            },
+            {
+              "t": "tone",
+              "q": "The speaker's tone toward hope is…",
+              "a": "grateful and admiring",
+              "o": [
+                "bitter and doubtful",
+                "angry and impatient",
+                "mocking"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why does the speaker say the song is \"sweetest\" in a strong wind?",
+              "a": "Hope matters most when life is hardest.",
+              "o": [
+                "Birds sing louder in windy weather.",
+                "The speaker likes storms.",
+                "Wind carries the song to other countries."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "What does the last image, the bird never asking for a crumb, suggest?",
+              "a": "Hope gives freely and costs us nothing.",
+              "o": [
+                "The speaker forgot to feed the bird.",
+                "The bird is about to die.",
+                "Hope is a selfish feeling."
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "captain",
+          "title": "O Captain! My Captain!",
+          "src": "Our reading of the poem by Walt Whitman (1865), written after the death of U.S. President Abraham Lincoln.",
+          "quote": {
+            "text": "O Captain! my Captain! our fearful trip is done,",
+            "from": "Walt Whitman"
+          },
+          "paras": [
+            "The speaker of the poem is a sailor. His ship has come through every storm, and the prize it sought has been won. The port is near; bells ring, and crowds on the shore cheer the returning ship.",
+            "But the sailor cannot join the celebration. His captain lies on the deck, fallen cold and dead. The sailor calls to him to rise and hear the bells, but the captain does not answer.",
+            "In the last lines the crowds keep rejoicing while the sailor walks the deck in grief. Readers have long understood the ship as the United States after its Civil War, and the captain as Lincoln, who was killed just as the war ended."
+          ],
+          "qs": [
+            {
+              "t": "symbol",
+              "q": "In the poem, the ship stands for…",
+              "a": "the nation after a long and terrible war",
+              "o": [
+                "a real fishing boat",
+                "the sailor's home town",
+                "a dream the sailor had"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "Which best describes the contrast in the poem?",
+              "a": "Public celebration set against private grief",
+              "o": [
+                "A storm set against a calm sea",
+                "Wealth set against poverty",
+                "Youth set against old age"
+              ],
+              "at": [
+                0,
+                1,
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "tone",
+              "q": "The speaker's tone is best described as…",
+              "a": "mournful",
+              "o": [
+                "triumphant",
+                "humorous",
+                "indifferent"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "What was the poet's most likely purpose?",
+              "a": "To mourn a leader who died at the moment of victory",
+              "o": [
+                "To describe how to sail a ship",
+                "To persuade readers to join the navy",
+                "To report the results of a war"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why can't the sailor join the celebration?",
+              "a": "The leader who made the victory possible did not live to see it.",
+              "o": [
+                "He is not allowed off the ship.",
+                "He did not want the war to end.",
+                "He is angry at the crowds."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "magi",
+          "title": "The Gift of the Magi",
+          "src": "Our summary of the short story by O. Henry (1905).",
+          "paras": [
+            "It is the day before Christmas, and Della has only one dollar and eighty-seven cents to buy a gift for her husband, Jim. The young couple are poor, but they own two treasures: Jim's gold watch, handed down from his father and grandfather, and Della's beautiful long hair.",
+            "Della sells her hair to a wig-maker for twenty dollars and buys a fine chain for Jim's watch. That evening Jim comes home and stares at her short hair. Then he hands her his gift: a set of expensive combs for the long hair she no longer has. He had sold his watch to buy them.",
+            "The narrator calls the two \"foolish children\" for giving up their greatest treasures. Then, in the last lines, he changes his judgment: of all who give gifts, people like these two are the wisest. They are the true magi."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Which kind of irony drives the story?",
+              "a": "Situational irony: each gift becomes useless because of the other's sacrifice.",
+              "o": [
+                "Verbal irony: the characters say the opposite of what they mean.",
+                "There is no irony; everything turns out as expected.",
+                "Dramatic irony: the reader knows from the start what Jim has done."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "The story suggests that the value of a gift lies chiefly in…",
+              "a": "the love and sacrifice behind it",
+              "o": [
+                "how much it costs",
+                "how useful it is",
+                "how well it is wrapped"
+              ],
+              "u": true
+            },
+            {
+              "t": "pov",
+              "q": "The story is told by…",
+              "a": "a narrator outside the story who comments on the characters",
+              "o": [
+                "Della, in the first person",
+                "Jim, in the first person",
+                "the wig-maker"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "The narrator's final attitude toward Della and Jim is…",
+              "a": "admiring",
+              "o": [
+                "scornful",
+                "neutral",
+                "confused"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "What did Jim sell to buy Della's gift?",
+              "a": "His gold watch",
+              "o": [
+                "His coat",
+                "His father's ring",
+                "The watch chain"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "daffodils",
+          "title": "I Wandered Lonely as a Cloud",
+          "src": "Our reading of the poem by William Wordsworth (1807).",
+          "quote": {
+            "text": "I wandered lonely as a cloud / That floats on high o'er vales and hills,",
+            "from": "William Wordsworth"
+          },
+          "paras": [
+            "The speaker remembers walking alone, drifting like a cloud over the hills, when he suddenly came upon a crowd of golden daffodils beside a lake. There were thousands of them, stretching along the shore and tossing their heads in the breeze as though dancing.",
+            "At the time he simply gazed, not thinking much about what the sight had given him.",
+            "Only later did he understand its worth. Now, when he lies on his couch in an empty or thoughtful mood, the daffodils flash into his mind, and his heart fills with pleasure and dances with them."
+          ],
+          "qs": [
+            {
+              "t": "figure",
+              "q": "\"I wandered lonely as a cloud\" is a…",
+              "a": "simile",
+              "o": [
+                "metaphor",
+                "personification",
+                "hyperbole"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "figure",
+              "q": "Describing the flowers as \"dancing\" and \"tossing their heads\" is…",
+              "a": "personification",
+              "o": [
+                "simile",
+                "alliteration",
+                "irony"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "main",
+              "q": "The poem is chiefly about…",
+              "a": "how a memory of nature can bring joy long after the moment has passed",
+              "o": [
+                "how to grow daffodils beside a lake",
+                "the danger of walking alone in the hills",
+                "why the speaker dislikes crowds"
+              ],
+              "u": true
+            },
+            {
+              "t": "mood",
+              "q": "How does the mood change from the first line to the end?",
+              "a": "from loneliness to joy",
+              "o": [
+                "from joy to grief",
+                "from calm to fear",
+                "from anger to calm"
+              ],
+              "at": [
+                0,
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "The speaker would most likely agree that…",
+              "a": "beautiful experiences keep giving to us when we remember them",
+              "o": [
+                "flowers should be picked and brought home",
+                "thinking about the past is a waste of time",
+                "nature is best enjoyed with large groups"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "heidegger",
+          "title": "Dr. Heidegger's Experiment",
+          "src": "Our summary of the short story by Nathaniel Hawthorne (1837).",
+          "paras": [
+            "Old Dr. Heidegger invites four elderly friends to his study. All four have wasted their youth: one on reckless living, one on greedy business, one on dishonest politics, and the widow among them on vanity. He shows them a dried rose, more than fifty years old, and drops it into a vase of water said to come from the Fountain of Youth. The rose blooms fresh again.",
+            "The guests eagerly drink the water and grow young before one another's eyes. At once they fall back into their old follies. The men boast and quarrel over the widow, who flirts with all three. In their struggle they overturn the table, and the vase shatters on the floor.",
+            "As the water drains away, the guests grow old again. Dr. Heidegger says that he has learned a lesson: he would not drink from the fountain even if it flowed at his door. His friends learn nothing. They resolve to travel to Florida and drink from the fountain morning, noon and night."
+          ],
+          "qs": [
+            {
+              "t": "theme",
+              "q": "Which statement best expresses the theme?",
+              "a": "Many people do not learn from their mistakes, even when given a second chance.",
+              "o": [
+                "Science can solve every human problem.",
+                "Old age is happier than youth.",
+                "Roses are a symbol of friendship."
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "How is Dr. Heidegger different from his guests?",
+              "a": "He learns from what he sees; they do not.",
+              "o": [
+                "He is younger than they are.",
+                "He drinks the most water.",
+                "He wants to go to Florida."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "The author most likely included the guests' past mistakes in paragraph 1 in order to…",
+              "a": "show that their behavior when young again is no accident",
+              "o": [
+                "explain how the Fountain of Youth works",
+                "describe the furniture of the study",
+                "introduce the doctor's family"
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "symbol",
+              "q": "The rose that blooms and then withers stands for…",
+              "a": "youth, which cannot truly be brought back",
+              "o": [
+                "the widow's beauty secrets",
+                "the doctor's garden",
+                "the friends' wealth"
+              ],
+              "at": [
+                0,
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, \"follies\" most nearly means…",
+              "a": "foolish actions",
+              "o": [
+                "dances",
+                "friendships",
+                "illnesses"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "The narrator's attitude toward the four guests is best described as…",
+              "a": "gently mocking",
+              "o": [
+                "deeply admiring",
+                "fearful",
+                "completely neutral"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fire",
+          "title": "To Build a Fire",
+          "src": "Our summary of the short story by Jack London (1908).",
+          "paras": [
+            "A man walks alone along a frozen trail in the Yukon, in far northern Canada, on a day so cold that his spit freezes before it hits the snow. An old-timer had warned him never to travel alone in such cold. The man had thought the old-timer a little soft. Only a husky dog follows him, uneasy, sensing by instinct what the man does not know.",
+            "The man is confident and quick but has no imagination: he notices the cold without thinking about what it means. When he breaks through thin ice and wets his feet, he builds a fire beneath a spruce tree. Snow, shaken loose by his movements, falls from the branches and puts it out.",
+            "His fingers are now too numb to light another. Panic sets in. As he finally sinks into a sleep from which he will not wake, he thinks the old-timer was right. The dog waits, then trots off down the trail toward the camp, where others will give it food and fire."
+          ],
+          "qs": [
+            {
+              "t": "theme",
+              "q": "The story mainly suggests that…",
+              "a": "nature is indifferent, and pride without wisdom can be fatal",
+              "o": [
+                "dogs are smarter than people in every way",
+                "the Yukon is a good place for a holiday",
+                "fire is always dangerous"
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "What is the man's main weakness?",
+              "a": "He does not imagine what the cold can do to him.",
+              "o": [
+                "He is lazy and slow.",
+                "He is cruel to the dog.",
+                "He forgets the way to the camp."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why does the author contrast the man with the dog?",
+              "a": "To show instinct succeeding where the man's overconfidence fails",
+              "o": [
+                "To show that the dog is the man's best friend",
+                "To prove that dogs feel no cold",
+                "To make the story funny"
+              ],
+              "at": [
+                0,
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "pov",
+              "q": "The story is told by…",
+              "a": "a third-person narrator who knows the man's thoughts",
+              "o": [
+                "the man himself",
+                "the dog",
+                "the old-timer"
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "The mood of the story is best described as…",
+              "a": "grim and suspenseful",
+              "o": [
+                "joyful",
+                "romantic",
+                "playful"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "slow-walk",
+          "title": "In Praise of the Slow Walk",
+          "paras": [
+            "I would like to defend an endangered species: the person who walks slowly. You know him. He strolls down the sidewalk at the speed of a carabao on a Sunday, stopping to look at a bird, a puddle, a poster for a fiesta that ended last March. Behind him, the city sighs.",
+            "We treat him as a problem. But consider what he notices that we do not. He knows which neighbor grows tomatoes in paint cans. He knows that the bakery's pandesal comes out at a quarter past five. He has read every word of the poster. The rest of us, rushing, see only the back of his head.",
+            "I am not saying we should all stop hurrying. Jeepneys must be caught; classes start at seven. I am only suggesting that once a week, perhaps, we walk to the corner as though no one were waiting. The city will survive. It might even be glad to be looked at."
+          ],
+          "qs": [
+            {
+              "t": "tone",
+              "q": "The author's tone is best described as…",
+              "a": "playful but sincere",
+              "o": [
+                "angry and bitter",
+                "formal and scientific",
+                "sad and hopeless"
+              ],
+              "u": true
+            },
+            {
+              "t": "purpose",
+              "q": "The author's main purpose is to…",
+              "a": "gently persuade readers to slow down now and then",
+              "o": [
+                "report on traffic in the city",
+                "make fun of slow walkers",
+                "teach readers how to bake pandesal"
+              ],
+              "u": true
+            },
+            {
+              "t": "figure",
+              "q": "Calling the slow walker \"an endangered species\" is an example of…",
+              "a": "humorous exaggeration",
+              "o": [
+                "a scientific fact",
+                "a simile",
+                "a statistic"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Paragraph 3 mainly serves to…",
+              "a": "admit the limits of the argument and make a modest suggestion",
+              "o": [
+                "introduce a new topic",
+                "attack people who hurry",
+                "tell a story about a jeepney"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 1, \"strolls\" most nearly means…",
+              "a": "walks in a slow, relaxed way",
+              "o": [
+                "runs",
+                "limps",
+                "marches"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "traffic",
+          "title": "A Modest Traffic Solution",
+          "paras": [
+            "At last, a brilliant answer to the traffic on our national road. Since the road is too narrow for the cars that use it, the town council has wisely decided to fix the problem by painting the lines closer together. Four lanes will now fit where there were two.",
+            "Some complain that cars are still the same size. These people lack vision. Drivers need only to fold in their side mirrors, hold their breath, and think thin. If that fails, the council has promised a study, to be completed in five to ten years, on whether cars could be made narrower.",
+            "Meanwhile, residents who walk or ride bicycles are kindly asked to stay home. It is, after all, for their own safety."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "The writer's real purpose is to…",
+              "a": "criticize a foolish solution through satire",
+              "o": [
+                "praise the town council sincerely",
+                "teach drivers how to fold their mirrors",
+                "report the results of a traffic study"
+              ],
+              "u": true
+            },
+            {
+              "t": "tone",
+              "q": "The tone of the passage is…",
+              "a": "sarcastic",
+              "o": [
+                "admiring",
+                "neutral",
+                "frightened"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "When the writer calls the decision \"wise\", the reader should understand that the writer…",
+              "a": "means the opposite: the decision is unwise",
+              "o": [
+                "truly believes it is wise",
+                "is unsure whether it is wise",
+                "was part of the council"
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "What does the last paragraph suggest about the council?",
+              "a": "It cares more about cars than about people who walk or bike.",
+              "o": [
+                "It has built new bike lanes.",
+                "It wants everyone to exercise more.",
+                "It has finished its study."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, \"lack vision\" most nearly means…",
+              "a": "fail to imagine new possibilities",
+              "o": [
+                "cannot see well",
+                "need eyeglasses",
+                "refuse to drive at night"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reef",
+          "title": "The Reef Beneath the Surface",
+          "paras": [
+            "Coral reefs cover only a tiny fraction of the ocean floor, yet they are home to a remarkable share of all sea life. The Philippines lies within the Coral Triangle, a region known for having more kinds of coral than anywhere else on Earth.",
+            "A coral reef is built by tiny animals called polyps, which take in minerals from seawater to build hard skeletons. Inside many polyps live algae that make food from sunlight and share it with their hosts. This partnership is also fragile. When the water stays too warm for too long, the polyps push out their algae, and the coral turns white. This is called bleaching. Bleached coral is not yet dead, but without its algae it starves if the water does not cool in time.",
+            "Reefs also protect people. They break the force of waves before they reach the shore, and they feed the fish that coastal families catch and sell. A reef lost to heat, dynamite fishing or pollution can take decades to recover, if it recovers at all."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Which best states the main idea of the passage?",
+              "a": "Coral reefs are rich, fragile and valuable to people, and they can be lost.",
+              "o": [
+                "Coral is a kind of plant that needs sunlight.",
+                "The Philippines has the largest reef in the world.",
+                "Dynamite fishing is illegal in the Philippines."
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "It can be inferred from paragraph 2 that bleached coral…",
+              "a": "may survive if the water cools soon enough",
+              "o": [
+                "is always already dead",
+                "has more algae than healthy coral",
+                "grows faster than healthy coral"
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, \"fragile\" most nearly means…",
+              "a": "easily damaged",
+              "o": [
+                "very old",
+                "colorful",
+                "heavy"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "The author's purpose in paragraph 3 is mainly to…",
+              "a": "show why reefs matter to people",
+              "o": [
+                "explain how polyps build skeletons",
+                "describe the Coral Triangle",
+                "tell a story about a fisherman"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "struct",
+              "q": "How is paragraph 2 organized?",
+              "a": "It explains a process and then a cause and its effect.",
+              "o": [
+                "It compares two countries.",
+                "It lists events in a person's life.",
+                "It presents a problem and many solutions."
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ozymandias",
+          "title": "Ozymandias",
+          "src": "Our reading of the sonnet by Percy Bysshe Shelley (1818).",
+          "quote": {
+            "text": "My name is Ozymandias, King of Kings; / Look on my Works, ye Mighty, and despair!",
+            "from": "Percy Bysshe Shelley"
+          },
+          "paras": [
+            "A traveler tells the speaker about a ruined statue he saw in a desert. Only two huge stone legs still stand. Nearby, half buried in sand, lies the broken face of a king, its lips still curled in a cold, proud sneer that the sculptor captured well.",
+            "On the pedestal are carved words in which the king names himself the king of kings and tells the mighty to look on his works and despair. Around the statue, nothing else remains. The bare, flat sands stretch away as far as the eye can see."
+          ],
+          "qs": [
+            {
+              "t": "theme",
+              "q": "The poem's central idea is that…",
+              "a": "power and pride do not last; time destroys even the greatest rulers' works",
+              "o": [
+                "statues are the best way to be remembered",
+                "deserts are beautiful places to travel",
+                "kings should hire better sculptors"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "The words on the pedestal are ironic because…",
+              "a": "nothing is left of the works the king boasted about",
+              "o": [
+                "the king could not read",
+                "the statue is made of gold",
+                "the traveler wrote them himself"
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "What does the sneer on the statue's face suggest about the king?",
+              "a": "He was arrogant and cold.",
+              "o": [
+                "He was kind to his people.",
+                "He was afraid of the sculptor.",
+                "He was a poor man."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "The image of empty sand stretching away creates a mood of…",
+              "a": "emptiness and loneliness",
+              "o": [
+                "celebration",
+                "suspense",
+                "romance"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "pov",
+              "q": "How does the speaker learn about the statue?",
+              "a": "From a traveler who saw it",
+              "o": [
+                "By visiting it himself",
+                "From a history book",
+                "In a dream"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g9-fil-noli": {
+      "lang": "fil",
+      "timed": true,
+      "guide": {
+        "title": "Pagbasa ng nobela",
+        "points": [
+          "Isinulat ni José Rizal ang Noli Me Tangere sa wikang Espanyol at inilathala ito sa Berlin noong 1887. Ang mga teksto rito ay sarili naming buod ng mga kabanata, hindi salin.",
+          "Nobelang panlipunan ito: inilalantad ng mga tauhan at pangyayari ang mga sakit ng lipunan noong panahon ng mga Espanyol.",
+          "Sa bawat tauhan, itanong: ano ang kinakatawan niya sa lipunan? (Halimbawa: si Sisa, ang inang api; si Padre Damaso, ang abusadong kapangyarihan.)",
+          "Sa mga tanong na estilong pagsusulit pangkolehiyo, piliin ang sagot na sinusuportahan ng teksto, hindi lamang ang alam mo tungkol sa nobela."
+        ]
+      },
+      "chars": [
+        {
+          "name": "Crisostomo Ibarra",
+          "who": "binatang nag-aral sa Europa; nais magpatayo ng paaralan"
+        },
+        {
+          "name": "Maria Clara",
+          "who": "kasintahan ni Ibarra; anak-anakan ni Kapitan Tiyago"
+        },
+        {
+          "name": "Kapitan Tiyago",
+          "who": "mayamang taga-Binondo; ama-amahan ni Maria Clara"
+        },
+        {
+          "name": "Padre Damaso",
+          "who": "paring Pransiskano; mapang-abuso at mapagmataas"
+        },
+        {
+          "name": "Padre Salvi",
+          "who": "kura ng San Diego; may lihim na pagnanasa kay Maria Clara"
+        },
+        {
+          "name": "Elias",
+          "who": "piloto ng bangka; naghahangad ng pagbabago para sa bayan"
+        },
+        {
+          "name": "Sisa",
+          "who": "inang nabaliw sa pagkawala ng kanyang mga anak"
+        },
+        {
+          "name": "Basilio at Crispin",
+          "who": "mga anak ni Sisa; mga sakristan"
+        },
+        {
+          "name": "Pilosopo Tasyo",
+          "who": "matalinong matandang tinatawag na baliw ng bayan"
+        },
+        {
+          "name": "Don Rafael Ibarra",
+          "who": "ama ni Crisostomo; namatay sa bilangguan"
+        },
+        {
+          "name": "Tenyente Guevarra",
+          "who": "tenyente ng guardia civil; nagsalaysay ng sinapit ni Don Rafael"
+        },
+        {
+          "name": "Donya Victorina",
+          "who": "Pilipinang nagpapanggap na Espanyola"
+        }
+      ],
+      "passages": [
+        {
+          "id": "kasaysayan",
+          "title": "Ang Pagsulat ng Noli",
+          "paras": [
+            "Sinimulan ni José Rizal ang pagsulat ng Noli Me Tangere habang nag-aaral sa Europa, at natapos niya ito sa Alemanya. Inilathala ito sa Berlin noong 1887 sa tulong ng kaibigan niyang si Maximo Viola, na nagpahiram ng salapi para sa pagpapalimbag.",
+            "Ang pamagat ay salitang Latin na nangangahulugang \"Huwag mo akong salingin.\" Hango ito sa Ebanghelyo ni San Juan. Sa kanyang paghahandog sa Inang Bayan, inihambing ni Rizal ang mga sakit ng lipunan sa isang kanser na napakasakit salingin kaya hindi ginagamot. Nais niyang ilantad ang sakit na ito upang mahanapan ng lunas.",
+            "Nang dumating ang aklat sa Pilipinas, ipinagbawal ito ng mga awtoridad at itinuring na mapanganib. Gayunman, palihim itong binasa at ipinasa-pasa, at nakatulong ito sa paggising ng damdaming makabayan."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya ng teksto?",
+              "a": "Isinulat ni Rizal ang Noli upang ilantad ang mga sakit ng lipunan, at malaki ang naging epekto nito.",
+              "o": [
+                "Si Maximo Viola ang tunay na sumulat ng Noli.",
+                "Isang aklat tungkol sa medisina ang Noli.",
+                "Ang Noli ay agad tinanggap ng pamahalaang Espanyol."
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang kahulugan ng pamagat na \"Noli Me Tangere\"?",
+              "a": "Huwag mo akong salingin",
+              "o": [
+                "Ang aking bayan",
+                "Gising, Pilipinas",
+                "Ang paghahari ng kasakiman"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Batay sa talata 2, bakit inihambing ni Rizal ang lipunan sa kanser?",
+              "a": "Malubha ang sakit ng lipunan ngunit iniiwasang pag-usapan, kaya hindi nalulunasan.",
+              "o": [
+                "Doktor si Rizal kaya gusto niyang sumulat tungkol sa sakit.",
+                "Maraming Pilipino ang may kanser noon.",
+                "Gusto niyang manghikayat na mag-aral ng medisina."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Ano ang ipinakikita ng ginawa ni Maximo Viola?",
+              "a": "Pagtulong ng isang kaibigan sa isang mahalagang layunin",
+              "o": [
+                "Pagkainggit kay Rizal",
+                "Pagsunod sa utos ng pamahalaan",
+                "Paghahangad ng tubo"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"palihim\" ay nangangahulugang…",
+              "a": "nang hindi hayag o lantaran",
+              "o": [
+                "nang malakas",
+                "nang may pahintulot",
+                "nang mabilisan"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "handaan",
+          "title": "Ang Handaan sa Bahay ni Kapitan Tiyago",
+          "src": "Sariling buod ng mga unang kabanata ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Nagdaos si Kapitan Tiyago ng isang malaking handaan sa kanyang bahay sa Binondo. Dumalo ang mga prayle, mga opisyal, at mga taong nagnanais makisalamuha sa mayayaman. Sa usapan ay mayabang na nagsalita si Padre Damaso laban sa mga Indio at ipinagmalaki ang kanyang kapangyarihan noong kura pa siya sa San Diego.",
+            "Dumating si Crisostomo Ibarra, na pitong taong nag-aral sa Europa. Magalang siyang bumati sa lahat at ipinakilala ang sarili ayon sa kaugaliang natutuhan niya sa ibang bansa. Nang tangkain niyang kamayan si Padre Damaso bilang kaibigan ng kanyang ama, tumanggi ang pari at sinabing hindi niya naging kaibigan si Don Rafael.",
+            "Sa hapunan ay napunta kay Padre Damaso ang leeg at pakpak ng manok sa tinola. Nagmaktol siya at halos hindi kumain, samantalang kay Ibarra napunta ang masasarap na bahagi."
+          ],
+          "qs": [
+            {
+              "t": "char",
+              "q": "Paano ilalarawan si Padre Damaso batay sa handaan?",
+              "a": "Mapagmataas at mainitin ang ulo",
+              "o": [
+                "Mapagpakumbaba at mabait",
+                "Tahimik at mahiyain",
+                "Masayahin at mapagbigay"
+              ],
+              "at": [
+                0,
+                2
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Anong katangian ni Ibarra ang ipinakita niya sa pagdating?",
+              "a": "Magalang at may pinag-aralan",
+              "o": [
+                "Mayabang at bastos",
+                "Mahiyain at takot",
+                "Galit at mapaghiganti"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng pagmamaktol ni Padre Damaso sa tinola?",
+              "a": "Sanay siyang laging siya ang inuuna at pinagsisilbihan.",
+              "o": [
+                "Hindi siya mahilig sa manok.",
+                "May sakit siya noong gabing iyon.",
+                "Gusto niyang ibigay kay Ibarra ang pagkain."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"nagmaktol\" ay nangangahulugang…",
+              "a": "nagpakita ng sama ng loob na parang batang nagtatampo",
+              "o": [
+                "nagpasalamat nang labis",
+                "kumain nang mabilis",
+                "nagdasal bago kumain"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Bakit kaya sinimulan ni Rizal ang nobela sa isang handaan?",
+              "a": "Upang maipakilala nang sabay-sabay ang mga tauhan at ang kalagayan ng lipunan",
+              "o": [
+                "Upang magturo ng pagluluto ng tinola",
+                "Upang ipakita na masaya ang buhay noon",
+                "Upang ilarawan ang bahay ni Kapitan Tiyago bilang pinakamaganda"
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "don-rafael",
+          "title": "Ang Sinapit ni Don Rafael",
+          "src": "Sariling buod ng kabanatang \"Erehe at Pilibustero\" ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Paglabas ni Ibarra sa handaan ay sinamahan siya ni Tenyente Guevarra at ikinuwento ang nangyari sa kanyang ama. Si Don Rafael ay mayaman at matulungin, kaya marami ang naiinggit sa kanya. Hindi rin siya nangungumpisal, kaya kinagalitan siya ni Padre Damaso at tinawag na erehe.",
+            "Isang araw ay may maniningil ng buwis na nananakit ng mga bata. Ipinagtanggol ni Don Rafael ang isang bata at itinulak ang maniningil. Tumama ang ulo nito sa bato at namatay. Ikinulong si Don Rafael. Lumitaw ang maraming kaaway na nagbintang sa kanya ng kung anu-anong kasalanan, kabilang ang pagiging pilibustero.",
+            "Bago pa matapos ang kaso ay namatay si Don Rafael sa bilangguan, nag-iisa at may sakit. Tahimik na nakinig si Ibarra, at nagpasalamat sa tenyente bago umalis."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ipinakikita ng kabanatang ito?",
+              "a": "Kung paanong ang isang mabuting tao ay sinira ng inggit at ng mga makapangyarihan",
+              "o": [
+                "Kung paano maningil ng buwis",
+                "Kung bakit dapat mangumpisal ang lahat",
+                "Kung paano nagkakilala sina Ibarra at Tenyente Guevarra"
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "Bakit ikinulong si Don Rafael?",
+              "a": "Namatay ang maniningil ng buwis na itinulak niya habang ipinagtatanggol ang isang bata.",
+              "o": [
+                "Nagnakaw siya sa simbahan.",
+                "Tumanggi siyang magbayad ng buwis.",
+                "Nakipag-away siya kay Tenyente Guevarra."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng pagdami ng nagbintang kay Don Rafael nang siya ay makulong?",
+              "a": "Ginamit ng mga naiinggit at may galit ang pagkakataon upang ibagsak siya.",
+              "o": [
+                "Tunay na masama si Don Rafael.",
+                "Mahal siya ng buong bayan.",
+                "Gusto ng mga tao na makalaya siya agad."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"pilibustero\" ay tawag noon sa…",
+              "a": "taong itinuturing na kalaban ng pamahalaan at simbahan",
+              "o": [
+                "taong mahusay sa negosyo",
+                "taong naglilingkod sa simbahan",
+                "taong nagtuturo sa paaralan"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "Anong damdamin ang nangingibabaw sa kabanatang ito?",
+              "a": "kalungkutan at kawalang-katarungan",
+              "o": [
+                "katatawanan",
+                "pananabik sa kasal",
+                "tuwa sa tagumpay"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "libingan",
+          "title": "Ang Libingan",
+          "src": "Sariling buod ng mga kabanata sa sementeryo ng San Diego ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Umuwi si Ibarra sa San Diego at nagtungo sa sementeryo upang dalawin ang puntod ng kanyang ama. Ngunit wala na roon ang bangkay. Ayon sa sepulturero, iniutos ng malaking kura na hukayin ito at ilipat sa libingan ng mga Intsik.",
+            "Mabigat daw ang bangkay at malakas ang ulan noong gabing iyon, kaya sa halip na ilipat ay itinapon na lamang ito ng sepulturero sa lawa.",
+            "Nagdilim ang paningin ni Ibarra. Hinarap niya si Padre Salvi, ang kasalukuyang kura, ngunit sinabi nitong hindi siya ang nag-utos kundi si Padre Damaso, ang dating kura ng bayan."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Ano ang nangyari sa bangkay ni Don Rafael?",
+              "a": "Itinapon ito sa lawa ng sepulturero.",
+              "o": [
+                "Inilibing ito sa Binondo.",
+                "Ibinalik ito sa pamilya.",
+                "Inilipat ito sa simbahan."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Sino ang tunay na nag-utos na hukayin ang bangkay?",
+              "a": "Si Padre Damaso",
+              "o": [
+                "Si Padre Salvi",
+                "Si Kapitan Tiyago",
+                "Si Tenyente Guevarra"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinakikita ng utos na ilipat ang bangkay sa libingan ng mga Intsik?",
+              "a": "Ang pagnanais na hamakin si Don Rafael kahit patay na",
+              "o": [
+                "Ang paggalang sa kultura ng mga Intsik",
+                "Ang kakulangan ng lugar sa sementeryo",
+                "Ang kahilingan ng pamilya Ibarra"
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "figure",
+              "q": "Ano ang ibig sabihin ng \"Nagdilim ang paningin ni Ibarra\"?",
+              "a": "Labis siyang nagalit.",
+              "o": [
+                "Bumulag siya.",
+                "Gumabi na.",
+                "Nakatulog siya."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "Anong damdamin ang nililikha ng kabanata?",
+              "a": "galit at hinagpis",
+              "o": [
+                "kapayapaan",
+                "pagdiriwang",
+                "pagkainip"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tasyo",
+          "title": "Si Pilosopo Tasyo",
+          "src": "Sariling buod ng kabanatang tungkol kay Pilosopo Tasyo ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Sa San Diego ay may isang matandang tinatawag ng mga tao na \"Tasyong Baliw.\" Ngunit para sa mga nakauunawa, siya ay si Pilosopo Tasyo, isang taong marunong na nag-aral ng pilosopiya at maraming nabasang aklat.",
+            "Madalas siyang magsalita ng mga ideyang hindi pa handang tanggapin ng mga tao noon: na dapat magkaroon ng pagbabago sa paraan ng pamamahala, at na kailangan ng bayan ng edukasyon. Dahil dito ay pinagtatawanan siya.",
+            "Sumusulat siya gamit ang mga simbolong parang hiroglipiko. Nang tanungin kung bakit, sinabi niyang hindi para sa kanyang panahon ang kanyang isinusulat kundi para sa mga susunod na henerasyon, na sana ay mas handang makaunawa."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Bakit tinatawag na baliw si Tasyo?",
+              "a": "Nauuna ang kanyang mga ideya sa kanyang panahon kaya hindi siya maunawaan ng mga tao.",
+              "o": [
+                "Talagang may sakit siya sa isip.",
+                "Wala siyang pinag-aralan.",
+                "Lagi siyang nakikipag-away."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng pagsulat ni Tasyo para sa \"mga susunod na henerasyon\"?",
+              "a": "Umaasa siyang darating ang panahong mauunawaan ng bayan ang kanyang mga ideya.",
+              "o": [
+                "Ayaw niyang mabasa ninuman ang kanyang sinulat.",
+                "Natatakot siyang makalimutan ang alpabeto.",
+                "Sumusulat siya ng aklat pambata."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "symbol",
+              "q": "Maaaring kumatawan si Pilosopo Tasyo sa…",
+              "a": "mga taong may talino at malayong pananaw na hindi pinahahalagahan ng lipunan",
+              "o": [
+                "mga taong walang pakialam sa bayan",
+                "mga abusadong pinuno",
+                "mga mangangalakal na sakim"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"marunong\" ay nangangahulugang…",
+              "a": "matalino at maraming alam",
+              "o": [
+                "matanda at mahina",
+                "mayaman at makapangyarihan",
+                "mahiyain at tahimik"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang saloobin ng may-akda kay Tasyo?",
+              "a": "paggalang at pagpapahalaga",
+              "o": [
+                "pangungutya",
+                "pagkatakot",
+                "pagkasuklam"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sisa",
+          "title": "Si Sisa at ang Kanyang mga Anak",
+          "src": "Sariling buod ng mga kabanata tungkol kay Sisa, Basilio at Crispin ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Si Sisa ay isang mapagmahal na ina na may asawang sugarol at malupit. Ang kanyang dalawang anak, sina Basilio at Crispin, ay mga sakristan sa simbahan. Isang gabi ay napagbintangan si Crispin ng sakristan mayor na nagnakaw ng salapi, at sinaktan siya nang paulit-ulit.",
+            "Nakatakas si Basilio at umuwi nang sugatan. Hindi na umuwi si Crispin. Kinabukasan ay dumating ang mga guardia civil sa bahay ni Sisa at hinanap ang mga bata. Dinala si Sisa sa kuwartel at pinahiya sa harap ng bayan bago pinalaya.",
+            "Nang hindi niya makita ang kanyang mga anak, unti-unting nawala sa sarili si Sisa. Lumibot siya sa bayan, umaawit at tinatawag ang pangalan ng kanyang mga anak."
+          ],
+          "qs": [
+            {
+              "t": "symbol",
+              "q": "Sa nobela, si Sisa ay kadalasang itinuturing na sagisag ng…",
+              "a": "Inang Bayang inaapi at pinagkaitan ng kanyang mga anak",
+              "o": [
+                "mayayamang Pilipino",
+                "mga prayle",
+                "mga guardia civil"
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "Bakit sinaktan si Crispin?",
+              "a": "Pinagbintangan siyang nagnakaw ng salapi.",
+              "o": [
+                "Nahuli siyang natutulog sa simbahan.",
+                "Tumakas siya sa bahay.",
+                "Nakipag-away siya kay Basilio."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang naging sanhi ng pagkabaliw ni Sisa?",
+              "a": "Ang pagkawala ng kanyang mga anak at ang kahihiyang dinanas niya",
+              "o": [
+                "Ang sakit na namana niya",
+                "Ang pagkatalo sa sugal",
+                "Ang pagkagutom sa loob ng isang araw"
+              ],
+              "at": [
+                1,
+                2
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "Anong damdamin ang pinupukaw ng bahaging ito sa mambabasa?",
+              "a": "awa at galit sa kawalang-katarungan",
+              "o": [
+                "tuwa",
+                "pagkainip",
+                "pagkalito"
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Paano ilalarawan si Sisa bilang ina?",
+              "a": "Mapagmahal at mapagsakripisyo",
+              "o": [
+                "Pabaya at malupit",
+                "Sakim at mayabang",
+                "Masayahin at walang problema"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "elias",
+          "title": "Si Elias sa Lawa",
+          "src": "Sariling buod ng mga kabanata ng piknik sa lawa ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Nagkaroon ng piknik sa lawa sina Maria Clara, Ibarra at ang kanilang mga kaibigan. Isang matipunong piloto ang nagsasagwan sa kanilang bangka. Siya si Elias.",
+            "Nang pumunta sila sa baklad upang manghuli ng isda, may buwaya pala sa loob nito. Lumusong si Elias upang hulihin ang buwaya ngunit napahamak siya. Tumalon si Ibarra sa tubig, nilabanan ang buwaya, at iniligtas si Elias.",
+            "Mula noon ay itinuring ni Elias na may utang na loob siya kay Ibarra. Sa mga susunod na kabanata ay paulit-ulit niyang ililigtas ang binata, at ibabahagi niya rito ang kanyang mga pananaw tungkol sa kalagayan ng bayan."
+          ],
+          "qs": [
+            {
+              "t": "seq",
+              "q": "Alin ang unang nangyari?",
+              "a": "Lumusong si Elias upang hulihin ang buwaya.",
+              "o": [
+                "Tumalon si Ibarra sa tubig.",
+                "Nagpasalamat si Elias kay Ibarra.",
+                "Napatay ang buwaya."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Anong katangian ni Ibarra ang ipinakita sa lawa?",
+              "a": "Matapang at handang tumulong",
+              "o": [
+                "Duwag",
+                "Mapagmataas",
+                "Walang pakialam"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"matipuno\" ay nangangahulugang…",
+              "a": "malakas at matikas ang pangangatawan",
+              "o": [
+                "payat at mahina",
+                "matanda at uugod-ugod",
+                "maliit at mabilis"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "value",
+              "q": "Anong pagpapahalagang Pilipino ang makikita sa pagtrato ni Elias kay Ibarra?",
+              "a": "Utang na loob",
+              "o": [
+                "Bahala na",
+                "Ningas-kugon",
+                "Pakikisama sa masama"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang mahihinuha sa huling talata tungkol sa papel ni Elias sa nobela?",
+              "a": "Magiging mahalaga siyang katuwang at kausap ni Ibarra.",
+              "o": [
+                "Hindi na siya muling lilitaw.",
+                "Magiging kaaway siya ni Ibarra.",
+                "Magiging pari siya."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "paaralan",
+          "title": "Ang Paaralan ni Ibarra",
+          "src": "Sariling buod ng mga kabanata ng paglalagay ng batong-panulok ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Nais ni Ibarra na tulungan ang San Diego sa pamamagitan ng edukasyon, kaya nagpasya siyang magpatayo ng isang paaralan. Ayon sa kanya, ang edukasyon ang daan upang umunlad ang bayan.",
+            "Sa araw ng paglalagay ng batong-panulok ay nagtipon ang buong bayan. Isang lalaking madilaw ang balat ang gumawa ng panghugos na magbababa ng malaking bato. Nang bumaba si Ibarra sa hukay para sa seremonya, biglang bumigay ang panghugos.",
+            "Hindi si Ibarra ang nadaganan kundi ang lalaking madilaw mismo, na namatay sa pagbagsak. Si Elias, na nakabantay sa malapit, ang nagligtas kay Ibarra. Lumabas na may lihim na balak na patayin ang binata."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing pangyayari sa bahaging ito?",
+              "a": "Isang tangkang pagpatay kay Ibarra sa seremonya ng kanyang paaralan",
+              "o": [
+                "Ang pagtatapos ng mga mag-aaral sa bagong paaralan",
+                "Ang pagdating ng bagong guro sa San Diego",
+                "Ang pista ng San Diego"
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "Sino ang namatay nang bumigay ang panghugos?",
+              "a": "Ang lalaking madilaw na gumawa nito",
+              "o": [
+                "Si Ibarra",
+                "Si Elias",
+                "Si Padre Salvi"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang mahihinuha sa pagkamatay ng mismong gumawa ng panghugos?",
+              "a": "Siya ang nagbalak ng sakuna ngunit siya ang napahamak.",
+              "o": [
+                "Aksidente lamang ang lahat at walang may sala.",
+                "Si Ibarra ang nagplano nito.",
+                "Hindi marunong gumawa ng panghugos ang lalaki."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "theme",
+              "q": "Ano ang paniniwala ni Ibarra na ipinakikita ng kanyang proyekto?",
+              "a": "Ang edukasyon ang susi sa pag-unlad ng bayan.",
+              "o": [
+                "Ang kayamanan ang susi sa kaligayahan.",
+                "Ang digmaan ang lunas sa problema.",
+                "Ang relihiyon lamang ang kailangan ng bayan."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"bumigay\" ay nangangahulugang…",
+              "a": "nasira at bumagsak",
+              "o": [
+                "nagbigay ng regalo",
+                "tumibay",
+                "gumalaw nang dahan-dahan"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pananghalian",
+          "title": "Ang Pananghalian",
+          "src": "Sariling buod ng kabanatang \"Ang Pananghalian\" ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Pagkatapos ng seremonya ay nagkaroon ng pananghalian. Dumating si Padre Damaso at, sa harap ng lahat, pinagsalitaan nang masama si Ibarra at ininsulto ang alaala ng kanyang yumaong ama.",
+            "Hindi na nakapagpigil si Ibarra. Sinunggaban niya ang pari, dinampot ang isang kutsilyo, at akmang sasaksakin ito. Si Maria Clara ang humawak sa kanyang braso at nakiusap na tumigil siya.",
+            "Dahil sa pangyayaring ito ay itinawalag si Ibarra sa simbahan, o ekskomulgado. Sinira rin ni Kapitan Tiyago ang kasunduang ikasal sina Ibarra at Maria Clara."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Sino ang pumigil kay Ibarra?",
+              "a": "Si Maria Clara",
+              "o": [
+                "Si Elias",
+                "Si Kapitan Tiyago",
+                "Si Tenyente Guevarra"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit hindi nakapagpigil si Ibarra?",
+              "a": "Ininsulto ang alaala ng kanyang ama na inapi na noong nabubuhay pa.",
+              "o": [
+                "Gutom na gutom siya.",
+                "Gusto niyang mapansin ni Maria Clara.",
+                "Inutusan siya ni Elias."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang naging bunga ng pangyayari sa buhay ni Ibarra?",
+              "a": "Nawalan siya ng katayuan sa simbahan at ng pag-asang maikasal kay Maria Clara.",
+              "o": [
+                "Naging kura siya ng San Diego.",
+                "Lalo siyang hinangaan ng mga prayle.",
+                "Naging kaibigan niya si Padre Damaso."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"itinawalag\" ay nangangahulugang…",
+              "a": "tinanggal sa pagiging kasapi",
+              "o": [
+                "itinaas ang ranggo",
+                "pinatawad",
+                "ipinakasal"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "value",
+              "q": "Anong aral ang mapupulot sa pangyayaring ito?",
+              "a": "Kahit makatwiran ang galit, may mabigat na bunga ang padalos-dalos na kilos.",
+              "o": [
+                "Laging tama ang lumalaban.",
+                "Hindi dapat dumalo sa pananghalian.",
+                "Dapat laging sumunod sa nakatatanda kahit mali."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pagtakas",
+          "title": "Ang Pagtakas sa Lawa",
+          "src": "Sariling buod ng mga huling kabanata ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Isang pag-aalsa ang lihim na binalak ng mga kaaway ni Ibarra, at siya ang pinagbintangang pinuno nito. Dinakip siya at ikinulong. Ginamit pang ebidensiya laban sa kanya ang isang liham na isinulat niya kay Maria Clara.",
+            "Tinulungan ni Elias si Ibarra na makatakas sa bilangguan. Sumakay sila sa isang bangka at nagtago si Ibarra sa ilalim ng mga damo. Hinabol sila ng mga guardia civil sa lawa. Upang iligaw ang mga humahabol, tumalon si Elias sa tubig at lumangoy palayo. Pinaputukan siya, at inakala ng lahat na si Ibarra ang napatay.",
+            "Nang mabalitaan ni Maria Clara na patay na raw si Ibarra, nagpasya siyang pumasok sa kumbento bilang madre."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Alin ang pinakamahusay na buod ng teksto?",
+              "a": "Pinagbintangan si Ibarra, nakatakas sa tulong ni Elias, at inakalang patay, kaya pumasok sa kumbento si Maria Clara.",
+              "o": [
+                "Nagtagumpay ang pag-aalsa ni Ibarra at siya ang naging pinuno ng bayan.",
+                "Nagpakasal sina Ibarra at Maria Clara matapos ang mahabang paghihintay.",
+                "Nahuli si Elias at ikinulong habambuhay."
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Ano ang ipinakita ni Elias sa kanyang pagtalon sa tubig?",
+              "a": "Handa siyang isakripisyo ang sarili para kay Ibarra.",
+              "o": [
+                "Natakot siya sa mga guardia civil.",
+                "Gusto niyang mauna sa pampang.",
+                "Galit siya kay Ibarra."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit pumasok sa kumbento si Maria Clara?",
+              "a": "Wala na siyang dahilan upang mag-asawa dahil inakala niyang patay na ang mahal niya.",
+              "o": [
+                "Iniutos ito ni Elias.",
+                "Gusto niyang maging guro.",
+                "Napilitan siya dahil sa pag-aalsa."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang ginamit na ebidensiya laban kay Ibarra?",
+              "a": "Isang liham niya kay Maria Clara",
+              "o": [
+                "Isang baril na nakita sa kanyang bahay",
+                "Ang salaysay ni Elias",
+                "Ang talaan ng paaralan"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "Anong damdamin ang nangingibabaw sa bahaging ito?",
+              "a": "tensiyon at trahedya",
+              "o": [
+                "katatawanan",
+                "katahimikan at kapayapaan",
+                "pagdiriwang"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "noche-buena",
+          "title": "Noche Buena",
+          "src": "Sariling buod ng huling kabanata at wakas ng Noli Me Tangere (José Rizal, 1887).",
+          "paras": [
+            "Sa gabi ng Noche Buena ay natagpuan ni Basilio ang kanyang inang si Sisa sa gubat. Nakilala siya ng ina, niyakap, at saka pumanaw. Habang umiiyak si Basilio ay dumating si Elias, sugatan at naghihingalo.",
+            "Bago mamatay ay hiniling ni Elias kay Basilio na gumawa ng sigâ at sunugin ang kanilang mga bangkay ni Sisa. Sinabi rin niyang mamamatay siya nang hindi nasasaksihan ang pagbubukang-liwayway ng kanyang bayan. Ang mga aabot daw dito ay dapat sumalubong sa umagang iyon, at alalahanin ang mga nasawi sa mahabang gabing nauna rito.",
+            "Sa wakas ng nobela ay isinalaysay ang kinahinatnan ng ibang tauhan. Si Kapitan Tiyago ay nalulong sa opyo. Si Maria Clara ay nasa kumbento, at ayon sa isang kuwento, may isang madreng nakitang umiiyak sa bubong ng kumbento sa gitna ng bagyo."
+          ],
+          "qs": [
+            {
+              "t": "theme",
+              "q": "Ano ang ibig ipahiwatig ng \"pagbubukang-liwayway\" sa mga huling salita ni Elias?",
+              "a": "Ang kalayaan at pagbabagong darating sa bayan",
+              "o": [
+                "Ang pagsikat ng araw kinaumagahan ng Pasko",
+                "Ang paggaling ng kanyang sugat",
+                "Ang pagbabalik ni Ibarra"
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "mood",
+              "q": "Ano ang damdamin ng huling kabanata?",
+              "a": "malungkot ngunit may pag-asa",
+              "o": [
+                "masaya at magaan",
+                "nakakatawa",
+                "walang damdamin"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang mensahe ni Elias nang sabihin niyang alalahanin ang mga nasawi sa mahabang gabi?",
+              "a": "Alalahanin ang mga nagsakripisyo para sa bayan bago dumating ang tagumpay.",
+              "o": [
+                "Mag-ingat sa paglalakad sa gubat sa gabi.",
+                "Matulog nang maaga tuwing Noche Buena.",
+                "Kalimutan na ang nakaraan."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Ano ang ipinakikita ng sinapit ni Kapitan Tiyago?",
+              "a": "Ang pagbagsak ng isang taong walang sariling paninindigan",
+              "o": [
+                "Ang tagumpay ng isang matapang na pinuno",
+                "Ang pagbabago tungo sa kabutihan",
+                "Ang kanyang pagiging bayani"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "symbol",
+              "q": "Bakit makahulugan na sa Noche Buena naganap ang mga pagkamatay?",
+              "a": "Pinalalalim nito ang trahedya: sa gabing dapat ay masaya at banal, nagdurusa ang mga api.",
+              "o": [
+                "Dahil walang ibang araw na libre ang mga tauhan",
+                "Dahil mahilig sa Pasko si Rizal",
+                "Dahil sa gabing iyon lamang bukas ang gubat"
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

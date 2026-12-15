@@ -1,0 +1,1582 @@
+{
+  "id": "grade8-read-week1",
+  "title": "Grade 8 reading, week 1",
+  "grade": "8",
+  "week": 1,
+  "skills": [
+    "g8-eng-argument",
+    "g8-fil-florante"
+  ],
+  "lessons": {
+    "g8-eng-argument": {
+      "lang": "en",
+      "guide": {
+        "title": "Reading an argument",
+        "points": [
+          "Claim: the position the writer wants you to accept. Ask, \"What is this writer trying to make me believe or do?\"",
+          "Evidence: the proof given for the claim: facts, numbers, examples, what experts or witnesses found.",
+          "Reasoning: the link that explains why the evidence proves the claim.",
+          "Counterargument: the other side's view. A strong writer states it fairly and then answers it (the rebuttal).",
+          "Judge the evidence: is it relevant, is it enough, and does it come from someone who would know?"
+        ]
+      },
+      "passages": [
+        {
+          "id": "garden",
+          "title": "Keep the School Garden",
+          "paras": [
+            "The school board plans to turn our vegetable garden into a parking lot for teachers. This would be a mistake. The garden should stay.",
+            "Last school year, the garden supplied pechay, kangkong and string beans to the feeding program three times a week. According to the school nurse, the number of underweight pupils in Grade 4 dropped from 31 to 19 during the year the program used garden vegetables. Pupils also learn science there: Grade 6 classes test soil and track plant growth in the garden every quarter.",
+            "Some say teachers need the parking space. That is a fair concern, but the empty lot behind the covered court could hold the same number of cars with less cost to clear. Losing the garden would cost us far more than a few steps of walking."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "What is the writer's main claim?",
+              "a": "The school garden should not be turned into a parking lot.",
+              "o": [
+                "Teachers do not need parking.",
+                "The feeding program should serve more vegetables.",
+                "Grade 6 pupils should study soil."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Which detail is the strongest evidence for the claim?",
+              "a": "Underweight Grade 4 pupils dropped from 31 to 19 when the program used garden vegetables.",
+              "o": [
+                "The garden grows pechay and kangkong.",
+                "Teachers would have to walk a few more steps.",
+                "The empty lot is behind the covered court."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "counter",
+              "q": "Which sentence states the counterargument?",
+              "a": "Some say teachers need the parking space.",
+              "o": [
+                "The garden should stay.",
+                "Pupils also learn science there.",
+                "Losing the garden would cost us far more than a few steps of walking."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "reason",
+              "q": "How does the writer answer the counterargument?",
+              "a": "By offering another place for parking that costs less to prepare",
+              "o": [
+                "By saying teachers should take the jeepney",
+                "By saying the concern is foolish",
+                "By ignoring it"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "fact",
+              "q": "Which statement is an opinion?",
+              "a": "Losing the garden would cost us far more than a few steps of walking.",
+              "o": [
+                "The garden supplied vegetables three times a week.",
+                "Grade 6 classes test soil in the garden every quarter.",
+                "The school board plans to build a parking lot."
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plastic",
+          "title": "A Letter to the Barangay Council",
+          "paras": [
+            "Dear Council Members: I am writing to ask you to ban single-use plastic bags at our public market.",
+            "Every rainy season, our streets flood after even a short downpour. When the drainage canals were cleared last August, the barangay team reported that most of what they pulled out was plastic bags and wrappers. Clogged canals mean water has nowhere to go. Neighboring towns that have limited plastic bags at their markets now require shoppers to bring bayong or reusable bags, and vendors there have adjusted.",
+            "I understand that vendors worry about cost. The council could give each stall a starter supply of paper bags for the first month while shoppers get used to the change. A small cost now is better than a flooded street every July."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "What does the writer want the council to do?",
+              "a": "Ban single-use plastic bags at the public market",
+              "o": [
+                "Clean the drainage canals every August",
+                "Give vendors free stalls",
+                "Close the market during the rainy season"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "reason",
+              "q": "Which statement best explains how the evidence supports the claim?",
+              "a": "Plastic bags clog the canals, so fewer bags would mean less flooding.",
+              "o": [
+                "Bayong are more beautiful than plastic bags.",
+                "Vendors in other towns are richer.",
+                "Rain is heavier in July than in August."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "counter",
+              "q": "What concern does the writer expect from the other side?",
+              "a": "That the change will cost vendors money",
+              "o": [
+                "That shoppers like plastic bags better",
+                "That paper bags cause flooding",
+                "That the canals are already clean"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "What is the main purpose of the letter?",
+              "a": "To persuade",
+              "o": [
+                "To entertain",
+                "To describe the market",
+                "To tell a personal story"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, a \"downpour\" is…",
+              "a": "a sudden heavy rain",
+              "o": [
+                "a broken pipe",
+                "a drainage canal",
+                "a market stall"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phones",
+          "title": "Phones as Tools",
+          "paras": [
+            "Our school bans phones in every classroom. I believe teachers should be allowed to let students use phones for research during set parts of a lesson.",
+            "Many of us have no computer at home, and the library has only six computers for over a thousand students. A phone is the only device most of us own that can look up a word, check a source or open an online map. When Ms. Reyes let our class use phones for twenty minutes to find data on rainfall, every group finished its graph in one period instead of two.",
+            "Of course, phones can distract. That is why the rule should be \"phones up only when the teacher says so,\" not \"phones always.\" A clear limit teaches self-control better than a total ban does."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "Which sentence states the writer's claim?",
+              "a": "Teachers should be allowed to let students use phones for research during set parts of a lesson.",
+              "o": [
+                "Our school bans phones in every classroom.",
+                "Phones can distract.",
+                "The library has only six computers."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "What example does the writer give as evidence?",
+              "a": "A class finished its rainfall graphs faster when phones were allowed for twenty minutes.",
+              "o": [
+                "Most students prefer phones to books.",
+                "Teachers use phones to call parents.",
+                "Phones are cheaper than computers."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "counter",
+              "q": "How does the writer deal with the idea that phones distract?",
+              "a": "Agrees it is a risk and proposes a limit set by the teacher",
+              "o": [
+                "Says it is never true",
+                "Blames the teachers for distractions",
+                "Does not mention it"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why does the writer mention the six library computers?",
+              "a": "To show that most students have few other ways to do online research at school",
+              "o": [
+                "To complain about the librarian",
+                "To ask for more books",
+                "To prove phones are faster than computers"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "The tone of the passage is best described as…",
+              "a": "reasonable and balanced",
+              "o": [
+                "angry and insulting",
+                "sad and hopeless",
+                "joking and silly"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reading-center",
+          "title": "Open the Reading Center on Weekends",
+          "paras": [
+            "The barangay reading center is open only on weekdays from eight to five, when most of us are in school and most parents are at work. It should open on Saturdays.",
+            "A weekday schedule means the people who most need the center cannot use it. When the center tried Saturday hours for one month during the summer, the sign-in book showed more visitors on four Saturdays than on all the weekdays of that month put together. Many were children who came with their parents.",
+            "Opening one more day will cost money for a staff member. But volunteers from the high school's reading club have offered to help, so the added cost can be kept small."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the passage mostly about?",
+              "a": "Why the reading center should open on Saturdays",
+              "o": [
+                "How to join the high school reading club",
+                "Why parents should read to their children",
+                "How much a staff member costs"
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Which evidence best supports the claim?",
+              "a": "Four Saturdays drew more visitors than all the weekdays of that month together.",
+              "o": [
+                "The center is open from eight to five.",
+                "Volunteers have offered to help.",
+                "Children came with their parents."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "reason",
+              "q": "Why does the writer say the weekday schedule is a problem?",
+              "a": "It is open when most students and parents cannot come.",
+              "o": [
+                "It closes too early for the staff.",
+                "It has too many visitors on weekdays.",
+                "It is too expensive to run."
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "counter",
+              "q": "What objection does paragraph 3 answer?",
+              "a": "That opening one more day will cost money",
+              "o": [
+                "That children do not like reading",
+                "That the center has too few books",
+                "That Saturday is a rest day for everyone"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "What can be inferred from the summer trial?",
+              "a": "Demand for the center is higher than weekday numbers suggest.",
+              "o": [
+                "The center should close on weekdays.",
+                "Parents do not read.",
+                "Volunteers ran the center in summer."
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "water",
+          "title": "Water, Not Soft Drinks",
+          "paras": [
+            "Our canteen sells three kinds of soft drinks but no clean drinking water except in small bottles that cost more than the soft drinks. The school should install free water stations and stop selling sugary drinks.",
+            "The Department of Health has long warned that sugary drinks add to tooth decay and weight problems in children. Water is what our bodies need in the heat, and students who drink enough water are less likely to feel tired and get headaches in the afternoon.",
+            "The canteen earns from soft drinks, and some will say the school needs that money. But a school exists to keep children healthy and learning, not to sell them sugar. Parents and the PTA have already offered to raise funds for two water stations."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "What is the writer's claim?",
+              "a": "The school should install free water stations and stop selling sugary drinks.",
+              "o": [
+                "Soft drinks are cheaper than water.",
+                "The canteen should earn more money.",
+                "Students should bring their own snacks."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Which source does the writer use to give the evidence more weight?",
+              "a": "The Department of Health",
+              "o": [
+                "The canteen manager",
+                "A soft drink company",
+                "A student survey"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "counter",
+              "q": "What is the counterargument in paragraph 3?",
+              "a": "The school needs the money the canteen earns from soft drinks.",
+              "o": [
+                "Water stations are hard to clean.",
+                "Students do not like water.",
+                "The PTA has no money."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "fact",
+              "q": "Which statement is an opinion?",
+              "a": "A school exists to keep children healthy and learning, not to sell them sugar.",
+              "o": [
+                "The canteen sells three kinds of soft drinks.",
+                "Small bottles of water cost more than the soft drinks.",
+                "Parents have offered to raise funds for two water stations."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "struct",
+              "q": "How is the passage organized?",
+              "a": "A problem, a proposed solution, then an answer to an objection",
+              "o": [
+                "A story told in order of time",
+                "A comparison of two schools",
+                "A list of steps for building a water station"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "supplement",
+          "title": "An Advertisement",
+          "paras": [
+            "Tired? Weak? Failing your exams? Try SuperUtak capsules, the brain booster that everyone in Manila is talking about!",
+            "My cousin took SuperUtak for one week and got the highest score in her class. Famous basketball star Rico \"Bullet\" Santos says, \"I take it every day!\" Over a million bottles sold. Do you really want to be the only one in your class without it?",
+            "SuperUtak is 100% natural, so it is completely safe. Order now and get a second bottle free!"
+          ],
+          "qs": [
+            {
+              "t": "evidence",
+              "q": "Why is \"My cousin took SuperUtak for one week and got the highest score\" weak evidence?",
+              "a": "It is one person's story, and the high score could have other causes.",
+              "o": [
+                "It is too long to read.",
+                "Cousins never tell the truth.",
+                "It gives a number."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Why does the basketball star's statement not prove the claim?",
+              "a": "He is not an expert on medicine or the brain.",
+              "o": [
+                "He plays basketball, not volleyball.",
+                "He speaks in English.",
+                "He is too famous."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "reason",
+              "q": "\"It is 100% natural, so it is completely safe.\" What is wrong with this reasoning?",
+              "a": "Natural things are not always safe.",
+              "o": [
+                "Nothing is wrong with it.",
+                "Capsules are never natural.",
+                "It should say 99%."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "\"Do you really want to be the only one in your class without it?\" tries to persuade by…",
+              "a": "making the reader afraid of being left out",
+              "o": [
+                "giving scientific proof",
+                "explaining how the capsule works",
+                "comparing prices"
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "What is the main purpose of this text?",
+              "a": "To sell a product",
+              "o": [
+                "To report on a scientific study",
+                "To teach study skills",
+                "To tell the story of a basketball star"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mangroves",
+          "title": "Plant Mangroves, Not Only Walls",
+          "paras": [
+            "After every strong typhoon, our coastal barangay talks about building a higher concrete seawall. A wall may help, but the town should put its money first into replanting the mangroves that once lined our shore.",
+            "Mangrove roots hold the soil and slow down waves before they reach the houses. Scientists who study coasts have found that a wide belt of mangroves can reduce the height of storm waves. Mangroves also shelter young fish and crabs, which our fishermen depend on. A concrete wall does none of this, and it cracks and must be repaired.",
+            "Mangroves take years to grow, and a wall can be built in months. That is true. But the best time to plant was ten years ago; the second best time is this rainy season."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "What is the writer's main claim?",
+              "a": "The town should invest first in replanting mangroves.",
+              "o": [
+                "The town should never build a seawall.",
+                "Typhoons are becoming stronger.",
+                "Fishermen should catch more crabs."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Which statement is evidence that mangroves protect the coast?",
+              "a": "A wide belt of mangroves can reduce the height of storm waves.",
+              "o": [
+                "Mangroves take years to grow.",
+                "A wall can be built in months.",
+                "The barangay talks about a seawall after every typhoon."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "reason",
+              "q": "Why does the writer mention fish and crabs?",
+              "a": "To show a second benefit of mangroves that walls do not give",
+              "o": [
+                "To change the topic to fishing",
+                "To prove that walls are cheaper",
+                "To describe a seafood dish"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "counter",
+              "q": "What point from the other side does the writer admit is true?",
+              "a": "Mangroves take years to grow, while a wall is quick to build.",
+              "o": [
+                "Mangroves cause flooding.",
+                "Walls protect fish.",
+                "Typhoons never reach the town."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "What does \"the best time to plant was ten years ago\" suggest?",
+              "a": "The town is already late, so it should not wait any longer.",
+              "o": [
+                "The town planted mangroves ten years ago.",
+                "It is now too late to do anything.",
+                "Mangroves only grow every ten years."
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "homework",
+          "title": "No Homework on Weekends?",
+          "paras": [
+            "Some students want a rule against weekend homework. I disagree: a small amount of weekend homework, about an hour, should stay.",
+            "Skills like reading and solving equations fade quickly without practice. Two days with no practice at all means Monday starts with reviewing what we already learned on Friday. An hour of practice keeps the lesson fresh without taking over the weekend.",
+            "Students who help their families on weekends, in the store or on the farm, have a real problem with heavy homework. The answer is to keep it short and to give it on Friday so that students can plan their time, not to ban it."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "What position does the writer take?",
+              "a": "A small amount of weekend homework should stay.",
+              "o": [
+                "All homework should be banned.",
+                "Homework should be given only on Mondays.",
+                "Students should not help their families."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "reason",
+              "q": "What reasoning does the writer give?",
+              "a": "Skills fade without practice, so a short practice keeps them fresh.",
+              "o": [
+                "Teachers need something to grade.",
+                "Students have nothing to do on weekends.",
+                "Parents want more homework."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "counter",
+              "q": "Which group's concern does the writer recognize?",
+              "a": "Students who help their families on weekends",
+              "o": [
+                "Teachers who dislike grading",
+                "Parents who work abroad",
+                "Students who live near the school"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Which kind of support would make this argument stronger?",
+              "a": "Results from a study comparing students with and without weekend practice",
+              "o": [
+                "A longer list of the writer's feelings",
+                "A photo of a classroom",
+                "The name of the writer's favorite subject"
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "The writer's tone is best described as…",
+              "a": "firm but fair",
+              "o": [
+                "furious",
+                "mocking",
+                "uncertain and confused"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bike-lane",
+          "title": "Make Room for Bicycles",
+          "paras": [
+            "More students in our town now ride bicycles to school, especially since fares went up. The municipal council should paint a protected bike lane along the national road from the plaza to the high school.",
+            "Right now, cyclists share the road with tricycles, jeepneys and trucks. Our school guidance office recorded several bicycle accidents near the school gate last year, most of them where the road narrows by the bridge. A marked lane with simple barriers tells drivers where cyclists will be, and it tells cyclists where to ride.",
+            "Shop owners may worry about losing parking spaces in front of their stores. Yet in towns that have added bike lanes, cyclists often stop to buy along the way, and a cyclist needs far less space to park than a car."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "What does the writer propose?",
+              "a": "A protected bike lane from the plaza to the high school",
+              "o": [
+                "Lower jeepney fares",
+                "A new bridge near the school",
+                "More parking spaces for shop owners"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "What evidence shows that the problem is real?",
+              "a": "Bicycle accidents recorded near the school gate last year",
+              "o": [
+                "Fares went up.",
+                "Cyclists need less space than cars.",
+                "The road goes from the plaza to the high school."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "reason",
+              "q": "How would a marked lane make riding safer, according to the writer?",
+              "a": "It shows drivers and cyclists where each should be.",
+              "o": [
+                "It makes bicycles go faster.",
+                "It stops trucks from using the road.",
+                "It closes the bridge to tricycles."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "counter",
+              "q": "How does the writer answer the shop owners' concern?",
+              "a": "By saying cyclists may stop to buy and need little parking space",
+              "o": [
+                "By saying shop owners do not matter",
+                "By offering free bicycles to shop owners",
+                "By moving the stores"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 1, a \"protected\" bike lane is one that is…",
+              "a": "kept separate from cars by barriers",
+              "o": [
+                "watched by police at all times",
+                "painted in a bright color only",
+                "closed on weekends"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "recess",
+          "title": "A Longer Recess",
+          "paras": [
+            "Our recess is only fifteen minutes, barely enough time to line up at the canteen. It should be extended to thirty minutes.",
+            "Research on children's learning has linked short breaks for movement and play to better attention in class afterward. In our own class, Sir Dela Cruz noticed that we answered more questions correctly on days when the morning program ran short and recess ran long. Recess is also when we make friends outside our section and learn to settle our own disagreements.",
+            "Critics say a longer recess takes time away from lessons. But fifteen more minutes of focused attention may teach more than fifteen more minutes of tired students staring at the board."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "What is the claim?",
+              "a": "Recess should be extended to thirty minutes.",
+              "o": [
+                "The canteen line is too long.",
+                "Lessons should be shorter.",
+                "Students should make more friends."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Which piece of evidence is the weakest?",
+              "a": "One teacher's observation of one class on a few days",
+              "o": [
+                "Research linking breaks to better attention",
+                "The fact that recess is fifteen minutes",
+                "The time it takes to line up at the canteen"
+              ]
+            },
+            {
+              "t": "counter",
+              "q": "What is the critics' argument?",
+              "a": "A longer recess takes time away from lessons.",
+              "o": [
+                "Recess is too noisy.",
+                "The canteen will run out of food.",
+                "Students do not like to play."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "reason",
+              "q": "What reasoning does the writer use to answer the critics?",
+              "a": "Better attention after a break can make up for less lesson time.",
+              "o": [
+                "Lessons are not important.",
+                "Teachers also need a break.",
+                "Tired students should go home early."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "The second paragraph mainly…",
+              "a": "gives reasons and evidence for the claim",
+              "o": [
+                "tells a funny story",
+                "describes the canteen",
+                "answers the critics"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g8-fil-florante": {
+      "lang": "fil",
+      "guide": {
+        "title": "Pagbasa ng awit",
+        "points": [
+          "Ang Florante at Laura ay awit: tulang pasalaysay na may labindalawang pantig bawat taludtod at apat na taludtod bawat saknong. Inilathala ito ni Francisco Balagtas noong 1838.",
+          "Ang mga teksto rito ay sarili naming buod. Ang ilang taludtod na sinipi ay mula sa orihinal na akda ni Balagtas.",
+          "Alegorya ang akda: ang mga pangyayari sa Albanya ay maaaring basahin bilang larawan ng kalagayan ng Pilipinas noong panahon ng mga Espanyol.",
+          "Sa pagbasa ng talinghaga, itanong: ano ang literal na sinasabi, at ano ang tunay na ibig sabihin?",
+          "Kilalanin ang tauhan sa kanyang ginagawa at pinipili, at itanong kung anong aral ang dala ng kanyang sinapit."
+        ]
+      },
+      "chars": [
+        {
+          "name": "Florante",
+          "who": "anak ni Duke Briseo ng Albanya; magiting na heneral"
+        },
+        {
+          "name": "Laura",
+          "who": "anak ni Haring Linceo; minamahal ni Florante"
+        },
+        {
+          "name": "Aladin",
+          "who": "prinsipe ng Persya; nagligtas kay Florante sa gubat"
+        },
+        {
+          "name": "Flerida",
+          "who": "minamahal ni Aladin; nagligtas kay Laura"
+        },
+        {
+          "name": "Konde Adolfo",
+          "who": "kaaway ni Florante mula pagkabata; nang-agaw ng trono ng Albanya"
+        },
+        {
+          "name": "Duke Briseo",
+          "who": "ama ni Florante; tapat na tagapayo ng hari"
+        },
+        {
+          "name": "Prinsesa Floresca",
+          "who": "ina ni Florante, mula sa Krotona"
+        },
+        {
+          "name": "Haring Linceo",
+          "who": "hari ng Albanya, ama ni Laura"
+        },
+        {
+          "name": "Menandro",
+          "who": "matalik na kaibigan ni Florante mula sa Atenas"
+        },
+        {
+          "name": "Antenor",
+          "who": "guro ni Florante sa Atenas"
+        },
+        {
+          "name": "Sultan Ali-Adab",
+          "who": "ama ni Aladin; umagaw kay Flerida"
+        },
+        {
+          "name": "Menalipo",
+          "who": "pinsan ni Florante na nagligtas sa kanya noong sanggol"
+        }
+      ],
+      "passages": [
+        {
+          "id": "balagtas",
+          "title": "Si Balagtas at ang Kanyang Awit",
+          "paras": [
+            "Si Francisco Balagtas ay isinilang sa Bigaa, Bulacan, noong 1788. Ang kanyang pinakatanyag na akda, ang Florante at Laura, ay inilathala noong 1838. Sa aming palagay, wala pang makatang Tagalog na nakapantay sa kanyang husay.",
+            "Inialay niya ang awit \"Kay Selya,\" ang babaeng minahal niya noong kanyang kabataan. Sa paghahandog na ito ay ginugunita niya ang kanilang pagmamahalan na nauwi sa paghihiwalay.",
+            "Noong panahong iyon ay mahigpit ang pagsusuri ng pamahalaang Espanyol sa mga aklat. Kaya inilagay ni Balagtas ang kuwento sa malayong kaharian ng Albanya. Sa pamamagitan nito ay naipahayag niya, nang hindi tuwiran, ang kaapihan, ang kataksilan at ang pang-aabuso sa kapangyarihan na nararanasan din ng kanyang mga kababayan."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Kanino inialay ni Balagtas ang Florante at Laura?",
+              "a": "Kay Selya, ang babaeng minahal niya noong kabataan",
+              "o": [
+                "Sa hari ng Espanya",
+                "Sa kanyang ina",
+                "Kay Laura, ang tunay na prinsesa"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit sa malayong Albanya inilagay ni Balagtas ang kuwento?",
+              "a": "Upang maipahayag ang puna sa lipunan nang hindi tuwiran at makaiwas sa sensura",
+              "o": [
+                "Dahil doon siya ipinanganak",
+                "Dahil hindi niya kilala ang Pilipinas",
+                "Dahil ayaw niyang mabasa ito ng mga Pilipino"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"hindi tuwiran\" ay nangangahulugang…",
+              "a": "sa paraang pahiwatig, hindi lantaran",
+              "o": [
+                "sa maling paraan",
+                "nang mabilis",
+                "nang malakas"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang pangunahing layunin ng teksto?",
+              "a": "Magbigay ng kaalaman tungkol sa may-akda at sa pinagmulan ng awit",
+              "o": [
+                "Manghikayat na bumili ng aklat",
+                "Magkuwento ng isang alamat",
+                "Ilarawan ang gubat ng Albanya"
+              ]
+            },
+            {
+              "t": "fact",
+              "q": "Alin ang opinyon?",
+              "a": "Wala pang makatang Tagalog na nakapantay sa kanyang husay.",
+              "o": [
+                "Isinilang si Balagtas sa Bigaa, Bulacan, noong 1788.",
+                "Inilathala ang Florante at Laura noong 1838.",
+                "Inialay ni Balagtas ang awit \"Kay Selya.\""
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gubat",
+          "title": "Sa Madilim na Gubat",
+          "src": "Sariling buod ng simula ng Florante at Laura (Francisco Balagtas, 1838).",
+          "quote": {
+            "text": "Sa isang madilim, gubat na mapanglaw, / dawag na matinik ay walang pagitan",
+            "from": "Florante at Laura, Francisco Balagtas (1838)"
+          },
+          "paras": [
+            "Nagsisimula ang awit sa isang madilim at mapanglaw na gubat sa hangganan ng Albanya. Halos hindi tumatagos ang liwanag ng araw sa makakapal na sanga. Matinik ang mga halaman, at naririnig ang huni ng mga ibong mandaragit at ang ungol ng mababangis na hayop.",
+            "Sa gitna ng gubat na ito ay may isang binatang nakagapos sa puno. Siya si Florante. Sugatan siya, gutom, at nag-iisa. Sa kanyang mga panaghoy ay naririnig ang matinding sakit ng katawan at ng kalooban."
+          ],
+          "qs": [
+            {
+              "t": "mood",
+              "q": "Anong damdamin o atmospera ang nililikha ng paglalarawan sa gubat?",
+              "a": "nakakatakot at mapanglaw",
+              "o": [
+                "masaya at masigla",
+                "payapa at maaliwalas",
+                "nakakatawa"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ang \"mapanglaw\" ay nangangahulugang…",
+              "a": "malungkot at nakapanghihilakbot",
+              "o": [
+                "maliwanag",
+                "mabango",
+                "malawak at maaliwalas"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "symbol",
+              "q": "Ano ang maaaring isinisimbolo ng madilim na gubat?",
+              "a": "Ang madilim at mapanganib na kalagayan ng bayang inaapi",
+              "o": [
+                "Ang kasaganaan ng kalikasan",
+                "Ang kasiyahan ng pag-ibig",
+                "Ang kayamanan ng Albanya"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang kalagayan ni Florante nang una siyang makita sa awit?",
+              "a": "Nakagapos sa puno, sugatan at nag-iisa",
+              "o": [
+                "Nakasakay sa kabayo patungong digmaan",
+                "Nakaupo sa trono ng Albanya",
+                "Nag-aaral sa Atenas"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit kaya sinimulan ni Balagtas ang awit sa ganitong tagpuan?",
+              "a": "Upang agad maramdaman ng mambabasa ang panganib at hirap ng tauhan",
+              "o": [
+                "Upang ipakita ang ganda ng Albanya",
+                "Upang magturo ng pangalan ng mga puno",
+                "Upang magpatawa sa simula"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hinagpis",
+          "title": "Ang Hinagpis ni Florante",
+          "src": "Sariling buod ng panaghoy ni Florante ng Florante at Laura (Francisco Balagtas, 1838).",
+          "quote": {
+            "text": "Sa loob at labas ng bayan kong sawi, / kaliluha'y siyang nangyayaring hari",
+            "from": "Florante at Laura, Francisco Balagtas (1838)"
+          },
+          "paras": [
+            "Sa kanyang panaghoy ay ikinuwento ni Florante ang kasawian ng Albanya. Inagaw ni Konde Adolfo ang trono. Pinatay ang mabuting Haring Linceo at ang ama ni Florante na si Duke Briseo. Ang mga tapat at marunong ay ipinapatay o ipinatapon, at ang mga taksil ang ginagantimpalaan.",
+            "Ngunit higit sa lahat ay nasasaktan siya sa isang hinala: na si Laura, ang kanyang pinakamamahal, ay nakalimot na sa kanya at napasakamay na ni Adolfo. Mas masakit daw ito sa kanya kaysa sa lahat ng sugat sa kanyang katawan."
+          ],
+          "qs": [
+            {
+              "t": "figure",
+              "q": "Ano ang ibig sabihin ng \"kaliluha'y siyang nangyayaring hari\"?",
+              "a": "Ang kataksilan ang naghahari sa bayan.",
+              "o": [
+                "Isang taksil ang tunay na anak ng hari.",
+                "Ang hari ay nagtatago sa gubat.",
+                "Walang hari ang Albanya."
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Sino ang umagaw sa trono ng Albanya?",
+              "a": "Konde Adolfo",
+              "o": [
+                "Aladin",
+                "Menandro",
+                "Sultan Ali-Adab"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang higit na nagpapahirap kay Florante, ayon sa talata 2?",
+              "a": "Ang hinalang nakalimot na sa kanya si Laura",
+              "o": [
+                "Ang gutom at uhaw",
+                "Ang sugat sa kanyang katawan",
+                "Ang takot sa mababangis na hayop"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Anong kalagayang panlipunan ang inilalarawan ng talata 1?",
+              "a": "Isang bayang pinamumunuan ng mga taksil, kung saan inaapi ang mabubuti",
+              "o": [
+                "Isang bayang mayaman at payapa",
+                "Isang bayang walang batas ngunit masaya",
+                "Isang bayang tapat ang lahat ng pinuno"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"ipinatapon\" ay nangangahulugang…",
+              "a": "pinaalis at pinatira sa malayong lugar bilang parusa",
+              "o": [
+                "binigyan ng gantimpala",
+                "itinapon ang basura",
+                "pinaupo sa trono"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aladin",
+          "title": "Si Aladin at ang Dalawang Leon",
+          "src": "Sariling buod ng pagdating ni Aladin ng Florante at Laura (Francisco Balagtas, 1838).",
+          "paras": [
+            "Hindi alam ni Florante na may nakaririnig sa kanya. Si Aladin, isang prinsipe mula sa Persya, ay naglalakad din sa gubat at may sarili ring dinadalang sakit ng kalooban.",
+            "Biglang lumitaw ang dalawang gutom na leon at lumapit kay Florante. Tumakbo si Aladin, nilabanan at pinatay ang dalawang leon, at kinalagan ang nakagapos na binata. Inalagaan niya si Florante hanggang sa ito ay manumbalik ang lakas.",
+            "Nagulat si Florante nang malamang Moro ang tumulong sa kanya, sapagkat magkaaway ang kanilang mga bayan. Ngunit sa gubat na iyon, hindi relihiyon o bayan ang nanaig kundi ang pagmamalasakit ng isang tao sa kapwa."
+          ],
+          "qs": [
+            {
+              "t": "char",
+              "q": "Anong katangian ni Aladin ang ipinakita sa pagliligtas kay Florante?",
+              "a": "Matapang at may malasakit sa kapwa, kahit sa kaaway",
+              "o": [
+                "Sakim at mapaghiganti",
+                "Duwag at mapagtago",
+                "Mayabang at mapagmataas"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Anong mahalagang mensahe ang ipinakikita ng bahaging ito?",
+              "a": "Ang kabutihan sa kapwa ay higit sa pagkakaiba ng relihiyon at bayan.",
+              "o": [
+                "Laging magkaaway ang magkaibang bayan.",
+                "Mapanganib ang maglakad sa gubat.",
+                "Ang mga leon ay kaaway ng tao."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit nagulat si Florante nang makilala ang tumulong sa kanya?",
+              "a": "Dahil magkaaway ang bayan ni Aladin at ang kanyang bayan",
+              "o": [
+                "Dahil kapatid pala niya si Aladin",
+                "Dahil babae pala ang tumulong",
+                "Dahil kilalang taksil si Aladin"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"kinalagan\" ay nangangahulugang…",
+              "a": "tinanggal ang gapos",
+              "o": [
+                "tinalian nang mahigpit",
+                "iniwan",
+                "sinugatan"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang unang ginawa ni Aladin nang lumapit ang mga leon?",
+              "a": "Nilabanan at pinatay ang mga leon",
+              "o": [
+                "Kinalagan si Florante",
+                "Inalagaan si Florante",
+                "Tumakbo palayo"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kabataan",
+          "title": "Ang Kabataan ni Florante",
+          "src": "Sariling buod ng pagsasalaysay ni Florante sa kanyang kabataan ng Florante at Laura (Francisco Balagtas, 1838).",
+          "quote": {
+            "text": "Ang laki sa layaw karaniwa'y hubad / sa bait at muni't sa hatol ay salat",
+            "from": "Florante at Laura, Francisco Balagtas (1838)"
+          },
+          "paras": [
+            "Isinalaysay ni Florante kay Aladin ang kanyang buhay. Anak siya ni Duke Briseo at ni Prinsesa Floresca. Noong sanggol pa siya ay muntik na siyang madagit ng isang buwitre, ngunit iniligtas siya ng pinsan niyang si Menalipo sa pamamagitan ng pana. Minsan naman ay inagaw ng isang halkon ang palawit na kupidong diyamante sa kanyang dibdib.",
+            "Lumaki siya sa piling ng mapagmahal na mga magulang. Ngunit nagpasya ang kanyang ama na ipadala siya sa Atenas upang mag-aral. Naniniwala si Duke Briseo na ang batang lumaki sa layaw ay kadalasang kulang sa bait at sa tamang pagpapasya, kaya kailangan niyang matuto at masubok sa malayo."
+          ],
+          "qs": [
+            {
+              "t": "figure",
+              "q": "Ano ang ibig sabihin ng \"Ang laki sa layaw karaniwa'y hubad / sa bait at muni't sa hatol ay salat\"?",
+              "a": "Ang batang lumaki sa labis na layaw ay kadalasang kulang sa talino at mabuting pagpapasya.",
+              "o": [
+                "Ang batang mayaman ay laging walang damit.",
+                "Ang batang masipag ay laging pinapalayaw.",
+                "Ang batang matalino ay hindi kailangang mag-aral."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit ipinadala si Florante sa Atenas?",
+              "a": "Upang matuto at hindi lumaking palayaw",
+              "o": [
+                "Upang doon na manirahan habambuhay",
+                "Upang makaiwas sa buwitre",
+                "Upang hanapin ang kupidong diyamante"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Sino ang nagligtas kay Florante mula sa buwitre?",
+              "a": "Si Menalipo, ang kanyang pinsan",
+              "o": [
+                "Si Aladin",
+                "Si Duke Briseo",
+                "Si Menandro"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "value",
+              "q": "Anong pagpapahalaga ang itinuturo ng pasya ni Duke Briseo?",
+              "a": "Ang tunay na pagmamahal ng magulang ay naghahanda sa anak sa buhay, hindi lamang nagpapalayaw.",
+              "o": [
+                "Dapat ibigay ng magulang ang lahat ng gusto ng anak.",
+                "Hindi kailangang mag-aral ang anak ng maharlika.",
+                "Mas mabuting manatili ang anak sa bahay habambuhay."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"madagit\" ay nangangahulugang…",
+              "a": "masunggaban at matangay ng ibon",
+              "o": [
+                "mahulog sa ilog",
+                "makagat ng aso",
+                "maligaw sa gubat"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atenas",
+          "title": "Sa Atenas",
+          "src": "Sariling buod ng pag-aaral ni Florante sa Atenas ng Florante at Laura (Francisco Balagtas, 1838).",
+          "paras": [
+            "Sa Atenas ay naging guro ni Florante ang marunong na si Antenor. Doon din niya nakilala si Menandro, pamangkin ng guro, na naging matalik niyang kaibigan. Naroon din si Adolfo, isang kababayang mas matanda sa kanya na hinahangaan ng lahat dahil sa kunwaring kabaitan.",
+            "Habang lumalaki ang husay at kabantugan ni Florante, lumalaki rin ang inggit ni Adolfo. Isang araw ay nagtanghal ang mga mag-aaral ng isang dula. Sa gitna ng palabas ay tunay na inundayan ni Adolfo si Florante ng espada upang patayin. Si Menandro ang sumalag sa espada at nagligtas sa kanyang kaibigan.",
+            "Pagkatapos ng pangyayaring iyon ay umuwi si Adolfo sa Albanya. Ngunit hindi pa tapos ang kanyang inggit."
+          ],
+          "qs": [
+            {
+              "t": "char",
+              "q": "Ano ang tunay na ugali ni Adolfo na lumitaw sa Atenas?",
+              "a": "Mainggitin at mapagkunwari",
+              "o": [
+                "Mapagpakumbaba at tapat",
+                "Masipag at matulungin",
+                "Mahiyain at tahimik"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Paano iniligtas ni Menandro si Florante?",
+              "a": "Sinalag niya ang espada ni Adolfo sa gitna ng dula.",
+              "o": [
+                "Isinumbong niya si Adolfo sa guro bago ang dula.",
+                "Itinago niya si Florante sa kanilang bahay.",
+                "Hinamon niya si Adolfo sa isang labanan."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng pangungusap na \"hindi pa tapos ang kanyang inggit\"?",
+              "a": "Muling gagawa ng masama si Adolfo laban kay Florante.",
+              "o": [
+                "Magiging magkaibigan na sina Adolfo at Florante.",
+                "Magsisisi na si Adolfo.",
+                "Mananatili si Adolfo sa Atenas."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"inundayan\" ay nangangahulugang…",
+              "a": "tinaga o inambaan ng sandata",
+              "o": [
+                "niyakap",
+                "binati",
+                "tinuruan"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Anong aral ang makukuha sa ugnayan nina Florante at Menandro?",
+              "a": "Mahalaga ang tapat na kaibigang handang magsakripisyo.",
+              "o": [
+                "Hindi dapat magtiwala sa sinumang kaibigan.",
+                "Ang dula ay mapanganib.",
+                "Ang guro ang laging nagliligtas sa mag-aaral."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "krotona",
+          "title": "Ang Pagliligtas sa Krotona",
+          "src": "Sariling buod ng pagbabalik ni Florante sa Albanya ng Florante at Laura (Francisco Balagtas, 1838).",
+          "paras": [
+            "Sa Atenas ay dumating kay Florante ang balitang namatay ang kanyang ina. Umuwi siya sa Albanya na may mabigat na kalooban. Pagdating doon ay may sugo mula sa Krotona, ang bayan ng kanyang ina, na humihingi ng saklolo: kinukubkob ito ng hukbo ng Persya sa pamumuno ni Heneral Osmalik.",
+            "Pinamunuan ni Florante ang hukbo ng Albanya at iniligtas ang Krotona. Sa palasyo ng Albanya ay nakilala niya si Laura, ang anak ni Haring Linceo, at agad siyang umibig. Mula noon ay sunud-sunod ang kanyang tagumpay sa digmaan, at lalo siyang hinangaan ng bayan."
+          ],
+          "qs": [
+            {
+              "t": "seq",
+              "q": "Ano ang nangyari bago umuwi si Florante sa Albanya?",
+              "a": "Nabalitaan niyang namatay ang kanyang ina.",
+              "o": [
+                "Nakilala niya si Laura.",
+                "Iniligtas niya ang Krotona.",
+                "Pinatay ni Adolfo ang hari."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Bakit humingi ng saklolo ang Krotona?",
+              "a": "Kinukubkob ito ng hukbo ng Persya.",
+              "o": [
+                "Tinamaan ito ng lindol.",
+                "Nagkaroon ng taggutom.",
+                "Inagaw ni Adolfo ang trono nito."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"kinukubkob\" ay nangangahulugang…",
+              "a": "pinaliligiran at sinasalakay ng kaaway",
+              "o": [
+                "ipinagdiriwang",
+                "binibisita",
+                "pinapaganda"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit kaya lalong nainggit si Adolfo kay Florante matapos ang mga pangyayaring ito?",
+              "a": "Dahil lalong hinangaan ng bayan si Florante at siya ang inibig ni Laura",
+              "o": [
+                "Dahil natalo si Florante sa digmaan",
+                "Dahil umalis si Florante sa Albanya",
+                "Dahil naging kaibigan ni Adolfo si Laura"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Anong katangian ni Florante ang ipinakikita ng pagtugon niya sa Krotona?",
+              "a": "Handang ipagtanggol ang bayan at kapwa",
+              "o": [
+                "Makasarili",
+                "Duwag",
+                "Tamad"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kataksilan",
+          "title": "Ang Kataksilan ni Adolfo",
+          "src": "Sariling buod ng pag-agaw ni Adolfo sa kapangyarihan ng Florante at Laura (Francisco Balagtas, 1838).",
+          "paras": [
+            "Habang nasa labanan si Florante sa malayo, nakatanggap siya ng sulat na tila mula sa hari at nag-uutos na umuwi siya agad. Sumunod siya. Ngunit pagdating sa Albanya ay dinakip siya ng mga kawal ni Adolfo, sapagkat bihag na pala ng taksil ang buong kaharian.",
+            "Pinatay ang hari at si Duke Briseo. Ikinulong si Florante, at pagkatapos ay dinala sa gubat at iginapos sa puno upang doon mamatay. Sinamantala ni Adolfo ang kanyang kapangyarihan upang pilitin si Laura na pakasal sa kanya."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng salitang \"tila\" sa unang pangungusap?",
+              "a": "Hindi talaga ang hari ang sumulat; isa itong panlilinlang.",
+              "o": [
+                "Napakaganda ng pagkakasulat ng liham.",
+                "Ang hari mismo ang naghatid ng liham.",
+                "Walang sulat na dumating."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Paano ilalarawan si Adolfo batay sa bahaging ito?",
+              "a": "Tuso, taksil at uhaw sa kapangyarihan",
+              "o": [
+                "Tapat at makatarungan",
+                "Mahiyain at mapagpakumbaba",
+                "Mapagpatawad at mabait"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "symbol",
+              "q": "Sa alegorya ng awit, maaaring kumatawan si Adolfo sa…",
+              "a": "mga pinunong nang-aabuso sa kapangyarihan",
+              "o": [
+                "mga magsasakang masisipag",
+                "mga gurong marunong",
+                "mga batang palayaw"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang nais ipilit ni Adolfo kay Laura?",
+              "a": "Na pakasal ito sa kanya",
+              "o": [
+                "Na umalis ito sa Albanya",
+                "Na sumulat ito kay Florante",
+                "Na tumakas ito sa gubat"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Anong babala ang dala ng bahaging ito?",
+              "a": "Mapanganib ang pagtitiwala nang walang pag-iingat sa mga taong mapagkunwari.",
+              "o": [
+                "Huwag sumulat ng liham.",
+                "Laging umuwi agad kapag tinawag.",
+                "Ang digmaan ay laging nagtatapos nang masaya."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flerida",
+          "title": "Ang Kuwento ni Aladin at Flerida",
+          "src": "Sariling buod ng salaysay ni Aladin ng Florante at Laura (Francisco Balagtas, 1838).",
+          "quote": {
+            "text": "O pagsintang labis na makapangyarihan, / sampung mag-aama'y iyong nasasaklaw",
+            "from": "Florante at Laura, Francisco Balagtas (1838)"
+          },
+          "paras": [
+            "Ikinuwento naman ni Aladin ang kanyang kasawian. Mahal niya si Flerida, ngunit ang kanyang sariling ama, si Sultan Ali-Adab, ay umibig din dito. Nang matalo si Aladin sa isang labanan, ipinahuli siya ng ama at hinatulan ng kamatayan.",
+            "Upang mailigtas ang buhay ni Aladin, pumayag si Flerida na pakasal sa sultan. Ang hatol kay Aladin ay ginawang pagpapatapon na lamang. Ngunit bago ang kasal ay tumakas si Flerida, nagbalatkayong kawal, at hinanap si Aladin."
+          ],
+          "qs": [
+            {
+              "t": "figure",
+              "q": "Ano ang ibig sabihin ng \"O pagsintang labis na makapangyarihan, / sampung mag-aama'y iyong nasasaklaw\"?",
+              "a": "Napakalakas ng pag-ibig; kaya nitong paglabanin kahit ang mag-ama.",
+              "o": [
+                "Ang pag-ibig ay para lamang sa mga hari.",
+                "Sampung anak ang mayroon ang sultan.",
+                "Dapat sundin ng anak ang lahat ng utos ng ama."
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang tunay na dahilan ng pagpaparusa ng sultan kay Aladin, ayon sa salaysay?",
+              "a": "Nais ng sultan na makuha si Flerida.",
+              "o": [
+                "Nagnakaw si Aladin sa palasyo.",
+                "Umibig si Aladin sa isang Kristiyano.",
+                "Tumakas si Aladin sa paaralan."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Anong katangian ni Flerida ang ipinakikita ng kanyang pagpayag at pagtakas?",
+              "a": "Mapagsakripisyo at matapang",
+              "o": [
+                "Sakim at makasarili",
+                "Mahina at sunud-sunuran",
+                "Mapaghiganti at malupit"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"nagbalatkayo\" ay nangangahulugang…",
+              "a": "nagkunwari o nagbihis upang hindi makilala",
+              "o": [
+                "nagbalat ng prutas",
+                "nagbantay ng kayamanan",
+                "nagdasal sa simbahan"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Paano magkatulad ang kapalaran nina Florante at Aladin?",
+              "a": "Kapwa sila pinagtaksilan ng mga taong dapat sanang nagmamahal o nagtatanggol sa kanila.",
+              "o": [
+                "Kapwa sila naging hari sa simula ng awit.",
+                "Kapwa sila taga-Albanya.",
+                "Kapwa sila nag-aral sa Atenas."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wakas",
+          "title": "Ang Pagtatagpo at ang Wakas",
+          "src": "Sariling buod ng wakas ng Florante at Laura (Francisco Balagtas, 1838).",
+          "paras": [
+            "Samantala, sa ibang bahagi ng gubat, dinala ni Adolfo si Laura at tinangkang pagsamantalahan. Narinig ni Flerida ang sigaw ng dalaga. Pinana niya si Adolfo, at namatay ang taksil.",
+            "Nagkuwentuhan sina Laura at Flerida, at natuklasan ni Florante na nanatiling tapat sa kanya si Laura mula sa simula. Nagkita-kita ang apat sa gubat. Hindi nagtagal ay dumating si Menandro kasama ang hukbo upang hanapin si Florante.",
+            "Bumalik sina Florante at Laura sa Albanya, ikinasal, at naging hari at reyna. Sina Aladin at Flerida ay nagpabinyag, ikinasal, at bumalik sa Persya, kung saan naging sultan si Aladin nang mamatay ang kanyang ama."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Sino ang pumatay kay Adolfo?",
+              "a": "Si Flerida",
+              "o": [
+                "Si Florante",
+                "Si Aladin",
+                "Si Menandro"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang naging katotohanan tungkol sa hinala ni Florante kay Laura?",
+              "a": "Mali ang hinala; nanatiling tapat si Laura.",
+              "o": [
+                "Tama ang hinala; nakalimot nga si Laura.",
+                "Nagpakasal si Laura kay Adolfo.",
+                "Hindi na muling nakita ni Florante si Laura."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Alin ang pinakaangkop na paksang-diwa ng buong awit?",
+              "a": "Sa huli, nagtatagumpay ang katapatan at kabutihan laban sa kataksilan.",
+              "o": [
+                "Laging nananalo ang malakas at tuso.",
+                "Mas mabuting manatiling mag-isa.",
+                "Ang digmaan ang tanging solusyon sa lahat ng problema."
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Ano ang ipinakikita ng pagdating ni Menandro sa wakas?",
+              "a": "Ang katapatan ng isang tunay na kaibigan",
+              "o": [
+                "Ang inggit ng isang kaagaw",
+                "Ang kapabayaan ng hukbo",
+                "Ang takot sa gubat"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "value",
+              "q": "Anong pagpapahalaga ang ipinakikita ng pagtutulungan ng magkakaibang tauhan sa wakas?",
+              "a": "Pagkakaisa at paggalang sa kapwa anuman ang pinagmulan",
+              "o": [
+                "Pagkamakasarili",
+                "Pag-iwas sa ibang lahi",
+                "Paghahangad ng kayamanan"
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

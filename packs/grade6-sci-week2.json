@@ -1,0 +1,1077 @@
+{
+  "id": "grade6-sci-week2",
+  "title": "Grade 6 science, week 2",
+  "grade": "6",
+  "week": 2,
+  "skills": [
+    "g6-sci-solar",
+    "g6-sci-hazards"
+  ],
+  "lessons": {
+    "g6-sci-solar": {
+      "mix": {
+        "label": 2.4,
+        "sort": 0.6,
+        "why": 1.4
+      },
+      "learn": {
+        "fig": {
+          "k": "solar"
+        },
+        "lines": [
+          "The solar system is the Sun and everything that travels around it: eight planets, their moons, and smaller bodies.",
+          "In order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+          "The first four are small rocky planets. The last four are giant planets made mostly of gas and ice.",
+          "The Earth spins once a day, which gives us day and night, and goes around the Sun once a year."
+        ],
+        "ph": [
+          {
+            "t": "A sentence to remember the order",
+            "text": "Make your own: “My Very Eager Mother Just Served Us Noodles” gives M, V, E, M, J, S, U, N. Try making one with Filipino words."
+          },
+          {
+            "t": "The morning star",
+            "text": "Before sunrise, farmers going to the bukid sometimes see a very bright “star” low in the east. It is often the planet Venus."
+          },
+          {
+            "t": "PAGASA watches the sky",
+            "text": "PAGASA also has astronomers. They tell the public when there will be eclipses and meteor showers, and how to watch them safely."
+          }
+        ]
+      },
+      "label": [
+        {
+          "title": "The planets",
+          "kind": "parts",
+          "fig": {
+            "k": "solar"
+          },
+          "nameQ": "Which planet is marked?",
+          "orderQ": "Which planet is {nth} from the Sun?",
+          "orderHint": "Count out from the Sun. A sentence helps: My Very Eager Mother Just Served Us Noodles (M, V, E, M, J, S, U, N).",
+          "parts": [
+            {
+              "k": "Mercury",
+              "en": "Mercury",
+              "nth": "first",
+              "does": "the closest planet to the Sun, and the smallest",
+              "jobQ": "Which planet is closest to the Sun?",
+              "hint": "Count from the Sun. It is the smallest planet."
+            },
+            {
+              "k": "Venus",
+              "en": "Venus",
+              "nth": "second",
+              "does": "the hottest planet, with thick clouds that trap heat",
+              "jobQ": "Which planet is the hottest, because thick clouds trap its heat?",
+              "hint": "Count from the Sun. It is the brightest planet in our night sky."
+            },
+            {
+              "k": "Earth",
+              "en": "Earth",
+              "nth": "third",
+              "does": "the only planet known to have living things",
+              "jobQ": "Which is the only planet known to have living things?",
+              "hint": "Count from the Sun. It is our home."
+            },
+            {
+              "k": "Mars",
+              "en": "Mars",
+              "nth": "fourth",
+              "does": "the red planet, covered in red, rusty dust",
+              "jobQ": "Which planet is called the red planet?",
+              "hint": "Count from the Sun. It is a rocky planet with red dust."
+            },
+            {
+              "k": "Jupiter",
+              "en": "Jupiter",
+              "nth": "fifth",
+              "does": "the biggest planet, with a giant storm called the Great Red Spot",
+              "jobQ": "Which planet is the biggest?",
+              "hint": "Count from the Sun. It is a giant planet made mostly of gas."
+            },
+            {
+              "k": "Saturn",
+              "en": "Saturn",
+              "nth": "sixth",
+              "does": "a giant with the brightest, widest rings",
+              "jobQ": "Which planet is best known for its bright, wide rings?",
+              "hint": "Count from the Sun. It is a giant planet with wide rings."
+            },
+            {
+              "k": "Uranus",
+              "en": "Uranus",
+              "nth": "seventh",
+              "does": "an icy giant that spins on its side",
+              "jobQ": "Which planet spins tipped over on its side?",
+              "hint": "Count from the Sun. It is an icy giant that spins on its side."
+            },
+            {
+              "k": "Neptune",
+              "en": "Neptune",
+              "nth": "eighth",
+              "does": "the farthest planet from the Sun",
+              "jobQ": "Which planet is farthest from the Sun?",
+              "hint": "Count from the Sun. It is a cold, windy giant."
+            }
+          ]
+        },
+        {
+          "title": "Phases of the Moon",
+          "kind": "cycle",
+          "fig": {
+            "k": "cycle"
+          },
+          "missQ": "Which phase of the Moon is missing?",
+          "nextQ": "After the {x}, which main phase comes next?",
+          "parts": [
+            {
+              "k": "new",
+              "en": "new moon",
+              "does": "the lit side faces away from us, so we cannot see the Moon",
+              "jobQ": "In which phase can we not see the Moon at all?"
+            },
+            {
+              "k": "first",
+              "en": "first quarter",
+              "does": "we see half of the Moon’s face lit, and it is growing",
+              "jobQ": "Which phase comes about a week after the new moon?"
+            },
+            {
+              "k": "full",
+              "en": "full moon",
+              "does": "we see the whole lit side, a bright round Moon",
+              "jobQ": "In which phase do we see the whole round Moon lit up?"
+            },
+            {
+              "k": "last",
+              "en": "last quarter",
+              "does": "we see half of the Moon’s face lit, and it is shrinking",
+              "jobQ": "Which phase comes about a week after the full moon?"
+            }
+          ]
+        }
+      ],
+      "sort": [
+        {
+          "title": "Rocky or giant?",
+          "ask": "What kind of planet is it?",
+          "groups": [
+            {
+              "k": "rock",
+              "en": "Rocky planet",
+              "tip": "Small, with a hard rocky surface: the four planets nearest the Sun.",
+              "which": "Which one is a rocky planet?"
+            },
+            {
+              "k": "giant",
+              "en": "Giant planet",
+              "tip": "Huge and made mostly of gas and ice: the four planets farthest from the Sun.",
+              "which": "Which one is a giant planet?"
+            }
+          ],
+          "things": [
+            {
+              "t": "Mercury",
+              "g": "rock"
+            },
+            {
+              "t": "Venus",
+              "g": "rock"
+            },
+            {
+              "t": "Earth",
+              "g": "rock"
+            },
+            {
+              "t": "Mars",
+              "g": "rock"
+            },
+            {
+              "t": "Jupiter",
+              "g": "giant"
+            },
+            {
+              "t": "Saturn",
+              "g": "giant"
+            },
+            {
+              "t": "Uranus",
+              "g": "giant"
+            },
+            {
+              "t": "Neptune",
+              "g": "giant"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "daynight",
+          "q": "What causes day and night?",
+          "a": "The Earth spinning on its axis",
+          "o": [
+            "The Earth going around the Sun",
+            "The Sun going around the Earth",
+            "Clouds covering the Sun"
+          ],
+          "why": "The Earth spins once about every 24 hours. The side facing the Sun has day."
+        },
+        {
+          "id": "year",
+          "q": "How long does the Earth take to go around the Sun once?",
+          "a": "About 365 days, or one year",
+          "o": [
+            "About 24 hours",
+            "About one month",
+            "About one week"
+          ],
+          "why": "One trip around the Sun is one year, about 365¼ days."
+        },
+        {
+          "id": "star",
+          "q": "What is the Sun?",
+          "a": "A star",
+          "o": [
+            "A planet",
+            "A moon",
+            "A comet"
+          ],
+          "why": "The Sun is a star, a huge ball of hot gas that gives off light and heat. It is the closest star to us."
+        },
+        {
+          "id": "moonlight",
+          "q": "Where does moonlight come from?",
+          "a": "Sunlight reflected by the Moon",
+          "o": [
+            "The Moon’s own fire",
+            "Light from the Earth’s cities",
+            "Lightning on the Moon"
+          ],
+          "why": "The Moon has no light of its own. It reflects sunlight."
+        },
+        {
+          "id": "phases",
+          "q": "Why does the Moon seem to change shape during the month?",
+          "a": "We see different amounts of its sunlit side.",
+          "o": [
+            "The Moon really grows and shrinks.",
+            "Clouds cut pieces off it.",
+            "The Earth’s shadow covers it every night."
+          ],
+          "why": "As the Moon goes around the Earth, we see more or less of the half that the Sun lights up."
+        },
+        {
+          "id": "pluto",
+          "q": "Pluto used to be called a planet. What is it called now?",
+          "a": "A dwarf planet",
+          "o": [
+            "A star",
+            "A moon of Earth",
+            "A comet"
+          ],
+          "why": "In 2006, astronomers decided Pluto is a dwarf planet, so there are eight planets."
+        },
+        {
+          "id": "gravity",
+          "q": "What keeps the planets moving around the Sun?",
+          "a": "The Sun’s gravity",
+          "o": [
+            "Wind in space",
+            "Magnets on each planet",
+            "Nothing holds them."
+          ],
+          "why": "The Sun’s gravity pulls on each planet and keeps it in its path (orbit)."
+        },
+        {
+          "id": "venushot",
+          "q": "Venus is farther from the Sun than Mercury, but hotter. Why?",
+          "a": "Its thick clouds trap heat.",
+          "o": [
+            "It is closer to the Sun.",
+            "It has volcanoes made of ice.",
+            "It spins very fast."
+          ],
+          "why": "Venus has a very thick layer of gases that traps heat, like a closed car in the sun."
+        },
+        {
+          "id": "moonorbit",
+          "q": "About how long does the Moon take to go around the Earth?",
+          "a": "About a month",
+          "o": [
+            "About a day",
+            "About a year",
+            "About an hour"
+          ],
+          "why": "The Moon goes around the Earth about once a month. That is where the word “month” comes from."
+        },
+        {
+          "id": "eclipse",
+          "q": "In a solar eclipse, the Sun is hidden in the day. What blocks it?",
+          "a": "The Moon passing between the Sun and the Earth",
+          "o": [
+            "The Earth’s shadow",
+            "A big cloud of dust",
+            "Jupiter"
+          ],
+          "why": "The Moon moves in front of the Sun and blocks its light for a short time. Never look at the Sun directly, even then."
+        },
+        {
+          "id": "eyes",
+          "q": "Why must you never look straight at the Sun, even during an eclipse?",
+          "a": "Its strong light can permanently harm your eyes.",
+          "o": [
+            "It makes the Sun go out.",
+            "It is safe if you squint.",
+            "Sunglasses make it safe."
+          ],
+          "why": "The Sun’s light can burn the inside of the eye. Use a pinhole viewer to watch an eclipse."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g6-sci-hazards": {
+      "mix": {
+        "read": 2.2,
+        "label": 0.8,
+        "why": 1.2
+      },
+      "learn": {
+        "fig": {
+          "k": "volcano"
+        },
+        "lines": [
+          "The Philippines is on the Pacific Ring of Fire, where pieces of the Earth’s crust meet and move. So we have many earthquakes and volcanoes.",
+          "A volcano is an opening where hot melted rock (magma) comes out. Above ground it is called lava.",
+          "In an earthquake: Duck, Cover and Hold. Then go out calmly to an open space.",
+          "PHIVOLCS watches our volcanoes and faults and tells people when to evacuate."
+        ],
+        "ph": [
+          {
+            "t": "Earthquake drills at school",
+            "text": "Every quarter, schools hold an earthquake drill. When the alarm sounds, learners duck under their desks, cover their heads and hold on, then walk out in lines to the open field."
+          },
+          {
+            "t": "Mayon’s danger zone",
+            "text": "Mayon Volcano in Albay has a permanent danger zone around it where people must not live. When it erupts, families nearby move to evacuation centers."
+          },
+          {
+            "t": "After Pinatubo",
+            "text": "For years after Mount Pinatubo erupted in 1991, rains turned its ash into lahar, a thick mud that buried towns along the rivers in Central Luzon."
+          }
+        ]
+      },
+      "label": [
+        {
+          "title": "Parts of a volcano",
+          "kind": "parts",
+          "fig": {
+            "k": "volcano"
+          },
+          "nameQ": "Which part of the volcano is marked?",
+          "parts": [
+            {
+              "k": "ash cloud",
+              "en": "ash cloud",
+              "does": "tiny bits of rock and gas blasted high into the sky",
+              "jobQ": "Which part is made of tiny bits of rock blown high into the sky?",
+              "whatQ": "What is the ash cloud?",
+              "hint": "It is above the volcano."
+            },
+            {
+              "k": "crater",
+              "en": "crater",
+              "does": "the bowl-shaped opening at the top",
+              "jobQ": "Which part is the bowl-shaped opening at the top?",
+              "whatQ": "What is the crater?",
+              "hint": "It is at the very top of the mountain."
+            },
+            {
+              "k": "vent",
+              "en": "vent",
+              "does": "the tube that magma rises through",
+              "jobQ": "Which part is the tube that magma rises through?",
+              "whatQ": "What is the vent?",
+              "hint": "It runs up through the middle of the volcano."
+            },
+            {
+              "k": "lava",
+              "en": "lava",
+              "does": "melted rock flowing out on the ground",
+              "jobQ": "Which part is melted rock flowing down the side?",
+              "whatQ": "What is lava?",
+              "hint": "It flows down the outside of the volcano."
+            },
+            {
+              "k": "magma chamber",
+              "en": "magma chamber",
+              "does": "a pool of hot melted rock deep underground",
+              "jobQ": "Which part is a pool of melted rock deep underground?",
+              "whatQ": "What is the magma chamber?",
+              "hint": "It is deep under the ground."
+            }
+          ]
+        }
+      ],
+      "read": [
+        {
+          "id": "taal",
+          "title": "Taal Volcano",
+          "lines": [
+            "Taal Volcano is a volcano island in the middle of Taal Lake, in Batangas.",
+            "It is small, but it is one of the most active volcanoes in the country.",
+            "In January 2020, it erupted and sent a tall column of ash into the sky.",
+            "Ash fell on towns and cities around it, even as far as Metro Manila.",
+            "PHIVOLCS raised the alert level, and many thousands of people evacuated."
+          ],
+          "qs": [
+            {
+              "q": "Where is Taal Volcano?",
+              "a": "On an island in Taal Lake, in Batangas",
+              "o": [
+                "In Albay, in Bicol",
+                "In Zambales",
+                "In the Sulu Sea"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "What happened in January 2020?",
+              "a": "Taal erupted and sent ash into the sky.",
+              "o": [
+                "Taal disappeared.",
+                "A typhoon hit Taal.",
+                "Taal Lake dried up."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "q": "Who raised the alert level?",
+              "a": "PHIVOLCS",
+              "o": [
+                "PAGASA",
+                "The barangay",
+                "The school"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "q": "What does the text show about small volcanoes?",
+              "a": "A small volcano can still be very dangerous.",
+              "o": [
+                "Small volcanoes never erupt.",
+                "Only big volcanoes make ash.",
+                "Small volcanoes are not watched."
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mayon",
+          "title": "Mayon Volcano",
+          "lines": [
+            "Mayon Volcano rises above the province of Albay, in Bicol.",
+            "It is famous for its almost perfect cone shape.",
+            "It is one of the most active volcanoes in the Philippines.",
+            "Lava, hot rocks and ash have flowed down its slopes many times.",
+            "Around it is a permanent danger zone, where no one should live."
+          ],
+          "qs": [
+            {
+              "q": "What is Mayon famous for?",
+              "a": "Its almost perfect cone shape",
+              "o": [
+                "Its lake in the middle",
+                "Its snow",
+                "Being the smallest volcano"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "q": "In which province is Mayon?",
+              "a": "Albay",
+              "o": [
+                "Batangas",
+                "Pampanga",
+                "Cebu"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "Why is there a permanent danger zone around Mayon?",
+              "a": "Lava, hot rocks and ash can flow down its slopes.",
+              "o": [
+                "It is a protected bird area.",
+                "It is too cold to live there.",
+                "It is for tourists only."
+              ],
+              "at": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pina",
+          "title": "Mount Pinatubo, 1991",
+          "lines": [
+            "Mount Pinatubo, between Zambales, Pampanga and Tarlac, had been quiet for about 500 years.",
+            "In June 1991 it erupted, in one of the biggest eruptions of the 20th century.",
+            "Scientists saw the warning signs early, so many thousands of people were evacuated in time.",
+            "For years afterward, heavy rains mixed with the ash and made lahar, a thick, fast mud.",
+            "Lahar flowed down the rivers and buried houses, farms and roads."
+          ],
+          "qs": [
+            {
+              "q": "How long had Pinatubo been quiet before 1991?",
+              "a": "About 500 years",
+              "o": [
+                "About 5 years",
+                "About 50 years",
+                "It erupted every year."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "What is lahar?",
+              "a": "A thick, fast mud of ash and water",
+              "o": [
+                "A kind of lava rock",
+                "A strong wind",
+                "A small earthquake"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "q": "Why were many lives saved?",
+              "a": "Scientists saw warning signs and people evacuated early.",
+              "o": [
+                "The volcano was very small.",
+                "It erupted at night.",
+                "The ash was not hot."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "q": "When did lahar happen?",
+              "a": "For years after the eruption, when heavy rain fell",
+              "o": [
+                "Only during the eruption",
+                "Before the eruption",
+                "Only in the dry season"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dch",
+          "title": "Duck, Cover and Hold",
+          "lines": [
+            "When the ground starts shaking, do not run outside.",
+            "Duck down low, under a sturdy table or desk.",
+            "Cover your head and neck with your arms.",
+            "Hold on to the table leg until the shaking stops.",
+            "Stay away from windows, glass and tall shelves that may fall.",
+            "When the shaking stops, go out calmly to an open area, as in your drills."
+          ],
+          "qs": [
+            {
+              "q": "What should you do first when the ground shakes?",
+              "a": "Duck under a sturdy table or desk.",
+              "o": [
+                "Run outside at once.",
+                "Stand by the window.",
+                "Use the elevator."
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "q": "Why do you cover your head and neck?",
+              "a": "To protect them from falling things",
+              "o": [
+                "To keep warm",
+                "To hear better",
+                "To see the shaking"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "q": "Why stay away from windows and tall shelves?",
+              "a": "Glass may break and shelves may fall.",
+              "o": [
+                "They are too far away.",
+                "They make the shaking stronger.",
+                "They are always locked."
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "q": "What should you do when the shaking stops?",
+              "a": "Go out calmly to an open area.",
+              "o": [
+                "Stay under the desk all day.",
+                "Run and push to get out first.",
+                "Go back to your seat and sleep."
+              ],
+              "at": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ring",
+          "title": "The Ring of Fire",
+          "lines": [
+            "The outer layer of the Earth, the crust, is broken into huge pieces called plates.",
+            "The plates move very slowly, a few centimeters a year.",
+            "Where plates meet, they can push, pull or slide past each other.",
+            "Sudden movement along a crack, or fault, causes an earthquake.",
+            "Many volcanoes and faults lie in a ring around the Pacific Ocean, called the Ring of Fire.",
+            "The Philippines is on this ring, so earthquakes and volcanoes are part of life here."
+          ],
+          "qs": [
+            {
+              "q": "What causes an earthquake?",
+              "a": "Sudden movement along a fault",
+              "o": [
+                "Heavy rain",
+                "Strong winds",
+                "The Moon"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "q": "What are plates?",
+              "a": "Huge pieces of the Earth’s crust",
+              "o": [
+                "Dishes for eating",
+                "Big waves in the sea",
+                "Clouds in the sky"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "Why does the Philippines have many earthquakes and volcanoes?",
+              "a": "It is on the Ring of Fire.",
+              "o": [
+                "It has many rivers.",
+                "It has two seasons.",
+                "It gets many typhoons."
+              ],
+              "at": [
+                5
+              ]
+            },
+            {
+              "q": "How fast do plates move?",
+              "a": "Very slowly, a few centimeters a year",
+              "o": [
+                "Very fast, many kilometers a day",
+                "They never move",
+                "As fast as a jeepney"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tsunami",
+          "title": "Tsunami warning signs",
+          "lines": [
+            "A strong earthquake under the sea can cause a tsunami, a series of huge waves.",
+            "If you are near the coast and feel strong shaking, a tsunami may come.",
+            "Another sign is the sea suddenly pulling back far from the shore.",
+            "Some people also hear a loud roar from the sea.",
+            "Do not wait for an official warning. Go to high ground or far inland at once."
+          ],
+          "qs": [
+            {
+              "q": "What can cause a tsunami?",
+              "a": "A strong earthquake under the sea",
+              "o": [
+                "A light rain",
+                "A full moon",
+                "A strong wind on land"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "The sea suddenly pulls far back from the shore. What should you do?",
+              "a": "Go to high ground at once.",
+              "o": [
+                "Walk out to pick up shells and fish.",
+                "Wait on the beach to watch.",
+                "Go swimming."
+              ],
+              "at": [
+                2,
+                4
+              ]
+            },
+            {
+              "q": "Why should you not wait for an official warning?",
+              "a": "A tsunami can arrive within minutes.",
+              "o": [
+                "Warnings are always wrong.",
+                "Tsunamis are slow.",
+                "High ground is far."
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bohol",
+          "title": "The Bohol earthquake",
+          "lines": [
+            "On October 15, 2013, a strong earthquake shook Bohol.",
+            "Its magnitude was 7.2.",
+            "Old stone churches, some hundreds of years old, were badly damaged.",
+            "Roads and bridges cracked, and landslides fell in the hills.",
+            "Since then, many buildings have been repaired and made stronger."
+          ],
+          "qs": [
+            {
+              "q": "What was the magnitude of the Bohol earthquake?",
+              "a": "7.2",
+              "o": [
+                "2.7",
+                "4.0",
+                "10.5"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "q": "What happened to many old stone churches?",
+              "a": "They were badly damaged.",
+              "o": [
+                "They were not touched.",
+                "They became taller.",
+                "They floated away."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "q": "What lesson does this text teach?",
+              "a": "Buildings should be built and repaired to be strong in earthquakes.",
+              "o": [
+                "Earthquakes only hit cities.",
+                "Churches cause earthquakes.",
+                "Bohol has no hills."
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alert",
+          "title": "Volcano alert levels",
+          "lines": [
+            "PHIVOLCS uses alert levels from 0 to 5 for each active volcano.",
+            "Alert Level 0 means the volcano is quiet.",
+            "The higher the number, the more likely an eruption, or the bigger it is.",
+            "At high alert levels, people in danger zones must evacuate.",
+            "When ash falls, stay indoors, wear a mask, and cover water containers."
+          ],
+          "qs": [
+            {
+              "q": "Which agency gives volcano alert levels?",
+              "a": "PHIVOLCS",
+              "o": [
+                "PAGASA",
+                "The barangay",
+                "The fire station"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "What does Alert Level 0 mean?",
+              "a": "The volcano is quiet.",
+              "o": [
+                "The volcano is erupting.",
+                "Everyone must evacuate.",
+                "There is a typhoon."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "q": "Ash is falling on your town. What should you do?",
+              "a": "Stay indoors, wear a mask, and cover water containers.",
+              "o": [
+                "Play outside in the ash.",
+                "Open all the windows.",
+                "Leave the water uncovered."
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "q": "What does a higher alert level mean?",
+              "a": "An eruption is more likely, or bigger.",
+              "o": [
+                "The volcano is cooling down.",
+                "It is safe to climb.",
+                "Nothing important."
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fault",
+          "title": "The West Valley Fault",
+          "lines": [
+            "The West Valley Fault runs through parts of Metro Manila and nearby provinces.",
+            "Scientists say it can move and cause a very strong earthquake someday.",
+            "Nobody can tell exactly when that will happen.",
+            "So schools, offices and families hold drills and plan where to meet.",
+            "Strong buildings and practiced plans save lives."
+          ],
+          "qs": [
+            {
+              "q": "Where is the West Valley Fault?",
+              "a": "In parts of Metro Manila and nearby provinces",
+              "o": [
+                "In the Sulu Sea",
+                "On the Moon",
+                "Only in Mindanao"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "q": "Can scientists tell exactly when it will move?",
+              "a": "No, nobody can tell exactly when.",
+              "o": [
+                "Yes, next week.",
+                "Yes, every December.",
+                "Yes, only at night."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "q": "Why do schools and families hold drills?",
+              "a": "To be ready, because an earthquake could come anytime",
+              "o": [
+                "Because drills stop earthquakes",
+                "To make the fault move",
+                "Because it is a holiday"
+              ],
+              "at": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "drill",
+          "title": "Carlo’s school drill",
+          "lines": [
+            "During Science class, the school alarm rang for an earthquake drill.",
+            "Carlo and his classmates ducked under their desks and held on to the legs.",
+            "When the alarm stopped, their teacher led them out in a line.",
+            "Nobody ran or pushed, and they kept away from the walls of the building.",
+            "At the open field, the teacher counted everyone to make sure no one was missing."
+          ],
+          "qs": [
+            {
+              "q": "What did the class do when the alarm rang?",
+              "a": "Ducked under their desks and held on",
+              "o": [
+                "Ran out at once",
+                "Hid in the comfort room",
+                "Kept writing their work"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "q": "Why did the teacher count everyone at the field?",
+              "a": "To make sure no one was missing",
+              "o": [
+                "To give grades",
+                "To start a game",
+                "To pick a leader"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "q": "Why did they keep away from the walls of the building?",
+              "a": "Walls or things on them could fall.",
+              "o": [
+                "The walls were wet.",
+                "They wanted to race.",
+                "The walls were too far."
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "elevator",
+          "q": "Why should you not use an elevator during or right after an earthquake?",
+          "a": "It may stop and trap you, or the power may go out.",
+          "o": [
+            "It is faster than stairs.",
+            "Elevators stop earthquakes.",
+            "It is always safe."
+          ],
+          "why": "Use the stairs. Elevators can get stuck when the power fails or the building shakes."
+        },
+        {
+          "id": "outside",
+          "q": "You are outside when an earthquake starts. Where should you go?",
+          "a": "An open area away from buildings, trees and power lines",
+          "o": [
+            "Under a tall billboard",
+            "Next to a concrete wall",
+            "Inside the nearest old house"
+          ],
+          "why": "Falling glass, walls, signs and wires are the biggest dangers outdoors."
+        },
+        {
+          "id": "lahar",
+          "q": "It rains hard near a volcano that erupted recently. Which danger rises?",
+          "a": "Lahar flowing down the rivers",
+          "o": [
+            "Snow on the slopes",
+            "A tsunami in the lake",
+            "A solar eclipse"
+          ],
+          "why": "Heavy rain mixes with loose ash on the slopes and makes lahar, which rushes down river channels."
+        },
+        {
+          "id": "mask",
+          "q": "Why should people wear a mask during ashfall?",
+          "a": "Volcanic ash can hurt the lungs.",
+          "o": [
+            "Ash smells nice.",
+            "Masks make ash fall faster.",
+            "Ash is good to breathe."
+          ],
+          "why": "Ash is made of tiny sharp bits of rock and glass. Breathing it harms the lungs."
+        },
+        {
+          "id": "magma",
+          "q": "What is the difference between magma and lava?",
+          "a": "Magma is underground; lava has come out on the surface.",
+          "o": [
+            "Magma is cold; lava is hot.",
+            "They are two different volcanoes.",
+            "Lava is underground; magma is on the surface."
+          ],
+          "why": "It is the same melted rock. Underground we call it magma; once it comes out, lava."
+        },
+        {
+          "id": "kit",
+          "q": "Why should a family agree on a meeting place before an earthquake?",
+          "a": "So they can find each other if they are apart when it happens.",
+          "o": [
+            "So they can take photos",
+            "So the earthquake will be smaller",
+            "So they do not need drills"
+          ],
+          "why": "Phones may not work after a big earthquake. A plan helps families find each other."
+        },
+        {
+          "id": "shelves",
+          "q": "Which makes a home safer before an earthquake?",
+          "a": "Fixing tall shelves and cabinets to the wall",
+          "o": [
+            "Putting heavy things on high shelves",
+            "Blocking the doors",
+            "Hanging glass above the beds"
+          ],
+          "why": "Shelves fixed to the wall are less likely to fall on people."
+        },
+        {
+          "id": "phivolcs",
+          "q": "Which agency watches volcanoes and earthquakes in the Philippines?",
+          "a": "PHIVOLCS",
+          "o": [
+            "PAGASA",
+            "DepEd",
+            "The barangay hall"
+          ],
+          "why": "PHIVOLCS is the Philippine Institute of Volcanology and Seismology. PAGASA watches the weather."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

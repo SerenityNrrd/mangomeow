@@ -1,0 +1,767 @@
+{
+  "id": "grade3-read-week2",
+  "title": "Grade 3 reading, week 2",
+  "grade": "3",
+  "week": 2,
+  "skills": [
+    "g3-word-parts",
+    "g3-tenses"
+  ],
+  "lessons": {
+    "g3-word-parts": {
+      "lang": "en",
+      "affixes": [
+        {
+          "a": "un-",
+          "kind": "prefix",
+          "how": "at the start means “not” (unhappy is not happy), or “undo” (unlock is to open what was locked).",
+          "build": "Add un- to the start of “{root}”.",
+          "spot": "Which word has the prefix un-?"
+        },
+        {
+          "a": "re-",
+          "kind": "prefix",
+          "how": "at the start means “again”: retell is to tell again.",
+          "build": "Add re- to the start of “{root}”.",
+          "spot": "Which word has the prefix re-?"
+        },
+        {
+          "a": "-s",
+          "kind": "suffix",
+          "how": "at the end means more than one (books), or that one person does it (she paints).",
+          "build": "Add -s to the end of “{root}”.",
+          "spot": "Which word has the suffix -s?"
+        },
+        {
+          "a": "-ed",
+          "kind": "suffix",
+          "how": "at the end means it already happened: planted.",
+          "build": "Add -ed to the end of “{root}”.",
+          "spot": "Which word has the suffix -ed?"
+        },
+        {
+          "a": "-ing",
+          "kind": "suffix",
+          "how": "at the end means it is happening: planting.",
+          "build": "Add -ing to the end of “{root}”.",
+          "spot": "Which word has the suffix -ing?"
+        }
+      ],
+      "words": [
+        {
+          "w": "unhappy",
+          "root": "happy",
+          "aff": [
+            "un-"
+          ],
+          "mean": "not happy",
+          "wrong": [
+            "rehappy"
+          ]
+        },
+        {
+          "w": "unkind",
+          "root": "kind",
+          "aff": [
+            "un-"
+          ],
+          "mean": "not kind",
+          "wrong": [
+            "rekind"
+          ]
+        },
+        {
+          "w": "unsafe",
+          "root": "safe",
+          "aff": [
+            "un-"
+          ],
+          "mean": "not safe",
+          "wrong": [
+            "resafe"
+          ]
+        },
+        {
+          "w": "unfair",
+          "root": "fair",
+          "aff": [
+            "un-"
+          ],
+          "mean": "not fair",
+          "wrong": [
+            "refair"
+          ]
+        },
+        {
+          "w": "unlucky",
+          "root": "lucky",
+          "aff": [
+            "un-"
+          ],
+          "mean": "not lucky",
+          "wrong": [
+            "relucky"
+          ]
+        },
+        {
+          "w": "unlock",
+          "root": "lock",
+          "aff": [
+            "un-"
+          ],
+          "mean": "to open what was locked"
+        },
+        {
+          "w": "untie",
+          "root": "tie",
+          "aff": [
+            "un-"
+          ],
+          "mean": "to open a knot"
+        },
+        {
+          "w": "unpack",
+          "root": "pack",
+          "aff": [
+            "un-"
+          ],
+          "mean": "to take things out of a bag or box"
+        },
+        {
+          "w": "unwrap",
+          "root": "wrap",
+          "aff": [
+            "un-"
+          ],
+          "mean": "to take the wrapper off",
+          "wrong": [
+            "rewrap"
+          ]
+        },
+        {
+          "w": "retell",
+          "root": "tell",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to tell again",
+          "wrong": [
+            "untell"
+          ]
+        },
+        {
+          "w": "reread",
+          "root": "read",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to read again",
+          "wrong": [
+            "unread"
+          ]
+        },
+        {
+          "w": "refill",
+          "root": "fill",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to fill again"
+        },
+        {
+          "w": "repaint",
+          "root": "paint",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to paint again"
+        },
+        {
+          "w": "replay",
+          "root": "play",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to play again"
+        },
+        {
+          "w": "reheat",
+          "root": "heat",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to heat again"
+        },
+        {
+          "w": "rebuild",
+          "root": "build",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to build again"
+        },
+        {
+          "w": "replant",
+          "root": "plant",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to plant again"
+        },
+        {
+          "w": "rewash",
+          "root": "wash",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to wash again"
+        },
+        {
+          "w": "rewrite",
+          "root": "write",
+          "aff": [
+            "re-"
+          ],
+          "mean": "to write again"
+        },
+        {
+          "w": "plants",
+          "root": "plant",
+          "aff": [
+            "-s"
+          ]
+        },
+        {
+          "w": "planted",
+          "root": "plant",
+          "aff": [
+            "-ed"
+          ]
+        },
+        {
+          "w": "planting",
+          "root": "plant",
+          "aff": [
+            "-ing"
+          ]
+        },
+        {
+          "w": "paints",
+          "root": "paint",
+          "aff": [
+            "-s"
+          ]
+        },
+        {
+          "w": "painted",
+          "root": "paint",
+          "aff": [
+            "-ed"
+          ]
+        },
+        {
+          "w": "painting",
+          "root": "paint",
+          "aff": [
+            "-ing"
+          ]
+        },
+        {
+          "w": "plays",
+          "root": "play",
+          "aff": [
+            "-s"
+          ]
+        },
+        {
+          "w": "played",
+          "root": "play",
+          "aff": [
+            "-ed"
+          ]
+        },
+        {
+          "w": "playing",
+          "root": "play",
+          "aff": [
+            "-ing"
+          ]
+        },
+        {
+          "w": "fills",
+          "root": "fill",
+          "aff": [
+            "-s"
+          ]
+        },
+        {
+          "w": "filled",
+          "root": "fill",
+          "aff": [
+            "-ed"
+          ]
+        },
+        {
+          "w": "filling",
+          "root": "fill",
+          "aff": [
+            "-ing"
+          ]
+        },
+        {
+          "w": "locked",
+          "root": "lock",
+          "aff": [
+            "-ed"
+          ]
+        },
+        {
+          "w": "locking",
+          "root": "lock",
+          "aff": [
+            "-ing"
+          ]
+        },
+        {
+          "w": "packed",
+          "root": "pack",
+          "aff": [
+            "-ed"
+          ]
+        },
+        {
+          "w": "packing",
+          "root": "pack",
+          "aff": [
+            "-ing"
+          ]
+        },
+        {
+          "w": "heated",
+          "root": "heat",
+          "aff": [
+            "-ed"
+          ]
+        },
+        {
+          "w": "books",
+          "root": "book",
+          "aff": [
+            "-s"
+          ]
+        },
+        {
+          "w": "replanted",
+          "root": "plant",
+          "aff": [
+            "re-",
+            "-ed"
+          ],
+          "mean": "planted again"
+        },
+        {
+          "w": "repainted",
+          "root": "paint",
+          "aff": [
+            "re-",
+            "-ed"
+          ],
+          "mean": "painted again"
+        },
+        {
+          "w": "refilling",
+          "root": "fill",
+          "aff": [
+            "re-",
+            "-ing"
+          ]
+        },
+        {
+          "w": "replaying",
+          "root": "play",
+          "aff": [
+            "re-",
+            "-ing"
+          ]
+        },
+        {
+          "w": "reheated",
+          "root": "heat",
+          "aff": [
+            "re-",
+            "-ed"
+          ],
+          "mean": "heated again"
+        },
+        {
+          "w": "unlocked",
+          "root": "lock",
+          "aff": [
+            "un-",
+            "-ed"
+          ]
+        },
+        {
+          "w": "unpacking",
+          "root": "pack",
+          "aff": [
+            "un-",
+            "-ing"
+          ]
+        }
+      ],
+      "say": {
+        "en": [
+          "unhappy",
+          "happy",
+          "unkind",
+          "kind",
+          "unsafe",
+          "safe",
+          "unfair",
+          "fair",
+          "unlucky",
+          "lucky",
+          "unlock",
+          "lock",
+          "untie",
+          "tie",
+          "unpack",
+          "pack",
+          "unwrap",
+          "wrap",
+          "retell",
+          "tell",
+          "reread",
+          "read",
+          "refill",
+          "fill",
+          "repaint",
+          "paint",
+          "replay",
+          "play",
+          "reheat",
+          "heat",
+          "rebuild",
+          "build",
+          "replant",
+          "plant",
+          "rewash",
+          "wash",
+          "rewrite",
+          "write",
+          "plants",
+          "planted",
+          "planting",
+          "paints",
+          "painted",
+          "painting",
+          "plays",
+          "played",
+          "playing",
+          "fills",
+          "filled",
+          "filling",
+          "locked",
+          "locking",
+          "packed",
+          "packing",
+          "heated",
+          "books",
+          "book",
+          "replanted",
+          "repainted",
+          "refilling",
+          "replaying",
+          "reheated",
+          "unlocked",
+          "unpacking"
+        ],
+        "fil": []
+      }
+    },
+    "g3-tenses": {
+      "kind": "tense",
+      "lang": "en",
+      "verbs": [
+        {
+          "base": "water",
+          "s": "waters",
+          "ed": "watered",
+          "ing": "watering",
+          "rest": "the plants"
+        },
+        {
+          "base": "cook",
+          "s": "cooks",
+          "ed": "cooked",
+          "ing": "cooking",
+          "rest": "rice for lunch"
+        },
+        {
+          "base": "clean",
+          "s": "cleans",
+          "ed": "cleaned",
+          "ing": "cleaning",
+          "rest": "the classroom"
+        },
+        {
+          "base": "help",
+          "s": "helps",
+          "ed": "helped",
+          "ing": "helping",
+          "rest": "Lola in the garden"
+        },
+        {
+          "base": "wash",
+          "s": "washes",
+          "ed": "washed",
+          "ing": "washing",
+          "rest": "the dishes"
+        },
+        {
+          "base": "play",
+          "s": "plays",
+          "ed": "played",
+          "ing": "playing",
+          "rest": "with the puppy"
+        },
+        {
+          "base": "walk",
+          "s": "walks",
+          "ed": "walked",
+          "ing": "walking",
+          "rest": "to school"
+        },
+        {
+          "base": "paint",
+          "s": "paints",
+          "ed": "painted",
+          "ing": "painting",
+          "rest": "a picture of the sea"
+        },
+        {
+          "base": "jump",
+          "s": "jumps",
+          "ed": "jumped",
+          "ing": "jumping",
+          "rest": "over the puddle"
+        },
+        {
+          "base": "fix",
+          "s": "fixes",
+          "ed": "fixed",
+          "ing": "fixing",
+          "rest": "the broken chair"
+        },
+        {
+          "base": "plant",
+          "s": "plants",
+          "ed": "planted",
+          "ing": "planting",
+          "rest": "corn in the field"
+        },
+        {
+          "base": "carry",
+          "s": "carries",
+          "ed": "carried",
+          "ing": "carrying",
+          "rest": "a basket of eggs"
+        },
+        {
+          "base": "feed",
+          "s": "feeds",
+          "ed": "fed",
+          "ing": "feeding",
+          "rest": "the chickens"
+        },
+        {
+          "base": "eat",
+          "s": "eats",
+          "ed": "ate",
+          "ing": "eating",
+          "rest": "a ripe mango"
+        },
+        {
+          "base": "go",
+          "s": "goes",
+          "ed": "went",
+          "ing": "going",
+          "rest": "to the market"
+        },
+        {
+          "base": "swim",
+          "s": "swims",
+          "ed": "swam",
+          "ing": "swimming",
+          "rest": "in the river"
+        },
+        {
+          "base": "sing",
+          "s": "sings",
+          "ed": "sang",
+          "ing": "singing",
+          "rest": "a song for Nanay"
+        },
+        {
+          "base": "run",
+          "s": "runs",
+          "ed": "ran",
+          "ing": "running",
+          "rest": "around the plaza"
+        },
+        {
+          "base": "buy",
+          "s": "buys",
+          "ed": "bought",
+          "ing": "buying",
+          "rest": "bread at the bakery"
+        },
+        {
+          "base": "write",
+          "s": "writes",
+          "ed": "wrote",
+          "ing": "writing",
+          "rest": "a letter to Lolo"
+        },
+        {
+          "base": "sweep",
+          "s": "sweeps",
+          "ed": "swept",
+          "ing": "sweeping",
+          "rest": "the yard"
+        },
+        {
+          "base": "ride",
+          "s": "rides",
+          "ed": "rode",
+          "ing": "riding",
+          "rest": "a jeepney to town"
+        },
+        {
+          "base": "drink",
+          "s": "drinks",
+          "ed": "drank",
+          "ing": "drinking",
+          "rest": "a glass of milk"
+        },
+        {
+          "base": "catch",
+          "s": "catches",
+          "ed": "caught",
+          "ing": "catching",
+          "rest": "fish with a net"
+        }
+      ],
+      "names": [
+        "Ana",
+        "Ben",
+        "Lito",
+        "Mila",
+        "Jun",
+        "Rosa",
+        "Carlo",
+        "Lina",
+        "Nonoy",
+        "Bea",
+        "Tina",
+        "Rico"
+      ],
+      "groups": [
+        "they",
+        "we",
+        "my cousins",
+        "Ben and Rosa",
+        "the children"
+      ],
+      "times": {
+        "past": [
+          "Yesterday,",
+          "Last Sunday,",
+          "Two days ago,",
+          "Last week,"
+        ],
+        "now": [
+          "Every day,",
+          "Every morning,",
+          "Most days,"
+        ],
+        "ing": [
+          "Right now,",
+          "At this moment,",
+          "Look!"
+        ]
+      },
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": [
+    "/packs/media/en/book.mp3",
+    "/packs/media/en/books.mp3",
+    "/packs/media/en/build.mp3",
+    "/packs/media/en/fair.mp3",
+    "/packs/media/en/fill.mp3",
+    "/packs/media/en/filled.mp3",
+    "/packs/media/en/filling.mp3",
+    "/packs/media/en/fills.mp3",
+    "/packs/media/en/happy.mp3",
+    "/packs/media/en/heat.mp3",
+    "/packs/media/en/heated.mp3",
+    "/packs/media/en/kind.mp3",
+    "/packs/media/en/lock.mp3",
+    "/packs/media/en/locked.mp3",
+    "/packs/media/en/locking.mp3",
+    "/packs/media/en/lucky.mp3",
+    "/packs/media/en/pack.mp3",
+    "/packs/media/en/packed.mp3",
+    "/packs/media/en/packing.mp3",
+    "/packs/media/en/paint.mp3",
+    "/packs/media/en/painted.mp3",
+    "/packs/media/en/painting.mp3",
+    "/packs/media/en/paints.mp3",
+    "/packs/media/en/plant.mp3",
+    "/packs/media/en/planted.mp3",
+    "/packs/media/en/planting.mp3",
+    "/packs/media/en/plants.mp3",
+    "/packs/media/en/play.mp3",
+    "/packs/media/en/played.mp3",
+    "/packs/media/en/playing.mp3",
+    "/packs/media/en/plays.mp3",
+    "/packs/media/en/read.mp3",
+    "/packs/media/en/rebuild.mp3",
+    "/packs/media/en/refill.mp3",
+    "/packs/media/en/refilling.mp3",
+    "/packs/media/en/reheat.mp3",
+    "/packs/media/en/reheated.mp3",
+    "/packs/media/en/repaint.mp3",
+    "/packs/media/en/repainted.mp3",
+    "/packs/media/en/replant.mp3",
+    "/packs/media/en/replanted.mp3",
+    "/packs/media/en/replay.mp3",
+    "/packs/media/en/replaying.mp3",
+    "/packs/media/en/reread.mp3",
+    "/packs/media/en/retell.mp3",
+    "/packs/media/en/rewash.mp3",
+    "/packs/media/en/rewrite.mp3",
+    "/packs/media/en/safe.mp3",
+    "/packs/media/en/tell.mp3",
+    "/packs/media/en/tie.mp3",
+    "/packs/media/en/unfair.mp3",
+    "/packs/media/en/unhappy.mp3",
+    "/packs/media/en/unkind.mp3",
+    "/packs/media/en/unlock.mp3",
+    "/packs/media/en/unlocked.mp3",
+    "/packs/media/en/unlucky.mp3",
+    "/packs/media/en/unpack.mp3",
+    "/packs/media/en/unpacking.mp3",
+    "/packs/media/en/unsafe.mp3",
+    "/packs/media/en/untie.mp3",
+    "/packs/media/en/unwrap.mp3",
+    "/packs/media/en/wash.mp3",
+    "/packs/media/en/wrap.mp3",
+    "/packs/media/en/write.mp3"
+  ]
+}

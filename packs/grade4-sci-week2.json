@@ -1,0 +1,663 @@
+{
+  "id": "grade4-sci-week2",
+  "title": "Grade 4 science, week 2",
+  "grade": "4",
+  "week": 2,
+  "skills": [
+    "g4-sci-cycles"
+  ],
+  "lessons": {
+    "g4-sci-cycles": {
+      "hear": true,
+      "mix": {
+        "label": 2,
+        "sort": 0.8,
+        "why": 1
+      },
+      "learn": {
+        "fig": {
+          "k": "cycle",
+          "stages": [
+            "egg",
+            "larva (caterpillar)",
+            "pupa (chrysalis)",
+            "adult butterfly"
+          ]
+        },
+        "lines": [
+          "A life cycle is the stages a living thing goes through as it grows and makes young.",
+          "A butterfly starts as an egg, hatches as a caterpillar, rests as a pupa, and comes out as an adult.",
+          "A frog starts as an egg, then a tadpole, then a froglet, then an adult frog.",
+          "Plants start as seeds. They grow, flower, and make new seeds."
+        ],
+        "fil": "siklo ng buhay (life cycle) · itlog (egg) · uod (caterpillar) · butete (tadpole)",
+        "ph": [
+          {
+            "t": "Butterflies in the garden",
+            "text": "On a calamansi tree you may find small caterpillars eating the leaves. Weeks later, they become butterflies that visit the gumamela flowers."
+          },
+          {
+            "t": "Mosquitoes and dengue",
+            "text": "Mosquitoes lay eggs in still water: old tires, cans, flower vases. The young live in the water before they fly. Emptying standing water every week stops them, and helps prevent dengue."
+          },
+          {
+            "t": "Monggo on wet tissue",
+            "text": "Put monggo seeds on wet tissue in a cup. In a day or two, a tiny root comes out. Soon the seedling has leaves. This is the start of the plant’s life cycle."
+          }
+        ]
+      },
+      "label": [
+        {
+          "title": "Life cycle of a butterfly",
+          "kind": "cycle",
+          "fig": {
+            "k": "cycle"
+          },
+          "missQ": "Which stage of the butterfly’s life cycle is missing?",
+          "nextQ": "In the life cycle of a butterfly, what comes right after the {x}?",
+          "parts": [
+            {
+              "k": "egg",
+              "en": "egg",
+              "does": "a tiny egg is laid on a leaf",
+              "jobQ": "Which butterfly stage is laid on a leaf by the mother?"
+            },
+            {
+              "k": "larva",
+              "en": "larva (caterpillar)",
+              "does": "it eats leaves and grows very fast",
+              "jobQ": "Which butterfly stage eats leaves and grows very fast?"
+            },
+            {
+              "k": "pupa",
+              "en": "pupa (chrysalis)",
+              "does": "it rests inside a hard case while its body changes",
+              "jobQ": "Which butterfly stage rests inside a hard case while its body changes?"
+            },
+            {
+              "k": "adult",
+              "en": "adult butterfly",
+              "does": "it has wings, drinks nectar and lays eggs",
+              "jobQ": "Which butterfly stage has wings and lays eggs?"
+            }
+          ]
+        },
+        {
+          "title": "Life cycle of a frog",
+          "kind": "cycle",
+          "fig": {
+            "k": "cycle"
+          },
+          "missQ": "Which stage of the frog’s life cycle is missing?",
+          "nextQ": "In the life cycle of a frog, what comes right after the {x}?",
+          "parts": [
+            {
+              "k": "egg",
+              "en": "eggs",
+              "does": "eggs float in jelly in the water",
+              "jobQ": "Which frog stage floats in jelly in the water?"
+            },
+            {
+              "k": "tad",
+              "en": "tadpole",
+              "does": "it swims with a tail and breathes with gills",
+              "jobQ": "Which frog stage swims with a tail and breathes with gills?"
+            },
+            {
+              "k": "froglet",
+              "en": "froglet",
+              "does": "it has legs and lungs but still a short tail",
+              "jobQ": "Which frog stage has legs but still a short tail?"
+            },
+            {
+              "k": "adult",
+              "en": "adult frog",
+              "does": "it has no tail, lives on land and in water, and lays eggs",
+              "jobQ": "Which frog stage has no tail and lays eggs?"
+            }
+          ]
+        },
+        {
+          "title": "Life cycle of a mosquito",
+          "kind": "cycle",
+          "fig": {
+            "k": "cycle"
+          },
+          "missQ": "Which stage of the mosquito’s life cycle is missing?",
+          "nextQ": "In the life cycle of a mosquito, what comes right after the {x}?",
+          "parts": [
+            {
+              "k": "egg",
+              "en": "egg",
+              "does": "eggs are laid on or near still water",
+              "jobQ": "Which mosquito stage is laid on still water?"
+            },
+            {
+              "k": "larva",
+              "en": "larva (wriggler)",
+              "does": "it wriggles in the water and eats tiny bits of food",
+              "jobQ": "Which mosquito stage wriggles in water and eats?"
+            },
+            {
+              "k": "pupa",
+              "en": "pupa",
+              "does": "it rests in the water and does not eat while it changes",
+              "jobQ": "Which mosquito stage rests in the water and does not eat?"
+            },
+            {
+              "k": "adult",
+              "en": "adult mosquito",
+              "does": "it flies, and the female bites to get blood for her eggs",
+              "jobQ": "Which mosquito stage can fly and bite?"
+            }
+          ]
+        },
+        {
+          "title": "Life cycle of a chicken",
+          "kind": "cycle",
+          "fig": {
+            "k": "cycle"
+          },
+          "missQ": "Which stage of the chicken’s life cycle is missing?",
+          "nextQ": "In the life cycle of a chicken, what comes right after the {x}?",
+          "parts": [
+            {
+              "k": "egg",
+              "en": "egg",
+              "does": "the hen keeps the egg warm for about three weeks",
+              "jobQ": "Which chicken stage is kept warm by the hen for about three weeks?"
+            },
+            {
+              "k": "chick",
+              "en": "chick",
+              "does": "it has just hatched and has soft, fluffy feathers",
+              "jobQ": "Which chicken stage has just hatched and has fluffy feathers?"
+            },
+            {
+              "k": "young",
+              "en": "young chicken",
+              "does": "it is growing bigger and getting adult feathers",
+              "jobQ": "Which chicken stage is growing and getting adult feathers?"
+            },
+            {
+              "k": "adult",
+              "en": "adult hen",
+              "does": "it is fully grown and lays eggs",
+              "jobQ": "Which chicken stage is fully grown and lays eggs?"
+            }
+          ]
+        },
+        {
+          "title": "Life cycle of a monggo plant",
+          "kind": "cycle",
+          "fig": {
+            "k": "cycle"
+          },
+          "missQ": "Which stage of the monggo plant’s life cycle is missing?",
+          "nextQ": "In the life cycle of a monggo plant, what comes right after the {x}?",
+          "parts": [
+            {
+              "k": "seed",
+              "en": "seed",
+              "does": "a seed takes in water and starts to sprout",
+              "jobQ": "Which monggo stage takes in water and starts to sprout?"
+            },
+            {
+              "k": "seedling",
+              "en": "seedling",
+              "does": "a tiny plant with its first small leaves",
+              "jobQ": "Which monggo stage is a tiny plant with its first leaves?"
+            },
+            {
+              "k": "young",
+              "en": "young plant",
+              "does": "the plant grows taller and makes more leaves",
+              "jobQ": "Which monggo stage grows taller and makes more leaves?"
+            },
+            {
+              "k": "flower",
+              "en": "flowering plant",
+              "does": "the grown plant makes flowers",
+              "jobQ": "Which monggo stage makes flowers?"
+            },
+            {
+              "k": "pod",
+              "en": "pods with seeds",
+              "does": "new seeds form inside pods",
+              "jobQ": "Which monggo stage has new seeds forming inside?"
+            }
+          ]
+        }
+      ],
+      "sort": [
+        {
+          "title": "Eggs or live young?",
+          "ask": "Does this animal lay eggs or give birth to live young?",
+          "groups": [
+            {
+              "k": "egg",
+              "en": "Lays eggs",
+              "fil": "Nangingitlog",
+              "tip": "Its young hatch from eggs.",
+              "which": "Which animal lays eggs?"
+            },
+            {
+              "k": "live",
+              "en": "Live young",
+              "fil": "Nanganganak",
+              "tip": "Its babies are born alive, not from eggs.",
+              "which": "Which animal gives birth to live young?"
+            }
+          ],
+          "things": [
+            {
+              "t": "a chicken",
+              "g": "egg"
+            },
+            {
+              "t": "a duck",
+              "g": "egg"
+            },
+            {
+              "t": "a frog",
+              "g": "egg"
+            },
+            {
+              "t": "a butterfly",
+              "g": "egg"
+            },
+            {
+              "t": "a mosquito",
+              "g": "egg"
+            },
+            {
+              "t": "a crocodile",
+              "g": "egg"
+            },
+            {
+              "t": "a sea turtle",
+              "g": "egg"
+            },
+            {
+              "t": "a house lizard (butiki)",
+              "g": "egg"
+            },
+            {
+              "t": "a milkfish (bangus)",
+              "g": "egg"
+            },
+            {
+              "t": "a carabao",
+              "g": "live"
+            },
+            {
+              "t": "a cat",
+              "g": "live"
+            },
+            {
+              "t": "a dog",
+              "g": "live"
+            },
+            {
+              "t": "a goat",
+              "g": "live"
+            },
+            {
+              "t": "a pig",
+              "g": "live"
+            },
+            {
+              "t": "a horse",
+              "g": "live"
+            },
+            {
+              "t": "a bat",
+              "g": "live"
+            },
+            {
+              "t": "a dolphin",
+              "g": "live"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "tires",
+          "q": "Why should we empty old tires, cans and vases that hold rainwater?",
+          "a": "Mosquitoes lay their eggs in still water.",
+          "o": [
+            "Rainwater is too heavy.",
+            "Frogs drink from them.",
+            "The water turns into ice."
+          ],
+          "why": "Mosquito eggs, larvae and pupae all live in still water. No still water, no new mosquitoes."
+        },
+        {
+          "id": "same",
+          "q": "A caterpillar and a butterfly look very different. What is true?",
+          "a": "They are the same animal at different stages.",
+          "o": [
+            "They are two kinds of animals.",
+            "The butterfly eats the caterpillar.",
+            "The caterpillar is a kind of worm."
+          ],
+          "why": "The caterpillar is the larva. It changes into a pupa, then into the adult butterfly."
+        },
+        {
+          "id": "tadpole",
+          "q": "Which animal starts life as a tadpole?",
+          "a": "A frog",
+          "o": [
+            "A fish",
+            "A butterfly",
+            "A chicken"
+          ],
+          "why": "Frogs hatch from eggs as tadpoles, which grow legs and lose their tails."
+        },
+        {
+          "id": "hopper",
+          "q": "A grasshopper grows from egg to nymph to adult. What does a nymph look like?",
+          "a": "A small adult without full wings",
+          "o": [
+            "A worm with no legs",
+            "A hard, still case",
+            "A tadpole with a tail"
+          ],
+          "why": "Grasshoppers have no pupa stage. The nymph looks like a small adult and grows its wings as it grows."
+        },
+        {
+          "id": "germ",
+          "q": "What does a seed need to start growing?",
+          "a": "Water, air and warmth",
+          "o": [
+            "Salt and darkness only",
+            "Soft drinks",
+            "Nothing at all"
+          ],
+          "why": "A seed needs water, air and the right warmth to sprout. Most seeds do not need light until the leaves come out."
+        },
+        {
+          "id": "frogwater",
+          "q": "Why do frogs lay their eggs in water?",
+          "a": "The tadpoles must live in water.",
+          "o": [
+            "Frogs cannot walk on land.",
+            "The eggs are too heavy.",
+            "Water makes the eggs hard."
+          ],
+          "why": "Tadpoles breathe with gills and swim with tails, so they need water."
+        },
+        {
+          "id": "hatch",
+          "q": "A hen sits on her egg for about three weeks. What comes out?",
+          "a": "A chick",
+          "o": [
+            "A duckling",
+            "A young hen with full feathers",
+            "A tadpole"
+          ],
+          "why": "A chick hatches from a chicken egg after about 21 days."
+        },
+        {
+          "id": "adultplant",
+          "q": "Which sign shows that a plant is grown up (an adult)?",
+          "a": "It makes flowers and seeds.",
+          "o": [
+            "It has only one tiny leaf.",
+            "It is still inside the seed.",
+            "It has no roots."
+          ],
+          "why": "Adult plants make flowers, and flowers make seeds for new plants."
+        },
+        {
+          "id": "cycleword",
+          "q": "Why is a life cycle called a cycle?",
+          "a": "It goes around and starts again with new eggs or seeds.",
+          "o": [
+            "It moves on two wheels.",
+            "It happens only once and stops.",
+            "It is always one year long."
+          ],
+          "why": "Adults make eggs or seeds, so the stages start over again."
+        },
+        {
+          "id": "kitten",
+          "q": "A mother cat gives birth to kittens. What do the kittens grow into?",
+          "a": "Adult cats",
+          "o": [
+            "Puppies",
+            "Butterflies",
+            "Tadpoles"
+          ],
+          "why": "Living things make young of their own kind. Kittens grow into cats."
+        },
+        {
+          "id": "nectar",
+          "q": "Why are butterflies good for flowering plants?",
+          "a": "They carry pollen from flower to flower.",
+          "o": [
+            "They eat all the leaves.",
+            "They break the stems.",
+            "They dig up the roots."
+          ],
+          "why": "While drinking nectar, butterflies carry pollen. This helps flowers make fruits and seeds."
+        }
+      ],
+      "say": {
+        "en": [
+          "A life cycle is the stages a living thing goes through as it grows and makes young.",
+          "A butterfly starts as an egg, hatches as a caterpillar, rests as a pupa, and comes out as an adult.",
+          "A frog starts as an egg, then a tadpole, then a froglet, then an adult frog.",
+          "Plants start as seeds. They grow, flower, and make new seeds.",
+          "Does this animal lay eggs or give birth to live young?",
+          "Lays eggs",
+          "Which animal lays eggs?",
+          "Live young",
+          "Which animal gives birth to live young?",
+          "a chicken",
+          "a duck",
+          "a frog",
+          "a butterfly",
+          "a mosquito",
+          "a crocodile",
+          "a sea turtle",
+          "a house lizard (butiki)",
+          "a milkfish (bangus)",
+          "a carabao",
+          "a cat",
+          "a dog",
+          "a goat",
+          "a pig",
+          "a horse",
+          "a bat",
+          "a dolphin",
+          "Which stage of the butterfly’s life cycle is missing?",
+          "egg",
+          "Which butterfly stage is laid on a leaf by the mother?",
+          "In the life cycle of a butterfly, what comes right after the egg?",
+          "larva (caterpillar)",
+          "Which butterfly stage eats leaves and grows very fast?",
+          "In the life cycle of a butterfly, what comes right after the larva (caterpillar)?",
+          "pupa (chrysalis)",
+          "Which butterfly stage rests inside a hard case while its body changes?",
+          "In the life cycle of a butterfly, what comes right after the pupa (chrysalis)?",
+          "adult butterfly",
+          "Which butterfly stage has wings and lays eggs?",
+          "In the life cycle of a butterfly, what comes right after the adult butterfly?",
+          "Which stage of the frog’s life cycle is missing?",
+          "eggs",
+          "Which frog stage floats in jelly in the water?",
+          "In the life cycle of a frog, what comes right after the eggs?",
+          "tadpole",
+          "Which frog stage swims with a tail and breathes with gills?",
+          "In the life cycle of a frog, what comes right after the tadpole?",
+          "froglet",
+          "Which frog stage has legs but still a short tail?",
+          "In the life cycle of a frog, what comes right after the froglet?",
+          "adult frog",
+          "Which frog stage has no tail and lays eggs?",
+          "In the life cycle of a frog, what comes right after the adult frog?",
+          "Which stage of the mosquito’s life cycle is missing?",
+          "Which mosquito stage is laid on still water?",
+          "In the life cycle of a mosquito, what comes right after the egg?",
+          "larva (wriggler)",
+          "Which mosquito stage wriggles in water and eats?",
+          "In the life cycle of a mosquito, what comes right after the larva (wriggler)?",
+          "pupa",
+          "Which mosquito stage rests in the water and does not eat?",
+          "In the life cycle of a mosquito, what comes right after the pupa?",
+          "adult mosquito",
+          "Which mosquito stage can fly and bite?",
+          "In the life cycle of a mosquito, what comes right after the adult mosquito?",
+          "Which stage of the chicken’s life cycle is missing?",
+          "Which chicken stage is kept warm by the hen for about three weeks?",
+          "In the life cycle of a chicken, what comes right after the egg?",
+          "chick",
+          "Which chicken stage has just hatched and has fluffy feathers?",
+          "In the life cycle of a chicken, what comes right after the chick?",
+          "young chicken",
+          "Which chicken stage is growing and getting adult feathers?",
+          "In the life cycle of a chicken, what comes right after the young chicken?",
+          "adult hen",
+          "Which chicken stage is fully grown and lays eggs?",
+          "In the life cycle of a chicken, what comes right after the adult hen?",
+          "Which stage of the monggo plant’s life cycle is missing?",
+          "seed",
+          "Which monggo stage takes in water and starts to sprout?",
+          "In the life cycle of a monggo plant, what comes right after the seed?",
+          "seedling",
+          "Which monggo stage is a tiny plant with its first leaves?",
+          "In the life cycle of a monggo plant, what comes right after the seedling?",
+          "young plant",
+          "Which monggo stage grows taller and makes more leaves?",
+          "In the life cycle of a monggo plant, what comes right after the young plant?",
+          "flowering plant",
+          "Which monggo stage makes flowers?",
+          "In the life cycle of a monggo plant, what comes right after the flowering plant?",
+          "pods with seeds",
+          "Which monggo stage has new seeds forming inside?",
+          "In the life cycle of a monggo plant, what comes right after the pods with seeds?",
+          "Why should we empty old tires, cans and vases that hold rainwater?",
+          "A caterpillar and a butterfly look very different. What is true?",
+          "Which animal starts life as a tadpole?",
+          "A grasshopper grows from egg to nymph to adult. What does a nymph look like?",
+          "What does a seed need to start growing?",
+          "Why do frogs lay their eggs in water?",
+          "A hen sits on her egg for about three weeks. What comes out?",
+          "Which sign shows that a plant is grown up (an adult)?",
+          "Why is a life cycle called a cycle?",
+          "A mother cat gives birth to kittens. What do the kittens grow into?",
+          "Why are butterflies good for flowering plants?"
+        ],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": [
+    "/packs/media/en/a-bat.mp3",
+    "/packs/media/en/a-butterfly-starts-as-an-egg-hatches-as-a-caterpillar-rests-as-a-pupa-and-comes-out-as-an-adult.mp3",
+    "/packs/media/en/a-butterfly.mp3",
+    "/packs/media/en/a-carabao.mp3",
+    "/packs/media/en/a-cat.mp3",
+    "/packs/media/en/a-caterpillar-and-a-butterfly-look-very-different-what-is-true.mp3",
+    "/packs/media/en/a-chicken.mp3",
+    "/packs/media/en/a-crocodile.mp3",
+    "/packs/media/en/a-dog.mp3",
+    "/packs/media/en/a-dolphin.mp3",
+    "/packs/media/en/a-duck.mp3",
+    "/packs/media/en/a-frog-starts-as-an-egg-then-a-tadpole-then-a-froglet-then-an-adult-frog.mp3",
+    "/packs/media/en/a-frog.mp3",
+    "/packs/media/en/a-goat.mp3",
+    "/packs/media/en/a-grasshopper-grows-from-egg-to-nymph-to-adult-what-does-a-nymph-look-like.mp3",
+    "/packs/media/en/a-hen-sits-on-her-egg-for-about-three-weeks-what-comes-out.mp3",
+    "/packs/media/en/a-horse.mp3",
+    "/packs/media/en/a-house-lizard-butiki.mp3",
+    "/packs/media/en/a-life-cycle-is-the-stages-a-living-thing-goes-through-as-it-grows-and-makes-young.mp3",
+    "/packs/media/en/a-milkfish-bangus.mp3",
+    "/packs/media/en/a-mosquito.mp3",
+    "/packs/media/en/a-mother-cat-gives-birth-to-kittens-what-do-the-kittens-grow-into.mp3",
+    "/packs/media/en/a-pig.mp3",
+    "/packs/media/en/a-sea-turtle.mp3",
+    "/packs/media/en/adult-butterfly.mp3",
+    "/packs/media/en/adult-frog.mp3",
+    "/packs/media/en/adult-hen.mp3",
+    "/packs/media/en/adult-mosquito.mp3",
+    "/packs/media/en/chick.mp3",
+    "/packs/media/en/does-this-animal-lay-eggs-or-give-birth-to-live-young.mp3",
+    "/packs/media/en/egg.mp3",
+    "/packs/media/en/eggs.mp3",
+    "/packs/media/en/flowering-plant.mp3",
+    "/packs/media/en/froglet.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-butterfly-what-comes-right-after-the-adult-butterfly.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-butterfly-what-comes-right-after-the-egg.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-butterfly-what-comes-right-after-the-larva-caterpillar.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-butterfly-what-comes-right-after-the-pupa-chrysalis.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-chicken-what-comes-right-after-the-adult-hen.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-chicken-what-comes-right-after-the-chick.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-chicken-what-comes-right-after-the-egg.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-chicken-what-comes-right-after-the-young-chicken.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-frog-what-comes-right-after-the-adult-frog.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-frog-what-comes-right-after-the-eggs.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-frog-what-comes-right-after-the-froglet.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-frog-what-comes-right-after-the-tadpole.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-monggo-plant-what-comes-right-after-the-flowering-plant.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-monggo-plant-what-comes-right-after-the-pods-with-seeds.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-monggo-plant-what-comes-right-after-the-seed.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-monggo-plant-what-comes-right-after-the-seedling.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-monggo-plant-what-comes-right-after-the-young-plant.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-mosquito-what-comes-right-after-the-adult-mosquito.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-mosquito-what-comes-right-after-the-egg.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-mosquito-what-comes-right-after-the-larva-wriggler.mp3",
+    "/packs/media/en/in-the-life-cycle-of-a-mosquito-what-comes-right-after-the-pupa.mp3",
+    "/packs/media/en/larva-caterpillar.mp3",
+    "/packs/media/en/larva-wriggler.mp3",
+    "/packs/media/en/lays-eggs.mp3",
+    "/packs/media/en/live-young.mp3",
+    "/packs/media/en/plants-start-as-seeds-they-grow-flower-and-make-new-seeds.mp3",
+    "/packs/media/en/pods-with-seeds.mp3",
+    "/packs/media/en/pupa-chrysalis.mp3",
+    "/packs/media/en/pupa.mp3",
+    "/packs/media/en/seed.mp3",
+    "/packs/media/en/seedling.mp3",
+    "/packs/media/en/tadpole.mp3",
+    "/packs/media/en/what-does-a-seed-need-to-start-growing.mp3",
+    "/packs/media/en/which-animal-gives-birth-to-live-young.mp3",
+    "/packs/media/en/which-animal-lays-eggs.mp3",
+    "/packs/media/en/which-animal-starts-life-as-a-tadpole.mp3",
+    "/packs/media/en/which-butterfly-stage-eats-leaves-and-grows-very-fast.mp3",
+    "/packs/media/en/which-butterfly-stage-has-wings-and-lays-eggs.mp3",
+    "/packs/media/en/which-butterfly-stage-is-laid-on-a-leaf-by-the-mother.mp3",
+    "/packs/media/en/which-butterfly-stage-rests-inside-a-hard-case-while-its-body-changes.mp3",
+    "/packs/media/en/which-chicken-stage-has-just-hatched-and-has-fluffy-feathers.mp3",
+    "/packs/media/en/which-chicken-stage-is-fully-grown-and-lays-eggs.mp3",
+    "/packs/media/en/which-chicken-stage-is-growing-and-getting-adult-feathers.mp3",
+    "/packs/media/en/which-chicken-stage-is-kept-warm-by-the-hen-for-about-three-weeks.mp3",
+    "/packs/media/en/which-frog-stage-floats-in-jelly-in-the-water.mp3",
+    "/packs/media/en/which-frog-stage-has-legs-but-still-a-short-tail.mp3",
+    "/packs/media/en/which-frog-stage-has-no-tail-and-lays-eggs.mp3",
+    "/packs/media/en/which-frog-stage-swims-with-a-tail-and-breathes-with-gills.mp3",
+    "/packs/media/en/which-monggo-stage-grows-taller-and-makes-more-leaves.mp3",
+    "/packs/media/en/which-monggo-stage-has-new-seeds-forming-inside.mp3",
+    "/packs/media/en/which-monggo-stage-is-a-tiny-plant-with-its-first-leaves.mp3",
+    "/packs/media/en/which-monggo-stage-makes-flowers.mp3",
+    "/packs/media/en/which-monggo-stage-takes-in-water-and-starts-to-sprout.mp3",
+    "/packs/media/en/which-mosquito-stage-can-fly-and-bite.mp3",
+    "/packs/media/en/which-mosquito-stage-is-laid-on-still-water.mp3",
+    "/packs/media/en/which-mosquito-stage-rests-in-the-water-and-does-not-eat.mp3",
+    "/packs/media/en/which-mosquito-stage-wriggles-in-water-and-eats.mp3",
+    "/packs/media/en/which-sign-shows-that-a-plant-is-grown-up-an-adult.mp3",
+    "/packs/media/en/which-stage-of-the-butterfly-s-life-cycle-is-missing.mp3",
+    "/packs/media/en/which-stage-of-the-chicken-s-life-cycle-is-missing.mp3",
+    "/packs/media/en/which-stage-of-the-frog-s-life-cycle-is-missing.mp3",
+    "/packs/media/en/which-stage-of-the-monggo-plant-s-life-cycle-is-missing.mp3",
+    "/packs/media/en/which-stage-of-the-mosquito-s-life-cycle-is-missing.mp3",
+    "/packs/media/en/why-are-butterflies-good-for-flowering-plants.mp3",
+    "/packs/media/en/why-do-frogs-lay-their-eggs-in-water.mp3",
+    "/packs/media/en/why-is-a-life-cycle-called-a-cycle.mp3",
+    "/packs/media/en/why-should-we-empty-old-tires-cans-and-vases-that-hold-rainwater.mp3",
+    "/packs/media/en/young-chicken.mp3",
+    "/packs/media/en/young-plant.mp3"
+  ]
+}

@@ -1,0 +1,1869 @@
+{
+  "id": "grade3-read-week3",
+  "title": "Grade 3 reading, week 3",
+  "grade": "3",
+  "week": 3,
+  "skills": [
+    "g3-main-idea",
+    "g3-fil-ideya"
+  ],
+  "lessons": {
+    "g3-main-idea": {
+      "lang": "en",
+      "titles": false,
+      "passages": [
+        {
+          "id": "carabao",
+          "title": "The Farmer’s Helper",
+          "pic": "read/carabao",
+          "lines": [
+            "The carabao is a big help to farmers in the Philippines.",
+            "It pulls the plow so farmers can plant rice.",
+            "It carries heavy loads of rice and wood on a cart.",
+            "On hot days, it rests in mud or water to stay cool.",
+            "Many people call it the farmer’s best friend."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea?",
+              "a": "The carabao helps farmers in many ways.",
+              "o": [
+                "Carabaos like to rest in mud.",
+                "Rice is planted in fields.",
+                "Wood is heavy to carry."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "The Farmer’s Helper",
+              "o": [
+                "A Hot Day",
+                "How to Cook Rice",
+                "Mud and Water"
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Why does the carabao rest in mud or water?",
+              "a": "To stay cool",
+              "o": [
+                "To find food",
+                "To sleep at night",
+                "To get clean for the fiesta"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What does the carabao pull?",
+              "a": "The plow",
+              "o": [
+                "The farmer",
+                "A boat",
+                "A tree"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this paragraph, a load is…",
+              "a": "something that is carried",
+              "o": [
+                "a kind of animal",
+                "a hot day",
+                "a small field"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bayanihan",
+          "title": "Moving a House Together",
+          "pic": "read/house",
+          "lines": [
+            "Long ago, many houses in the barrio were made of bamboo and nipa.",
+            "When a family moved, the neighbors helped carry the whole house.",
+            "Many men lifted the house on long bamboo poles.",
+            "They walked together to the new place.",
+            "Afterward, the family thanked everyone with a meal.",
+            "This way of helping each other is called bayanihan."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea?",
+              "a": "In bayanihan, neighbors work together to help a family.",
+              "o": [
+                "Houses were made of bamboo.",
+                "Families like to eat meals.",
+                "Bamboo poles are long."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "Moving a House Together",
+              "o": [
+                "A Big Meal",
+                "How Bamboo Grows",
+                "A New School"
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What did the men use to lift the house?",
+              "a": "Long bamboo poles",
+              "o": [
+                "A big truck",
+                "Ropes and wheels",
+                "A carabao"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What did the family do after the house was moved?",
+              "a": "They thanked everyone with a meal.",
+              "o": [
+                "They built a new house.",
+                "They cut more bamboo.",
+                "They moved again."
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Bayanihan means…",
+              "a": "helping each other",
+              "o": [
+                "a bamboo house",
+                "a long walk",
+                "a big meal"
+              ],
+              "at": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mangroves",
+          "title": "Trees That Guard the Shore",
+          "pic": "read/tree",
+          "lines": [
+            "Mangroves are trees that grow along the seashore.",
+            "Their roots stand above the water like stilts.",
+            "Small fish and crabs hide and grow among these roots.",
+            "Mangroves also slow down big waves during storms.",
+            "That is why many towns plant mangroves to protect their coast."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the paragraph mostly about?",
+              "a": "Mangroves help sea animals and protect the shore.",
+              "o": [
+                "Crabs hide in roots.",
+                "Storms bring big waves.",
+                "Trees need water."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "Trees That Guard the Shore",
+              "o": [
+                "Fun at the Beach",
+                "How to Catch Crabs",
+                "A Stormy Night"
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Where do mangroves grow?",
+              "a": "Along the seashore",
+              "o": [
+                "On high mountains",
+                "In the city",
+                "In the desert"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Why do towns plant mangroves?",
+              "a": "To protect their coast",
+              "o": [
+                "To get fruit",
+                "To make houses",
+                "To build roads"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this paragraph, stilts are…",
+              "a": "tall poles that hold something up",
+              "o": [
+                "small fish",
+                "big waves",
+                "green leaves"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jeepney",
+          "title": "Our Colorful Jeepney",
+          "lines": [
+            "The jeepney is one of the most common rides in the Philippines.",
+            "The first jeepneys were made from old army jeeps.",
+            "Many are painted with bright colors, names and pictures.",
+            "Passengers sit on two long benches facing each other.",
+            "To get off, a rider says “Para po!” and the driver stops."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea?",
+              "a": "The jeepney is a special and common ride in the Philippines.",
+              "o": [
+                "Jeepneys have long benches.",
+                "Old army jeeps were green.",
+                "Drivers stop for riders."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "Our Colorful Jeepney",
+              "o": [
+                "Army Jeeps",
+                "Two Long Benches",
+                "A Bus Trip"
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What were the first jeepneys made from?",
+              "a": "Old army jeeps",
+              "o": [
+                "Big buses",
+                "Wood and bamboo",
+                "Small boats"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What does a rider say to get off?",
+              "a": "“Para po!”",
+              "o": [
+                "“Salamat po!”",
+                "“Tara na!”",
+                "“Kumusta po!”"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this paragraph, passengers are…",
+              "a": "people who ride",
+              "o": [
+                "people who paint",
+                "long benches",
+                "army jeeps"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "typhoon",
+          "title": "Ready for the Storm",
+          "lines": [
+            "Before a typhoon comes, families must get ready.",
+            "They keep flashlights, batteries and clean water at home.",
+            "They store food that needs no cooking, like bread and canned fish.",
+            "They tie down loose roofs and bring plants inside.",
+            "They also listen to the radio for news from the barangay.",
+            "Being ready keeps everyone safe."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea?",
+              "a": "Families do many things to get ready for a typhoon.",
+              "o": [
+                "Bread needs no cooking.",
+                "Radios play music.",
+                "Plants grow inside."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "Ready for the Storm",
+              "o": [
+                "Bread for Lunch",
+                "Our Barangay Radio",
+                "A Sunny Day"
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Why might families need flashlights?",
+              "a": "The power may go out.",
+              "o": [
+                "To read comics",
+                "To play games",
+                "To cook rice"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What do families listen to for news?",
+              "a": "The radio",
+              "o": [
+                "The neighbor’s dog",
+                "The church bells",
+                "The rain"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this paragraph, loose means…",
+              "a": "not tied down tight",
+              "o": [
+                "very heavy",
+                "brand new",
+                "very tall"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "banana",
+          "title": "The Useful Banana Plant",
+          "pic": "read/banana",
+          "lines": [
+            "The banana plant gives us more than fruit.",
+            "Its big leaves are used to wrap rice cakes and fish for cooking.",
+            "The banana heart, or puso, is cooked with vegetables.",
+            "Some people make rope and paper from the trunk.",
+            "Almost every part of the banana plant is useful."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea?",
+              "a": "Almost every part of the banana plant is useful.",
+              "o": [
+                "Banana leaves are big.",
+                "Rice cakes taste good.",
+                "Rope is strong."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "The Useful Banana Plant",
+              "o": [
+                "Cooking Fish",
+                "How to Make Rope",
+                "A Sweet Snack"
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What are banana leaves used for?",
+              "a": "Wrapping food for cooking",
+              "o": [
+                "Making rope",
+                "Building houses",
+                "Feeding fish"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this paragraph, puso means…",
+              "a": "the banana heart",
+              "o": [
+                "a rice cake",
+                "a kind of rope",
+                "a big leaf"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What do some people make from the trunk?",
+              "a": "Rope and paper",
+              "o": [
+                "Fish and rice",
+                "Rice cakes",
+                "Leaves"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "saving",
+          "title": "Tina Saves Up",
+          "lines": [
+            "Tina wanted new shoes for the school program.",
+            "Every day, she put five pesos from her baon into a jar.",
+            "Some days she wanted to buy candy, but she did not.",
+            "After two months, the jar was full of coins.",
+            "Tina counted her money and bought the shoes herself.",
+            "She was proud that she saved for them."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea?",
+              "a": "Tina saved her money to buy something she wanted.",
+              "o": [
+                "Tina likes candy.",
+                "The jar was full of coins.",
+                "Shoes are for school programs."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "Tina Saves Up",
+              "o": [
+                "Candy for Sale",
+                "The School Program",
+                "Lost Coins"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this paragraph, baon is…",
+              "a": "money or food a child brings to school",
+              "o": [
+                "a kind of shoe",
+                "a big jar",
+                "a school program"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What happened after two months?",
+              "a": "The jar was full of coins.",
+              "o": [
+                "Tina bought candy.",
+                "Tina lost the jar.",
+                "The program ended."
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How did Tina feel at the end?",
+              "a": "Proud",
+              "o": [
+                "Sad",
+                "Angry",
+                "Hungry"
+              ],
+              "at": [
+                5
+              ]
+            },
+            {
+              "t": "sum",
+              "q": "Which is the best summary?",
+              "a": "Tina saved five pesos a day for two months and bought her own shoes.",
+              "o": [
+                "Tina wanted candy every day.",
+                "Tina went to a school program.",
+                "Tina’s jar broke and the coins fell out."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coconut",
+          "title": "The Tree of Life",
+          "pic": "read/tree",
+          "lines": [
+            "Many Filipinos call the coconut the tree of life.",
+            "Its water is a cool drink on a hot day.",
+            "Its white meat is used in cooking and to make oil.",
+            "Its leaves are woven into baskets and mats.",
+            "Even the hard shell can be made into cups and spoons."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea?",
+              "a": "People use every part of the coconut tree.",
+              "o": [
+                "Coconut water is cold.",
+                "Baskets are made of leaves.",
+                "Spoons are made of shells."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "The Tree of Life",
+              "o": [
+                "A Hot Day",
+                "Making Baskets",
+                "Cups and Spoons"
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What is made from the leaves?",
+              "a": "Baskets and mats",
+              "o": [
+                "Oil",
+                "Cups and spoons",
+                "A cool drink"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this paragraph, woven means…",
+              "a": "made by crossing strips over and under",
+              "o": [
+                "cooked in oil",
+                "cut into pieces",
+                "painted white"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Why is the coconut called the tree of life?",
+              "a": "Because people use so many of its parts",
+              "o": [
+                "Because it grows very tall",
+                "Because it lives near the sea",
+                "Because it has a hard shell"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "class-garden",
+          "title": "Our Class Garden",
+          "lines": [
+            "The Grade 3 pupils at our school started a vegetable garden.",
+            "Each group took care of one plot.",
+            "They pulled weeds, watered the plants and made compost from dry leaves.",
+            "After six weeks, they picked pechay, kangkong and string beans.",
+            "The vegetables were cooked for the school’s feeding program.",
+            "The pupils learned that hard work can feed many people."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea?",
+              "a": "The pupils worked together on a garden that fed many people.",
+              "o": [
+                "Dry leaves make compost.",
+                "Pechay is a vegetable.",
+                "Each group had a plot."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "Our Class Garden",
+              "o": [
+                "Dry Leaves",
+                "A Cooking Show",
+                "Weeds Everywhere"
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What did they make from dry leaves?",
+              "a": "Compost",
+              "o": [
+                "Baskets",
+                "Paper",
+                "Soup"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Where did the vegetables go?",
+              "a": "To the school’s feeding program",
+              "o": [
+                "To the palengke",
+                "To the teacher’s home",
+                "To a farm"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this paragraph, a plot is…",
+              "a": "a small piece of land for planting",
+              "o": [
+                "a kind of vegetable",
+                "a school program",
+                "a group of pupils"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "sum",
+              "q": "Which is the best summary?",
+              "a": "Pupils grew vegetables for six weeks and gave them to the feeding program.",
+              "o": [
+                "Pupils pulled weeds all year.",
+                "The teacher cooked pechay at home.",
+                "The garden had no water."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tarsier",
+          "title": "The Tiny Tarsier",
+          "lines": [
+            "The tarsier is one of the smallest primates in the world.",
+            "It can fit in a grown-up’s hand.",
+            "It has huge round eyes that help it see at night.",
+            "It sleeps in the day and hunts insects at night.",
+            "In Bohol, people protect tarsiers in a forest sanctuary."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea?",
+              "a": "The tarsier is a tiny night animal that people protect.",
+              "o": [
+                "Bohol has forests.",
+                "Insects come out at night.",
+                "Hands have five fingers."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is the best title?",
+              "a": "The Tiny Tarsier",
+              "o": [
+                "Insects at Night",
+                "A Trip to the Forest",
+                "Big Hands"
+              ]
+            },
+            {
+              "t": "when",
+              "q": "When does the tarsier hunt?",
+              "a": "At night",
+              "o": [
+                "In the morning",
+                "At noon",
+                "All day long"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Why does the tarsier have huge eyes?",
+              "a": "To see at night",
+              "o": [
+                "To look pretty",
+                "To catch rain",
+                "To sleep better"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this paragraph, a sanctuary is…",
+              "a": "a safe place for animals",
+              "o": [
+                "a kind of insect",
+                "a big eye",
+                "a night sky"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "what",
+              "q": "How big is a tarsier?",
+              "a": "Small enough to fit in a hand",
+              "o": [
+                "As big as a dog",
+                "As big as a tree",
+                "As big as a carabao"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [
+          "The carabao is a big help to farmers in the Philippines.",
+          "It pulls the plow so farmers can plant rice.",
+          "It carries heavy loads of rice and wood on a cart.",
+          "On hot days, it rests in mud or water to stay cool.",
+          "Many people call it the farmer’s best friend.",
+          "Long ago, many houses in the barrio were made of bamboo and nipa.",
+          "When a family moved, the neighbors helped carry the whole house.",
+          "Many men lifted the house on long bamboo poles.",
+          "They walked together to the new place.",
+          "Afterward, the family thanked everyone with a meal.",
+          "This way of helping each other is called bayanihan.",
+          "Mangroves are trees that grow along the seashore.",
+          "Their roots stand above the water like stilts.",
+          "Small fish and crabs hide and grow among these roots.",
+          "Mangroves also slow down big waves during storms.",
+          "That is why many towns plant mangroves to protect their coast.",
+          "The jeepney is one of the most common rides in the Philippines.",
+          "The first jeepneys were made from old army jeeps.",
+          "Many are painted with bright colors, names and pictures.",
+          "Passengers sit on two long benches facing each other.",
+          "To get off, a rider says “Para po!” and the driver stops.",
+          "Before a typhoon comes, families must get ready.",
+          "They keep flashlights, batteries and clean water at home.",
+          "They store food that needs no cooking, like bread and canned fish.",
+          "They tie down loose roofs and bring plants inside.",
+          "They also listen to the radio for news from the barangay.",
+          "Being ready keeps everyone safe.",
+          "The banana plant gives us more than fruit.",
+          "Its big leaves are used to wrap rice cakes and fish for cooking.",
+          "The banana heart, or puso, is cooked with vegetables.",
+          "Some people make rope and paper from the trunk.",
+          "Almost every part of the banana plant is useful.",
+          "Tina wanted new shoes for the school program.",
+          "Every day, she put five pesos from her baon into a jar.",
+          "Some days she wanted to buy candy, but she did not.",
+          "After two months, the jar was full of coins.",
+          "Tina counted her money and bought the shoes herself.",
+          "She was proud that she saved for them.",
+          "Many Filipinos call the coconut the tree of life.",
+          "Its water is a cool drink on a hot day.",
+          "Its white meat is used in cooking and to make oil.",
+          "Its leaves are woven into baskets and mats.",
+          "Even the hard shell can be made into cups and spoons.",
+          "The Grade 3 pupils at our school started a vegetable garden.",
+          "Each group took care of one plot.",
+          "They pulled weeds, watered the plants and made compost from dry leaves.",
+          "After six weeks, they picked pechay, kangkong and string beans.",
+          "The vegetables were cooked for the school’s feeding program.",
+          "The pupils learned that hard work can feed many people.",
+          "The tarsier is one of the smallest primates in the world.",
+          "It can fit in a grown-up’s hand.",
+          "It has huge round eyes that help it see at night.",
+          "It sleeps in the day and hunts insects at night.",
+          "In Bohol, people protect tarsiers in a forest sanctuary."
+        ],
+        "fil": []
+      },
+      "pics": [
+        "read/banana",
+        "read/carabao",
+        "read/house",
+        "read/tree"
+      ]
+    },
+    "g3-fil-ideya": {
+      "lang": "fil",
+      "titles": false,
+      "passages": [
+        {
+          "id": "sampaguita",
+          "title": "Ang Ating Pambansang Bulaklak",
+          "pic": "read/flower",
+          "lines": [
+            "Ang sampaguita ang pambansang bulaklak ng Pilipinas.",
+            "Maliit at puti ang bulaklak nito.",
+            "Napakabango nito, lalo na sa gabi.",
+            "Ginagawa itong kuwintas at ibinibigay sa mga panauhin.",
+            "Ibinebenta rin ito sa labas ng simbahan."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Ang sampaguita ay mabango at mahalagang bulaklak ng bansa.",
+              "o": [
+                "Maliit ang bulaklak.",
+                "May simbahan sa bayan.",
+                "Masarap tumanggap ng panauhin."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Alin ang pinakaangkop na pamagat?",
+              "a": "Ang Ating Pambansang Bulaklak",
+              "o": [
+                "Ang Simbahan",
+                "Isang Gabi sa Bukid",
+                "Ang Kuwintas ni Lola"
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Anong kulay ang sampaguita?",
+              "a": "Puti",
+              "o": [
+                "Pula",
+                "Dilaw",
+                "Lila"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Saan ibinebenta ang sampaguita?",
+              "a": "Sa labas ng simbahan",
+              "o": [
+                "Sa loob ng paaralan",
+                "Sa gitna ng dagat",
+                "Sa bukid"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng pambansa?",
+              "a": "para sa buong bansa",
+              "o": [
+                "para sa isang pamilya",
+                "para sa gabi lamang",
+                "para sa simbahan"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bagyo",
+          "title": "Pagkatapos ng Bagyo",
+          "lines": [
+            "Malakas ang hangin at ulan kagabi.",
+            "Nawalan ng kuryente ang buong barangay.",
+            "“Nasaan ang flashlight?” tanong ni Kuya.",
+            "“Huwag kayong lalabas!” sigaw ni Tatay.",
+            "Kinaumagahan, nagtulungan ang magkakapitbahay sa paglilinis ng mga nabuwal na sanga."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Nagkaroon ng bagyo at nagtulungan ang mga tao pagkatapos.",
+              "o": [
+                "Hinanap ni Kuya ang flashlight.",
+                "Mahilig maglinis si Tatay.",
+                "May bagong kuryente sa barangay."
+              ]
+            },
+            {
+              "t": "expr",
+              "q": "Paano babasahin ang “Huwag kayong lalabas!”?",
+              "a": "Malakas at may diin, dahil nagbababala",
+              "o": [
+                "Mahina, na parang nagtatanong",
+                "Dahan-dahan, na parang inaantok",
+                "Pakanta, na parang masaya"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "expr",
+              "q": "Paano babasahin ang “Nasaan ang flashlight?”?",
+              "a": "Patanong, tumataas ang tono sa dulo",
+              "o": [
+                "Pasigaw, na parang galit",
+                "Patag, na parang nagbabalita",
+                "Pabulong, na parang lihim"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit hinanap ni Kuya ang flashlight?",
+              "a": "Dahil nawalan ng kuryente",
+              "o": [
+                "Dahil naglalaro sila",
+                "Dahil may bisita",
+                "Dahil umaga na"
+              ],
+              "at": [
+                1,
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng nabuwal?",
+              "a": "natumba",
+              "o": [
+                "lumaki",
+                "namulaklak",
+                "nabasa"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "sum",
+              "q": "Alin ang pinakamahusay na buod?",
+              "a": "Dumaan ang bagyo, nawalan ng kuryente, at nagtulungan ang lahat kinaumagahan.",
+              "o": [
+                "Sumigaw si Tatay kagabi.",
+                "May flashlight si Kuya.",
+                "Maaraw at masaya ang buong araw."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pawikan",
+          "title": "Ang Pawikan at ang Dalampasigan",
+          "lines": [
+            "Ang pawikan ay isang malaking pagong na nakatira sa dagat.",
+            "Bumabalik ito sa dalampasigan para mangitlog sa buhangin.",
+            "Pagkalipas ng halos dalawang buwan, napipisa ang mga itlog.",
+            "Gumagapang agad papunta sa dagat ang maliliit na pawikan.",
+            "Dapat nating panatilihing malinis ang dalampasigan para sa kanila."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Nangingitlog ang pawikan sa dalampasigan kaya dapat itong alagaan.",
+              "o": [
+                "Malawak ang dagat.",
+                "Malambot ang buhangin.",
+                "Mabagal gumapang ang pagong."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Alin ang pinakaangkop na pamagat?",
+              "a": "Ang Pawikan at ang Dalampasigan",
+              "o": [
+                "Isang Araw sa Bukid",
+                "Ang Malaking Isda",
+                "Paglangoy sa Ilog"
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Saan nangingitlog ang pawikan?",
+              "a": "Sa buhangin sa dalampasigan",
+              "o": [
+                "Sa ilalim ng dagat",
+                "Sa puno",
+                "Sa ilog"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang ginagawa ng maliliit na pawikan pagkapisa?",
+              "a": "Gumagapang sila papunta sa dagat.",
+              "o": [
+                "Natutulog sila sa buhangin.",
+                "Umaakyat sila sa puno.",
+                "Kumakain sila ng dahon."
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng napipisa?",
+              "a": "nabibiyak at lumalabas ang anak",
+              "o": [
+                "nababasa ng ulan",
+                "nalulunod sa dagat",
+                "nawawala"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit dapat panatilihing malinis ang dalampasigan?",
+              "a": "Para ligtas ang mga pawikan at ang kanilang itlog",
+              "o": [
+                "Para may palaruan",
+                "Para may mabentang buhangin",
+                "Para hindi umulan"
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "karinderya",
+          "title": "Ang Karinderya ni Aling Nena",
+          "lines": [
+            "Si Aling Nena ay may maliit na karinderya sa kanto.",
+            "Maaga siyang gumigising para magluto ng adobo at sinigang.",
+            "Isang araw, dumating ang mga trabahador na gutom na gutom.",
+            "“Ang sarap ng adobo ninyo!” sabi ng isa.",
+            "Napangiti si Aling Nena at binigyan sila ng dagdag na kanin."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Masipag magluto si Aling Nena at natuwa ang mga kumain sa karinderya.",
+              "o": [
+                "Gutom ang mga trabahador.",
+                "Masarap ang kanin.",
+                "May kanto sa bayan."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang karinderya?",
+              "a": "maliit na kainan",
+              "o": [
+                "malaking paaralan",
+                "tindahan ng damit",
+                "bahay ng trabahador"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "expr",
+              "q": "Paano babasahin ang “Ang sarap ng adobo ninyo!”?",
+              "a": "Masigla, na may paghanga",
+              "o": [
+                "Malungkot at mahina",
+                "Patanong, tumataas ang tono",
+                "Galit na galit"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit maagang gumigising si Aling Nena?",
+              "a": "Para magluto ng adobo at sinigang",
+              "o": [
+                "Para maglaro",
+                "Para pumasok sa paaralan",
+                "Para bumili ng damit"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang naramdaman ni Aling Nena sa papuri?",
+              "a": "Natuwa",
+              "o": [
+                "Nagalit",
+                "Nalungkot",
+                "Nainip"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "sum",
+              "q": "Alin ang pinakamahusay na buod?",
+              "a": "Nagluto si Aling Nena, pinuri ng mga trabahador ang adobo, at binigyan niya sila ng dagdag na kanin.",
+              "o": [
+                "Nagsara ang karinderya.",
+                "Nagluto ang mga trabahador.",
+                "Walang kumain sa karinderya."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mangga",
+          "title": "Ang Matamis na Mangga ng Guimaras",
+          "pic": "read/mango",
+          "lines": [
+            "Kilala ang Guimaras sa matatamis na mangga.",
+            "Tuwing Mayo, nagdiriwang sila ng pista ng mangga.",
+            "Dumarayo ang mga turista para tikman ang dilaw at makatas na prutas.",
+            "Maraming magsasaka roon ang umaasa sa pagtatanim ng mangga.",
+            "Kaya iniingatan nila ang kanilang mga puno."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Mahalaga ang mangga sa mga taga-Guimaras.",
+              "o": [
+                "Dilaw ang mangga.",
+                "May mga turista tuwing Mayo.",
+                "Matataas ang mga puno."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Alin ang pinakaangkop na pamagat?",
+              "a": "Ang Matamis na Mangga ng Guimaras",
+              "o": [
+                "Ang Pista sa Maynila",
+                "Mga Turista sa Dagat",
+                "Ang Puno ng Niyog"
+              ]
+            },
+            {
+              "t": "when",
+              "q": "Kailan ang pista ng mangga?",
+              "a": "Tuwing Mayo",
+              "o": [
+                "Tuwing Disyembre",
+                "Tuwing Hunyo",
+                "Tuwing Enero"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng dumarayo?",
+              "a": "pumupunta mula sa malayong lugar",
+              "o": [
+                "umaalis nang maaga",
+                "nagtatanim ng puno",
+                "nagluluto ng prutas"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng makatas?",
+              "a": "maraming katas",
+              "o": [
+                "matigas at tuyo",
+                "maasim",
+                "maliit"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit iniingatan ng mga magsasaka ang mga puno?",
+              "a": "Dahil umaasa sila sa mangga para mabuhay",
+              "o": [
+                "Dahil maganda ang lilim",
+                "Dahil ayaw nila ng turista",
+                "Dahil madaling akyatin"
+              ],
+              "at": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "punla",
+          "title": "Mga Puno para sa Paaralan",
+          "pic": "read/tree",
+          "lines": [
+            "Napansin ni Rico na mainit at walang puno sa kanilang paaralan.",
+            "Kinausap niya ang kanyang guro at ang mga kaklase.",
+            "Nagdala ang bawat isa ng punla mula sa bahay.",
+            "Sama-sama nilang itinanim ang mga ito sa gilid ng palaruan.",
+            "Pagkalipas ng ilang taon, malilim na ang buong paaralan."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Nagtulungan ang mga bata sa pagtatanim kaya lumilim ang paaralan.",
+              "o": [
+                "Mainit sa paaralan.",
+                "May palaruan ang paaralan.",
+                "Kinausap ni Rico ang guro."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Alin ang pinakaangkop na pamagat?",
+              "a": "Mga Puno para sa Paaralan",
+              "o": [
+                "Ang Mainit na Araw",
+                "Laro sa Palaruan",
+                "Ang Guro ni Rico"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang punla?",
+              "a": "maliit na halamang itatanim",
+              "o": [
+                "malaking puno",
+                "prutas na kinain",
+                "laruan sa palaruan"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang ginawa nila pagkatapos magdala ng punla?",
+              "a": "Itinanim nila ang mga ito sa gilid ng palaruan.",
+              "o": [
+                "Kinausap nila ang guro.",
+                "Umuwi sila.",
+                "Nagluto sila."
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "sum",
+              "q": "Alin ang pinakamahusay na buod?",
+              "a": "Napansin ni Rico na mainit, nagtanim sila ng mga kaklase, at lumilim ang paaralan.",
+              "o": [
+                "Naglaro si Rico sa palaruan.",
+                "Bumili ang guro ng malaking puno.",
+                "Lumipat si Rico ng paaralan."
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit nagtanim ng puno ang mga bata?",
+              "a": "Dahil mainit at walang puno sa paaralan",
+              "o": [
+                "Dahil may pista",
+                "Dahil gusto nilang mamitas ng prutas",
+                "Dahil inutusan sila ng kapitan"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bahay-kubo",
+          "title": "Ang Ating Bahay-Kubo",
+          "pic": "read/house",
+          "lines": [
+            "Ang bahay-kubo ay gawa sa kawayan at nipa.",
+            "Nakaangat ito sa lupa sa tulong ng matitibay na haligi.",
+            "Presko sa loob nito kahit tag-araw dahil pumapasok ang hangin.",
+            "Sa ilalim nito, maaaring mag-alaga ng manok o mag-imbak ng gamit.",
+            "Simple man, bagay na bagay ito sa mainit na panahon sa ating bansa."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Ang bahay-kubo ay simpleng bahay na bagay sa mainit na panahon.",
+              "o": [
+                "May manok sa ilalim ng bahay.",
+                "Matibay ang haligi.",
+                "Mainit kapag tag-araw."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Alin ang pinakaangkop na pamagat?",
+              "a": "Ang Ating Bahay-Kubo",
+              "o": [
+                "Ang Alagang Manok",
+                "Ang Tag-ulan",
+                "Isang Mataas na Gusali"
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Saan gawa ang bahay-kubo?",
+              "a": "Sa kawayan at nipa",
+              "o": [
+                "Sa semento at bakal",
+                "Sa bato at buhangin",
+                "Sa plastik"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit presko sa loob ng bahay-kubo?",
+              "a": "Dahil pumapasok ang hangin",
+              "o": [
+                "Dahil may aircon",
+                "Dahil laging umuulan",
+                "Dahil madilim sa loob"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang haligi?",
+              "a": "poste na nagpapatayo sa bahay",
+              "o": [
+                "bubong ng bahay",
+                "bintana",
+                "hagdan sa labas"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng mag-imbak?",
+              "a": "magtabi o mag-ipon",
+              "o": [
+                "magtapon",
+                "magbenta",
+                "maglinis"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "paligsahan",
+          "title": "Ang Paligsahan sa Pagbasa",
+          "lines": [
+            "May paligsahan sa pagbasa sa paaralan nina Bea.",
+            "Nanginginig ang kamay ni Bea habang hawak ang kuwento.",
+            "Huminga siya nang malalim at nagsimulang bumasa.",
+            "Malinaw at may damdamin ang kanyang pagbasa.",
+            "“Ang galing mo, Bea!” sabi ng kanyang mga kaklase habang pumapalakpak."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Kahit kinakabahan, mahusay na bumasa si Bea sa paligsahan.",
+              "o": [
+                "May kuwento sa paaralan.",
+                "Pumalakpak ang mga kaklase.",
+                "Nanginginig ang kamay ni Bea."
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang naramdaman ni Bea sa simula?",
+              "a": "Kinakabahan",
+              "o": [
+                "Galit",
+                "Inaantok",
+                "Mayabang"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "expr",
+              "q": "Paano babasahin ang “Ang galing mo, Bea!”?",
+              "a": "Masigla, na may paghanga",
+              "o": [
+                "Malungkot at mahina",
+                "Patanong, tumataas ang tono",
+                "Galit na galit"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang ginawa ni Bea bago bumasa?",
+              "a": "Huminga siya nang malalim.",
+              "o": [
+                "Pumalakpak siya.",
+                "Umuwi siya.",
+                "Kumanta siya."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang paligsahan?",
+              "a": "patimpalak kung saan nagpapagalingan",
+              "o": [
+                "isang uri ng aklat",
+                "isang pagkain",
+                "isang laro sa ulan"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "sum",
+              "q": "Alin ang pinakamahusay na buod?",
+              "a": "Kinabahan si Bea, pero huminga nang malalim, bumasa nang mahusay, at pinalakpakan.",
+              "o": [
+                "Ayaw bumasa ni Bea.",
+                "Natulog si Bea sa paligsahan.",
+                "Nawala ang kuwento ni Bea."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ilog",
+          "title": "Linisin Natin ang Ilog",
+          "pic": "read/fish",
+          "lines": [
+            "Noon, malinaw ang ilog sa aming bayan.",
+            "Nakalalangoy pa roon ang mga bata at nakahuhuli ng isda ang mga tao.",
+            "Ngayon, marumi na ito dahil sa basurang itinatapon dito.",
+            "Kaya nagkaisa ang barangay na linisin ito tuwing Sabado.",
+            "Unti-unting bumabalik ang mga isda sa ilog."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Dumumi ang ilog, pero sinisikap itong linisin ng barangay.",
+              "o": [
+                "Masarap lumangoy sa ilog.",
+                "May isda sa ilog noon.",
+                "Walang pasok tuwing Sabado."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Alin ang pinakaangkop na pamagat?",
+              "a": "Linisin Natin ang Ilog",
+              "o": [
+                "Paglangoy sa Dagat",
+                "Ang Malaking Isda",
+                "Sabado sa Palengke"
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit dumumi ang ilog?",
+              "a": "Dahil sa basurang itinatapon dito",
+              "o": [
+                "Dahil sa ulan",
+                "Dahil sa mga isda",
+                "Dahil sa mga batang lumalangoy"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "when",
+              "q": "Kailan nililinis ang ilog?",
+              "a": "Tuwing Sabado",
+              "o": [
+                "Tuwing Lunes",
+                "Isang beses sa isang taon",
+                "Tuwing gabi"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng nagkaisa?",
+              "a": "nagsama-sama para sa iisang layunin",
+              "o": [
+                "naghiwa-hiwalay",
+                "nag-away",
+                "natulog"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "sum",
+              "q": "Alin ang pinakamahusay na buod?",
+              "a": "Dumumi ang ilog dahil sa basura, kaya nilinis ito ng barangay at bumabalik na ang mga isda.",
+              "o": [
+                "Lumangoy ang mga bata sa malinis na ilog.",
+                "Walang isda sa ilog kahit kailan.",
+                "Nagtapon ng basura ang barangay tuwing Sabado."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "parol",
+          "title": "Ang Parol ni Tatay",
+          "pic": "read/star",
+          "lines": [
+            "Tuwing Disyembre, gumagawa si Tatay ng parol.",
+            "Gumagamit siya ng kawayan, papel de hapon at pandikit.",
+            "Una, binubuo niya ang hugis-bituin gamit ang kawayan.",
+            "Saka niya ito binabalot ng makukulay na papel.",
+            "Pagsapit ng gabi, isinasabit namin ito sa bintana.",
+            "“Ang ganda ng parol!” sabi ni Bunso."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya?",
+              "a": "Gumagawa si Tatay ng makulay na parol tuwing Disyembre.",
+              "o": [
+                "May bintana ang bahay.",
+                "Gawa sa kawayan ang bahay.",
+                "Masaya si Bunso tuwing gabi."
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Alin ang pinakaangkop na pamagat?",
+              "a": "Ang Parol ni Tatay",
+              "o": [
+                "Ang Bintana",
+                "Paggawa ng Saranggola",
+                "Isang Gabi sa Dagat"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang unang ginagawa ni Tatay?",
+              "a": "Binubuo niya ang hugis-bituin gamit ang kawayan.",
+              "o": [
+                "Binabalot niya ito ng papel.",
+                "Isinasabit niya ito sa bintana.",
+                "Bumibili siya ng parol."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang ginagamit ni Tatay?",
+              "a": "Kawayan, papel de hapon at pandikit",
+              "o": [
+                "Bakal at pako",
+                "Tela at sinulid",
+                "Plastik at bote"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "expr",
+              "q": "Paano babasahin ang “Ang ganda ng parol!”?",
+              "a": "Masigla, na may paghanga",
+              "o": [
+                "Patanong, tumataas ang tono",
+                "Mahina at malungkot",
+                "Galit at pasigaw"
+              ],
+              "at": [
+                5
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang parol?",
+              "a": "palamuting hugis-bituin na isinasabit tuwing Pasko",
+              "o": [
+                "isang uri ng pagkain",
+                "laruang bola",
+                "malaking bintana"
+              ],
+              "at": [
+                0,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": [
+          "Ang sampaguita ang pambansang bulaklak ng Pilipinas.",
+          "Maliit at puti ang bulaklak nito.",
+          "Napakabango nito, lalo na sa gabi.",
+          "Ginagawa itong kuwintas at ibinibigay sa mga panauhin.",
+          "Ibinebenta rin ito sa labas ng simbahan.",
+          "Malakas ang hangin at ulan kagabi.",
+          "Nawalan ng kuryente ang buong barangay.",
+          "“Nasaan ang flashlight?” tanong ni Kuya.",
+          "“Huwag kayong lalabas!” sigaw ni Tatay.",
+          "Kinaumagahan, nagtulungan ang magkakapitbahay sa paglilinis ng mga nabuwal na sanga.",
+          "Ang pawikan ay isang malaking pagong na nakatira sa dagat.",
+          "Bumabalik ito sa dalampasigan para mangitlog sa buhangin.",
+          "Pagkalipas ng halos dalawang buwan, napipisa ang mga itlog.",
+          "Gumagapang agad papunta sa dagat ang maliliit na pawikan.",
+          "Dapat nating panatilihing malinis ang dalampasigan para sa kanila.",
+          "Si Aling Nena ay may maliit na karinderya sa kanto.",
+          "Maaga siyang gumigising para magluto ng adobo at sinigang.",
+          "Isang araw, dumating ang mga trabahador na gutom na gutom.",
+          "“Ang sarap ng adobo ninyo!” sabi ng isa.",
+          "Napangiti si Aling Nena at binigyan sila ng dagdag na kanin.",
+          "Kilala ang Guimaras sa matatamis na mangga.",
+          "Tuwing Mayo, nagdiriwang sila ng pista ng mangga.",
+          "Dumarayo ang mga turista para tikman ang dilaw at makatas na prutas.",
+          "Maraming magsasaka roon ang umaasa sa pagtatanim ng mangga.",
+          "Kaya iniingatan nila ang kanilang mga puno.",
+          "Napansin ni Rico na mainit at walang puno sa kanilang paaralan.",
+          "Kinausap niya ang kanyang guro at ang mga kaklase.",
+          "Nagdala ang bawat isa ng punla mula sa bahay.",
+          "Sama-sama nilang itinanim ang mga ito sa gilid ng palaruan.",
+          "Pagkalipas ng ilang taon, malilim na ang buong paaralan.",
+          "Ang bahay-kubo ay gawa sa kawayan at nipa.",
+          "Nakaangat ito sa lupa sa tulong ng matitibay na haligi.",
+          "Presko sa loob nito kahit tag-araw dahil pumapasok ang hangin.",
+          "Sa ilalim nito, maaaring mag-alaga ng manok o mag-imbak ng gamit.",
+          "Simple man, bagay na bagay ito sa mainit na panahon sa ating bansa.",
+          "May paligsahan sa pagbasa sa paaralan nina Bea.",
+          "Nanginginig ang kamay ni Bea habang hawak ang kuwento.",
+          "Huminga siya nang malalim at nagsimulang bumasa.",
+          "Malinaw at may damdamin ang kanyang pagbasa.",
+          "“Ang galing mo, Bea!” sabi ng kanyang mga kaklase habang pumapalakpak.",
+          "Noon, malinaw ang ilog sa aming bayan.",
+          "Nakalalangoy pa roon ang mga bata at nakahuhuli ng isda ang mga tao.",
+          "Ngayon, marumi na ito dahil sa basurang itinatapon dito.",
+          "Kaya nagkaisa ang barangay na linisin ito tuwing Sabado.",
+          "Unti-unting bumabalik ang mga isda sa ilog.",
+          "Tuwing Disyembre, gumagawa si Tatay ng parol.",
+          "Gumagamit siya ng kawayan, papel de hapon at pandikit.",
+          "Una, binubuo niya ang hugis-bituin gamit ang kawayan.",
+          "Saka niya ito binabalot ng makukulay na papel.",
+          "Pagsapit ng gabi, isinasabit namin ito sa bintana.",
+          "“Ang ganda ng parol!” sabi ni Bunso."
+        ]
+      },
+      "pics": [
+        "read/fish",
+        "read/flower",
+        "read/house",
+        "read/mango",
+        "read/star",
+        "read/tree"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/after-six-weeks-they-picked-pechay-kangkong-and-string-beans.mp3",
+    "/packs/media/en/after-two-months-the-jar-was-full-of-coins.mp3",
+    "/packs/media/en/afterward-the-family-thanked-everyone-with-a-meal.mp3",
+    "/packs/media/en/almost-every-part-of-the-banana-plant-is-useful.mp3",
+    "/packs/media/en/before-a-typhoon-comes-families-must-get-ready.mp3",
+    "/packs/media/en/being-ready-keeps-everyone-safe.mp3",
+    "/packs/media/en/each-group-took-care-of-one-plot.mp3",
+    "/packs/media/en/even-the-hard-shell-can-be-made-into-cups-and-spoons.mp3",
+    "/packs/media/en/every-day-she-put-five-pesos-from-her-baon-into-a-jar.mp3",
+    "/packs/media/en/in-bohol-people-protect-tarsiers-in-a-forest-sanctuary.mp3",
+    "/packs/media/en/it-can-fit-in-a-grown-up-s-hand.mp3",
+    "/packs/media/en/it-carries-heavy-loads-of-rice-and-wood-on-a-cart.mp3",
+    "/packs/media/en/it-has-huge-round-eyes-that-help-it-see-at-night.mp3",
+    "/packs/media/en/it-pulls-the-plow-so-farmers-can-plant-rice.mp3",
+    "/packs/media/en/it-sleeps-in-the-day-and-hunts-insects-at-night.mp3",
+    "/packs/media/en/its-big-leaves-are-used-to-wrap-rice-cakes-and-fish-for-cooking.mp3",
+    "/packs/media/en/its-leaves-are-woven-into-baskets-and-mats.mp3",
+    "/packs/media/en/its-water-is-a-cool-drink-on-a-hot-day.mp3",
+    "/packs/media/en/its-white-meat-is-used-in-cooking-and-to-make-oil.mp3",
+    "/packs/media/en/long-ago-many-houses-in-the-barrio-were-made-of-bamboo-and-nipa.mp3",
+    "/packs/media/en/mangroves-also-slow-down-big-waves-during-storms.mp3",
+    "/packs/media/en/mangroves-are-trees-that-grow-along-the-seashore.mp3",
+    "/packs/media/en/many-are-painted-with-bright-colors-names-and-pictures.mp3",
+    "/packs/media/en/many-filipinos-call-the-coconut-the-tree-of-life.mp3",
+    "/packs/media/en/many-men-lifted-the-house-on-long-bamboo-poles.mp3",
+    "/packs/media/en/many-people-call-it-the-farmer-s-best-friend.mp3",
+    "/packs/media/en/on-hot-days-it-rests-in-mud-or-water-to-stay-cool.mp3",
+    "/packs/media/en/passengers-sit-on-two-long-benches-facing-each-other.mp3",
+    "/packs/media/en/she-was-proud-that-she-saved-for-them.mp3",
+    "/packs/media/en/small-fish-and-crabs-hide-and-grow-among-these-roots.mp3",
+    "/packs/media/en/some-days-she-wanted-to-buy-candy-but-she-did-not.mp3",
+    "/packs/media/en/some-people-make-rope-and-paper-from-the-trunk.mp3",
+    "/packs/media/en/that-is-why-many-towns-plant-mangroves-to-protect-their-coast.mp3",
+    "/packs/media/en/the-banana-heart-or-puso-is-cooked-with-vegetables.mp3",
+    "/packs/media/en/the-banana-plant-gives-us-more-than-fruit.mp3",
+    "/packs/media/en/the-carabao-is-a-big-help-to-farmers-in-the-philippines.mp3",
+    "/packs/media/en/the-first-jeepneys-were-made-from-old-army-jeeps.mp3",
+    "/packs/media/en/the-grade-3-pupils-at-our-school-started-a-vegetable-garden.mp3",
+    "/packs/media/en/the-jeepney-is-one-of-the-most-common-rides-in-the-philippines.mp3",
+    "/packs/media/en/the-pupils-learned-that-hard-work-can-feed-many-people.mp3",
+    "/packs/media/en/the-tarsier-is-one-of-the-smallest-primates-in-the-world.mp3",
+    "/packs/media/en/the-vegetables-were-cooked-for-the-school-s-feeding-program.mp3",
+    "/packs/media/en/their-roots-stand-above-the-water-like-stilts.mp3",
+    "/packs/media/en/they-also-listen-to-the-radio-for-news-from-the-barangay.mp3",
+    "/packs/media/en/they-keep-flashlights-batteries-and-clean-water-at-home.mp3",
+    "/packs/media/en/they-pulled-weeds-watered-the-plants-and-made-compost-from-dry-leaves.mp3",
+    "/packs/media/en/they-store-food-that-needs-no-cooking-like-bread-and-canned-fish.mp3",
+    "/packs/media/en/they-tie-down-loose-roofs-and-bring-plants-inside.mp3",
+    "/packs/media/en/they-walked-together-to-the-new-place.mp3",
+    "/packs/media/en/this-way-of-helping-each-other-is-called-bayanihan.mp3",
+    "/packs/media/en/tina-counted-her-money-and-bought-the-shoes-herself.mp3",
+    "/packs/media/en/tina-wanted-new-shoes-for-the-school-program.mp3",
+    "/packs/media/en/to-get-off-a-rider-says-para-po-and-the-driver-stops.mp3",
+    "/packs/media/en/when-a-family-moved-the-neighbors-helped-carry-the-whole-house.mp3",
+    "/packs/media/fil/ang-bahay-kubo-ay-gawa-sa-kawayan-at-nipa.mp3",
+    "/packs/media/fil/ang-galing-mo-bea-sabi-ng-kanyang-mga-kaklase-habang-pumapalakpak.mp3",
+    "/packs/media/fil/ang-ganda-ng-parol-sabi-ni-bunso.mp3",
+    "/packs/media/fil/ang-pawikan-ay-isang-malaking-pagong-na-nakatira-sa-dagat.mp3",
+    "/packs/media/fil/ang-sampaguita-ang-pambansang-bulaklak-ng-pilipinas.mp3",
+    "/packs/media/fil/ang-sarap-ng-adobo-ninyo-sabi-ng-isa.mp3",
+    "/packs/media/fil/bumabalik-ito-sa-dalampasigan-para-mangitlog-sa-buhangin.mp3",
+    "/packs/media/fil/dapat-nating-panatilihing-malinis-ang-dalampasigan-para-sa-kanila.mp3",
+    "/packs/media/fil/dumarayo-ang-mga-turista-para-tikman-ang-dilaw-at-makatas-na-prutas.mp3",
+    "/packs/media/fil/ginagawa-itong-kuwintas-at-ibinibigay-sa-mga-panauhin.mp3",
+    "/packs/media/fil/gumagamit-siya-ng-kawayan-papel-de-hapon-at-pandikit.mp3",
+    "/packs/media/fil/gumagapang-agad-papunta-sa-dagat-ang-maliliit-na-pawikan.mp3",
+    "/packs/media/fil/huminga-siya-nang-malalim-at-nagsimulang-bumasa.mp3",
+    "/packs/media/fil/huwag-kayong-lalabas-sigaw-ni-tatay.mp3",
+    "/packs/media/fil/ibinebenta-rin-ito-sa-labas-ng-simbahan.mp3",
+    "/packs/media/fil/isang-araw-dumating-ang-mga-trabahador-na-gutom-na-gutom.mp3",
+    "/packs/media/fil/kaya-iniingatan-nila-ang-kanilang-mga-puno.mp3",
+    "/packs/media/fil/kaya-nagkaisa-ang-barangay-na-linisin-ito-tuwing-sabado.mp3",
+    "/packs/media/fil/kilala-ang-guimaras-sa-matatamis-na-mangga.mp3",
+    "/packs/media/fil/kinaumagahan-nagtulungan-ang-magkakapitbahay-sa-paglilinis-ng-mga-nabuwal-na-sanga.mp3",
+    "/packs/media/fil/kinausap-niya-ang-kanyang-guro-at-ang-mga-kaklase.mp3",
+    "/packs/media/fil/maaga-siyang-gumigising-para-magluto-ng-adobo-at-sinigang.mp3",
+    "/packs/media/fil/malakas-ang-hangin-at-ulan-kagabi.mp3",
+    "/packs/media/fil/maliit-at-puti-ang-bulaklak-nito.mp3",
+    "/packs/media/fil/malinaw-at-may-damdamin-ang-kanyang-pagbasa.mp3",
+    "/packs/media/fil/maraming-magsasaka-roon-ang-umaasa-sa-pagtatanim-ng-mangga.mp3",
+    "/packs/media/fil/may-paligsahan-sa-pagbasa-sa-paaralan-nina-bea.mp3",
+    "/packs/media/fil/nagdala-ang-bawat-isa-ng-punla-mula-sa-bahay.mp3",
+    "/packs/media/fil/nakaangat-ito-sa-lupa-sa-tulong-ng-matitibay-na-haligi.mp3",
+    "/packs/media/fil/nakalalangoy-pa-roon-ang-mga-bata-at-nakahuhuli-ng-isda-ang-mga-tao.mp3",
+    "/packs/media/fil/nanginginig-ang-kamay-ni-bea-habang-hawak-ang-kuwento.mp3",
+    "/packs/media/fil/napakabango-nito-lalo-na-sa-gabi.mp3",
+    "/packs/media/fil/napangiti-si-aling-nena-at-binigyan-sila-ng-dagdag-na-kanin.mp3",
+    "/packs/media/fil/napansin-ni-rico-na-mainit-at-walang-puno-sa-kanilang-paaralan.mp3",
+    "/packs/media/fil/nasaan-ang-flashlight-tanong-ni-kuya.mp3",
+    "/packs/media/fil/nawalan-ng-kuryente-ang-buong-barangay.mp3",
+    "/packs/media/fil/ngayon-marumi-na-ito-dahil-sa-basurang-itinatapon-dito.mp3",
+    "/packs/media/fil/noon-malinaw-ang-ilog-sa-aming-bayan.mp3",
+    "/packs/media/fil/pagkalipas-ng-halos-dalawang-buwan-napipisa-ang-mga-itlog.mp3",
+    "/packs/media/fil/pagkalipas-ng-ilang-taon-malilim-na-ang-buong-paaralan.mp3",
+    "/packs/media/fil/pagsapit-ng-gabi-isinasabit-namin-ito-sa-bintana.mp3",
+    "/packs/media/fil/presko-sa-loob-nito-kahit-tag-araw-dahil-pumapasok-ang-hangin.mp3",
+    "/packs/media/fil/sa-ilalim-nito-maaaring-mag-alaga-ng-manok-o-mag-imbak-ng-gamit.mp3",
+    "/packs/media/fil/saka-niya-ito-binabalot-ng-makukulay-na-papel.mp3",
+    "/packs/media/fil/sama-sama-nilang-itinanim-ang-mga-ito-sa-gilid-ng-palaruan.mp3",
+    "/packs/media/fil/si-aling-nena-ay-may-maliit-na-karinderya-sa-kanto.mp3",
+    "/packs/media/fil/simple-man-bagay-na-bagay-ito-sa-mainit-na-panahon-sa-ating-bansa.mp3",
+    "/packs/media/fil/tuwing-disyembre-gumagawa-si-tatay-ng-parol.mp3",
+    "/packs/media/fil/tuwing-mayo-nagdiriwang-sila-ng-pista-ng-mangga.mp3",
+    "/packs/media/fil/una-binubuo-niya-ang-hugis-bituin-gamit-ang-kawayan.mp3",
+    "/packs/media/fil/unti-unting-bumabalik-ang-mga-isda-sa-ilog.mp3",
+    "/packs/media/pics/read/banana.svg",
+    "/packs/media/pics/read/carabao.svg",
+    "/packs/media/pics/read/fish.svg",
+    "/packs/media/pics/read/flower.svg",
+    "/packs/media/pics/read/house.svg",
+    "/packs/media/pics/read/mango.svg",
+    "/packs/media/pics/read/star.svg",
+    "/packs/media/pics/read/tree.svg"
+  ]
+}

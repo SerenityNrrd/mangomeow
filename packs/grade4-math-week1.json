@@ -1,0 +1,310 @@
+{
+  "id": "grade4-math-week1",
+  "title": "Grade 4 math, week 1",
+  "grade": "4",
+  "week": 1,
+  "skills": [
+    "g4-muldiv",
+    "g4-factors"
+  ],
+  "lessons": {
+    "g4-muldiv": {
+      "kinds": [
+        "mul21",
+        "mul22",
+        "div",
+        "divr",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "mul21": "Hanapin ang product.",
+        "mul22": "Hanapin ang product.",
+        "div": "Ilan o magkano ang bawat isa?",
+        "divr": "Hanapin ang quotient at ang remainder.",
+        "mul": "Ilan o magkano lahat?",
+        "up": "Ilan ang kailangan para magkasya lahat?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "mul",
+          "en": "{name} buys {b} notebooks at {a} each for the new school year. How much does {name} pay?",
+          "a": [
+            18,
+            65
+          ],
+          "b": [
+            3,
+            9
+          ],
+          "money": true
+        },
+        {
+          "op": "mul",
+          "en": "A box holds {a} cans of sardines. How many cans are in {b} boxes?",
+          "a": [
+            24,
+            48
+          ],
+          "b": [
+            12,
+            35
+          ],
+          "unit": "cans"
+        },
+        {
+          "op": "mul",
+          "en": "A jeepney makes {b} trips a day and carries {a} passengers on each trip. How many passengers does it carry in a day?",
+          "a": [
+            16,
+            22
+          ],
+          "b": [
+            6,
+            9
+          ],
+          "unit": "passengers"
+        },
+        {
+          "op": "mul",
+          "en": "Each of the {b} pupils in a class brings {a} for the Christmas party. How much money is collected?",
+          "a": [
+            25,
+            75
+          ],
+          "b": [
+            28,
+            45
+          ],
+          "money": true
+        },
+        {
+          "op": "mul",
+          "en": "A farmer plants {b} rows of eggplant with {a} plants in each row. How many eggplant plants are there?",
+          "a": [
+            12,
+            36
+          ],
+          "b": [
+            12,
+            25
+          ],
+          "unit": "plants"
+        },
+        {
+          "op": "mul",
+          "en": "A bakery bakes {a} pandesal every hour. How many pandesal does it bake in {b} hours?",
+          "a": [
+            45,
+            95
+          ],
+          "b": [
+            4,
+            9
+          ],
+          "unit": "pandesal"
+        },
+        {
+          "op": "div",
+          "en": "{name} shares {t} pieces of candy equally among {b} friends. How many pieces does each friend get?",
+          "a": [
+            12,
+            60
+          ],
+          "b": [
+            3,
+            9
+          ],
+          "unit": "pieces"
+        },
+        {
+          "op": "div",
+          "en": "{t} is shared equally by {b} siblings. How much does each one get?",
+          "a": [
+            25,
+            150
+          ],
+          "b": [
+            3,
+            6
+          ],
+          "money": true
+        },
+        {
+          "op": "div",
+          "en": "The school has {t} chairs to set out in {b} equal rows for the fiesta program. How many chairs go in each row?",
+          "a": [
+            12,
+            40
+          ],
+          "b": [
+            4,
+            9
+          ],
+          "unit": "chairs"
+        },
+        {
+          "op": "div",
+          "en": "Lola packs {t} pieces of puto into boxes of {b}. How many boxes does she fill?",
+          "a": [
+            12,
+            60
+          ],
+          "b": [
+            6,
+            12
+          ],
+          "unit": "boxes"
+        },
+        {
+          "op": "div",
+          "en": "A sack of {t} kg of rice is divided equally into {b} smaller bags. How many kilograms go in each bag?",
+          "a": [
+            5,
+            25
+          ],
+          "b": [
+            4,
+            8
+          ],
+          "unit": "kg"
+        },
+        {
+          "op": "up",
+          "en": "{t} pupils are going on a field trip. Each van holds {b} pupils. How many vans are needed?",
+          "a": [
+            5,
+            15
+          ],
+          "b": [
+            10,
+            15
+          ],
+          "unit": "vans"
+        },
+        {
+          "op": "up",
+          "en": "{name} needs to pack {t} mangoes into crates of {b}. How many crates are needed to pack them all?",
+          "a": [
+            6,
+            20
+          ],
+          "b": [
+            8,
+            12
+          ],
+          "unit": "crates"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g4-factors": {
+      "kinds": [
+        "factor",
+        "notfactor",
+        "multiple",
+        "prime",
+        "composite",
+        "gcf",
+        "lcm",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "factor": "Alin ang factor?",
+        "notfactor": "Alin ang hindi factor?",
+        "multiple": "Alin ang multiple?",
+        "prime": "Alin ang prime number?",
+        "composite": "Alin ang composite number?",
+        "gcf": "Hanapin ang greatest common factor (GCF).",
+        "lcm": "Hanapin ang least common multiple (LCM)."
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "gcf",
+          "en": "{name} has {a} mangoes and {b} calamansi. They go into gift bags, each with the same number of mangoes and the same number of calamansi, with none left over. What is the greatest number of gift bags {name} can make?"
+        },
+        {
+          "op": "gcf",
+          "en": "A teacher has {a} pencils and {b} erasers to share equally among groups, with none left over. What is the greatest number of groups the teacher can make?"
+        },
+        {
+          "op": "gcf",
+          "en": "Two ribbons are {a} cm and {b} cm long. {name} cuts both into pieces of the same length, as long as possible, with nothing left over. How long is each piece, in cm?"
+        },
+        {
+          "op": "gcf",
+          "en": "A garden is {a} m by {b} m. It is divided into equal square plots, as big as possible. How long is the side of each plot, in m?"
+        },
+        {
+          "op": "gcf",
+          "en": "{name} sets out {a} red chairs and {b} white chairs in rows. Each row has chairs of one colour only, and every row has the same number of chairs. What is the greatest number of chairs in each row?"
+        },
+        {
+          "op": "lcm",
+          "en": "A jeepney leaves the terminal every {a} minutes and a bus every {b} minutes. Both leave at 6:00 a.m. After how many minutes will they next leave at the same time?"
+        },
+        {
+          "op": "lcm",
+          "en": "Hotdogs come in packs of {a} and buns in packs of {b}. What is the least number of hotdogs {name} must buy to have the same number of hotdogs and buns?"
+        },
+        {
+          "op": "lcm",
+          "en": "{name} waters the plants every {a} days and puts fertilizer on them every {b} days. Both were done today. In how many days will both be done on the same day again?"
+        },
+        {
+          "op": "lcm",
+          "en": "Two church bells ring, one every {a} minutes and one every {b} minutes. They ring together at noon. After how many minutes will they ring together again?"
+        },
+        {
+          "op": "lcm",
+          "en": "Two parol lights blink, one every {a} seconds and one every {b} seconds. They blink together now. After how many seconds will they blink together again?"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

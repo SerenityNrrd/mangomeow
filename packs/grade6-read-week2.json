@@ -1,0 +1,997 @@
+{
+  "id": "grade6-read-week2",
+  "title": "Grade 6 reading, week 2",
+  "grade": "6",
+  "week": 2,
+  "skills": [
+    "g6-figures",
+    "g6-fil-tayutay"
+  ],
+  "lessons": {
+    "g6-figures": {
+      "kind": "label",
+      "lang": "en",
+      "teach": {
+        "title": "Figures of speech",
+        "intro": "Writers use figures of speech to paint pictures with words. The words do not mean exactly what they say.",
+        "points": [
+          [
+            "How to read them",
+            "Find what is being compared or exaggerated, then ask: what does the writer really mean?"
+          ]
+        ]
+      },
+      "ask": {
+        "label": "Which figure of speech is used?",
+        "which": "Which sentence uses {a} {kind}?",
+        "meaning": "What does the sentence mean?"
+      },
+      "weights": {
+        "label": 2,
+        "which": 1.5,
+        "meaning": 2
+      },
+      "kinds": [
+        {
+          "id": "sim",
+          "name": "Simile",
+          "tip": "A simile compares two different things using like or as: as soft as cotton, sings like a bird."
+        },
+        {
+          "id": "met",
+          "name": "Metaphor",
+          "tip": "A metaphor says one thing IS another, with no like or as: Time is gold. The classroom was a zoo."
+        },
+        {
+          "id": "per",
+          "name": "Personification",
+          "tip": "Personification gives human actions or feelings to things that are not human: the wind whispered."
+        },
+        {
+          "id": "hyp",
+          "name": "Hyperbole",
+          "tip": "A hyperbole exaggerates far beyond the truth for effect: I have told you a million times."
+        }
+      ],
+      "items": [
+        {
+          "l": "sim",
+          "s": "Lola’s hands were as soft as cotton.",
+          "c": "as soft as cotton",
+          "m": "Lola’s hands were very soft.",
+          "mo": [
+            "Lola’s hands were made of cotton.",
+            "Lola’s hands were white.",
+            "Lola was holding cotton."
+          ]
+        },
+        {
+          "l": "sim",
+          "s": "The jeepney was packed like a can of sardines.",
+          "c": "like a can of sardines",
+          "m": "The jeepney was very crowded.",
+          "mo": [
+            "The jeepney carried fish.",
+            "The jeepney smelled bad.",
+            "The jeepney was small and empty."
+          ]
+        },
+        {
+          "l": "sim",
+          "s": "Biboy ran as fast as lightning to catch the bus.",
+          "c": "as fast as lightning",
+          "m": "Biboy ran very fast.",
+          "mo": [
+            "Biboy was hit by lightning.",
+            "Biboy ran during a storm.",
+            "Biboy ran slowly."
+          ]
+        },
+        {
+          "l": "sim",
+          "s": "The pupils were as busy as bees before the program.",
+          "c": "as busy as bees",
+          "m": "The pupils were working hard.",
+          "mo": [
+            "The pupils were stung by bees.",
+            "The pupils were making honey.",
+            "The pupils were bored."
+          ]
+        },
+        {
+          "l": "sim",
+          "s": "Her smile was like sunshine after the rain.",
+          "c": "like sunshine",
+          "m": "Her smile made people feel happy and warm.",
+          "mo": [
+            "Her smile was yellow.",
+            "She smiled only when it rained.",
+            "Her smile hurt people’s eyes."
+          ]
+        },
+        {
+          "l": "sim",
+          "s": "The lake was as still as glass in the early morning.",
+          "c": "as still as glass",
+          "m": "The water was very calm.",
+          "mo": [
+            "The lake was frozen.",
+            "The lake was made of glass.",
+            "The water was dirty."
+          ]
+        },
+        {
+          "l": "sim",
+          "s": "Mika sings like a bird.",
+          "c": "like a bird",
+          "m": "Mika sings sweetly.",
+          "mo": [
+            "Mika can fly.",
+            "Mika sings very loudly.",
+            "Mika sings only in trees."
+          ]
+        },
+        {
+          "l": "sim",
+          "s": "The old man’s voice was as rough as sandpaper.",
+          "c": "as rough as sandpaper",
+          "m": "His voice sounded harsh and scratchy.",
+          "mo": [
+            "He worked as a carpenter.",
+            "His voice was soft and sweet.",
+            "He spoke very fast."
+          ]
+        },
+        {
+          "l": "sim",
+          "s": "The baby’s cheeks were as red as ripe tomatoes.",
+          "c": "as red as ripe tomatoes",
+          "m": "The baby’s cheeks were very red.",
+          "mo": [
+            "The baby ate tomatoes.",
+            "The baby was hungry.",
+            "The baby’s cheeks were pale."
+          ]
+        },
+        {
+          "l": "sim",
+          "s": "After the storm, the streets looked like rivers.",
+          "c": "like rivers",
+          "m": "The streets were flooded.",
+          "mo": [
+            "The streets had fish in them.",
+            "The streets were dry.",
+            "Boats were sold on the streets."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "The classroom was a zoo when the teacher stepped out.",
+          "c": "was a zoo",
+          "m": "The classroom was wild and noisy.",
+          "mo": [
+            "There were animals in the classroom.",
+            "The class visited a zoo.",
+            "The classroom was quiet."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "Lolo’s farm is a treasure chest of fruits and vegetables.",
+          "c": "is a treasure chest",
+          "m": "Lolo’s farm has many good fruits and vegetables.",
+          "mo": [
+            "Lolo hides gold on his farm.",
+            "The farm is shaped like a box.",
+            "Lolo sells chests."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "Time is gold, so do not waste it.",
+          "c": "Time is gold",
+          "m": "Time is very valuable.",
+          "mo": [
+            "Time is yellow.",
+            "Gold can buy more time.",
+            "Clocks are made of gold."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "My brother is a night owl who studies until midnight.",
+          "c": "is a night owl",
+          "m": "My brother likes to stay up late.",
+          "mo": [
+            "My brother is a bird.",
+            "My brother hunts at night.",
+            "My brother sleeps early."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "The sun was a golden coin in the evening sky.",
+          "c": "was a golden coin",
+          "m": "The sun looked round, bright and yellow.",
+          "mo": [
+            "The sun was worth money.",
+            "Coins fell from the sky.",
+            "The sun was small and cold."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "Ana’s heart was a stone when she refused to forgive her friend.",
+          "c": "heart was a stone",
+          "m": "Ana was cold and unforgiving.",
+          "mo": [
+            "Ana’s heart was heavy to carry.",
+            "Ana collected stones.",
+            "Ana was sick."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "The library is a doorway to other worlds.",
+          "c": "is a doorway to other worlds",
+          "m": "Books take readers to new places in their imagination.",
+          "mo": [
+            "The library has many doors.",
+            "The library is next to an airport.",
+            "Readers must walk through it to travel."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "Mother is the light of our home.",
+          "c": "is the light of our home",
+          "m": "Mother brings happiness and guidance to the family.",
+          "mo": [
+            "Mother turns on the lights.",
+            "Mother is very bright.",
+            "Mother works at night."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "The rice fields were a green carpet across the valley.",
+          "c": "were a green carpet",
+          "m": "The rice fields looked smooth, green and wide.",
+          "mo": [
+            "Someone put a carpet on the fields.",
+            "The rice was sold as carpets.",
+            "The fields were dry."
+          ]
+        },
+        {
+          "l": "met",
+          "s": "Our coach is a walking dictionary of basketball rules.",
+          "c": "is a walking dictionary",
+          "m": "Our coach knows a lot about basketball rules.",
+          "mo": [
+            "Our coach carries a dictionary.",
+            "Our coach walks a lot.",
+            "Our coach writes books."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "The wind whispered through the bamboo trees.",
+          "c": "wind whispered",
+          "m": "The wind made a soft sound in the trees.",
+          "mo": [
+            "Someone was talking in the trees.",
+            "The wind was very strong.",
+            "The bamboo trees were cut."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "The old jeepney groaned as it climbed the hill.",
+          "c": "jeepney groaned",
+          "m": "The jeepney made a loud, tired sound.",
+          "mo": [
+            "The driver was sad.",
+            "The jeepney broke down.",
+            "The jeepney went downhill."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "The flowers danced in the morning breeze.",
+          "c": "flowers danced",
+          "m": "The flowers moved in the wind.",
+          "mo": [
+            "The flowers were in a contest.",
+            "Someone picked the flowers.",
+            "There was no wind."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "The sun smiled down on the rice fields.",
+          "c": "sun smiled",
+          "m": "The sun shone brightly and warmly.",
+          "mo": [
+            "The sun had a face.",
+            "It was a cloudy day.",
+            "The sun was setting."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "My alarm clock screamed at five o’clock.",
+          "c": "alarm clock screamed",
+          "m": "The alarm clock rang loudly.",
+          "mo": [
+            "The clock broke.",
+            "Someone screamed.",
+            "The clock was quiet."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "The waves hugged the shore again and again.",
+          "c": "waves hugged",
+          "m": "The waves kept washing gently onto the shore.",
+          "mo": [
+            "People hugged at the beach.",
+            "The shore had no waves.",
+            "The waves were frozen."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "Thunder grumbled in the dark sky.",
+          "c": "Thunder grumbled",
+          "m": "Thunder made a low, rumbling sound.",
+          "mo": [
+            "People complained about the rain.",
+            "The sky was clear.",
+            "The thunder was silent."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "The leaves of the acacia waved goodbye to us.",
+          "c": "waved goodbye",
+          "m": "The leaves moved in the wind as we left.",
+          "mo": [
+            "The tree had hands.",
+            "We cut the leaves.",
+            "The leaves fell off."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "The rain knocked on our tin roof all night.",
+          "c": "rain knocked",
+          "m": "The rain fell on the roof with a tapping sound.",
+          "mo": [
+            "A visitor came at night.",
+            "The roof was broken.",
+            "It did not rain."
+          ]
+        },
+        {
+          "l": "per",
+          "s": "The hungry fire ate the dry leaves in seconds.",
+          "c": "hungry fire ate",
+          "m": "The fire burned the dry leaves quickly.",
+          "mo": [
+            "The fire was cooking food.",
+            "Animals ate the leaves.",
+            "The fire went out."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "I have told you a million times to close the door.",
+          "c": "a million times",
+          "m": "I have told you many times.",
+          "mo": [
+            "I counted to a million.",
+            "I told you only once.",
+            "The door is very big."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "This bag of rice weighs a ton!",
+          "c": "weighs a ton",
+          "m": "This bag is very heavy.",
+          "mo": [
+            "This bag weighs exactly one ton.",
+            "This bag is empty.",
+            "This bag is very light."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "I am so hungry I could eat a whole carabao.",
+          "c": "could eat a whole carabao",
+          "m": "I am very hungry.",
+          "mo": [
+            "I eat carabao meat every day.",
+            "I am full.",
+            "I own a carabao."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "We waited forever for the jeepney.",
+          "c": "waited forever",
+          "m": "We waited a very long time.",
+          "mo": [
+            "We are still waiting today.",
+            "The jeepney came right away.",
+            "We waited for one minute."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "Her laugh was so loud it could be heard in the next town.",
+          "c": "could be heard in the next town",
+          "m": "Her laugh was very loud.",
+          "mo": [
+            "She lives in the next town.",
+            "Her laugh was soft.",
+            "She laughed on the phone."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "My feet are killing me after that long walk.",
+          "c": "killing me",
+          "m": "My feet hurt a lot.",
+          "mo": [
+            "My feet are dangerous.",
+            "My feet feel fine.",
+            "I walked a short way."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "There were a billion mosquitoes in the garden last night.",
+          "c": "a billion mosquitoes",
+          "m": "There were very many mosquitoes.",
+          "mo": [
+            "Someone counted a billion mosquitoes.",
+            "There were no mosquitoes.",
+            "There was only one mosquito."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "Lola’s radio is so old it was made before time began.",
+          "c": "made before time began",
+          "m": "Lola’s radio is very old.",
+          "mo": [
+            "The radio was made yesterday.",
+            "Lola made it herself.",
+            "The radio is new."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "After the fiesta, I could sleep for a hundred years.",
+          "c": "sleep for a hundred years",
+          "m": "I am very tired.",
+          "mo": [
+            "I will sleep for a hundred years.",
+            "I am not sleepy at all.",
+            "I slept for one hour."
+          ]
+        },
+        {
+          "l": "hyp",
+          "s": "Our teacher gave us so much homework that it will take a lifetime to finish.",
+          "c": "take a lifetime to finish",
+          "m": "We have a lot of homework.",
+          "mo": [
+            "The homework is about our whole life.",
+            "We have no homework.",
+            "The homework is very easy."
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g6-fil-tayutay": {
+      "kind": "label",
+      "lang": "fil",
+      "teach": {
+        "title": "Mga tayutay",
+        "intro": "Ang tayutay ay paggamit ng salita sa paraang hindi karaniwan para maging mas makulay at mas madamdamin ang pahayag.",
+        "points": [
+          [
+            "Paano unawain",
+            "Hanapin kung ano ang inihahambing o pinalalabis, saka itanong: ano talaga ang ibig sabihin ng manunulat?"
+          ]
+        ]
+      },
+      "ask": {
+        "label": "Anong uri ng tayutay ang ginamit?",
+        "which": "Aling pangungusap ang gumagamit ng {kind}?",
+        "meaning": "Ano ang ibig sabihin ng pangungusap?"
+      },
+      "weights": {
+        "label": 2,
+        "which": 1.5,
+        "meaning": 2
+      },
+      "kinds": [
+        {
+          "id": "tulad",
+          "name": "Pagtutulad",
+          "tip": "Pagtutulad (simile): naghahambing ng dalawang magkaibang bagay gamit ang tulad ng, parang, gaya ng, kawangis ng, animo’y, o kasing-/sing-."
+        },
+        {
+          "id": "wangis",
+          "name": "Pagwawangis",
+          "tip": "Pagwawangis (metaphor): tuwirang paghahambing, walang tulad ng o parang. Sinasabing ang isang bagay AY ang isa pa: Ang ina ay ilaw ng tahanan."
+        },
+        {
+          "id": "tao",
+          "name": "Pagsasatao",
+          "tip": "Pagsasatao (personification): binibigyan ng kilos o damdamin ng tao ang bagay na hindi tao: umiyak ang langit."
+        },
+        {
+          "id": "labis",
+          "name": "Pagmamalabis",
+          "tip": "Pagmamalabis (hyperbole): pinalalabis nang higit sa totoo ang pahayag: isang milyong beses ko nang sinabi."
+        }
+      ],
+      "items": [
+        {
+          "l": "tulad",
+          "s": "Parang yelo sa lamig ang kamay ni Lola nang hawakan ko.",
+          "c": "Parang yelo",
+          "m": "Napakalamig ng kamay ni Lola.",
+          "mo": [
+            "May hawak na yelo si Lola.",
+            "Mainit ang kamay ni Lola.",
+            "Basa ang kamay ni Lola."
+          ]
+        },
+        {
+          "l": "tulad",
+          "s": "Kasimbilis ng kidlat si Biboy nang tumakbo pauwi.",
+          "c": "Kasimbilis ng kidlat",
+          "m": "Napakabilis tumakbo ni Biboy.",
+          "mo": [
+            "Tinamaan ng kidlat si Biboy.",
+            "Umuulan nang tumakbo siya.",
+            "Mabagal tumakbo si Biboy."
+          ]
+        },
+        {
+          "l": "tulad",
+          "s": "Tulad ng bituin ang mga mata ni Ana sa tuwa.",
+          "c": "Tulad ng bituin",
+          "m": "Nagniningning ang mga mata ni Ana sa saya.",
+          "mo": [
+            "Nasa langit ang mga mata ni Ana.",
+            "Malungkot si Ana.",
+            "Nakapikit si Ana."
+          ]
+        },
+        {
+          "l": "tulad",
+          "s": "Ang tinig ni Mika ay parang huni ng ibon.",
+          "c": "parang huni ng ibon",
+          "m": "Matamis at magandang pakinggan ang tinig ni Mika.",
+          "mo": [
+            "Ibon si Mika.",
+            "Maingay ang tinig ni Mika.",
+            "Hindi marunong umawit si Mika."
+          ]
+        },
+        {
+          "l": "tulad",
+          "s": "Kasintigas ng bato ang ulo ng batang ayaw makinig.",
+          "c": "Kasintigas ng bato",
+          "m": "Ayaw sumunod ng bata sa payo.",
+          "mo": [
+            "May bato sa ulo ng bata.",
+            "Nasugatan ang ulo ng bata.",
+            "Masunurin ang bata."
+          ]
+        },
+        {
+          "l": "tulad",
+          "s": "Gaya ng kandila, unti-unting nauubos ang lakas ng pagod na magsasaka.",
+          "c": "Gaya ng kandila",
+          "m": "Unti-unting nanghihina ang magsasaka.",
+          "mo": [
+            "May sinindihang kandila ang magsasaka.",
+            "Lalong lumalakas ang magsasaka.",
+            "Nagtitinda ng kandila ang magsasaka."
+          ]
+        },
+        {
+          "l": "tulad",
+          "s": "Animo’y dagat ang palayan sa lawak at luntian nito.",
+          "c": "Animo’y dagat",
+          "m": "Napakalawak at napakaluntian ng palayan.",
+          "mo": [
+            "May tubig-alat sa palayan.",
+            "Maliit ang palayan.",
+            "May mga isda sa palayan."
+          ]
+        },
+        {
+          "l": "tulad",
+          "s": "Ang kanyang mga pisngi ay kawangis ng hinog na kamatis.",
+          "c": "kawangis ng hinog na kamatis",
+          "m": "Napakapula ng kanyang mga pisngi.",
+          "mo": [
+            "Kumain siya ng kamatis.",
+            "Maputla ang kanyang mga pisngi.",
+            "Bilog ang kanyang mukha."
+          ]
+        },
+        {
+          "l": "tulad",
+          "s": "Parang sardinas sa siksikan ang mga pasahero sa dyip.",
+          "c": "Parang sardinas",
+          "m": "Siksikan at punong-puno ang dyip.",
+          "mo": [
+            "May dalang sardinas ang mga pasahero.",
+            "Maluwag ang dyip.",
+            "Mga isda ang sakay ng dyip."
+          ]
+        },
+        {
+          "l": "tulad",
+          "s": "Kasinlambot ng bulak ang bagong unan ni Bunso.",
+          "c": "Kasinlambot ng bulak",
+          "m": "Napakalambot ng unan.",
+          "mo": [
+            "Matigas ang unan.",
+            "Maliit at manipis ang unan.",
+            "Luma na ang unan."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Ang aking ina ay ilaw ng tahanan.",
+          "c": "ay ilaw ng tahanan",
+          "m": "Gumagabay at nagbibigay-liwanag sa pamilya ang ina.",
+          "mo": [
+            "Ang ina ang nagbubukas ng ilaw.",
+            "Elektrisyan ang ina.",
+            "Gising ang ina buong gabi."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Si Lolo ay buhay na aklat ng kasaysayan ng aming bayan.",
+          "c": "ay buhay na aklat",
+          "m": "Maraming alam si Lolo tungkol sa kasaysayan ng bayan.",
+          "mo": [
+            "Sumulat si Lolo ng aklat.",
+            "Nakatira si Lolo sa aklatan.",
+            "Mahilig magbasa si Lolo."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Bato ang puso ng haring ayaw tumulong sa mahihirap.",
+          "c": "Bato ang puso",
+          "m": "Malupit at walang awa ang hari.",
+          "mo": [
+            "May sakit sa puso ang hari.",
+            "Mabigat ang katawan ng hari.",
+            "Gawa sa bato ang palasyo."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Ang kabataan ay pag-asa ng bayan.",
+          "c": "ay pag-asa ng bayan",
+          "m": "Ang kabataan ang magdadala ng magandang kinabukasan ng bayan.",
+          "mo": [
+            "Bata pa ang bayan.",
+            "Walang pag-asa ang bayan.",
+            "Mga bata ang namumuno ngayon."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Isang hardin ng mga bituin ang langit kagabi.",
+          "c": "Isang hardin ng mga bituin",
+          "m": "Napakaraming bituin sa langit kagabi.",
+          "mo": [
+            "May hardin sa langit.",
+            "Maulap ang langit kagabi.",
+            "Nagtanim ng bituin ang mga tao."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Ahas ang kaibigang nagsiwalat ng aking lihim.",
+          "c": "Ahas ang kaibigan",
+          "m": "Taksil at hindi mapagkakatiwalaan ang kaibigan.",
+          "mo": [
+            "May alagang ahas ang kaibigan.",
+            "Mahaba ang buhok ng kaibigan.",
+            "Tapat ang kaibigan."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Si Ana ay isang anghel sa aming klase.",
+          "c": "ay isang anghel",
+          "m": "Napakabait ni Ana.",
+          "mo": [
+            "May pakpak si Ana.",
+            "Pilya si Ana.",
+            "Nakatira si Ana sa simbahan."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Gintong butil ang palay para sa mga magsasaka.",
+          "c": "Gintong butil",
+          "m": "Napakahalaga ng palay sa mga magsasaka.",
+          "mo": [
+            "Gawa sa ginto ang palay.",
+            "Ibinebenta ang palay sa alahasan.",
+            "Walang halaga ang palay."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Isang malaking pugon ang lungsod tuwing tag-araw.",
+          "c": "Isang malaking pugon",
+          "m": "Napakainit sa lungsod tuwing tag-araw.",
+          "mo": [
+            "Maraming panaderya sa lungsod.",
+            "Malamig sa lungsod.",
+            "May sunog sa lungsod."
+          ]
+        },
+        {
+          "l": "wangis",
+          "s": "Ang aklat ay susi sa karunungan.",
+          "c": "ay susi sa karunungan",
+          "m": "Natututo tayo sa pagbabasa ng aklat.",
+          "mo": [
+            "May susi sa loob ng aklat.",
+            "Nakakandado ang mga aklat.",
+            "Mahal ang mga aklat."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Sumasayaw ang mga dahon ng niyog sa ihip ng hangin.",
+          "c": "Sumasayaw ang mga dahon",
+          "m": "Gumagalaw ang mga dahon dahil sa hangin.",
+          "mo": [
+            "May paligsahan sa pagsayaw.",
+            "Pinutol ang niyog.",
+            "Walang hangin."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Umiyak ang langit buong magdamag.",
+          "c": "Umiyak ang langit",
+          "m": "Umulan buong gabi.",
+          "mo": [
+            "Malungkot ang mga tao.",
+            "Maaliwalas ang langit.",
+            "Kumidlat lamang."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Ngumiti ang araw sa umagang iyon.",
+          "c": "Ngumiti ang araw",
+          "m": "Maaraw at maliwanag ang umaga.",
+          "mo": [
+            "May mukha ang araw.",
+            "Madilim ang umaga.",
+            "Lumubog ang araw."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Humahalakhak ang mga alon habang humahampas sa dalampasigan.",
+          "c": "Humahalakhak ang mga alon",
+          "m": "Maingay at masigla ang tunog ng mga alon.",
+          "mo": [
+            "May mga taong tumatawa sa dagat.",
+            "Tahimik ang dagat.",
+            "Natuyo ang dagat."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Bumulong ang hangin sa mga kawayan.",
+          "c": "Bumulong ang hangin",
+          "m": "Mahina ang tunog ng hangin sa kawayan.",
+          "mo": [
+            "May nag-uusap sa kawayanan.",
+            "Malakas ang bagyo.",
+            "Pinutol ang mga kawayan."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Nagrereklamo ang lumang bentilador tuwing binubuksan.",
+          "c": "Nagrereklamo ang lumang bentilador",
+          "m": "Maingay ang lumang bentilador.",
+          "mo": [
+            "Nagsasalita ang bentilador.",
+            "Bago ang bentilador.",
+            "Hindi na umiikot ang bentilador."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Niyakap ng makapal na hamog ang buong bundok.",
+          "c": "Niyakap ng makapal na hamog",
+          "m": "Natakpan ng hamog ang bundok.",
+          "mo": [
+            "May nagyakapan sa bundok.",
+            "Walang hamog sa bundok.",
+            "Umakyat ang mga tao sa bundok."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Naghihintay ang mga aklat sa istante na may bumasa sa kanila.",
+          "c": "Naghihintay ang mga aklat",
+          "m": "Matagal nang hindi nababasa ang mga aklat.",
+          "mo": [
+            "May mga aklat na naglalakad.",
+            "Bagong bili ang mga aklat.",
+            "Nawala ang mga aklat."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Sumigaw ang orasan nang alas-singko ng umaga.",
+          "c": "Sumigaw ang orasan",
+          "m": "Tumunog nang malakas ang orasan.",
+          "mo": [
+            "May taong sumigaw.",
+            "Sira ang orasan.",
+            "Tahimik ang orasan."
+          ]
+        },
+        {
+          "l": "tao",
+          "s": "Nilamon ng gutom na apoy ang lumang bodega.",
+          "c": "Nilamon ng gutom na apoy",
+          "m": "Nasunog nang husto ang bodega.",
+          "mo": [
+            "May kumain sa bodega.",
+            "Nilinis ang bodega.",
+            "Binili ang bodega."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Bumaha ng luha sa sala nang magpaalam si Kuya.",
+          "c": "Bumaha ng luha",
+          "m": "Maraming umiyak nang magpaalam si Kuya.",
+          "mo": [
+            "Bumaha talaga sa sala.",
+            "Walang umiyak.",
+            "Nasira ang bubong."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Abot-langit ang pangarap ng batang si Carlo.",
+          "c": "Abot-langit",
+          "m": "Napakataas ng pangarap ni Carlo.",
+          "mo": [
+            "Gustong lumipad ni Carlo.",
+            "Maliit ang pangarap ni Carlo.",
+            "Nakatira si Carlo sa langit."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Sa sobrang gutom, kaya kong kainin ang isang buong kalabaw.",
+          "c": "kainin ang isang buong kalabaw",
+          "m": "Gutom na gutom ako.",
+          "mo": [
+            "Mahilig ako sa karne ng kalabaw.",
+            "Busog na ako.",
+            "May alaga akong kalabaw."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Isang milyong beses ko nang sinabing isara mo ang pinto.",
+          "c": "Isang milyong beses",
+          "m": "Maraming beses ko nang sinabi.",
+          "mo": [
+            "Binilang ko hanggang isang milyon.",
+            "Isang beses ko lang sinabi.",
+            "Malaki ang pinto."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Halos mabingi ang buong bayan sa lakas ng tugtog ng banda.",
+          "c": "mabingi ang buong bayan",
+          "m": "Napakalakas ng tugtog ng banda.",
+          "mo": [
+            "Nabingi ang lahat ng tao sa bayan.",
+            "Mahina ang tugtog.",
+            "Walang tumugtog."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Nagdugo ang aking utak sa hirap ng pagsusulit.",
+          "c": "Nagdugo ang aking utak",
+          "m": "Napakahirap ng pagsusulit.",
+          "mo": [
+            "Nasugatan ang kanyang ulo.",
+            "Madali ang pagsusulit.",
+            "Hindi siya nag-aral."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Isang taon akong naghintay sa pila sa bangko.",
+          "c": "Isang taon akong naghintay",
+          "m": "Napakatagal kong naghintay.",
+          "mo": [
+            "Isang taon talaga akong naghintay.",
+            "Mabilis ang pila.",
+            "Walang pila sa bangko."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Pasan ko ang daigdig sa dami ng aking problema.",
+          "c": "Pasan ko ang daigdig",
+          "m": "Napakabigat ng aking mga problema.",
+          "mo": [
+            "Malakas akong magbuhat.",
+            "Wala akong problema.",
+            "Naglakbay ako sa buong mundo."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Lumundag ang puso ko sa tuwa nang makita ko si Lola.",
+          "c": "Lumundag ang puso ko",
+          "m": "Labis akong natuwa.",
+          "mo": [
+            "Nagkasakit ako sa puso.",
+            "Nalungkot ako.",
+            "Tumalon ako nang mataas."
+          ]
+        },
+        {
+          "l": "labis",
+          "s": "Halos maubos ang hininga ko sa kakatawa.",
+          "c": "maubos ang hininga",
+          "m": "Tawa ako nang tawa.",
+          "mo": [
+            "Hindi na ako humihinga.",
+            "Hindi ako natawa.",
+            "May sakit ako sa baga."
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,141 @@
+{
+  "id": "grade8-math-week1",
+  "title": "Grade 8 math, week 1",
+  "grade": "8",
+  "week": 1,
+  "skills": [
+    "g8-factoring",
+    "g8-linear-functions"
+  ],
+  "lessons": {
+    "g8-factoring": {
+      "kinds": [
+        "gcf",
+        "gcf",
+        "dos",
+        "dos",
+        "tri",
+        "tri",
+        "tri",
+        "tria",
+        "which",
+        "trick"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Common factor first",
+          "body": [
+            "Factoring is multiplying backwards. Always look first for the greatest common factor (GCF) of all the terms, and take it out."
+          ],
+          "ex": "gcf"
+        },
+        {
+          "head": "Difference of two squares",
+          "body": [
+            "a² − b² = (a + b)(a − b). Both terms must be perfect squares with a minus between them. x² + 49 does not factor this way."
+          ],
+          "ex": "dos"
+        },
+        {
+          "head": "Trinomials x² + bx + c",
+          "body": [
+            "Find two numbers that multiply to c and add to b. The area model shows why: the rectangle x + p by x + q is made of x², (p + q) strips of x, and pq small squares."
+          ],
+          "ex": "tri"
+        },
+        {
+          "head": "When the first coefficient is not 1",
+          "body": [
+            "For ax² + bx + c, find two numbers that multiply to a × c and add to b. Split the middle term with them, group in pairs, and factor each pair."
+          ],
+          "ex": "tria"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g8-linear-functions": {
+      "kinds": [
+        "slope",
+        "slope",
+        "graph",
+        "graph",
+        "intercept",
+        "eq2",
+        "eval",
+        "match",
+        "word",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Slope",
+          "body": [
+            "Slope is rise over run: how much y changes when x goes up by 1. Through two points, m = (y₂ − y₁) / (x₂ − x₁). Keep the same order on top and bottom.",
+            "A line going up to the right has a positive slope; going down, a negative slope."
+          ],
+          "ex": "slope"
+        },
+        {
+          "head": "y = mx + b",
+          "body": [
+            "m is the slope and b is the y-intercept, where the line crosses the y-axis.",
+            "The x-intercept is where y = 0. The y-intercept is where x = 0."
+          ],
+          "ex": "match"
+        },
+        {
+          "head": "A line through two points",
+          "body": [
+            "Find the slope first. Then put one point into y = mx + b and solve for b."
+          ],
+          "ex": "eq2"
+        },
+        {
+          "head": "Rates in real life",
+          "body": [
+            "In a fare or savings problem, the slope is the rate (pesos per km, pesos per week) and the y-intercept is the starting amount."
+          ],
+          "ex": "word"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,431 @@
+{
+  "id": "grade11-math-week2",
+  "title": "Grade 11 math, week 2",
+  "grade": "11",
+  "week": 2,
+  "skills": [
+    "g11-logic",
+    "g11-statistics"
+  ],
+  "lessons": {
+    "g11-logic": {
+      "notes": [
+        {
+          "h": "Proposition",
+          "p": "A declarative sentence that is either true or false, but not both. Questions, commands, exclamations, opinions and sentences with an unknown like x are not propositions.",
+          "kinds": [
+            "prop"
+          ]
+        },
+        {
+          "h": "Connectives",
+          "p": "~p (not p), p ∧ q (p and q), p ∨ q (p or q), p → q (if p, then q), p ↔ q (p if and only if q).",
+          "kinds": [
+            "truth",
+            "neg"
+          ]
+        },
+        {
+          "h": "Truth values",
+          "p": "p ∧ q is true only when both are true. p ∨ q is false only when both are false. p → q is false only when p is true and q is false.",
+          "kinds": [
+            "truth"
+          ]
+        },
+        {
+          "h": "Related conditionals",
+          "p": "For “If p, then q”: the converse is “If q, then p”, the inverse is “If not p, then not q”, the contrapositive is “If not q, then not p”. Only the contrapositive always has the same truth value.",
+          "kinds": [
+            "conv",
+            "equiv"
+          ]
+        },
+        {
+          "h": "Valid arguments",
+          "p": "Modus ponens: if p then q; p; so q. Modus tollens: if p then q; not q; so not p. Affirming the consequent and denying the antecedent are fallacies.",
+          "kinds": [
+            "arg",
+            "concl"
+          ]
+        },
+        {
+          "h": "Negation",
+          "p": "The negation of “all are” is “some are not”. The negation of “p and q” is “not p or not q”. The negation of “p or q” is “not p and not q”.",
+          "kinds": [
+            "neg"
+          ]
+        }
+      ],
+      "props": {
+        "yes": [
+          "Manila is the capital of the Philippines.",
+          "7 is an even number.",
+          "The Philippines has more than 7,000 islands.",
+          "Water boils at 100 °C at sea level.",
+          "Every square is a rectangle.",
+          "Mount Apo is the highest mountain in the Philippines.",
+          "12 is a prime number.",
+          "The angles of a triangle add up to 180°.",
+          "José Rizal wrote Noli Me Tangere.",
+          "A week has eight days.",
+          "Mindanao is the largest island in the Philippines.",
+          "3 + 5 = 9."
+        ],
+        "no": [
+          "Close the door, please.",
+          "What time does the jeepney leave?",
+          "x + 4 = 10.",
+          "Wow, what a beautiful sunset!",
+          "Please submit your output on Friday.",
+          "Is the library open today?",
+          "Sinigang is the most delicious soup.",
+          "y is greater than 5.",
+          "Let us go to the palengke.",
+          "May the best team win!",
+          "Study hard for the exam."
+        ]
+      },
+      "conds": [
+        {
+          "p": "PAGASA raises Signal No. 3 over the province",
+          "q": "classes are suspended",
+          "np": "PAGASA does not raise Signal No. 3 over the province",
+          "nq": "classes are not suspended"
+        },
+        {
+          "p": "6 divides n",
+          "q": "3 divides n",
+          "np": "6 does not divide n",
+          "nq": "3 does not divide n"
+        },
+        {
+          "p": "ABCD is a square",
+          "q": "ABCD has four sides",
+          "np": "ABCD is not a square",
+          "nq": "ABCD does not have four sides"
+        },
+        {
+          "p": "Ana studies for the test",
+          "q": "Ana passes",
+          "np": "Ana does not study for the test",
+          "nq": "Ana does not pass"
+        },
+        {
+          "p": "the store is open",
+          "q": "the lights are on",
+          "np": "the store is not open",
+          "nq": "the lights are not on"
+        },
+        {
+          "p": "you are in Davao City",
+          "q": "you are in Mindanao",
+          "np": "you are not in Davao City",
+          "nq": "you are not in Mindanao"
+        },
+        {
+          "p": "the plants get enough sunlight",
+          "q": "the plants grow well",
+          "np": "the plants do not get enough sunlight",
+          "nq": "the plants do not grow well"
+        },
+        {
+          "p": "Carlo saves ₱50 a day",
+          "q": "Carlo can buy the book by Friday",
+          "np": "Carlo does not save ₱50 a day",
+          "nq": "Carlo cannot buy the book by Friday"
+        },
+        {
+          "p": "triangle ABC has a right angle",
+          "q": "triangle ABC is a right triangle",
+          "np": "triangle ABC has no right angle",
+          "nq": "triangle ABC is not a right triangle"
+        },
+        {
+          "p": "the jeepney is full",
+          "q": "Mika waits for the next one",
+          "np": "the jeepney is not full",
+          "nq": "Mika does not wait for the next one"
+        },
+        {
+          "p": "the barangay hall is open",
+          "q": "it is a weekday",
+          "np": "the barangay hall is not open",
+          "nq": "it is not a weekday"
+        },
+        {
+          "p": "the last digit of n is 0",
+          "q": "5 divides n",
+          "np": "the last digit of n is not 0",
+          "nq": "5 does not divide n"
+        }
+      ],
+      "negs": [
+        {
+          "a": "Some students did not pass the exam.",
+          "o": [
+            "No student passed the exam.",
+            "All students failed the exam.",
+            "Some students passed the exam."
+          ],
+          "why": "The negation of “all … did” is “some … did not”. One student who did not pass is enough to make the statement false.",
+          "s": "All students passed the exam."
+        },
+        {
+          "a": "No jeepney is air-conditioned.",
+          "o": [
+            "Some jeepneys are not air-conditioned.",
+            "All jeepneys are air-conditioned.",
+            "Some jeepneys are old."
+          ],
+          "why": "“Some are” is false only when none are, so its negation is “none are”.",
+          "s": "Some jeepneys are air-conditioned."
+        },
+        {
+          "a": "Some fish can fly.",
+          "o": [
+            "All fish can fly.",
+            "No fish can swim.",
+            "Some fish cannot fly."
+          ],
+          "why": "“No fish can fly” is false as soon as one fish can fly, so its negation is “some fish can fly”.",
+          "s": "No fish can fly."
+        },
+        {
+          "a": "Ana is not in Grade 11 or she does not play volleyball.",
+          "o": [
+            "Ana is not in Grade 11 and she does not play volleyball.",
+            "Ana is in Grade 11 or she plays volleyball.",
+            "Ana is in Grade 12 and she plays basketball."
+          ],
+          "why": "De Morgan's law: ~(p ∧ q) is ~p ∨ ~q. The “and” becomes “or”.",
+          "s": "Ana is in Grade 11 and she plays volleyball."
+        },
+        {
+          "a": "It is not sunny and it is not windy.",
+          "o": [
+            "It is not sunny or it is not windy.",
+            "It is sunny and it is windy.",
+            "It is cloudy or it is calm."
+          ],
+          "why": "De Morgan's law: ~(p ∨ q) is ~p ∧ ~q. The “or” becomes “and”.",
+          "s": "It is sunny or it is windy."
+        },
+        {
+          "a": "At least one barangay has no health center.",
+          "o": [
+            "No barangay has a health center.",
+            "Every barangay has no health center.",
+            "Some barangays have a health center."
+          ],
+          "why": "To show “every barangay has one” is false, one barangay without a health center is enough.",
+          "s": "Every barangay has a health center."
+        },
+        {
+          "a": "It rains and the game is not cancelled.",
+          "o": [
+            "If it does not rain, the game is not cancelled.",
+            "If it rains, the game is not cancelled.",
+            "It does not rain and the game is cancelled."
+          ],
+          "why": "A conditional is false only when the hypothesis is true and the conclusion is false: ~(p → q) is p ∧ ~q.",
+          "s": "If it rains, the game is cancelled."
+        },
+        {
+          "a": "Every student has a cellphone.",
+          "o": [
+            "Every student has no cellphone.",
+            "There is a student who has a cellphone.",
+            "No student has a cellphone."
+          ],
+          "why": "“There is one without” is false exactly when every one has it.",
+          "s": "There is a student who has no cellphone."
+        },
+        {
+          "a": "7 ≤ 4",
+          "o": [
+            "7 < 4",
+            "4 > 7",
+            "7 ≥ 4"
+          ],
+          "why": "The negation of “greater than” is “less than or equal to”.",
+          "s": "7 > 4"
+        },
+        {
+          "a": "Biboy is younger than 18.",
+          "o": [
+            "Biboy is older than 18.",
+            "Biboy is exactly 18.",
+            "Biboy is at least 17 years old."
+          ],
+          "why": "“At least 18” means 18 or older. The opposite is under 18.",
+          "s": "Biboy is at least 18 years old."
+        },
+        {
+          "a": "Some triangles do not have three sides.",
+          "o": [
+            "No triangle has three sides.",
+            "Some triangles have three sides.",
+            "Every triangle has four sides."
+          ],
+          "why": "The negation of “all have” is “some do not have”. (The statement is true, so its negation is false, but it is still the negation.)",
+          "s": "All triangles have three sides."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g11-statistics": {
+      "notes": [
+        {
+          "h": "Mean, median, mode",
+          "p": "Mean: add the values and divide by how many. Median: the middle value once they are in order (the average of the two middle ones if the count is even). Mode: the value that appears most often.",
+          "kinds": [
+            "mean",
+            "median",
+            "mode",
+            "range"
+          ]
+        },
+        {
+          "h": "Range",
+          "p": "Highest value minus lowest value: a quick look at spread.",
+          "kinds": [
+            "range"
+          ]
+        },
+        {
+          "h": "Standard deviation",
+          "p": "How far the values are from the mean, on the whole. Find the mean, square each distance from it, average the squares (the variance, σ^2), then take the square root (σ).",
+          "kinds": [
+            "spread",
+            "sd"
+          ]
+        },
+        {
+          "h": "z-scores",
+          "p": "z = [[x − μ|σ]] tells how many standard deviations a value is above (+) or below (−) the mean.",
+          "kinds": [
+            "z"
+          ]
+        },
+        {
+          "h": "Reading graphs",
+          "p": "Read the title and the scale first. A bar graph compares categories; a line graph shows change over time, and the steepest part is the biggest change.",
+          "kinds": [
+            "bar",
+            "line"
+          ]
+        }
+      ],
+      "concepts": [
+        {
+          "q": "A data set has one extreme value (an outlier). Which measure of center is least affected by it?",
+          "a": "Median",
+          "o": [
+            "Mean",
+            "Range",
+            "Sum"
+          ],
+          "why": "The median depends only on the middle position, so one extreme value barely moves it. The mean uses every value, so an outlier pulls it."
+        },
+        {
+          "q": "Which of these measures how spread out the data are?",
+          "a": "Standard deviation",
+          "o": [
+            "Mean",
+            "Median",
+            "Mode"
+          ],
+          "why": "Mean, median and mode describe the center. Standard deviation (and range) describe the spread."
+        },
+        {
+          "q": "If every value in a data set is increased by 5, the standard deviation…",
+          "a": "stays the same",
+          "o": [
+            "increases by 5",
+            "decreases by 5",
+            "doubles"
+          ],
+          "why": "Adding 5 moves every value and the mean by 5. The distances from the mean do not change, so neither does the spread."
+        },
+        {
+          "q": "If every value in a data set is multiplied by 2, the standard deviation…",
+          "a": "doubles",
+          "o": [
+            "stays the same",
+            "is halved",
+            "increases by 2"
+          ],
+          "why": "Every distance from the mean doubles, so the standard deviation doubles. (The variance becomes 4 times as big.)"
+        },
+        {
+          "q": "A standard deviation of 0 means…",
+          "a": "all the values are equal",
+          "o": [
+            "the mean is 0",
+            "the data have no mode",
+            "half the values are negative"
+          ],
+          "why": "If no value is any distance from the mean, all the values are the same."
+        },
+        {
+          "q": "Which graph best shows how one quantity changes over several months?",
+          "a": "Line graph",
+          "o": [
+            "Pie chart",
+            "A table of names",
+            "A single average"
+          ],
+          "why": "A line graph joins values in time order, so rises and falls are easy to see."
+        },
+        {
+          "q": "Which graph best shows parts of a whole, such as how a family budget is divided?",
+          "a": "Pie chart",
+          "o": [
+            "Line graph",
+            "Scatter plot",
+            "Number line"
+          ],
+          "why": "A pie chart shows each part as a slice of the whole circle (100%)."
+        },
+        {
+          "q": "The variance is ___ of the standard deviation.",
+          "a": "the square",
+          "o": [
+            "the square root",
+            "half",
+            "double"
+          ],
+          "why": "σ is the square root of the variance, so the variance is σ squared."
+        },
+        {
+          "q": "In a normal (bell-shaped) distribution, about 68% of the values lie…",
+          "a": "within one standard deviation of the mean",
+          "o": [
+            "more than three standard deviations from the mean",
+            "exactly at the mean",
+            "only above the mean"
+          ],
+          "why": "The 68-95-99.7 rule: about 68% within 1σ, 95% within 2σ, 99.7% within 3σ."
+        },
+        {
+          "q": "A value has a z-score of −1.5. This means it is…",
+          "a": "1.5 standard deviations below the mean",
+          "o": [
+            "1.5 points below the mean",
+            "1.5 standard deviations above the mean",
+            "15% below the mean"
+          ],
+          "why": "A negative z-score is below the mean; the number counts standard deviations, not points."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

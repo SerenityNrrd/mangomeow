@@ -1,0 +1,1634 @@
+{
+  "id": "grade7-read-week1",
+  "title": "Grade 7 reading, week 1",
+  "grade": "7",
+  "week": 1,
+  "skills": [
+    "g7-eng-lit",
+    "g7-fil-adarna"
+  ],
+  "lessons": {
+    "g7-eng-lit": {
+      "lang": "en",
+      "guide": {
+        "title": "Reading stories closely",
+        "points": [
+          "Read the whole text once for the big picture before you look at the questions.",
+          "Main idea: what the whole text is about. A detail fits only one part.",
+          "Inference: the text does not say it, but its clues point to it. Always be able to point to the clue.",
+          "Character: judge people by what they say, what they do, and how others treat them.",
+          "Theme: a message about life that the whole story supports, written as a full sentence.",
+          "Tone is the writer's attitude; mood is the feeling the reader gets."
+        ]
+      },
+      "passages": [
+        {
+          "id": "bell",
+          "title": "The Last Harvest Bell",
+          "paras": [
+            "Every evening for forty years, Mang Teban rang the old bell at the edge of the rice fields in Banaue. When the farmers heard it, they put down their tools, washed their feet in the stream, and climbed the stone steps of the terraces toward home.",
+            "This year his hands shook, and the rope felt heavier than it used to. His grandson Dado, home from Manila for the harvest, watched him pull it twice before the bell made a sound. \"Let me, Lolo,\" Dado said. The old man held the rope a moment longer, then placed it in the boy's palm.",
+            "Dado pulled. The note rolled across the terraces, down past the walls his ancestors had built by hand, and the farmers below lifted their heads as they always had. Mang Teban said nothing. He only nodded, and the two of them stood together until the last light left the mountains."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the passage mostly about?",
+              "a": "An old man passing a lifelong duty on to his grandson",
+              "o": [
+                "A boy who wants to leave the farm for Manila",
+                "How the rice terraces of Banaue were built",
+                "Farmers who refuse to stop working at night"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did Mang Teban hold the rope \"a moment longer\" before giving it to Dado?",
+              "a": "Letting go of a task he had done for forty years was hard for him.",
+              "o": [
+                "He was angry that Dado had come home late.",
+                "The rope was too heavy for Dado.",
+                "He wanted Dado to go back to Manila."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "char",
+              "q": "What does Dado's offer, \"Let me, Lolo,\" show about him?",
+              "a": "He is respectful and ready to help.",
+              "o": [
+                "He is impatient with old people.",
+                "He wants to show that he is stronger.",
+                "He is afraid of the bell."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "Which words best describe the mood at the end of the passage?",
+              "a": "quiet and tender",
+              "o": [
+                "tense and fearful",
+                "noisy and festive",
+                "bitter and angry"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 3, the \"note\" that rolled across the terraces is…",
+              "a": "the sound of the bell",
+              "o": [
+                "a written message",
+                "a piece of paper money",
+                "a song the farmers sang"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "symbol",
+              "q": "What does the bell most likely stand for in this story?",
+              "a": "A duty and tradition handed from one generation to the next",
+              "o": [
+                "The farmers' wish to stop working",
+                "Dado's life in the city",
+                "The danger of the mountains at night"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "monkey-turtle",
+          "title": "The Monkey and the Turtle",
+          "src": "A Philippine folk tale, retold in our own words. José Rizal also retold it, in 1889.",
+          "paras": [
+            "A monkey and a turtle once found a banana plant floating down a river. They pulled it out and agreed to divide it. The monkey, thinking himself clever, took the top half with its green leaves. The turtle was left with the lower half, which had only roots.",
+            "Each planted his share. The monkey's half soon withered and died, but the turtle's grew tall and bore a heavy bunch of bananas. The turtle, however, could not climb. \"Friend,\" he said, \"will you pick the fruit for us?\" The monkey climbed up, sat among the leaves, and ate every ripe banana, dropping only the peels on the turtle's head.",
+            "The turtle said nothing. He gathered sharp, broken shells and hid them in the grass around the tree. When the monkey jumped down, the shells cut his feet. Furious, he seized the turtle and asked whether he would rather be pounded in a mortar or thrown into the river.",
+            "\"Anything but the river!\" cried the turtle. \"I will drown!\" So the monkey threw him into the river with all his strength. The turtle came up a moment later, laughing, and swam home."
+          ],
+          "qs": [
+            {
+              "t": "char",
+              "q": "Which word best describes the monkey?",
+              "a": "greedy",
+              "o": [
+                "generous",
+                "patient",
+                "shy"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did the monkey's half of the plant most likely die?",
+              "a": "It had no roots to draw water from the soil.",
+              "o": [
+                "The turtle planted it in the wrong place.",
+                "The monkey forgot to plant it.",
+                "Other animals ate it."
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 3, \"seized\" means…",
+              "a": "grabbed suddenly",
+              "o": [
+                "thanked",
+                "looked for",
+                "carried gently"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did the turtle beg not to be thrown into the river?",
+              "a": "He wanted to trick the monkey into choosing the river, where he was safe.",
+              "o": [
+                "He truly could not swim.",
+                "He was afraid of the cold water.",
+                "He wanted to walk home by land."
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Which of these happened first?",
+              "a": "The monkey chose the top half of the plant.",
+              "o": [
+                "The turtle hid sharp shells in the grass.",
+                "The monkey ate all the bananas.",
+                "The turtle swam away laughing."
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Which lesson does the story teach?",
+              "a": "A quick mind can defeat greed and strength.",
+              "o": [
+                "Animals should never share food.",
+                "Rivers are dangerous for everyone.",
+                "The biggest share is always the best share."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pineapple",
+          "title": "The Legend of the Pineapple",
+          "src": "A traditional Philippine legend, retold in our own words.",
+          "paras": [
+            "Long ago, a mother lived with her only daughter, Pina. The mother did all the work in the house, while Pina slept late and played all day. Whenever her mother asked her to fetch something, Pina called back, \"I can't find it!\" without really looking.",
+            "One day the mother fell sick and asked Pina to cook the rice. Pina could not find the pot, then the ladle, then the matches. Tired and weak, the mother cried out, \"I wish you had a thousand eyes, so that you could see what is right in front of you!\"",
+            "That evening Pina did not come home. Her mother searched the village for days. Weeks later, in the yard, she found a plant she had never seen before. Its fruit was round and yellow, and it was covered all over with what looked like eyes.",
+            "Remembering her words, the mother wept. She cared for the plant for the rest of her life and called its fruit \"pinya,\" after her lost daughter."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Why do people tell legends like this one?",
+              "a": "To explain how something came to be and to teach a lesson",
+              "o": [
+                "To give exact facts about a real event",
+                "To teach how to grow pineapples",
+                "To describe a famous place"
+              ]
+            },
+            {
+              "t": "char",
+              "q": "What was Pina's main fault?",
+              "a": "She was lazy and did not really try.",
+              "o": [
+                "She was rude to the neighbors.",
+                "She was greedy for food.",
+                "She was afraid of the dark."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "The legend suggests that the strange plant was…",
+              "a": "Pina, changed by her mother's wish",
+              "o": [
+                "a gift from a neighbor",
+                "planted by the mother long before",
+                "brought from another village"
+              ],
+              "at": [
+                2,
+                3
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "How does the feeling of the story change from paragraph 2 to paragraph 4?",
+              "a": "from frustration to sorrow",
+              "o": [
+                "from joy to anger",
+                "from fear to relief",
+                "from sorrow to celebration"
+              ],
+              "at": [
+                1,
+                3
+              ]
+            },
+            {
+              "t": "value",
+              "q": "Which value does the legend teach?",
+              "a": "Do your share, and look carefully before you say you can't.",
+              "o": [
+                "Obey only your friends.",
+                "Never make a wish.",
+                "Plant fruit trees near your house."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 1, \"fetch\" means…",
+              "a": "go and bring back",
+              "o": [
+                "throw away",
+                "cook",
+                "hide"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jeepney-poem",
+          "title": "Morning Jeepney",
+          "src": "An original poem in three stanzas. Each paragraph number is a stanza.",
+          "paras": [
+            "Before the sun has climbed the church tower, / the jeepney coughs awake on Rizal Street, / chrome horses shining on its hood / like a promise polished every night.",
+            "It takes the fish vendor and her basin, / the nurse still yawning from her shift, / two schoolgirls sharing one earphone, / and passes coins from hand to hand to hand.",
+            "No one stays a stranger long on these benches. / Knees touch, a baby stares, someone says \"Bayad po,\" / and for twenty minutes a whole town / rides facing itself."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the poem mostly about?",
+              "a": "How a jeepney ride brings the different people of a town together",
+              "o": [
+                "Why jeepneys should be replaced by buses",
+                "A fish vendor's hard life",
+                "How to pay the right jeepney fare"
+              ]
+            },
+            {
+              "t": "figure",
+              "q": "\"The jeepney coughs awake\" is an example of…",
+              "a": "personification: a machine given a human action",
+              "o": [
+                "a simile, because it uses \"like\"",
+                "alliteration, because first sounds repeat",
+                "a fact about engine repair"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "The line \"passes coins from hand to hand to hand\" shows that…",
+              "a": "riders help pass one another's fare to the driver",
+              "o": [
+                "the driver gives out change for free",
+                "the riders are counting their savings",
+                "the coins have fallen on the floor"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "The speaker's attitude toward the jeepney ride is best described as…",
+              "a": "affectionate",
+              "o": [
+                "impatient",
+                "fearful",
+                "mocking"
+              ]
+            },
+            {
+              "t": "figure",
+              "q": "What does \"a whole town / rides facing itself\" mean?",
+              "a": "People from all walks of life sit across from and see one another.",
+              "o": [
+                "The whole town is moving to a new place.",
+                "Everyone in the town owns a jeepney.",
+                "The riders look at themselves in mirrors."
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "after-storm",
+          "title": "After the Storm",
+          "paras": [
+            "The wind stopped a little after four in the morning. I know because the silence woke me; for two nights the roof had rattled like a pot lid, and suddenly there was nothing. Nanay was already at the door, looking out at the water that covered our street up to the second step.",
+            "By noon the water had gone down. Our neighbor Mang Ruben, whose own fence had been flattened, came over with a bolo to help Tatay cut the fallen branches of our mango tree. Aling Cora sent a pot of arroz caldo with her son, still steaming. Nobody had asked any of them.",
+            "That night we ate by candlelight with three other families on our porch, since ours was the only one still dry. I remember thinking that the storm had taken our tree, our fence and our electricity, but it had also opened every door on our street at once."
+          ],
+          "qs": [
+            {
+              "t": "pov",
+              "q": "From whose point of view is the story told?",
+              "a": "A young member of the family, speaking as \"I\"",
+              "o": [
+                "Mang Ruben, the neighbor",
+                "An outside narrator who knows every character's thoughts",
+                "Aling Cora's son"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "\"Nobody had asked any of them\" suggests that the neighbors…",
+              "a": "helped on their own, without being asked",
+              "o": [
+                "were ordered to help by the barangay",
+                "expected to be paid later",
+                "helped only because they were bored"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "figure",
+              "q": "The roof \"rattled like a pot lid.\" This comparison is a…",
+              "a": "simile",
+              "o": [
+                "metaphor",
+                "personification",
+                "hyperbole"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Why did three other families eat on the narrator's porch?",
+              "a": "It was the only porch still dry.",
+              "o": [
+                "They had no food at home.",
+                "It was a fiesta.",
+                "It was the narrator's birthday."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, \"flattened\" means…",
+              "a": "knocked down flat",
+              "o": [
+                "painted",
+                "repaired",
+                "made longer"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Which statement best expresses the theme?",
+              "a": "Hard times can draw a community closer together.",
+              "o": [
+                "Typhoons are getting stronger every year.",
+                "Every family should keep candles at home.",
+                "Mango trees are dangerous during storms."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "makiling",
+          "title": "Maria Makiling",
+          "src": "A traditional legend of Laguna, retold in our own words.",
+          "paras": [
+            "The people of Laguna tell of Maria Makiling, a diwata who lived on the mountain that bears her name. She was said to be beautiful and kind, and she cared for the forest, its springs and its animals.",
+            "In the old days she helped the poor families at the foot of the mountain. When a farmer's crops failed, she left baskets of fruit at his door. When a bride had no dress, Maria lent her one, asking only that it be returned. Some tellers say that ginger she gave to a poor woman had turned to gold by the time the woman reached home.",
+            "But over time the people grew careless. They borrowed and did not return what they borrowed. Hunters set traps for her animals, and men cut down her trees to sell. Little by little Maria stopped appearing. People say she still guards the mountain, but she no longer shows herself to anyone."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the legend mainly about?",
+              "a": "A kind spirit who withdrew after people abused her generosity",
+              "o": [
+                "How to turn ginger into gold",
+                "The history of the towns of Laguna",
+                "A bride who could not find a dress"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did Maria Makiling stop appearing?",
+              "a": "The people had become ungrateful and harmed her forest.",
+              "o": [
+                "She moved to another mountain to find new friends.",
+                "She grew old and could no longer walk.",
+                "The poor families no longer needed help."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "value",
+              "q": "Which value does the legend teach most clearly?",
+              "a": "Return what you borrow, and respect nature.",
+              "o": [
+                "Always ask strangers for gifts.",
+                "Stay away from mountains.",
+                "Sell whatever you find in the forest."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 3, \"careless\" means…",
+              "a": "no longer caring about doing what is right",
+              "o": [
+                "free of all worries",
+                "very careful",
+                "unable to walk"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "symbol",
+              "q": "Maria Makiling can be read as a symbol of…",
+              "a": "nature, which gives freely but can be lost when abused",
+              "o": [
+                "wealth that lasts forever",
+                "the dangers of marriage",
+                "the power of hunters"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "listahan",
+          "title": "The Notebook",
+          "paras": [
+            "Aling Doray kept a thin notebook beside the jar of candies in her sari-sari store. In it she wrote what her neighbors bought on credit: two kilos of rice, a can of sardines, a sachet of shampoo. At the end of each month most of them came to pay. Some did not, and she never chased them.",
+            "One afternoon a boy of about thirteen stood at her window with a fistful of coins and crumpled bills. \"Mang Ernesto's account,\" he said. \"He was my father.\" Aling Doray opened the notebook to a page she had not looked at in a year. The total was four hundred twelve pesos.",
+            "The boy counted out his money slowly. He had three hundred fifty. \"I will bring the rest next week,\" he said. Aling Doray looked at him for a long moment. Then she took a pen, drew a line through the page, and wrote one word across it: Bayad."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Why did the boy come to the store?",
+              "a": "To pay a debt his late father had left",
+              "o": [
+                "To buy rice on credit",
+                "To sell candies",
+                "To ask for a job"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "How much did the boy still owe after counting his money?",
+              "a": "₱62",
+              "o": [
+                "₱50",
+                "₱412",
+                "₱350"
+              ],
+              "at": [
+                1,
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "What did Aling Doray decide at the end?",
+              "a": "To mark the whole debt as paid, though he was short",
+              "o": [
+                "To charge the boy extra for the late payment",
+                "To refuse the boy's money",
+                "To lend the boy more money"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Which words best describe Aling Doray?",
+              "a": "patient and generous",
+              "o": [
+                "strict and greedy",
+                "forgetful and careless",
+                "shy and fearful"
+              ]
+            },
+            {
+              "t": "char",
+              "q": "What does the boy's visit show about him?",
+              "a": "He is honest and responsible.",
+              "o": [
+                "He is proud and rude.",
+                "He is careless with money.",
+                "He hopes to get something for free."
+              ],
+              "at": [
+                1,
+                2
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Which theme fits the story best?",
+              "a": "Honesty can be answered with kindness.",
+              "o": [
+                "Money matters more than friendship.",
+                "Never lend to your neighbors.",
+                "Children should not handle money."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "box",
+          "title": "The Box from Dubai",
+          "paras": [
+            "The balikbayan box arrived on a Tuesday, three months after Mama had packed it in Dubai. It was taped on every side and wrapped in plastic, and Mika's name was written on it in Mama's square handwriting.",
+            "Inside were chocolates, two pairs of shoes a size too big (\"so you can grow into them,\" the note said), a jar of peanut butter, and a bottle of the lotion Mama always used. Mika opened the lotion first. The smell filled the small room, and for a moment it was as if Mama had walked in from work.",
+            "At the bottom, folded under a blanket, was a letter. Mika did not open it right away. She put it under her pillow, where it stayed until she was alone, and she read it three times before she fell asleep."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Who sent the box?",
+              "a": "Mika's mother, who works abroad",
+              "o": [
+                "A company in Manila",
+                "Mika's teacher",
+                "A stranger in Dubai"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "What is the mood of the passage?",
+              "a": "bittersweet: happy and sad at once",
+              "o": [
+                "frightening",
+                "angry",
+                "comic"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did the lotion matter so much to Mika?",
+              "a": "Its smell made her feel her mother was near.",
+              "o": [
+                "She needed it for her dry hands.",
+                "It was the most expensive gift.",
+                "She planned to sell it."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "The note \"so you can grow into them\" shows that Mama…",
+              "a": "thinks ahead about Mika's needs",
+              "o": [
+                "forgot Mika's shoe size",
+                "wants Mika to give the shoes away",
+                "does not like the shoes"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why did Mika wait to read the letter?",
+              "a": "She wanted to read it in private.",
+              "o": [
+                "She could not read English.",
+                "She did not care about it.",
+                "Her brother had hidden it."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Which idea does the passage express?",
+              "a": "Small things can carry the love of someone far away.",
+              "o": [
+                "Gifts from abroad are better than local ones.",
+                "Mothers should never work far from home.",
+                "Shipping a box takes too long."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tinikling",
+          "title": "Between the Poles",
+          "paras": [
+            "The tinikling is a folk dance from the Visayas, often called the national dance of the Philippines. Two people sit on the ground holding long bamboo poles. They strike the poles on the ground and then clap them together in a steady rhythm, while dancers step in and out between them.",
+            "The dance is named after the tikling, a long-legged bird. Dancers copy the way the bird steps quickly between grass stems and escapes the bamboo traps set by farmers.",
+            "In my opinion, no other Filipino dance is as exciting to watch. Because one slow step can mean a pinched ankle, the dancers must stay alert from start to finish, and the music grows faster as the dance goes on."
+          ],
+          "qs": [
+            {
+              "t": "fact",
+              "q": "Which statement is an opinion?",
+              "a": "No other Filipino dance is as exciting to watch.",
+              "o": [
+                "The dance is named after a long-legged bird.",
+                "Two people hold long bamboo poles.",
+                "The dancers step in and out between the poles."
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "What do the dancers imitate?",
+              "a": "A bird stepping between grass stems and escaping traps",
+              "o": [
+                "Farmers planting rice",
+                "The sound of rain on bamboo",
+                "Fishermen pulling in nets"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "What is the main purpose of paragraphs 1 and 2?",
+              "a": "To inform readers about the dance and where it comes from",
+              "o": [
+                "To persuade readers to join a dance group",
+                "To tell a funny story",
+                "To warn readers about bamboo traps"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why must the dancers \"stay alert from start to finish\"?",
+              "a": "A late step can catch their ankles between the poles.",
+              "o": [
+                "The audience may leave early.",
+                "The tikling bird may fly away.",
+                "They have to remember a long speech."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "title",
+              "q": "Which is another good title for the passage?",
+              "a": "Tinikling: The Dance of the Bamboo Poles",
+              "o": [
+                "How to Catch a Tikling Bird",
+                "Bamboo Houses of the Visayas",
+                "Why Ankles Get Hurt"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sky",
+          "title": "Why the Sky Is High",
+          "src": "A Philippine legend told in many regions, retold in our own words.",
+          "paras": [
+            "Long ago, the old people say, the sky hung so low that a grown man could touch it by standing on his toes. People had to stoop when they walked, and the clouds brushed the tops of the coconut trees.",
+            "One morning a young woman was pounding rice in a wooden mortar. Each time she lifted her long pestle, it struck the sky. To work more freely, she took off her comb and her necklace of beads and hung them on a cloud. Still the pestle kept hitting the sky.",
+            "At last she lost her patience. \"Go higher!\" she shouted, and struck the sky as hard as she could. The sky rose up and up, carrying her comb and beads with it. They are still there tonight: her comb is the moon, and her beads are the stars."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "This legend explains…",
+              "a": "why the sky is high, and where the moon and stars came from",
+              "o": [
+                "how rice was first planted",
+                "why women wear beads",
+                "how coconut trees grow tall"
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What happened right after the woman shouted \"Go higher!\"?",
+              "a": "The sky rose, carrying her comb and beads.",
+              "o": [
+                "She took off her comb and beads.",
+                "The clouds brushed the coconut trees.",
+                "She began to pound rice."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "What made the woman shout at the sky?",
+              "a": "Her pestle kept hitting it and she ran out of patience.",
+              "o": [
+                "She was afraid of the clouds.",
+                "She wanted to see the stars.",
+                "Her neighbors told her to."
+              ],
+              "at": [
+                1,
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 1, \"stoop\" means…",
+              "a": "bend the body forward and down",
+              "o": [
+                "run quickly",
+                "stand very straight",
+                "shout loudly"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "In the legend, the woman's beads became…",
+              "a": "the stars",
+              "o": [
+                "the clouds",
+                "the moon",
+                "the rain"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g7-fil-adarna": {
+      "lang": "fil",
+      "guide": {
+        "title": "Pagbasa ng korido",
+        "points": [
+          "Ang Ibong Adarna ay korido: tulang pasalaysay na may wawaluhing pantig bawat taludtod at apat na taludtod bawat saknong. Hindi kilala ang orihinal na sumulat.",
+          "Ang mga teksto rito ay sarili naming buod ng mga bahagi ng korido, hindi ang orihinal na mga saknong.",
+          "Sa bawat bahagi, alamin: sino ang mga tauhan, ano ang nangyari, bakit ito nangyari, at anong aral ang ipinakikita.",
+          "Kilalanin ang tauhan sa kanyang ginagawa, sinasabi at pinipili, lalo na kapag nasusubok.",
+          "Ang pagpapahalaga ay aral na makikita sa pinili ng mabubuting tauhan at sa sinapit ng mga pumili ng masama."
+        ]
+      },
+      "chars": [
+        {
+          "name": "Haring Fernando",
+          "who": "hari ng Berbanya, ama ng tatlong prinsipe"
+        },
+        {
+          "name": "Reyna Valeriana",
+          "who": "reyna ng Berbanya"
+        },
+        {
+          "name": "Don Pedro",
+          "who": "panganay na prinsipe; mainggitin"
+        },
+        {
+          "name": "Don Diego",
+          "who": "ikalawang prinsipe; sunud-sunuran kay Don Pedro"
+        },
+        {
+          "name": "Don Juan",
+          "who": "bunsong prinsipe; mabait, magalang at mapagpatawad"
+        },
+        {
+          "name": "Ibong Adarna",
+          "who": "mahiwagang ibon sa Bundok Tabor na nakapagpapagaling ang awit"
+        },
+        {
+          "name": "Matandang ketongin at ermitanyo",
+          "who": "mga tumulong kay Don Juan sa kanyang paglalakbay"
+        },
+        {
+          "name": "Donya Juana at Donya Leonora",
+          "who": "magkapatid na prinsesang iniligtas ni Don Juan sa ilalim ng balon"
+        },
+        {
+          "name": "Donya Maria Blanca",
+          "who": "prinsesa ng Reino de los Cristales; marunong ng mahika"
+        },
+        {
+          "name": "Haring Salermo",
+          "who": "ama ni Donya Maria; nagbigay ng mahihirap na pagsubok kay Don Juan"
+        }
+      ],
+      "passages": [
+        {
+          "id": "panaginip",
+          "title": "Ang Panaginip ng Hari",
+          "src": "Sariling buod ng simula ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Sa kaharian ng Berbanya ay namumuno si Haring Fernando kasama si Reyna Valeriana. May tatlo silang anak na lalaki: sina Don Pedro, Don Diego at Don Juan. Mahal na mahal ng hari ang tatlo, ngunit si Don Juan, ang bunso, ang pinakamalapit sa kanyang puso.",
+            "Isang gabi ay nanaginip ang hari ng masama: pinatay daw si Don Juan ng dalawang taksil at inihulog sa isang balon. Nagising siyang balisa, at mula noon ay hindi na siya makakain o makatulog. Nagkasakit siya nang malubha.",
+            "Walang mediko ang makapagpagaling sa kanya. Sa wakas ay may isang manggagamot na nagsabing iisa lamang ang lunas: ang awit ng Ibong Adarna, na nakatira sa puno ng Piedras Platas sa Bundok Tabor."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Ano ang naging sanhi ng pagkakasakit ng hari?",
+              "a": "Isang masamang panaginip tungkol kay Don Juan",
+              "o": [
+                "Isang digmaan sa Berbanya",
+                "Pagkain ng nasirang prutas",
+                "Pagkamatay ng reyna"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang tanging lunas sa sakit ng hari?",
+              "a": "Ang awit ng Ibong Adarna",
+              "o": [
+                "Ang tubig mula sa isang balon",
+                "Ang dahon ng puno ng Piedras Platas",
+                "Ang pagbabalik ng tatlong prinsipe"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"balisa\" ay nangangahulugang…",
+              "a": "hindi mapakali at nag-aalala",
+              "o": [
+                "masaya at panatag",
+                "galit na galit",
+                "pagod at inaantok"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit kaya lalong nabahala ang hari sa kanyang panaginip?",
+              "a": "Si Don Juan, ang pinakamamahal niyang anak, ang napahamak dito.",
+              "o": [
+                "Natakot siyang mawala ang kanyang korona.",
+                "Ayaw niya sa balon ng palasyo.",
+                "Hindi siya naniniwala sa mga panaginip."
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Sino ang tatlong anak ng hari, mula panganay hanggang bunso?",
+              "a": "Don Pedro, Don Diego, Don Juan",
+              "o": [
+                "Don Juan, Don Diego, Don Pedro",
+                "Don Diego, Don Pedro, Don Juan",
+                "Don Pedro, Don Juan, Don Diego"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nabigo",
+          "title": "Ang Pagkabigo nina Don Pedro at Don Diego",
+          "src": "Sariling buod ng unang paglalakbay ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Si Don Pedro, ang panganay, ang unang naglakbay upang hanapin ang ibon. Matagal at mahirap ang kanyang paglalakbay; namatay pa ang kanyang kabayo bago siya nakarating sa Bundok Tabor.",
+            "Natagpuan niya ang kumikinang na puno ng Piedras Platas. Pagsapit ng gabi ay dumating ang Ibong Adarna at umawit nang pitong ulit, at sa bawat awit ay nagpapalit ito ng kulay ng balahibo. Sa ganda ng awit ay nakatulog si Don Pedro. Bago matulog ang ibon ay nagbawas ito, at ang dumi nito ay pumatak kay Don Pedro. Naging bato siya.",
+            "Nang hindi bumalik si Don Pedro, si Don Diego naman ang isinugo. Ganoon din ang kanyang sinapit: nakatulog siya sa awit, napatakan ng dumi ng ibon, at naging bato sa tabi ng kanyang kapatid."
+          ],
+          "qs": [
+            {
+              "t": "seq",
+              "q": "Ano ang nangyari kay Don Pedro matapos niyang marinig ang awit ng ibon?",
+              "a": "Nakatulog siya, napatakan ng dumi ng ibon, at naging bato.",
+              "o": [
+                "Nahuli niya ang ibon at umuwi.",
+                "Bumalik siya sa Berbanya upang humingi ng tulong.",
+                "Sumama siya kay Don Diego pauwi."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Ilang ulit umawit ang Ibong Adarna?",
+              "a": "Pito",
+              "o": [
+                "Tatlo",
+                "Lima",
+                "Isa"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinakikita ng sinapit ng dalawang magkapatid?",
+              "a": "Hindi sapat ang lakas at tapang kung walang tamang gabay at paghahanda.",
+              "o": [
+                "Madaling mahuli ang Ibong Adarna.",
+                "Masama ang loob ng Ibong Adarna sa lahat ng tao.",
+                "Mas matapang si Don Diego kaysa kay Don Pedro."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"isinugo\" ay nangangahulugang…",
+              "a": "ipinadala upang gumawa ng isang tungkulin",
+              "o": [
+                "ipinatapon sa malayong lugar",
+                "ipinakasal sa isang prinsesa",
+                "ipinagamot sa mediko"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "Anong damdamin ang nangingibabaw sa bahaging ito?",
+              "a": "pagkabigo at pangamba",
+              "o": [
+                "tuwa at pagdiriwang",
+                "pag-ibig at lambing",
+                "katatawanan"
+              ],
+              "at": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ketongin",
+          "title": "Ang Kabutihan ni Don Juan",
+          "src": "Sariling buod ng paglalakbay ni Don Juan ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Nang hindi rin bumalik si Don Diego, si Don Juan na ang nagpaalam. Humingi siya ng bendisyon sa kanyang ama bago umalis, at naglakad siya nang mahabang panahon na tinapay lamang ang baon.",
+            "Sa daan ay may nakasalubong siyang matandang ketongin na humihingi ng pagkain. Kahit kaunti na lamang ang kanyang tinapay, ibinigay niya ito nang buong puso. Bilang ganti ay itinuro ng matanda kung saan siya dapat pumunta, at sinabing may isang ermitanyong tutulong sa kanya.",
+            "Binigyan siya ng ermitanyo ng labaha, mga dayap, isang gintong sintas at isang bote ng tubig. Sa bawat awit ng ibon ay sugatan daw niya ang kanyang palad at patakan ng katas ng dayap, upang ang hapdi ang gumising sa kanya. Iwasan daw niya ang dumi ng ibon, talian ito ng sintas habang tulog, at buhusan ng tubig ang mga batong dati niyang mga kapatid."
+          ],
+          "qs": [
+            {
+              "t": "char",
+              "q": "Anong katangian ni Don Juan ang ipinakita niya sa matandang ketongin?",
+              "a": "Pagkamatulungin kahit siya mismo ay kapos",
+              "o": [
+                "Pagkamainggitin",
+                "Pagkamayabang",
+                "Pagkamatatakutin"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Bakit kailangang sugatan ni Don Juan ang kanyang palad at patakan ng dayap?",
+              "a": "Upang gisingin siya ng hapdi at hindi siya makatulog sa awit",
+              "o": [
+                "Upang gamutin ang kanyang sugat",
+                "Upang maakit ang ibon na lumapit",
+                "Upang may maibigay siya sa ermitanyo"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "value",
+              "q": "Anong pagpapahalaga ang itinuturo ng pagtulong ni Don Juan sa matanda?",
+              "a": "Ang kabutihang-loob ay may gantimpala.",
+              "o": [
+                "Iwasan ang mga taong maysakit.",
+                "Itago ang pagkain para sa sarili.",
+                "Huwag magtiwala sa matatanda."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"hapdi\" ay…",
+              "a": "matinding kirot na parang hiwa na nabuhusan ng asim",
+              "o": [
+                "matamis na lasa",
+                "malamig na hangin",
+                "malakas na tunog"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit humingi muna si Don Juan ng bendisyon sa ama bago umalis?",
+              "a": "Iginagalang niya ang kanyang ama at humihingi siya ng gabay sa paglalakbay.",
+              "o": [
+                "Ayaw talaga niyang umalis.",
+                "Inutusan siya ng kanyang mga kapatid.",
+                "Nais niyang humingi ng salapi."
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nahuli",
+          "title": "Sa Puno ng Piedras Platas",
+          "src": "Sariling buod ng paghuli sa ibon ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Sinunod ni Don Juan ang lahat ng bilin ng ermitanyo. Habang umaawit ang ibon ay hiniwa niya ang kanyang palad at pinatakan ng dayap. Masakit, ngunit gising siya hanggang sa ikapitong awit.",
+            "Nang matulog ang ibon ay iniwasan niya ang dumi nito at maingat na tinalian ito ng gintong sintas. Pagkatapos ay binuhusan niya ng tubig ang dalawang bato, at muling nabuhay sina Don Pedro at Don Diego.",
+            "Masaya ang tatlo sa simula ng kanilang pag-uwi. Ngunit sa puso ni Don Pedro ay may sumibol na inggit: ang bunso ang nakahuli sa ibon, at ang bunso ang pupurihin ng kanilang ama."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Paano nabuhay muli sina Don Pedro at Don Diego?",
+              "a": "Binuhusan sila ni Don Juan ng tubig mula sa bote.",
+              "o": [
+                "Umawit sa kanila ang Ibong Adarna.",
+                "Ginamot sila ng ermitanyo.",
+                "Kusa silang nagising pagsikat ng araw."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Ano ang ipinakikita ng pagtitiis ni Don Juan sa sakit ng sugat?",
+              "a": "Matibay ang kanyang loob at determinasyon.",
+              "o": [
+                "Mahilig siyang masaktan.",
+                "Wala siyang pakialam sa ibon.",
+                "Natatakot siya sa ermitanyo."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng huling talata tungkol sa susunod na mangyayari?",
+              "a": "Gagawa ng masama si Don Pedro dahil sa inggit.",
+              "o": [
+                "Magiging hari agad si Don Juan.",
+                "Lilipad palayo ang ibon.",
+                "Magpapasalamat si Don Pedro sa bunso."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"sumibol\" ay nangangahulugang…",
+              "a": "nagsimulang tumubo o lumitaw",
+              "o": [
+                "namatay",
+                "naglaho",
+                "lumipad"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "value",
+              "q": "Anong aral ang makukuha sa pagsunod ni Don Juan sa bilin?",
+              "a": "Nagtatagumpay ang nakikinig sa payo ng mas nakaaalam.",
+              "o": [
+                "Mas mabuting umasa sa suwerte.",
+                "Hindi dapat magtiwala sa sinuman.",
+                "Ang lakas ang tanging kailangan."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "taksil",
+          "title": "Ang Pagtataksil",
+          "src": "Sariling buod ng pagtataksil ng magkapatid ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Sa daan pauwi ay hinikayat ni Don Pedro si Don Diego na pagtaksilan ang kanilang bunsong kapatid. Pumayag si Don Diego. Binugbog nila si Don Juan hanggang halos mamatay at iniwan siya sa daan. Dinala nila ang ibon sa Berbanya at sinabing sila ang nakahuli nito.",
+            "Ngunit sa palasyo ay hindi umawit ang ibon. Pumangit ang kanyang mga balahibo at tila ba nalulungkot ito. Lalo pang lumubha ang sakit ng hari.",
+            "Samantala, si Don Juan ay tinulungan ng isang matanda na nagpagaling sa kanyang mga sugat. Pagkagaling ay umuwi siya sa Berbanya. Nang makita siya ng ibon, saka lamang ito umawit."
+          ],
+          "qs": [
+            {
+              "t": "char",
+              "q": "Ano ang ipinakikita ng pagsang-ayon ni Don Diego kay Don Pedro?",
+              "a": "Mahina ang kanyang loob at madali siyang mahikayat sa masama.",
+              "o": [
+                "Matapang siya at may sariling paninindigan.",
+                "Siya ang nagplano ng pagtataksil.",
+                "Mahal niya si Don Juan higit sa lahat."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit hindi umawit ang ibon sa palasyo?",
+              "a": "Hinihintay nito si Don Juan, ang tunay na nakahuli sa kanya.",
+              "o": [
+                "Pagod ito sa mahabang paglalakbay.",
+                "Hindi nito gusto ang palasyo.",
+                "Nakalimutan na nito ang awit."
+              ],
+              "at": [
+                1,
+                2
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Anong paksang-diwa ang lumilitaw sa bahaging ito?",
+              "a": "Lumalabas din ang katotohanan kahit itago ng kasinungalingan.",
+              "o": [
+                "Mas mabuti ang mayaman kaysa mahirap.",
+                "Laging tama ang panganay.",
+                "Huwag nang umuwi sa sariling bayan."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"hinikayat\" ay nangangahulugang…",
+              "a": "kinumbinsi na gumawa ng isang bagay",
+              "o": [
+                "pinalayas",
+                "pinagaling",
+                "tinuruan ng awit"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "Paano nagbago ang damdamin mula talata 1 hanggang talata 3?",
+              "a": "Mula sa galit at lungkot tungo sa pag-asa",
+              "o": [
+                "Mula sa saya tungo sa takot",
+                "Mula sa pag-asa tungo sa kawalan ng pag-asa",
+                "Walang pagbabago"
+              ],
+              "at": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "patawad",
+          "title": "Ang Awit ng Katotohanan",
+          "src": "Sariling buod ng paggaling ng hari ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Sa kanyang mga awit ay isinalaysay ng Ibong Adarna ang buong katotohanan: kung paanong si Don Juan ang nakahuli sa kanya, at kung paano siya pinagtaksilan ng kanyang mga kapatid. Habang umaawit ito ay unti-unting gumaling ang hari.",
+            "Galit na galit si Haring Fernando at nais niyang parusahan nang mabigat sina Don Pedro at Don Diego. Ngunit lumuhod si Don Juan sa harap ng ama at nakiusap na patawarin ang kanyang mga kapatid.",
+            "Dahil sa pakiusap ng bunso, pinatawad ng hari ang dalawa. Ipinag-utos niyang salitan ang tatlong prinsipe sa pagbabantay sa ibon."
+          ],
+          "qs": [
+            {
+              "t": "char",
+              "q": "Anong katangian ang ipinakita ni Don Juan nang makiusap siya para sa mga kapatid?",
+              "a": "Pagiging mapagpatawad",
+              "o": [
+                "Pagiging mapaghiganti",
+                "Pagiging duwag",
+                "Pagiging sakim"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Paano nalaman ng hari ang katotohanan?",
+              "a": "Isinalaysay ito ng Ibong Adarna sa kanyang awit.",
+              "o": [
+                "Umamin si Don Pedro.",
+                "Nagsumbong si Don Juan.",
+                "Nakita ito ng reyna sa panaginip."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "value",
+              "q": "Anong pagpapahalaga ang ipinakikita ng bahaging ito?",
+              "a": "Pagpapatawad at pagmamahal sa pamilya",
+              "o": [
+                "Paghihiganti sa nagkasala",
+                "Pagtatago ng katotohanan",
+                "Pag-iwas sa pamilya"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit kaya pinatawad pa rin ng hari ang dalawa?",
+              "a": "Nakinig siya sa pakiusap ng anak na siyang pinagkasalahan.",
+              "o": [
+                "Natakot siya kay Don Pedro.",
+                "Hindi siya naniwala sa ibon.",
+                "Nakalimutan niya ang nangyari."
+              ],
+              "at": [
+                1,
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"salitan\" ay nangangahulugang…",
+              "a": "papalit-palit o may kani-kaniyang oras",
+              "o": [
+                "sabay-sabay",
+                "mag-isa",
+                "walang tigil"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pagbabantay",
+          "title": "Ang Pagbabantay sa Ibon",
+          "src": "Sariling buod ng paglaya ng ibon ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Muling nagplano ng masama sina Don Pedro at Don Diego. Habang si Don Juan ang nakatakdang magbantay, siya ay napagod at nakatulog. Pinakawalan ng dalawa ang Ibong Adarna upang si Don Juan ang masisi.",
+            "Nang magising si Don Juan at makitang wala na ang ibon, alam niyang siya ang paparusahan ng ama. Sa halip na magpaliwanag o magsumbong, umalis siya ng palasyo upang hanapin ang ibon.",
+            "Nang malaman ng hari ang nangyari, ipinahanap niya si Don Juan. Sina Don Pedro at Don Diego ang inutusan, at nagkita-kita ang tatlo sa kabundukan ng Armenya."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Bakit pinakawalan nina Don Pedro at Don Diego ang ibon?",
+              "a": "Upang si Don Juan ang masisi at maparusahan",
+              "o": [
+                "Dahil naawa sila sa ibon",
+                "Dahil iniutos ito ng hari",
+                "Upang mahuli itong muli"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit hindi na nagsumbong si Don Juan tungkol sa kanyang mga kapatid?",
+              "a": "Ayaw niyang mapahamak muli ang kanyang mga kapatid.",
+              "o": [
+                "Hindi niya alam na may nagpakawala sa ibon.",
+                "Galit siya sa kanyang ama.",
+                "Gusto niyang manatili sa Armenya habambuhay."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Paano ilalarawan si Don Pedro batay sa bahaging ito?",
+              "a": "Hindi nagbabago at patuloy na nagtataksil",
+              "o": [
+                "Nagsisisi at nagbabagong-buhay",
+                "Tapat at masunurin",
+                "Mahiyain at tahimik"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"masisi\" ay nangangahulugang…",
+              "a": "mapagbintangan sa isang kasalanan",
+              "o": [
+                "mapuri",
+                "magantimpalaan",
+                "makalimutan"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Anong aral ang ipinahihiwatig ng bahaging ito?",
+              "a": "Ang inggit ay nagtutulak sa tao na ulit-ulitin ang masama.",
+              "o": [
+                "Ang tulog ay mas mahalaga kaysa tungkulin.",
+                "Masarap maglakbay sa kabundukan.",
+                "Laging tama ang hari."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "balon",
+          "title": "Ang Balon sa Armenya",
+          "src": "Sariling buod ng pakikipagsapalaran sa balon ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Sa Armenya ay may natagpuan silang isang malalim at mahiwagang balon. Sinubukang bumaba nina Don Pedro at Don Diego ngunit natakot sila at umakyat agad. Si Don Juan ang bumaba hanggang sa pinakailalim.",
+            "Sa ilalim ng balon ay may magandang palasyo. Doon ay nakilala niya si Donya Juana, na binabantayan ng isang higante, at si Donya Leonora, na binabantayan ng isang serpiyenteng may pitong ulo. Nilabanan at pinatay ni Don Juan ang dalawang halimaw.",
+            "Iniahon niya ang dalawang prinsesa. Ngunit nang aakyat na siya, pinutol ni Don Pedro ang lubid, at nahulog si Don Juan pabalik sa ilalim. Inutusan ni Donya Leonora ang kanyang lobo na pagalingin si Don Juan, at dinala nina Don Pedro at Don Diego ang dalawang prinsesa sa Berbanya."
+          ],
+          "qs": [
+            {
+              "t": "seq",
+              "q": "Alin ang tamang pagkakasunod ng mga pangyayari?",
+              "a": "Bumaba si Don Juan, pinatay ang mga halimaw, iniahon ang mga prinsesa, pinutol ang lubid",
+              "o": [
+                "Pinutol ang lubid, bumaba si Don Juan, pinatay ang mga halimaw, iniahon ang mga prinsesa",
+                "Iniahon ang mga prinsesa, bumaba si Don Juan, pinutol ang lubid, pinatay ang mga halimaw",
+                "Pinatay ang mga halimaw, pinutol ang lubid, bumaba si Don Juan, iniahon ang mga prinsesa"
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Sino ang nagbabantay kay Donya Leonora?",
+              "a": "Isang serpiyenteng may pitong ulo",
+              "o": [
+                "Isang higante",
+                "Isang lobo",
+                "Si Don Pedro"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit pinutol ni Don Pedro ang lubid?",
+              "a": "Upang maiwan si Don Juan at makuha niya si Donya Leonora",
+              "o": [
+                "Dahil napigtas ito sa bigat",
+                "Dahil iniutos ito ng prinsesa",
+                "Upang iligtas si Don Diego"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Ano ang ipinakikita ng pagbaba ni Don Juan sa balon na kinatakutan ng kanyang mga kapatid?",
+              "a": "Katapangan",
+              "o": [
+                "Kayabangan",
+                "Kapabayaan",
+                "Kahinaan"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "symbol",
+              "q": "Ang malalim na balon ay maaaring sumimbolo sa…",
+              "a": "mabigat na pagsubok na tanging matapang ang humaharap",
+              "o": [
+                "isang masayang pagdiriwang",
+                "kayamanan ng Berbanya",
+                "pahinga mula sa paglalakbay"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maria",
+          "title": "Si Donya Maria at si Haring Salermo",
+          "src": "Sariling buod ng paglalakbay sa Reino de los Cristales ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Muling nagpakita ang Ibong Adarna kay Don Juan at pinayuhan siyang hanapin si Donya Maria Blanca sa Reino de los Cristales. Sa tulong ng isang ermitanyo at ng isang agila ay narating niya ang malayong kahariang iyon.",
+            "Nagkaibigan sina Don Juan at Donya Maria. Ngunit ang ama ni Donya Maria, si Haring Salermo, ay nagbigay kay Don Juan ng sunud-sunod na pagsubok na tila imposible, gaya ng pagpapatag ng bundok at pagtatanim dito ng trigo na magiging tinapay pagsapit ng umaga.",
+            "Hindi kaya ni Don Juan ang mga iyon nang mag-isa. Si Donya Maria, na marunong ng mahika, ang tumulong sa kanya nang palihim. Isa-isang natapos ang mga pagsubok, at sa huli ay tumakas ang magkasintahan mula sa kaharian."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Paano natapos ni Don Juan ang mga pagsubok ni Haring Salermo?",
+              "a": "Palihim siyang tinulungan ni Donya Maria gamit ang mahika.",
+              "o": [
+                "Siya mismo ay marunong ng mahika.",
+                "Tinulungan siya ng kanyang mga kapatid.",
+                "Umatras si Haring Salermo sa mga pagsubok."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit kaya nagbigay si Haring Salermo ng mga pagsubok na tila imposible?",
+              "a": "Ayaw niyang mapakasal ang anak kay Don Juan.",
+              "o": [
+                "Gusto niyang gawing hari si Don Juan.",
+                "Kailangan niya ng tinapay para sa kaharian.",
+                "Nais niyang magtanim ng trigo sa lahat ng bundok."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"palihim\" ay nangangahulugang…",
+              "a": "nang hindi nalalaman ng iba",
+              "o": [
+                "nang malakas at hayag",
+                "nang mabagal",
+                "nang may galit"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Anong katangian ni Donya Maria ang lumilitaw sa bahaging ito?",
+              "a": "Matalino at handang tumulong sa minamahal",
+              "o": [
+                "Mahiyain at walang kakayahan",
+                "Sakim at mapanlinlang",
+                "Masunurin sa lahat ng utos ng ama"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Anong paksang-diwa ang ipinakikita ng pagtutulungan nina Don Juan at Donya Maria?",
+              "a": "Napagtatagumpayan ng pagmamahalan at pagtutulungan ang mabibigat na pagsubok.",
+              "o": [
+                "Laging nananalo ang hari.",
+                "Masama ang marunong ng mahika.",
+                "Mas mabuting mag-isa sa pagharap sa problema."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alaala",
+          "title": "Ang Pagkalimot at ang Pag-alala",
+          "src": "Sariling buod ng wakas ng Ibong Adarna (koridong bayan, hindi kilala ang sumulat).",
+          "paras": [
+            "Sa pagtakas nila ay isinumpa ni Haring Salermo si Don Juan na makalimutan si Donya Maria. Pagdating sa Berbanya, nakalimutan nga ni Don Juan ang lahat, at nakatakda siyang ikasal kay Donya Leonora, na naghintay sa kanya nang matagal.",
+            "Dumating si Donya Maria sa kasalan na nagkukunwaring iba. Nagtanghal siya ng isang palabas na may dalawang tauhang negrito at negrita, at sa pamamagitan nito ay ipinaalala niya ang kanilang mga pinagdaanan. Unti-unting naalala ni Don Juan ang lahat.",
+            "Sa huli ay ikinasal si Don Juan kay Donya Maria, at si Don Pedro naman kay Donya Leonora. Bumalik sina Don Juan at Donya Maria sa Reino de los Cristales upang doon mamuno."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Bakit nakalimutan ni Don Juan si Donya Maria?",
+              "a": "Dahil sa sumpa ni Haring Salermo",
+              "o": [
+                "Dahil sa sakit ng ulo",
+                "Dahil sa utos ng kanyang ama",
+                "Dahil sa inggit ni Don Pedro"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Paano ipinaalala ni Donya Maria ang kanilang pinagdaanan?",
+              "a": "Sa pamamagitan ng isang palabas na may negrito at negrita",
+              "o": [
+                "Sa pamamagitan ng isang liham",
+                "Sa pamamagitan ng awit ng Ibong Adarna",
+                "Sa pamamagitan ng pagsusumbong sa hari"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Paano ilalarawan si Donya Maria sa bahaging ito?",
+              "a": "Matiyaga at mapamaraan",
+              "o": [
+                "Mainggitin at magagalitin",
+                "Mahiyain at sumusuko agad",
+                "Walang pakialam kay Don Juan"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng wakas tungkol kay Don Pedro at Donya Leonora?",
+              "a": "Nakahanap din ng kani-kaniyang kapareha ang mga tauhan sa wakas ng korido.",
+              "o": [
+                "Napatapon si Don Pedro sa malayong lugar.",
+                "Naging hari ng Reino de los Cristales si Don Pedro.",
+                "Hindi na muling nakita si Donya Leonora."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Alin ang pinakaangkop na paksang-diwa ng buong korido?",
+              "a": "Nagtatagumpay sa huli ang kabutihan, katapatan at pagmamahal.",
+              "o": [
+                "Laging nananalo ang malakas.",
+                "Hindi dapat magtiwala sa pamilya.",
+                "Mas mahalaga ang kayamanan kaysa pag-ibig."
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

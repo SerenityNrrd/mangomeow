@@ -1,0 +1,387 @@
+{
+  "id": "grade6-math-week3",
+  "title": "Grade 6 math, week 3",
+  "grade": "6",
+  "week": 3,
+  "skills": [
+    "g6-algebra",
+    "g6-probability"
+  ],
+  "lessons": {
+    "g6-algebra": {
+      "kinds": [
+        "write",
+        "write",
+        "eval",
+        "eval",
+        "like",
+        "solve",
+        "solve",
+        "pattern",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "write": "Aling expression ang tama?",
+        "eval": "Palitan ang letra ng bilang.",
+        "like": "Pagsamahin ang magkakatulad na term.",
+        "solve": "Hanapin ang halaga ng letra.",
+        "pattern": "Hanapin ang tuntunin (rule).",
+        "expr": "Aling expression ang tama?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "letters": [
+        "n",
+        "x",
+        "y",
+        "m",
+        "k"
+      ],
+      "stories": [
+        {
+          "op": "expr",
+          "form": "n-a",
+          "en": "{name} has {x} pesos and buys a pencil for {a}. Which expression shows how many pesos are left?",
+          "a": [
+            8,
+            25
+          ],
+          "money": true
+        },
+        {
+          "op": "expr",
+          "form": "a*n",
+          "en": "A box holds {x} mangoes. Which expression shows the number of mangoes in {a} boxes?",
+          "a": [
+            3,
+            12
+          ]
+        },
+        {
+          "op": "expr",
+          "form": "n+a",
+          "en": "{name} is {x} years old. Lola is {a} years older. Which expression shows Lola's age?",
+          "a": [
+            40,
+            60
+          ]
+        },
+        {
+          "op": "expr",
+          "form": "n/a",
+          "en": "{name} shares {x} calamansi equally among {a} friends. Which expression shows how many each friend gets?",
+          "a": [
+            3,
+            9
+          ]
+        },
+        {
+          "op": "expr",
+          "form": "a*n+b",
+          "en": "A jeepney fare is {b} for the first 4 km and {a} for each km after that. Which expression shows the fare, in pesos, for {x} km after the first 4?",
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            13,
+            15
+          ],
+          "money": true
+        },
+        {
+          "op": "expr",
+          "form": "a-n",
+          "en": "{name} had {a} pesos and spent {x} pesos. Which expression shows how many pesos are left?",
+          "a": [
+            50,
+            200
+          ]
+        },
+        {
+          "op": "eval",
+          "form": "a*n",
+          "en": "Eggs cost ₱{a} each at the sari-sari store, so {x} eggs cost {e} pesos. How much do {n} eggs cost?",
+          "a": [
+            7,
+            10
+          ],
+          "n": [
+            6,
+            30
+          ],
+          "money": true
+        },
+        {
+          "op": "eval",
+          "form": "a*n+b",
+          "en": "The fare in pesos is {e}, where {x} is the number of kilometers after the first 4. What is the fare for {n} km after the first 4?",
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            13,
+            15
+          ],
+          "n": [
+            1,
+            10
+          ],
+          "money": true
+        },
+        {
+          "op": "eval",
+          "form": "a*n+b",
+          "en": "A plant is {e} cm tall after {x} weeks. How tall is it after {n} weeks?",
+          "a": [
+            2,
+            4
+          ],
+          "b": [
+            3,
+            10
+          ],
+          "n": [
+            2,
+            8
+          ],
+          "unit": "cm"
+        },
+        {
+          "op": "eval",
+          "form": "a*n+b",
+          "en": "For the fiesta, the number of chairs needed for {x} tables is {e}. How many chairs are needed for {n} tables?",
+          "a": [
+            4,
+            6
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "n": [
+            5,
+            20
+          ],
+          "unit": "chairs"
+        },
+        {
+          "op": "eval",
+          "form": "a*n+b",
+          "en": "{name} already has ₱{b} and saves ₱{a} each week. After {x} weeks, {name} has {e} pesos. How much is that after {n} weeks?",
+          "a": [
+            20,
+            50
+          ],
+          "b": [
+            50,
+            200
+          ],
+          "n": [
+            3,
+            10
+          ],
+          "money": true
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g6-probability": {
+      "kinds": [
+        "bag",
+        "bag",
+        "spinner",
+        "die",
+        "likely",
+        "most",
+        "outcomes"
+      ],
+      "cue": {
+        "bag": "Ano ang probability?",
+        "spinner": "Ano ang probability?",
+        "die": "Ano ang probability?",
+        "likely": "Gaano ito kalamang?",
+        "most": "Alin ang pinakamalamang?",
+        "outcomes": "Ilan ang posibleng resulta?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "colors": [
+        {
+          "en": "red",
+          "hex": "#e8664d",
+          "ink": "#2b2118"
+        },
+        {
+          "en": "yellow",
+          "hex": "#ffc233",
+          "ink": "#2b2118"
+        },
+        {
+          "en": "green",
+          "hex": "#5cb87a",
+          "ink": "#2b2118"
+        },
+        {
+          "en": "orange",
+          "hex": "#f39a3c",
+          "ink": "#2b2118"
+        },
+        {
+          "en": "white",
+          "hex": "#fffaf0",
+          "ink": "#2b2118"
+        },
+        {
+          "en": "brown",
+          "hex": "#8a5a2b",
+          "ink": "#ffffff"
+        },
+        {
+          "en": "pink",
+          "hex": "#f2a1b0",
+          "ink": "#2b2118"
+        }
+      ],
+      "things": [
+        "marbles",
+        "candies",
+        "beads",
+        "balls",
+        "buttons"
+      ],
+      "stories": [
+        {
+          "en": "{name} has {a} blouses and {b} skirts. How many different outfits of one blouse and one skirt can {name} make?",
+          "a": [
+            2,
+            6
+          ],
+          "b": [
+            2,
+            5
+          ]
+        },
+        {
+          "en": "A carinderia offers {a} kinds of ulam and {b} kinds of drinks. How many different meals of one ulam and one drink are there?",
+          "a": [
+            3,
+            8
+          ],
+          "b": [
+            2,
+            5
+          ]
+        },
+        {
+          "en": "A coin is tossed and a spinner with {b} equal parts is spun. How many outcomes are there?",
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            3,
+            8
+          ]
+        },
+        {
+          "en": "A coin is tossed and a die is rolled. How many outcomes are there?",
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            6,
+            6
+          ]
+        },
+        {
+          "en": "{name} can take {a} different roads from home to the plaza and {b} different roads from the plaza to school. How many ways can {name} go from home to school through the plaza?",
+          "a": [
+            2,
+            5
+          ],
+          "b": [
+            2,
+            4
+          ]
+        },
+        {
+          "en": "An ice cream cart has {a} flavors and {b} kinds of cone. How many different one-scoop ice creams can be made?",
+          "a": [
+            3,
+            6
+          ],
+          "b": [
+            2,
+            3
+          ]
+        },
+        {
+          "en": "Two dice are rolled. How many outcomes are there?",
+          "a": [
+            6,
+            6
+          ],
+          "b": [
+            6,
+            6
+          ]
+        },
+        {
+          "en": "{name} picks one of {a} shirts and one of {b} pairs of slippers. How many different pairs can {name} choose?",
+          "a": [
+            2,
+            7
+          ],
+          "b": [
+            2,
+            4
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

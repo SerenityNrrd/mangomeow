@@ -116,16 +116,55 @@ numbers(['sero', 'isa', 'dalawa', 'tatlo', 'apat', 'lima', 'anim', 'pito', 'walo
 numbers(['uno', 'dos', 'tres', 'kuwatro|kwatro|cuatro', 'singko|sinko|cinco', 'sais|seis', 'siyete|syete|siete', 'otso|ocho', 'nuwebe|nwebe|nueve', 'diyes|dyes|diez',
   'onse|once', 'dose|doce', 'trese|trece', 'katorse|catorce', 'kinse|quince', 'disisais', 'disisiyete|disisyete', 'disiotso', 'disinuwebe|disinwebe', 'beinte|bente|veinte'], 1)
 
-/** The number in a spoken phrase, or null. The last one wins: a child who says "five plus three is eight" means 8. */
+// Tens, and the words that multiply: English, Filipino and Spanish-style.
+const TENS: Record<string, number> = {}
+;[['twenty|twenti', 'dalawampu|dalawampo', 'beinte|bente|veinte'], ['thirty|terty', 'tatlumpu|tatlumpo', 'treinta|trenta'], ['forty|fourty|porty', 'apatnapu|apatnapo', 'kuwarenta|kwarenta|cuarenta'],
+  ['fifty|pifty', 'limampu|limampo', 'singkuwenta|singkwenta|cincuenta'], ['sixty', 'animnapu|animnapo', 'sesenta'], ['seventy|sebenty', 'pitumpu|pitumpo', 'setenta'],
+  ['eighty', 'walumpu|walumpo', 'otsenta|ochenta'], ['ninety|nayninty', 'siyamnapu|siyamnapo|syamnapu', 'nobenta|nubenta|noventa']]
+  .forEach((names, i) => { for (const n of names) for (const v of n.split('|')) TENS[v] = (i + 2) * 10 })
+const HUNDRED = new Set(['hundred', 'daan', 'raan', 'siyentos', 'syentos'])
+const THOUSAND = new Set(['thousand', 'libo', 'mil'])
+const JOIN = new Set(['and', 'at', 't', 'na', 'y', 'ka'])
+
+/** One word's value and kind, or null. Filipino linked forms count too: tatlong, limang, isang, apat na. */
+function word(w: string): { v: number; kind: 'unit' | 'teen' | 'tens' | 'hundred' | 'thousand' } | null {
+  if (HUNDRED.has(w)) return { v: 100, kind: 'hundred' }
+  if (THOUSAND.has(w)) return { v: 1000, kind: 'thousand' }
+  if (w === 'sandaan' || w === 'isandaan') return { v: 100, kind: 'unit' } // a whole 100 on its own
+  if (w === 'sanlibo' || w === 'isanlibo') return { v: 1000, kind: 'unit' }
+  if (w in TENS) return { v: TENS[w], kind: 'tens' }
+  const base = w in NUM ? w : w.endsWith('ng') && w.slice(0, -2) in NUM ? w.slice(0, -2) : null
+  if (base === null) return null
+  const v = NUM[base]
+  return { v, kind: v < 10 ? 'unit' : v < 20 ? 'teen' : 'tens' }
+}
+
+/**
+ * The number in a spoken phrase, or null. The last one wins: a child who says "five plus three is eight" means 8.
+ * Understands digits ("4,352"), English ("four thousand three hundred fifty-two"), Filipino ("tatlong daan limampu't dalawa")
+ * and Spanish-style counting. Two small numbers in a row ("five three") are two numbers, not eight.
+ */
 export function numberIn(phrase: string): number | null {
-  const t = clean(phrase).split(' ').map(w => w.replace(/-/g, ''))
+  const raw = clean(phrase.replace(/(\d),(?=\d{3}\b)/g, '$1')).replace(/-/g, ' ').split(' ').filter(Boolean)
+  // Two-word Filipino teens ("labing isa") become one word.
+  const t: string[] = []
+  for (let i = 0; i < raw.length; i++) { const two = raw[i] + (raw[i + 1] ?? ''); if (raw[i + 1] && two in NUM && !(raw[i] in NUM)) { t.push(two); i++ } else t.push(raw[i]) }
   let found: number | null = null
-  for (let i = 0; i < t.length; i++) {
-    const two = i + 1 < t.length ? t[i] + t[i + 1] : ''
-    if (two in NUM) { found = NUM[two]; i++ } // "labing isa"
-    else if (/^\d+$/.test(t[i])) found = Number(t[i])
-    else if (t[i] in NUM) found = NUM[t[i]]
+  let total = 0, cur = 0, last: string | null = null, any = false
+  const flush = () => { if (any) found = total + cur; total = 0; cur = 0; last = null; any = false }
+  for (const w of t) {
+    if (/^\d+$/.test(w)) { flush(); found = Number(w); continue }
+    if (any && JOIN.has(w)) continue
+    const x = word(w)
+    if (!x) { flush(); continue }
+    if (x.kind === 'hundred') { if (last === 'hundred' || last === 'thousand' && !cur) { flush(); continue } cur = (cur || 1) * 100; last = 'hundred'; any = true; continue }
+    if (x.kind === 'thousand') { if (last === 'thousand') { flush(); continue } total += (cur || 1) * 1000; cur = 0; last = 'thousand'; any = true; continue }
+    // A small number may follow tens, hundred or thousand; otherwise it starts a new number.
+    const fits = !any || (x.kind === 'unit' && (last === 'tens' || last === 'hundred' || last === 'thousand')) || ((x.kind === 'teen' || x.kind === 'tens') && (last === 'hundred' || last === 'thousand'))
+    if (!fits) flush()
+    cur += x.v; last = x.kind; any = true
   }
+  flush()
   return found
 }
 

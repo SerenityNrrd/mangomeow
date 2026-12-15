@@ -1,0 +1,335 @@
+{
+  "id": "grade6-math-week2",
+  "title": "Grade 6 math, week 2",
+  "grade": "6",
+  "week": 2,
+  "skills": [
+    "g6-circles",
+    "g6-integers"
+  ],
+  "lessons": {
+    "g6-circles": {
+      "kinds": [
+        "parts",
+        "circ",
+        "circ227",
+        "area",
+        "area227",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "parts": "Ang diameter ay dalawang beses ng radius.",
+        "circ": "Circumference = π × diameter",
+        "circ227": "Circumference = π × diameter",
+        "area": "Area = π × radius × radius",
+        "area227": "Area = π × radius × radius",
+        "turns": "Isang ikot ng gulong = circumference"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "circ",
+          "en": "The rim of a round bilao is {d} cm across. How long is the rim, all the way around? Use π = {pi}.",
+          "unit": "cm",
+          "r": [
+            15,
+            30
+          ],
+          "given": "d",
+          "pi": "3.14"
+        },
+        {
+          "op": "area",
+          "en": "A round table top has a radius of {r} cm. What is its area? Use π = {pi}.",
+          "unit": "cm",
+          "r": [
+            35,
+            70
+          ],
+          "given": "r",
+          "pi": "22/7"
+        },
+        {
+          "op": "turns",
+          "en": "A tricycle wheel is {d} cm across. How far does the tricycle go when the wheel turns {n} times, in cm? Use π = {pi}.",
+          "unit": "cm",
+          "r": [
+            20,
+            30
+          ],
+          "given": "d",
+          "pi": "3.14"
+        },
+        {
+          "op": "circ",
+          "en": "A round garden has a radius of {r} m. How many meters of fence go around it? Use π = {pi}.",
+          "unit": "m",
+          "r": [
+            7,
+            21
+          ],
+          "given": "r",
+          "pi": "22/7"
+        },
+        {
+          "op": "area",
+          "en": "A round well cover is {d} cm across. What is its area? Use π = {pi}.",
+          "unit": "cm",
+          "r": [
+            20,
+            50
+          ],
+          "given": "d",
+          "pi": "3.14"
+        },
+        {
+          "op": "parts",
+          "en": "A round clock face is {d} cm across. What is its radius, in cm?",
+          "unit": "cm",
+          "r": [
+            8,
+            20
+          ],
+          "given": "d"
+        },
+        {
+          "op": "area",
+          "en": "A pizza has a radius of {r} cm. What is the area of its top? Use π = {pi}.",
+          "unit": "cm",
+          "r": [
+            7,
+            21
+          ],
+          "given": "r",
+          "pi": "22/7"
+        },
+        {
+          "op": "circ",
+          "en": "A round running track in a park is {d} m across. How long is one lap? Use π = {pi}.",
+          "unit": "m",
+          "r": [
+            20,
+            50
+          ],
+          "given": "d",
+          "pi": "3.14"
+        },
+        {
+          "op": "parts",
+          "en": "The radius of a round fishpond is {r} m. How wide is it across the middle, in m?",
+          "unit": "m",
+          "r": [
+            3,
+            15
+          ],
+          "given": "r"
+        },
+        {
+          "op": "turns",
+          "en": "A bicycle wheel has a radius of {r} cm. How far does it roll in {n} turns, in cm? Use π = {pi}.",
+          "unit": "cm",
+          "r": [
+            28,
+            35
+          ],
+          "given": "r",
+          "pi": "22/7"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g6-integers": {
+      "kinds": [
+        "line",
+        "compare",
+        "add",
+        "add",
+        "sub",
+        "sub",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "line": "Anong bilang ang nasa arrow?",
+        "compare": "Alin ang pinakamalaki?",
+        "least": "Alin ang pinakamaliit?",
+        "add": "Pagsamahin.",
+        "sub": "Ibawas: idagdag ang kabaligtaran.",
+        "diff": "Gaano kalaki ang pagitan?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "add",
+          "en": "The temperature inside a freezer is {a} °C. It goes up by {b} °C when the door is left open. What is the new temperature?",
+          "a": [
+            -20,
+            -10
+          ],
+          "b": [
+            3,
+            9
+          ],
+          "unit": "°C"
+        },
+        {
+          "op": "sub",
+          "en": "A diver is {na} m below sea level, at {a} m. The diver goes down {b} m more. What number shows the diver's new position, in meters?",
+          "a": [
+            -15,
+            -3
+          ],
+          "b": [
+            2,
+            10
+          ],
+          "unit": "m"
+        },
+        {
+          "op": "diff",
+          "en": "On a cold morning at the top of a mountain, the temperature was {b} °C. By noon it was {a} °C. How many degrees did it rise?",
+          "a": [
+            3,
+            12
+          ],
+          "b": [
+            -4,
+            -1
+          ],
+          "unit": "°C"
+        },
+        {
+          "op": "add",
+          "en": "The ground floor of a building is 0. An elevator is at floor {a}, a basement. It goes up {b} floors. Which floor is it on now?",
+          "a": [
+            -3,
+            -1
+          ],
+          "b": [
+            2,
+            8
+          ]
+        },
+        {
+          "op": "sub",
+          "en": "The ground floor of a building is 0. An elevator is at floor {a}. It goes down {b} floors to a basement. Which floor is it on now?",
+          "a": [
+            1,
+            5
+          ],
+          "b": [
+            6,
+            9
+          ]
+        },
+        {
+          "op": "add",
+          "en": "{name} owes a friend ₱{na}, which we write as {a}. Then {name} earns ₱{nb}. What number shows {name}'s money now?",
+          "a": [
+            -120,
+            -20
+          ],
+          "b": [
+            10,
+            150
+          ]
+        },
+        {
+          "op": "sub",
+          "en": "In a game, {name} has {a} points. {name} loses {b} points. What is the score now?",
+          "a": [
+            -5,
+            10
+          ],
+          "b": [
+            8,
+            20
+          ],
+          "unit": "points"
+        },
+        {
+          "op": "diff",
+          "en": "A hilltop is {a} m above sea level. The bottom of a nearby lake is at {b} m. What is the difference in height between them, in meters?",
+          "a": [
+            20,
+            90
+          ],
+          "b": [
+            -30,
+            -5
+          ],
+          "unit": "m"
+        },
+        {
+          "op": "add",
+          "en": "A cold storage room for fish is at {a} °C. It warms up by {b} °C. What is the temperature now?",
+          "a": [
+            -25,
+            -8
+          ],
+          "b": [
+            4,
+            12
+          ],
+          "unit": "°C"
+        },
+        {
+          "op": "sub",
+          "en": "The temperature in a freezer is {a} °C. It drops by {b} °C more. What is the temperature now?",
+          "a": [
+            -10,
+            -2
+          ],
+          "b": [
+            3,
+            12
+          ],
+          "unit": "°C"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

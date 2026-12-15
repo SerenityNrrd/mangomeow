@@ -1,0 +1,370 @@
+{
+  "id": "grade5-math-week2",
+  "title": "Grade 5 math, week 2",
+  "grade": "5",
+  "week": 2,
+  "skills": [
+    "g5-pctratio",
+    "g5-volume"
+  ],
+  "lessons": {
+    "g5-pctratio": {
+      "kinds": [
+        "ratio",
+        "ratiototal",
+        "pctgrid",
+        "pctconv",
+        "pctconv",
+        "pctof",
+        "pctof",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "ratio": "Isulat ang ratio sa pinakamababang anyo.",
+        "ratiototal": "Gumuhit ng bar model.",
+        "pctgrid": "Ilang porsiyento ang may kulay?",
+        "pctconv": "Ang porsiyento ay \"sa bawat 100\".",
+        "pctof": "Hanapin ang porsiyento ng bilang.",
+        "part": "Gumuhit ng bar model.",
+        "whatpct": "Ilang porsiyento ito?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "pairs": [
+        [
+          "boys",
+          "girls"
+        ],
+        [
+          "mangoes",
+          "bananas"
+        ],
+        [
+          "red beads",
+          "yellow beads"
+        ],
+        [
+          "chickens",
+          "ducks"
+        ],
+        [
+          "cats",
+          "dogs"
+        ],
+        [
+          "pencils",
+          "ballpens"
+        ],
+        [
+          "adults",
+          "children"
+        ],
+        [
+          "eggplants",
+          "tomatoes"
+        ]
+      ],
+      "stories": [
+        {
+          "op": "pctof",
+          "en": "There are {t} pupils in Grade 5. {p}% of them walk to school. How many pupils walk to school?",
+          "unit": "pupils"
+        },
+        {
+          "op": "pctof",
+          "en": "{name}'s family earns {t} from selling kakanin this week and saves {p}% of it. How much does the family save?",
+          "money": true
+        },
+        {
+          "op": "pctof",
+          "en": "A farmer harvested {t} kg of rice. {p}% of it was sold. How many kilograms were sold?",
+          "unit": "kg"
+        },
+        {
+          "op": "pctof",
+          "en": "A rice cooker costs {t}. {name} pays {p}% of the price now and the rest later. How much does {name} pay now?",
+          "money": true
+        },
+        {
+          "op": "pctof",
+          "en": "A school has {t} chairs. {p}% of them need repair. How many chairs need repair?",
+          "unit": "chairs"
+        },
+        {
+          "op": "ratio",
+          "en": "In a class there are {a} boys and {b} girls. What is the ratio of boys to girls, in simplest form?",
+          "x": "boys",
+          "y": "girls"
+        },
+        {
+          "op": "ratio",
+          "en": "A fruit stand has {a} mangoes and {b} pineapples. What is the ratio of mangoes to pineapples, in simplest form?",
+          "x": "mangoes",
+          "y": "pineapples"
+        },
+        {
+          "op": "part",
+          "en": "At the fiesta, the ratio of {x} to {y} is {a}:{b}. There are {t} {x} and {y} in all. {what}",
+          "x": "adults",
+          "y": "children"
+        },
+        {
+          "op": "part",
+          "en": "A basket has mangoes and avocados in the ratio {a}:{b}. There are {t} fruits in all. {what}",
+          "x": "mangoes",
+          "y": "avocados"
+        },
+        {
+          "op": "whatpct",
+          "en": "{name} answered {n} of {t} test items correctly. What percent of the items is that?"
+        },
+        {
+          "op": "whatpct",
+          "en": "{n} of the {t} houses on the street have a vegetable garden. What percent of the houses have one?"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g5-volume": {
+      "kinds": [
+        "count",
+        "prism",
+        "prism",
+        "cube",
+        "missing",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "count": "Ilang cube ang laman?",
+        "prism": "Ano ang volume?",
+        "cube": "Ano ang volume ng cube?",
+        "missing": "Gaano kataas?",
+        "vol": "Ano ang volume?",
+        "height": "Gaano kataas?",
+        "liters": "Ilang litro?",
+        "cubes": "Ilang cube ang kasya?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "vol",
+          "en": "A balikbayan box is {l} cm long, {w} cm wide and {h} cm high. What is its volume, in cm³?",
+          "unit": "cm",
+          "l": [
+            50,
+            60
+          ],
+          "w": [
+            40,
+            50
+          ],
+          "h": [
+            40,
+            50
+          ],
+          "step": 5
+        },
+        {
+          "op": "vol",
+          "en": "A fish tank is {l} cm long, {w} cm wide and {h} cm high. What is its volume, in cm³?",
+          "unit": "cm",
+          "l": [
+            30,
+            60
+          ],
+          "w": [
+            20,
+            30
+          ],
+          "h": [
+            20,
+            40
+          ],
+          "step": 5
+        },
+        {
+          "op": "liters",
+          "en": "A water tank is {l} cm long, {w} cm wide and {h} cm high. How many liters of water can it hold? (1,000 cm³ = 1 L)",
+          "unit": "cm",
+          "l": [
+            50,
+            100
+          ],
+          "w": [
+            40,
+            80
+          ],
+          "h": [
+            40,
+            80
+          ],
+          "step": 10
+        },
+        {
+          "op": "cubes",
+          "en": "How many 1-cm cubes fill a box {l} cm long, {w} cm wide and {h} cm high?",
+          "unit": "cm",
+          "l": [
+            3,
+            12
+          ],
+          "w": [
+            2,
+            8
+          ],
+          "h": [
+            2,
+            6
+          ]
+        },
+        {
+          "op": "height",
+          "en": "A box holds {v} cm³. Its bottom is {l} cm by {w} cm. How high is the box, in cm?",
+          "unit": "cm",
+          "l": [
+            5,
+            20
+          ],
+          "w": [
+            4,
+            15
+          ],
+          "h": [
+            3,
+            12
+          ]
+        },
+        {
+          "op": "vol",
+          "en": "A hollow block for a wall is {l} cm long, {w} cm wide and {h} cm high. What is the volume of the space it takes up, in cm³?",
+          "unit": "cm",
+          "l": [
+            30,
+            40
+          ],
+          "w": [
+            10,
+            20
+          ],
+          "h": [
+            15,
+            20
+          ],
+          "step": 5
+        },
+        {
+          "op": "vol",
+          "en": "A garden box for pechay is {l} m long, {w} m wide and {h} m deep. How many cubic meters of soil fill it?",
+          "unit": "m",
+          "l": [
+            2,
+            6
+          ],
+          "w": [
+            1,
+            3
+          ],
+          "h": [
+            1,
+            2
+          ]
+        },
+        {
+          "op": "liters",
+          "en": "An aquarium is {l} cm long, {w} cm wide and {h} cm high. How many liters of water fill it? (1,000 cm³ = 1 L)",
+          "unit": "cm",
+          "l": [
+            30,
+            60
+          ],
+          "w": [
+            20,
+            40
+          ],
+          "h": [
+            30,
+            40
+          ],
+          "step": 10
+        },
+        {
+          "op": "height",
+          "en": "A water tank holds {v} m³. It is {l} m long and {w} m wide. How deep is it, in meters?",
+          "unit": "m",
+          "l": [
+            3,
+            8
+          ],
+          "w": [
+            2,
+            5
+          ],
+          "h": [
+            1,
+            3
+          ]
+        },
+        {
+          "op": "cubes",
+          "en": "A box is full of dice. Each die is a 1-cm cube. The box is {l} cm long, {w} cm wide and {h} cm high. How many dice are in it?",
+          "unit": "cm",
+          "l": [
+            3,
+            10
+          ],
+          "w": [
+            2,
+            6
+          ],
+          "h": [
+            2,
+            5
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

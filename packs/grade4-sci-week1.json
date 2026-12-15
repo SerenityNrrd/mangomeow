@@ -1,0 +1,662 @@
+{
+  "id": "grade4-sci-week1",
+  "title": "Grade 4 science, week 1",
+  "grade": "4",
+  "week": 1,
+  "skills": [
+    "g4-sci-matter"
+  ],
+  "lessons": {
+    "g4-sci-matter": {
+      "hear": true,
+      "mix": {
+        "sort": 1.6,
+        "why": 1.2
+      },
+      "learn": {
+        "fig": {
+          "k": "float"
+        },
+        "lines": [
+          "Every kind of matter has properties: how it looks, feels and acts.",
+          "Some things float in water. Others sink.",
+          "Some things absorb water, like a sponge. Others do not, like plastic.",
+          "Light passes through transparent things, some light through translucent things, and none through opaque things."
+        ],
+        "ph": [
+          {
+            "t": "A bamboo raft",
+            "text": "On rivers in the provinces, people tie bamboo poles together to make a raft (balsa). Bamboo is light and floats, so the raft can carry people and goods."
+          },
+          {
+            "t": "Capiz shell windows",
+            "text": "Old Filipino houses have sliding windows made of thin capiz shells. They are translucent: they let soft light in, but people outside cannot see clearly into the house."
+          },
+          {
+            "t": "Wrapping food in banana leaves",
+            "text": "Suman and puto are often wrapped in banana leaves. The leaves do not soak up much water, so the food stays moist and clean."
+          }
+        ]
+      },
+      "sort": [
+        {
+          "title": "Float or sink?",
+          "ask": "In water, does it float or sink?",
+          "groups": [
+            {
+              "k": "float",
+              "en": "Floats",
+              "fil": "Lumulutang",
+              "tip": "It stays on top of the water.",
+              "which": "Which one floats in water?"
+            },
+            {
+              "k": "sink",
+              "en": "Sinks",
+              "fil": "Lumulubog",
+              "tip": "It goes down to the bottom.",
+              "which": "Which one sinks in water?"
+            }
+          ],
+          "things": [
+            {
+              "t": "a dry leaf",
+              "g": "float"
+            },
+            {
+              "t": "a cork",
+              "g": "float"
+            },
+            {
+              "t": "an empty plastic bottle with its cap on",
+              "g": "float"
+            },
+            {
+              "t": "a ping-pong ball",
+              "g": "float"
+            },
+            {
+              "t": "a piece of styrofoam",
+              "g": "float"
+            },
+            {
+              "t": "a dry twig",
+              "g": "float"
+            },
+            {
+              "t": "a whole coconut",
+              "g": "float"
+            },
+            {
+              "t": "an ice cube",
+              "g": "float"
+            },
+            {
+              "t": "a wooden spoon",
+              "g": "float"
+            },
+            {
+              "t": "a bamboo pole",
+              "g": "float"
+            },
+            {
+              "t": "a coin",
+              "g": "sink"
+            },
+            {
+              "t": "a stone",
+              "g": "sink"
+            },
+            {
+              "t": "a steel spoon",
+              "g": "sink"
+            },
+            {
+              "t": "an iron nail",
+              "g": "sink"
+            },
+            {
+              "t": "a glass marble",
+              "g": "sink"
+            },
+            {
+              "t": "a key",
+              "g": "sink"
+            },
+            {
+              "t": "a metal bolt",
+              "g": "sink"
+            },
+            {
+              "t": "a pair of scissors",
+              "g": "sink"
+            },
+            {
+              "t": "a brick",
+              "g": "sink"
+            }
+          ]
+        },
+        {
+          "title": "Does it absorb water?",
+          "ask": "Does it absorb water?",
+          "groups": [
+            {
+              "k": "abs",
+              "en": "Absorbs water",
+              "fil": "Sumisipsip",
+              "tip": "It soaks up water.",
+              "which": "Which one absorbs water?"
+            },
+            {
+              "k": "non",
+              "en": "Does not absorb",
+              "fil": "Hindi sumisipsip",
+              "tip": "Water runs off it or stays on top.",
+              "which": "Which one does NOT absorb water?"
+            }
+          ],
+          "things": [
+            {
+              "t": "a sponge",
+              "g": "abs"
+            },
+            {
+              "t": "a cotton towel",
+              "g": "abs"
+            },
+            {
+              "t": "tissue paper",
+              "g": "abs"
+            },
+            {
+              "t": "a cotton ball",
+              "g": "abs"
+            },
+            {
+              "t": "a paper towel",
+              "g": "abs"
+            },
+            {
+              "t": "a cloth rag (basahan)",
+              "g": "abs"
+            },
+            {
+              "t": "a dry piece of bread",
+              "g": "abs"
+            },
+            {
+              "t": "a plastic bag",
+              "g": "non"
+            },
+            {
+              "t": "a glass marble",
+              "g": "non"
+            },
+            {
+              "t": "aluminum foil",
+              "g": "non"
+            },
+            {
+              "t": "a steel spoon",
+              "g": "non"
+            },
+            {
+              "t": "a plastic raincoat",
+              "g": "non"
+            },
+            {
+              "t": "rubber boots",
+              "g": "non"
+            },
+            {
+              "t": "a plastic cup",
+              "g": "non"
+            },
+            {
+              "t": "a glass window",
+              "g": "non"
+            }
+          ]
+        },
+        {
+          "title": "How much light passes through?",
+          "ask": "How much light passes through it?",
+          "groups": [
+            {
+              "k": "tp",
+              "en": "Transparent",
+              "tip": "Light passes through, and you can see clearly through it.",
+              "which": "Which one is transparent?"
+            },
+            {
+              "k": "tl",
+              "en": "Translucent",
+              "tip": "Some light passes through, but you cannot see clearly through it.",
+              "which": "Which one is translucent?"
+            },
+            {
+              "k": "op",
+              "en": "Opaque",
+              "tip": "No light passes through it.",
+              "which": "Which one is opaque?"
+            }
+          ],
+          "things": [
+            {
+              "t": "a clear glass window",
+              "g": "tp"
+            },
+            {
+              "t": "a clear plastic cup",
+              "g": "tp"
+            },
+            {
+              "t": "clear plastic wrap",
+              "g": "tp"
+            },
+            {
+              "t": "the lens of eyeglasses",
+              "g": "tp"
+            },
+            {
+              "t": "clean water in a clear glass",
+              "g": "tp"
+            },
+            {
+              "t": "wax paper",
+              "g": "tl"
+            },
+            {
+              "t": "frosted glass",
+              "g": "tl"
+            },
+            {
+              "t": "a capiz shell window",
+              "g": "tl"
+            },
+            {
+              "t": "tracing paper",
+              "g": "tl"
+            },
+            {
+              "t": "a thin white plastic bag",
+              "g": "tl"
+            },
+            {
+              "t": "a wooden door",
+              "g": "op"
+            },
+            {
+              "t": "a cardboard box",
+              "g": "op"
+            },
+            {
+              "t": "a thick book",
+              "g": "op"
+            },
+            {
+              "t": "a metal plate",
+              "g": "op"
+            },
+            {
+              "t": "a brick wall",
+              "g": "op"
+            },
+            {
+              "t": "aluminum foil",
+              "g": "op"
+            },
+            {
+              "t": "a coconut shell",
+              "g": "op"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "raincoat",
+          "q": "Why are raincoats made of plastic?",
+          "a": "Plastic does not absorb water.",
+          "o": [
+            "Plastic is very heavy.",
+            "Plastic absorbs water.",
+            "Plastic lets light through."
+          ],
+          "why": "Water runs off plastic instead of soaking in, so the person inside stays dry."
+        },
+        {
+          "id": "pot",
+          "q": "Why are cooking pots usually made of metal?",
+          "a": "Heat passes through metal easily.",
+          "o": [
+            "Metal is soft.",
+            "Metal never gets hot.",
+            "Metal absorbs water."
+          ],
+          "why": "Metal lets heat pass through quickly from the stove to the food."
+        },
+        {
+          "id": "handle",
+          "q": "Why do many pot handles have a wooden or plastic cover?",
+          "a": "Heat does not pass through them easily.",
+          "o": [
+            "They make the pot cook faster.",
+            "They make the pot shiny.",
+            "They help the pot float."
+          ],
+          "why": "Wood and plastic slow down heat, so the handle stays cool enough to hold."
+        },
+        {
+          "id": "window",
+          "q": "Why are most windows made of clear glass?",
+          "a": "Light passes through, and we can see out.",
+          "o": [
+            "Glass absorbs water.",
+            "Glass blocks all light.",
+            "Glass is soft and bends."
+          ],
+          "why": "Clear glass is transparent: light passes through it."
+        },
+        {
+          "id": "towel",
+          "q": "Why do we dry ourselves with a cotton towel, not a plastic sheet?",
+          "a": "Cotton absorbs water.",
+          "o": [
+            "Plastic absorbs more water.",
+            "Cotton is transparent.",
+            "Cotton is made of metal."
+          ],
+          "why": "Cotton soaks up water. Plastic does not."
+        },
+        {
+          "id": "kilo",
+          "q": "Which has more mass: 1 kilogram of rice or 1 kilogram of cotton?",
+          "a": "They have the same mass.",
+          "o": [
+            "The rice",
+            "The cotton",
+            "It depends on the color."
+          ],
+          "why": "Both are 1 kilogram. Cotton takes up more space, but the mass is the same."
+        },
+        {
+          "id": "space",
+          "q": "Which takes up the most space?",
+          "a": "A basketball",
+          "o": [
+            "A marble",
+            "A coin",
+            "A button"
+          ],
+          "why": "The space a thing takes up is its volume. A basketball has the biggest volume here."
+        },
+        {
+          "id": "scale",
+          "q": "Which tool measures the mass of a bag of rice?",
+          "a": "A weighing scale",
+          "o": [
+            "A measuring cup",
+            "A thermometer",
+            "A ruler"
+          ],
+          "why": "A weighing scale measures mass, in grams and kilograms."
+        },
+        {
+          "id": "cup",
+          "q": "Which tool measures the volume of water for cooking rice?",
+          "a": "A measuring cup",
+          "o": [
+            "A weighing scale",
+            "A ruler",
+            "A thermometer"
+          ],
+          "why": "A measuring cup shows volume, in milliliters or cups."
+        },
+        {
+          "id": "elastic",
+          "q": "A rubber band stretches, then goes back to its shape. What is this property?",
+          "a": "It is elastic.",
+          "o": [
+            "It is brittle.",
+            "It is transparent.",
+            "It absorbs water."
+          ],
+          "why": "Elastic things stretch and spring back."
+        },
+        {
+          "id": "brittle",
+          "q": "A drinking glass breaks into pieces when it falls. What is this property?",
+          "a": "It is brittle.",
+          "o": [
+            "It is elastic.",
+            "It absorbs water.",
+            "It floats."
+          ],
+          "why": "Brittle things break or crack easily instead of bending."
+        },
+        {
+          "id": "capiz",
+          "q": "What does a capiz shell window do?",
+          "a": "It lets some light in, but you cannot see clearly through it.",
+          "o": [
+            "It blocks all the light.",
+            "It lets you see clearly outside.",
+            "It soaks up the rain."
+          ],
+          "why": "Capiz shells are translucent: some light passes through."
+        },
+        {
+          "id": "bamboo",
+          "q": "Why is bamboo good for building a bahay kubo?",
+          "a": "It is strong but light.",
+          "o": [
+            "It melts in the sun.",
+            "It is transparent.",
+            "It is brittle like glass."
+          ],
+          "why": "Bamboo is strong enough to hold up a house, and light enough to carry and build with."
+        },
+        {
+          "id": "icefloat",
+          "q": "An ice cube is dropped into a glass of water. What happens?",
+          "a": "It floats.",
+          "o": [
+            "It sinks to the bottom.",
+            "It turns into a stone.",
+            "It makes the water hot."
+          ],
+          "why": "Ice is a little lighter than the same amount of water, so it floats."
+        },
+        {
+          "id": "raft",
+          "q": "Which would you use to build a raft that floats?",
+          "a": "Bamboo poles",
+          "o": [
+            "Iron bars",
+            "Bricks",
+            "Stones"
+          ],
+          "why": "Bamboo floats. Iron, bricks and stones sink."
+        }
+      ],
+      "say": {
+        "en": [
+          "Every kind of matter has properties: how it looks, feels and acts.",
+          "Some things float in water. Others sink.",
+          "Some things absorb water, like a sponge. Others do not, like plastic.",
+          "Light passes through transparent things, some light through translucent things, and none through opaque things.",
+          "In water, does it float or sink?",
+          "Floats",
+          "Which one floats in water?",
+          "Sinks",
+          "Which one sinks in water?",
+          "a dry leaf",
+          "a cork",
+          "an empty plastic bottle with its cap on",
+          "a ping-pong ball",
+          "a piece of styrofoam",
+          "a dry twig",
+          "a whole coconut",
+          "an ice cube",
+          "a wooden spoon",
+          "a bamboo pole",
+          "a coin",
+          "a stone",
+          "a steel spoon",
+          "an iron nail",
+          "a glass marble",
+          "a key",
+          "a metal bolt",
+          "a pair of scissors",
+          "a brick",
+          "Does it absorb water?",
+          "Absorbs water",
+          "Which one absorbs water?",
+          "Does not absorb",
+          "Which one does NOT absorb water?",
+          "a sponge",
+          "a cotton towel",
+          "tissue paper",
+          "a cotton ball",
+          "a paper towel",
+          "a cloth rag (basahan)",
+          "a dry piece of bread",
+          "a plastic bag",
+          "aluminum foil",
+          "a plastic raincoat",
+          "rubber boots",
+          "a plastic cup",
+          "a glass window",
+          "How much light passes through it?",
+          "Transparent",
+          "Which one is transparent?",
+          "Translucent",
+          "Which one is translucent?",
+          "Opaque",
+          "Which one is opaque?",
+          "a clear glass window",
+          "a clear plastic cup",
+          "clear plastic wrap",
+          "the lens of eyeglasses",
+          "clean water in a clear glass",
+          "wax paper",
+          "frosted glass",
+          "a capiz shell window",
+          "tracing paper",
+          "a thin white plastic bag",
+          "a wooden door",
+          "a cardboard box",
+          "a thick book",
+          "a metal plate",
+          "a brick wall",
+          "a coconut shell",
+          "Why are raincoats made of plastic?",
+          "Why are cooking pots usually made of metal?",
+          "Why do many pot handles have a wooden or plastic cover?",
+          "Why are most windows made of clear glass?",
+          "Why do we dry ourselves with a cotton towel, not a plastic sheet?",
+          "Which has more mass: 1 kilogram of rice or 1 kilogram of cotton?",
+          "Which takes up the most space?",
+          "Which tool measures the mass of a bag of rice?",
+          "Which tool measures the volume of water for cooking rice?",
+          "A rubber band stretches, then goes back to its shape. What is this property?",
+          "A drinking glass breaks into pieces when it falls. What is this property?",
+          "What does a capiz shell window do?",
+          "Why is bamboo good for building a bahay kubo?",
+          "An ice cube is dropped into a glass of water. What happens?",
+          "Which would you use to build a raft that floats?"
+        ],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": [
+    "/packs/media/en/a-bamboo-pole.mp3",
+    "/packs/media/en/a-brick-wall.mp3",
+    "/packs/media/en/a-brick.mp3",
+    "/packs/media/en/a-capiz-shell-window.mp3",
+    "/packs/media/en/a-cardboard-box.mp3",
+    "/packs/media/en/a-clear-glass-window.mp3",
+    "/packs/media/en/a-clear-plastic-cup.mp3",
+    "/packs/media/en/a-cloth-rag-basahan.mp3",
+    "/packs/media/en/a-coconut-shell.mp3",
+    "/packs/media/en/a-coin.mp3",
+    "/packs/media/en/a-cork.mp3",
+    "/packs/media/en/a-cotton-ball.mp3",
+    "/packs/media/en/a-cotton-towel.mp3",
+    "/packs/media/en/a-drinking-glass-breaks-into-pieces-when-it-falls-what-is-this-property.mp3",
+    "/packs/media/en/a-dry-leaf.mp3",
+    "/packs/media/en/a-dry-piece-of-bread.mp3",
+    "/packs/media/en/a-dry-twig.mp3",
+    "/packs/media/en/a-glass-marble.mp3",
+    "/packs/media/en/a-glass-window.mp3",
+    "/packs/media/en/a-key.mp3",
+    "/packs/media/en/a-metal-bolt.mp3",
+    "/packs/media/en/a-metal-plate.mp3",
+    "/packs/media/en/a-pair-of-scissors.mp3",
+    "/packs/media/en/a-paper-towel.mp3",
+    "/packs/media/en/a-piece-of-styrofoam.mp3",
+    "/packs/media/en/a-ping-pong-ball.mp3",
+    "/packs/media/en/a-plastic-bag.mp3",
+    "/packs/media/en/a-plastic-cup.mp3",
+    "/packs/media/en/a-plastic-raincoat.mp3",
+    "/packs/media/en/a-rubber-band-stretches-then-goes-back-to-its-shape-what-is-this-property.mp3",
+    "/packs/media/en/a-sponge.mp3",
+    "/packs/media/en/a-steel-spoon.mp3",
+    "/packs/media/en/a-stone.mp3",
+    "/packs/media/en/a-thick-book.mp3",
+    "/packs/media/en/a-thin-white-plastic-bag.mp3",
+    "/packs/media/en/a-whole-coconut.mp3",
+    "/packs/media/en/a-wooden-door.mp3",
+    "/packs/media/en/a-wooden-spoon.mp3",
+    "/packs/media/en/absorbs-water.mp3",
+    "/packs/media/en/aluminum-foil.mp3",
+    "/packs/media/en/an-empty-plastic-bottle-with-its-cap-on.mp3",
+    "/packs/media/en/an-ice-cube-is-dropped-into-a-glass-of-water-what-happens.mp3",
+    "/packs/media/en/an-ice-cube.mp3",
+    "/packs/media/en/an-iron-nail.mp3",
+    "/packs/media/en/clean-water-in-a-clear-glass.mp3",
+    "/packs/media/en/clear-plastic-wrap.mp3",
+    "/packs/media/en/does-it-absorb-water.mp3",
+    "/packs/media/en/does-not-absorb.mp3",
+    "/packs/media/en/every-kind-of-matter-has-properties-how-it-looks-feels-and-acts.mp3",
+    "/packs/media/en/floats.mp3",
+    "/packs/media/en/frosted-glass.mp3",
+    "/packs/media/en/how-much-light-passes-through-it.mp3",
+    "/packs/media/en/in-water-does-it-float-or-sink.mp3",
+    "/packs/media/en/light-passes-through-transparent-things-some-light-through-translucent-things-and-none-through-opaque-things.mp3",
+    "/packs/media/en/opaque.mp3",
+    "/packs/media/en/rubber-boots.mp3",
+    "/packs/media/en/sinks.mp3",
+    "/packs/media/en/some-things-absorb-water-like-a-sponge-others-do-not-like-plastic.mp3",
+    "/packs/media/en/some-things-float-in-water-others-sink.mp3",
+    "/packs/media/en/the-lens-of-eyeglasses.mp3",
+    "/packs/media/en/tissue-paper.mp3",
+    "/packs/media/en/tracing-paper.mp3",
+    "/packs/media/en/translucent.mp3",
+    "/packs/media/en/transparent.mp3",
+    "/packs/media/en/wax-paper.mp3",
+    "/packs/media/en/what-does-a-capiz-shell-window-do.mp3",
+    "/packs/media/en/which-has-more-mass-1-kilogram-of-rice-or-1-kilogram-of-cotton.mp3",
+    "/packs/media/en/which-one-absorbs-water.mp3",
+    "/packs/media/en/which-one-does-not-absorb-water.mp3",
+    "/packs/media/en/which-one-floats-in-water.mp3",
+    "/packs/media/en/which-one-is-opaque.mp3",
+    "/packs/media/en/which-one-is-translucent.mp3",
+    "/packs/media/en/which-one-is-transparent.mp3",
+    "/packs/media/en/which-one-sinks-in-water.mp3",
+    "/packs/media/en/which-takes-up-the-most-space.mp3",
+    "/packs/media/en/which-tool-measures-the-mass-of-a-bag-of-rice.mp3",
+    "/packs/media/en/which-tool-measures-the-volume-of-water-for-cooking-rice.mp3",
+    "/packs/media/en/which-would-you-use-to-build-a-raft-that-floats.mp3",
+    "/packs/media/en/why-are-cooking-pots-usually-made-of-metal.mp3",
+    "/packs/media/en/why-are-most-windows-made-of-clear-glass.mp3",
+    "/packs/media/en/why-are-raincoats-made-of-plastic.mp3",
+    "/packs/media/en/why-do-many-pot-handles-have-a-wooden-or-plastic-cover.mp3",
+    "/packs/media/en/why-do-we-dry-ourselves-with-a-cotton-towel-not-a-plastic-sheet.mp3",
+    "/packs/media/en/why-is-bamboo-good-for-building-a-bahay-kubo.mp3"
+  ]
+}

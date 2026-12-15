@@ -1,0 +1,205 @@
+{
+  "id": "grade4-math-week3",
+  "title": "Grade 4 math, week 3",
+  "grade": "4",
+  "week": 3,
+  "skills": [
+    "g4-area"
+  ],
+  "lessons": {
+    "g4-area": {
+      "kinds": [
+        "rectA",
+        "rectP",
+        "square",
+        "missing",
+        "compA",
+        "compP",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "area": "Ano ang area?",
+        "perim": "Ano ang perimeter?",
+        "missing": "Hanapin ang kulang na sukat.",
+        "compA": "Hatiin sa dalawang parihaba.",
+        "compP": "Hanapin muna ang mga gilid na walang sukat.",
+        "sideA": "Hanapin ang lapad.",
+        "sideP": "Hanapin ang lapad.",
+        "cost": "Magkano ang bakod?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "area",
+          "en": "A rectangular vegetable garden is {l} m long and {w} m wide. What is its area, in square meters?",
+          "unit": "m",
+          "l": [
+            5,
+            20
+          ],
+          "w": [
+            3,
+            12
+          ]
+        },
+        {
+          "op": "perim",
+          "en": "{name} puts a fence around a rectangular pig pen {l} m long and {w} m wide. How many meters of fence are needed?",
+          "unit": "m",
+          "l": [
+            4,
+            15
+          ],
+          "w": [
+            3,
+            10
+          ]
+        },
+        {
+          "op": "area",
+          "en": "A classroom floor is {l} m long and {w} m wide. What is its area, in square meters?",
+          "unit": "m",
+          "l": [
+            7,
+            10
+          ],
+          "w": [
+            5,
+            8
+          ]
+        },
+        {
+          "op": "perim",
+          "en": "A picture frame is {l} cm long and {w} cm wide. How many centimeters of ribbon go once around its edge?",
+          "unit": "cm",
+          "l": [
+            15,
+            40
+          ],
+          "w": [
+            10,
+            30
+          ]
+        },
+        {
+          "op": "sideA",
+          "en": "A rectangular rice field has an area of {a} m². It is {l} m long. How wide is it, in meters?",
+          "unit": "m",
+          "l": [
+            10,
+            30
+          ],
+          "w": [
+            4,
+            15
+          ]
+        },
+        {
+          "op": "sideP",
+          "en": "{name} used {p} m of bamboo to fence a rectangular plot {l} m long. How wide is the plot, in meters?",
+          "unit": "m",
+          "l": [
+            6,
+            20
+          ],
+          "w": [
+            3,
+            12
+          ]
+        },
+        {
+          "op": "cost",
+          "en": "A rectangular lot is {l} m long and {w} m wide. Fencing costs {p} per meter. How much does it cost to fence the whole lot?",
+          "unit": "m",
+          "l": [
+            8,
+            25
+          ],
+          "w": [
+            5,
+            15
+          ],
+          "price": [
+            40,
+            120
+          ]
+        },
+        {
+          "op": "area",
+          "en": "A tablecloth is {l} cm long and {w} cm wide. What is its area, in square centimeters?",
+          "unit": "cm",
+          "l": [
+            40,
+            90
+          ],
+          "w": [
+            30,
+            70
+          ]
+        },
+        {
+          "op": "perim",
+          "en": "A basketball court in the barangay is {l} m long and {w} m wide. {name} jogs once around its edge. How many meters does {name} jog?",
+          "unit": "m",
+          "l": [
+            24,
+            28
+          ],
+          "w": [
+            13,
+            15
+          ]
+        },
+        {
+          "op": "area",
+          "en": "A poster for the science fair is {l} cm long and {w} cm wide. What is its area, in square centimeters?",
+          "unit": "cm",
+          "l": [
+            30,
+            60
+          ],
+          "w": [
+            20,
+            45
+          ]
+        },
+        {
+          "op": "sideA",
+          "en": "A rectangular mat covers {a} square meters. It is {l} m long. How wide is it?",
+          "unit": "m",
+          "l": [
+            3,
+            8
+          ],
+          "w": [
+            2,
+            6
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

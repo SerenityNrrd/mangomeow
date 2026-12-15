@@ -1,0 +1,127 @@
+{
+  "id": "grade10-math-week2",
+  "title": "Grade 10 math, week 2",
+  "grade": "10",
+  "week": 2,
+  "skills": [
+    "g10-circles",
+    "g10-coordinate-geo"
+  ],
+  "lessons": {
+    "g10-circles": {
+      "kinds": [
+        "inscribed",
+        "inscribed",
+        "central",
+        "central",
+        "semi",
+        "cyclic",
+        "tangent",
+        "chords",
+        "arclen"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Central and inscribed angles",
+          "body": [
+            "A central angle (vertex at the centre) equals its arc. An inscribed angle (vertex on the circle) is half its arc."
+          ],
+          "ex": "inscribed"
+        },
+        {
+          "head": "Special cases",
+          "body": [
+            "An angle inscribed in a semicircle is 90°. Opposite angles of a quadrilateral inscribed in a circle add to 180°. A tangent is perpendicular to the radius at the point where it touches."
+          ],
+          "ex": "semi"
+        },
+        {
+          "head": "Chords, arcs and sectors",
+          "body": [
+            "When two chords cross, the products of their parts are equal: AE × EB = CE × ED.",
+            "Arc length = (angle/360) × 2πr. Sector area = (angle/360) × πr²."
+          ],
+          "ex": "chords"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g10-coordinate-geo": {
+      "kinds": [
+        "dist",
+        "dist",
+        "dist2",
+        "mid",
+        "mid",
+        "end",
+        "ceq",
+        "cread",
+        "cgen",
+        "perp",
+        "onc"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Distance",
+          "body": [
+            "The distance between two points is the hypotenuse of a right triangle on the grid: d = √((x₂ − x₁)² + (y₂ − y₁)²)."
+          ],
+          "ex": "dist"
+        },
+        {
+          "head": "Midpoint",
+          "body": [
+            "The midpoint averages the coordinates: ((x₁ + x₂)/2, (y₁ + y₂)/2)."
+          ],
+          "ex": "mid"
+        },
+        {
+          "head": "The equation of a circle",
+          "body": [
+            "A circle with centre (h, k) and radius r: (x − h)² + (y − k)² = r². The signs in the brackets are opposite to the centre.",
+            "From x² + y² + Dx + Ey + F = 0, complete the square to find the centre and radius."
+          ],
+          "ex": "ceq"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

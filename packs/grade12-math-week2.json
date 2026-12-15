@@ -1,0 +1,66 @@
+{
+  "id": "grade12-math-week2",
+  "title": "Grade 12 math, week 2",
+  "grade": "12",
+  "week": 2,
+  "skills": [
+    "g12-precalc"
+  ],
+  "lessons": {
+    "g12-precalc": {
+      "notes": [
+        {
+          "h": "Special angles",
+          "p": "sin 30° = [[1|2]], sin 45° = [[√2|2]], sin 60° = [[√3|2]]; cos goes the other way. tan = [[sin|cos]]. Use the reference angle, then the sign of the quadrant.",
+          "kinds": [
+            "trig"
+          ]
+        },
+        {
+          "h": "Radians",
+          "p": "180° = π radians. Degrees to radians: × [[π|180]]. Radians to degrees: put 180° in place of π.",
+          "kinds": [
+            "rad",
+            "trig"
+          ]
+        },
+        {
+          "h": "Logarithms",
+          "p": "log_{b} x = k means b^{k} = x. A logarithm is an exponent.",
+          "kinds": [
+            "log",
+            "logeq"
+          ]
+        },
+        {
+          "h": "Exponential equations",
+          "p": "Write both sides as powers of the same base, then set the exponents equal.",
+          "kinds": [
+            "expeq"
+          ]
+        },
+        {
+          "h": "Sequences and series",
+          "p": "Arithmetic: a_{n} = a_{1} + (n − 1)d and S_{n} = [[n|2]](a_{1} + a_{n}). Geometric: a_{n} = a_{1}r^{n − 1} and S_{n} = [[a_{1}(r^{n} − 1)|r − 1]].",
+          "kinds": [
+            "arith",
+            "geom"
+          ]
+        },
+        {
+          "h": "Circles and parabolas",
+          "p": "(x − h)^2 + (y − k)^2 = r^2 has center (h, k) and radius r. The vertex of y = ax^2 + bx + c is at x = −[[b|2a]].",
+          "kinds": [
+            "circle",
+            "vertex"
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

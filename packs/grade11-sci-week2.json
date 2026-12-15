@@ -1,0 +1,493 @@
+{
+  "id": "grade11-sci-week2",
+  "title": "Grade 11 science, week 2",
+  "grade": "11",
+  "week": 2,
+  "skills": [
+    "g11-gs-sts"
+  ],
+  "lessons": {
+    "g11-gs-sts": {
+      "lang": "en",
+      "notes": [
+        {
+          "h": "Testable claims",
+          "p": "A scientific claim predicts something that can be measured. Opinions and values cannot be tested by experiment.",
+          "kinds": [
+            "claims",
+            "sources"
+          ]
+        },
+        {
+          "h": "Fair tests",
+          "p": "Change one variable (independent), measure another (dependent), keep the rest the same (controlled), and compare with a control group.",
+          "kinds": [
+            "exp"
+          ]
+        },
+        {
+          "h": "Correlation is not causation",
+          "p": "Two things that rise together may both be caused by something else. Controlled experiments with random groups test causes best.",
+          "kinds": [
+            "corr"
+          ]
+        },
+        {
+          "h": "Reliable sources",
+          "p": "Ask who wrote it, when, from what evidence, and who gains. Official agencies (PAGASA, PHIVOLCS) and peer-reviewed studies are strongest.",
+          "kinds": [
+            "sources",
+            "claims"
+          ]
+        },
+        {
+          "h": "Science in our country",
+          "p": "IRRI's rice varieties, geothermal power, mangrove replanting and flood hazard maps are Philippine examples of science serving society.",
+          "kinds": [
+            "phil",
+            "ethics"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "claims",
+          "name": "Claims and evidence",
+          "tip": "Can it be measured and checked? What is the strongest evidence?",
+          "items": [
+            {
+              "q": "Which claim can be tested scientifically?",
+              "a": "Seedlings given fertilizer grow taller in four weeks than seedlings without it.",
+              "o": [
+                "Mango is the most beautiful fruit.",
+                "People should love science.",
+                "Blue is a sad color."
+              ],
+              "why": "A testable claim predicts something that can be measured and checked. The others are opinions or values."
+            },
+            {
+              "q": "A post says: “Drinking this herbal tea cures all diseases.” What is the best response?",
+              "a": "Ask for evidence from well-designed tests before believing it.",
+              "o": [
+                "Share it right away so others can benefit.",
+                "Believe it because it is natural.",
+                "Believe it because many people liked the post."
+              ],
+              "why": "Extraordinary claims need strong evidence. Popularity and being “natural” are not evidence."
+            },
+            {
+              "q": "Which is the strongest evidence that a new rice variety yields more?",
+              "a": "Several farms planted it beside the old variety, and it yielded more on most of them over two seasons.",
+              "o": [
+                "The seller says farmers love it.",
+                "One farmer had a good harvest once.",
+                "The seed bag has a picture of a big harvest."
+              ],
+              "why": "Repeated, side-by-side comparisons in different places and seasons are strong evidence. Testimonials and ads are weak."
+            },
+            {
+              "q": "A scientist's results cannot be repeated by other labs. What does this suggest?",
+              "a": "The claim needs more testing before it is accepted.",
+              "o": [
+                "The claim is certainly true.",
+                "The other labs are dishonest.",
+                "Science cannot test this kind of claim."
+              ],
+              "why": "Results should be reproducible. If others cannot get the same result, there may be an error or a hidden factor."
+            },
+            {
+              "q": "What is a hypothesis?",
+              "a": "A testable explanation or prediction",
+              "o": [
+                "A proven law of nature",
+                "A personal opinion",
+                "The final result of an experiment"
+              ],
+              "why": "A hypothesis is tested by experiments; it can be supported or rejected by the evidence."
+            },
+            {
+              "q": "Which statement is an observation rather than an inference?",
+              "a": "The leaves of the plant are yellow.",
+              "o": [
+                "The plant is sick because of a virus.",
+                "The soil must be lacking nitrogen.",
+                "Someone forgot to water the plant."
+              ],
+              "why": "An observation is what you directly see or measure. The others are possible explanations (inferences)."
+            },
+            {
+              "q": "A new face cream ad says “clinically proven” but gives no study. What should a careful consumer think?",
+              "a": "The claim is unsupported until the study can be checked.",
+              "o": [
+                "It must be true because it says clinically proven.",
+                "All creams work the same way.",
+                "Ads are never allowed to lie, so it is true."
+              ],
+              "why": "A claim of proof is not proof. Look for the actual study, who did it, and how."
+            },
+            {
+              "q": "Why do scientists publish their methods in detail?",
+              "a": "So others can check and repeat the work",
+              "o": [
+                "To make papers longer",
+                "To hide their mistakes",
+                "Because readers do not care about results"
+              ],
+              "why": "Detailed methods let others test whether the results hold up."
+            }
+          ]
+        },
+        {
+          "id": "exp",
+          "name": "Fair tests and variables",
+          "tip": "Independent: what you change. Dependent: what you measure. Controlled: what you keep the same.",
+          "items": [
+            {
+              "q": "Ana tests whether salt water affects how fast mung beans sprout. Which is the independent variable?",
+              "a": "The amount of salt in the water",
+              "o": [
+                "The number of days to sprout",
+                "The type of seed",
+                "The size of the cups"
+              ],
+              "why": "The independent variable is the one the experimenter changes on purpose."
+            },
+            {
+              "q": "In the same mung bean test, which is the dependent variable?",
+              "a": "The number of days until the seeds sprout",
+              "o": [
+                "The amount of salt",
+                "The brand of the cups",
+                "The time of day she waters them"
+              ],
+              "why": "The dependent variable is what is measured to see the effect."
+            },
+            {
+              "q": "Why should Ana also grow seeds with plain water and no salt?",
+              "a": "As a control, to compare against",
+              "o": [
+                "To use up extra seeds",
+                "To make the experiment faster",
+                "Because plain water makes seeds grow bigger"
+              ],
+              "why": "A control group shows what happens without the factor being tested."
+            },
+            {
+              "q": "Which should Ana keep the SAME for all cups?",
+              "a": "The amount of water, light and type of seed",
+              "o": [
+                "The amount of salt",
+                "The number of days to sprout",
+                "Nothing; everything can vary"
+              ],
+              "why": "Controlled variables are kept the same so that only the salt could cause a difference."
+            },
+            {
+              "q": "Why is it better to test 20 seeds in each cup instead of 1?",
+              "a": "One seed might be unusual; more seeds give a more reliable result.",
+              "o": [
+                "20 seeds sprout faster.",
+                "One seed cannot sprout in a cup.",
+                "It looks more impressive."
+              ],
+              "why": "A larger sample reduces the effect of chance and of unusual individuals."
+            },
+            {
+              "q": "Carlo changes both the fertilizer and the amount of water for his test plants at the same time. What is the problem?",
+              "a": "He cannot tell which change caused any difference.",
+              "o": [
+                "The plants will not grow at all.",
+                "There is no problem.",
+                "Fertilizer and water cannot be used together."
+              ],
+              "why": "In a fair test, change one variable at a time."
+            },
+            {
+              "q": "A test finds that a medicine helps, but the patients knew which pill they got. Why can this be a problem?",
+              "a": "Expectations can affect how patients feel and report results.",
+              "o": [
+                "Patients always lie.",
+                "Medicines only work in secret.",
+                "Knowing makes the pill dissolve faster."
+              ],
+              "why": "This is why many studies are blind: participants do not know whether they got the real treatment or a placebo."
+            },
+            {
+              "q": "Which graph would best show how plant height changes over 6 weeks?",
+              "a": "A line graph of height against time",
+              "o": [
+                "A pie chart of plant colors",
+                "A single photo of the plant",
+                "A list of plant names"
+              ],
+              "why": "A line graph shows change over time clearly."
+            }
+          ]
+        },
+        {
+          "id": "corr",
+          "name": "Correlation and causation",
+          "tip": "Look for a third factor that could cause both things.",
+          "items": [
+            {
+              "q": "Towns with more ice cream sales also have more drowning cases. What is the most likely explanation?",
+              "a": "Hot weather increases both swimming and ice cream sales.",
+              "o": [
+                "Ice cream causes drowning.",
+                "Drowning makes people buy ice cream.",
+                "It is impossible to explain."
+              ],
+              "why": "Two things that rise together may both be caused by a third factor (here, hot weather). Correlation is not causation."
+            },
+            {
+              "q": "A survey finds that learners who eat breakfast get higher grades. Which conclusion is most careful?",
+              "a": "Eating breakfast is linked to higher grades, but other factors may explain it.",
+              "o": [
+                "Breakfast causes high grades in every learner.",
+                "Skipping breakfast is the only cause of low grades.",
+                "Grades cause people to eat breakfast."
+              ],
+              "why": "A link (correlation) does not prove cause. Families that serve breakfast may also differ in other ways."
+            },
+            {
+              "q": "What kind of study can best show that one thing CAUSES another?",
+              "a": "A controlled experiment with random groups",
+              "o": [
+                "A survey of opinions",
+                "A single news story",
+                "A comparison of two famous people"
+              ],
+              "why": "Random assignment to groups makes other factors even out, so a difference can be traced to the treatment."
+            },
+            {
+              "q": "A town installed streetlights, and crime fell the same year. What should we check before saying the lights caused it?",
+              "a": "Whether crime also fell in towns without new lights",
+              "o": [
+                "Whether the lights are bright yellow",
+                "Whether people liked the lights",
+                "Nothing; the lights clearly caused it"
+              ],
+              "why": "Compare with similar places. If crime fell everywhere, something else may be the cause."
+            },
+            {
+              "q": "Which statement confuses correlation with causation?",
+              "a": "Children with bigger shoe sizes read better, so big shoes make children better readers.",
+              "o": [
+                "Older children tend to have both bigger feet and better reading skills.",
+                "Shoe size and reading both increase with age.",
+                "We need more data to understand the link."
+              ],
+              "why": "Age causes both. Shoe size does not cause reading skill."
+            }
+          ]
+        },
+        {
+          "id": "sources",
+          "name": "Reliable sources",
+          "tip": "Who made it, what evidence does it show, and who benefits?",
+          "items": [
+            {
+              "q": "Which source is most reliable for information about an approaching typhoon?",
+              "a": "PAGASA's official bulletin",
+              "o": [
+                "A forwarded chain message",
+                "A meme on social media",
+                "A neighbor's guess"
+              ],
+              "why": "PAGASA is the government's weather agency and issues official tropical cyclone bulletins."
+            },
+            {
+              "q": "A website about a health product is run by the company that sells it. What should a reader keep in mind?",
+              "a": "The company has a reason to show only good results.",
+              "o": [
+                "Company websites are always neutral.",
+                "It is more reliable than a medical journal.",
+                "Health products are never sold online."
+              ],
+              "why": "Check who benefits from a claim. Look for independent sources too."
+            },
+            {
+              "q": "Which is a sign that an article may be unreliable?",
+              "a": "It has no author, no date and no sources.",
+              "o": [
+                "It cites studies and names their authors.",
+                "It is published by a university.",
+                "It explains its methods."
+              ],
+              "why": "Reliable articles usually show who wrote them, when, and where the information came from."
+            },
+            {
+              "q": "A study was reviewed by other experts before publication. This is called…",
+              "a": "peer review",
+              "o": [
+                "advertising",
+                "a press release",
+                "an opinion poll"
+              ],
+              "why": "Peer review lets other scientists check a study's methods and conclusions before it is published."
+            },
+            {
+              "q": "Before sharing a shocking science headline, what is the best first step?",
+              "a": "Check whether trusted sources report the same thing.",
+              "o": [
+                "Share it quickly before others do.",
+                "Trust it if it has many likes.",
+                "Change the headline to make it more exciting."
+              ],
+              "why": "Lateral reading (checking other trusted sources) catches false or exaggerated stories."
+            },
+            {
+              "q": "Which is an example of a primary source in science?",
+              "a": "A research article reporting an experiment's data",
+              "o": [
+                "A textbook summary written years later",
+                "A movie based on a scientist's life",
+                "A friend's retelling of a news story"
+              ],
+              "why": "A primary source reports original data or first-hand findings."
+            }
+          ]
+        },
+        {
+          "id": "phil",
+          "name": "Science and technology in the Philippines",
+          "tip": "Think of how each technology solves a local problem.",
+          "items": [
+            {
+              "q": "The International Rice Research Institute (IRRI) in Los Baños, Laguna, is known for…",
+              "a": "developing high-yielding rice varieties such as IR8",
+              "o": [
+                "building the first jeepney",
+                "discovering a new planet",
+                "inventing the karaoke machine"
+              ],
+              "why": "IR8, released in 1966, helped start the Green Revolution in rice production across Asia."
+            },
+            {
+              "q": "The Philippines is one of the world's large producers of geothermal energy. Geothermal energy comes from…",
+              "a": "heat inside the Earth",
+              "o": [
+                "the movement of tides",
+                "burning coal",
+                "sunlight on solar panels"
+              ],
+              "why": "Volcanic areas like Albay, Laguna and Leyte have underground heat that is used to make steam for electricity."
+            },
+            {
+              "q": "How do the Ifugao rice terraces show early engineering knowledge?",
+              "a": "They use stone or mud walls and channels that carry water from the forest down through every level.",
+              "o": [
+                "They are built on flat land with no water.",
+                "They use electric pumps for all their water.",
+                "They were made by a modern company."
+              ],
+              "why": "The terraces' irrigation depends on forests above them, which keep water flowing down the levels. They are a UNESCO World Heritage Site."
+            },
+            {
+              "q": "Lagundi has been developed in the Philippines into a medicine for…",
+              "a": "cough and mild asthma symptoms",
+              "o": [
+                "broken bones",
+                "tooth decay",
+                "poor eyesight"
+              ],
+              "why": "Government-supported research turned this local plant into a registered herbal medicine for cough."
+            },
+            {
+              "q": "Why do coastal towns replant mangroves?",
+              "a": "Mangroves reduce wave and storm-surge damage and shelter young fish.",
+              "o": [
+                "Mangroves make the sea saltier.",
+                "Mangroves attract typhoons away from towns.",
+                "Mangroves are used only as decoration."
+              ],
+              "why": "Mangrove roots slow waves and trap sediment, and they are nurseries for fish, crabs and shrimp."
+            },
+            {
+              "q": "Flood hazard maps made by government science programs help communities by…",
+              "a": "showing which areas are likely to flood, so people can plan and evacuate early",
+              "o": [
+                "stopping rain from falling",
+                "making rivers flow uphill",
+                "replacing the need for weather reports"
+              ],
+              "why": "Hazard maps turn data into plans: where not to build, and who to evacuate first."
+            },
+            {
+              "q": "Coco coir nets, made from coconut husk fiber, are used on bare slopes to…",
+              "a": "hold soil in place and reduce erosion while plants grow",
+              "o": [
+                "make the slopes slippery",
+                "keep the soil dry forever",
+                "replace trees permanently"
+              ],
+              "why": "The nets protect bare soil from rain and rot away naturally as plants take root."
+            },
+            {
+              "q": "Why does PAGASA use weather radar and satellites?",
+              "a": "To track storms and rainfall so warnings can be given early",
+              "o": [
+                "To measure earthquakes",
+                "To find oil under the sea",
+                "To watch traffic in cities"
+              ],
+              "why": "Radar shows rain and storm structure nearby; satellites show storms over the whole region."
+            }
+          ]
+        },
+        {
+          "id": "ethics",
+          "name": "Science, ethics and society",
+          "tip": "Think about honesty, consent, privacy and the people affected.",
+          "items": [
+            {
+              "q": "Before joining a health study, a volunteer is told its risks and freely agrees. This is called…",
+              "a": "informed consent",
+              "o": [
+                "peer review",
+                "a control group",
+                "a hypothesis"
+              ],
+              "why": "People in studies must understand what is involved and agree freely."
+            },
+            {
+              "q": "A new technology could help farmers but may affect the environment. What is the most responsible approach?",
+              "a": "Study its benefits and risks carefully, then decide with the communities affected.",
+              "o": [
+                "Use it everywhere at once.",
+                "Ban it without looking at any evidence.",
+                "Let only the seller decide."
+              ],
+              "why": "Responsible decisions weigh evidence on benefits and risks and include the people affected."
+            },
+            {
+              "q": "A health app collects users' locations without telling them. What issue does this raise?",
+              "a": "Data privacy",
+              "o": [
+                "Photosynthesis",
+                "Plate tectonics",
+                "Erosion"
+              ],
+              "why": "Collecting personal data without clear permission raises privacy concerns."
+            },
+            {
+              "q": "Why should scientists report results even when they do not support their hypothesis?",
+              "a": "Honest reporting keeps science reliable and avoids repeating failed ideas.",
+              "o": [
+                "Only positive results are interesting.",
+                "It is not necessary in science.",
+                "Negative results are always mistakes."
+              ],
+              "why": "Hiding unwanted results gives a false picture of the evidence."
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

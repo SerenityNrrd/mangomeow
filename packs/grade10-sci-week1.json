@@ -1,0 +1,834 @@
+{
+  "id": "grade10-sci-week1",
+  "title": "Grade 10 science, week 1",
+  "grade": "10",
+  "week": 1,
+  "skills": [
+    "g10-sci-evolution",
+    "g10-sci-reactions"
+  ],
+  "lessons": {
+    "g10-sci-evolution": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          5
+        ],
+        [
+          "select",
+          3
+        ],
+        [
+          "seq",
+          1
+        ],
+        [
+          "sort",
+          2
+        ]
+      ],
+      "seq": [
+        {
+          "name": "ranks",
+          "steps": [
+            "domain",
+            "kingdom",
+            "phylum",
+            "class",
+            "order",
+            "family",
+            "genus",
+            "species"
+          ],
+          "next": "In classification, going from broad to specific, which level comes right after {x}?",
+          "ends": [
+            {
+              "q": "Which of these levels is the most specific (it holds the fewest kinds of organisms)?",
+              "end": "last"
+            },
+            {
+              "q": "Which of these levels is the broadest (it holds the most kinds of organisms)?",
+              "end": "first"
+            }
+          ],
+          "why": "From broadest to most specific: domain, kingdom, phylum, class, order, family, genus, species."
+        }
+      ],
+      "selection": [
+        {
+          "org": "beetles",
+          "place": "on dark volcanic soil",
+          "win": "dark",
+          "lose": "light-colored",
+          "who": "birds",
+          "why": "Birds spot light-colored beetles more easily on dark soil, so more dark beetles survive and pass on their color.",
+          "wrongWhy": [
+            "The beetles painted themselves dark to hide.",
+            "The dark soil turned the beetles dark during their lives.",
+            "The light-colored beetles chose to move away."
+          ]
+        },
+        {
+          "org": "grasshoppers",
+          "place": "in a green rice field",
+          "win": "green",
+          "lose": "brown",
+          "who": "frogs and birds",
+          "why": "Predators see brown grasshoppers more easily against green plants, so more green ones survive and reproduce.",
+          "wrongWhy": [
+            "Grasshoppers turn green by eating green leaves.",
+            "Brown grasshoppers decided to stop having young.",
+            "Rice plants made the grasshoppers green."
+          ]
+        },
+        {
+          "org": "crabs",
+          "place": "on a white sand beach",
+          "win": "pale",
+          "lose": "dark",
+          "who": "seabirds",
+          "why": "Seabirds spot dark crabs more easily on white sand, so more pale crabs survive and pass on their color.",
+          "wrongWhy": [
+            "The sun bleached the crabs over time.",
+            "Dark crabs wanted to be pale.",
+            "Seabirds prefer the taste of pale crabs."
+          ]
+        },
+        {
+          "org": "moths",
+          "place": "on tree trunks darkened by soot from factories",
+          "win": "dark",
+          "lose": "pale",
+          "who": "birds",
+          "why": "Birds see pale moths more easily on dark bark, so dark moths survive and reproduce more.",
+          "wrongWhy": [
+            "Soot stained the moths dark.",
+            "Pale moths became dark after resting on dark trees.",
+            "Birds can only eat dark moths."
+          ]
+        }
+      ],
+      "sort": [
+        {
+          "name": "evidence",
+          "ask": "Which of these is an example of {cat}?",
+          "back": "{X}: what kind of evidence for evolution is this?",
+          "tip": "Fossils: remains in rock. Homologous structures: the same bones used in different ways. DNA: shared genetic code. Embryos: similar early stages.",
+          "cats": {
+            "fossil evidence": [
+              "bones of extinct animals found in rock layers",
+              "imprints of ancient leaves in sedimentary rock"
+            ],
+            "homologous structures": [
+              "a human arm, a bat wing and a whale flipper having the same set of bones",
+              "the front legs of a cat and a frog sharing a similar bone pattern"
+            ],
+            "DNA evidence": [
+              "humans and chimpanzees sharing most of their DNA",
+              "closely related species having very similar genes"
+            ],
+            "embryo evidence": [
+              "early embryos of fish, chickens and humans all having a tail and gill-like pouches"
+            ]
+          },
+          "why": {
+            "fossil evidence": "Fossils show what lived long ago and how life changed over time.",
+            "homologous structures": "The same basic structure in different animals suggests a common ancestor.",
+            "DNA evidence": "The more DNA two species share, the more closely related they are.",
+            "embryo evidence": "Similar early stages suggest a shared ancestry."
+          }
+        },
+        {
+          "name": "endemic",
+          "ask": "Which of these is {cat}?",
+          "back": "{X}: where is it found in the wild?",
+          "tip": "Endemic means found naturally in only one place.",
+          "cats": {
+            "found naturally only in the Philippines": [
+              "the Philippine eagle",
+              "the tamaraw",
+              "the Philippine tarsier",
+              "the Visayan warty pig"
+            ],
+            "found naturally in many countries": [
+              "the green sea turtle",
+              "the Eurasian tree sparrow (maya)",
+              "the house rat"
+            ]
+          },
+          "why": {
+            "found naturally only in the Philippines": "It is endemic to the Philippines: it lives naturally nowhere else.",
+            "found naturally in many countries": "It lives in many parts of the world."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "Who proposed evolution by natural selection after his voyage on the HMS Beagle?",
+          "a": "Charles Darwin",
+          "o": [
+            "Gregor Mendel",
+            "Jean-Baptiste Lamarck",
+            "Isaac Newton"
+          ],
+          "why": "Darwin published “On the Origin of Species” in 1859."
+        },
+        {
+          "q": "Which statement describes natural selection?",
+          "a": "Individuals with helpful traits survive and reproduce more, so those traits become more common",
+          "o": [
+            "Animals change their bodies on purpose to fit their home",
+            "Traits gained during life are always passed on",
+            "All individuals survive equally"
+          ],
+          "why": "Nature “selects” the traits that help survival and reproduction in that environment."
+        },
+        {
+          "q": "Lamarck wrongly believed that…",
+          "a": "traits gained during a lifetime, like strong muscles, are passed to offspring",
+          "o": [
+            "species never change",
+            "fossils are not real",
+            "all life came from the sea"
+          ],
+          "why": "Muscles built by exercise are not passed on in the genes."
+        },
+        {
+          "q": "Natural selection can only act on…",
+          "a": "differences that already exist in a population and can be inherited",
+          "o": [
+            "changes an animal wants to make",
+            "scars and injuries",
+            "traits learned from parents"
+          ],
+          "why": "Selection needs inherited variation to work on."
+        },
+        {
+          "q": "An adaptation is…",
+          "a": "an inherited trait that helps an organism survive and reproduce in its environment",
+          "o": [
+            "a change an animal makes on purpose",
+            "any injury that heals",
+            "a habit learned in school"
+          ],
+          "why": "The tarsier’s huge eyes help it hunt insects at night: an adaptation."
+        },
+        {
+          "q": "Why do some bacteria become resistant to antibiotics?",
+          "a": "Resistant bacteria survive the medicine and multiply, so resistance spreads",
+          "o": [
+            "The medicine teaches bacteria to be strong",
+            "Bacteria decide to resist",
+            "Antibiotics turn into bacteria"
+          ],
+          "why": "This is natural selection happening fast, because bacteria reproduce so quickly.",
+          "u": 1
+        },
+        {
+          "q": "In rock layers that have not been disturbed, the oldest fossils are usually…",
+          "a": "in the lowest layers",
+          "o": [
+            "in the top layers",
+            "only in the middle",
+            "anywhere, at random"
+          ],
+          "why": "Lower layers were laid down first."
+        },
+        {
+          "q": "Biodiversity means…",
+          "a": "the variety of living things in an area",
+          "o": [
+            "the number of people in a city",
+            "the size of the largest animal",
+            "the amount of rain"
+          ],
+          "why": "It includes the variety of species, genes and ecosystems.",
+          "t": "bio"
+        },
+        {
+          "q": "Why is high biodiversity good for an ecosystem?",
+          "a": "It makes the ecosystem more stable and better able to recover from changes",
+          "o": [
+            "It makes every animal the same",
+            "It stops all diseases forever",
+            "It means fewer plants"
+          ],
+          "why": "With many species, if one declines, others can fill its role.",
+          "t": "bio"
+        },
+        {
+          "q": "What is the biggest threat to biodiversity in the Philippines?",
+          "a": "habitat loss from cutting forests and destroying reefs",
+          "o": [
+            "too many national parks",
+            "planting native trees",
+            "bird watching"
+          ],
+          "why": "When forests and reefs are destroyed, the species that live there lose their homes.",
+          "t": "bio"
+        },
+        {
+          "q": "An endemic species is one that…",
+          "a": "is found naturally in only one place",
+          "o": [
+            "is found everywhere",
+            "has gone extinct",
+            "lives only in zoos"
+          ],
+          "why": "The Philippine eagle and the tamaraw are endemic to the Philippines.",
+          "t": "bio"
+        },
+        {
+          "q": "The Philippine eagle is critically endangered. This means…",
+          "a": "it faces a very high risk of dying out in the wild",
+          "o": [
+            "it is already extinct",
+            "there are millions of them",
+            "it is dangerous to people"
+          ],
+          "why": "“Critically endangered” is the highest risk level before extinct in the wild.",
+          "t": "bio"
+        },
+        {
+          "q": "A species is extinct when…",
+          "a": "no living members remain anywhere",
+          "o": [
+            "it is rare in one town",
+            "it moves to a new island",
+            "it is kept in a zoo"
+          ],
+          "why": "Extinction is forever: the species cannot come back.",
+          "t": "bio"
+        },
+        {
+          "q": "Which action helps protect biodiversity?",
+          "a": "setting up marine protected areas where fishing is limited",
+          "o": [
+            "draining wetlands for houses",
+            "catching rare birds as pets",
+            "burning forests to clear land"
+          ],
+          "why": "Protected areas let fish and coral recover and spread to nearby waters.",
+          "t": "bio"
+        },
+        {
+          "q": "A species is best defined as…",
+          "a": "a group of organisms that can breed and produce fertile offspring",
+          "o": [
+            "any animals that look alike",
+            "all animals in one place",
+            "all plants of one color"
+          ],
+          "why": "Horses and donkeys can breed, but mules are usually infertile, so horses and donkeys are different species."
+        },
+        {
+          "q": "The Philippine eagle’s scientific name is Pithecophaga jefferyi. The two parts are its…",
+          "a": "genus and species",
+          "o": [
+            "kingdom and phylum",
+            "family and order",
+            "class and genus"
+          ],
+          "why": "Scientific names give the genus (capitalized) and then the species."
+        },
+        {
+          "q": "Homologous structures, like the bones in a bat’s wing and a whale’s flipper, suggest that…",
+          "a": "the species share a common ancestor",
+          "o": [
+            "bats and whales are the same species",
+            "the bones were made the same way by chance",
+            "whales can fly"
+          ],
+          "why": "The same bone plan, changed for different uses, points to shared ancestry."
+        },
+        {
+          "q": "A population of lizards is split between two islands for a very long time. What may happen?",
+          "a": "They may change in different ways until they become different species",
+          "o": [
+            "They will stay exactly the same forever",
+            "They will all die at once",
+            "They will swim back together every year"
+          ],
+          "why": "Separated populations face different conditions and cannot interbreed, so they can drift apart into new species.",
+          "u": 1
+        }
+      ],
+      "learn": [
+        {
+          "h": "Natural selection",
+          "p": [],
+          "steps": [
+            "Variation: individuals differ (some beetles darker, some lighter).",
+            "More young are born than can survive.",
+            "Those with helpful traits survive and reproduce more.",
+            "Over many generations, the helpful trait becomes common. This is evolution."
+          ],
+          "tags": [
+            "select",
+            "bank"
+          ]
+        },
+        {
+          "h": "Evidence for evolution",
+          "p": [],
+          "terms": [
+            [
+              "Fossils",
+              "Remains in rock layers show life changing over time."
+            ],
+            [
+              "Homologous structures",
+              "Same bones, different uses: arm, wing, flipper."
+            ],
+            [
+              "DNA",
+              "Closely related species share more DNA."
+            ],
+            [
+              "Embryos",
+              "Early embryos of many animals with backbones look alike."
+            ]
+          ],
+          "tags": [
+            "sort"
+          ]
+        },
+        {
+          "h": "Biodiversity",
+          "p": [
+            "Biodiversity is the variety of life. The Philippines is one of the most biodiverse countries, with many endemic species: the Philippine eagle, the tamaraw and the tarsier.",
+            "Threats: habitat loss, pollution, overfishing, invasive species and climate change.",
+            "Life is classified from broad to specific: domain, kingdom, phylum, class, order, family, genus, species."
+          ],
+          "tags": [
+            "seq",
+            "bio"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Hungry birds: natural selection",
+        "need": [
+          "a sheet of newspaper",
+          "20 small squares cut from newspaper",
+          "20 small squares cut from plain colored paper",
+          "a timer",
+          "a partner"
+        ],
+        "steps": [
+          "Spread the newspaper sheet on a table and scatter all 40 squares on it.",
+          "The partner is a “bird” and picks up as many squares as possible in 15 seconds, one at a time.",
+          "Count the squares left of each kind (the survivors). Give each survivor one “offspring” of its own kind.",
+          "Repeat for 3 generations and record the numbers in a table."
+        ],
+        "safe": "Use blunt scissors. Pick up every paper square at the end.",
+        "see": "The newspaper squares are harder to see, so more survive and they become most of the population."
+      }
+    },
+    "g10-sci-reactions": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          3
+        ],
+        [
+          "balance",
+          4
+        ],
+        [
+          "mass",
+          2
+        ],
+        [
+          "sort",
+          3
+        ],
+        [
+          "trend",
+          1
+        ]
+      ],
+      "sort": [
+        {
+          "name": "types",
+          "ask": "Which equation shows {acat} reaction?",
+          "back": "{X}: what type of reaction is this?",
+          "tip": "Two things join: synthesis. One thing breaks up: decomposition. An element swaps into a compound: single displacement. Two compounds swap partners: double displacement. A fuel burns in oxygen to make CO₂ and water: combustion.",
+          "cats": {
+            "synthesis (combination)": [
+              "N₂ + 3H₂ → 2NH₃",
+              "2Na + Cl₂ → 2NaCl",
+              "CaO + H₂O → Ca(OH)₂"
+            ],
+            "decomposition": [
+              "2H₂O₂ → 2H₂O + O₂",
+              "CaCO₃ → CaO + CO₂",
+              "2KClO₃ → 2KCl + 3O₂",
+              "2HgO → 2Hg + O₂"
+            ],
+            "single displacement": [
+              "Zn + 2HCl → ZnCl₂ + H₂",
+              "Fe + CuSO₄ → FeSO₄ + Cu",
+              "Mg + 2HCl → MgCl₂ + H₂"
+            ],
+            "double displacement": [
+              "AgNO₃ + NaCl → AgCl + NaNO₃",
+              "BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl",
+              "NaOH + HCl → NaCl + H₂O"
+            ],
+            "combustion": [
+              "CH₄ + 2O₂ → CO₂ + 2H₂O",
+              "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O"
+            ]
+          },
+          "why": {
+            "synthesis (combination)": "Two or more substances join to make one: A + B → AB.",
+            "decomposition": "One compound breaks into simpler substances: AB → A + B.",
+            "single displacement": "An element takes the place of another in a compound: A + BC → AC + B.",
+            "double displacement": "Two compounds swap partners: AB + CD → AD + CB.",
+            "combustion": "A fuel reacts with oxygen, making carbon dioxide and water."
+          }
+        },
+        {
+          "name": "change",
+          "ask": "Which of these is {acat}?",
+          "back": "{X}: physical or chemical change?",
+          "tip": "A chemical change makes a new substance. A physical change only changes shape or state.",
+          "cats": {
+            "chemical change": [
+              "burning wood",
+              "a nail rusting",
+              "cooking an egg",
+              "milk turning sour",
+              "a banana ripening"
+            ],
+            "physical change": [
+              "ice melting",
+              "cutting paper",
+              "dissolving sugar in water",
+              "water boiling",
+              "breaking a glass"
+            ]
+          },
+          "why": {
+            "chemical change": "New substances form, often with signs like gas, a color change, heat or light, or a new smell.",
+            "physical change": "The substance changes shape or state but stays the same substance."
+          }
+        }
+      ],
+      "trend": [
+        {
+          "name": "rate",
+          "setup": "{name} drops the same fizzing tablet into water at different temperatures and times how long it takes to finish fizzing.",
+          "x": {
+            "label": "water temperature",
+            "unit": "°C",
+            "vals": [
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "label": "time to finish fizzing",
+            "unit": "s",
+            "start": [
+              55,
+              65
+            ],
+            "step": [
+              3,
+              5
+            ]
+          },
+          "dir": -1,
+          "iv": "the water temperature",
+          "dv": "the time to finish fizzing",
+          "ctrl": [
+            "the amount of water",
+            "the size of the tablet"
+          ],
+          "concl": "The reaction goes faster at higher temperatures.",
+          "wrongConcl": [
+            "The reaction goes slower at higher temperatures.",
+            "Temperature does not affect the reaction.",
+            "Hot water makes the tablet bigger."
+          ]
+        }
+      ],
+      "bank": [
+        {
+          "q": "Which is evidence that a chemical reaction has happened?",
+          "a": "A gas forms, the color changes, or heat or light is given off",
+          "o": [
+            "The substance changes shape",
+            "The substance melts",
+            "The substance is cut into pieces"
+          ],
+          "why": "These signs show new substances forming."
+        },
+        {
+          "q": "The law of conservation of mass says that in a chemical reaction…",
+          "a": "the total mass of the products equals the total mass of the reactants",
+          "o": [
+            "mass is always lost as gas",
+            "products are always heavier",
+            "mass is created by heat"
+          ],
+          "why": "Atoms are rearranged, not created or destroyed."
+        },
+        {
+          "q": "Why must chemical equations be balanced?",
+          "a": "Atoms are not created or destroyed, so each kind must be equal on both sides",
+          "o": [
+            "To make the equation look neat",
+            "So the products weigh more",
+            "Because reactions need even numbers"
+          ],
+          "why": "A balanced equation follows the law of conservation of mass."
+        },
+        {
+          "q": "How many hydrogen atoms are in 2H₂O?",
+          "a": "4",
+          "o": [
+            "2",
+            "1",
+            "3"
+          ],
+          "why": "Each H₂O has 2 hydrogen atoms; there are 2 molecules: 2 × 2 = 4.",
+          "t": "count"
+        },
+        {
+          "q": "How many oxygen atoms are in 3CO₂?",
+          "a": "6",
+          "o": [
+            "2",
+            "3",
+            "5"
+          ],
+          "why": "Each CO₂ has 2 oxygen atoms; 3 × 2 = 6.",
+          "t": "count"
+        },
+        {
+          "q": "How many hydrogen atoms are in one Ca(OH)₂?",
+          "a": "2",
+          "o": [
+            "1",
+            "3",
+            "4"
+          ],
+          "why": "The 2 outside the brackets doubles everything inside: 2 O and 2 H.",
+          "t": "count"
+        },
+        {
+          "q": "What does a catalyst do?",
+          "a": "It speeds up a reaction without being used up",
+          "o": [
+            "It stops a reaction",
+            "It becomes one of the products",
+            "It makes the reaction need more heat"
+          ],
+          "why": "Enzymes in your body are catalysts."
+        },
+        {
+          "q": "Why do we keep food in the refrigerator?",
+          "a": "Lower temperature slows the reactions that spoil food",
+          "o": [
+            "Cold kills all bacteria",
+            "Cold adds nutrients",
+            "Cold makes food heavier"
+          ],
+          "why": "Reactions, including those of bacteria, go slower when it is cold."
+        },
+        {
+          "q": "A crushed fizzing tablet reacts faster than a whole one. Why?",
+          "a": "More surface area is exposed, so particles meet more often",
+          "o": [
+            "Crushing adds more chemical",
+            "Crushing makes the water warmer",
+            "Whole tablets do not react at all"
+          ],
+          "why": "More surface area means more collisions each second."
+        },
+        {
+          "q": "Which factor does NOT usually change the rate of a reaction?",
+          "a": "the color of the container",
+          "o": [
+            "temperature",
+            "concentration",
+            "surface area"
+          ],
+          "why": "Temperature, concentration, surface area and catalysts change the rate."
+        },
+        {
+          "q": "In a reaction, the substances you start with are the…",
+          "a": "reactants",
+          "o": [
+            "products",
+            "catalysts",
+            "coefficients"
+          ],
+          "why": "Reactants → products."
+        },
+        {
+          "q": "An exothermic reaction…",
+          "a": "gives off heat, like burning",
+          "o": [
+            "takes in heat, like a cold pack",
+            "has no energy change",
+            "happens only in ice"
+          ],
+          "why": "Exo- means out: heat goes out."
+        },
+        {
+          "q": "An instant cold pack feels cold because its reaction…",
+          "a": "takes in heat (it is endothermic)",
+          "o": [
+            "gives off heat",
+            "makes ice",
+            "has no energy change"
+          ],
+          "why": "Endo- means in: it absorbs heat from around it, including your skin."
+        },
+        {
+          "q": "Baking soda and vinegar fizz because they make…",
+          "a": "carbon dioxide gas",
+          "o": [
+            "oxygen gas",
+            "hydrogen gas",
+            "steam"
+          ],
+          "why": "The acid in vinegar reacts with baking soda to release CO₂."
+        },
+        {
+          "q": "When methane burns completely in oxygen, the products are…",
+          "a": "carbon dioxide and water",
+          "o": [
+            "carbon and hydrogen",
+            "oxygen and water",
+            "methane and carbon dioxide"
+          ],
+          "why": "CH₄ + 2O₂ → CO₂ + 2H₂O."
+        },
+        {
+          "q": "The numbers in front of formulas, like the 2 in 2H₂O, are called…",
+          "a": "coefficients",
+          "o": [
+            "subscripts",
+            "products",
+            "charges"
+          ],
+          "why": "Coefficients count molecules. Subscripts are the small numbers inside a formula."
+        },
+        {
+          "q": "When balancing, why can’t you change H₂O into H₂O₂?",
+          "a": "Changing a subscript turns it into a different substance",
+          "o": [
+            "H₂O₂ does not exist",
+            "Subscripts must always be 2",
+            "Oxygen cannot have a 2"
+          ],
+          "why": "H₂O is water; H₂O₂ is hydrogen peroxide. Only coefficients may change.",
+          "u": 1
+        }
+      ],
+      "learn": [
+        {
+          "h": "Signs of a chemical reaction",
+          "p": [
+            "A chemical change makes new substances. Signs: gas bubbles, a color change, heat or light, a solid forming, a new smell.",
+            "A physical change (melting, cutting, dissolving) does not make new substances."
+          ],
+          "tags": [
+            "sort"
+          ]
+        },
+        {
+          "h": "Balancing equations",
+          "p": [],
+          "steps": [
+            "Write the formulas: H₂ + O₂ → H₂O.",
+            "Count atoms: 2 H and 2 O on the left; 2 H and 1 O on the right.",
+            "Change coefficients only, never subscripts: H₂ + O₂ → 2H₂O fixes O, but now there are 4 H on the right.",
+            "2H₂ + O₂ → 2H₂O: 4 H and 2 O on each side. Balanced."
+          ],
+          "tags": [
+            "balance",
+            "count"
+          ]
+        },
+        {
+          "h": "Types of reactions",
+          "p": [],
+          "terms": [
+            [
+              "Synthesis",
+              "A + B → AB"
+            ],
+            [
+              "Decomposition",
+              "AB → A + B"
+            ],
+            [
+              "Single displacement",
+              "A + BC → AC + B"
+            ],
+            [
+              "Double displacement",
+              "AB + CD → AD + CB"
+            ],
+            [
+              "Combustion",
+              "fuel + O₂ → CO₂ + H₂O"
+            ]
+          ],
+          "tags": [
+            "sort"
+          ]
+        },
+        {
+          "h": "Mass and rate",
+          "p": [
+            "Mass is conserved: 12 g of carbon + 32 g of oxygen → 44 g of carbon dioxide.",
+            "Reactions go faster with a higher temperature, a higher concentration, more surface area, or a catalyst."
+          ],
+          "tags": [
+            "mass",
+            "trend",
+            "bank"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Does mass disappear when gas is made?",
+        "need": [
+          "a small plastic bottle",
+          "a balloon",
+          "vinegar",
+          "baking soda",
+          "a funnel or rolled paper",
+          "a kitchen scale"
+        ],
+        "steps": [
+          "Pour vinegar into the bottle to a depth of about 3 cm.",
+          "Use the funnel to put 1 teaspoon of baking soda into the balloon.",
+          "Stretch the balloon over the bottle’s mouth without letting the soda fall in. Weigh it all.",
+          "Lift the balloon so the soda drops in. When the fizzing stops, weigh it again."
+        ],
+        "safe": "Point the bottle away from faces. Use only a little baking soda. Do not drink anything.",
+        "see": "The balloon fills with carbon dioxide, but the mass stays the same (a balloon this full may read a tiny bit less on the scale because air pushes up on it)."
+      }
+    }
+  },
+  "assets": []
+}

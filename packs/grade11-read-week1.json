@@ -1,0 +1,1317 @@
+{
+  "id": "grade11-read-week1",
+  "title": "Grade 11 reading, week 1",
+  "grade": "11",
+  "week": 1,
+  "skills": [
+    "g11-ec-reading",
+    "g11-mk-teksto"
+  ],
+  "lessons": {
+    "g11-ec-reading": {
+      "lang": "en",
+      "notes": [
+        {
+          "h": "Purpose",
+          "p": "Ask why the text was written: to inform, to persuade, to instruct, to request, to report. The type of text (notice, abstract, warranty) is a strong clue.",
+          "kinds": [
+            "purpose"
+          ]
+        },
+        {
+          "h": "Claim and evidence",
+          "p": "A claim is what the writer wants you to accept. Evidence is what supports it: data, results, examples. Not every true sentence is evidence for the claim.",
+          "kinds": [
+            "claim",
+            "fact"
+          ]
+        },
+        {
+          "h": "Fact or opinion",
+          "p": "A fact can be checked. An opinion is a judgment, often with words like should, best, a loss, I believe.",
+          "kinds": [
+            "fact"
+          ]
+        },
+        {
+          "h": "Inference",
+          "p": "An inference is not written in the text, but the text strongly supports it. Choose the answer that needs the fewest guesses.",
+          "kinds": [
+            "infer"
+          ]
+        },
+        {
+          "h": "Structure",
+          "p": "Signal words show how a text is built: first, next, finally (steps); however, yet (contrast); because, therefore (cause and effect).",
+          "kinds": [
+            "org",
+            "main",
+            "tone",
+            "vocab",
+            "detail"
+          ]
+        }
+      ],
+      "tips": {
+        "main": "The main idea covers the whole text, not one paragraph.",
+        "purpose": "Ask: why was this written, and for whom?",
+        "claim": "Find what the writer wants you to accept, then the facts that back it up.",
+        "fact": "A fact can be checked. An opinion judges or recommends.",
+        "infer": "Pick the answer the text supports most strongly, even if it is not written word for word.",
+        "detail": "Find the sentence that answers the question. Do not rely on memory.",
+        "vocab": "Read the sentences around the word; they explain it.",
+        "org": "Look for signal words: first, next, however, therefore.",
+        "tone": "Look at word choice: how does the writer feel about the topic?"
+      },
+      "passages": [
+        {
+          "id": "mangrove",
+          "title": "Do Mangrove Belts Reduce Storm Damage?",
+          "src": "Research abstract",
+          "paras": [
+            "Coastal barangays in the Philippines face strong typhoons almost every year. This study asked whether a belt of mangrove forest between the sea and a village reduces damage to houses during a storm surge.",
+            "We compared 24 coastal barangays in one Visayas province after a strong typhoon. Twelve had a mangrove belt at least 100 meters wide; twelve had little or none. Barangays were matched by population, distance from the storm's path and type of house construction.",
+            "Barangays with a wide mangrove belt reported, on average, about half as many houses with major damage as barangays without one. The difference was largest for houses within 200 meters of the shore.",
+            "The study has limits. Damage reports came from barangay records, which may be incomplete, and only one typhoon was studied. We recommend protecting existing mangroves and testing replanting programs over several storm seasons."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "What is the main purpose of this text?",
+              "a": "To report a study on whether mangroves reduce storm damage",
+              "o": [
+                "To persuade readers to move away from the coast",
+                "To tell the story of one family during a typhoon",
+                "To explain how to plant mangrove seedlings"
+              ],
+              "why": "An abstract sums up a study: its question, method, results and limits. The question here is whether mangrove belts reduce damage."
+            },
+            {
+              "t": "claim",
+              "q": "Which finding supports the claim that mangroves reduce storm damage?",
+              "a": "Barangays with wide mangrove belts had about half as many badly damaged houses.",
+              "o": [
+                "Coastal barangays face strong typhoons almost every year.",
+                "Damage reports came from barangay records.",
+                "Barangays were matched by population."
+              ],
+              "why": "Only this statement compares damage with and without mangroves. The others describe the setting or the method.",
+              "at": 2
+            },
+            {
+              "t": "detail",
+              "q": "Why were the barangays matched by population, distance from the storm and type of house construction?",
+              "a": "So that the mangroves would be the main difference between the two groups",
+              "o": [
+                "So that every barangay would get the same amount of aid",
+                "Because the researchers lived in those barangays",
+                "Because mangroves only grow near large populations"
+              ],
+              "why": "Matching keeps other causes of damage similar, so a difference in damage can be linked to the mangroves.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Which statement would the researchers most likely agree with?",
+              "a": "More storms should be studied before the results are treated as certain.",
+              "o": [
+                "Mangroves stop all damage from storm surges.",
+                "Barangay records are always complete and exact.",
+                "Replanting mangroves is a waste of money."
+              ],
+              "why": "In the last paragraph they name the limits (one typhoon, possibly incomplete records) and ask for testing over several storm seasons.",
+              "at": 3
+            },
+            {
+              "t": "vocab",
+              "q": "In paragraph 4, the word “limits” refers to…",
+              "a": "weaknesses that make the results less certain",
+              "o": [
+                "the borders of the province",
+                "the highest storm surge recorded",
+                "rules that stop people from cutting mangroves"
+              ],
+              "why": "The sentences that follow list weaknesses of the study: incomplete records and only one typhoon.",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "id": "garden",
+          "title": "Bring Back the School Garden",
+          "src": "Opinion column",
+          "paras": [
+            "Many public schools once had a vegetable garden tended by learners. Today most of those plots are parking spaces or empty lots. That is a loss we should correct.",
+            "A garden is a science laboratory that costs almost nothing. Learners can measure plant growth, test soil, keep weather records and see a food chain at work. In one division, teachers who used their school garden for science lessons reported that learners asked more questions in class.",
+            "Gardens also feed people. Pechay, kangkong and okra grow quickly in our climate, and a small plot can supply a school feeding program with fresh vegetables several times a week.",
+            "Some will say teachers have no time to add another task. But a garden need not be another task; it can be where existing lessons happen. Every school head should set aside a plot this school year."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "What is the writer's main claim?",
+              "a": "Schools should bring back vegetable gardens.",
+              "o": [
+                "Parking spaces are more useful than gardens.",
+                "Teachers have too many tasks already.",
+                "Pechay grows faster than okra."
+              ],
+              "why": "The title and the last sentence state it: every school head should set aside a plot."
+            },
+            {
+              "t": "fact",
+              "q": "Which sentence states an opinion rather than a fact?",
+              "a": "That is a loss we should correct.",
+              "o": [
+                "Pechay, kangkong and okra grow quickly in our climate.",
+                "Most of those plots are now parking spaces or empty lots.",
+                "Learners can measure plant growth in a garden."
+              ],
+              "why": "“A loss we should correct” is a judgment about what is good. The others can be checked.",
+              "at": 0
+            },
+            {
+              "t": "org",
+              "q": "How does the writer deal with the objection that teachers have no time?",
+              "a": "By saying a garden can be the place where existing lessons happen",
+              "o": [
+                "By ignoring the objection completely",
+                "By agreeing that gardens should be optional",
+                "By blaming school heads for the lack of time"
+              ],
+              "why": "Paragraph 4 states the objection and answers it: the garden is not an extra task but a place for current lessons.",
+              "at": 3
+            },
+            {
+              "t": "purpose",
+              "q": "Why does the writer mention the school feeding program?",
+              "a": "To show that gardens have a practical benefit besides science lessons",
+              "o": [
+                "To criticize the food served in schools",
+                "To explain how to cook pechay",
+                "To prove that gardens are expensive"
+              ],
+              "why": "Paragraph 3 adds a second reason for gardens: they can supply fresh vegetables.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "water",
+          "title": "Notice of Water Service Interruption",
+          "src": "Barangay notice",
+          "paras": [
+            "To all residents of Purok 3 and Purok 4: The water district will replace a broken main pipe along Mabini Street.",
+            "Water service will be interrupted on Saturday, from 8:00 a.m. to 5:00 p.m. Service may return gradually and may be cloudy for a few minutes. Let the tap run until the water is clear before drinking it.",
+            "Please store enough water on Friday evening for cooking, drinking and washing. A water tanker will be parked at the barangay hall from 10:00 a.m. to 3:00 p.m. on Saturday. Bring your own clean containers.",
+            "For questions, contact the barangay hall on weekdays. We apologize for the inconvenience."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "What is the main purpose of this notice?",
+              "a": "To tell residents when the water will be cut and how to prepare",
+              "o": [
+                "To ask residents to pay their water bills on time",
+                "To explain how water pipes are made",
+                "To announce a new water district office"
+              ],
+              "why": "The notice gives the date and hours of the interruption and what residents should do."
+            },
+            {
+              "t": "detail",
+              "q": "Where can residents get water during the interruption?",
+              "a": "From a water tanker at the barangay hall",
+              "o": [
+                "From the water district office on Mabini Street",
+                "From any tap in Purok 3",
+                "From a delivery to each house"
+              ],
+              "why": "Paragraph 3: a water tanker will be parked at the barangay hall.",
+              "at": 2
+            },
+            {
+              "t": "infer",
+              "q": "A resident comes home at 4:00 p.m. on Saturday. What is the most likely situation?",
+              "a": "The water is still off, and the tanker has already left.",
+              "o": [
+                "The water is back on, and the tanker is still there.",
+                "The water is off, and the tanker is still there.",
+                "The water is back on, but it is always cloudy."
+              ],
+              "why": "The interruption lasts until 5:00 p.m., and the tanker stays only until 3:00 p.m.",
+              "at": 1
+            },
+            {
+              "t": "detail",
+              "q": "What should residents do when the water first comes back?",
+              "a": "Let the tap run until the water is clear",
+              "o": [
+                "Boil it for one hour",
+                "Call the barangay hall",
+                "Store it for the next interruption"
+              ],
+              "why": "Paragraph 2: the water may be cloudy for a few minutes, so let the tap run until it is clear.",
+              "at": 1
+            }
+          ]
+        },
+        {
+          "id": "portal",
+          "title": "How to Apply on the Scholarship Portal",
+          "src": "Instructions",
+          "paras": [
+            "Before you begin, prepare a scanned copy of your report card, a valid ID and a recent photo. Files must be in PDF or JPG format and smaller than 2 MB each.",
+            "First, create an account using an email address you check often. A code will be sent to that email; enter it to confirm your account.",
+            "Next, fill out the personal information form. Use your name exactly as it appears on your birth certificate. Then upload the three documents.",
+            "Finally, review every page and click Submit. You cannot edit your application after submitting, so check it carefully. A confirmation number will appear on the screen. Write it down or take a screenshot."
+          ],
+          "qs": [
+            {
+              "t": "org",
+              "q": "How is this text organized?",
+              "a": "As steps in time order",
+              "o": [
+                "As a problem and its causes",
+                "As a comparison of two scholarships",
+                "As a story with characters"
+              ],
+              "why": "Signal words such as first, next, then and finally show a sequence of steps."
+            },
+            {
+              "t": "detail",
+              "q": "What happens right after you create an account?",
+              "a": "A code is sent to your email to confirm the account.",
+              "o": [
+                "You upload your report card.",
+                "You receive a confirmation number.",
+                "You fill out the personal information form."
+              ],
+              "why": "Paragraph 2: after creating the account, a code is sent to your email.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "An applicant's report card scan is 3 MB. What should the applicant do?",
+              "a": "Make the file smaller before uploading it",
+              "o": [
+                "Upload it anyway, since it is a PDF",
+                "Submit the application without it",
+                "Send it by mail to the scholarship office"
+              ],
+              "why": "Paragraph 1 says each file must be smaller than 2 MB.",
+              "at": 0
+            },
+            {
+              "t": "purpose",
+              "q": "Why does the text tell applicants to check every page before clicking Submit?",
+              "a": "Because the application cannot be changed after it is submitted",
+              "o": [
+                "Because the portal closes after five minutes",
+                "Because the confirmation number is printed on each page",
+                "Because the email code expires"
+              ],
+              "why": "Paragraph 4: you cannot edit your application after submitting.",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "title": "Limited Warranty: Rice Cooker Model RC-18",
+          "src": "Warranty card",
+          "paras": [
+            "This rice cooker is covered by a one-year warranty on parts and labor from the date of purchase shown on the official receipt.",
+            "The warranty covers defects in materials or workmanship under normal home use. It does not cover damage from dropping the unit, using the wrong voltage, flooding, or repairs done by anyone other than an authorized service center.",
+            "To make a claim, bring the unit, this card and the official receipt to an authorized service center. Repairs are free during the warranty period. If the unit cannot be repaired, it will be replaced with the same or a similar model.",
+            "The warranty does not cover the inner pot's non-stick coating, which wears with normal use."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Which problem is covered by the warranty?",
+              "a": "The heating plate fails after three months of normal home use.",
+              "o": [
+                "The unit stops working after it is dropped.",
+                "The unit is damaged in a flood.",
+                "The non-stick coating wears off after a year of cooking."
+              ],
+              "why": "Defects under normal home use are covered. Dropping, flooding and coating wear are listed as not covered.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Lola's cooker breaks in the sixth month, and her nephew opens it to fix it himself. What is the most likely result?",
+              "a": "The warranty may no longer cover the repair.",
+              "o": [
+                "The store must give her a new cooker at once.",
+                "The warranty is extended by another year.",
+                "Nothing changes, since it is still within one year."
+              ],
+              "why": "Repairs by anyone other than an authorized service center are not covered.",
+              "at": 1
+            },
+            {
+              "t": "detail",
+              "q": "What must a customer bring to make a claim?",
+              "a": "The unit, the warranty card and the official receipt",
+              "o": [
+                "Only the official receipt",
+                "The unit and a valid ID",
+                "A letter explaining how the damage happened"
+              ],
+              "why": "Paragraph 3 lists all three items.",
+              "at": 2
+            },
+            {
+              "t": "purpose",
+              "q": "What is the main purpose of this text?",
+              "a": "To explain what the seller will repair or replace, and how to claim it",
+              "o": [
+                "To advertise a new rice cooker model",
+                "To teach customers how to cook rice",
+                "To compare rice cookers from different brands"
+              ],
+              "why": "A warranty card states what is covered, what is not, and how to make a claim."
+            }
+          ]
+        },
+        {
+          "id": "borrow",
+          "title": "Why Philippine Languages Borrow Words",
+          "src": "Expository essay",
+          "paras": [
+            "Every living language borrows words, and the languages of the Philippines are no exception. Borrowing usually follows contact: when people trade, rule, teach or marry across languages, words travel with them.",
+            "Centuries of trade with Chinese merchants left words for food and household goods, such as pansit and lumpia. More than three hundred years of Spanish rule added words for days, months, religion and government. In the twentieth century, English schooling and later television and the internet brought thousands more.",
+            "Borrowed words rarely stay unchanged. They are respelled to fit local sounds and given local endings, so “computer” becomes kompyuter and gains forms such as magkompyuter.",
+            "Borrowing is therefore not a sign that a language is weak. It is a record of the people its speakers have met."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea of the text?",
+              "a": "Philippine languages borrow words through contact with other peoples, and this reflects their history.",
+              "o": [
+                "Spanish is the most important source of Filipino words.",
+                "Borrowing words makes a language weaker over time.",
+                "English words should be kept out of Filipino."
+              ],
+              "why": "The first paragraph explains why borrowing happens, and the last one says what it shows: a record of contact."
+            },
+            {
+              "t": "org",
+              "q": "How is paragraph 2 organized?",
+              "a": "By time periods and the kinds of words each one brought",
+              "o": [
+                "By comparing good and bad borrowings",
+                "As steps for creating a new word",
+                "As a problem followed by a solution"
+              ],
+              "why": "It moves from Chinese trade to Spanish rule to the twentieth century, naming the words each brought.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Based on paragraph 3, what is most likely true of a newly borrowed word?",
+              "a": "It will probably change in spelling or take Filipino affixes.",
+              "o": [
+                "It will keep its original spelling forever.",
+                "It will be rejected by most speakers.",
+                "It will replace an older Filipino word completely."
+              ],
+              "why": "Paragraph 3 says borrowed words are respelled and given local endings.",
+              "at": 2
+            },
+            {
+              "t": "tone",
+              "q": "What is the writer's attitude toward borrowing?",
+              "a": "Accepting: it is a normal part of a language's history",
+              "o": [
+                "Alarmed: it threatens the language",
+                "Mocking: it is a silly habit",
+                "Doubtful: it rarely happens"
+              ],
+              "why": "The last paragraph says borrowing is not a weakness but a record of the people speakers have met.",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "id": "email",
+          "title": "Request for Documents",
+          "src": "Formal email",
+          "paras": [
+            "Dear Ms. Reyes,",
+            "Good morning. I am Carlo Santos, a Grade 12 learner from Section Narra. I am applying for a state university scholarship, and the application requires a certified true copy of my Form 137 and a certificate of good moral character.",
+            "May I request these documents by Friday, March 7? I can pick them up at the registrar's office at any time that is convenient for you. I have attached a signed request letter and a copy of my school ID.",
+            "Thank you very much for your time and assistance.",
+            "Respectfully yours, Carlo Santos"
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "What is the purpose of Carlo's email?",
+              "a": "To request school documents for a scholarship application",
+              "o": [
+                "To complain about a delay at the registrar's office",
+                "To thank Ms. Reyes for a scholarship",
+                "To ask about the scholarship's requirements"
+              ],
+              "why": "Paragraph 2 names the documents he needs and why; paragraph 3 makes the request.",
+              "at": 1
+            },
+            {
+              "t": "tone",
+              "q": "Which best describes the tone of the email?",
+              "a": "Polite and formal",
+              "o": [
+                "Angry and demanding",
+                "Casual and joking",
+                "Sad and hopeless"
+              ],
+              "why": "He greets her properly, uses “May I request”, thanks her and closes with “Respectfully yours”."
+            },
+            {
+              "t": "detail",
+              "q": "What did Carlo attach to the email?",
+              "a": "A signed request letter and a copy of his school ID",
+              "o": [
+                "His Form 137 and a certificate",
+                "His scholarship application form",
+                "A photo of the registrar's office"
+              ],
+              "why": "Paragraph 3 lists the attachments.",
+              "at": 2
+            },
+            {
+              "t": "infer",
+              "q": "Why does Carlo give a date, March 7?",
+              "a": "His scholarship application probably has a deadline after that date.",
+              "o": [
+                "The registrar's office opens only on that date.",
+                "He wants to visit Ms. Reyes on her birthday.",
+                "He is graduating on that day."
+              ],
+              "why": "He needs the documents for an application, so he gives the date he needs them by.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "allowance",
+          "title": "Where the Allowance Goes",
+          "src": "Survey summary",
+          "paras": [
+            "A student council surveyed 200 Grade 11 learners about how they spend their weekly allowance. The median allowance was ₱500 a week.",
+            "On average, learners spent 45% of their allowance on food and snacks, 25% on transportation, 15% on mobile load or data, 10% on school supplies and projects, and saved 5%.",
+            "Learners who lived more than 5 kilometers from school spent almost twice as much on transportation as those who lived nearer. Only one learner in five said they saved money every week.",
+            "The council plans to propose a savings club and a cheaper healthy snack option in the canteen."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "According to the survey, what did learners spend the largest share of their allowance on?",
+              "a": "Food and snacks",
+              "o": [
+                "Transportation",
+                "Mobile load or data",
+                "School supplies"
+              ],
+              "why": "Paragraph 2: 45% on food and snacks is the largest share.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "With an allowance of ₱500, how much would a learner who follows the average save each week?",
+              "a": "₱25",
+              "o": [
+                "₱50",
+                "₱5",
+                "₱125"
+              ],
+              "why": "The average saving is 5%, and 5% of ₱500 is ₱25.",
+              "at": 1
+            },
+            {
+              "t": "claim",
+              "q": "Which proposal is best supported by the survey results?",
+              "a": "A savings club, because few learners save regularly",
+              "o": [
+                "Free transportation for everyone, because all learners live far away",
+                "Higher allowances, because ₱500 is too little",
+                "Banning mobile data, because it costs the most"
+              ],
+              "why": "Only one in five saves every week, and the average saving is just 5%. The other choices are not supported by the data.",
+              "at": 2
+            },
+            {
+              "t": "infer",
+              "q": "What does the survey suggest about learners who live far from school?",
+              "a": "They have less of their allowance left for other things.",
+              "o": [
+                "They save more money than others.",
+                "They spend less on food.",
+                "They receive bigger allowances."
+              ],
+              "why": "They spend almost twice as much on transportation, so less is left. The survey does not say they get bigger allowances.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "jeepney",
+          "title": "Modernize Jeepneys, but Not at the Drivers' Expense",
+          "src": "Position paper excerpt",
+          "paras": [
+            "Old jeepneys pollute the air and many are unsafe. Replacing them with cleaner, safer vehicles is a reasonable goal, and this paper supports it.",
+            "However, a new unit can cost many times what a driver earns in a year. Many drivers and operators cannot borrow that amount without help. If the program moves faster than support for them, thousands of families could lose their only income, and commuters could face fewer rides.",
+            "Supporters of a fast deadline argue that delays only prolong pollution. This is a fair concern. Yet a plan that removes drivers from the road may also leave commuters waiting longer, which harms the public it means to serve.",
+            "We therefore recommend longer timelines, low-interest loans, and training for drivers who choose to form cooperatives."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "Which statement best expresses the position of the paper?",
+              "a": "Jeepney modernization should go ahead, with enough time and support for drivers.",
+              "o": [
+                "Jeepney modernization should be stopped completely.",
+                "Old jeepneys are safe and should stay on the road.",
+                "Drivers should pay for new units on their own."
+              ],
+              "why": "Paragraph 1 supports the goal; paragraph 4 recommends longer timelines and help for drivers."
+            },
+            {
+              "t": "org",
+              "q": "What does the writer do in paragraph 3?",
+              "a": "States an opposing view and then answers it",
+              "o": [
+                "Gives statistics on air pollution",
+                "Tells the story of one driver",
+                "Lists the steps to form a cooperative"
+              ],
+              "why": "It presents the supporters' argument (“delays only prolong pollution”), grants it is fair, then replies.",
+              "at": 2
+            },
+            {
+              "t": "claim",
+              "q": "Which detail is used as evidence that drivers need support?",
+              "a": "A new unit can cost many times a driver's yearly income.",
+              "o": [
+                "Old jeepneys pollute the air.",
+                "Commuters could face fewer rides.",
+                "Supporters want a fast deadline."
+              ],
+              "why": "The cost compared with income shows drivers cannot easily pay on their own.",
+              "at": 1
+            },
+            {
+              "t": "vocab",
+              "q": "In paragraph 3, “prolong” most nearly means…",
+              "a": "make longer",
+              "o": [
+                "stop suddenly",
+                "measure",
+                "hide"
+              ],
+              "why": "Delays would make the period of pollution last longer.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "library",
+          "title": "Part-time Library Assistant Wanted",
+          "src": "Job posting",
+          "paras": [
+            "The municipal library is hiring two part-time library assistants for the summer, April to May.",
+            "Duties: shelve and repair books, help young readers find materials, and keep the borrowers' log up to date. Assistants work 4 hours a day, Monday to Friday.",
+            "Qualifications: at least 17 years old; currently in senior high school or college; comfortable using a computer; patient with children. Experience in a school library is an advantage but not required.",
+            "To apply, submit a letter of application, a resume and a recommendation from a teacher to the library front desk on or before March 20."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Which applicant meets all the stated qualifications?",
+              "a": "A 17-year-old Grade 12 learner who can use a computer and is patient with children",
+              "o": [
+                "A 16-year-old who has worked in a school library",
+                "A 30-year-old office worker with no time for children",
+                "A 19-year-old college student who cannot use a computer"
+              ],
+              "why": "Only this applicant is old enough, a student, comfortable with a computer and patient with children.",
+              "at": 2
+            },
+            {
+              "t": "vocab",
+              "q": "In paragraph 3, “an advantage but not required” means that school-library experience…",
+              "a": "helps an applicant, but applicants without it may still apply",
+              "o": [
+                "is needed by every applicant",
+                "will cause an applicant to be rejected",
+                "must be shown with a certificate"
+              ],
+              "why": "Required means needed. Not required means an applicant can apply without it.",
+              "at": 2
+            },
+            {
+              "t": "detail",
+              "q": "How many hours a week will an assistant work?",
+              "a": "20 hours",
+              "o": [
+                "4 hours",
+                "8 hours",
+                "40 hours"
+              ],
+              "why": "4 hours a day × 5 days (Monday to Friday) = 20 hours.",
+              "at": 1
+            },
+            {
+              "t": "purpose",
+              "q": "What is the purpose of this text?",
+              "a": "To invite qualified people to apply for a job",
+              "o": [
+                "To describe the history of the library",
+                "To announce new library hours",
+                "To ask the public to donate books"
+              ],
+              "why": "It names the job, the duties, the qualifications and how to apply."
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g11-mk-teksto": {
+      "lang": "fil",
+      "notes": [
+        {
+          "h": "Impormatibo",
+          "p": "Naglalahad ng impormasyon at katotohanan, gaya ng balita, ulat at artikulo sa agham. Walang personal na opinyon.",
+          "kinds": [
+            "type",
+            "detail",
+            "main"
+          ]
+        },
+        {
+          "h": "Deskriptibo",
+          "p": "Naglalarawan gamit ang mga pandama: nakikita, naririnig, naaamoy, nalalasahan, nadarama.",
+          "kinds": [
+            "type",
+            "vocab"
+          ]
+        },
+        {
+          "h": "Persuweysib",
+          "p": "Nanghihikayat, kadalasang umaapela sa damdamin: patalastas, talumpati sa kampanya, panawagan.",
+          "kinds": [
+            "type",
+            "purpose",
+            "fact"
+          ]
+        },
+        {
+          "h": "Naratibo",
+          "p": "Nagsasalaysay ng mga pangyayari na may tauhan, tagpuan at banghay.",
+          "kinds": [
+            "type",
+            "org",
+            "infer"
+          ]
+        },
+        {
+          "h": "Argumentatibo",
+          "p": "Naglalahad ng posisyon na sinusuportahan ng ebidensiya at lohika, at sinasagot ang kabilang panig.",
+          "kinds": [
+            "type",
+            "claim",
+            "org"
+          ]
+        },
+        {
+          "h": "Prosidyural",
+          "p": "Nagtuturo ng paraan ng paggawa sa magkakasunod na hakbang: mga kagamitan, una, ikalawa, panghuli.",
+          "kinds": [
+            "type",
+            "detail",
+            "org"
+          ]
+        }
+      ],
+      "tips": {
+        "type": "Tanungin: nagbibigay ba ito ng impormasyon, naglalarawan, nanghihikayat, nagsasalaysay, nangangatwiran, o nagtuturo ng hakbang?",
+        "purpose": "Tanungin: bakit isinulat ito, at para kanino?",
+        "detail": "Balikan ang teksto at hanapin ang pangungusap na sumasagot sa tanong.",
+        "infer": "Piliin ang sagot na pinakamalakas na sinusuportahan ng teksto, kahit hindi tuwirang nakasulat.",
+        "main": "Ang pangunahing ideya ay sumasaklaw sa buong teksto, hindi sa isang bahagi lamang.",
+        "vocab": "Basahin ang mga pangungusap sa paligid ng salita; doon makikita ang kahulugan.",
+        "org": "Hanapin ang mga hudyat ng pagkakasunod: una, ikalawa, pagkatapos, panghuli.",
+        "claim": "Hanapin ang posisyon ng may-akda at ang mga dahilang sumusuporta rito.",
+        "fact": "Ang katotohanan ay napatutunayan. Ang opinyon o pang-akit ay paghuhusga o pangako."
+      },
+      "passages": [
+        {
+          "id": "taal",
+          "title": "Ang Bulkang Taal",
+          "src": "Teksto 1",
+          "paras": [
+            "Ang Bulkang Taal sa Batangas ay isa sa pinakaaktibong bulkan sa Pilipinas. Kakaiba ang lokasyon nito: nasa gitna ito ng Lawa ng Taal, at may sarili pa itong lawa sa loob ng bunganga.",
+            "Binabantayan ng PHIVOLCS ang bulkan gamit ang mga alert level mula 0 hanggang 5. Kapag tumaas ang alert level, maaaring ipag-utos ng pamahalaan ang paglikas ng mga nakatira malapit dito. Noong Enero 2020, pumutok ang bulkan at libu-libong pamilya ang lumikas."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Impormatibo",
+              "o": [
+                "Naratibo",
+                "Persuweysib",
+                "Prosidyural"
+              ],
+              "why": "Nagbibigay ito ng mga datos at katotohanan tungkol sa bulkan, nang walang personal na opinyon o pagkumbinsi."
+            },
+            {
+              "t": "detail",
+              "q": "Ayon sa teksto, ano ang ginagamit ng PHIVOLCS sa pagbabantay sa bulkan?",
+              "a": "Mga alert level mula 0 hanggang 5",
+              "o": [
+                "Mga larawan mula sa mga turista",
+                "Mga ulat mula sa mga mangingisda",
+                "Ang lalim ng Lawa ng Taal"
+              ],
+              "why": "Malinaw ito sa ikalawang talata.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang maaaring mangyari kapag itinaas sa mataas na antas ang alert level?",
+              "a": "Maaaring palikasin ang mga nakatira malapit sa bulkan.",
+              "o": [
+                "Isasara ang lahat ng paaralan sa buong bansa.",
+                "Mawawala ang lawa sa loob ng bunganga.",
+                "Ibababa ng PHIVOLCS ang alert level kinabukasan."
+              ],
+              "why": "Sinabi sa teksto na maaaring ipag-utos ang paglikas kapag tumaas ang alert level.",
+              "at": 1
+            }
+          ]
+        },
+        {
+          "id": "dengue",
+          "title": "Ang Dengue",
+          "src": "Teksto 2",
+          "paras": [
+            "Ang dengue ay sakit na dulot ng virus na dala ng lamok na Aedes. Kadalasang nangangagat ang lamok na ito sa araw, at nangingitlog ito sa malinis na tubig na naiipon sa mga lata, gulong at paso.",
+            "Kabilang sa mga sintomas ang mataas na lagnat, matinding sakit ng ulo, pananakit ng kalamnan at kasukasuan, at pantal sa balat. Kapag may ganitong sintomas, dapat agad kumonsulta sa health center. Ang pinakamabisang pag-iwas ay ang pag-aalis ng mga bagay na pinag-iipunan ng tubig sa paligid ng bahay."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Impormatibo",
+              "o": [
+                "Deskriptibo",
+                "Naratibo",
+                "Argumentatibo"
+              ],
+              "why": "Naglalahad ito ng impormasyon: sanhi, sintomas at pag-iwas sa sakit."
+            },
+            {
+              "t": "detail",
+              "q": "Saan nangingitlog ang lamok na Aedes ayon sa teksto?",
+              "a": "Sa malinis na tubig na naiipon sa mga lata, gulong at paso",
+              "o": [
+                "Sa maruming tubig sa kanal lamang",
+                "Sa mga puno sa gubat",
+                "Sa ilalim ng lupa"
+              ],
+              "why": "Nasa unang talata ito.",
+              "at": 0
+            },
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya ng teksto?",
+              "a": "Ang dengue ay sakit na dala ng lamok, may tiyak na sintomas, at maiiwasan sa paglilinis ng paligid.",
+              "o": [
+                "Dapat matakot sa lahat ng uri ng lamok.",
+                "Ang mga gulong ay mapanganib sa kalusugan.",
+                "Sa gabi lamang nangangagat ang mga lamok."
+              ],
+              "why": "Saklaw ng sagot ang buong teksto: sanhi, sintomas at pag-iwas."
+            }
+          ]
+        },
+        {
+          "id": "palengke",
+          "title": "Umaga sa Palengke",
+          "src": "Teksto 3",
+          "paras": [
+            "Alas-singko pa lamang ng umaga ay gising na ang palengke. Kumikislap sa ilaw ng bombilya ang kaliskis ng mga bangus at tilapia na nakahanay sa basang mesa. Naghahalo sa hangin ang amoy ng dagat, ng bagong pitas na kulantro, at ng pandesal mula sa katabing panaderya.",
+            "Maingay ngunit masigla ang paligid: ang tawaran ng mga mamimili, ang tunog ng itak sa sangkalan, ang sigaw ng tinderang “Sariwa, suki! Bagong dating!” Malagkit ang sahig sa ilalim ng tsinelas, at malamig pa ang simoy na pumapasok mula sa kalye."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Deskriptibo",
+              "o": [
+                "Prosidyural",
+                "Argumentatibo",
+                "Impormatibo"
+              ],
+              "why": "Gumagamit ito ng mga detalyeng nakikita, naaamoy, naririnig at nadarama upang ipinta sa isip ang palengke."
+            },
+            {
+              "t": "detail",
+              "q": "Aling pandama ang HINDI ginamit sa paglalarawan?",
+              "a": "Panlasa",
+              "o": [
+                "Paningin",
+                "Pang-amoy",
+                "Pandinig"
+              ],
+              "why": "May paningin (kumikislap na kaliskis), pang-amoy (amoy ng dagat), pandinig (tawaran) at pandama (malagkit na sahig), pero walang inilarawang lasa."
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng teksto?",
+              "a": "Ipakita sa mambabasa kung ano ang hitsura, tunog at amoy ng palengke sa umaga",
+              "o": [
+                "Hikayatin ang mambabasa na mamili sa supermarket",
+                "Ituro kung paano pumili ng sariwang isda",
+                "Ipaliwanag kung paano itinayo ang palengke"
+              ],
+              "why": "Paglalarawan ang layunin ng tekstong deskriptibo."
+            }
+          ]
+        },
+        {
+          "id": "bahay",
+          "title": "Ang Bahay ni Lola",
+          "src": "Teksto 4",
+          "paras": [
+            "Nakatayo pa rin sa dulo ng kalye ang bahay ni Lola, may bubong na yero na kinakalawang na sa gilid. Kapag umuulan, parang tambol ang tunog nito.",
+            "Sa loob, malamig ang sahig na tabla na pinakintab ng bunot. May amoy ng kamias at sabong panlaba na hindi na yata mawawala. Sa bintanang capiz, pumapasok ang liwanag na kulay-gatas, at tila natutulog ang lahat ng bagay sa hapon."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Deskriptibo",
+              "o": [
+                "Naratibo",
+                "Persuweysib",
+                "Prosidyural"
+              ],
+              "why": "Walang kuwentong may banghay; inilalarawan nito ang bahay gamit ang mga pandama."
+            },
+            {
+              "t": "vocab",
+              "q": "Sa pangungusap na “parang tambol ang tunog nito,” anong paghahambing ang ginamit?",
+              "a": "Inihambing ang tunog ng ulan sa bubong sa tunog ng tambol.",
+              "o": [
+                "Inihambing si Lola sa isang musikero.",
+                "Inihambing ang bahay sa isang paaralan.",
+                "Inihambing ang ulan sa liwanag ng araw."
+              ],
+              "why": "Ito ay pagtutulad (simile): ang tunog ng ulan sa yero ay parang tambol.",
+              "at": 0
+            },
+            {
+              "t": "infer",
+              "q": "Anong damdamin ang higit na ipinahihiwatig ng teksto tungkol sa bahay?",
+              "a": "Pagmamahal at pananabik sa mga alaala",
+              "o": [
+                "Takot at pangamba",
+                "Galit at pagkainis",
+                "Pagkabagot at kawalang-interes"
+              ],
+              "why": "Ang maingat at magiliw na paglalarawan (makintab na sahig, liwanag na kulay-gatas) ay nagpapakita ng pagmamahal."
+            }
+          ]
+        },
+        {
+          "id": "sabon",
+          "title": "Sabon Kalamansi",
+          "src": "Teksto 5",
+          "paras": [
+            "Pagod ka na ba sa sabong nakakapagpatuyo ng balat? Subukan ang Sabon Kalamansi, gawa sa tunay na katas ng kalamansi at langis ng niyog mula sa ating mga magsasaka!",
+            "Sa isang hugas lang, ramdam mo na ang presko at bango na tumatagal buong araw. Libu-libong pamilya na ang lumipat. Ikaw, kailan? Bilhin na sa pinakamalapit na tindahan, at tulungan pa ang mga lokal na magsasaka!"
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Persuweysib",
+              "o": [
+                "Impormatibo",
+                "Naratibo",
+                "Prosidyural"
+              ],
+              "why": "Nanghihikayat itong bumili: may tanong na tumatawag sa damdamin, pangako ng benepisyo, at panawagang kumilos."
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang pangunahing layunin ng teksto?",
+              "a": "Hikayatin ang mambabasa na bumili ng produkto",
+              "o": [
+                "Ituro kung paano gumawa ng sabon",
+                "Ilarawan ang isang taniman ng kalamansi",
+                "Ipaliwanag ang kasaysayan ng sabon"
+              ],
+              "why": "Ang huling bahagi ay tuwirang panawagan: bilhin na."
+            },
+            {
+              "t": "fact",
+              "q": "Alin ang pahayag na mahirap patunayan at pang-akit lamang?",
+              "a": "Ramdam mo na ang presko at bango na tumatagal buong araw.",
+              "o": [
+                "Gawa ito sa katas ng kalamansi at langis ng niyog.",
+                "Mabibili ito sa mga tindahan.",
+                "Ang langis ay galing sa mga magsasaka."
+              ],
+              "why": "Ang “tumatagal buong araw” ay pangako ng patalastas na hindi napatutunayan sa teksto.",
+              "at": 1
+            }
+          ]
+        },
+        {
+          "id": "boto",
+          "title": "Bumoto Ka, Kabataan!",
+          "src": "Teksto 6",
+          "paras": [
+            "Ikaw ba ay labing-walong taong gulang na? Kung oo, may hawak kang kapangyarihang mas malakas kaysa sa anumang post sa social media: ang iyong boto.",
+            "Ang mga lider na pipiliin natin ang magpapasya tungkol sa paaralan, trabaho at kalusugan nating lahat. Huwag hayaang iba ang pumili para sa iyo. Magparehistro na ngayon sa tanggapan ng COMELEC sa inyong bayan, at iparinig ang tinig ng kabataan!"
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Persuweysib",
+              "o": [
+                "Deskriptibo",
+                "Naratibo",
+                "Prosidyural"
+              ],
+              "why": "Nanghihikayat itong kumilos (magparehistro at bumoto) gamit ang pag-apela sa damdamin at tuwirang panawagan."
+            },
+            {
+              "t": "detail",
+              "q": "Ayon sa teksto, saan dapat magparehistro?",
+              "a": "Sa tanggapan ng COMELEC sa inyong bayan",
+              "o": [
+                "Sa paaralan",
+                "Sa social media",
+                "Sa barangay health center"
+              ],
+              "why": "Nasa huling pangungusap ng teksto.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Sino ang pangunahing tagapakinig o mambabasa ng teksto?",
+              "a": "Mga kabataang may edad na para bumoto",
+              "o": [
+                "Mga batang nasa elementarya",
+                "Mga kandidato sa halalan",
+                "Mga empleyado ng COMELEC"
+              ],
+              "why": "Tinatanong nito kung labing-walong taong gulang ka na at tinatawag ang “kabataan”.",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "pitaka",
+          "title": "Ang Pitaka",
+          "src": "Teksto 7",
+          "paras": [
+            "Pauwi na si Biboy galing sa eskuwela nang mapansin niya ang isang pitaka sa sahig ng dyip. Nang buksan niya ito, may tatlong libong piso at isang ID ng isang matandang lalaki.",
+            "Buong gabi siyang hindi mapakali. Kinabukasan, pumunta siya sa barangay na nakasulat sa ID. Doon niya nakilala si Mang Ador, na halos maiyak nang makita ang pitaka. Pambili raw iyon ng gamot ng kaniyang asawa.",
+            "Inabutan si Biboy ng limandaang piso bilang pasasalamat, ngunit magalang niya itong tinanggihan. “Sapat na po sa akin na nakarating ito sa inyo,” sabi niya."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Naratibo",
+              "o": [
+                "Impormatibo",
+                "Argumentatibo",
+                "Prosidyural"
+              ],
+              "why": "May tauhan, tagpuan at mga pangyayaring magkakasunod: ito ay pagsasalaysay."
+            },
+            {
+              "t": "org",
+              "q": "Ano ang unang nangyari pagkatapos makita ni Biboy ang pitaka?",
+              "a": "Binuksan niya ito at nakita ang pera at isang ID.",
+              "o": [
+                "Pumunta siya sa barangay.",
+                "Tinanggihan niya ang limandaang piso.",
+                "Nakilala niya si Mang Ador."
+              ],
+              "why": "Sunod-sunod ang mga pangyayari: nakita, binuksan, hindi mapakali, pumunta sa barangay, nakilala si Mang Ador.",
+              "at": 0
+            },
+            {
+              "t": "infer",
+              "q": "Anong katangian ni Biboy ang ipinakikita ng kuwento?",
+              "a": "Tapat at hindi naghahangad ng gantimpala",
+              "o": [
+                "Mainggitin at mapaghanap",
+                "Mapagbiro at pabaya",
+                "Mahiyain at matatakutin"
+              ],
+              "why": "Ibinalik niya ang pitaka at tinanggihan ang gantimpala.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "immersion",
+          "title": "Unang Araw sa Work Immersion",
+          "src": "Teksto 8",
+          "paras": [
+            "Kinakabahan si Mika nang pumasok siya sa munisipyo para sa kaniyang work immersion. Itinuro siya sa tanggapan ng sibil na rehistro, kung saan nakapila na ang maraming tao.",
+            "Sa simula, hindi niya alam kung saan ilalagay ang mga papeles. Pero tinuruan siya ni Ate Liza, isang kawani, kung paano suriin kung kumpleto ang mga dokumento. Pagsapit ng tanghali, siya na ang sumasagot sa mga tanong ng mga tao sa pila.",
+            "Pag-uwi niya, isinulat niya sa journal: “Natutunan kong ang serbisyo sa publiko ay nangangailangan ng pasensiya at pagiging maayos.”"
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Naratibo",
+              "o": [
+                "Deskriptibo",
+                "Persuweysib",
+                "Impormatibo"
+              ],
+              "why": "Nagsasalaysay ito ng mga pangyayari sa isang araw ni Mika, mula umaga hanggang pag-uwi."
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng pagbabago kay Mika mula umaga hanggang tanghali?",
+              "a": "Mabilis siyang natuto at nagkaroon ng tiwala sa sarili.",
+              "o": [
+                "Nainip siya at gusto nang umuwi.",
+                "Nagalit siya kay Ate Liza.",
+                "Hindi siya natuto ng anuman."
+              ],
+              "why": "Mula sa hindi alam ang gagawin, siya na ang sumasagot sa mga tanong pagsapit ng tanghali.",
+              "at": 1
+            },
+            {
+              "t": "main",
+              "q": "Ano ang aral na natutunan ni Mika?",
+              "a": "Ang serbisyo sa publiko ay nangangailangan ng pasensiya at pagiging maayos.",
+              "o": [
+                "Mas madali ang trabaho kaysa sa pag-aaral.",
+                "Dapat iwasan ang mahahabang pila.",
+                "Ang munisipyo ay laging magulo."
+              ],
+              "why": "Nakasulat ito sa kaniyang journal sa huling talata.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "cellphone",
+          "title": "Dapat Bang Ipagbawal ang Cellphone sa Klase?",
+          "src": "Teksto 9",
+          "paras": [
+            "May mga paaralang nagbabawal na sa paggamit ng cellphone sa oras ng klase. Sa palagay ko, makatwiran ang patakarang ito, ngunit dapat itong may malinaw na eksepsiyon.",
+            "Una, nakagagambala ang mga notipikasyon. Sa isang sarbey ng aming paaralan, mahigit kalahati ng mga mag-aaral ang umaming tumitingin sa social media habang nagtuturo ang guro. Ikalawa, mas nakapagtutuon ang mga mag-aaral kapag walang tuksong nasa mesa.",
+            "Sinasabi ng iba na kailangan ang cellphone sa pananaliksik. Totoo ito, kaya dapat payagan ang paggamit nito kapag ang guro mismo ang nag-utos para sa isang gawain. Sa ganitong paraan, nananatili ang pakinabang at nababawasan ang abala."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Argumentatibo",
+              "o": [
+                "Deskriptibo",
+                "Naratibo",
+                "Prosidyural"
+              ],
+              "why": "May tiyak na posisyon, mga dahilan na may batayan (sarbey), at sinasagot ang kabilang panig: katangian ng tekstong argumentatibo."
+            },
+            {
+              "t": "claim",
+              "q": "Ano ang posisyon ng may-akda?",
+              "a": "Dapat ipagbawal ang cellphone sa klase, maliban kung iniutos ng guro para sa isang gawain.",
+              "o": [
+                "Dapat payagan ang cellphone sa lahat ng oras.",
+                "Dapat kumpiskahin ang lahat ng cellphone ng mga mag-aaral.",
+                "Hindi mahalaga ang isyu ng cellphone."
+              ],
+              "why": "Sinang-ayunan niya ang pagbabawal ngunit may eksepsiyon kapag iniutos ng guro.",
+              "at": 0
+            },
+            {
+              "t": "org",
+              "q": "Ano ang ginawa ng may-akda sa ikatlong talata?",
+              "a": "Binanggit ang pananaw ng kabila at sinagot ito",
+              "o": [
+                "Nagkuwento tungkol sa kaniyang guro",
+                "Naglista ng mga hakbang sa paggamit ng cellphone",
+                "Inilarawan ang itsura ng silid-aralan"
+              ],
+              "why": "“Sinasabi ng iba…” ang kontra-argumento, at sinagot niya ito ng mungkahing eksepsiyon.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "puno",
+          "title": "Isang Puno Bawat Magtatapos",
+          "src": "Teksto 10",
+          "paras": [
+            "Iminumungkahi kong gawing kahingian ang pagtatanim ng kahit isang puno bago makapagtapos ang bawat mag-aaral sa senior high school.",
+            "Mabilis ang pagkaubos ng kagubatan sa maraming lalawigan, at ang mga punong itinatanim ng kabataan ay makatutulong sa pagpigil sa pagguho ng lupa at pagbaha. Kung isang milyong mag-aaral ang magtatapos bawat taon, isang milyong puno rin ang maitatanim.",
+            "Maaaring sabihing walang lugar na mapagtataniman sa lungsod. Ngunit maaaring makipag-ugnayan ang mga paaralan sa mga barangay at sa mga programa ng pamahalaan sa reforestation sa mga kalapit na bundok."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Argumentatibo",
+              "o": [
+                "Naratibo",
+                "Deskriptibo",
+                "Prosidyural"
+              ],
+              "why": "Naglalahad ito ng mungkahi, nagbibigay ng mga dahilan, at sinasagot ang posibleng pagtutol."
+            },
+            {
+              "t": "claim",
+              "q": "Aling pahayag ang ginamit na patunay o dahilan ng may-akda?",
+              "a": "Nakatutulong ang mga puno sa pagpigil sa pagguho ng lupa at pagbaha.",
+              "o": [
+                "Walang lugar na mapagtataniman sa lungsod.",
+                "Magtatapos ang mag-aaral sa senior high school.",
+                "Iminumungkahi kong gawing kahingian ang pagtatanim."
+              ],
+              "why": "Ang dahilan ang sumusuporta sa mungkahi. Ang “walang lugar” ay pagtutol, at ang huling pagpipilian ay ang mungkahi mismo.",
+              "at": 1
+            },
+            {
+              "t": "vocab",
+              "q": "Sa unang talata, ang salitang “kahingian” ay nangangahulugang…",
+              "a": "bagay na kailangang gawin o tuparin",
+              "o": [
+                "bagay na opsiyonal lamang",
+                "gantimpala sa pagtatapos",
+                "uri ng puno"
+              ],
+              "why": "Kahingian = requirement: kailangan itong gawin bago makapagtapos.",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "compost",
+          "title": "Paano Gumawa ng Simpleng Compost",
+          "src": "Teksto 11",
+          "paras": [
+            "Mga kailangan: isang lumang balde o kahon na may butas sa ilalim, tuyong dahon, balat ng gulay at prutas, at kaunting lupa.",
+            "Una, maglagay ng isang patong ng tuyong dahon sa ilalim. Ikalawa, idagdag ang balat ng gulay at prutas. Huwag isama ang karne, buto o mantika dahil nakaaakit ang mga ito ng daga at langaw. Ikatlo, takpan ng manipis na patong ng lupa.",
+            "Ulitin ang mga patong hanggang mapuno. Haluin minsan sa isang linggo, at diligan nang kaunti kapag masyadong tuyo. Pagkalipas ng mga dalawa hanggang tatlong buwan, magiging maitim at madurog ang laman, at maaari na itong gamitin bilang pataba."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Prosidyural",
+              "o": [
+                "Naratibo",
+                "Persuweysib",
+                "Deskriptibo"
+              ],
+              "why": "Naglalahad ito ng mga kagamitan at magkakasunod na hakbang sa paggawa ng isang bagay."
+            },
+            {
+              "t": "detail",
+              "q": "Bakit hindi dapat isama ang karne at mantika sa compost?",
+              "a": "Dahil nakaaakit ang mga ito ng daga at langaw",
+              "o": [
+                "Dahil mabilis itong nabubulok",
+                "Dahil mahal ang karne",
+                "Dahil nagpapatigas ito ng lupa"
+              ],
+              "why": "Nasa ikalawang talata ang dahilan.",
+              "at": 1
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang dapat gawin kapag masyadong tuyo ang compost?",
+              "a": "Diligan ito nang kaunti",
+              "o": [
+                "Itapon at magsimulang muli",
+                "Lagyan ng mantika",
+                "Ibilad sa araw"
+              ],
+              "why": "Nasa ikatlong talata: diligan nang kaunti kapag masyadong tuyo.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "sinangag",
+          "title": "Paano Magluto ng Sinangag",
+          "src": "Teksto 12",
+          "paras": [
+            "Mga sangkap: tatlong tasang kaning lamig, anim na butil ng bawang na dinikdik, isang kutsarang mantika, at asin ayon sa panlasa.",
+            "Una, painitin ang mantika sa kawali sa katamtamang apoy. Ikalawa, igisa ang bawang hanggang maging kulay-ginto, ngunit huwag hayaang masunog dahil papait ito. Ikatlo, ilagay ang kanin at durugin ang mga buo-buong bahagi gamit ang sandok.",
+            "Panghuli, timplahan ng asin at haluin nang mabuti sa loob ng tatlo hanggang limang minuto. Ihain nang mainit kasama ng itlog o tuyo."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng teksto ito?",
+              "a": "Prosidyural",
+              "o": [
+                "Impormatibo",
+                "Argumentatibo",
+                "Naratibo"
+              ],
+              "why": "May listahan ng sangkap at magkakasunod na hakbang: una, ikalawa, ikatlo, panghuli."
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang dapat iwasan habang iginigisa ang bawang?",
+              "a": "Ang masunog ito, dahil papait",
+              "o": [
+                "Ang paghalo nito sa kanin",
+                "Ang paggamit ng mantika",
+                "Ang paglalagay ng asin"
+              ],
+              "why": "Nasa ikalawang talata: huwag hayaang masunog dahil papait ito.",
+              "at": 1
+            },
+            {
+              "t": "org",
+              "q": "Aling hakbang ang kasunod ng paggisa ng bawang?",
+              "a": "Ilagay ang kanin at durugin ang buo-buong bahagi.",
+              "o": [
+                "Painitin ang mantika.",
+                "Timplahan ng asin.",
+                "Ihain kasama ng itlog."
+              ],
+              "why": "Ikatlong hakbang ang paglalagay ng kanin, kasunod ng ikalawang hakbang na paggisa.",
+              "at": 1
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

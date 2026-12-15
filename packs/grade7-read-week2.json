@@ -1,0 +1,973 @@
+{
+  "id": "grade7-read-week2",
+  "title": "Grade 7 reading, week 2",
+  "grade": "7",
+  "week": 2,
+  "skills": [
+    "g7-eng-grammar",
+    "g7-fil-gramatika"
+  ],
+  "lessons": {
+    "g7-eng-grammar": {
+      "lang": "en",
+      "guide": {
+        "title": "Grammar review",
+        "points": [
+          "Read the whole sentence before you choose. Many errors only show when you see what a word is attached to.",
+          "Say the choices quietly to yourself. A sentence that sounds wrong usually is, but check it against the rule.",
+          "For \"which sentence is correct\", rule out the wrong ones one by one."
+        ]
+      },
+      "sets": [
+        {
+          "id": "voice",
+          "label": "Active and passive voice",
+          "gen": "en-voice",
+          "w": 9,
+          "rule": "Active: the doer is the subject (Mika wrote the poem). Passive: the receiver is the subject, then a form of \"be\" + past participle, then \"by\" + the doer (The poem was written by Mika). Keep the same tense, and make \"was/were\" agree with the new subject.",
+          "ex": "Active: The typhoon broke the old bridge. Passive: The old bridge was broken by the typhoon."
+        },
+        {
+          "id": "modifier",
+          "label": "Misplaced and dangling modifiers",
+          "q": "Which sentence is written correctly?",
+          "rule": "A modifier must sit next to the word it describes. An opening phrase like \"Walking to school,\" must be followed by the person who was walking.",
+          "ex": "Wrong: Walking to school, a rainbow appeared. Right: Walking to school, Ana saw a rainbow.",
+          "items": [
+            {
+              "a": "Walking to school, Ana saw a rainbow over the rice fields.",
+              "o": [
+                "Walking to school, a rainbow appeared over the rice fields.",
+                "A rainbow, walking to school, was seen by Ana over the rice fields.",
+                "Walking to school, the rice fields had a rainbow over them."
+              ],
+              "why": "Ana is the one walking, so \"Ana\" comes right after the opening phrase."
+            },
+            {
+              "a": "After finishing her homework, Mika fed the dog.",
+              "o": [
+                "After finishing her homework, the dog was fed by Mika.",
+                "After finishing her homework, the dog was fed.",
+                "The dog, after finishing her homework, was fed by Mika."
+              ],
+              "why": "Mika finished the homework, so \"Mika\" must follow the opening phrase."
+            },
+            {
+              "a": "On the jeepney, Carlo found a wallet with no money in it.",
+              "o": [
+                "Carlo found a wallet on the jeepney with no money in it.",
+                "With no money in it, Carlo found a wallet on the jeepney.",
+                "Carlo, with no money in it, found a wallet on the jeepney."
+              ],
+              "why": "\"With no money in it\" describes the wallet, so it goes right after \"wallet\"."
+            },
+            {
+              "a": "The vendor sold almost all of the mangoes by noon.",
+              "o": [
+                "The vendor almost sold all of the mangoes by noon.",
+                "Almost the vendor sold all of the mangoes by noon.",
+                "The vendor sold all of the almost mangoes by noon."
+              ],
+              "why": "\"Almost\" limits \"all\", so it goes right before \"all\". \"Almost sold\" would mean nothing was sold."
+            },
+            {
+              "a": "Tired from the long trip, the travelers fell asleep on the bus.",
+              "o": [
+                "Tired from the long trip, the bus carried the sleeping travelers.",
+                "Tired from the long trip, sleep came quickly on the bus.",
+                "The bus, tired from the long trip, let the travelers sleep."
+              ],
+              "why": "The travelers were tired, not the bus or sleep."
+            },
+            {
+              "a": "Lola served the rice, which was still steaming, to her grandchildren.",
+              "o": [
+                "Lola served the rice to her grandchildren, which was still steaming.",
+                "Still steaming, Lola served the rice to her grandchildren.",
+                "Lola, still steaming, served the rice to her grandchildren."
+              ],
+              "why": "\"Still steaming\" describes the rice, so it sits next to \"rice\"."
+            },
+            {
+              "a": "To pass the test, you must study every day.",
+              "o": [
+                "To pass the test, studying every day is a must.",
+                "To pass the test, every day must be studied.",
+                "To pass the test, the books must be read every day."
+              ],
+              "why": "Who wants to pass? \"You\". The doer must come right after the opening phrase."
+            },
+            {
+              "a": "While cooking dinner, Nanay listened to the radio.",
+              "o": [
+                "While cooking dinner, the radio played Nanay's favorite song.",
+                "While cooking dinner, smoke filled the kitchen.",
+                "The radio, while cooking dinner, was on."
+              ],
+              "why": "Nanay was cooking, so \"Nanay\" follows the opening phrase."
+            }
+          ]
+        },
+        {
+          "id": "parallel",
+          "label": "Parallel structure",
+          "q": "Which sentence has parallel structure?",
+          "rule": "Items joined by \"and\", \"or\" or \"not only… but also\" must have the same form: all -ing words, all \"to\" + verb, all adjectives, all phrases of the same kind.",
+          "ex": "Not parallel: She likes swimming, biking and to run. Parallel: She likes swimming, biking and running.",
+          "items": [
+            {
+              "a": "Carlo likes swimming, biking and running.",
+              "o": [
+                "Carlo likes swimming, biking and to run.",
+                "Carlo likes to swim, biking and running.",
+                "Carlo likes swimming, to bike and he runs."
+              ],
+              "why": "All three are -ing words."
+            },
+            {
+              "a": "The teacher asked us to read the chapter, answer the questions and write a summary.",
+              "o": [
+                "The teacher asked us to read the chapter, answering the questions and to write a summary.",
+                "The teacher asked us reading the chapter, to answer the questions and write a summary.",
+                "The teacher asked us to read the chapter, the questions answered and a summary written."
+              ],
+              "why": "Three actions in the same form: read, answer, write."
+            },
+            {
+              "a": "Mika is smart, kind and hardworking.",
+              "o": [
+                "Mika is smart, kind and works hard.",
+                "Mika is smart, has kindness and hardworking.",
+                "Mika is smart, kindness and hard work."
+              ],
+              "why": "Three adjectives: smart, kind, hardworking."
+            },
+            {
+              "a": "We traveled by bus, by boat and by plane.",
+              "o": [
+                "We traveled by bus, a boat and on a plane.",
+                "We traveled by bus, boating and by plane.",
+                "We traveled on a bus, by boat and flying."
+              ],
+              "why": "Three phrases of the same kind: by bus, by boat, by plane."
+            },
+            {
+              "a": "She not only cleaned the yard but also washed the car.",
+              "o": [
+                "She not only cleaned the yard but also the car was washed.",
+                "She cleaned not only the yard but also washing the car.",
+                "Not only she cleaned the yard but also washing the car."
+              ],
+              "why": "After \"not only\" and \"but also\" come the same form: cleaned…, washed…."
+            },
+            {
+              "a": "It is better to give than to receive.",
+              "o": [
+                "It is better to give than receiving.",
+                "It is better giving than to receive.",
+                "Giving is better than to receive."
+              ],
+              "why": "\"To give\" matches \"to receive\"."
+            },
+            {
+              "a": "The new plan is cheaper, faster and safer.",
+              "o": [
+                "The new plan is cheaper, faster and it is safer.",
+                "The new plan is cheaper, has speed and safer.",
+                "The new plan costs less, faster and safer."
+              ],
+              "why": "Three adjectives in the same form: cheaper, faster, safer."
+            },
+            {
+              "a": "Lola told us to wash our hands and to sit down.",
+              "o": [
+                "Lola told us to wash our hands and that we should sit down.",
+                "Lola told us washing our hands and to sit down.",
+                "Lola told us to wash our hands and sitting down."
+              ],
+              "why": "\"To wash\" matches \"to sit\"."
+            }
+          ]
+        },
+        {
+          "id": "agree",
+          "label": "Subject-verb agreement",
+          "q": "Which verb fits the blank?",
+          "rule": "Find the real subject, then match the verb to it. Ignore phrases like \"of mangoes\" between them. Each, everybody and one of are singular. With \"neither… nor\", match the nearer subject.",
+          "ex": "The box of mangoes is on the table. (The subject is \"box\", not \"mangoes\".)",
+          "items": [
+            {
+              "s": "The box of mangoes _____ on the table.",
+              "a": "is",
+              "o": [
+                "are",
+                "were",
+                "have been"
+              ],
+              "why": "The subject is \"box\", which is singular."
+            },
+            {
+              "s": "Each of the students _____ a library card.",
+              "a": "has",
+              "o": [
+                "have",
+                "having",
+                "are having"
+              ],
+              "why": "\"Each\" is singular."
+            },
+            {
+              "s": "Neither the teacher nor the pupils _____ ready for the rain.",
+              "a": "were",
+              "o": [
+                "was",
+                "is",
+                "has been"
+              ],
+              "why": "With \"neither… nor\", the verb matches the nearer subject, \"pupils\"."
+            },
+            {
+              "s": "My friends and I _____ to the fiesta every year.",
+              "a": "go",
+              "o": [
+                "goes",
+                "going",
+                "has gone"
+              ],
+              "why": "Two subjects joined by \"and\" are plural."
+            },
+            {
+              "s": "The news about the typhoon _____ worrying.",
+              "a": "is",
+              "o": [
+                "are",
+                "were",
+                "have been"
+              ],
+              "why": "\"News\" is singular even though it ends in -s."
+            },
+            {
+              "s": "Mathematics _____ my favorite subject.",
+              "a": "is",
+              "o": [
+                "are",
+                "were",
+                "have been"
+              ],
+              "why": "A subject like mathematics is singular."
+            },
+            {
+              "s": "There _____ many jeepneys on the road this morning.",
+              "a": "were",
+              "o": [
+                "was",
+                "is",
+                "has been"
+              ],
+              "why": "After \"there\", look ahead: the subject is \"jeepneys\", plural."
+            },
+            {
+              "s": "One of my cousins _____ in Davao.",
+              "a": "lives",
+              "o": [
+                "live",
+                "are living",
+                "have lived"
+              ],
+              "why": "The subject is \"one\", not \"cousins\"."
+            },
+            {
+              "s": "Everybody in the barangay _____ the new chapel.",
+              "a": "likes",
+              "o": [
+                "like",
+                "are liking",
+                "have liked"
+              ],
+              "why": "\"Everybody\" is singular."
+            }
+          ]
+        },
+        {
+          "id": "errors",
+          "label": "Common errors",
+          "q": "Which sentence is correct?",
+          "rule": "Watch the usual traps: its (belongs to it) and it's (it is); their, there and they're; you're and your; whose and who's; I after \"and\" as a subject, me after a preposition; fewer for things you count; well (how) and good (what kind); and no comma alone between two full sentences.",
+          "ex": "It's raining, so the dog stays in its house.",
+          "items": [
+            {
+              "a": "The dog wagged its tail.",
+              "o": [
+                "The dog wagged it's tail.",
+                "The dog wagged its' tail.",
+                "The dog wagged it is tail."
+              ],
+              "why": "\"Its\" with no apostrophe means \"belonging to it\"."
+            },
+            {
+              "a": "Their house is near the river, and they're proud of it.",
+              "o": [
+                "There house is near the river, and their proud of it.",
+                "They're house is near the river, and there proud of it.",
+                "Their house is near the river, and their proud of it."
+              ],
+              "why": "Their = belonging to them; they're = they are."
+            },
+            {
+              "a": "Between you and me, the test was easy.",
+              "o": [
+                "Between you and I, the test was easy.",
+                "Between I and you, the test was easy.",
+                "Between yourself and myself, the test was easy."
+              ],
+              "why": "After a preposition like \"between\", use me, not I."
+            },
+            {
+              "a": "There are fewer students in the room today.",
+              "o": [
+                "There are less students in the room today.",
+                "There is fewer students in the room today.",
+                "There are lesser students in the room today."
+              ],
+              "why": "Students can be counted, so \"fewer\"; and \"are\" agrees with \"students\"."
+            },
+            {
+              "a": "It rained all day, so the game was canceled.",
+              "o": [
+                "It rained all day, the game was canceled.",
+                "It rained all day the game was canceled.",
+                "It rained all day, so, the game, was canceled."
+              ],
+              "why": "Two full sentences need a joining word like \"so\" after the comma, or a period."
+            },
+            {
+              "a": "Ana and I went to the library.",
+              "o": [
+                "Ana and me went to the library.",
+                "Me and Ana went to the library.",
+                "Ana and myself went to the library."
+              ],
+              "why": "As the subject, use \"I\". Test it: \"I went\", not \"me went\"."
+            },
+            {
+              "a": "He did well on the exam.",
+              "o": [
+                "He did good on the exam.",
+                "He did goodly on the exam.",
+                "He done well on the exam."
+              ],
+              "why": "\"Well\" tells how he did. \"Done\" needs \"has\" or \"had\"."
+            },
+            {
+              "a": "Whose bag is this?",
+              "o": [
+                "Who's bag is this?",
+                "Whos bag is this?",
+                "Who is bag is this?"
+              ],
+              "why": "\"Whose\" asks who owns it; \"who's\" means \"who is\"."
+            },
+            {
+              "a": "You're going to love this book.",
+              "o": [
+                "Your going to love this book.",
+                "Youre going to love this book.",
+                "You'r going to love this book."
+              ],
+              "why": "\"You're\" means \"you are\"."
+            }
+          ]
+        }
+      ],
+      "voice": [
+        {
+          "agent": "the barangay captain",
+          "obj": "the new library",
+          "past": "opened",
+          "pp": "opened",
+          "pres": "opens",
+          "rest": "last Monday"
+        },
+        {
+          "agent": "Mika",
+          "obj": "the poem",
+          "past": "wrote",
+          "pp": "written",
+          "pres": "writes"
+        },
+        {
+          "agent": "the typhoon",
+          "obj": "the old bridge",
+          "past": "broke",
+          "pp": "broken",
+          "pres": "breaks"
+        },
+        {
+          "agent": "the pupils",
+          "apl": true,
+          "obj": "the classroom windows",
+          "pl": true,
+          "past": "cleaned",
+          "pp": "cleaned",
+          "pres": "clean",
+          "rest": "after lunch"
+        },
+        {
+          "agent": "Lola",
+          "obj": "the rice cakes",
+          "pl": true,
+          "past": "baked",
+          "pp": "baked",
+          "pres": "bakes",
+          "rest": "for the fiesta"
+        },
+        {
+          "agent": "a stray dog",
+          "obj": "Lolo's slipper",
+          "past": "stole",
+          "pp": "stolen",
+          "pres": "steals",
+          "rest": "yesterday"
+        },
+        {
+          "agent": "the coach",
+          "obj": "the new players",
+          "pl": true,
+          "past": "chose",
+          "pp": "chosen",
+          "pres": "chooses"
+        },
+        {
+          "agent": "Carlo",
+          "obj": "the old jeepney",
+          "past": "drove",
+          "pp": "driven",
+          "pres": "drives",
+          "rest": "to Baguio"
+        },
+        {
+          "agent": "the choir",
+          "obj": "the national anthem",
+          "past": "sang",
+          "pp": "sung",
+          "pres": "sings",
+          "rest": "at the program"
+        },
+        {
+          "agent": "the farmers",
+          "apl": true,
+          "obj": "the rice",
+          "past": "harvested",
+          "pp": "harvested",
+          "pres": "harvest",
+          "rest": "in October"
+        },
+        {
+          "agent": "my brother",
+          "obj": "the last slice of bibingka",
+          "past": "ate",
+          "pp": "eaten",
+          "pres": "eats"
+        },
+        {
+          "agent": "Ana",
+          "obj": "the class photos",
+          "pl": true,
+          "past": "took",
+          "pp": "taken",
+          "pres": "takes"
+        },
+        {
+          "agent": "the fishermen",
+          "apl": true,
+          "obj": "the torn nets",
+          "pl": true,
+          "past": "mended",
+          "pp": "mended",
+          "pres": "mend",
+          "rest": "before sunrise"
+        },
+        {
+          "agent": "the wind",
+          "obj": "the kite",
+          "past": "tore",
+          "pp": "torn",
+          "pres": "tears"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g7-fil-gramatika": {
+      "lang": "fil",
+      "guide": {
+        "title": "Pokus at aspekto ng pandiwa",
+        "points": [
+          "Aspekto: kung kailan naganap ang kilos. Perpektibo (naganap na: kumain), imperpektibo (nagaganap o nakagawian: kumakain), kontemplatibo (magaganap pa lamang: kakain).",
+          "Hanapin ang salitang nagsasaad ng panahon (kahapon, araw-araw, bukas). Ito ang palatandaan ng aspekto.",
+          "Pokus: ang relasyon ng pandiwa sa paksa ng pangungusap, ang bahaging may \"ang\" o \"si\".",
+          "Hanapin muna ang paksa, saka itanong: ito ba ang gumawa, ang ginawan, ang lugar, ang nakinabang, ang ginamit, ang dahilan, o ang tinungo ng kilos?",
+          "Tumutulong ang panlapi: mag-/-um- (tagaganap), -in-/i- (layon), pag-…-an (ganapan), ipag- (tagatanggap), ipang- (gamit), ika- (sanhi), -an (direksiyon)."
+        ]
+      },
+      "sets": [
+        {
+          "id": "aspekto",
+          "label": "Aspekto ng pandiwa",
+          "gen": "fil-aspekto",
+          "w": 10,
+          "rule": "Perpektibo: naganap na (kahapon, kagabi). Imperpektibo: nagaganap o nakagawian (araw-araw, tuwing umaga). Kontemplatibo: magaganap pa lamang (bukas, mamaya). May pag-uulit ng unang pantig ng salitang-ugat ang imperpektibo at kontemplatibo.",
+          "ex": "Kahapon, naglaba si Ana. Araw-araw, naglalaba si Ana. Bukas, maglalaba si Ana."
+        },
+        {
+          "id": "pokus",
+          "label": "Pokus ng pandiwa",
+          "q": "Ano ang pokus ng pandiwa sa pangungusap?",
+          "labels": [
+            "Tagaganap (aktor)",
+            "Layon (gol)",
+            "Ganapan (lokatibo)",
+            "Tagatanggap (benepaktibo)",
+            "Gamit (instrumental)",
+            "Sanhi (kosatibo)",
+            "Direksiyon (direksiyonal)"
+          ],
+          "rule": "Hanapin ang paksa (ang bahaging may \"ang\" o \"si\"). Ang pokus ay kung ano ang papel ng paksang iyon sa kilos: gumawa, ginawan, lugar, nakinabang, ginamit, dahilan o tinungo.",
+          "ex": "Nagluto si Nanay (tagaganap). Niluto ni Nanay ang adobo (layon). Ipinagluto ni Nanay ang mga bisita (tagatanggap).",
+          "items": [
+            {
+              "s": "Nagluto ng sinigang si Nanay para sa hapunan.",
+              "a": "Tagaganap (aktor)",
+              "why": "Ang paksa ang gumagawa ng kilos. Karaniwang panlapi: mag-, -um-, ma-, mang-."
+            },
+            {
+              "s": "Umakyat sa puno ng niyog si Carlo.",
+              "a": "Tagaganap (aktor)",
+              "why": "Ang paksa ang gumagawa ng kilos. Karaniwang panlapi: mag-, -um-, ma-, mang-."
+            },
+            {
+              "s": "Nanghuli ng isda sa ilog ang mga bata.",
+              "a": "Tagaganap (aktor)",
+              "why": "Ang paksa ang gumagawa ng kilos. Karaniwang panlapi: mag-, -um-, ma-, mang-."
+            },
+            {
+              "s": "Binasa ni Mika ang tula ni Balagtas.",
+              "a": "Layon (gol)",
+              "why": "Ang paksa ang bagay na tinutukoy o tinatanggap ng kilos. Karaniwang panlapi: -in-, -in, i-."
+            },
+            {
+              "s": "Itinanim ni Lolo ang mga punla ng palay.",
+              "a": "Layon (gol)",
+              "why": "Ang paksa ang bagay na tinutukoy o tinatanggap ng kilos. Karaniwang panlapi: -in-, -in, i-."
+            },
+            {
+              "s": "Nilinis ng mga mag-aaral ang silid-aralan.",
+              "a": "Layon (gol)",
+              "why": "Ang paksa ang bagay na tinutukoy o tinatanggap ng kilos. Karaniwang panlapi: -in-, -in, i-."
+            },
+            {
+              "s": "Pinagtaniman ni Lolo ng mais ang bakuran.",
+              "a": "Ganapan (lokatibo)",
+              "why": "Ang paksa ang lugar na pinangyarihan ng kilos. Karaniwang panlapi: pag-…-an, pinag-…-an."
+            },
+            {
+              "s": "Pinaglabhan ni Aling Rosa ng mga damit ang batis.",
+              "a": "Ganapan (lokatibo)",
+              "why": "Ang paksa ang lugar na pinangyarihan ng kilos. Karaniwang panlapi: pag-…-an, pinag-…-an."
+            },
+            {
+              "s": "Pinagdausan ng pista ang plasa ng barangay.",
+              "a": "Ganapan (lokatibo)",
+              "why": "Ang paksa ang lugar na pinangyarihan ng kilos. Karaniwang panlapi: pag-…-an, pinag-…-an."
+            },
+            {
+              "s": "Ipinagluto ni Nanay ng adobo ang mga bisita.",
+              "a": "Tagatanggap (benepaktibo)",
+              "why": "Ang paksa ang pinag-uukulan o nakikinabang sa kilos. Karaniwang panlapi: i-, ipag-, ipinag-."
+            },
+            {
+              "s": "Ibinili ni Tatay ng bagong sapatos si Biboy.",
+              "a": "Tagatanggap (benepaktibo)",
+              "why": "Ang paksa ang pinag-uukulan o nakikinabang sa kilos. Karaniwang panlapi: i-, ipag-, ipinag-."
+            },
+            {
+              "s": "Ipinagtahi ng mananahi ng barong ang binata.",
+              "a": "Tagatanggap (benepaktibo)",
+              "why": "Ang paksa ang pinag-uukulan o nakikinabang sa kilos. Karaniwang panlapi: i-, ipag-, ipinag-."
+            },
+            {
+              "s": "Ipinanghiwa ni Ana ng sibuyas ang bagong kutsilyo.",
+              "a": "Gamit (instrumental)",
+              "why": "Ang paksa ang kasangkapang ginamit sa kilos. Karaniwang panlapi: ipang-, ipinang-."
+            },
+            {
+              "s": "Ipinampunas ni Carlo ng mesa ang lumang basahan.",
+              "a": "Gamit (instrumental)",
+              "why": "Ang paksa ang kasangkapang ginamit sa kilos. Karaniwang panlapi: ipang-, ipinang-."
+            },
+            {
+              "s": "Ipinansulat ni Mika ng liham ang pulang bolpen.",
+              "a": "Gamit (instrumental)",
+              "why": "Ang paksa ang kasangkapang ginamit sa kilos. Karaniwang panlapi: ipang-, ipinang-."
+            },
+            {
+              "s": "Ikinatuwa ng mga bata ang pagdating ni Lola.",
+              "a": "Sanhi (kosatibo)",
+              "why": "Ang paksa ang sanhi o dahilan ng kilos o damdamin. Karaniwang panlapi: ika-, ikina-."
+            },
+            {
+              "s": "Ikinalungkot ng buong barangay ang malakas na pagbaha.",
+              "a": "Sanhi (kosatibo)",
+              "why": "Ang paksa ang sanhi o dahilan ng kilos o damdamin. Karaniwang panlapi: ika-, ikina-."
+            },
+            {
+              "s": "Ikinasakit ng tiyan ni Biboy ang pagkain ng hilaw na mangga.",
+              "a": "Sanhi (kosatibo)",
+              "why": "Ang paksa ang sanhi o dahilan ng kilos o damdamin. Karaniwang panlapi: ika-, ikina-."
+            },
+            {
+              "s": "Sinulatan ni Ana ang kanyang kaibigan sa Cebu.",
+              "a": "Direksiyon (direksiyonal)",
+              "why": "Ang paksa ang tinutungo o direksiyon ng kilos. Karaniwang panlapi: -an, -han, pa-…-an."
+            },
+            {
+              "s": "Tinawagan ni Mika ang kanyang lola sa probinsya.",
+              "a": "Direksiyon (direksiyonal)",
+              "why": "Ang paksa ang tinutungo o direksiyon ng kilos. Karaniwang panlapi: -an, -han, pa-…-an."
+            },
+            {
+              "s": "Pinadalhan ni Tatay ng pera ang kanyang ina.",
+              "a": "Direksiyon (direksiyonal)",
+              "why": "Ang paksa ang tinutungo o direksiyon ng kilos. Karaniwang panlapi: -an, -han, pa-…-an."
+            }
+          ]
+        },
+        {
+          "id": "paksa",
+          "label": "Paksa ng pangungusap",
+          "q": "Aling bahagi ang paksa na pinagtutuunan ng pandiwa?",
+          "w": 6,
+          "rule": "Ang paksa ay ang pangngalang may \"ang\", \"ang mga\" o \"si\". Ito ang pinagtutuunan ng pandiwa, kahit hindi ito ang gumawa ng kilos.",
+          "ex": "Binasa ni Mika ang tula. Ang paksa ay \"ang tula\", hindi si Mika.",
+          "items": [
+            {
+              "s": "Nagluto ng sinigang si Nanay para sa hapunan.",
+              "a": "si Nanay",
+              "o": [
+                "ng sinigang",
+                "para sa hapunan",
+                "nagluto"
+              ],
+              "why": "Ang paksa ay \"si Nanay\". Ang paksa ang gumagawa ng kilos. Karaniwang panlapi: mag-, -um-, ma-, mang-."
+            },
+            {
+              "s": "Umakyat sa puno ng niyog si Carlo.",
+              "a": "si Carlo",
+              "o": [
+                "sa puno ng niyog",
+                "umakyat"
+              ],
+              "why": "Ang paksa ay \"si Carlo\". Ang paksa ang gumagawa ng kilos. Karaniwang panlapi: mag-, -um-, ma-, mang-."
+            },
+            {
+              "s": "Nanghuli ng isda sa ilog ang mga bata.",
+              "a": "ang mga bata",
+              "o": [
+                "ng isda",
+                "sa ilog",
+                "nanghuli"
+              ],
+              "why": "Ang paksa ay \"ang mga bata\". Ang paksa ang gumagawa ng kilos. Karaniwang panlapi: mag-, -um-, ma-, mang-."
+            },
+            {
+              "s": "Binasa ni Mika ang tula ni Balagtas.",
+              "a": "ang tula ni Balagtas",
+              "o": [
+                "ni Mika",
+                "binasa"
+              ],
+              "why": "Ang paksa ay \"ang tula ni Balagtas\". Ang paksa ang bagay na tinutukoy o tinatanggap ng kilos. Karaniwang panlapi: -in-, -in, i-."
+            },
+            {
+              "s": "Itinanim ni Lolo ang mga punla ng palay.",
+              "a": "ang mga punla ng palay",
+              "o": [
+                "ni Lolo",
+                "itinanim"
+              ],
+              "why": "Ang paksa ay \"ang mga punla ng palay\". Ang paksa ang bagay na tinutukoy o tinatanggap ng kilos. Karaniwang panlapi: -in-, -in, i-."
+            },
+            {
+              "s": "Nilinis ng mga mag-aaral ang silid-aralan.",
+              "a": "ang silid-aralan",
+              "o": [
+                "ng mga mag-aaral",
+                "nilinis"
+              ],
+              "why": "Ang paksa ay \"ang silid-aralan\". Ang paksa ang bagay na tinutukoy o tinatanggap ng kilos. Karaniwang panlapi: -in-, -in, i-."
+            },
+            {
+              "s": "Pinagtaniman ni Lolo ng mais ang bakuran.",
+              "a": "ang bakuran",
+              "o": [
+                "ni Lolo",
+                "ng mais",
+                "pinagtaniman"
+              ],
+              "why": "Ang paksa ay \"ang bakuran\". Ang paksa ang lugar na pinangyarihan ng kilos. Karaniwang panlapi: pag-…-an, pinag-…-an."
+            },
+            {
+              "s": "Pinaglabhan ni Aling Rosa ng mga damit ang batis.",
+              "a": "ang batis",
+              "o": [
+                "ni Aling Rosa",
+                "ng mga damit",
+                "pinaglabhan"
+              ],
+              "why": "Ang paksa ay \"ang batis\". Ang paksa ang lugar na pinangyarihan ng kilos. Karaniwang panlapi: pag-…-an, pinag-…-an."
+            },
+            {
+              "s": "Pinagdausan ng pista ang plasa ng barangay.",
+              "a": "ang plasa ng barangay",
+              "o": [
+                "ng pista",
+                "pinagdausan"
+              ],
+              "why": "Ang paksa ay \"ang plasa ng barangay\". Ang paksa ang lugar na pinangyarihan ng kilos. Karaniwang panlapi: pag-…-an, pinag-…-an."
+            },
+            {
+              "s": "Ipinagluto ni Nanay ng adobo ang mga bisita.",
+              "a": "ang mga bisita",
+              "o": [
+                "ni Nanay",
+                "ng adobo",
+                "ipinagluto"
+              ],
+              "why": "Ang paksa ay \"ang mga bisita\". Ang paksa ang pinag-uukulan o nakikinabang sa kilos. Karaniwang panlapi: i-, ipag-, ipinag-."
+            },
+            {
+              "s": "Ibinili ni Tatay ng bagong sapatos si Biboy.",
+              "a": "si Biboy",
+              "o": [
+                "ni Tatay",
+                "ng bagong sapatos",
+                "ibinili"
+              ],
+              "why": "Ang paksa ay \"si Biboy\". Ang paksa ang pinag-uukulan o nakikinabang sa kilos. Karaniwang panlapi: i-, ipag-, ipinag-."
+            },
+            {
+              "s": "Ipinagtahi ng mananahi ng barong ang binata.",
+              "a": "ang binata",
+              "o": [
+                "ng mananahi",
+                "ng barong",
+                "ipinagtahi"
+              ],
+              "why": "Ang paksa ay \"ang binata\". Ang paksa ang pinag-uukulan o nakikinabang sa kilos. Karaniwang panlapi: i-, ipag-, ipinag-."
+            },
+            {
+              "s": "Ipinanghiwa ni Ana ng sibuyas ang bagong kutsilyo.",
+              "a": "ang bagong kutsilyo",
+              "o": [
+                "ni Ana",
+                "ng sibuyas",
+                "ipinanghiwa"
+              ],
+              "why": "Ang paksa ay \"ang bagong kutsilyo\". Ang paksa ang kasangkapang ginamit sa kilos. Karaniwang panlapi: ipang-, ipinang-."
+            },
+            {
+              "s": "Ipinampunas ni Carlo ng mesa ang lumang basahan.",
+              "a": "ang lumang basahan",
+              "o": [
+                "ni Carlo",
+                "ng mesa",
+                "ipinampunas"
+              ],
+              "why": "Ang paksa ay \"ang lumang basahan\". Ang paksa ang kasangkapang ginamit sa kilos. Karaniwang panlapi: ipang-, ipinang-."
+            },
+            {
+              "s": "Ipinansulat ni Mika ng liham ang pulang bolpen.",
+              "a": "ang pulang bolpen",
+              "o": [
+                "ni Mika",
+                "ng liham",
+                "ipinansulat"
+              ],
+              "why": "Ang paksa ay \"ang pulang bolpen\". Ang paksa ang kasangkapang ginamit sa kilos. Karaniwang panlapi: ipang-, ipinang-."
+            },
+            {
+              "s": "Ikinatuwa ng mga bata ang pagdating ni Lola.",
+              "a": "ang pagdating ni Lola",
+              "o": [
+                "ng mga bata",
+                "ikinatuwa"
+              ],
+              "why": "Ang paksa ay \"ang pagdating ni Lola\". Ang paksa ang sanhi o dahilan ng kilos o damdamin. Karaniwang panlapi: ika-, ikina-."
+            },
+            {
+              "s": "Ikinalungkot ng buong barangay ang malakas na pagbaha.",
+              "a": "ang malakas na pagbaha",
+              "o": [
+                "ng buong barangay",
+                "ikinalungkot"
+              ],
+              "why": "Ang paksa ay \"ang malakas na pagbaha\". Ang paksa ang sanhi o dahilan ng kilos o damdamin. Karaniwang panlapi: ika-, ikina-."
+            },
+            {
+              "s": "Ikinasakit ng tiyan ni Biboy ang pagkain ng hilaw na mangga.",
+              "a": "ang pagkain ng hilaw na mangga",
+              "o": [
+                "ng tiyan ni Biboy",
+                "ikinasakit"
+              ],
+              "why": "Ang paksa ay \"ang pagkain ng hilaw na mangga\". Ang paksa ang sanhi o dahilan ng kilos o damdamin. Karaniwang panlapi: ika-, ikina-."
+            },
+            {
+              "s": "Sinulatan ni Ana ang kanyang kaibigan sa Cebu.",
+              "a": "ang kanyang kaibigan sa Cebu",
+              "o": [
+                "ni Ana",
+                "sinulatan"
+              ],
+              "why": "Ang paksa ay \"ang kanyang kaibigan sa Cebu\". Ang paksa ang tinutungo o direksiyon ng kilos. Karaniwang panlapi: -an, -han, pa-…-an."
+            },
+            {
+              "s": "Tinawagan ni Mika ang kanyang lola sa probinsya.",
+              "a": "ang kanyang lola sa probinsya",
+              "o": [
+                "ni Mika",
+                "tinawagan"
+              ],
+              "why": "Ang paksa ay \"ang kanyang lola sa probinsya\". Ang paksa ang tinutungo o direksiyon ng kilos. Karaniwang panlapi: -an, -han, pa-…-an."
+            },
+            {
+              "s": "Pinadalhan ni Tatay ng pera ang kanyang ina.",
+              "a": "ang kanyang ina",
+              "o": [
+                "ni Tatay",
+                "ng pera",
+                "pinadalhan"
+              ],
+              "why": "Ang paksa ay \"ang kanyang ina\". Ang paksa ang tinutungo o direksiyon ng kilos. Karaniwang panlapi: -an, -han, pa-…-an."
+            }
+          ]
+        }
+      ],
+      "aspekto": {
+        "verbs": [
+          {
+            "pf": "kumain",
+            "ip": "kumakain",
+            "kt": "kakain",
+            "rest": "ng pansit sa karinderya"
+          },
+          {
+            "pf": "naglaba",
+            "ip": "naglalaba",
+            "kt": "maglalaba",
+            "rest": "ng mga damit sa batis"
+          },
+          {
+            "pf": "natulog",
+            "ip": "natutulog",
+            "kt": "matutulog",
+            "rest": "sa bahay ni Lola"
+          },
+          {
+            "pf": "sumulat",
+            "ip": "sumusulat",
+            "kt": "susulat",
+            "rest": "ng liham para sa kanyang guro"
+          },
+          {
+            "pf": "nagtanim",
+            "ip": "nagtatanim",
+            "kt": "magtatanim",
+            "rest": "ng gulay sa bakuran"
+          },
+          {
+            "pf": "naglinis",
+            "ip": "naglilinis",
+            "kt": "maglilinis",
+            "rest": "ng silid-aralan"
+          },
+          {
+            "pf": "bumili",
+            "ip": "bumibili",
+            "kt": "bibili",
+            "rest": "ng pandesal sa panaderya"
+          },
+          {
+            "pf": "naligo",
+            "ip": "naliligo",
+            "kt": "maliligo",
+            "rest": "sa ilog"
+          },
+          {
+            "pf": "tumulong",
+            "ip": "tumutulong",
+            "kt": "tutulong",
+            "rest": "sa paglilinis ng barangay"
+          },
+          {
+            "pf": "nagbasa",
+            "ip": "nagbabasa",
+            "kt": "magbabasa",
+            "rest": "ng Ibong Adarna"
+          },
+          {
+            "pf": "umawit",
+            "ip": "umaawit",
+            "kt": "aawit",
+            "rest": "sa programa ng paaralan"
+          },
+          {
+            "pf": "nagluto",
+            "ip": "nagluluto",
+            "kt": "magluluto",
+            "rest": "ng adobo para sa pamilya"
+          }
+        ],
+        "times": {
+          "pf": [
+            "Kahapon",
+            "Kagabi",
+            "Noong Lunes",
+            "Noong isang linggo"
+          ],
+          "ip": [
+            "Araw-araw",
+            "Tuwing umaga",
+            "Gabi-gabi",
+            "Tuwing Sabado"
+          ],
+          "kt": [
+            "Bukas",
+            "Mamayang gabi",
+            "Sa Sabado",
+            "Sa susunod na linggo"
+          ]
+        },
+        "names": [
+          "Ana",
+          "Carlo",
+          "Mika",
+          "Biboy",
+          "Lito",
+          "Rosa",
+          "Jun",
+          "Bea"
+        ]
+      },
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

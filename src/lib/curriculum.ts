@@ -38,7 +38,7 @@ export const BANDS: Band[] = [
     check: 'Reads 20 CVC or 2-syllable words; adds and subtracts within 10; number bonds to 10 at 90%.',
   },
   {
-    id: 'g1-3', stages: ['g1'], title: 'Grades 1 to 3', ages: '6 to 8', program: 'DepEd MATATAG', status: 'open',
+    id: 'g1-3', stages: ['g1', 'g2', 'g3'], title: 'Grades 1 to 3', ages: '6 to 8', program: 'DepEd MATATAG', status: 'open',
     areas: [
       ['Reading (Filipino and English)', 'Phonics steps 3 to 6, then reading with expression and summarizing; English reading formally starts in Grade 2'],
       ['Mathematics', 'Place value; add and subtract with number bonds and make-10; bar models for word problems; times tables to 10; fractions; time, money, length'],
@@ -47,7 +47,7 @@ export const BANDS: Band[] = [
     check: 'Unit tests, then a band test: addition within 20 fluent by end of Grade 1, times tables by end of Grade 3, a grade-level passage with questions.',
   },
   {
-    id: 'g4-6', title: 'Grades 4 to 6', ages: '9 to 11', program: 'DepEd MATATAG', status: 'planned',
+    id: 'g4-6', stages: ['g4', 'g5', 'g6'], title: 'Grades 4 to 6', ages: '9 to 11', program: 'DepEd MATATAG', status: 'open',
     areas: [
       ['Filipino and English', 'Main idea and details, inference, text types, figurative language; paragraphs to essays'],
       ['Mathematics', 'Fractions and decimals, percent, ratio and proportion, area and volume, integers, first algebra'],
@@ -56,7 +56,7 @@ export const BANDS: Band[] = [
     check: 'Unit and band tests; bar model problems solved without hints at 80%.',
   },
   {
-    id: 'g7-10', title: 'Grades 7 to 10', ages: '12 to 15', program: 'DepEd MATATAG', status: 'planned',
+    id: 'g7-10', stages: ['g7', 'g8', 'g9', 'g10'], title: 'Grades 7 to 10', ages: '12 to 15', program: 'DepEd MATATAG', status: 'open',
     areas: [
       ['Mathematics', 'Algebra, linear and quadratic functions, geometry, trigonometric ratios, statistics and probability'],
       ['Science', 'Spiral: biology, chemistry, physics and earth science every year'],
@@ -65,7 +65,7 @@ export const BANDS: Band[] = [
     check: 'Unit and quarterly tests; entrance-exam style items from Grade 9; CB-NCAE practice in Grades 9 and 10.',
   },
   {
-    id: 'g11-12', title: 'Grades 11 to 12', ages: '16 to 17', program: 'Strengthened Senior High School', status: 'planned',
+    id: 'g11-12', stages: ['g11', 'g12'], title: 'Grades 11 to 12', ages: '16 to 17', program: 'Strengthened Senior High School', status: 'open',
     areas: [
       ['5 core subjects', 'Effective Communication, General Mathematics, General Science, Life and Career Skills, Kasaysayan at Lipunang Pilipino'],
       ['Electives', 'STEM and ASSH first (pre-calculus, basic calculus, biology, chemistry, physics); TechPro later'],

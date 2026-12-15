@@ -7,14 +7,29 @@ import { unitContent } from '../lib/packs'
 import { planFor, type Plan } from '../lib/plans'
 import { earlyMathPlan } from '../lib/plans-math-early'
 import { earlyReadPlan } from '../lib/plans-read-early'
+import { g23MathPlan } from '../lib/plans-math-g23'
+import { g23ReadPlan } from '../lib/plans-read-g23'
+import { g46MathPlan } from '../lib/plans-math-g46'
+import { g46ReadPlan } from '../lib/plans-read-g46'
+import { g710MathPlan } from '../lib/plans-math-g710'
+import { g710ReadPlan } from '../lib/plans-read-g710'
+import { g36SciPlan } from '../lib/plans-sci-g36'
+import { g710SciPlan } from '../lib/plans-sci-g710'
+import { shsPlan } from '../lib/plans-shs'
 import { SKILLS, skillById, STAGES, stageOf, type Skill, type Subject } from '../lib/skills'
 
 const DAYS = [1, 2, 3, 4, 5]
-const SUBJECTS: [Subject, string][] = [['math', 'Mathematics'], ['read', 'Reading in English'], ['fil', 'Reading in Filipino']]
+const SUBJECTS: [Subject, string][] = [['math', 'Mathematics'], ['read', 'English'], ['fil', 'Filipino'], ['sci', 'Science']]
 const AI_USE = 'This plan was drafted by MangoMeow with an AI assistant (Claude, by Anthropic) from its lessons. The teacher named above reviewed it and adapted it for this class.'
 
-/** The plan for a unit: early levels have their own, Grade 1 is in plans.ts. */
-const planOf = (skill: Skill, content: any) => earlyMathPlan(skill, content) ?? earlyReadPlan(skill, content) ?? planFor(skill, content)
+/** The plan for a unit, from its level's plan maker: Pre-K and Kinder, Grades 2 and 3, or Grade 1 (plans.ts). */
+// Each band's plan maker answers only for its own skills (null for the rest); the first answer wins.
+const MAKERS = [earlyMathPlan, earlyReadPlan, g23MathPlan, g23ReadPlan, g46MathPlan, g46ReadPlan, g710MathPlan, g710ReadPlan, g36SciPlan, g710SciPlan, shsPlan]
+const planOf = (skill: Skill, content: any) => {
+  if (skill.stage === 'g1') return planFor(skill, content)
+  for (const make of MAKERS) { try { const p = make(skill, content); if (p) return p } catch { /* another band's maker */ } }
+  return null
+}
 
 // The teacher's own details, kept on this device so they are typed once, not on every plan.
 const KEY = 'mm.plan'

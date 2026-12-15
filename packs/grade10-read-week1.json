@@ -1,0 +1,1626 @@
+{
+  "id": "grade10-read-week1",
+  "title": "Grade 10 reading, week 1",
+  "grade": "10",
+  "week": 1,
+  "skills": [
+    "g10-eng-critical",
+    "g10-fil-elfili"
+  ],
+  "lessons": {
+    "g10-eng-critical": {
+      "lang": "en",
+      "timed": true,
+      "per": [
+        3,
+        4
+      ],
+      "guide": {
+        "title": "Reading longer texts",
+        "points": [
+          "Skim first: read the title, the first sentence of each paragraph, and the last paragraph. Then read the whole text.",
+          "Track the structure as you read: what does each paragraph do (introduce, give an example, turn, conclude)?",
+          "For \"most likely\", \"suggests\" and \"can be inferred\" questions, choose the answer the text supports best, even if another choice sounds wise.",
+          "Irony and satire say one thing and mean another. Ask what the writer really wants you to think.",
+          "In world classics, the summaries here are our own; only a short line from an English original is quoted.",
+          "Keep a steady pace. A long passage with four questions should take about as long as four short ones."
+        ]
+      },
+      "passages": [
+        {
+          "id": "necklace",
+          "title": "The Necklace",
+          "src": "Our summary of the short story by Guy de Maupassant (France, 1884).",
+          "paras": [
+            "Mathilde Loisel is pretty and charming but married to a modest clerk. She spends her days dreaming of elegant rooms, fine dinners and admirers, and feels cheated by her plain life.",
+            "One day her husband proudly brings home an invitation to a grand ball. Instead of delight, she weeps: she has nothing to wear. He gives her the money he had saved for himself, and she buys a gown. Then she despairs again, because she has no jewels. At his suggestion she borrows a diamond necklace from a wealthy old school friend, Madame Forestier.",
+            "At the ball Mathilde is the most admired woman in the room. But at home she discovers the necklace is gone. After a desperate search, the couple buy a nearly identical one for thirty-six thousand francs, borrowing from moneylenders and signing away their future. They return it without a word.",
+            "For ten years they live in poverty. Mathilde scrubs floors, haggles at the market and grows old before her time. When the last debt is finally paid, she meets Madame Forestier in the park and, with a kind of pride, tells her the whole story. Her friend is deeply moved. Gently, she tells Mathilde that the diamonds had been false: the necklace was worth five hundred francs at most."
+          ],
+          "qs": [
+            {
+              "t": "theme",
+              "q": "Which statement best expresses a theme of the story?",
+              "a": "Vanity and the fear of looking poor can cost far more than honesty would have.",
+              "o": [
+                "Friends should never lend each other jewelry.",
+                "Hard work always makes people happy.",
+                "Balls are dangerous places."
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Why did the Loisels replace the necklace instead of telling Madame Forestier the truth?",
+              "a": "They were ashamed and wanted to keep up appearances.",
+              "o": [
+                "They did not know who owned the necklace.",
+                "Madame Forestier had asked for a new necklace.",
+                "They wanted to give her a better gift."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "What makes the ending ironic?",
+              "a": "Ten years of suffering were spent paying for a copy of a cheap necklace.",
+              "o": [
+                "Mathilde becomes rich at the end.",
+                "The husband never learns the truth.",
+                "Madame Forestier steals the necklace back."
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "char",
+              "q": "Which phrase best describes Mathilde at the beginning?",
+              "a": "dissatisfied and longing for luxury",
+              "o": [
+                "content with her simple life",
+                "cruel to her husband",
+                "hardworking and practical"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "struct",
+              "q": "The final paragraph mainly serves to…",
+              "a": "reveal a twist that changes the meaning of everything before it",
+              "o": [
+                "introduce a new character",
+                "describe the ball in more detail",
+                "explain how to borrow money"
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "How does Mathilde change by the end?",
+              "a": "She becomes hardened by work, yet finds a kind of pride in having paid the debt.",
+              "o": [
+                "She becomes even more vain.",
+                "She refuses to work at all.",
+                "She becomes rich and forgets her friend."
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "land",
+          "title": "How Much Land Does a Man Need?",
+          "src": "Our summary of the story by Leo Tolstoy (Russia, 1886).",
+          "paras": [
+            "Pahom is a peasant who believes that if only he had enough land, he would fear nothing, not even the Devil. The Devil, listening, accepts the challenge.",
+            "Pahom buys a little land and is pleased. Then he hears of richer soil elsewhere, sells, moves, and buys more. Each time he is satisfied for a while, then restless again. At last he hears of a people called the Bashkirs, who sell land at a strange price: for a fixed sum, a man may have all the land he can walk around in a single day, as long as he returns to his starting point before sunset. If he does not, he loses his money.",
+            "At dawn Pahom sets out. The land is good everywhere, and each field he passes seems better than the last. He walks farther than he should, then realizes the sun is sinking. He runs back, gasping, his heart pounding, and reaches the starting point just as the sun goes down. Then he falls dead.",
+            "His servant takes a spade and digs a grave. Six feet from his head to his heels was all the land Pahom needed."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Which best states the main idea of the story?",
+              "a": "Greed can drive a person to lose everything, including life itself.",
+              "o": [
+                "Land in Russia was cheap in the past.",
+                "Walking is good exercise.",
+                "The Bashkirs were dishonest."
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "The last sentence of the story is best described as…",
+              "a": "an ironic answer to the question in the title",
+              "o": [
+                "a description of Russian farming",
+                "a joke about the servant",
+                "a promise of a happy ending"
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "What pattern does Pahom repeat throughout the story?",
+              "a": "He gets more, is satisfied briefly, then wants still more.",
+              "o": [
+                "He gives his land away to the poor.",
+                "He loses his land every year.",
+                "He refuses every offer of land."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Why does the author include the Devil at the beginning?",
+              "a": "To show that Pahom's boast sets a trap that his own greed will close",
+              "o": [
+                "To make the story a ghost story",
+                "To explain how the Bashkirs got their land",
+                "To describe Russian religion in detail"
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, \"restless\" most nearly means…",
+              "a": "unable to feel settled or satisfied",
+              "o": [
+                "very tired",
+                "peaceful",
+                "sick"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bet",
+          "title": "The Bet",
+          "src": "Our summary of the story by Anton Chekhov (Russia, 1889).",
+          "paras": [
+            "At a party, a rich banker and a young lawyer argue whether the death penalty or life imprisonment is more humane. The banker says a quick death is kinder. The lawyer says that to live in any way at all is better than not to live. In anger, the banker bets two million that the lawyer could not stay in solitary confinement for five years. The lawyer, proud and reckless, answers that he will stay fifteen.",
+            "The lawyer is locked in a lodge in the banker's garden. In the first years he plays music and reads light novels. Then he studies languages, philosophy and history, reading hundreds of books. Later he reads the Gospels and works of religion, and at last a mixture of everything.",
+            "Fifteen years pass. The banker, now nearly ruined by bad investments, realizes that paying the bet would destroy him, and he resolves to kill the prisoner the night before the time is up. Creeping into the lodge, he finds the lawyer asleep beside a letter. In it the lawyer writes that his books have taught him to despise money and all earthly things, and that he will leave five hours early to lose the bet on purpose.",
+            "The banker kisses the sleeping man on the head and leaves, weeping with shame. The next morning the lawyer is gone. The banker locks the letter in his safe."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Why does the banker weep as he leaves the lodge?",
+              "a": "He is ashamed that he planned to kill a man who has given up the money.",
+              "o": [
+                "He is sad that the bet is over.",
+                "He has lost all his books.",
+                "He is happy to have won."
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "theme",
+              "q": "Which idea does the story most strongly suggest?",
+              "a": "Years of reading and reflection can change what a person values.",
+              "o": [
+                "Prison is the best place to learn.",
+                "Bankers are always cruel.",
+                "Bets should always be paid in full."
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "How does the lawyer change over fifteen years?",
+              "a": "From a proud young man eager for money to someone who scorns wealth",
+              "o": [
+                "From a scholar to a criminal",
+                "From a poor man to a banker",
+                "He does not change at all"
+              ],
+              "at": [
+                0,
+                2
+              ]
+            },
+            {
+              "t": "struct",
+              "q": "The second paragraph mainly…",
+              "a": "traces the stages of the lawyer's reading in prison",
+              "o": [
+                "explains the rules of the bet",
+                "describes the banker's money problems",
+                "reveals the ending"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Why does the banker lock the letter in his safe?",
+              "a": "To keep proof that the lawyer gave up the money, and perhaps to hide his own shame",
+              "o": [
+                "Because it is worth two million",
+                "Because the lawyer asked him to",
+                "To give it back to the lawyer later"
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "emperor",
+          "title": "The Emperor's New Clothes",
+          "src": "Our summary of the tale by Hans Christian Andersen (Denmark, 1837).",
+          "paras": [
+            "An emperor who cares for nothing but fine clothes is visited by two swindlers. They claim to weave a cloth so wonderful that it is invisible to anyone who is unfit for his office or hopelessly stupid.",
+            "The emperor pays them richly. He sends his most trusted ministers to see the work. Each sees nothing on the empty looms, but fearing to be thought unfit, each praises the colors and patterns. The emperor himself sees nothing, but says the cloth is magnificent.",
+            "The swindlers pretend to dress the emperor, and he walks in a grand procession through the city. The crowds, who have all heard of the magic cloth, cheer and admire his new clothes. Then a small child cries out, \"But he has nothing on!\" The whisper spreads until the whole crowd is saying it.",
+            "The emperor shivers, for he suspects they are right. But he thinks the procession must go on, so he walks on more proudly than ever, and his chamberlains hold up a train that is not there."
+          ],
+          "qs": [
+            {
+              "t": "theme",
+              "q": "The tale mainly criticizes…",
+              "a": "people who pretend to see what others claim, out of fear of looking foolish",
+              "o": [
+                "children who speak without permission",
+                "tailors who charge too much",
+                "emperors who walk in processions"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Why is it significant that a child is the one who speaks the truth?",
+              "a": "A child has no position to protect and no reason to pretend.",
+              "o": [
+                "Children always know more than adults.",
+                "The child was one of the swindlers.",
+                "The child wanted the emperor's clothes."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "What does the emperor's decision to keep walking reveal?",
+              "a": "His pride matters more to him than admitting the truth.",
+              "o": [
+                "He has finally become wise.",
+                "He did not hear the crowd.",
+                "He wants to punish the child."
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Which modern situation best fits the lesson of the tale?",
+              "a": "Students who praise a bad plan because everyone else seems to like it",
+              "o": [
+                "A tailor who sews a school uniform",
+                "A family that goes to a parade",
+                "A child who learns to read"
+              ],
+              "u": true
+            },
+            {
+              "t": "tone",
+              "q": "The narrator's tone toward the emperor and his court is…",
+              "a": "gently mocking",
+              "o": [
+                "admiring",
+                "fearful",
+                "angry and bitter"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lilliput",
+          "title": "The War of the Eggs",
+          "src": "Our summary of a part of Gulliver's Travels by Jonathan Swift (England, 1726).",
+          "paras": [
+            "Shipwrecked, the traveler Lemuel Gulliver wakes on the shore of Lilliput, a country whose people are only about six inches tall. At first they tie him down; later the emperor allows him a kind of freedom, and Gulliver learns the customs of the land.",
+            "He learns that Lilliput is torn by two parties that hate each other, one wearing high heels and one low heels. Even more serious is a long war with the neighboring island of Blefuscu. It began, he is told, over the right way to break an egg. Long ago an emperor's son cut his finger opening an egg at the larger end, so his father ordered everyone to break eggs at the smaller end. Those who refused fled to Blefuscu. Many thousands have died in the quarrel, and many books have been written on both sides.",
+            "Gulliver helps Lilliput by wading across the channel and dragging away Blefuscu's whole fleet. But when the emperor asks him to help conquer Blefuscu completely and force its people to break their eggs at the smaller end, Gulliver refuses. From that day the court begins to turn against him."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Swift's main purpose in this episode is most likely to…",
+              "a": "mock how people go to war and form parties over trivial differences",
+              "o": [
+                "explain the correct way to break an egg",
+                "describe the real geography of small islands",
+                "teach readers how to build ships"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Why does the court turn against Gulliver?",
+              "a": "He refuses to help the emperor crush and control Blefuscu.",
+              "o": [
+                "He breaks his eggs at the larger end.",
+                "He is too tall to fit in the palace.",
+                "He steals the Lilliputian fleet."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "figure",
+              "q": "The tiny size of the Lilliputians most likely symbolizes…",
+              "a": "the smallness of their quarrels compared with their self-importance",
+              "o": [
+                "their poor diet",
+                "the size of real islands",
+                "the youth of their emperor"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, \"torn\" most nearly means…",
+              "a": "deeply divided",
+              "o": [
+                "ripped like cloth",
+                "very tired",
+                "newly built"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "The tone of the passage is best described as…",
+              "a": "satirical",
+              "o": [
+                "tragic",
+                "sentimental",
+                "scientific"
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "antony",
+          "title": "Antony's Funeral Speech",
+          "src": "Our summary of a scene from Julius Caesar by William Shakespeare (England, about 1599).",
+          "quote": {
+            "text": "For Brutus is an honourable man;",
+            "from": "William Shakespeare, Julius Caesar"
+          },
+          "paras": [
+            "After Julius Caesar is killed by a group of Roman senators, the senator Brutus speaks to the crowd. He explains that he loved Caesar but loved Rome more, and that Caesar was killed because he was too ambitious. The crowd cheers Brutus.",
+            "Then Mark Antony, Caesar's friend, is allowed to speak, on the condition that he does not blame the killers. He begins by saying he has come to bury Caesar, not to praise him. He agrees that Brutus says Caesar was ambitious, and that Brutus is an honourable man.",
+            "But then he reminds the crowd of facts: Caesar filled Rome's treasury with ransoms from captives; Caesar wept when the poor cried; and three times Caesar refused the crown when it was offered to him. After each fact, Antony repeats that Brutus says Caesar was ambitious, and Brutus is an honourable man. Each time, the words sound less true.",
+            "Finally he shows them Caesar's wounds and reads his will, which leaves money to every citizen. By the end, the same crowd that cheered Brutus runs through the streets to burn the killers' houses."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "By the end of the speech, the repeated line \"Brutus is an honourable man\" has become…",
+              "a": "ironic: Antony now means the opposite",
+              "o": [
+                "a sincere compliment",
+                "a simple fact about Brutus's family",
+                "a request for Brutus to speak again"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "evidence",
+              "q": "Which fact does Antony use to show that Caesar was not ambitious?",
+              "a": "Caesar refused the crown three times.",
+              "o": [
+                "Caesar was killed by senators.",
+                "Brutus loved Rome.",
+                "The crowd cheered Brutus."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "purpose",
+              "q": "Why does Antony say he has come \"to bury Caesar, not to praise him\"?",
+              "a": "To seem to obey the condition while preparing to turn the crowd",
+              "o": [
+                "Because he truly did not like Caesar",
+                "Because he is afraid of the crowd",
+                "Because funerals in Rome had no speeches"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "main",
+              "q": "What does the scene suggest about crowds?",
+              "a": "They can be swayed quickly by skillful speech and emotion.",
+              "o": [
+                "They always choose the most honest speaker.",
+                "They never change their minds.",
+                "They prefer short speeches to long ones."
+              ],
+              "at": [
+                0,
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "struct",
+              "q": "Antony's speech moves from…",
+              "a": "apparent agreement, to facts that cast doubt, to emotional proof",
+              "o": [
+                "anger, to apology, to silence",
+                "a joke, to a story, to a song",
+                "praise of Brutus, to praise of himself"
+              ],
+              "at": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "screens",
+          "title": "Paper or Screen?",
+          "paras": [
+            "Most students today read more on screens than on paper. Phones and laptops are light, cheap to fill with texts, and always at hand. It is natural to ask whether it matters where we read.",
+            "For short, simple texts, it seems to matter little. Several studies comparing paper and screen reading, however, have suggested that readers tend to understand long, demanding texts somewhat better on paper. One explanation often offered is behavior rather than the device itself: on screens, readers tend to skim, jump between tabs, and overestimate how well they have understood.",
+            "This does not mean screens are the enemy. A student without access to a library may find on a phone what no shelf near her can offer. The lesson is narrower: the medium shapes our habits, and habits shape understanding. A reader who slows down, removes distractions and checks her understanding can read well on either.",
+            "Perhaps the best advice, then, is not \"always use paper\" but \"notice how you read.\" When a text matters, give it the attention a printed page seems to demand, whatever it is printed on."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Which statement best expresses the author's main point?",
+              "a": "How we read matters more than whether we read on paper or on a screen.",
+              "o": [
+                "Screens should be banned from schools.",
+                "Paper books are cheaper than phones.",
+                "Short texts are harder to read on paper."
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "According to paragraph 2, a possible reason that readers understand long texts better on paper is that…",
+              "a": "on screens they tend to skim and become distracted",
+              "o": [
+                "paper has larger letters",
+                "screens are too heavy to hold",
+                "paper texts are always shorter"
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "tone",
+              "q": "The author's tone is best described as…",
+              "a": "balanced and thoughtful",
+              "o": [
+                "alarmed",
+                "sarcastic",
+                "indifferent"
+              ],
+              "u": true
+            },
+            {
+              "t": "purpose",
+              "q": "Why does the author mention the student without access to a library?",
+              "a": "To acknowledge a real advantage of screens",
+              "o": [
+                "To prove that libraries should close",
+                "To show that phones are always better",
+                "To change the topic to poverty"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, \"demanding\" most nearly means…",
+              "a": "requiring effort and attention",
+              "o": [
+                "asking for money",
+                "rude",
+                "short"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Which word in paragraph 2 shows the author is careful not to overstate the research?",
+              "a": "\"suggested\"",
+              "o": [
+                "\"short\"",
+                "\"phones\"",
+                "\"texts\""
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "genius",
+          "title": "The Myth of the Born Genius",
+          "paras": [
+            "We love stories of genius: the child who plays the piano at four, the student who solves the problem no one else can. These stories are thrilling, but they hide something. They make skill look like a gift that some receive and others do not.",
+            "Look closely at almost any expert, and you will find years of practice that no one saw. The chess player has studied thousands of positions. The violinist has played the same passage until her fingers ached. What looks like effortless talent on stage is effort that has become invisible.",
+            "This matters because of what the myth does to ordinary learners. A student who believes ability is fixed will take a failed test as a verdict: \"I am not a math person.\" A student who sees ability as something built will take the same test as information: \"I have not learned this yet.\"",
+            "None of this means that all people are the same, or that practice alone guarantees greatness. It means that the most useful question is not \"Am I gifted?\" but \"What will I practice next?\""
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "The author's central claim is that…",
+              "a": "skill is built mostly through practice, and believing otherwise can hold learners back",
+              "o": [
+                "everyone can become a world-famous genius",
+                "piano lessons should start at age four",
+                "tests are useless"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "The phrase \"effort that has become invisible\" suggests that…",
+              "a": "audiences see the result but not the years of work behind it",
+              "o": [
+                "experts do not practice at all",
+                "practice should be done in secret",
+                "talent cannot be seen on stage"
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "counter",
+              "q": "Which sentence shows the author answering a possible objection?",
+              "a": "\"None of this means that all people are the same, or that practice alone guarantees greatness.\"",
+              "o": [
+                "\"We love stories of genius.\"",
+                "\"The chess player has studied thousands of positions.\"",
+                "\"These stories are thrilling, but they hide something.\""
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "struct",
+              "q": "Paragraph 3 mainly…",
+              "a": "explains why the myth matters for ordinary students",
+              "o": [
+                "gives examples of famous experts",
+                "admits the limits of the argument",
+                "introduces the topic"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "The author would most likely advise a student who failed a math test to…",
+              "a": "find out what she has not yet learned and practice it",
+              "o": [
+                "accept that she is not a math person",
+                "stop taking math classes",
+                "look for a gifted tutor to do the work"
+              ],
+              "at": [
+                2,
+                3
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "lighthouse",
+          "title": "The Keeper's Daughter",
+          "paras": [
+            "For thirty years Mang Isko had climbed the hundred and twelve steps of the lighthouse on Punta Bato every evening at six. The town below set its clocks by the beam. Fishermen steered home by it, and children made wishes on it as it swept the dark water.",
+            "Then the government installed an automatic lamp. It turned on by itself at dusk and needed no keeper. Mang Isko was thanked in a short letter and given a small pension. He moved to his daughter Liza's house in town and sat by the window in the evenings, watching the beam come on without him.",
+            "Liza noticed that he still stood up every day at a quarter to six, as if called. One evening she took his arm and walked him to the lighthouse. The new caretaker, a young man who came once a week, had left the door unlocked. Step by step, slowly, they climbed. At the top Mang Isko laid his hand on the cold glass as the lamp clicked on, and the light swept past them both and out across the sea.",
+            "\"It does not need me,\" he said. \"No,\" said Liza. \"But it remembers you.\" She did not know if that was true. She only knew he slept well that night, for the first time in months."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Why does Mang Isko still stand up at a quarter to six?",
+              "a": "Thirty years of habit and purpose do not disappear with a letter.",
+              "o": [
+                "He wants to go to the market.",
+                "He is late for dinner.",
+                "He works at the lighthouse again."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "symbol",
+              "q": "The lighthouse beam most likely represents…",
+              "a": "Mang Isko's sense of purpose and his place in the town",
+              "o": [
+                "the government's power",
+                "the danger of the sea",
+                "Liza's job"
+              ],
+              "at": [
+                0,
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "mood",
+              "q": "The mood of the final paragraph is best described as…",
+              "a": "tender and quietly hopeful",
+              "o": [
+                "angry",
+                "comic",
+                "frightening"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "\"She did not know if that was true\" suggests that Liza…",
+              "a": "said it out of love, to comfort her father",
+              "o": [
+                "was lying to hurt him",
+                "knew a secret about the lighthouse",
+                "was confused about where they were"
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "theme",
+              "q": "Which theme fits the story best?",
+              "a": "People need to feel that their life's work still matters.",
+              "o": [
+                "Machines are always better than people.",
+                "Lighthouses are no longer needed.",
+                "Children should not climb tall buildings."
+              ]
+            },
+            {
+              "t": "pov",
+              "q": "The story is told by…",
+              "a": "a third-person narrator who sees into Liza's thoughts",
+              "o": [
+                "Mang Isko, in the first person",
+                "Liza, in the first person",
+                "the new caretaker"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seagrass",
+          "title": "The Meadows Under the Sea",
+          "paras": [
+            "When people think of the sea's treasures, they picture coral reefs. Few think of seagrass, the green, ribbon-like plants that grow in shallow, sandy waters along many Philippine coasts. Yet seagrass meadows quietly do some of the most important work in the ocean.",
+            "Unlike seaweed, seagrasses are true flowering plants, with roots, leaves and tiny flowers. Their roots hold the sand in place, which keeps the water clear and protects the shore from erosion. Their leaves slow the water and trap fine particles, giving young fish, shrimp and sea cucumbers a place to feed and hide. Dugongs and green sea turtles graze on them.",
+            "Seagrass also stores carbon. As leaves die and roots spread, much of the carbon they absorbed is buried in the seabed, where it can stay for a very long time if the meadow is left undisturbed.",
+            "Because they grow close to shore, seagrass meadows are easily harmed by runoff, by boat anchors and by dredging. A reef is hard to miss; a meadow can disappear before anyone notices it was there."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "The passage is mainly concerned with…",
+              "a": "showing that seagrass meadows are valuable and easily overlooked",
+              "o": [
+                "comparing coral reefs with forests",
+                "explaining how to grow seaweed",
+                "describing the life of a dugong"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "The author mentions coral reefs in the first paragraph in order to…",
+              "a": "contrast a famous habitat with a neglected one",
+              "o": [
+                "prove that reefs are more important",
+                "describe how reefs are formed",
+                "argue that reefs should be removed"
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "How are seagrasses different from seaweed, according to the passage?",
+              "a": "Seagrasses are flowering plants with roots.",
+              "o": [
+                "Seagrasses grow only in deep water.",
+                "Seaweed has flowers and seagrass does not.",
+                "Seagrasses are a kind of coral."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "It can be inferred from paragraph 3 that disturbing a seagrass meadow may…",
+              "a": "release carbon that had been stored in the seabed",
+              "o": [
+                "make the water clearer",
+                "create new coral reefs",
+                "increase the number of turtles"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "In paragraph 2, \"erosion\" most nearly means…",
+              "a": "the slow wearing away of land",
+              "o": [
+                "a kind of fish",
+                "a sudden storm",
+                "the growth of plants"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "The author's attitude toward seagrass is…",
+              "a": "appreciative and concerned",
+              "o": [
+                "dismissive",
+                "amused",
+                "neutral and uninterested"
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g10-fil-elfili": {
+      "lang": "fil",
+      "timed": true,
+      "per": [
+        2,
+        3
+      ],
+      "guide": {
+        "title": "Pagbasa ng El Filibusterismo",
+        "points": [
+          "Ang El Filibusterismo ay karugtong ng Noli Me Tangere. Isinulat ito ni Rizal sa Espanyol at inilathala sa Gante, Belgica, noong 1891. Ang mga teksto rito ay sarili naming buod, hindi salin.",
+          "Mas madilim ang Fili kaysa sa Noli: nobela ito ng paghihiganti at ng tanong kung makatwiran ba ang karahasan upang makamit ang pagbabago.",
+          "Si Simoun ay si Crisostomo Ibarra na nagbalik, nagbalatkayo, at nagbago ng paniniwala.",
+          "Itanong sa bawat kabanata: anong suliraning panlipunan ang inilalantad? Anong sagot ang iminumungkahi ng mga tauhan, at ng may-akda?"
+        ]
+      },
+      "chars": [
+        {
+          "name": "Simoun",
+          "who": "mayamang mag-aalahas; si Ibarra na nagbalatkayo"
+        },
+        {
+          "name": "Basilio",
+          "who": "anak ni Sisa; nag-aaral ng medisina"
+        },
+        {
+          "name": "Isagani",
+          "who": "makatang mag-aaral; pamangkin ni Padre Florentino"
+        },
+        {
+          "name": "Juli",
+          "who": "anak ni Kabesang Tales; kasintahan ni Basilio"
+        },
+        {
+          "name": "Kabesang Tales",
+          "who": "magsasakang inagawan ng lupa; naging tulisan"
+        },
+        {
+          "name": "Tandang Selo",
+          "who": "ama ni Kabesang Tales"
+        },
+        {
+          "name": "Placido Penitente",
+          "who": "mag-aaral na nawalan ng gana sa pag-aaral"
+        },
+        {
+          "name": "Padre Florentino",
+          "who": "mabuting paring Pilipino; tiyuhin ni Isagani"
+        },
+        {
+          "name": "Paulita Gomez",
+          "who": "kasintahan ni Isagani na nagpakasal kay Juanito Pelaez"
+        },
+        {
+          "name": "Don Custodio",
+          "who": "opisyal na nagpasya sa akademya ng wikang Kastila"
+        },
+        {
+          "name": "Ben Zayb",
+          "who": "mamamahayag na pumupuri sa makapangyarihan"
+        },
+        {
+          "name": "Padre Camorra",
+          "who": "paring mapang-abuso sa Tiani"
+        }
+      ],
+      "passages": [
+        {
+          "id": "gomburza",
+          "title": "Ang Paghahandog",
+          "paras": [
+            "Inihandog ni Rizal ang El Filibusterismo sa alaala ng tatlong paring Pilipino, sina Mariano Gomez, Jose Burgos at Jacinto Zamora, na binitay noong 1872. Pinagbintangan silang may kinalaman sa isang pag-aalsa sa Cavite, ngunit naniniwala si Rizal na wala silang sala.",
+            "Labing-isang taong gulang si Rizal nang mangyari ang pagbitay. Ayon sa marami, malalim ang naging epekto nito sa kanya at sa kanyang pamilya, at isa ito sa mga dahilan ng kanyang paghahangad ng katarungan para sa bayan.",
+            "Nang isulat niya ang Fili, kulang si Rizal sa salapi. Sa tulong ng kaibigang si Valentin Ventura ay nailimbag ito sa Gante, Belgica, noong 1891."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Bakit kaya inihandog ni Rizal ang nobela sa tatlong pari?",
+              "a": "Upang parangalan ang mga inaakala niyang biktima ng kawalang-katarungan",
+              "o": [
+                "Upang humingi ng tulong-pinansiyal sa simbahan",
+                "Upang ipagtanggol ang pamahalaang Espanyol",
+                "Upang ituro ang buhay ng mga santo"
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "Sino ang tumulong upang mailimbag ang Fili?",
+              "a": "Si Valentin Ventura",
+              "o": [
+                "Si Maximo Viola",
+                "Si Jose Burgos",
+                "Si Padre Florentino"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang mahihinuha sa talata 2?",
+              "a": "Ang pagbitay sa tatlong pari ay nag-iwan ng malalim na marka sa kamalayan ni Rizal.",
+              "o": [
+                "Hindi alam ni Rizal ang nangyari sa tatlong pari.",
+                "Kaibigan ni Rizal ang mga nagbitay.",
+                "Tumulong si Rizal sa pag-aalsa sa Cavite."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"pinagbintangan\" ay nangangahulugang…",
+              "a": "inakusahan ng isang kasalanan",
+              "o": [
+                "pinuri",
+                "pinatawad",
+                "binayaran"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "fact",
+              "q": "Alin ang katotohanang nakasaad sa teksto?",
+              "a": "Inilimbag ang Fili sa Gante, Belgica, noong 1891.",
+              "o": [
+                "Ang Fili ang pinakamahusay na nobela sa buong mundo.",
+                "Dapat basahin ng lahat ang Fili bago ang Noli.",
+                "Mas maganda ang Fili kaysa sa Noli."
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kubyerta",
+          "title": "Sa Ibabaw at Ilalim ng Kubyerta",
+          "src": "Sariling buod ng unang mga kabanata ng El Filibusterismo (José Rizal, 1891).",
+          "paras": [
+            "Nagsisimula ang nobela sa Bapor Tabo, isang barkong mabagal na naglalayag sa Ilog Pasig. Bilog at mabigat ito, parang tabo, at nagmamalaki kahit hirap umusad.",
+            "Sa ibabaw ng kubyerta ay naroon ang mayayaman at makapangyarihan: mga prayle, mga opisyal, si Donya Victorina, at ang mayamang mag-aalahas na si Simoun, na laging nakasalaming may kulay. Nagtatalo sila kung paano mapabibilis ang paglalakbay sa ilog. Iminungkahi ni Simoun na gumawa ng tuwid na kanal at pagtrabahuhin dito ang mga bilanggo nang walang bayad.",
+            "Sa ilalim ng kubyerta naman ay siksikan ang mga karaniwang pasahero. Doon ay nag-uusap sina Basilio at Isagani tungkol sa kanilang pangarap: isang akademya kung saan matututo ng wikang Kastila ang mga Pilipino."
+          ],
+          "qs": [
+            {
+              "t": "symbol",
+              "q": "Ano ang isinisimbolo ng Bapor Tabo?",
+              "a": "Ang pamahalaang mabagal, mabigat at mapagmalaki",
+              "o": [
+                "Ang kasaganaan ng Ilog Pasig",
+                "Ang bilis ng pag-unlad ng bansa",
+                "Ang tahanan ni Simoun"
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinakikita ng paghahati ng mga pasahero sa ibabaw at ilalim ng kubyerta?",
+              "a": "Ang malaking agwat ng makapangyarihan at ng karaniwang mamamayan",
+              "o": [
+                "Na mas masaya sa ilalim ng barko",
+                "Na pantay-pantay ang lahat ng pasahero",
+                "Na walang gustong umakyat sa ibabaw"
+              ],
+              "at": [
+                1,
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Ano ang ipinakikita ng mungkahi ni Simoun tungkol sa kanal?",
+              "a": "Handa siyang pahirapan ang mga bilanggo at dukha para sa kanyang layunin.",
+              "o": [
+                "Mahal niya ang mga bilanggo.",
+                "Gusto niyang tumulong nang libre sa paggawa.",
+                "Inhinyero siya ng pamahalaan."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang pinag-uusapan nina Basilio at Isagani?",
+              "a": "Ang pangarap na akademya ng wikang Kastila",
+              "o": [
+                "Ang paghihiganti kay Simoun",
+                "Ang presyo ng pamasahe",
+                "Ang kasal ni Paulita"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"umusad\" ay nangangahulugang…",
+              "a": "sumulong o gumalaw pasulong",
+              "o": [
+                "lumubog",
+                "huminto",
+                "bumalik"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tales",
+          "title": "Si Kabesang Tales",
+          "src": "Sariling buod ng mga kabanata tungkol kay Kabesang Tales ng El Filibusterismo (José Rizal, 1891).",
+          "paras": [
+            "Si Kabesang Tales ay isang masipag na magsasaka sa Tiani. Kasama ang kanyang pamilya, nilinis niya ang isang bahagi ng gubat at ginawa itong bukid. Namatay ang kanyang asawa at isang anak dahil sa hirap at sakit sa pagbubungkal nito.",
+            "Nang umunlad ang lupa, inangkin ito ng korporasyon ng mga prayle at sinisingil siya ng buwis na patuloy na tumataas. Nagdemanda si Tales ngunit natalo, sapagkat walang laban ang isang magsasaka sa mayayaman at makapangyarihan.",
+            "Dinukot siya ng mga tulisan at kinailangan siyang tubusin. Upang makaipon ng pantubos, namasukan bilang katulong ang kanyang anak na si Juli. Nang mawala ang lahat sa kanya, namundok si Tales at naging pinuno ng mga tulisan."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing suliraning panlipunan na inilalantad ng kuwento ni Kabesang Tales?",
+              "a": "Ang pang-aagaw ng lupa sa maliliit na magsasaka ng mga makapangyarihan",
+              "o": [
+                "Ang kakulangan ng ulan sa Tiani",
+                "Ang katamaran ng mga magsasaka",
+                "Ang pagdami ng mga paaralan"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng pagiging tulisan ni Tales sa huli?",
+              "a": "Ang kawalang-katarungan ay maaaring magtulak sa mabuting tao sa karahasan.",
+              "o": [
+                "Talagang masama na si Tales mula pa noon.",
+                "Mas madali ang buhay ng tulisan.",
+                "Gusto ni Tales na maging sikat."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Paano ilalarawan si Kabesang Tales sa simula?",
+              "a": "Masipag at mapagtiis",
+              "o": [
+                "Tamad at mapaghanap",
+                "Malupit at sakim",
+                "Mahina at walang paninindigan"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Bakit namasukan bilang katulong si Juli?",
+              "a": "Upang makaipon ng pantubos sa kanyang ama",
+              "o": [
+                "Upang makapag-aral sa Maynila",
+                "Upang makatakas sa Tiani",
+                "Upang tulungan si Basilio"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"namundok\" ay nangangahulugang…",
+              "a": "tumakas at nanirahan sa kabundukan",
+              "o": [
+                "umakyat ng bundok bilang libangan",
+                "nagtanim sa bundok",
+                "nagsimba sa bundok"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "basilio-gubat",
+          "title": "Ang Lihim ni Simoun",
+          "src": "Sariling buod ng kabanata sa gubat ng San Diego ng El Filibusterismo (José Rizal, 1891).",
+          "paras": [
+            "Isang gabi ng Noche Buena, dumalaw si Basilio sa puntod ng kanyang ina sa gubat ng San Diego, ang lugar kung saan namatay si Sisa labintatlong taon na ang nakaraan. Doon ay nakita niya si Simoun na naghuhukay.",
+            "Nakilala ni Basilio ang lalaki: si Simoun ay si Crisostomo Ibarra, ang tumulong sa kanya noong gabing namatay ang kanyang ina. Hindi itinanggi ni Simoun. Ipinagtapat niya na bumalik siya upang maghiganti at pabilisin ang pagbagsak ng mapang-abusong pamahalaan.",
+            "Inanyayahan niya si Basilio na sumama sa kanyang balak. Tumanggi si Basilio. Nais daw muna niyang tapusin ang pag-aaral ng medisina at maglingkod sa kapwa sa mapayapang paraan."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Sino talaga si Simoun?",
+              "a": "Si Crisostomo Ibarra",
+              "o": [
+                "Si Elias",
+                "Si Padre Florentino",
+                "Ang ama ni Basilio"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinakikita ng pagtanggi ni Basilio sa paanyaya ni Simoun?",
+              "a": "Mas pinipili niya ang mapayapang paglilingkod kaysa sa paghihiganti.",
+              "o": [
+                "Natatakot siya kay Simoun dahil mayaman ito.",
+                "Hindi niya kilala si Simoun.",
+                "Ayaw niyang mag-aral."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Paano nagbago si Ibarra mula sa Noli hanggang sa bahaging ito?",
+              "a": "Mula sa repormistang naniniwala sa edukasyon tungo sa taong naghahangad ng paghihiganti",
+              "o": [
+                "Mula sa mayaman tungo sa mahirap na magsasaka",
+                "Mula sa pari tungo sa mag-aalahas",
+                "Wala siyang pinagbago"
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "mood",
+              "q": "Anong damdamin ang nililikha ng tagpuan sa gubat sa gabi?",
+              "a": "misteryo at pangamba",
+              "o": [
+                "kasiyahan",
+                "katatawanan",
+                "pagkainip"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "placido",
+          "title": "Si Placido Penitente",
+          "src": "Sariling buod ng mga kabanata tungkol kay Placido Penitente ng El Filibusterismo (José Rizal, 1891).",
+          "paras": [
+            "Si Placido Penitente ay isang matalinong mag-aaral mula sa Batangas. Ngunit pagod na siya sa pag-aaral sa Unibersidad, kung saan ang mga aralin ay sinasaulo lamang at bihirang maunawaan.",
+            "Sa klase ng Pisika, hindi kailanman ginagamit ang mga kagamitan sa laboratoryo; nakasilid lamang ang mga ito sa aparador upang ipakita sa mga bisita. Isang araw ay pinagtawanan at pinahiya si Placido ng gurong prayle, si Padre Millon, sa harap ng klase dahil sa isang maliit na dahilan, at minarkahan pa siyang liban kahit siya ay naroon.",
+            "Galit na lumabas si Placido at nagpasyang huwag nang mag-aral. Hindi nagtagal ay nakilala niya si Simoun."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Anong suliranin sa edukasyon ang inilalantad ng bahaging ito?",
+              "a": "Ang pagtuturong puro pagsasaulo at walang tunay na pag-unawa o praktika",
+              "o": [
+                "Ang kakulangan ng mga mag-aaral sa unibersidad",
+                "Ang labis na paggamit ng laboratoryo",
+                "Ang kawalan ng aklat sa Batangas"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng mga kagamitang \"ipinakikita lamang sa mga bisita\"?",
+              "a": "Pakitang-tao lamang ang edukasyon sa paaralang iyon.",
+              "o": [
+                "Napakahusay ng laboratoryo ng paaralan.",
+                "Bawal hawakan ng bisita ang mga kagamitan.",
+                "Bagong bili ang mga kagamitan."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang posibleng mangyari matapos makilala ni Placido si Simoun?",
+              "a": "Maaaring akitin siya ni Simoun sa kanyang balak dahil sa kanyang galit.",
+              "o": [
+                "Babalik si Placido sa klase ni Padre Millon.",
+                "Magiging guro si Placido.",
+                "Isusumbong ni Placido si Simoun."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"liban\" ay nangangahulugang…",
+              "a": "hindi pumasok o wala sa klase",
+              "o": [
+                "huli sa klase",
+                "pinakamatalino sa klase",
+                "bagong mag-aaral"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "akademya",
+          "title": "Ang Akademya ng Wikang Kastila",
+          "src": "Sariling buod ng mga kabanata tungkol sa akademya at sa mga mag-aaral ng El Filibusterismo (José Rizal, 1891).",
+          "paras": [
+            "Humiling ang mga mag-aaral sa pamahalaan na payagan ang pagtatayo ng isang akademya ng wikang Kastila. Iniatas ang pagpapasya kay Don Custodio. Matapos ang mahabang paghihintay, pinayagan nga ang akademya, ngunit ilalagay ito sa pamamahala ng mga prayle, na siyang tumututol sa layunin nito.",
+            "Nadismaya ang mga mag-aaral. Nagdaos sila ng salu-salo sa isang pansiterya kung saan nagtalumpati sila nang may halong biro at pang-uuyam sa mga makapangyarihan.",
+            "Kinabukasan ay may mga paskil na laban sa pamahalaan na lumitaw sa unibersidad. Pinagbintangan ang mga mag-aaral at hinuli sila. Ang mayayamang mag-aaral na may kakilalang makapangyarihan ay agad na nakalaya. Si Basilio, na walang tagapagtanggol, ang pinakamatagal na nakulong."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Bakit hindi tunay na tagumpay ang pagpayag sa akademya?",
+              "a": "Inilagay ito sa pamamahala ng mga tutol sa layunin nito.",
+              "o": [
+                "Masyadong maliit ang gusali.",
+                "Walang gustong mag-aral ng Kastila.",
+                "Ipinagbawal ang pagsasalita ng Kastila."
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "theme",
+              "q": "Ano ang inilalantad ng magkaibang sinapit ng mayayamang mag-aaral at ni Basilio?",
+              "a": "Na ang katarungan noon ay nakadepende sa yaman at koneksiyon",
+              "o": [
+                "Na mas matalino si Basilio sa lahat",
+                "Na makatarungan ang hukuman sa lahat",
+                "Na walang mag-aaral na nakulong"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "tone",
+              "q": "Anong tono ang ginamit ng mga mag-aaral sa kanilang mga talumpati sa pansiterya?",
+              "a": "mapang-uyam",
+              "o": [
+                "magalang at puno ng papuri",
+                "malungkot at walang pag-asa",
+                "takot at nanginginig"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"paskil\" ay…",
+              "a": "nakasulat na papel na idinikit sa pader para mabasa ng marami",
+              "o": [
+                "isang uri ng pansit",
+                "isang aklat-aralin",
+                "sulat para sa magulang"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "juli",
+          "title": "Ang Sinapit ni Juli",
+          "src": "Sariling buod ng kabanatang tungkol kay Juli ng El Filibusterismo (José Rizal, 1891).",
+          "paras": [
+            "Habang nakakulong si Basilio, labis na nag-alala si Juli. Pinayuhan siya ng iba na humingi ng tulong kay Padre Camorra, ang kura ng Tiani, na kilalang mapang-abuso sa kababaihan. Matagal siyang nag-atubili, ngunit dahil sa pagmamahal kay Basilio ay nagtungo rin siya sa kumbento.",
+            "Hindi na siya nakalabas nang buhay. Upang makaiwas sa pang-aabuso ng pari, tumalon si Juli mula sa bintana ng kumbento at namatay.",
+            "Ang kanyang lolo na si Tandang Selo, na matagal nang hindi makapagsalita dahil sa dalamhati, ay umalis sa kanilang tahanan at sumama sa mga tulisan sa bundok."
+          ],
+          "qs": [
+            {
+              "t": "char",
+              "q": "Ano ang ipinakita ni Juli sa kanyang pagpunta sa kumbento?",
+              "a": "Handa siyang magsakripisyo para sa minamahal",
+              "o": [
+                "Wala siyang pakialam kay Basilio",
+                "Gusto niyang maging madre",
+                "Pinilit siya ni Basilio"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Ano ang inilalantad ng sinapit ni Juli?",
+              "a": "Ang pang-aabuso ng mga may kapangyarihan sa mga walang kalaban-laban",
+              "o": [
+                "Ang kahalagahan ng pag-aaral ng Kastila",
+                "Ang kasiyahan sa buhay sa kumbento",
+                "Ang tagumpay ng batas"
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"nag-atubili\" ay nangangahulugang…",
+              "a": "nag-alinlangan o hindi agad nakapagpasya",
+              "o": [
+                "nagmadali",
+                "nagdiwang",
+                "nagalit"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit sumama si Tandang Selo sa mga tulisan?",
+              "a": "Nawalan na siya ng tiwala sa katarungan matapos ang sunud-sunod na trahedya sa pamilya.",
+              "o": [
+                "Gusto niyang yumaman.",
+                "Inutusan siya ni Padre Camorra.",
+                "Hinahanap niya si Basilio."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "lampara",
+          "title": "Ang Lampara",
+          "src": "Sariling buod ng mga kabanata ng kasalan ng El Filibusterismo (José Rizal, 1891).",
+          "paras": [
+            "Nang makalaya si Basilio, puno na ng hinanakit ang kanyang puso: patay na si Juli, at nasira ang kanyang pag-aaral. Pumayag na siyang tumulong kay Simoun.",
+            "Ang balak ni Simoun: sa kasal nina Paulita Gomez at Juanito Pelaez, na dadaluhan ng matataas na opisyal at prayle, magbibigay siya ng isang magandang lamparang hugis-granada. Kapag itinaas ang mitsa nito, sasabog ito at wawasakin ang buong bahay. Ito ang hudyat ng pag-aalsa.",
+            "Ngunit ipinagtapat ni Basilio kay Isagani ang panganib. Mahal pa rin ni Isagani si Paulita, kahit ikinasal na ito sa iba. Tumakbo siya sa loob ng bahay, dinampot ang lampara at itinapon ito sa ilog. Nabigo ang balak ni Simoun."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Bakit pumayag na si Basilio sa balak ni Simoun?",
+              "a": "Dahil sa sunud-sunod na kawalang-katarungang dinanas niya",
+              "o": [
+                "Dahil binayaran siya ni Simoun",
+                "Dahil kaibigan niya si Juanito Pelaez",
+                "Dahil gusto niyang dumalo sa kasal"
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Ano ang ipinakikita ng ginawa ni Isagani?",
+              "a": "Isang pag-ibig at kabutihang handang magsakripisyo, kahit para sa taong hindi na kanya",
+              "o": [
+                "Paghihiganti kay Paulita",
+                "Pagsunod sa utos ni Simoun",
+                "Takot sa mga opisyal"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "theme",
+              "q": "Ano ang maaaring ipinahihiwatig ng pagkabigo ng balak ni Simoun?",
+              "a": "Hindi makakamit ang tunay na pagbabago sa pamamagitan ng paghihiganti at karahasan.",
+              "o": [
+                "Kulang lamang sa pulbura ang lampara.",
+                "Mas magaling si Isagani sa mahika.",
+                "Walang suliranin ang lipunan."
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "Paano dapat sasabog ang lampara?",
+              "a": "Kapag itinaas ang mitsa nito",
+              "o": [
+                "Kapag inihulog sa ilog",
+                "Kapag tinamaan ng araw",
+                "Kapag binuksan ang pinto"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "florentino",
+          "title": "Ang Huling Kabanata",
+          "src": "Sariling buod ng huling kabanata ng El Filibusterismo (José Rizal, 1891).",
+          "paras": [
+            "Sugatan at hinahabol, tumakas si Simoun sa bahay ni Padre Florentino sa tabing-dagat. Nang malaman niyang darating ang mga guardia civil, uminom siya ng lason.",
+            "Bago mamatay ay ipinagtapat niya sa pari ang lahat. Mahinahong sumagot si Padre Florentino. Hindi raw pinagpapala ng Diyos ang paghihiganti at karahasan. Ang kalayaan ay dapat pagsikapan ng mga taong may malinis na budhi at handang magsakripisyo, at nakukuha ito sa pagpapakabuti at pagmamahal sa bayan, hindi sa poot.",
+            "Nang mamatay si Simoun, kinuha ni Padre Florentino ang kanyang kaban ng kayamanan at itinapon ito sa dagat. Ipinanalangin niyang ingatan ito ng dagat, at lumitaw lamang ito kapag gagamitin na sa marangal at banal na layunin."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing aral ng huling kabanata?",
+              "a": "Ang tunay na kalayaan ay nakakamit ng mga taong may malinis na layunin at handang magsakripisyo, hindi ng paghihiganti.",
+              "o": [
+                "Ang kayamanan ang susi sa kalayaan.",
+                "Mas mabuting tumakas kaysa harapin ang problema.",
+                "Dapat itapon sa dagat ang lahat ng salapi."
+              ],
+              "u": true
+            },
+            {
+              "t": "symbol",
+              "q": "Ano ang isinisimbolo ng pagtatapon ng kayamanan sa dagat?",
+              "a": "Na hindi dapat gamitin ang yaman sa masamang layunin, at hihintayin ang panahong gagamitin ito sa kabutihan",
+              "o": [
+                "Na walang halaga ang kayamanan ni Simoun",
+                "Na nagagalit si Padre Florentino kay Simoun",
+                "Na mahilig mangisda ang pari"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Paano ilalarawan si Padre Florentino?",
+              "a": "Mahinahon, marunong at may malinis na kalooban",
+              "o": [
+                "Mapaghiganti at marahas",
+                "Sakim sa kayamanan",
+                "Duwag at sinungaling"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Batay sa sinabi ni Padre Florentino, sino ang inaasahan ni Rizal na magdadala ng pagbabago?",
+              "a": "Ang mga kabataang may malinis na budhi at handang magsakripisyo",
+              "o": [
+                "Ang mga mayayamang mag-aalahas",
+                "Ang mga guardia civil",
+                "Ang mga dayuhang mangangalakal"
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "maria-clara",
+          "title": "Ang Balitang Nagpatigil kay Simoun",
+          "src": "Sariling buod ng mga kabanata bago ang unang balak na pag-aalsa ng El Filibusterismo (José Rizal, 1891).",
+          "paras": [
+            "May isang balak na pag-aalsa si Simoun bago pa ang kasalan. Kasama sa layunin niya ang pagsagip kay Maria Clara mula sa kumbento ng Santa Clara, kung saan siya nanatili mula nang akalain niyang patay na si Ibarra.",
+            "Ngunit sa mismong araw ng balak, dumating ang balita: namatay na si Maria Clara noong hapon ding iyon. Nanghina si Simoun. Hindi natuloy ang pag-aalsa.",
+            "Ipinakikita ng pangyayaring ito na sa likod ng kanyang mga balak para sa bayan ay may sugat na personal. Ang paghihiganti ni Simoun ay hindi lamang para sa bayan kundi para rin sa sarili niyang nawala."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Ano ang mahihinuha sa hindi pagtuloy ng pag-aalsa matapos mamatay si Maria Clara?",
+              "a": "Malaking bahagi ng layunin ni Simoun ang personal: ang mabawi si Maria Clara.",
+              "o": [
+                "Natakot si Simoun sa mga guardia civil.",
+                "Wala nang armas si Simoun.",
+                "Si Maria Clara ang pinuno ng pag-aalsa."
+              ],
+              "at": [
+                1,
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng ikatlong talata?",
+              "a": "Ipaliwanag ang mas malalim na kahulugan ng pangyayari sa pagkatao ni Simoun",
+              "o": [
+                "Magbigay ng bagong tauhan",
+                "Ilarawan ang kumbento ng Santa Clara",
+                "Isalaysay ang kasal nina Paulita at Juanito"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "mood",
+              "q": "Anong damdamin ang nangingibabaw sa bahaging ito?",
+              "a": "pagkabigo at dalamhati",
+              "o": [
+                "tagumpay at saya",
+                "galit at tapang",
+                "katatawanan"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"nanghina\" ay nangangahulugang…",
+              "a": "nawalan ng lakas o sigla",
+              "o": [
+                "lumakas",
+                "nagalit",
+                "tumakbo"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

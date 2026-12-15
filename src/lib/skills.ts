@@ -3,20 +3,40 @@
 // This file is also compiled into the server (it checks skill ids), so it holds data only.
 import { EARLY_MATH } from './skills-math-early.js'
 import { EARLY_READ } from './skills-read-early.js'
+import { G23_MATH } from './skills-math-g23.js'
+import { G23_READ } from './skills-read-g23.js'
+import { G46_MATH } from './skills-math-g46.js'
+import { G46_READ } from './skills-read-g46.js'
+import { G710_MATH } from './skills-math-g710.js'
+import { G710_READ } from './skills-read-g710.js'
+import { G36_SCI } from './skills-sci-g36.js'
+import { G710_SCI } from './skills-sci-g710.js'
+import { SHS } from './skills-shs.js'
 
-export type Subject = 'math' | 'read' | 'fil'
-/** Levels a learner can be on: Pre-K1 is age 3, Pre-K2 age 4, Kindergarten age 5. */
-export type Stage = 'prek1' | 'prek2' | 'k' | 'g1'
+export type Subject = 'math' | 'read' | 'fil' | 'sci'
+/** Levels a learner can be on: Pre-K1 is age 3, Pre-K2 age 4, Kindergarten age 5, then Grades 1 to 12. */
+export type Stage = 'prek1' | 'prek2' | 'k' | 'g1' | 'g2' | 'g3' | 'g4' | 'g5' | 'g6' | 'g7' | 'g8' | 'g9' | 'g10' | 'g11' | 'g12'
 
 export const STAGES: { id: Stage; title: string; ages: string }[] = [
   { id: 'prek1', title: 'Pre-K1', ages: 'Age 3' },
   { id: 'prek2', title: 'Pre-K2', ages: 'Age 4' },
   { id: 'k', title: 'Kindergarten', ages: 'Age 5' },
-  { id: 'g1', title: 'Grade 1', ages: 'Age 6 and up' },
+  { id: 'g1', title: 'Grade 1', ages: 'Age 6' },
+  { id: 'g2', title: 'Grade 2', ages: 'Age 7' },
+  { id: 'g3', title: 'Grade 3', ages: 'Age 8' },
+  { id: 'g4', title: 'Grade 4', ages: 'Age 9' },
+  { id: 'g5', title: 'Grade 5', ages: 'Age 10' },
+  { id: 'g6', title: 'Grade 6', ages: 'Age 11' },
+  { id: 'g7', title: 'Grade 7', ages: 'Age 12' },
+  { id: 'g8', title: 'Grade 8', ages: 'Age 13' },
+  { id: 'g9', title: 'Grade 9', ages: 'Age 14' },
+  { id: 'g10', title: 'Grade 10', ages: 'Age 15' },
+  { id: 'g11', title: 'Grade 11', ages: 'Age 16' },
+  { id: 'g12', title: 'Grade 12', ages: 'Age 17' },
 ]
 export const stageOf = (id: Stage) => STAGES.find(s => s.id === id) ?? STAGES[STAGES.length - 1]
 /** Pre-readers: every instruction is spoken, a grown-up sits with them, and the wording is gentler. */
-export const isYoung = (stage: Stage) => stage !== 'g1'
+export const isYoung = (stage: Stage) => stage === 'prek1' || stage === 'prek2' || stage === 'k'
 
 export interface Skill {
   id: string
@@ -42,7 +62,7 @@ const GRADE1: Skill[] = [
   { id: 'fil-pantig2', stage: 'g1', subject: 'fil', title: 'Abakada words', sub: 'Mga salita: bata, tasa, gatas', lesson: 'listen', pack: 'grade1-week2' },
 ]
 
-export const SKILLS: Skill[] = [...GRADE1, ...EARLY_MATH, ...EARLY_READ]
+export const SKILLS: Skill[] = [...GRADE1, ...EARLY_MATH, ...EARLY_READ, ...G23_MATH, ...G23_READ, ...G46_MATH, ...G46_READ, ...G710_MATH, ...G710_READ, ...G36_SCI, ...G710_SCI, ...SHS]
 
 export const skillById = (id: string): Skill | undefined => SKILLS.find(s => s.id === id)
 export const SKILL_IDS = new Set(SKILLS.map(s => s.id))

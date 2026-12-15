@@ -59,7 +59,7 @@ export function lastDays(skill: Skill, o: { warm: string; objects: string; stret
         'Close: everyone says one thing they can do now that they could not do on Day 1.',
       ],
       resources: ['The missed questions from Day 4', o.objects.charAt(0).toUpperCase() + o.objects.slice(1), 'A fresh worksheet (each print has new questions)'],
-      check: `Retest the reteach group. Record who has now passed. A learner still below ${passMark} keeps working with real things next week. They do not move on yet.`,
+      check: `Retest the reteach group. Record who has now passed. A learner still below ${passMark} keeps working ${/^g([1-3])$|^prek|^k$/.test(skill.stage) ? 'with real things' : 'on this unit, with worked examples'} next week. They do not move on yet.`,
     },
   ]
 }

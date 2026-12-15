@@ -1,0 +1,901 @@
+{
+  "id": "grade6-sci-week1",
+  "title": "Grade 6 science, week 1",
+  "grade": "6",
+  "week": 1,
+  "skills": [
+    "g6-sci-ecosystems",
+    "g6-sci-electricity"
+  ],
+  "lessons": {
+    "g6-sci-ecosystems": {
+      "mix": {
+        "label": 1.4,
+        "sort": 1.6,
+        "why": 1.4
+      },
+      "learn": {
+        "fig": {
+          "k": "chain",
+          "stages": [
+            "grass",
+            "grasshopper",
+            "frog",
+            "snake"
+          ]
+        },
+        "lines": [
+          "An ecosystem is all the living and non-living things in a place, working together.",
+          "Producers (plants and algae) make food from sunlight. Consumers eat plants or animals. Decomposers break down dead things.",
+          "A food chain shows who eats whom. The arrow points to the eater. Food chains that connect make a food web.",
+          "The Philippines has rich ecosystems: coral reefs, mangrove forests and rainforests."
+        ],
+        "ph": [
+          {
+            "t": "Tubbataha Reefs",
+            "text": "In the middle of the Sulu Sea, the Tubbataha Reefs are full of corals, fish, sea turtles and sharks. They are protected so that fish can breed and spread to nearby fishing grounds."
+          },
+          {
+            "t": "Mangroves along the coast",
+            "text": "Bakawan trees grow in salty mud along the shore. Their tangled roots slow down big waves and give young fish and crabs a safe place to grow."
+          },
+          {
+            "t": "The Philippine eagle",
+            "text": "The Philippine eagle lives in the rainforests of Mindanao, Luzon, Samar and Leyte. It needs a large forest to hunt in. When forests are cut, the eagle loses its home."
+          }
+        ]
+      },
+      "label": [
+        {
+          "title": "Rice field food chain",
+          "kind": "chain",
+          "fig": {
+            "k": "chain"
+          },
+          "missQ": "What is missing from this rice field food chain?",
+          "parts": [
+            {
+              "k": "rice",
+              "en": "rice plant",
+              "does": "it makes its own food from sunlight",
+              "jobQ": "In the rice field food chain, which one is the producer?"
+            },
+            {
+              "k": "rat",
+              "en": "rat",
+              "does": "it eats the rice grains"
+            },
+            {
+              "k": "snake",
+              "en": "snake",
+              "does": "it eats the rat"
+            },
+            {
+              "k": "hawk",
+              "en": "hawk",
+              "does": "it eats the snake"
+            }
+          ]
+        },
+        {
+          "title": "Rainforest food chain",
+          "kind": "chain",
+          "fig": {
+            "k": "chain"
+          },
+          "missQ": "What is missing from this rainforest food chain?",
+          "parts": [
+            {
+              "k": "leaves",
+              "en": "tree leaves",
+              "does": "they make food from sunlight",
+              "jobQ": "In the rainforest food chain, which one is the producer?"
+            },
+            {
+              "k": "lemur",
+              "en": "flying lemur (kagwang)",
+              "does": "it eats the leaves"
+            },
+            {
+              "k": "eagle",
+              "en": "Philippine eagle",
+              "does": "it hunts the flying lemur",
+              "jobQ": "In the rainforest food chain, which one is the top predator?"
+            }
+          ]
+        },
+        {
+          "title": "Ocean food chain",
+          "kind": "chain",
+          "fig": {
+            "k": "chain"
+          },
+          "missQ": "What is missing from this ocean food chain?",
+          "parts": [
+            {
+              "k": "phyto",
+              "en": "tiny floating plants (phytoplankton)",
+              "does": "they make food from sunlight in the water",
+              "jobQ": "In the ocean food chain, which one is the producer?"
+            },
+            {
+              "k": "zoo",
+              "en": "tiny floating animals (zooplankton)",
+              "does": "they eat the tiny plants"
+            },
+            {
+              "k": "sardine",
+              "en": "sardine (tamban)",
+              "does": "it eats the tiny animals"
+            },
+            {
+              "k": "tuna",
+              "en": "tuna",
+              "does": "it eats the sardines",
+              "jobQ": "In the ocean food chain, which one is the top predator?"
+            }
+          ]
+        },
+        {
+          "title": "Mangrove food chain",
+          "kind": "chain",
+          "fig": {
+            "k": "chain"
+          },
+          "missQ": "What is missing from this mangrove food chain?",
+          "parts": [
+            {
+              "k": "leaves",
+              "en": "mangrove leaves",
+              "does": "they make food from sunlight",
+              "jobQ": "In the mangrove food chain, which one is the producer?"
+            },
+            {
+              "k": "crab",
+              "en": "mangrove crab",
+              "does": "it eats fallen mangrove leaves"
+            },
+            {
+              "k": "heron",
+              "en": "heron",
+              "does": "it catches the crab",
+              "jobQ": "In the mangrove food chain, which one is the top predator?"
+            }
+          ]
+        },
+        {
+          "title": "Grassland food chain",
+          "kind": "chain",
+          "fig": {
+            "k": "chain"
+          },
+          "missQ": "What is missing from this grassland food chain?",
+          "parts": [
+            {
+              "k": "grass",
+              "en": "grass",
+              "does": "it makes its own food from sunlight",
+              "jobQ": "In the grassland food chain, which one is the producer?"
+            },
+            {
+              "k": "hopper",
+              "en": "grasshopper",
+              "does": "it eats the grass",
+              "jobQ": "In the grassland food chain, which one eats only plants?"
+            },
+            {
+              "k": "frog",
+              "en": "frog",
+              "does": "it eats the grasshopper"
+            },
+            {
+              "k": "snake",
+              "en": "snake",
+              "does": "it eats the frog"
+            }
+          ]
+        }
+      ],
+      "sort": [
+        {
+          "title": "Producer, consumer or decomposer?",
+          "ask": "What is its role in the ecosystem?",
+          "groups": [
+            {
+              "k": "prod",
+              "en": "Producer",
+              "tip": "It makes its own food from sunlight, like plants and algae.",
+              "which": "Which one is a producer?"
+            },
+            {
+              "k": "cons",
+              "en": "Consumer",
+              "tip": "It eats plants or other animals.",
+              "which": "Which one is a consumer?"
+            },
+            {
+              "k": "dec",
+              "en": "Decomposer",
+              "tip": "It breaks down dead plants and animals into the soil.",
+              "which": "Which one is a decomposer?"
+            }
+          ],
+          "things": [
+            {
+              "t": "grass",
+              "g": "prod"
+            },
+            {
+              "t": "a mango tree",
+              "g": "prod"
+            },
+            {
+              "t": "seaweed",
+              "g": "prod"
+            },
+            {
+              "t": "a rice plant",
+              "g": "prod"
+            },
+            {
+              "t": "a mangrove tree",
+              "g": "prod"
+            },
+            {
+              "t": "moss on a rock",
+              "g": "prod"
+            },
+            {
+              "t": "a carabao",
+              "g": "cons"
+            },
+            {
+              "t": "a Philippine eagle",
+              "g": "cons"
+            },
+            {
+              "t": "a goat",
+              "g": "cons"
+            },
+            {
+              "t": "a frog",
+              "g": "cons"
+            },
+            {
+              "t": "a tuna",
+              "g": "cons"
+            },
+            {
+              "t": "a grasshopper",
+              "g": "cons"
+            },
+            {
+              "t": "a snake",
+              "g": "cons"
+            },
+            {
+              "t": "a person",
+              "g": "cons"
+            },
+            {
+              "t": "a mushroom",
+              "g": "dec"
+            },
+            {
+              "t": "mold on old bread",
+              "g": "dec"
+            },
+            {
+              "t": "bacteria in the soil",
+              "g": "dec"
+            },
+            {
+              "t": "a fungus on a fallen log",
+              "g": "dec"
+            }
+          ]
+        },
+        {
+          "title": "Where does it live?",
+          "ask": "Which habitat does it live in?",
+          "groups": [
+            {
+              "k": "reef",
+              "en": "Coral reef",
+              "tip": "Warm, clear, shallow sea, built by tiny coral animals.",
+              "which": "Which one lives in a coral reef?"
+            },
+            {
+              "k": "mang",
+              "en": "Mangrove forest",
+              "tip": "Trees with tangled roots in salty mud along the coast.",
+              "which": "Which one lives in a mangrove forest?"
+            },
+            {
+              "k": "rain",
+              "en": "Rainforest",
+              "tip": "Tall trees and rain all year, on mountains and lowlands.",
+              "which": "Which one lives in a rainforest?"
+            }
+          ],
+          "things": [
+            {
+              "t": "a clownfish",
+              "g": "reef"
+            },
+            {
+              "t": "a giant clam (taklobo)",
+              "g": "reef"
+            },
+            {
+              "t": "a parrotfish",
+              "g": "reef"
+            },
+            {
+              "t": "a sea anemone",
+              "g": "reef"
+            },
+            {
+              "t": "a mudskipper",
+              "g": "mang"
+            },
+            {
+              "t": "a fiddler crab",
+              "g": "mang"
+            },
+            {
+              "t": "a mud crab (alimango)",
+              "g": "mang"
+            },
+            {
+              "t": "a bakawan tree",
+              "g": "mang"
+            },
+            {
+              "t": "a Philippine eagle",
+              "g": "rain"
+            },
+            {
+              "t": "a rufous hornbill (kalaw)",
+              "g": "rain"
+            },
+            {
+              "t": "a flying lemur (kagwang)",
+              "g": "rain"
+            },
+            {
+              "t": "a tarsier",
+              "g": "rain"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "snakes",
+          "q": "Farmers catch all the snakes in a rice field. What will most likely happen?",
+          "a": "The number of rats goes up.",
+          "o": [
+            "The number of rats goes down.",
+            "The rice grows faster.",
+            "The hawks get more food."
+          ],
+          "why": "Snakes eat rats. With no snakes, more rats survive and eat more rice."
+        },
+        {
+          "id": "mangroves",
+          "q": "Why are mangrove forests important to coastal towns?",
+          "a": "They protect the shore from big waves and are nurseries for fish.",
+          "o": [
+            "They make the sea water fresh.",
+            "They stop all rain.",
+            "They keep fish away."
+          ],
+          "why": "Mangrove roots slow waves and storm surges, and young fish and crabs hide among them."
+        },
+        {
+          "id": "dynamite",
+          "q": "Dynamite fishing breaks a coral reef. What happens to the fish there?",
+          "a": "They lose their homes and food, so there are fewer fish.",
+          "o": [
+            "There are more fish than before.",
+            "The fish grow bigger.",
+            "Nothing changes."
+          ],
+          "why": "Corals are homes and feeding places for reef fish. Broken reefs support far fewer fish."
+        },
+        {
+          "id": "sun",
+          "q": "Where does the energy in almost every food chain start?",
+          "a": "The Sun",
+          "o": [
+            "The soil",
+            "The water",
+            "The top predator"
+          ],
+          "why": "Producers use sunlight to make food. Every consumer gets energy from that food."
+        },
+        {
+          "id": "decomp",
+          "q": "What would happen if there were no decomposers?",
+          "a": "Dead plants and animals would pile up, and soil would lose nutrients.",
+          "o": [
+            "Plants would grow faster.",
+            "There would be more sunlight.",
+            "Nothing would change."
+          ],
+          "why": "Decomposers break down dead things and return nutrients to the soil for plants."
+        },
+        {
+          "id": "eagle",
+          "q": "Why is the Philippine eagle in danger of dying out?",
+          "a": "Its forest home is being cut down.",
+          "o": [
+            "It eats too much rice.",
+            "It cannot fly.",
+            "It lives in the sea."
+          ],
+          "why": "The eagle needs large forests to hunt and nest. Logging and kaingin destroy its habitat."
+        },
+        {
+          "id": "plastic",
+          "q": "Why is plastic trash in the sea harmful?",
+          "a": "Sea animals can eat it or get tangled in it.",
+          "o": [
+            "It feeds the corals.",
+            "It makes the water cleaner.",
+            "It turns into sand quickly."
+          ],
+          "why": "Turtles, fish and birds mistake plastic for food or get caught in it."
+        },
+        {
+          "id": "web",
+          "q": "What is a food web?",
+          "a": "Many food chains that connect",
+          "o": [
+            "A spider’s home",
+            "One plant and one animal",
+            "A list of non-living things"
+          ],
+          "why": "Most animals eat more than one thing, so food chains link up into a web."
+        },
+        {
+          "id": "producer",
+          "q": "Why are plants called producers?",
+          "a": "They make their own food from sunlight.",
+          "o": [
+            "They eat other animals.",
+            "They break down dead things.",
+            "They produce sounds."
+          ],
+          "why": "Plants use sunlight, water and air to make food. Every other living thing depends on that food."
+        },
+        {
+          "id": "protected",
+          "q": "Why are some reefs made into marine protected areas where fishing is not allowed?",
+          "a": "So fish can grow and breed, and spread to nearby waters",
+          "o": [
+            "So tourists can take the corals home",
+            "So the water gets colder",
+            "So no fish live there"
+          ],
+          "why": "Protected reefs fill up with fish, which then spill over into areas where people can fish."
+        },
+        {
+          "id": "bleach",
+          "q": "Corals turn white (bleach) when the sea gets too warm for a long time. What is the danger?",
+          "a": "The corals may die.",
+          "o": [
+            "The corals grow faster.",
+            "More fish come.",
+            "The sea gets cleaner."
+          ],
+          "why": "Bleached corals are stressed. If the water stays too warm, they can die."
+        },
+        {
+          "id": "tarsier",
+          "q": "Why should tourists not touch or flash cameras at tarsiers?",
+          "a": "Tarsiers are easily stressed, which can harm them.",
+          "o": [
+            "Tarsiers are dangerous predators.",
+            "Tarsiers like to be held.",
+            "Tarsiers are made of glass."
+          ],
+          "why": "Tarsiers are shy, mostly active at night, and stress can make them sick."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g6-sci-electricity": {
+      "mix": {
+        "circuit": 1.8,
+        "label": 1,
+        "sort": 1.4,
+        "why": 1.4
+      },
+      "learn": {
+        "fig": {
+          "k": "circuit",
+          "lit": true
+        },
+        "lines": [
+          "Electricity flows around a closed path called a circuit: from the battery, through wires and the bulb, and back.",
+          "A gap anywhere opens the circuit, and the bulb goes off. A switch opens and closes the gap.",
+          "Conductors, like most metals, let electricity through. Insulators, like rubber, plastic and wood, do not.",
+          "Magnets pull iron and steel. Like poles push apart; unlike poles pull together."
+        ],
+        "ph": [
+          {
+            "t": "A flashlight during a brownout",
+            "text": "Inside a flashlight, batteries, a strip of metal, a switch and a bulb make a circuit. Push the switch, the circuit closes, and the light turns on."
+          },
+          {
+            "t": "Wires after a typhoon",
+            "text": "After a typhoon, power lines may fall into floodwater. Stay far away and tell a grown-up to call the electric cooperative. Water conducts electricity."
+          },
+          {
+            "t": "Ref magnets",
+            "text": "Ref magnets stick because the refrigerator door is made of steel. They will not stick to a wooden cabinet."
+          }
+        ]
+      },
+      "circuit": {
+        "conductors": [
+          "steel spoon",
+          "iron nail",
+          "copper wire",
+          "strip of aluminum foil",
+          "steel paper clip",
+          "metal key"
+        ],
+        "insulators": [
+          "rubber band",
+          "plastic ruler",
+          "wooden stick",
+          "glass marble",
+          "piece of paper",
+          "rubber eraser",
+          "piece of cloth"
+        ]
+      },
+      "label": [
+        {
+          "title": "Parts of a circuit",
+          "kind": "parts",
+          "fig": {
+            "k": "circuit"
+          },
+          "nameQ": "What is the marked part of the circuit?",
+          "parts": [
+            {
+              "k": "battery",
+              "en": "battery",
+              "does": "giving the electricity that flows around the circuit",
+              "jobQ": "Which part gives the electricity?",
+              "whatQ": "What is the job of the battery?",
+              "hint": "It has a + end and a − end."
+            },
+            {
+              "k": "wire",
+              "en": "wire",
+              "does": "carrying electricity from one part to the next",
+              "jobQ": "Which part carries electricity between the other parts?",
+              "whatQ": "What is the job of the wire?",
+              "hint": "It joins all the parts in a loop."
+            },
+            {
+              "k": "bulb",
+              "en": "bulb",
+              "does": "changing electricity into light",
+              "jobQ": "Which part changes electricity into light?",
+              "whatQ": "What is the job of the bulb?",
+              "hint": "It is round and made of glass."
+            },
+            {
+              "k": "switch",
+              "en": "switch",
+              "does": "opening and closing the circuit to turn it off and on",
+              "jobQ": "Which part turns the bulb off and on?",
+              "whatQ": "What is the job of the switch?",
+              "hint": "It has a little lever that can lift up."
+            }
+          ]
+        }
+      ],
+      "sort": [
+        {
+          "title": "Conductor or insulator?",
+          "ask": "Does electricity flow through it?",
+          "groups": [
+            {
+              "k": "cond",
+              "en": "Conductor",
+              "tip": "Electricity flows through it. Most metals are conductors.",
+              "which": "Which one is a conductor of electricity?"
+            },
+            {
+              "k": "ins",
+              "en": "Insulator",
+              "tip": "Electricity does not flow through it: rubber, plastic, wood, glass, cloth.",
+              "which": "Which one is an insulator?"
+            }
+          ],
+          "things": [
+            {
+              "t": "a copper wire",
+              "g": "cond"
+            },
+            {
+              "t": "an iron nail",
+              "g": "cond"
+            },
+            {
+              "t": "a steel spoon",
+              "g": "cond"
+            },
+            {
+              "t": "aluminum foil",
+              "g": "cond"
+            },
+            {
+              "t": "a steel paper clip",
+              "g": "cond"
+            },
+            {
+              "t": "a metal key",
+              "g": "cond"
+            },
+            {
+              "t": "a silver ring",
+              "g": "cond"
+            },
+            {
+              "t": "a rubber band",
+              "g": "ins"
+            },
+            {
+              "t": "a plastic ruler",
+              "g": "ins"
+            },
+            {
+              "t": "a wooden stick",
+              "g": "ins"
+            },
+            {
+              "t": "a glass marble",
+              "g": "ins"
+            },
+            {
+              "t": "a piece of paper",
+              "g": "ins"
+            },
+            {
+              "t": "a rubber eraser",
+              "g": "ins"
+            },
+            {
+              "t": "a cotton cloth",
+              "g": "ins"
+            }
+          ]
+        },
+        {
+          "title": "Does a magnet pull it?",
+          "ask": "Will a magnet pull it?",
+          "groups": [
+            {
+              "k": "mag",
+              "en": "Magnetic",
+              "tip": "A magnet pulls it. Things made of iron or steel are magnetic.",
+              "which": "Which one will a magnet pull?"
+            },
+            {
+              "k": "non",
+              "en": "Not magnetic",
+              "tip": "A magnet does not pull it: plastic, wood, glass, paper, rubber, aluminum, copper, gold.",
+              "which": "Which one will a magnet NOT pull?"
+            }
+          ],
+          "things": [
+            {
+              "t": "an iron nail",
+              "g": "mag"
+            },
+            {
+              "t": "a steel paper clip",
+              "g": "mag"
+            },
+            {
+              "t": "a steel safety pin",
+              "g": "mag"
+            },
+            {
+              "t": "an iron screw",
+              "g": "mag"
+            },
+            {
+              "t": "a refrigerator door",
+              "g": "mag"
+            },
+            {
+              "t": "an aluminum soft-drink can",
+              "g": "non"
+            },
+            {
+              "t": "a copper wire",
+              "g": "non"
+            },
+            {
+              "t": "a plastic spoon",
+              "g": "non"
+            },
+            {
+              "t": "a wooden pencil",
+              "g": "non"
+            },
+            {
+              "t": "a glass marble",
+              "g": "non"
+            },
+            {
+              "t": "a rubber eraser",
+              "g": "non"
+            },
+            {
+              "t": "a gold ring",
+              "g": "non"
+            },
+            {
+              "t": "a sheet of paper",
+              "g": "non"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "socket",
+          "q": "Why must you never poke anything into a wall socket?",
+          "a": "Electricity from it can badly hurt or kill you.",
+          "o": [
+            "It makes the lights brighter.",
+            "It charges the object.",
+            "It is safe if you are quick."
+          ],
+          "why": "Wall sockets carry strong electricity. Only batteries are safe for school circuits."
+        },
+        {
+          "id": "coat",
+          "q": "Why are electric wires covered with plastic or rubber?",
+          "a": "Plastic and rubber are insulators that keep electricity in the wire.",
+          "o": [
+            "To make the wires heavier",
+            "Plastic conducts electricity better",
+            "To make the wires magnetic"
+          ],
+          "why": "The covering stops electricity from flowing into people or other wires."
+        },
+        {
+          "id": "wet",
+          "q": "Why should you never touch a switch or plug with wet hands?",
+          "a": "Water can carry electricity to your body.",
+          "o": [
+            "Water makes switches stronger.",
+            "Water stops electricity.",
+            "Wet hands slip off."
+          ],
+          "why": "Water with dissolved salts conducts electricity, so wet hands can lead to a shock."
+        },
+        {
+          "id": "series",
+          "q": "Two bulbs are on one single loop of wire. One bulb breaks. What happens to the other?",
+          "a": "It goes out too.",
+          "o": [
+            "It gets brighter.",
+            "It stays the same.",
+            "It starts to blink."
+          ],
+          "why": "In one single loop (a series circuit), a broken bulb opens the whole path."
+        },
+        {
+          "id": "parallel",
+          "q": "House lights are wired on separate paths. One bulb breaks. What happens to the others?",
+          "a": "They stay on.",
+          "o": [
+            "They all go out.",
+            "They all get dimmer.",
+            "They turn into magnets."
+          ],
+          "why": "In a parallel circuit, each bulb has its own path, so the others still work."
+        },
+        {
+          "id": "poles",
+          "q": "You bring the north poles of two magnets together. What happens?",
+          "a": "They push each other away.",
+          "o": [
+            "They pull together.",
+            "Nothing at all.",
+            "They lose their magnetism."
+          ],
+          "why": "Like poles repel (push apart). Unlike poles attract (pull together)."
+        },
+        {
+          "id": "unlike",
+          "q": "The north pole of one magnet meets the south pole of another. What happens?",
+          "a": "They pull together.",
+          "o": [
+            "They push apart.",
+            "They melt.",
+            "Nothing at all."
+          ],
+          "why": "Unlike poles attract."
+        },
+        {
+          "id": "compass",
+          "q": "What does the needle of a compass do?",
+          "a": "It points north and south, because it is a small magnet.",
+          "o": [
+            "It points to the nearest store.",
+            "It spins all the time.",
+            "It points to the Sun."
+          ],
+          "why": "A compass needle is a magnet. The Earth’s magnetism lines it up north–south."
+        },
+        {
+          "id": "save",
+          "q": "Which habit saves electricity at home?",
+          "a": "Turning off lights and fans when leaving a room",
+          "o": [
+            "Leaving the TV on all night",
+            "Opening the ref door often",
+            "Charging phones all day after they are full"
+          ],
+          "why": "Using electricity only when needed saves energy and money."
+        },
+        {
+          "id": "fallen",
+          "q": "After a typhoon you see a power line lying in a puddle. What should you do?",
+          "a": "Stay far away and tell a grown-up to report it.",
+          "o": [
+            "Move it with a stick",
+            "Splash in the puddle",
+            "Touch it to see if it is on"
+          ],
+          "why": "A fallen line may still carry electricity, and water conducts it."
+        },
+        {
+          "id": "aluminum",
+          "q": "Why does a magnet not pick up an aluminum soft-drink can?",
+          "a": "Aluminum is not a magnetic metal.",
+          "o": [
+            "The can is too heavy.",
+            "Aluminum is an insulator of heat.",
+            "The can is empty."
+          ],
+          "why": "Magnets pull iron and steel. Aluminum, copper and gold are metals but are not magnetic."
+        },
+        {
+          "id": "battery",
+          "q": "In a flashlight, what gives the energy to light the bulb?",
+          "a": "The batteries",
+          "o": [
+            "The switch",
+            "The glass cover",
+            "The plastic case"
+          ],
+          "why": "Batteries store energy and push electricity around the circuit."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

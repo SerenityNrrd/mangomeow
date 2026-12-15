@@ -1,0 +1,612 @@
+{
+  "id": "grade3-sci-week4",
+  "title": "Grade 3 science, week 4",
+  "grade": "3",
+  "week": 4,
+  "skills": [
+    "g3-sci-weather"
+  ],
+  "lessons": {
+    "g3-sci-weather": {
+      "hear": true,
+      "mix": {
+        "sort": 1.2,
+        "label": 1,
+        "why": 1.2
+      },
+      "learn": {
+        "fig": {
+          "k": "cycle",
+          "stages": [
+            "evaporation",
+            "condensation",
+            "precipitation",
+            "collection"
+          ]
+        },
+        "lines": [
+          "Weather is what the air and sky are like today: sunny, rainy, cloudy, windy or stormy.",
+          "The Sun heats water. It rises as water vapor, cools into clouds, and falls as rain.",
+          "The Philippines has a wet season and a dry season.",
+          "When a typhoon comes, listen to PAGASA and your barangay, and stay safe."
+        ],
+        "fil": "panahon (weather) · maaraw · maulan · maulap · mahangin · bagyo",
+        "ph": [
+          {
+            "t": "Rainy season",
+            "text": "From about June, the rainy season starts. Families take out umbrellas and boots, and farmers plant rice because the fields have water."
+          },
+          {
+            "t": "A typhoon is coming",
+            "text": "The radio says PAGASA has raised a wind signal for your province. Your family keeps water, food, a flashlight and a radio ready, and listens for what the barangay says to do."
+          },
+          {
+            "t": "Drying fish in the sun",
+            "text": "In fishing towns, people dry fish (tuyo) on racks on sunny days. The Sun’s heat makes the water in the fish evaporate."
+          }
+        ]
+      },
+      "sort": [
+        {
+          "title": "What is the weather?",
+          "ask": "What is the weather like?",
+          "groups": [
+            {
+              "k": "sunny",
+              "en": "Sunny",
+              "fil": "Maaraw",
+              "tip": "The Sun shines in a clear sky."
+            },
+            {
+              "k": "rainy",
+              "en": "Rainy",
+              "fil": "Maulan",
+              "tip": "Water falls from the clouds."
+            },
+            {
+              "k": "cloudy",
+              "en": "Cloudy",
+              "fil": "Maulap",
+              "tip": "Clouds cover the sky, but no rain falls."
+            },
+            {
+              "k": "windy",
+              "en": "Windy",
+              "fil": "Mahangin",
+              "tip": "Moving air pushes leaves, kites and clothes."
+            },
+            {
+              "k": "stormy",
+              "en": "Stormy",
+              "fil": "Mabagyo",
+              "tip": "Very strong wind and heavy rain, sometimes with thunder and lightning."
+            }
+          ],
+          "things": [
+            {
+              "t": "The sky is clear and the Sun is shining bright.",
+              "g": "sunny"
+            },
+            {
+              "t": "Clothes dry fast on the line, and you need a hat.",
+              "g": "sunny",
+              "x": [
+                "windy"
+              ]
+            },
+            {
+              "t": "Drops of water fall from the clouds, and puddles form.",
+              "g": "rainy",
+              "x": [
+                "stormy",
+                "cloudy"
+              ]
+            },
+            {
+              "t": "You need an umbrella and boots to walk to school.",
+              "g": "rainy",
+              "x": [
+                "stormy",
+                "cloudy"
+              ]
+            },
+            {
+              "t": "Gray clouds hide the Sun, but no rain falls.",
+              "g": "cloudy"
+            },
+            {
+              "t": "You cannot see the Sun, and the ground stays dry.",
+              "g": "cloudy",
+              "x": [
+                "windy"
+              ]
+            },
+            {
+              "t": "Leaves blow off the trees, and kites fly high.",
+              "g": "windy",
+              "x": [
+                "stormy",
+                "cloudy"
+              ]
+            },
+            {
+              "t": "Your hair blows around, and the clothes on the line flap.",
+              "g": "windy",
+              "x": [
+                "stormy",
+                "cloudy",
+                "sunny"
+              ]
+            },
+            {
+              "t": "Very strong winds bend trees, and heavy rain falls all day.",
+              "g": "stormy",
+              "x": [
+                "rainy",
+                "windy",
+                "cloudy"
+              ]
+            },
+            {
+              "t": "Thunder booms, lightning flashes, and rain pours down hard.",
+              "g": "stormy",
+              "x": [
+                "rainy",
+                "cloudy"
+              ]
+            },
+            {
+              "t": "sunny picture",
+              "g": "sunny",
+              "fig": {
+                "k": "sky",
+                "w": "sunny"
+              },
+              "ask": "What weather does the picture show?",
+              "x": []
+            },
+            {
+              "t": "rainy picture",
+              "g": "rainy",
+              "fig": {
+                "k": "sky",
+                "w": "rainy"
+              },
+              "ask": "What weather does the picture show?",
+              "x": [
+                "stormy",
+                "cloudy"
+              ]
+            },
+            {
+              "t": "cloudy picture",
+              "g": "cloudy",
+              "fig": {
+                "k": "sky",
+                "w": "cloudy"
+              },
+              "ask": "What weather does the picture show?",
+              "x": [
+                "rainy"
+              ]
+            },
+            {
+              "t": "windy picture",
+              "g": "windy",
+              "fig": {
+                "k": "sky",
+                "w": "windy"
+              },
+              "ask": "What weather does the picture show?",
+              "x": [
+                "stormy"
+              ]
+            },
+            {
+              "t": "stormy picture",
+              "g": "stormy",
+              "fig": {
+                "k": "sky",
+                "w": "stormy"
+              },
+              "ask": "What weather does the picture show?",
+              "x": [
+                "rainy",
+                "windy",
+                "cloudy"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Safe or not safe in a storm?",
+          "ask": "In a storm, is this safe or not safe?",
+          "groups": [
+            {
+              "k": "safe",
+              "en": "Safe",
+              "fil": "Ligtas",
+              "tip": "It keeps you away from wind, water, lightning and falling things.",
+              "which": "Which one is safe to do in a storm?"
+            },
+            {
+              "k": "unsafe",
+              "en": "Not safe",
+              "fil": "Hindi ligtas",
+              "tip": "It puts you near strong wind, deep water, lightning or falling things.",
+              "which": "Which one is NOT safe in a storm?"
+            }
+          ],
+          "things": [
+            {
+              "t": "staying indoors, away from windows",
+              "g": "safe"
+            },
+            {
+              "t": "listening to the radio for news",
+              "g": "safe"
+            },
+            {
+              "t": "keeping a flashlight ready",
+              "g": "safe"
+            },
+            {
+              "t": "going to the evacuation center when told",
+              "g": "safe"
+            },
+            {
+              "t": "charging phones before the storm",
+              "g": "safe"
+            },
+            {
+              "t": "storing clean drinking water",
+              "g": "safe"
+            },
+            {
+              "t": "swimming in the sea",
+              "g": "unsafe"
+            },
+            {
+              "t": "playing in floodwater",
+              "g": "unsafe"
+            },
+            {
+              "t": "standing under a tall tree",
+              "g": "unsafe"
+            },
+            {
+              "t": "flying a kite",
+              "g": "unsafe"
+            },
+            {
+              "t": "crossing a flooded river",
+              "g": "unsafe"
+            },
+            {
+              "t": "touching fallen electric wires",
+              "g": "unsafe"
+            }
+          ]
+        }
+      ],
+      "label": [
+        {
+          "title": "The water cycle",
+          "kind": "cycle",
+          "bare": true,
+          "fig": {
+            "k": "cycle"
+          },
+          "missQ": "Which step of the water cycle is missing?",
+          "nextQ": "In the water cycle, what comes right after {x}?",
+          "parts": [
+            {
+              "k": "evap",
+              "en": "evaporation",
+              "does": "the Sun heats water, and it rises into the air as water vapor",
+              "jobQ": "Which step is the Sun heating water so it rises as vapor?",
+              "whatQ": "What happens in evaporation?"
+            },
+            {
+              "k": "cond",
+              "en": "condensation",
+              "does": "water vapor cools into tiny drops that make clouds",
+              "jobQ": "Which step makes clouds form?",
+              "whatQ": "What happens in condensation?"
+            },
+            {
+              "k": "prec",
+              "en": "precipitation",
+              "does": "water falls from the clouds as rain",
+              "jobQ": "Which step is rain falling from the clouds?",
+              "whatQ": "What happens in precipitation?"
+            },
+            {
+              "k": "coll",
+              "en": "collection",
+              "does": "water gathers in rivers, lakes and the sea",
+              "jobQ": "Which step is water gathering in rivers and the sea?",
+              "whatQ": "What happens in collection?"
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "typhoon",
+          "q": "PAGASA says a typhoon is coming to your town. What should your family do?",
+          "a": "Listen to the news and get ready.",
+          "o": [
+            "Go swimming at the beach.",
+            "Fly a kite outside.",
+            "Climb a tall tree."
+          ],
+          "why": "Get water, food, a flashlight and a radio ready. Go to the evacuation center if the barangay tells you to."
+        },
+        {
+          "id": "thermo",
+          "q": "Which tool tells how hot or cold the air is?",
+          "a": "A thermometer",
+          "o": [
+            "A ruler",
+            "A weighing scale",
+            "A rain gauge"
+          ],
+          "why": "A thermometer measures temperature: how hot or cold something is."
+        },
+        {
+          "id": "vane",
+          "q": "Which tool shows which way the wind is blowing?",
+          "a": "A wind vane",
+          "o": [
+            "A thermometer",
+            "A rain gauge",
+            "A ruler"
+          ],
+          "why": "A wind vane turns and points to show where the wind comes from."
+        },
+        {
+          "id": "gauge",
+          "q": "Which tool measures how much rain has fallen?",
+          "a": "A rain gauge",
+          "o": [
+            "A wind vane",
+            "A thermometer",
+            "A clock"
+          ],
+          "why": "A rain gauge is a container with marks. It collects rain so you can measure it."
+        },
+        {
+          "id": "seasons",
+          "q": "What are the two main seasons in the Philippines?",
+          "a": "Wet season and dry season",
+          "o": [
+            "Winter and summer",
+            "Snow season and spring",
+            "Spring and autumn"
+          ],
+          "why": "The Philippines has a wet (rainy) season and a dry season. It does not get snow."
+        },
+        {
+          "id": "rainstart",
+          "q": "When does the rainy season usually start in the Philippines?",
+          "a": "Around June",
+          "o": [
+            "Around December",
+            "Around March",
+            "Around September"
+          ],
+          "why": "The rainy season usually starts around June, near the start of the school year."
+        },
+        {
+          "id": "raincome",
+          "q": "Where does the water in rain come from?",
+          "a": "Clouds made of tiny water drops",
+          "o": [
+            "Holes in the sky",
+            "The Sun",
+            "The wind"
+          ],
+          "why": "Water vapor cools into tiny drops that make clouds. When the drops get big, they fall as rain."
+        },
+        {
+          "id": "daynight",
+          "q": "Why do we have day and night?",
+          "a": "The Earth spins around once a day.",
+          "o": [
+            "The Sun goes to sleep.",
+            "Clouds cover the Sun at night.",
+            "The Moon pushes the Sun away."
+          ],
+          "why": "The Earth turns. Our side faces the Sun in the day and faces away from it at night."
+        },
+        {
+          "id": "lightning",
+          "q": "Thunder and lightning start while you are outside. Where is it safest to go?",
+          "a": "Inside a building",
+          "o": [
+            "Under a tall tree",
+            "Into an open field",
+            "Into the sea"
+          ],
+          "why": "Lightning often strikes tall things and open places. A building keeps you safer."
+        },
+        {
+          "id": "flood",
+          "q": "Why should children not wade or play in floodwater?",
+          "a": "It can carry germs and hide deep holes.",
+          "o": [
+            "It makes clothes clean.",
+            "It is always warm.",
+            "It is good for the skin."
+          ],
+          "why": "Floodwater can carry germs that cause sickness, such as leptospirosis, and it can hide open holes and sharp things."
+        },
+        {
+          "id": "noon",
+          "q": "Why is it usually hotter at noon than early in the morning?",
+          "a": "The Sun is high and heats the ground more.",
+          "o": [
+            "The Moon is closer at noon.",
+            "The clouds are warmer at noon.",
+            "The wind stops at noon."
+          ],
+          "why": "At noon the Sun is high in the sky, so its light heats the ground strongly."
+        },
+        {
+          "id": "umbrella",
+          "q": "Why might Lola use an umbrella on a sunny day?",
+          "a": "To shade herself from the hot Sun",
+          "o": [
+            "To catch rainwater",
+            "To fly like a kite",
+            "To make the Sun go away"
+          ],
+          "why": "An umbrella gives shade, which keeps you cooler and protects your skin."
+        }
+      ],
+      "say": {
+        "en": [
+          "Weather is what the air and sky are like today: sunny, rainy, cloudy, windy or stormy.",
+          "The Sun heats water. It rises as water vapor, cools into clouds, and falls as rain.",
+          "The Philippines has a wet season and a dry season.",
+          "When a typhoon comes, listen to PAGASA and your barangay, and stay safe.",
+          "What is the weather like?",
+          "Sunny",
+          "Rainy",
+          "Cloudy",
+          "Windy",
+          "Stormy",
+          "The sky is clear and the Sun is shining bright.",
+          "Clothes dry fast on the line, and you need a hat.",
+          "Drops of water fall from the clouds, and puddles form.",
+          "You need an umbrella and boots to walk to school.",
+          "Gray clouds hide the Sun, but no rain falls.",
+          "You cannot see the Sun, and the ground stays dry.",
+          "Leaves blow off the trees, and kites fly high.",
+          "Your hair blows around, and the clothes on the line flap.",
+          "Very strong winds bend trees, and heavy rain falls all day.",
+          "Thunder booms, lightning flashes, and rain pours down hard.",
+          "What weather does the picture show?",
+          "In a storm, is this safe or not safe?",
+          "Safe",
+          "Which one is safe to do in a storm?",
+          "Not safe",
+          "Which one is NOT safe in a storm?",
+          "staying indoors, away from windows",
+          "listening to the radio for news",
+          "keeping a flashlight ready",
+          "going to the evacuation center when told",
+          "charging phones before the storm",
+          "storing clean drinking water",
+          "swimming in the sea",
+          "playing in floodwater",
+          "standing under a tall tree",
+          "flying a kite",
+          "crossing a flooded river",
+          "touching fallen electric wires",
+          "Which step of the water cycle is missing?",
+          "evaporation",
+          "Which step is the Sun heating water so it rises as vapor?",
+          "What happens in evaporation?",
+          "In the water cycle, what comes right after evaporation?",
+          "condensation",
+          "Which step makes clouds form?",
+          "What happens in condensation?",
+          "In the water cycle, what comes right after condensation?",
+          "precipitation",
+          "Which step is rain falling from the clouds?",
+          "What happens in precipitation?",
+          "In the water cycle, what comes right after precipitation?",
+          "collection",
+          "Which step is water gathering in rivers and the sea?",
+          "What happens in collection?",
+          "In the water cycle, what comes right after collection?",
+          "PAGASA says a typhoon is coming to your town. What should your family do?",
+          "Which tool tells how hot or cold the air is?",
+          "Which tool shows which way the wind is blowing?",
+          "Which tool measures how much rain has fallen?",
+          "What are the two main seasons in the Philippines?",
+          "When does the rainy season usually start in the Philippines?",
+          "Where does the water in rain come from?",
+          "Why do we have day and night?",
+          "Thunder and lightning start while you are outside. Where is it safest to go?",
+          "Why should children not wade or play in floodwater?",
+          "Why is it usually hotter at noon than early in the morning?",
+          "Why might Lola use an umbrella on a sunny day?"
+        ],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": [
+    "/packs/media/en/charging-phones-before-the-storm.mp3",
+    "/packs/media/en/clothes-dry-fast-on-the-line-and-you-need-a-hat.mp3",
+    "/packs/media/en/cloudy.mp3",
+    "/packs/media/en/collection.mp3",
+    "/packs/media/en/condensation.mp3",
+    "/packs/media/en/crossing-a-flooded-river.mp3",
+    "/packs/media/en/drops-of-water-fall-from-the-clouds-and-puddles-form.mp3",
+    "/packs/media/en/evaporation.mp3",
+    "/packs/media/en/flying-a-kite.mp3",
+    "/packs/media/en/going-to-the-evacuation-center-when-told.mp3",
+    "/packs/media/en/gray-clouds-hide-the-sun-but-no-rain-falls.mp3",
+    "/packs/media/en/in-a-storm-is-this-safe-or-not-safe.mp3",
+    "/packs/media/en/in-the-water-cycle-what-comes-right-after-collection.mp3",
+    "/packs/media/en/in-the-water-cycle-what-comes-right-after-condensation.mp3",
+    "/packs/media/en/in-the-water-cycle-what-comes-right-after-evaporation.mp3",
+    "/packs/media/en/in-the-water-cycle-what-comes-right-after-precipitation.mp3",
+    "/packs/media/en/keeping-a-flashlight-ready.mp3",
+    "/packs/media/en/leaves-blow-off-the-trees-and-kites-fly-high.mp3",
+    "/packs/media/en/listening-to-the-radio-for-news.mp3",
+    "/packs/media/en/not-safe.mp3",
+    "/packs/media/en/pagasa-says-a-typhoon-is-coming-to-your-town-what-should-your-family-do.mp3",
+    "/packs/media/en/playing-in-floodwater.mp3",
+    "/packs/media/en/precipitation.mp3",
+    "/packs/media/en/rainy.mp3",
+    "/packs/media/en/safe.mp3",
+    "/packs/media/en/standing-under-a-tall-tree.mp3",
+    "/packs/media/en/staying-indoors-away-from-windows.mp3",
+    "/packs/media/en/storing-clean-drinking-water.mp3",
+    "/packs/media/en/stormy.mp3",
+    "/packs/media/en/sunny.mp3",
+    "/packs/media/en/swimming-in-the-sea.mp3",
+    "/packs/media/en/the-philippines-has-a-wet-season-and-a-dry-season.mp3",
+    "/packs/media/en/the-sky-is-clear-and-the-sun-is-shining-bright.mp3",
+    "/packs/media/en/the-sun-heats-water-it-rises-as-water-vapor-cools-into-clouds-and-falls-as-rain.mp3",
+    "/packs/media/en/thunder-and-lightning-start-while-you-are-outside-where-is-it-safest-to-go.mp3",
+    "/packs/media/en/thunder-booms-lightning-flashes-and-rain-pours-down-hard.mp3",
+    "/packs/media/en/touching-fallen-electric-wires.mp3",
+    "/packs/media/en/very-strong-winds-bend-trees-and-heavy-rain-falls-all-day.mp3",
+    "/packs/media/en/weather-is-what-the-air-and-sky-are-like-today-sunny-rainy-cloudy-windy-or-stormy.mp3",
+    "/packs/media/en/what-are-the-two-main-seasons-in-the-philippines.mp3",
+    "/packs/media/en/what-happens-in-collection.mp3",
+    "/packs/media/en/what-happens-in-condensation.mp3",
+    "/packs/media/en/what-happens-in-evaporation.mp3",
+    "/packs/media/en/what-happens-in-precipitation.mp3",
+    "/packs/media/en/what-is-the-weather-like.mp3",
+    "/packs/media/en/what-weather-does-the-picture-show.mp3",
+    "/packs/media/en/when-a-typhoon-comes-listen-to-pagasa-and-your-barangay-and-stay-safe.mp3",
+    "/packs/media/en/when-does-the-rainy-season-usually-start-in-the-philippines.mp3",
+    "/packs/media/en/where-does-the-water-in-rain-come-from.mp3",
+    "/packs/media/en/which-one-is-not-safe-in-a-storm.mp3",
+    "/packs/media/en/which-one-is-safe-to-do-in-a-storm.mp3",
+    "/packs/media/en/which-step-is-rain-falling-from-the-clouds.mp3",
+    "/packs/media/en/which-step-is-the-sun-heating-water-so-it-rises-as-vapor.mp3",
+    "/packs/media/en/which-step-is-water-gathering-in-rivers-and-the-sea.mp3",
+    "/packs/media/en/which-step-makes-clouds-form.mp3",
+    "/packs/media/en/which-step-of-the-water-cycle-is-missing.mp3",
+    "/packs/media/en/which-tool-measures-how-much-rain-has-fallen.mp3",
+    "/packs/media/en/which-tool-shows-which-way-the-wind-is-blowing.mp3",
+    "/packs/media/en/which-tool-tells-how-hot-or-cold-the-air-is.mp3",
+    "/packs/media/en/why-do-we-have-day-and-night.mp3",
+    "/packs/media/en/why-is-it-usually-hotter-at-noon-than-early-in-the-morning.mp3",
+    "/packs/media/en/why-might-lola-use-an-umbrella-on-a-sunny-day.mp3",
+    "/packs/media/en/why-should-children-not-wade-or-play-in-floodwater.mp3",
+    "/packs/media/en/windy.mp3",
+    "/packs/media/en/you-cannot-see-the-sun-and-the-ground-stays-dry.mp3",
+    "/packs/media/en/you-need-an-umbrella-and-boots-to-walk-to-school.mp3",
+    "/packs/media/en/your-hair-blows-around-and-the-clothes-on-the-line-flap.mp3"
+  ]
+}

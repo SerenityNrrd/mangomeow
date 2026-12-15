@@ -1,0 +1,135 @@
+{
+  "id": "grade9-math-week2",
+  "title": "Grade 9 math, week 2",
+  "grade": "9",
+  "week": 2,
+  "skills": [
+    "g9-variation",
+    "g9-radicals"
+  ],
+  "lessons": {
+    "g9-variation": {
+      "kinds": [
+        "direct",
+        "inverse",
+        "joint",
+        "combined",
+        "square",
+        "kconst",
+        "eqn",
+        "table",
+        "word",
+        "word",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Direct variation",
+          "body": [
+            "y = kx: when x doubles, y doubles. y ÷ x is always k."
+          ],
+          "ex": "direct"
+        },
+        {
+          "head": "Inverse variation",
+          "body": [
+            "y = k/x: when x doubles, y is halved. x × y is always k. More workers, fewer days."
+          ],
+          "ex": "inverse"
+        },
+        {
+          "head": "Joint and combined variation",
+          "body": [
+            "Jointly: z = kxy. Directly as x and inversely as y: z = kx/y.",
+            "Every problem: write the equation, find k from the first set of values, then use k for the new values."
+          ],
+          "ex": "joint"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g9-radicals": {
+      "kinds": [
+        "simplify",
+        "simplify",
+        "add",
+        "add",
+        "mult",
+        "ration",
+        "binom",
+        "eq",
+        "exp"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Simplest form",
+          "body": [
+            "Take out the largest perfect square: √72 = √36 × √2 = 6√2."
+          ],
+          "ex": "simplify"
+        },
+        {
+          "head": "Adding and multiplying",
+          "body": [
+            "Only like radicals add: 3√2 + 5√2 = 8√2, just like 3x + 5x. Simplify first; √8 is really 2√2.",
+            "To multiply, √a × √b = √(ab). Then simplify."
+          ],
+          "ex": "add"
+        },
+        {
+          "head": "Rationalising",
+          "body": [
+            "A simplest form has no square root in the denominator. Multiply the top and bottom by that square root."
+          ],
+          "ex": "ration"
+        },
+        {
+          "head": "Radical equations and rational exponents",
+          "body": [
+            "Square both sides to remove a square root, then check the answer in the original equation.",
+            "x^(m/n) is the nth root of x, raised to the power m: 8^(2/3) = 2² = 4."
+          ],
+          "ex": "exp"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

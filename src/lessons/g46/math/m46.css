@@ -1,0 +1,49 @@
+/* Grade 4 to 6 math lessons. A calm, plain look for older learners. Warm colours only (no blue or purple surfaces);
+   text and its background use the app's tokens, so high-contrast mode works. Drawings use the brown outline #6b3f12
+   on fixed light fills, with dark text (#2b2118) inside them. */
+.m46-q{display:grid;gap:8px;justify-items:center;width:100%}
+.m46-ask{font:600 18px/1.4 var(--display);max-width:38ch;text-wrap:pretty;margin:0}
+.m46-fil{font-size:14px;color:var(--soft);margin:-2px 0 0}
+.m46-big{font-size:clamp(24px,7vw,34px);display:flex;flex-wrap:wrap;gap:.25em;justify-content:center;align-items:center}
+.m46-fr{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+.m46-w{font-weight:700}
+.m46-ask .m23-frac,.m46-steps .m23-frac,.m46-line .m23-frac{font-size:.92em}
+.m46-ask .m23-frac b:first-child,.m46-steps .m23-frac b:first-child,.m46-line .m23-frac b:first-child{border-bottom-width:2px}
+.m46-opt{display:inline-flex;align-items:center;gap:2px}
+.ans button .m46-opt{font-size:22px}
+.m46-fig{width:100%;max-width:360px;height:auto;color:var(--ink);display:block}
+.m46-grid{max-width:340px}
+.m46-circle,.m46-spin{max-width:200px}
+.m46-bag{max-width:240px}
+.m46-graph{max-width:400px}
+/* Learn */
+.m46-learn{align-items:stretch;text-align:left}
+.m46-learn .m46-q,.m46-learn .ans,.m46-learn .btn,.m46-learn .m46-fig{justify-self:center;align-self:center}
+.m46-step{margin:0;font:600 13px var(--display);color:var(--soft);text-align:center}
+.m46-h{margin:0;font:700 20px var(--display);text-align:center}
+.m46-line{margin:0;font-size:16px;line-height:1.5;max-width:42ch;align-self:center}
+.m46-steps{margin:0;padding:12px 14px 12px 32px;background:var(--card);border:1.5px solid var(--line2);border-radius:14px;font-size:16px;line-height:1.5;display:grid;gap:4px;width:100%;max-width:440px;align-self:center;text-align:left}
+.m46-steps .m46-ans{list-style:none;margin-left:-18px;padding-top:6px;border-top:1px solid var(--line);font-weight:600}
+/* Lists, tables and columns */
+.m46-lists{display:grid;gap:6px;width:100%;max-width:420px;text-align:left;font-size:15px}
+.m46-lists p{margin:0;line-height:2}
+.m46-chip{display:inline-block;min-width:28px;text-align:center;padding:0 6px;margin:0 3px 2px 0;border:1.5px solid var(--line2);border-radius:999px;background:var(--card);font-weight:600}
+.m46-chip.on{background:var(--sun-soft);border-color:var(--amber);color:var(--ink);outline:2px solid var(--amber)}
+.m46-pv,.m46-rt{border-collapse:collapse;background:var(--card);font-family:var(--display)}
+.m46-pv th,.m46-pv td,.m46-rt th,.m46-rt td{border:1.5px solid var(--line2);padding:4px 10px;text-align:center}
+.m46-pv th,.m46-rt th{font:600 12px var(--display);color:var(--soft)}
+.m46-pv td,.m46-rt td{font:700 22px var(--display);min-width:1.4em}
+.m46-pv td:nth-child(3),.m46-pv th:nth-child(3){padding:4px 2px;border-left:0;border-right:0;min-width:0}
+.m46-rt td.q{background:var(--sun-soft)}
+.m46-col{border-collapse:collapse;font:700 28px/1.25 var(--display);background:var(--card);border:1.5px solid var(--line2);border-radius:14px}
+.m46-col td{width:.75em;padding:0 1px;text-align:center}
+.m46-col td.pt{width:.35em;color:var(--clay)}
+.m46-col tr.last td{border-bottom:3px solid var(--ink)}
+.m46-est{margin:0;font-size:15px;color:var(--soft);max-width:38ch}
+.m46-dice{display:flex;gap:8px;justify-content:center;margin:0}
+.m46-dice span{display:grid;place-items:center;width:38px;height:38px;border:2px solid var(--line2);border-radius:9px;background:var(--card);font:700 18px var(--display)}
+.m46-dice span.on{background:var(--sun-soft);border-color:var(--amber)}
+/* Worksheets */
+.m46-print{display:inline-flex;flex-direction:column;gap:6px;align-items:flex-start}
+.m46-print .m46-fig{max-width:220px}
+@media (max-width:420px){.m46-ask{font-size:16.5px}.m46-col{font-size:24px}.m46-pv td,.m46-rt td{font-size:19px;padding:3px 7px}}

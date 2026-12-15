@@ -1,0 +1,590 @@
+{
+  "id": "grade12-read-week2",
+  "title": "Grade 12 reading, week 2",
+  "grade": "12",
+  "week": 2,
+  "skills": [
+    "g12-rc-english"
+  ],
+  "lessons": {
+    "g12-rc-english": {
+      "lang": "en",
+      "pace": 90,
+      "notes": [
+        {
+          "h": "Read the questions first",
+          "p": "In timed reading, glance at the questions first, then read the passage with a purpose."
+        },
+        {
+          "h": "Main idea and details",
+          "p": "The main idea covers the whole passage. Details sit in one sentence; go back and find it instead of relying on memory.",
+          "kinds": [
+            "main",
+            "detail"
+          ]
+        },
+        {
+          "h": "Inference, tone and purpose",
+          "p": "An inference is strongly supported but not stated. For tone, look at word choice and at how the writer qualifies claims.",
+          "kinds": [
+            "infer",
+            "tone",
+            "claim",
+            "purpose"
+          ]
+        },
+        {
+          "h": "Speed with care",
+          "p": "Aim for about 90 seconds a question. If you are stuck, choose the best answer you have and move on."
+        }
+      ],
+      "tips": {
+        "main": "The main idea covers the whole passage, not one paragraph.",
+        "detail": "Go back to the passage and find the sentence that answers the question.",
+        "infer": "Choose the answer the passage supports most strongly, even if it is not stated.",
+        "vocab": "Read the sentences around the word or phrase; they explain it.",
+        "tone": "Look at word choice: does the writer praise, doubt, qualify or criticize?",
+        "claim": "Find what the writer wants you to accept, often at the start or the end.",
+        "org": "Look for signal words: however, yet, still, therefore.",
+        "purpose": "Ask: why was this written, and for whom?"
+      },
+      "passages": [
+        {
+          "id": "kubo",
+          "title": "The Quiet Engineering of the Bahay Kubo",
+          "paras": [
+            "The bahay kubo is often treated as a symbol of simple rural life, pictured in songs and on calendars. Yet the design of this small house of bamboo and nipa answers the demands of a hot, wet and shaking land with surprising precision.",
+            "Raised on stilts, the house stays above floodwater and away from damp ground, and the space beneath it can shelter animals or tools. Its steep thatched roof sheds heavy rain quickly. Walls of woven bamboo let breezes pass through, cooling the room without any machine.",
+            "The materials matter as much as the shape. Bamboo and wood bend rather than crack when the ground shakes, and a light house that does fall is far less deadly than one of concrete. After a typhoon, families can often rebuild with materials gathered nearby.",
+            "None of this means the bahay kubo suits every modern need; it offers little protection from fire or from the strongest winds. But it reminds us that good design begins with close attention to climate and place."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Which best states the main idea of the passage?",
+              "a": "The bahay kubo is a simple house, but its design is well suited to the Philippine environment.",
+              "o": [
+                "The bahay kubo should replace all modern houses.",
+                "The bahay kubo appears often in songs and on calendars.",
+                "Bamboo is stronger than concrete in every way."
+              ],
+              "why": "The passage moves from the image of simplicity to the ways its design fits heat, rain, floods and earthquakes."
+            },
+            {
+              "t": "detail",
+              "q": "According to the passage, why is the house raised on stilts?",
+              "a": "To keep it above floodwater and damp ground",
+              "o": [
+                "To make it easier to see the neighbors",
+                "To keep it cooler in the dry season",
+                "To make room for a second floor"
+              ],
+              "why": "Paragraph 2 states this directly.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Why does the writer say a light house is “far less deadly” in an earthquake?",
+              "a": "Because if it falls, its light materials are less likely to kill the people inside.",
+              "o": [
+                "Because light houses never fall down.",
+                "Because earthquakes do not happen in rural areas.",
+                "Because bamboo houses are always empty."
+              ],
+              "why": "The comparison is with concrete: a falling concrete house causes much worse injuries.",
+              "at": 2
+            },
+            {
+              "t": "tone",
+              "q": "Which word best describes the writer's attitude toward the bahay kubo?",
+              "a": "Appreciative but balanced",
+              "o": [
+                "Dismissive",
+                "Nostalgic and uncritical",
+                "Angry"
+              ],
+              "why": "The writer praises the design but also names its limits (fire and the strongest winds).",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "id": "coral",
+          "title": "When Reefs Turn White",
+          "paras": [
+            "A healthy coral reef glows with color, but much of that color comes from tiny algae living inside the coral's tissue. The coral gives the algae shelter; the algae, through photosynthesis, give the coral most of its food.",
+            "When seawater stays unusually warm for weeks, this partnership breaks down. The stressed coral expels the algae and turns white, a process called bleaching. A bleached coral is not yet dead, but it is starving. If the water cools in time, the algae can return; if the heat lasts, the coral may die.",
+            "Reefs in protected areas such as the Tubbataha Reefs in the Sulu Sea have a better chance of recovering. With fewer pressures from overfishing and pollution, their corals and fish can rebuild more quickly after a bleaching event. Protection cannot stop warming seas, but it buys reefs time."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "What causes a coral to turn white during bleaching?",
+              "a": "It expels the algae that give it color.",
+              "o": [
+                "Its skeleton dissolves in warm water.",
+                "Sunlight dries out its surface.",
+                "Fishermen paint it to mark a boundary."
+              ],
+              "why": "Paragraph 2: the stressed coral expels the algae and turns white.",
+              "at": 1
+            },
+            {
+              "t": "vocab",
+              "q": "In paragraph 1, the relationship between coral and algae is best described as…",
+              "a": "a partnership in which each helps the other",
+              "o": [
+                "a competition for space",
+                "a predator hunting its prey",
+                "a disease that harms the coral"
+              ],
+              "why": "The coral gives shelter; the algae give food. Both benefit.",
+              "at": 0
+            },
+            {
+              "t": "infer",
+              "q": "Which statement is supported by the passage?",
+              "a": "A bleached coral can still survive if the water cools soon enough.",
+              "o": [
+                "All bleached corals die within a day.",
+                "Bleaching is caused only by overfishing.",
+                "Protected reefs never bleach."
+              ],
+              "why": "Paragraph 2 says a bleached coral is not yet dead and the algae can return if the water cools.",
+              "at": 1
+            },
+            {
+              "t": "claim",
+              "q": "What does the writer mean by “it buys reefs time”?",
+              "a": "Protection helps reefs recover, even though it cannot stop warming.",
+              "o": [
+                "Tourists pay to visit protected reefs.",
+                "Protected reefs grow faster than the sea warms.",
+                "Reefs can be sold to other countries."
+              ],
+              "why": "The sentence before it says protection cannot stop warming seas, so its value is in helping reefs survive and recover.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "bamboo",
+          "title": "Bamboo: The Grass That Builds",
+          "paras": [
+            "Bamboo is a grass, not a tree, and some kinds can grow tens of centimeters in a single day. A bamboo grove can be harvested every few years without replanting, because new shoots keep rising from the same roots.",
+            "Engineers value bamboo for its strength. For its weight, it resists pulling forces about as well as some steel, which is why it has long been used for scaffolding across Asia. Treated bamboo can last for decades.",
+            "Untreated bamboo, however, is quickly attacked by insects and fungi, and it can split if it is not cut and dried correctly. Building codes in many places also say little about bamboo, which makes some builders hesitant to use it.",
+            "As the construction industry looks for materials that are renewable and low in carbon, bamboo deserves a closer look. The question is not whether bamboo is strong enough, but whether we will learn to treat and use it well."
+          ],
+          "qs": [
+            {
+              "t": "org",
+              "q": "How does paragraph 3 relate to paragraph 2?",
+              "a": "It presents weaknesses after paragraph 2 described strengths.",
+              "o": [
+                "It gives more examples of bamboo's strength.",
+                "It tells a story about a bamboo builder.",
+                "It defines the word “grass”."
+              ],
+              "why": "“However” signals the turn from bamboo's strengths to its problems.",
+              "at": 2
+            },
+            {
+              "t": "detail",
+              "q": "Why can a bamboo grove be harvested again without replanting?",
+              "a": "New shoots keep growing from the same roots.",
+              "o": [
+                "Bamboo seeds spread quickly by wind.",
+                "Bamboo is a kind of tree.",
+                "Farmers plant new bamboo every year."
+              ],
+              "why": "Paragraph 1 states this.",
+              "at": 0
+            },
+            {
+              "t": "claim",
+              "q": "Which sentence best expresses the writer's conclusion?",
+              "a": "The question is not whether bamboo is strong enough, but whether we will learn to treat and use it well.",
+              "o": [
+                "Bamboo is a grass, not a tree.",
+                "Untreated bamboo is quickly attacked by insects and fungi.",
+                "It has long been used for scaffolding across Asia."
+              ],
+              "why": "The last paragraph gives the writer's overall judgment; the others are supporting details.",
+              "at": 3
+            },
+            {
+              "t": "infer",
+              "q": "Which change would most likely make builders more willing to use bamboo?",
+              "a": "Clear building codes for treated bamboo",
+              "o": [
+                "Banning steel in construction",
+                "Planting bamboo in deserts",
+                "Painting bamboo a brighter color"
+              ],
+              "why": "Paragraph 3 says weak building codes make some builders hesitant.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "galleon",
+          "title": "Two and a Half Centuries of the Galleon Trade",
+          "paras": [
+            "From 1565 to 1815, large Spanish ships called galleons sailed between Manila and Acapulco in Mexico. They usually made one round trip a year, crossing the Pacific Ocean on a voyage that could take several months.",
+            "From Manila, the galleons carried silk, porcelain and spices, many of them brought to the city by Chinese traders. From Acapulco they returned with silver from the mines of the Americas. Manila became a meeting point where goods from Asia were exchanged for silver from the other side of the world.",
+            "The trade also carried people, plants and words. Corn, cacao and the chili pepper reached the islands through these voyages, and Mexican words entered local languages. Yet the profits were concentrated among a few merchants and officials, while many Filipinos were forced to cut timber and build the ships."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "What did the galleons mainly carry from Acapulco to Manila?",
+              "a": "Silver from the mines of the Americas",
+              "o": [
+                "Silk and porcelain",
+                "Spices from India",
+                "Timber for ships"
+              ],
+              "why": "Paragraph 2: from Acapulco they returned with silver.",
+              "at": 1
+            },
+            {
+              "t": "main",
+              "q": "Which title would best fit paragraph 3?",
+              "a": "More than Trade: Exchanges and Hardships",
+              "o": [
+                "How Galleons Were Navigated",
+                "The Silver Mines of Mexico",
+                "The Price of Silk in Manila"
+              ],
+              "why": "Paragraph 3 covers the exchange of plants, people and words, and the hardships of forced labor.",
+              "at": 2
+            },
+            {
+              "t": "infer",
+              "q": "What does the passage suggest about who gained most from the trade?",
+              "a": "A small group of merchants and officials",
+              "o": [
+                "Most ordinary Filipinos",
+                "The workers who built the ships",
+                "Farmers growing corn"
+              ],
+              "why": "Paragraph 3: profits were concentrated among a few merchants and officials.",
+              "at": 2
+            },
+            {
+              "t": "detail",
+              "q": "About how long did the galleon trade last?",
+              "a": "About 250 years",
+              "o": [
+                "About 50 years",
+                "About 100 years",
+                "About 500 years"
+              ],
+              "why": "1815 − 1565 = 250 years.",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "net",
+          "title": "The Net",
+          "paras": [
+            "Every evening after school, Teodoro sat beside his grandfather on the bamboo bench by the shore and watched him mend fishing nets. The old man's fingers moved quickly, tying knot after knot, and he rarely spoke.",
+            "One night Teodoro asked why they did not simply buy new nets, which were cheap at the town market. His grandfather held up a torn corner. “A new net does not know this sea,” he said. “This one has learned where the rocks are.”",
+            "Teodoro laughed, thinking it was a joke. But years later, when he had a boat of his own, he found himself sitting on the same bench, untangling a net and tying knots that his hands remembered better than his mind."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "What does the grandfather most likely mean when he says the net “has learned where the rocks are”?",
+              "a": "The net has been repaired to match the conditions of their own fishing grounds.",
+              "o": [
+                "The net can think like a person.",
+                "The net was made from rocks.",
+                "The net is too old to use."
+              ],
+              "why": "The net has been mended again and again for this sea, so its repairs carry knowledge of the place. The words are figurative, not literal.",
+              "at": 1
+            },
+            {
+              "t": "tone",
+              "q": "How does Teodoro first respond to his grandfather's answer?",
+              "a": "He treats it as a joke.",
+              "o": [
+                "He becomes angry.",
+                "He writes it down carefully.",
+                "He buys a new net at once."
+              ],
+              "why": "Paragraph 3: Teodoro laughed, thinking it was a joke.",
+              "at": 2
+            },
+            {
+              "t": "main",
+              "q": "Which theme does the story best express?",
+              "a": "Skills and wisdom are passed down and understood over time.",
+              "o": [
+                "New things are always better than old ones.",
+                "Fishing is a dangerous job.",
+                "Children should not ask questions."
+              ],
+              "why": "Years later Teodoro mends nets on the same bench with hands that remember, showing knowledge passed from one generation to the next."
+            },
+            {
+              "t": "vocab",
+              "q": "In the last sentence, “his hands remembered better than his mind” suggests that…",
+              "a": "the skill had become a habit he did without thinking",
+              "o": [
+                "Teodoro had forgotten how to fish",
+                "his hands were injured",
+                "he was confused about where he was"
+              ],
+              "why": "The knots came from long practice, almost automatically.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "handwriting",
+          "title": "Does Handwriting Still Matter?",
+          "paras": [
+            "Many classrooms now ask learners to type their notes and assignments. Typing is faster for most people, and typed work is easier to edit, share and read.",
+            "Some studies, however, suggest that taking notes by hand may help learners understand and remember lectures better. One explanation is that writing by hand is slower, so note-takers must summarize in their own words instead of copying what they hear word for word.",
+            "These findings are not final; other studies have found smaller or no differences, and much depends on how notes are taken. Still, they suggest that the tool may matter less than the thinking it encourages. A learner who types summaries in their own words may gain the same benefit."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "Which statement best summarizes the writer's position?",
+              "a": "How notes are taken may matter more than whether they are typed or handwritten.",
+              "o": [
+                "Typing should be banned in classrooms.",
+                "Handwriting always produces better grades.",
+                "Notes are not useful for learning."
+              ],
+              "why": "The last paragraph: the tool may matter less than the thinking it encourages.",
+              "at": 2
+            },
+            {
+              "t": "detail",
+              "q": "According to the passage, why might handwritten notes help learning?",
+              "a": "Writing slowly forces note-takers to summarize in their own words.",
+              "o": [
+                "Handwriting uses more paper.",
+                "Teachers prefer reading handwriting.",
+                "Typed notes are always lost."
+              ],
+              "why": "Paragraph 2 gives this explanation.",
+              "at": 1
+            },
+            {
+              "t": "tone",
+              "q": "How would you describe the way the writer presents the research?",
+              "a": "Cautious, noting that the findings are not final",
+              "o": [
+                "Certain that the question is settled",
+                "Mocking toward researchers",
+                "Uninterested in the results"
+              ],
+              "why": "The writer says “some studies… suggest”, “these findings are not final”, and mentions other studies with different results.",
+              "at": 2
+            },
+            {
+              "t": "infer",
+              "q": "Which learner would the writer expect to benefit most from note-taking?",
+              "a": "One who types short summaries in her own words",
+              "o": [
+                "One who types every word the teacher says",
+                "One who copies a classmate's notes",
+                "One who takes no notes at all"
+              ],
+              "why": "The writer says the benefit comes from summarizing in one's own words, whatever the tool.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "vaccine",
+          "title": "How a Vaccine Trains the Body",
+          "paras": [
+            "When a new germ enters the body, the immune system needs time to recognize it and build the right defenses. During those days, the germ can multiply and make a person sick.",
+            "A vaccine gives the immune system a safe preview. It may contain a weakened or inactivated germ, a harmless piece of it, or instructions for the body's cells to make such a piece. The immune system responds by producing antibodies and memory cells.",
+            "If the real germ arrives later, the memory cells recognize it quickly, and the body can fight it before it causes serious illness. This is why vaccinated people are far less likely to become seriously ill.",
+            "When enough people in a community are protected, a germ has fewer chances to spread. This also helps protect those who cannot be vaccinated, such as newborns or people with certain illnesses."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main purpose of this passage?",
+              "a": "To explain how vaccines prepare the immune system to fight germs",
+              "o": [
+                "To argue that people should avoid hospitals",
+                "To tell the history of one disease",
+                "To compare different brands of vaccines"
+              ],
+              "why": "Each paragraph explains a step in how vaccines work and why they matter."
+            },
+            {
+              "t": "detail",
+              "q": "What do memory cells do when the real germ arrives?",
+              "a": "They recognize it quickly so the body can fight it sooner.",
+              "o": [
+                "They make the germ multiply faster.",
+                "They turn into antibodies permanently.",
+                "They leave the body."
+              ],
+              "why": "Paragraph 3 states this.",
+              "at": 2
+            },
+            {
+              "t": "infer",
+              "q": "Why does community protection help newborns?",
+              "a": "The germ has fewer chances to spread and reach them.",
+              "o": [
+                "Newborns are given extra memory cells.",
+                "Newborns cannot catch any disease.",
+                "Vaccines are passed through the air."
+              ],
+              "why": "Paragraph 4: when many people are protected, the germ spreads less, which protects those who cannot be vaccinated.",
+              "at": 3
+            },
+            {
+              "t": "vocab",
+              "q": "In paragraph 2, “a safe preview” refers to…",
+              "a": "a first look at a germ that does not cause the full disease",
+              "o": [
+                "a film about medicine",
+                "a quick medical check-up",
+                "a warning label on medicine"
+              ],
+              "why": "The vaccine lets the immune system meet a harmless version of the germ before the real one arrives.",
+              "at": 1
+            }
+          ]
+        },
+        {
+          "id": "listahan",
+          "title": "The Sari-Sari Store's Notebook",
+          "paras": [
+            "Behind the counter of many sari-sari stores is a worn notebook: the listahan. In it, the owner records what regular customers take on credit, or utang, to be paid when wages or remittances arrive.",
+            "To an outsider, this may look like poor business. Yet the system works because the store owner knows the customers personally. A neighbor who fails to pay must still face the owner every day, and the whole street may hear of it. Trust and reputation do the work that contracts and credit scores do elsewhere.",
+            "The listahan has limits. Too many unpaid debts can sink a small store, and some owners set a ceiling on how much each family may owe. But in communities where incomes arrive irregularly, the notebook remains a lifeline."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "What is the main idea of the passage?",
+              "a": "The listahan works because of personal trust, though it has limits.",
+              "o": [
+                "Sari-sari stores should stop giving credit.",
+                "Credit scores are better than notebooks.",
+                "Most customers never pay their debts."
+              ],
+              "why": "Paragraph 2 explains why it works (trust and reputation); paragraph 3 names its limits."
+            },
+            {
+              "t": "vocab",
+              "q": "In paragraph 3, “lifeline” most nearly means…",
+              "a": "something people depend on to get through hard times",
+              "o": [
+                "a rope used by fishermen",
+                "a line on the palm of the hand",
+                "a long queue at the store"
+              ],
+              "why": "For families with irregular incomes, credit at the store helps them get by until money arrives.",
+              "at": 2
+            },
+            {
+              "t": "infer",
+              "q": "Why might the listahan work less well in a large, anonymous city supermarket?",
+              "a": "The owner would not know customers personally, so trust and reputation would carry less weight.",
+              "o": [
+                "Supermarkets do not sell food.",
+                "City customers have no wages.",
+                "Notebooks are not allowed in supermarkets."
+              ],
+              "why": "The passage says the system works because the owner knows the customers and reputation matters.",
+              "at": 1
+            },
+            {
+              "t": "detail",
+              "q": "According to the passage, how do some owners limit their risk?",
+              "a": "By setting a ceiling on how much each family may owe",
+              "o": [
+                "By charging very high interest",
+                "By refusing to sell rice",
+                "By closing the store on paydays"
+              ],
+              "why": "Paragraph 3 mentions the ceiling.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "codeswitch",
+          "title": "Switching Codes",
+          "paras": [
+            "Listen to a conversation in a Manila office or a provincial school, and you will often hear speakers move between Filipino and English, sometimes within a single sentence. Linguists call this code-switching.",
+            "Critics sometimes see it as a sign that speakers have mastered neither language. Research on bilingual speakers suggests otherwise. Code-switching tends to follow patterns: speakers switch to name technical terms, to quote someone, to show closeness, or to sound more formal. Doing this smoothly requires knowledge of both languages.",
+            "That does not mean code-switching fits every situation. A legal document or a formal speech may call for one language used consistently. The skill lies in knowing when to switch and when not to."
+          ],
+          "qs": [
+            {
+              "t": "claim",
+              "q": "What view of code-switching does the writer support?",
+              "a": "It is a skilled use of two languages that follows patterns.",
+              "o": [
+                "It shows that speakers know neither language well.",
+                "It should be banned in schools.",
+                "It is used only by office workers."
+              ],
+              "why": "Paragraph 2 rejects the critics' view and describes code-switching as patterned and skilled.",
+              "at": 1
+            },
+            {
+              "t": "org",
+              "q": "What does the writer do in paragraph 2?",
+              "a": "Presents a criticism and then answers it with research",
+              "o": [
+                "Tells a personal story",
+                "Lists the rules of English grammar",
+                "Describes a Manila office"
+              ],
+              "why": "“Critics sometimes see it as… Research… suggests otherwise.”",
+              "at": 1
+            },
+            {
+              "t": "detail",
+              "q": "Which is NOT given as a reason speakers switch languages?",
+              "a": "To hide their meaning from listeners",
+              "o": [
+                "To name technical terms",
+                "To quote someone",
+                "To show closeness"
+              ],
+              "why": "Paragraph 2 lists technical terms, quoting, closeness and formality. Hiding meaning is not mentioned.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Which situation would the writer most likely say calls for one language used consistently?",
+              "a": "Writing a contract",
+              "o": [
+                "Chatting with classmates",
+                "Joking with family",
+                "Texting a friend"
+              ],
+              "why": "Paragraph 3 says legal documents and formal speeches may call for one consistent language.",
+              "at": 2
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

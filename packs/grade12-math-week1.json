@@ -1,0 +1,110 @@
+{
+  "id": "grade12-math-week1",
+  "title": "Grade 12 math, week 1",
+  "grade": "12",
+  "week": 1,
+  "skills": [
+    "g12-numerical",
+    "g12-abstract"
+  ],
+  "lessons": {
+    "g12-numerical": {
+      "notes": [
+        {
+          "h": "Number series",
+          "p": "Check the differences between terms first. If they are not equal, try the differences of the differences, a common ratio (×2, ×3), two series taking turns, squares or cubes, or adding the two terms before.",
+          "kinds": [
+            "series",
+            "missing"
+          ]
+        },
+        {
+          "h": "Percents in your head",
+          "p": "10% is the number with the decimal point moved one place left. 5% is half of that, 20% is double. Percent change is always based on the original value.",
+          "kinds": [
+            "quick"
+          ]
+        },
+        {
+          "h": "Ratios",
+          "p": "Add the parts of the ratio, find what one part is worth, then multiply.",
+          "kinds": [
+            "quick",
+            "word"
+          ]
+        },
+        {
+          "h": "Word problems",
+          "p": "Write what you know in one line, name the unknown, and check that your answer makes sense in the story (a time cannot be negative; working together is faster than alone).",
+          "kinds": [
+            "word"
+          ]
+        },
+        {
+          "h": "Pacing",
+          "p": "Entrance tests reward steady speed. If a question takes more than about a minute, mark it, move on and come back.",
+          "kinds": [
+            "series",
+            "quick",
+            "word"
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g12-abstract": {
+      "notes": [
+        {
+          "h": "One change at a time",
+          "p": "A figure series usually changes one or two things each step: a turn, a count, a position or a shading. Follow each part separately.",
+          "kinds": [
+            "rot",
+            "count",
+            "quad"
+          ]
+        },
+        {
+          "h": "Turns",
+          "p": "Clockwise is the way clock hands move. A quarter turn is 90°, an eighth of a turn is 45°.",
+          "kinds": [
+            "rot",
+            "quad"
+          ]
+        },
+        {
+          "h": "Matrices",
+          "p": "In a 3 × 3 matrix, check the rows, then the columns. Often each row and column has one of each shape or shading.",
+          "kinds": [
+            "matrix"
+          ]
+        },
+        {
+          "h": "Turned or flipped",
+          "p": "Turning a figure never changes which side its parts are on. A mirror image (a flip) does.",
+          "kinds": [
+            "mirror"
+          ]
+        },
+        {
+          "h": "Test the choices",
+          "p": "When stuck, rule out choices: if one part of a choice breaks the pattern, it is out.",
+          "kinds": [
+            "rot",
+            "count",
+            "matrix",
+            "mirror",
+            "quad"
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

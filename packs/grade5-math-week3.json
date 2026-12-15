@@ -1,0 +1,217 @@
+{
+  "id": "grade5-math-week3",
+  "title": "Grade 5 math, week 3",
+  "grade": "5",
+  "week": 3,
+  "skills": [
+    "g5-linegraph"
+  ],
+  "lessons": {
+    "g5-linegraph": {
+      "kinds": [
+        "read",
+        "read",
+        "max",
+        "min",
+        "change",
+        "change",
+        "biggest",
+        "range"
+      ],
+      "cue": {
+        "read": "Basahin ang halaga sa graph.",
+        "max": "Kailan ito pinakamataas?",
+        "min": "Kailan ito pinakamababa?",
+        "change": "Gaano ang itinaas o ibinaba?",
+        "biggest": "Saan pinakamatarik ang linya?",
+        "range": "Ano ang pagitan ng pinakamataas at pinakamababa?"
+      },
+      "sets": [
+        {
+          "title": "Temperature in Baguio on a cool day",
+          "xs": [
+            "6 AM",
+            "8 AM",
+            "10 AM",
+            "12 NN",
+            "2 PM",
+            "4 PM"
+          ],
+          "unit": "°C",
+          "what": "the temperature",
+          "at": "at",
+          "lo": 12,
+          "hi": 26,
+          "scales": [
+            2,
+            5
+          ]
+        },
+        {
+          "title": "Rainfall in a town, June to November",
+          "xs": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov"
+          ],
+          "unit": "mm",
+          "what": "the rainfall",
+          "at": "in",
+          "lo": 100,
+          "hi": 500,
+          "scales": [
+            50,
+            100
+          ]
+        },
+        {
+          "title": "Rice sold at a sari-sari store",
+          "xs": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "unit": "kg",
+          "what": "the amount of rice sold",
+          "at": "on",
+          "lo": 10,
+          "hi": 60,
+          "scales": [
+            5,
+            10
+          ]
+        },
+        {
+          "title": "Height of a mongo plant",
+          "xs": [
+            "Wk 1",
+            "Wk 2",
+            "Wk 3",
+            "Wk 4",
+            "Wk 5",
+            "Wk 6"
+          ],
+          "unit": "cm",
+          "what": "the height of the plant",
+          "at": "in",
+          "lo": 2,
+          "hi": 30,
+          "scales": [
+            2,
+            5
+          ],
+          "up": true
+        },
+        {
+          "title": "Visitors to the barangay library",
+          "xs": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "unit": "",
+          "what": "the number of visitors",
+          "at": "on",
+          "lo": 10,
+          "hi": 50,
+          "scales": [
+            5,
+            10
+          ]
+        },
+        {
+          "title": "Price of 1 kg of galunggong",
+          "xs": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun"
+          ],
+          "unit": "pesos",
+          "what": "the price",
+          "at": "in",
+          "lo": 140,
+          "hi": 240,
+          "scales": [
+            10,
+            20
+          ]
+        },
+        {
+          "title": "Water in a rain barrel",
+          "xs": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "unit": "L",
+          "what": "the amount of water",
+          "at": "on",
+          "lo": 20,
+          "hi": 100,
+          "scales": [
+            10,
+            20
+          ]
+        },
+        {
+          "title": "Passengers on each jeepney trip",
+          "xs": [
+            "6 AM",
+            "7 AM",
+            "8 AM",
+            "9 AM",
+            "10 AM",
+            "11 AM"
+          ],
+          "unit": "",
+          "what": "the number of passengers",
+          "at": "at",
+          "lo": 4,
+          "hi": 22,
+          "scales": [
+            2
+          ]
+        },
+        {
+          "title": "Weight of a growing piglet",
+          "xs": [
+            "Wk 1",
+            "Wk 2",
+            "Wk 3",
+            "Wk 4",
+            "Wk 5",
+            "Wk 6"
+          ],
+          "unit": "kg",
+          "what": "the weight of the piglet",
+          "at": "in",
+          "lo": 2,
+          "hi": 20,
+          "scales": [
+            2
+          ],
+          "up": true
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

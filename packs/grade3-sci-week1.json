@@ -1,0 +1,592 @@
+{
+  "id": "grade3-sci-week1",
+  "title": "Grade 3 science, week 1",
+  "grade": "3",
+  "week": 1,
+  "skills": [
+    "g3-sci-living"
+  ],
+  "lessons": {
+    "g3-sci-living": {
+      "hear": true,
+      "mix": {
+        "sort": 1.3,
+        "label": 1,
+        "why": 1.2
+      },
+      "learn": {
+        "fig": {
+          "k": "plant"
+        },
+        "lines": [
+          "Living things grow, need food and water, breathe, and make young of their own kind.",
+          "Non-living things do not grow, eat or breathe by themselves.",
+          "Plants need sunlight, water, air and soil. Animals need food, water, air and shelter."
+        ],
+        "fil": "may buhay (living) · walang buhay (non-living) · pangangailangan (needs)",
+        "ph": [
+          {
+            "t": "Lola’s malunggay",
+            "text": "After the rains, Lola’s malunggay tree grows new leaves. It is living: it grows, and it needs water, sunlight and soil."
+          },
+          {
+            "t": "The carabao in the field",
+            "text": "A carabao eats grass, drinks water, breathes air and rests in the shade or in mud on hot days. These are the needs of an animal: food, water, air and shelter."
+          },
+          {
+            "t": "A jeepney is not alive",
+            "text": "A jeepney moves and makes noise, but it is non-living. It cannot grow, eat or have young. A driver and its engine make it go."
+          }
+        ]
+      },
+      "sort": [
+        {
+          "title": "Living or non-living?",
+          "ask": "Is it living or non-living?",
+          "groups": [
+            {
+              "k": "living",
+              "en": "Living",
+              "fil": "May buhay",
+              "tip": "It grows, needs food and water, and makes young.",
+              "which": "Which one is a living thing?",
+              "not": "Which one is NOT a living thing?"
+            },
+            {
+              "k": "non",
+              "en": "Non-living",
+              "fil": "Walang buhay",
+              "tip": "It does not grow, eat or breathe by itself.",
+              "which": "Which one is a non-living thing?"
+            }
+          ],
+          "things": [
+            {
+              "t": "a carabao",
+              "g": "living"
+            },
+            {
+              "t": "a mango tree",
+              "g": "living"
+            },
+            {
+              "t": "a chicken",
+              "g": "living"
+            },
+            {
+              "t": "an ant",
+              "g": "living"
+            },
+            {
+              "t": "a milkfish (bangus)",
+              "g": "living"
+            },
+            {
+              "t": "a malunggay plant",
+              "g": "living"
+            },
+            {
+              "t": "a butterfly",
+              "g": "living"
+            },
+            {
+              "t": "a rice plant",
+              "g": "living"
+            },
+            {
+              "t": "a frog",
+              "g": "living"
+            },
+            {
+              "t": "a gumamela plant",
+              "g": "living"
+            },
+            {
+              "t": "an earthworm",
+              "g": "living"
+            },
+            {
+              "t": "a coconut tree",
+              "g": "living"
+            },
+            {
+              "t": "a baby",
+              "g": "living"
+            },
+            {
+              "t": "a cat",
+              "g": "living"
+            },
+            {
+              "t": "a house lizard (butiki)",
+              "g": "living"
+            },
+            {
+              "t": "a goat",
+              "g": "living"
+            },
+            {
+              "t": "a mushroom",
+              "g": "living",
+              "why": "A mushroom is living. It grows from tiny spores and needs water and food from the soil or wood it grows on."
+            },
+            {
+              "t": "a rock",
+              "g": "non"
+            },
+            {
+              "t": "a jeepney",
+              "g": "non"
+            },
+            {
+              "t": "a chair",
+              "g": "non"
+            },
+            {
+              "t": "a crayon",
+              "g": "non"
+            },
+            {
+              "t": "a ball",
+              "g": "non"
+            },
+            {
+              "t": "a kite",
+              "g": "non"
+            },
+            {
+              "t": "a plastic bottle",
+              "g": "non"
+            },
+            {
+              "t": "a cellphone",
+              "g": "non"
+            },
+            {
+              "t": "a bicycle",
+              "g": "non"
+            },
+            {
+              "t": "a spoon",
+              "g": "non"
+            },
+            {
+              "t": "a plastic cup",
+              "g": "non"
+            },
+            {
+              "t": "a pair of rubber slippers",
+              "g": "non"
+            },
+            {
+              "t": "an electric fan",
+              "g": "non",
+              "why": "An electric fan moves, but electricity makes it move. It does not grow, eat or have young, so it is non-living."
+            },
+            {
+              "t": "a toy robot",
+              "g": "non",
+              "why": "A toy robot can move and make sounds, but it cannot grow, eat or have young. It is non-living."
+            },
+            {
+              "t": "a cloud",
+              "g": "non",
+              "why": "A cloud moves and changes shape, but it does not eat, breathe or have young. It is non-living."
+            },
+            {
+              "t": "a wall clock",
+              "g": "non",
+              "why": "A clock’s hands move, but a battery makes them move. A clock does not grow or eat. It is non-living."
+            }
+          ]
+        }
+      ],
+      "label": [
+        {
+          "title": "Parts of a plant",
+          "kind": "parts",
+          "fig": {
+            "k": "plant"
+          },
+          "nameQ": "What is the part with the arrow?",
+          "parts": [
+            {
+              "k": "roots",
+              "en": "roots",
+              "does": "taking in water from the soil and holding the plant in place",
+              "jobQ": "Which part takes in water from the soil?",
+              "whatQ": "What is the job of the roots?",
+              "hint": "This part is under the ground."
+            },
+            {
+              "k": "stem",
+              "en": "stem",
+              "does": "holding up the plant and carrying water to the leaves",
+              "jobQ": "Which part carries water up to the leaves?",
+              "whatQ": "What is the job of the stem?",
+              "hint": "This part is like a pipe between the roots and the leaves."
+            },
+            {
+              "k": "leaves",
+              "en": "leaves",
+              "does": "making food for the plant using sunlight",
+              "jobQ": "Which part makes food using sunlight?",
+              "whatQ": "What is the job of the leaves?",
+              "hint": "These parts are flat and green, to catch the sunlight."
+            },
+            {
+              "k": "flower",
+              "en": "flower",
+              "does": "growing into a fruit with seeds, so new plants can grow",
+              "jobQ": "Which part grows into a fruit with seeds?",
+              "whatQ": "What is the job of the flower?",
+              "hint": "Bees and butterflies visit this colorful part."
+            },
+            {
+              "k": "fruit",
+              "en": "fruit",
+              "does": "holding and protecting the seeds",
+              "jobQ": "Which part holds and protects the seeds?",
+              "whatQ": "What is the job of the fruit?",
+              "hint": "A mango and a tomato are this part of their plants."
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "id": "pechay",
+          "q": "Ana did not water her pechay for two hot weeks. What most likely happened?",
+          "a": "It wilted and dried up.",
+          "o": [
+            "It grew taller and greener.",
+            "It turned into a flower.",
+            "Nothing changed at all."
+          ],
+          "why": "Plants need water. With no water for a long time, a plant wilts, dries up and can die."
+        },
+        {
+          "id": "dark",
+          "q": "Biboy kept a plant inside a dark cabinet for many days. What will most likely happen?",
+          "a": "It turns pale and weak.",
+          "o": [
+            "It grows faster.",
+            "It grows bigger fruits.",
+            "It turns into a mushroom."
+          ],
+          "why": "Green plants need sunlight to make their own food. In the dark they become pale and weak."
+        },
+        {
+          "id": "every",
+          "q": "Which of these does every animal need to live?",
+          "a": "Food, water and air",
+          "o": [
+            "Toys and a bed",
+            "Rice and soft drinks",
+            "Sunlight only"
+          ],
+          "why": "All animals need food, water and air. Most also need shelter."
+        },
+        {
+          "id": "plantneeds",
+          "q": "What do green plants need to make their own food?",
+          "a": "Sunlight, water and air",
+          "o": [
+            "Rice and fish",
+            "Darkness and salt",
+            "Candy and juice"
+          ],
+          "why": "Leaves use sunlight, water and air to make food for the plant."
+        },
+        {
+          "id": "fish",
+          "q": "Why does a bangus die if it stays out of the water for a long time?",
+          "a": "Its gills can only take in air from water.",
+          "o": [
+            "It needs to be cold all the time.",
+            "It is a non-living thing.",
+            "It gets too clean."
+          ],
+          "why": "A bangus breathes with gills. Gills take in the air (oxygen) that is mixed in water, not air from the open sky."
+        },
+        {
+          "id": "grow",
+          "q": "A mango seed grows into a tall tree. Which sign of life is this?",
+          "a": "Living things grow.",
+          "o": [
+            "Living things are hard.",
+            "Living things never change.",
+            "Living things are green."
+          ],
+          "why": "All living things grow and change. A seed becomes a seedling, then a tree."
+        },
+        {
+          "id": "young",
+          "q": "A hen lays eggs, and chicks hatch from them. Which sign of life is this?",
+          "a": "Living things make young.",
+          "o": [
+            "Living things are yellow.",
+            "Living things stay the same size.",
+            "Living things need no food."
+          ],
+          "why": "Living things make young of their own kind: hens have chicks, cats have kittens."
+        },
+        {
+          "id": "robot",
+          "q": "A toy robot moves and makes sounds. Why is it NOT a living thing?",
+          "a": "It cannot grow, eat or have young.",
+          "o": [
+            "It moves too slowly.",
+            "It is too small.",
+            "It has no color."
+          ],
+          "why": "Moving is not enough. Living things grow, need food and water, and make young."
+        },
+        {
+          "id": "box",
+          "q": "Carlo carries a puppy home in a box. Why should the box have holes?",
+          "a": "So the puppy can get air to breathe.",
+          "o": [
+            "So the box is lighter.",
+            "So rain can get in.",
+            "So the puppy can eat the box."
+          ],
+          "why": "Animals need air to breathe. Holes let fresh air into the box."
+        },
+        {
+          "id": "nest",
+          "q": "Which of these is a shelter for a bird?",
+          "a": "A nest in a tree",
+          "o": [
+            "A worm in the soil",
+            "A puddle of water",
+            "A grain of rice"
+          ],
+          "why": "A shelter keeps an animal safe from rain, heat and danger. Many birds build nests."
+        },
+        {
+          "id": "window",
+          "q": "Mika’s potted plant bends toward the window. What is it growing toward?",
+          "a": "Sunlight",
+          "o": [
+            "The soil",
+            "The sound of the radio",
+            "The cold floor"
+          ],
+          "why": "Plants grow toward light, because they need sunlight to make food."
+        },
+        {
+          "id": "monggo",
+          "q": "Two monggo seeds were planted. Only one got water. Which one most likely grew?",
+          "a": "The one that got water",
+          "o": [
+            "The one with no water",
+            "Both grew the same",
+            "Neither could grow"
+          ],
+          "why": "Seeds need water to start growing. The dry seed stays a seed."
+        },
+        {
+          "id": "ownfood",
+          "q": "Which living thing makes its own food using sunlight?",
+          "a": "A malunggay plant",
+          "o": [
+            "A goat",
+            "A mushroom",
+            "A chicken"
+          ],
+          "why": "Green plants make their own food in their leaves. Animals and mushrooms cannot."
+        },
+        {
+          "id": "worm",
+          "q": "An earthworm lives in the soil. What does the soil give it?",
+          "a": "A home and food",
+          "o": [
+            "Sunlight to make food",
+            "Wings to fly",
+            "Nothing at all"
+          ],
+          "why": "The soil is the earthworm’s shelter, and it eats bits of dead leaves in the soil."
+        },
+        {
+          "id": "notneed",
+          "q": "Which of these does a plant NOT need to live?",
+          "a": "A blanket",
+          "o": [
+            "Water",
+            "Sunlight",
+            "Air"
+          ],
+          "why": "Plants need water, sunlight, air and (most plants) soil. They do not need blankets."
+        },
+        {
+          "id": "shade",
+          "q": "Why does a carabao rest in the mud on a very hot day?",
+          "a": "To cool its body down",
+          "o": [
+            "To find rice to eat",
+            "To make its horns grow",
+            "To hide from the rain"
+          ],
+          "why": "Carabaos cannot sweat much. Mud and water keep them cool, which keeps them healthy."
+        }
+      ],
+      "say": {
+        "en": [
+          "Living things grow, need food and water, breathe, and make young of their own kind.",
+          "Non-living things do not grow, eat or breathe by themselves.",
+          "Plants need sunlight, water, air and soil. Animals need food, water, air and shelter.",
+          "Is it living or non-living?",
+          "Living",
+          "Which one is a living thing?",
+          "Which one is NOT a living thing?",
+          "Non-living",
+          "Which one is a non-living thing?",
+          "a carabao",
+          "a mango tree",
+          "a chicken",
+          "an ant",
+          "a milkfish (bangus)",
+          "a malunggay plant",
+          "a butterfly",
+          "a rice plant",
+          "a frog",
+          "a gumamela plant",
+          "an earthworm",
+          "a coconut tree",
+          "a baby",
+          "a cat",
+          "a house lizard (butiki)",
+          "a goat",
+          "a mushroom",
+          "a rock",
+          "a jeepney",
+          "a chair",
+          "a crayon",
+          "a ball",
+          "a kite",
+          "a plastic bottle",
+          "a cellphone",
+          "a bicycle",
+          "a spoon",
+          "a plastic cup",
+          "a pair of rubber slippers",
+          "an electric fan",
+          "a toy robot",
+          "a cloud",
+          "a wall clock",
+          "What is the part with the arrow?",
+          "roots",
+          "Which part takes in water from the soil?",
+          "What is the job of the roots?",
+          "stem",
+          "Which part carries water up to the leaves?",
+          "What is the job of the stem?",
+          "leaves",
+          "Which part makes food using sunlight?",
+          "What is the job of the leaves?",
+          "flower",
+          "Which part grows into a fruit with seeds?",
+          "What is the job of the flower?",
+          "fruit",
+          "Which part holds and protects the seeds?",
+          "What is the job of the fruit?",
+          "Ana did not water her pechay for two hot weeks. What most likely happened?",
+          "Biboy kept a plant inside a dark cabinet for many days. What will most likely happen?",
+          "Which of these does every animal need to live?",
+          "What do green plants need to make their own food?",
+          "Why does a bangus die if it stays out of the water for a long time?",
+          "A mango seed grows into a tall tree. Which sign of life is this?",
+          "A hen lays eggs, and chicks hatch from them. Which sign of life is this?",
+          "A toy robot moves and makes sounds. Why is it NOT a living thing?",
+          "Carlo carries a puppy home in a box. Why should the box have holes?",
+          "Which of these is a shelter for a bird?",
+          "Mika’s potted plant bends toward the window. What is it growing toward?",
+          "Two monggo seeds were planted. Only one got water. Which one most likely grew?",
+          "Which living thing makes its own food using sunlight?",
+          "An earthworm lives in the soil. What does the soil give it?",
+          "Which of these does a plant NOT need to live?",
+          "Why does a carabao rest in the mud on a very hot day?"
+        ],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": [
+    "/packs/media/en/a-baby.mp3",
+    "/packs/media/en/a-ball.mp3",
+    "/packs/media/en/a-bicycle.mp3",
+    "/packs/media/en/a-butterfly.mp3",
+    "/packs/media/en/a-carabao.mp3",
+    "/packs/media/en/a-cat.mp3",
+    "/packs/media/en/a-cellphone.mp3",
+    "/packs/media/en/a-chair.mp3",
+    "/packs/media/en/a-chicken.mp3",
+    "/packs/media/en/a-cloud.mp3",
+    "/packs/media/en/a-coconut-tree.mp3",
+    "/packs/media/en/a-crayon.mp3",
+    "/packs/media/en/a-frog.mp3",
+    "/packs/media/en/a-goat.mp3",
+    "/packs/media/en/a-gumamela-plant.mp3",
+    "/packs/media/en/a-hen-lays-eggs-and-chicks-hatch-from-them-which-sign-of-life-is-this.mp3",
+    "/packs/media/en/a-house-lizard-butiki.mp3",
+    "/packs/media/en/a-jeepney.mp3",
+    "/packs/media/en/a-kite.mp3",
+    "/packs/media/en/a-malunggay-plant.mp3",
+    "/packs/media/en/a-mango-seed-grows-into-a-tall-tree-which-sign-of-life-is-this.mp3",
+    "/packs/media/en/a-mango-tree.mp3",
+    "/packs/media/en/a-milkfish-bangus.mp3",
+    "/packs/media/en/a-mushroom.mp3",
+    "/packs/media/en/a-pair-of-rubber-slippers.mp3",
+    "/packs/media/en/a-plastic-bottle.mp3",
+    "/packs/media/en/a-plastic-cup.mp3",
+    "/packs/media/en/a-rice-plant.mp3",
+    "/packs/media/en/a-rock.mp3",
+    "/packs/media/en/a-spoon.mp3",
+    "/packs/media/en/a-toy-robot-moves-and-makes-sounds-why-is-it-not-a-living-thing.mp3",
+    "/packs/media/en/a-toy-robot.mp3",
+    "/packs/media/en/a-wall-clock.mp3",
+    "/packs/media/en/an-ant.mp3",
+    "/packs/media/en/an-earthworm-lives-in-the-soil-what-does-the-soil-give-it.mp3",
+    "/packs/media/en/an-earthworm.mp3",
+    "/packs/media/en/an-electric-fan.mp3",
+    "/packs/media/en/ana-did-not-water-her-pechay-for-two-hot-weeks-what-most-likely-happened.mp3",
+    "/packs/media/en/biboy-kept-a-plant-inside-a-dark-cabinet-for-many-days-what-will-most-likely-happen.mp3",
+    "/packs/media/en/carlo-carries-a-puppy-home-in-a-box-why-should-the-box-have-holes.mp3",
+    "/packs/media/en/flower.mp3",
+    "/packs/media/en/fruit.mp3",
+    "/packs/media/en/is-it-living-or-non-living.mp3",
+    "/packs/media/en/leaves.mp3",
+    "/packs/media/en/living-things-grow-need-food-and-water-breathe-and-make-young-of-their-own-kind.mp3",
+    "/packs/media/en/living.mp3",
+    "/packs/media/en/mika-s-potted-plant-bends-toward-the-window-what-is-it-growing-toward.mp3",
+    "/packs/media/en/non-living-things-do-not-grow-eat-or-breathe-by-themselves.mp3",
+    "/packs/media/en/non-living.mp3",
+    "/packs/media/en/plants-need-sunlight-water-air-and-soil-animals-need-food-water-air-and-shelter.mp3",
+    "/packs/media/en/roots.mp3",
+    "/packs/media/en/stem.mp3",
+    "/packs/media/en/two-monggo-seeds-were-planted-only-one-got-water-which-one-most-likely-grew.mp3",
+    "/packs/media/en/what-do-green-plants-need-to-make-their-own-food.mp3",
+    "/packs/media/en/what-is-the-job-of-the-flower.mp3",
+    "/packs/media/en/what-is-the-job-of-the-fruit.mp3",
+    "/packs/media/en/what-is-the-job-of-the-leaves.mp3",
+    "/packs/media/en/what-is-the-job-of-the-roots.mp3",
+    "/packs/media/en/what-is-the-job-of-the-stem.mp3",
+    "/packs/media/en/what-is-the-part-with-the-arrow.mp3",
+    "/packs/media/en/which-living-thing-makes-its-own-food-using-sunlight.mp3",
+    "/packs/media/en/which-of-these-does-a-plant-not-need-to-live.mp3",
+    "/packs/media/en/which-of-these-does-every-animal-need-to-live.mp3",
+    "/packs/media/en/which-of-these-is-a-shelter-for-a-bird.mp3",
+    "/packs/media/en/which-one-is-a-living-thing.mp3",
+    "/packs/media/en/which-one-is-a-non-living-thing.mp3",
+    "/packs/media/en/which-one-is-not-a-living-thing.mp3",
+    "/packs/media/en/which-part-carries-water-up-to-the-leaves.mp3",
+    "/packs/media/en/which-part-grows-into-a-fruit-with-seeds.mp3",
+    "/packs/media/en/which-part-holds-and-protects-the-seeds.mp3",
+    "/packs/media/en/which-part-makes-food-using-sunlight.mp3",
+    "/packs/media/en/which-part-takes-in-water-from-the-soil.mp3",
+    "/packs/media/en/why-does-a-bangus-die-if-it-stays-out-of-the-water-for-a-long-time.mp3",
+    "/packs/media/en/why-does-a-carabao-rest-in-the-mud-on-a-very-hot-day.mp3"
+  ]
+}

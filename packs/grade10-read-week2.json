@@ -1,0 +1,1136 @@
+{
+  "id": "grade10-read-week2",
+  "title": "Grade 10 reading, week 2",
+  "grade": "10",
+  "week": 2,
+  "skills": [
+    "g10-eng-essay",
+    "g10-fil-mahaba"
+  ],
+  "lessons": {
+    "g10-eng-essay": {
+      "lang": "en",
+      "guide": {
+        "title": "The formal essay",
+        "points": [
+          "Introduction: a hook to draw the reader in, some background, and the thesis statement, usually at the end of the first paragraph.",
+          "Thesis: one sentence that states your position and can be argued. Not a fact, not a question, not an announcement (\"This essay will talk about…\").",
+          "Body paragraphs: each begins with a topic sentence that supports the thesis, then gives evidence and explains it. Every sentence stays on that paragraph's point (unity).",
+          "Transitions show how ideas connect: in addition (adding), however (contrast), therefore (result), for example (example), finally (last point).",
+          "Conclusion: restate the thesis in new words, draw the points together, and leave the reader with a final thought. Do not add a new argument."
+        ]
+      },
+      "sets": [
+        {
+          "id": "thesis",
+          "label": "Thesis statements",
+          "q": "Which is the strongest thesis statement for an argumentative essay?",
+          "w": 8,
+          "rule": "A strong thesis takes a clear position that someone could disagree with, is specific, and hints at the reasons. A fact, a question, a topic alone, or \"This essay will discuss…\" is not a thesis.",
+          "ex": "Weak: Many students use phones. Strong: Schools should allow phones for research in class because they give every student access to information, teach responsible use, and cost the school nothing.",
+          "items": [
+            {
+              "a": "Our town should replace plastic bags at the market with reusable bags, because plastic clogs our canals and causes flooding every rainy season.",
+              "o": [
+                "Plastic bags are made from petroleum.",
+                "This essay will talk about plastic bags.",
+                "Are plastic bags good or bad?"
+              ]
+            },
+            {
+              "a": "Schools should start classes at eight instead of six-thirty, since students who sleep more learn better and arrive on time.",
+              "o": [
+                "Many schools start classes early in the morning.",
+                "School start times are an interesting topic.",
+                "In this essay I will discuss when school should start."
+              ]
+            },
+            {
+              "a": "Learning a second Philippine language should be required in high school, because it builds respect between regions and keeps local languages alive.",
+              "o": [
+                "The Philippines has many languages.",
+                "Languages are important.",
+                "What language do you speak at home?"
+              ]
+            },
+            {
+              "a": "Barangays should fund weekend reading centers, because they give children without books at home a safe place to read and study.",
+              "o": [
+                "Some barangays have reading centers.",
+                "This essay is about reading centers.",
+                "Reading is a skill everyone uses."
+              ]
+            },
+            {
+              "a": "Coastal towns should invest first in mangrove replanting rather than concrete seawalls, because mangroves protect the shore, feed fisheries and grow stronger over time.",
+              "o": [
+                "Mangroves grow along the coast.",
+                "Seawalls and mangroves are two things towns use.",
+                "Have you ever seen a mangrove?"
+              ]
+            },
+            {
+              "a": "Social media platforms should label edited photos, because unlabeled edits give young people false standards of beauty.",
+              "o": [
+                "Many photos online are edited.",
+                "Social media is popular among teenagers.",
+                "I will explain my thoughts on edited photos."
+              ]
+            },
+            {
+              "a": "Every public high school should have a free water station, because clean water improves health and reduces plastic waste.",
+              "o": [
+                "Water is necessary for life.",
+                "This paper will look at water in schools.",
+                "Some students bring water bottles to school."
+              ]
+            },
+            {
+              "a": "Community service should count toward graduation, because it teaches responsibility and connects students with the people their education is meant to serve.",
+              "o": [
+                "Community service is done by many people.",
+                "There are different kinds of community service.",
+                "What is community service?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "topic",
+          "label": "Topic sentences",
+          "q": "Which sentence would work best as the topic sentence of this paragraph?",
+          "w": 7,
+          "rule": "A topic sentence states the one main point of the paragraph. Every other sentence in the paragraph should support it. It is broader than any single detail but narrower than the whole essay.",
+          "ex": "Topic sentence: Mangroves protect coastal homes from storms. Support: their roots slow waves; they hold the soil; towns with mangroves report less damage.",
+          "items": [
+            {
+              "s": "…Their roots slow incoming waves. They also hold mud and sand in place so the shore does not wash away. Towns with wide mangrove belts have reported less storm damage.",
+              "a": "Mangroves protect coastal communities from storms.",
+              "o": [
+                "Mangroves have interesting roots.",
+                "Storms are common in the Philippines.",
+                "Sand is found on most beaches."
+              ]
+            },
+            {
+              "s": "…Students who eat breakfast pay attention longer in morning classes. They are less likely to feel dizzy or tired before recess. Teachers also report fewer students asking to go to the clinic.",
+              "a": "Eating breakfast helps students do better in school.",
+              "o": [
+                "Many families eat rice for breakfast.",
+                "The school clinic is near the gate.",
+                "Recess is at ten o'clock."
+              ]
+            },
+            {
+              "s": "…A bicycle costs nothing to fuel. It takes up little space on narrow roads and needs only a small corner to park. Riding every day also keeps the rider fit.",
+              "a": "Bicycles are a practical way to get around town.",
+              "o": [
+                "Some bicycles are red.",
+                "Roads in town are narrow.",
+                "Exercise is good for everyone."
+              ]
+            },
+            {
+              "s": "…Volunteers in the reading program said they became more patient. Many discovered they enjoyed teaching. Several later chose to study education in college.",
+              "a": "Volunteering in the reading program changed the volunteers, too.",
+              "o": [
+                "The reading program has many books.",
+                "College is expensive.",
+                "Children like stories."
+              ]
+            },
+            {
+              "s": "…Fake posts often have headlines meant to make readers angry. They rarely name a source or an author. They are also shared far more quickly than corrections.",
+              "a": "False news online has several common warning signs.",
+              "o": [
+                "Many people use the internet.",
+                "Headlines are written in large letters.",
+                "Some posts have photos."
+              ]
+            },
+            {
+              "s": "…Jeepneys can stop almost anywhere along a route. Fares are low compared with taxis. Riders who share the benches often help pass the fare to the driver.",
+              "a": "The jeepney remains a convenient and affordable ride for many Filipinos.",
+              "o": [
+                "The first jeepneys were built after the war.",
+                "Taxis are usually white.",
+                "Benches can be uncomfortable."
+              ]
+            },
+            {
+              "s": "…Reading on paper reduces the urge to open other tabs. Notes can be written right in the margins. Many readers also say they remember where on the page they read something.",
+              "a": "Paper has some real advantages for serious reading.",
+              "o": [
+                "Paper is made from trees.",
+                "Many people own phones.",
+                "Margins are the empty edges of a page."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "transition",
+          "label": "Transitions",
+          "q": "Which transition fits the blank best?",
+          "w": 9,
+          "rule": "Choose the transition by the relationship between the ideas: adding (in addition, moreover), contrast (however, on the other hand), result (therefore, as a result), example (for example), sequence (first, finally), concession (although, even so).",
+          "ex": "Mangroves slow waves. In addition, they shelter young fish. Seawalls are quick to build; however, they crack and need repairs.",
+          "items": [
+            {
+              "s": "Mangroves slow storm waves. _____, they shelter young fish that fishermen depend on.",
+              "a": "In addition",
+              "o": [
+                "However",
+                "For example",
+                "As a result"
+              ],
+              "why": "The second sentence adds another benefit."
+            },
+            {
+              "s": "Seawalls can be built in a few months. _____, they crack and must be repaired again and again.",
+              "a": "However",
+              "o": [
+                "Moreover",
+                "For example",
+                "Therefore"
+              ],
+              "why": "The second sentence contrasts with the first."
+            },
+            {
+              "s": "The canals were full of plastic. _____, the streets flooded after even a short rain.",
+              "a": "As a result",
+              "o": [
+                "On the other hand",
+                "For instance",
+                "In contrast"
+              ],
+              "why": "The flooding is the result of the blocked canals."
+            },
+            {
+              "s": "Small changes can reduce waste at home. _____, families can bring bayong to the market instead of taking plastic bags.",
+              "a": "For example",
+              "o": [
+                "However",
+                "Therefore",
+                "In contrast"
+              ],
+              "why": "The second sentence gives an example of the first."
+            },
+            {
+              "s": "Some say homework should be banned. _____, short practice helps students remember what they learned.",
+              "a": "On the other hand",
+              "o": [
+                "Similarly",
+                "For example",
+                "As a result"
+              ],
+              "why": "The second sentence gives the opposite view."
+            },
+            {
+              "s": "Students who sleep more remember more. _____, schools should not start classes too early.",
+              "a": "Therefore",
+              "o": [
+                "However",
+                "For example",
+                "Meanwhile"
+              ],
+              "why": "The second sentence is a conclusion drawn from the first."
+            },
+            {
+              "s": "First, clean the canals. Next, limit plastic bags at the market. _____, plant trees along the riverbanks.",
+              "a": "Finally",
+              "o": [
+                "However",
+                "For example",
+                "In contrast"
+              ],
+              "why": "It is the last step in a sequence."
+            },
+            {
+              "s": "The reading center is small. _____, it serves hundreds of children every month.",
+              "a": "Even so",
+              "o": [
+                "Therefore",
+                "In addition",
+                "For instance"
+              ],
+              "why": "The second sentence is true despite the first."
+            },
+            {
+              "s": "Mangroves protect the coast in Bohol. _____, the mangroves of Palawan shield villages from waves.",
+              "a": "Similarly",
+              "o": [
+                "However",
+                "Therefore",
+                "In conclusion"
+              ],
+              "why": "The second sentence makes the same point about another place."
+            },
+            {
+              "s": "Plastic bags clog canals, harm sea life and fill our dumps. _____, our town should limit their use.",
+              "a": "For these reasons",
+              "o": [
+                "For example",
+                "On the other hand",
+                "In the past"
+              ],
+              "why": "The second sentence concludes from the reasons listed."
+            }
+          ]
+        },
+        {
+          "id": "unity",
+          "label": "Paragraph unity",
+          "q": "Which sentence does not belong in this paragraph?",
+          "w": 6,
+          "rule": "A unified paragraph keeps to the point of its topic sentence. A sentence that is true but about something else breaks unity and should be cut or moved.",
+          "ex": "(1) Breakfast helps students focus. (2) It gives energy for morning classes. (3) My cousin likes basketball. Sentence 3 is off the point.",
+          "items": [
+            {
+              "s": "(1) Mangroves protect coastal towns from storms. (2) Their roots slow incoming waves. (3) Mangrove wood was once used for charcoal. (4) They also hold soil so the shore does not wash away.",
+              "a": "Sentence 3",
+              "o": [
+                "Sentence 2",
+                "Sentence 4"
+              ],
+              "why": "Charcoal is about uses of wood, not about protection from storms."
+            },
+            {
+              "s": "(1) A school garden teaches more than science. (2) Students learn patience as they wait for seeds to sprout. (3) They learn teamwork as they share the watering. (4) The school canteen sells banana cue every Friday.",
+              "a": "Sentence 4",
+              "o": [
+                "Sentence 2",
+                "Sentence 3"
+              ],
+              "why": "The canteen's snacks have nothing to do with what the garden teaches."
+            },
+            {
+              "s": "(1) Reading on paper has real advantages. (2) There are no other tabs to open. (3) Notes can be written in the margins. (4) Phones now have bigger screens than before. (5) Readers often remember where on the page they read a fact.",
+              "a": "Sentence 4",
+              "o": [
+                "Sentence 2",
+                "Sentence 3",
+                "Sentence 5"
+              ],
+              "why": "Phone screen size is off the point of paper's advantages."
+            },
+            {
+              "s": "(1) The jeepney is a convenient ride. (2) It can stop almost anywhere along its route. (3) Its fare is lower than a taxi's. (4) Some jeepneys are painted with horses on the hood.",
+              "a": "Sentence 4",
+              "o": [
+                "Sentence 2",
+                "Sentence 3"
+              ],
+              "why": "Decoration is not about convenience."
+            },
+            {
+              "s": "(1) Fake news spreads quickly online. (2) Angry headlines are shared without being read. (3) Corrections rarely travel as far as the original post. (4) The internet was first developed many decades ago.",
+              "a": "Sentence 4",
+              "o": [
+                "Sentence 2",
+                "Sentence 3"
+              ],
+              "why": "The history of the internet is off the point."
+            },
+            {
+              "s": "(1) Cycling to school has many benefits. (2) It costs nothing to fuel a bicycle. (3) Riders get daily exercise. (4) My brother's bicycle has a bell. (5) Bicycles need little space to park.",
+              "a": "Sentence 4",
+              "o": [
+                "Sentence 2",
+                "Sentence 3",
+                "Sentence 5"
+              ],
+              "why": "A detail about one bicycle's bell does not support the benefits."
+            }
+          ]
+        },
+        {
+          "id": "conclude",
+          "label": "Introductions and conclusions",
+          "w": 6,
+          "rule": "A hook catches interest (a question, a striking fact, a short scene). A conclusion restates the thesis in new words, sums up, and ends with a final thought or call to action. It does not add a new argument or apologize.",
+          "ex": "Conclusion: Mangroves cost little, protect much, and grow stronger each year. If we plant now, our grandchildren will thank us.",
+          "items": [
+            {
+              "s": "Thesis: Our town should limit plastic bags at the market.",
+              "q": "Which is the best concluding sentence?",
+              "a": "A small change at the market today can mean dry streets for every family tomorrow.",
+              "o": [
+                "Also, glass bottles can be recycled.",
+                "I am not sure if I am right about this.",
+                "Plastic was invented in the 1900s."
+              ]
+            },
+            {
+              "s": "Thesis: Schools should have free water stations.",
+              "q": "Which is the best concluding sentence?",
+              "a": "Clean, free water is a simple way for a school to protect both its students and its surroundings.",
+              "o": [
+                "Another problem is that classrooms are too hot.",
+                "This is just my opinion and could be wrong.",
+                "Water covers most of the Earth."
+              ]
+            },
+            {
+              "s": "Topic: An essay arguing that barangays should open reading centers on weekends.",
+              "q": "Which is the most effective hook for the introduction?",
+              "a": "Every Saturday, a girl in our barangay walks past a locked library with a book she has already read three times.",
+              "o": [
+                "This essay will be about reading centers.",
+                "Reading centers are buildings with books.",
+                "In conclusion, reading is important."
+              ]
+            },
+            {
+              "s": "Topic: An essay arguing for mangrove replanting.",
+              "q": "Which is the most effective hook for the introduction?",
+              "a": "When the last typhoon struck, the only houses left standing on our coast were those behind the old mangrove forest.",
+              "o": [
+                "Mangroves are a kind of tree.",
+                "I will now write about mangroves.",
+                "There are many trees in the world."
+              ]
+            },
+            {
+              "s": "An essay's conclusion reads: \"Finally, phones also cause eye strain, which is another serious problem.\"",
+              "q": "What is wrong with this conclusion?",
+              "a": "It adds a new argument instead of drawing the essay together.",
+              "o": [
+                "It is too short to be a sentence.",
+                "It uses the word \"finally\".",
+                "Nothing is wrong with it."
+              ]
+            },
+            {
+              "s": "An introduction reads: \"Hello. My essay is about recess. I hope you like it.\"",
+              "q": "What is the main problem with this introduction?",
+              "a": "It has no hook and no thesis stating a position.",
+              "o": [
+                "It is written in English.",
+                "It is too long.",
+                "It uses complete sentences."
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g10-fil-mahaba": {
+      "lang": "fil",
+      "timed": true,
+      "per": [
+        3,
+        4
+      ],
+      "guide": {
+        "title": "Pagbasa ng mahahabang teksto",
+        "points": [
+          "Sulyapan muna: pamagat, unang pangungusap ng bawat talata, at huling talata. Saka basahin ang buong teksto.",
+          "Alamin ang ginagawa ng bawat talata: nagpapakilala, nagbibigay ng halimbawa, sumasalungat, o nagtatapos.",
+          "Sa editoryal at talumpati, hanapin ang posisyon ng may-akda, ang kanyang mga patunay, at ang kanyang tono.",
+          "Sa tanong na \"mahihinuha\" o \"malamang\", piliin ang sinusuportahan ng teksto, hindi ang pinakamagandang pakinggan.",
+          "Panatilihin ang tuloy-tuloy na bilis. Kung hindi sigurado, alisin muna ang mga sagot na tiyak na mali."
+        ]
+      },
+      "passages": [
+        {
+          "id": "editoryal-baha",
+          "title": "Editoryal: Hindi Na Lamang Kalamidad ang Baha",
+          "paras": [
+            "Tuwing tag-ulan, iisa ang eksena sa ating bayan: mga kalyeng naging ilog, mga batang lumulusong papasok sa paaralan, at mga pamilyang nagbubuhat ng gamit paakyat sa ikalawang palapag. Tinatawag natin itong kalamidad, na para bang walang may pananagutan.",
+            "Ngunit hindi lamang ulan ang sanhi ng baha. Barado ang mga kanal dahil sa basurang itinatapon kung saan-saan. Natabunan ng mga gusali ang mga sapang dating dinadaanan ng tubig. Ang mga punong dating sumisipsip ng ulan sa kabundukan ay matagal nang pinutol.",
+            "Kung gawa ng tao ang malaking bahagi ng problema, gawa rin ng tao ang malaking bahagi ng solusyon. Kailangan ang mahigpit na pagpapatupad ng batas sa basura, ang paglilinis at pagpapalawak ng mga daluyan ng tubig, at ang muling pagtatanim sa kabundukan.",
+            "Hindi natin mapipigilan ang pag-ulan. Ngunit mapipigilan nating gawing taunang kalbaryo ang bawat pag-ulan. Panahon nang tigilan ang pagtawag dito na kalamidad lamang, at simulan ang pagtingin dito bilang tungkuling dapat nating gampanan."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing posisyon ng editoryal?",
+              "a": "Bunga ng gawa ng tao ang malaking bahagi ng baha, kaya may pananagutan at magagawa tayo.",
+              "o": [
+                "Hindi mapipigilan ang baha kaya dapat na lamang itong tanggapin.",
+                "Dapat lumipat ang lahat ng pamilya sa ibang bayan.",
+                "Ang ulan ang tanging sanhi ng baha."
+              ],
+              "u": true
+            },
+            {
+              "t": "struct",
+              "q": "Paano isinaayos ang editoryal?",
+              "a": "Paglalarawan ng problema, mga sanhi nito, mga solusyon, at panawagan",
+              "o": [
+                "Kuwento ng isang pamilya mula umaga hanggang gabi",
+                "Paghahambing ng dalawang bayan",
+                "Listahan ng mga petsa ng bagyo"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng pariralang \"na para bang walang may pananagutan\" sa talata 1?",
+              "a": "Ginagamit ang salitang \"kalamidad\" upang iwasan ang pananagutan.",
+              "o": [
+                "Walang taong nakatira sa bayan.",
+                "Hindi alam ng mga tao na umuulan.",
+                "Ang mga bata ang may kasalanan."
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 4, ang \"kalbaryo\" ay nangangahulugang…",
+              "a": "matinding pagdurusa o pasanin",
+              "o": [
+                "isang uri ng bagyo",
+                "isang pagdiriwang",
+                "isang ilog"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang tono ng editoryal?",
+              "a": "mapanuri at nananawagan",
+              "o": [
+                "nagbibiro",
+                "walang pakialam",
+                "nagdadalamhati at sumusuko"
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Alin ang ginamit na patunay na gawa ng tao ang bahagi ng problema?",
+              "a": "Barado ang mga kanal dahil sa basura at natabunan ang mga sapa.",
+              "o": [
+                "Umuulan tuwing tag-ulan.",
+                "May ikalawang palapag ang ilang bahay.",
+                "Pumapasok ang mga bata sa paaralan."
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pag-uwi",
+          "title": "Ang Halaga ng Pag-uwi",
+          "paras": [
+            "Labindalawang taon nagtrabaho si Nanay bilang nars sa ibang bansa. Sa panahong iyon, natutuhan kong ang pag-ibig ay may anyong padala: bagong sapatos tuwing pasukan, laptop noong ako ay nasa Grade 9, at tuition na hindi kailanman nahuli.",
+            "Ngunit natutuhan ko ring may mga bagay na hindi naipapadala. Hindi naipapadala ang yakap kapag may lagnat ka sa gabi. Hindi naipapadala ang presensiya sa entablado kapag tinawag ang pangalan mo para sa medalya. Sa video call, malinaw ang kanyang mukha pero laging may pagitan.",
+            "Hindi ko sinisisi si Nanay. Pinili niya ang mahirap na daan upang mabigyan kami ng mas magandang buhay, at nagtagumpay siya. Ang tanong ko ay para sa ating bansa: bakit kailangang mamili ng napakaraming magulang sa pagitan ng pagiging naroon at ng pagkakaroon ng sapat?",
+            "Umuwi na si Nanay noong isang taon. Minsan, nahuhuli ko siyang nakatitig lamang sa akin habang kumakain kami, na para bang binabawi ang labindalawang taong hindi niya nakita. Hindi ko siya pinipigilan."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Ano ang pangunahing layunin ng sanaysay?",
+              "a": "Ipahayag ang damdamin ng anak ng OFW at magtanong tungkol sa kalagayan ng bansa",
+              "o": [
+                "Hikayatin ang mga mag-aaral na maging nars",
+                "Magbigay ng datos tungkol sa mga OFW",
+                "Turuan ang mambabasa kung paano mag-video call"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ibig sabihin ng \"ang pag-ibig ay may anyong padala\"?",
+              "a": "Ipinakita ng ina ang kanyang pagmamahal sa pamamagitan ng mga ipinadalang bagay at salapi.",
+              "o": [
+                "Nagpapadala ang ina ng mga liham ng pag-ibig.",
+                "Walang pagmamahal ang ina sa anak.",
+                "Mahal ang magpadala ng package."
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang saloobin ng may-akda sa kanyang ina?",
+              "a": "pag-unawa at pagmamahal",
+              "o": [
+                "galit at paninisi",
+                "pagkasuklam",
+                "kawalang-pakialam"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng huling talata?",
+              "a": "Sinusubukang punan ng ina at ng anak ang mga taong nawala sa kanila.",
+              "o": [
+                "Galit ang anak sa pagtitig ng ina.",
+                "Aalis muli ang ina sa susunod na buwan.",
+                "Hindi na nag-uusap ang mag-ina."
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "figure",
+              "q": "\"Sa video call, malinaw ang kanyang mukha pero laging may pagitan.\" Ano ang \"pagitan\" dito?",
+              "a": "ang layong hindi kayang tawirin ng teknolohiya",
+              "o": [
+                "ang mahinang signal ng internet",
+                "ang pader sa pagitan ng mga kuwarto",
+                "ang oras ng tawag"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "batang-magsasaka",
+          "title": "Ang Bagong Henerasyon ng Magsasaka",
+          "paras": [
+            "Sa maraming bayan sa probinsya, matatanda na ang karamihan ng nagsasaka. Ang kanilang mga anak ay nasa lungsod o nasa ibang bansa. Kung magpapatuloy ito, sino ang magtatanim ng ating kakainin sa susunod na dalawampung taon?",
+            "May ilang kabataang sumasagot sa tanong na iyon sa bagong paraan. Gumagamit sila ng cellphone upang alamin ang lagay ng panahon bago magtanim, upang ihambing ang presyo ng ani sa iba't ibang pamilihan, at upang direktang magbenta sa mga mamimili sa lungsod nang hindi dumaraan sa maraming ahente.",
+            "Hindi ito madali. Kailangan pa rin ng puhunan, ng lupa, at ng pagtitiis sa init at ulan. Marami pa ring panganib: isang bagyo lamang ay maaaring bumura ng isang buong taniman. Ngunit para sa mga kabataang ito, ang pagsasaka ay hindi na tanda ng kahirapan kundi isang negosyong maaaring pagyamanin.",
+            "Kung susuportahan sila ng pamahalaan at ng mga mamimili, maaaring sila ang magpabago sa mukha ng ating kanayunan."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya ng lathalain?",
+              "a": "May mga kabataang nagbibigay ng bagong sigla sa pagsasaka gamit ang teknolohiya, ngunit kailangan nila ng suporta.",
+              "o": [
+                "Dapat iwan na ng lahat ang pagsasaka.",
+                "Madali na ngayon ang pagsasaka dahil sa cellphone.",
+                "Matatanda lamang ang dapat magsaka."
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Bakit mahalaga sa mga batang magsasaka ang direktang pagbebenta sa mamimili?",
+              "a": "Mas malaki ang kanilang kikitain kung walang maraming ahenteng kumukuha ng bahagi.",
+              "o": [
+                "Mas gusto ng mamimili ang matatanda.",
+                "Bawal magbenta sa pamilihan.",
+                "Mas mura ang cellphone kaysa sa ani."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "counter",
+              "q": "Aling talata ang kumikilala sa mga hamon at panganib?",
+              "a": "Talata 3",
+              "o": [
+                "Talata 1",
+                "Talata 2",
+                "Talata 4"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng tanong sa dulo ng talata 1?",
+              "a": "Ipakita ang bigat ng suliranin at pukawin ang interes ng mambabasa",
+              "o": [
+                "Magbigay ng pagsusulit",
+                "Ipakitang hindi alam ng may-akda ang paksa",
+                "Magtapos ng teksto"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"puhunan\" ay…",
+              "a": "salaping kailangan upang makapagsimula ng negosyo",
+              "o": [
+                "ani mula sa bukid",
+                "kagamitan sa pagluluto",
+                "pahinga pagkatapos magtrabaho"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "talumpati",
+          "title": "Hindi Ako Nagtapos Nang Mag-isa",
+          "paras": [
+            "Magandang umaga sa ating punong-guro, sa mga guro, sa mga magulang, at sa aking mga kapwa nagtapos. Nakatayo ako rito ngayon dahil sa isang medalya. Ngunit hayaan ninyong ikuwento ko kung kanino talaga ito.",
+            "Ito ay para kay Aling Tess sa kantina, na nagpapautang sa akin ng tinapay tuwing walang-wala kami. Para kay Sir Ramos, na nagpahiram sa akin ng aklat na hindi na niya hiningi pabalik. Para sa kaklase kong si Joan, na gumising sa akin sa bawat pagkakataong nakatulog ako sa likod ng silid-aralan matapos magtrabaho sa gabi.",
+            "At higit sa lahat, para kay Tatay, na hindi nakatapos ng elementarya, ngunit gabi-gabing nagtatanong kung ano ang natutuhan ko, kahit hindi niya naiintindihan ang kalahati ng sinasagot ko.",
+            "Mga kapwa ko nagtapos: dala natin ngayon ang ating mga diploma. Huwag nating kalimutan na bawat isa rito ay may kasamang pangalan ng mga taong hindi aakyat sa entabladong ito. Ang pinakamagandang pasasalamat natin sa kanila ay ang maging ganoon din para sa iba."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing mensahe ng talumpati?",
+              "a": "Ang tagumpay ng bawat isa ay bunga rin ng tulong ng maraming tao, kaya dapat din tayong tumulong sa iba.",
+              "o": [
+                "Ang medalya ang pinakamahalagang bagay sa buhay.",
+                "Dapat magpasalamat lamang sa mga guro.",
+                "Mas madaling mag-aral kung mayaman."
+              ],
+              "u": true
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang tono ng talumpati?",
+              "a": "mapagpasalamat at nakaaantig",
+              "o": [
+                "mayabang",
+                "galit",
+                "malamig at pormal lamang"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang mahihinuha tungkol sa buhay ng nagsasalita habang nag-aaral?",
+              "a": "Nahirapan siya sa pera at nagtrabaho pa sa gabi.",
+              "o": [
+                "Mayaman ang kanyang pamilya.",
+                "Hindi siya kailanman nahirapan.",
+                "Wala siyang kaibigan sa paaralan."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Ano ang ipinakikita ng gabi-gabing pagtatanong ng ama?",
+              "a": "Malasakit at suporta sa pag-aaral ng anak kahit kulang siya sa pinag-aralan",
+              "o": [
+                "Kawalang-tiwala sa anak",
+                "Pagnanais na maging guro",
+                "Pagkainip sa anak"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng huling talata?",
+              "a": "Hamunin ang kapwa nagtapos na tumulong din sa iba",
+              "o": [
+                "Magpaalam sa punong-guro",
+                "Ipagmalaki ang sariling medalya",
+                "Ilarawan ang entablado"
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "huling-bangka",
+          "title": "Ang Huling Bangka",
+          "paras": [
+            "Tuwing alas-kuwatro ng madaling-araw, itinutulak ni Mang Celso ang kanyang bangka sa tubig. Kahoy ito, pininturahan ng asul at puti, at may pangalan sa gilid: \"Marites,\" pangalan ng kanyang yumaong asawa.",
+            "Dati ay dalawampung bangka ang sabay-sabay na pumapalaot mula sa kanilang baybayin. Ngayon ay tatlo na lamang. Kumaunti ang isda, sabi ng iba. Mas malaki ang kita sa lungsod, sabi naman ng mga anak.",
+            "Isang umaga, sumama sa kanya ang apo niyang si Nonoy, labing-apat na taong gulang. Tahimik lamang ang bata habang nagsasagwan sila palabas. Pagdating sa laot, tinuruan siya ni Mang Celso kung paano basahin ang kulay ng tubig, kung saan nagtatago ang isda, at kung kailan dapat umuwi bago dumating ang hangin.",
+            "Hindi sila nakahuli ng marami. Ngunit nang makabalik sila sa pampang, hinawakan ni Nonoy ang gilid ng bangka, kung saan nakasulat ang pangalan ng kanyang lola, at nagtanong: \"Lolo, bukas po ulit?\""
+          ],
+          "qs": [
+            {
+              "t": "symbol",
+              "q": "Ano ang maaaring isinisimbolo ng bangka sa kuwento?",
+              "a": "Ang pamanang buhay at alaala ng pamilya na maaaring ipagpatuloy o mawala",
+              "o": [
+                "Ang kayamanan ni Mang Celso",
+                "Ang kapangyarihan ng dagat",
+                "Ang lungsod na pinupuntahan ng mga anak"
+              ],
+              "at": [
+                0,
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng tanong ni Nonoy na \"bukas po ulit?\"",
+              "a": "May pag-asang may magpapatuloy sa pamana ng kanyang lolo.",
+              "o": [
+                "Gusto ni Nonoy na lumipat sa lungsod.",
+                "Nainip si Nonoy sa pangingisda.",
+                "Gusto ni Nonoy na ibenta ang bangka."
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "mood",
+              "q": "Paano nagbago ang damdamin ng kuwento mula talata 2 hanggang talata 4?",
+              "a": "Mula sa lungkot ng paglaho tungo sa munting pag-asa",
+              "o": [
+                "Mula sa saya tungo sa galit",
+                "Mula sa takot tungo sa katatawanan",
+                "Walang pagbabago"
+              ],
+              "at": [
+                1,
+                3
+              ]
+            },
+            {
+              "t": "detail",
+              "q": "Ilang bangka na lamang ang pumapalaot mula sa kanilang baybayin?",
+              "a": "Tatlo",
+              "o": [
+                "Dalawampu",
+                "Isa",
+                "Labing-apat"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Alin ang pinakaangkop na paksang-diwa?",
+              "a": "Nabubuhay ang isang tradisyon kapag may kabataang handang tumanggap nito.",
+              "o": [
+                "Mas mabuting magtrabaho sa lungsod kaysa mangisda.",
+                "Mapanganib ang dagat para sa mga bata.",
+                "Dapat palitan ang mga bangkang kahoy."
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "apat-na-araw",
+          "title": "Apat na Araw na Pasok?",
+          "paras": [
+            "May mungkahi sa ilang paaralan na gawing apat na araw na lamang ang pasok bawat linggo, ngunit hahabaan ang bawat araw. Mainit ang talakayan tungkol dito.",
+            "Ayon sa mga sumusuporta, makatitipid ang mga pamilya sa pamasahe at baon. Magkakaroon din ng isang araw ang mga mag-aaral para sa pahinga, proyekto, o pagtulong sa pamilya. Para sa mga paaralang malayo sa bayan, mas kaunting araw ng mahabang biyahe ang ibig sabihin nito.",
+            "Ayon naman sa mga tumututol, mas mahahabang araw ang magpapagod sa mga bata, lalo na sa mga bunso. May mga magulang ding nagtatrabaho tuwing ikalimang araw at walang mag-aalaga sa kanilang mga anak. May nangangamba rin na ang mga batang umaasa sa feeding program ng paaralan ay mawawalan ng isang pagkain bawat linggo.",
+            "Walang iisang sagot na akma sa lahat ng paaralan. Marahil, ang pinakamahusay na hakbang ay subukan muna ito sa ilang paaralan, sukatin ang epekto, at pakinggan ang mga mag-aaral at magulang bago magpasya."
+          ],
+          "qs": [
+            {
+              "t": "struct",
+              "q": "Paano isinaayos ang teksto?",
+              "a": "Inilahad ang isyu, ang dalawang panig, at isang mungkahing gitnang daan",
+              "o": [
+                "Isinalaysay ang isang kuwento mula simula hanggang wakas",
+                "Inilista ang mga hakbang sa pagluluto",
+                "Ipinagtanggol lamang ang isang panig"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Alin ang malamang na pananaw ng may-akda?",
+              "a": "Dapat munang subukan at pag-aralan ang mungkahi bago ipatupad sa lahat.",
+              "o": [
+                "Dapat agad itong ipatupad sa buong bansa.",
+                "Dapat itong ipagbawal nang tuluyan.",
+                "Walang pakialam ang may-akda sa isyu."
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "evidence",
+              "q": "Alin ang argumento ng mga tumututol?",
+              "a": "Maaaring mawalan ng isang pagkain bawat linggo ang mga batang umaasa sa feeding program.",
+              "o": [
+                "Makatitipid ang mga pamilya sa pamasahe.",
+                "Magkakaroon ng araw para sa proyekto.",
+                "Mas kaunti ang araw ng mahabang biyahe."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang tono ng teksto?",
+              "a": "walang kinikilingan at mahinahon",
+              "o": [
+                "galit",
+                "nanunuya",
+                "takot"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"nangangamba\" ay nangangahulugang…",
+              "a": "nag-aalala na baka may masamang mangyari",
+              "o": [
+                "natutuwa",
+                "nagmamadali",
+                "nakalilimot"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pandesal",
+          "title": "Ang Pandesal sa Umaga",
+          "paras": [
+            "Sa maraming tahanang Pilipino, nagsisimula ang araw sa amoy ng pandesal. Ang pangalan nito ay mula sa Espanyol na \"pan de sal,\" o tinapay na may asin, bagaman bahagyang matamis ang karamihan ng pandesal ngayon.",
+            "Ipinakilala ang tinapay na gawa sa harina noong panahon ng mga Espanyol. Sa paglipas ng panahon, naging sariling atin ang pandesal: maliit, malambot sa loob, binudburan ng mumo ng tinapay sa labas, at abot-kaya ng halos lahat.",
+            "Higit pa sa pagkain ang pandesal. Ito ang dahilan ng maagang paggising ng panadero sa kanto, ng batang inuutusang bumili, at ng pila sa panaderya habang madilim pa. Sa ganitong paraan, ang simpleng tinapay ay nagiging bahagi ng ritmo ng buong barangay.",
+            "Kapag tumaas ang presyo ng harina, kadalasang lumiliit ang pandesal bago tumaas ang presyo nito. Kaya may nagsasabing ang laki ng pandesal ay isang tahimik na sukatan ng kabuhayan ng karaniwang Pilipino."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya ng teksto?",
+              "a": "Ang pandesal ay higit sa tinapay; bahagi ito ng kasaysayan, pang-araw-araw na buhay at kabuhayan ng Pilipino.",
+              "o": [
+                "Mas masarap ang pandesal kaysa sa ibang tinapay.",
+                "Dapat ibalik ang maalat na lasa ng pandesal.",
+                "Ang mga Espanyol ang nagluluto ng pandesal ngayon."
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Bakit sinabing \"tahimik na sukatan ng kabuhayan\" ang laki ng pandesal?",
+              "a": "Napapansin ang hirap ng ekonomiya sa pagliit ng tinapay kahit hindi ito ibinabalita.",
+              "o": [
+                "Dahil walang ingay ang pagkain ng pandesal.",
+                "Dahil ginagamit ang pandesal sa pagsukat ng haba.",
+                "Dahil hindi nagbabago ang laki nito kailanman."
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang ibig sabihin ng \"pan de sal\"?",
+              "a": "tinapay na may asin",
+              "o": [
+                "matamis na tinapay",
+                "tinapay sa umaga",
+                "maliit na tinapay"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "figure",
+              "q": "Ano ang ibig sabihin ng \"bahagi ng ritmo ng buong barangay\"?",
+              "a": "Kasama ito sa nakagawiang takbo ng araw ng pamayanan.",
+              "o": [
+                "Sinasayaw ito tuwing pista.",
+                "Kinakanta ito sa umaga.",
+                "Tinutugtog ito ng banda."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang pangunahing layunin ng may-akda?",
+              "a": "Ipakita ang kahulugan ng isang karaniwang bagay sa buhay ng mga Pilipino",
+              "o": [
+                "Magbenta ng pandesal",
+                "Magturo kung paano magluto ng tinapay",
+                "Tuligsain ang mga panadero"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tulog",
+          "title": "Puyat ang Kabataan",
+          "paras": [
+            "Alas-onse na ng gabi, ngunit gising pa ang maraming mag-aaral: may tinatapos na proyekto, may nanonood ng video, may nakikipag-chat. Kinaumagahan, alas-singko pa lamang ay gising na sila upang makahabol sa unang klase.",
+            "Ayon sa mga eksperto sa kalusugan, kailangan ng mga tinedyer ng mas maraming tulog kaysa sa matatanda, karaniwang walo hanggang sampung oras gabi-gabi. Habang natutulog, inaayos ng utak ang mga natutuhan sa maghapon. Kaya ang kulang na tulog ay hindi lamang nakapagpapaantok; maaari rin itong makaapekto sa memorya, sa pokus, at sa pagkontrol ng damdamin.",
+            "Hindi lahat ng puyat ay mapipigilan ng mag-aaral. May mga nagtatrabaho sa gabi upang makatulong sa pamilya; may mga paaralang napakaaga ng simula ng klase. Ngunit may bahaging kaya nating baguhin: ang paglalayo sa cellphone isang oras bago matulog, at ang hindi pag-iipon ng mga gawain hanggang sa huling gabi.",
+            "Madalas nating isipin na ang pagpupuyat ay tanda ng sipag. Marahil panahon nang tingnan ang sapat na tulog bilang bahagi rin ng pag-aaral."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing punto ng teksto?",
+              "a": "Mahalaga ang sapat na tulog sa pagkatuto, at may mga hakbang na magagawa ang mag-aaral upang makamit ito.",
+              "o": [
+                "Dapat ipagbawal ang cellphone sa lahat ng tinedyer.",
+                "Tamad ang mga mag-aaral na matagal matulog.",
+                "Mas kailangan ng matatanda ang tulog kaysa tinedyer."
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Batay sa talata 2, ano ang malamang na epekto ng kulang na tulog sa isang pagsusulit?",
+              "a": "Maaaring mas mahirapan ang mag-aaral na alalahanin ang kanyang pinag-aralan.",
+              "o": [
+                "Mas mataas ang kanyang marka.",
+                "Mas mabilis siyang matatapos.",
+                "Walang magiging epekto."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "counter",
+              "q": "Ano ang kinikilala ng may-akda sa talata 3?",
+              "a": "Na may mga sanhi ng puyat na wala sa kontrol ng mag-aaral",
+              "o": [
+                "Na mali ang mga eksperto sa kalusugan",
+                "Na hindi mahalaga ang tulog",
+                "Na dapat magtrabaho ang lahat sa gabi"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng huling talata?",
+              "a": "Baguhin ang pananaw na ang pagpupuyat ay laging tanda ng sipag",
+              "o": [
+                "Magbigay ng bagong datos",
+                "Ilarawan ang isang tauhan",
+                "Magtapos sa isang biro"
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"makahabol\" ay nangangahulugang…",
+              "a": "makaabot sa tamang oras",
+              "o": [
+                "makatakbo nang mabilis",
+                "makatulog muli",
+                "makalimot"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "liham-patnugot",
+          "title": "Liham sa Patnugot: Ang Ingay sa Aming Kalye",
+          "paras": [
+            "Mahal na Patnugot: Sumusulat ako tungkol sa videoke na tumutugtog sa aming kalye hanggang alas-dos ng madaling-araw, halos gabi-gabi.",
+            "Hindi ako kontra sa kasiyahan. Mahilig din akong kumanta, at alam kong para sa marami, ang videoke ang pinakamurang libangan pagkatapos ng mahabang araw ng trabaho. Ngunit may mga batang may pasok kinabukasan, may mga matatandang may sakit, at may mga manggagawang pang-umaga na kailangang matulog.",
+            "May ordinansa ang ating bayan na nagbabawal sa malakas na ingay pagsapit ng alas-diyes ng gabi. Hindi ito naipatutupad. Nang magreklamo kami, sinabihan lamang kaming \"makisama.\"",
+            "Ang pakikisama ay dapat dalawang direksiyon. Hinihiling ko lamang na ipatupad ang batas na mayroon na tayo, upang ang kasiyahan ng iilan ay hindi maging pasanin ng marami."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang hinihiling ng sumulat?",
+              "a": "Na ipatupad ang umiiral na ordinansa laban sa malakas na ingay sa gabi",
+              "o": [
+                "Na ipagbawal ang lahat ng videoke",
+                "Na lumipat siya ng tirahan",
+                "Na magkaroon ng paligsahan sa pag-awit"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ibig sabihin ng \"Ang pakikisama ay dapat dalawang direksiyon\"?",
+              "a": "Dapat ding makisama ang mga nag-iingay sa mga kailangang matulog.",
+              "o": [
+                "Dapat kumanta ang lahat nang sabay.",
+                "Dapat may dalawang videoke sa kalye.",
+                "Dapat lumipat ang mga nagrereklamo."
+              ],
+              "at": [
+                3
+              ],
+              "u": true
+            },
+            {
+              "t": "counter",
+              "q": "Paano ipinakita ng sumulat na patas siya sa kabilang panig?",
+              "a": "Kinilala niyang murang libangan ang videoke para sa maraming manggagawa.",
+              "o": [
+                "Sinabi niyang masama ang lahat ng kumakanta.",
+                "Hindi niya binanggit ang kabilang panig.",
+                "Nagbanta siyang magdedemanda."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang tono ng liham?",
+              "a": "magalang ngunit matatag",
+              "o": [
+                "galit at mapang-insulto",
+                "nagbibiro",
+                "takot"
+              ]
+            },
+            {
+              "t": "evidence",
+              "q": "Anong batayan ang ginamit ng sumulat upang palakasin ang kanyang hiling?",
+              "a": "Ang umiiral na ordinansa ng bayan",
+              "o": [
+                "Ang opinyon ng isang artista",
+                "Isang lumang kuwento",
+                "Ang dami ng videoke sa bayan"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,665 @@
+{
+  "id": "grade7-sci-week2",
+  "title": "Grade 7 science, week 2",
+  "grade": "7",
+  "week": 2,
+  "skills": [
+    "g7-sci-mixtures",
+    "g7-sci-motion"
+  ],
+  "lessons": {
+    "g7-sci-mixtures": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          4
+        ],
+        [
+          "conc",
+          3
+        ],
+        [
+          "solub",
+          3
+        ],
+        [
+          "sort",
+          3
+        ]
+      ],
+      "sort": [
+        {
+          "name": "matter",
+          "ask": "Which of these is {acat}?",
+          "back": "{X}: what kind of matter is it?",
+          "tip": "Can you see different parts? Then it is a heterogeneous mixture. Looks the same all through but has more than one substance? Homogeneous mixture. Only one substance? Pure substance.",
+          "cats": {
+            "homogeneous mixture": [
+              "salt water",
+              "vinegar",
+              "air",
+              "brass",
+              "clear sugar syrup"
+            ],
+            "heterogeneous mixture": [
+              "halo-halo",
+              "sand and water",
+              "oil and water",
+              "mixed nuts",
+              "fried rice"
+            ],
+            "pure substance": [
+              "distilled water",
+              "pure gold",
+              "sodium chloride (pure salt)",
+              "pure sugar (sucrose)"
+            ]
+          },
+          "why": {
+            "homogeneous mixture": "It looks the same all through; you cannot see its separate parts.",
+            "heterogeneous mixture": "You can see its different parts.",
+            "pure substance": "It is made of only one kind of substance."
+          }
+        },
+        {
+          "name": "colloid",
+          "ask": "Which of these is {acat}?",
+          "back": "{X} is best described as which of these?",
+          "tip": "Solution: dissolved, clear, never settles. Suspension: particles settle when left alone. Colloid: cloudy, does not settle.",
+          "cats": {
+            "solution": [
+              "salt water",
+              "sugar dissolved in water",
+              "vinegar",
+              "rubbing alcohol"
+            ],
+            "suspension": [
+              "muddy water",
+              "flour stirred in water",
+              "chalk dust stirred in water"
+            ],
+            "colloid": [
+              "milk",
+              "mayonnaise",
+              "gelatin",
+              "fog"
+            ]
+          },
+          "why": {
+            "solution": "Its particles are dissolved: it is clear and never settles.",
+            "suspension": "Its particles are big enough to settle when it is left standing.",
+            "colloid": "Its particles are mid-sized: they do not settle, but they make it cloudy and scatter light."
+          }
+        },
+        {
+          "name": "separate",
+          "ask": "Which of these is best done with {cat}?",
+          "back": "What is the best way to separate {x}?",
+          "tip": "Undissolved solid in a liquid: filter. Dissolved solid: evaporate the water. Iron or steel: magnet. Big pieces: pick by hand.",
+          "cats": {
+            "filtration": [
+              "sand from water",
+              "coffee grounds from brewed coffee",
+              "chalk powder from water"
+            ],
+            "evaporation": [
+              "salt from sea water",
+              "sugar from sugar water"
+            ],
+            "a magnet": [
+              "iron filings from sand",
+              "steel pins from rice grains"
+            ],
+            "picking by hand": [
+              "small stones from uncooked rice",
+              "beans from a bowl of corn kernels"
+            ]
+          },
+          "why": {
+            "filtration": "A filter lets the liquid through and holds back solid bits that did not dissolve.",
+            "evaporation": "The water dries off and the dissolved solid is left behind.",
+            "a magnet": "A magnet pulls out the iron or steel and leaves the rest.",
+            "picking by hand": "Big pieces that are easy to see can be picked out by hand."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "In salt water, which is the solute?",
+          "a": "salt",
+          "o": [
+            "water",
+            "the glass",
+            "both equally"
+          ],
+          "why": "The solute is what dissolves (salt). The solvent is what it dissolves in (water)."
+        },
+        {
+          "q": "Water is called the “universal solvent” because…",
+          "a": "it dissolves more substances than any other liquid",
+          "o": [
+            "it dissolves every substance",
+            "it is found everywhere",
+            "it has no taste"
+          ],
+          "why": "Water dissolves a great many substances, but not all (oil does not dissolve in it)."
+        },
+        {
+          "q": "Which makes sugar dissolve faster in water?",
+          "a": "Stirring the water",
+          "o": [
+            "Using bigger sugar crystals",
+            "Cooling the water",
+            "Using a bigger glass"
+          ],
+          "why": "Stirring, warming and crushing all help a solid dissolve faster."
+        },
+        {
+          "q": "Why does powdered sugar dissolve faster than a sugar cube?",
+          "a": "More of its surface touches the water",
+          "o": [
+            "It is a different chemical",
+            "It is heavier",
+            "It has less sugar"
+          ],
+          "why": "Small pieces have more surface area, so water reaches more of the sugar at once."
+        },
+        {
+          "q": "A solution in which no more solute can dissolve at that temperature is…",
+          "a": "saturated",
+          "o": [
+            "unsaturated",
+            "dilute",
+            "a suspension"
+          ],
+          "why": "Saturated means it holds as much solute as it can at that temperature."
+        },
+        {
+          "q": "Which drink is the most concentrated?",
+          "a": "25 g of powder in 100 g of drink",
+          "o": [
+            "20 g of powder in 200 g of drink",
+            "30 g of powder in 300 g of drink",
+            "10 g of powder in 100 g of drink"
+          ],
+          "why": "25 in 100 is 25%. The others are all 10%.",
+          "u": 1
+        },
+        {
+          "q": "You shine a flashlight through two clear-looking liquids. How can you tell the colloid from the solution?",
+          "a": "The colloid shows the beam; the solution does not",
+          "o": [
+            "The solution shows the beam; the colloid does not",
+            "Both show the beam",
+            "Neither lets light through"
+          ],
+          "why": "Colloid particles are big enough to scatter light (the Tyndall effect). Dissolved particles are too small."
+        },
+        {
+          "q": "Which mixture can be separated by distillation to get drinking water?",
+          "a": "salt water",
+          "o": [
+            "iron filings and sand",
+            "stones and rice",
+            "beans and corn"
+          ],
+          "why": "Distillation boils the water off and cools the steam back into pure water, leaving the salt behind."
+        },
+        {
+          "q": "What does “dilute” mean?",
+          "a": "Having a little solute in a lot of solvent",
+          "o": [
+            "Having a lot of solute in a little solvent",
+            "Having no solvent",
+            "Unable to dissolve any more"
+          ],
+          "why": "A dilute solution is weak. A concentrated one has much more solute."
+        },
+        {
+          "q": "Most solids dissolve better in hot water. What about gases, like the fizz in soft drinks?",
+          "a": "Gases dissolve less in warmer liquids",
+          "o": [
+            "Gases dissolve more in warmer liquids",
+            "Gases never dissolve",
+            "Temperature has no effect"
+          ],
+          "why": "Warm soft drinks lose their fizz faster: gases are less soluble when warmer.",
+          "u": 1
+        },
+        {
+          "q": "Which is a solution in which the solvent is a gas?",
+          "a": "air",
+          "o": [
+            "salt water",
+            "vinegar",
+            "sugar syrup"
+          ],
+          "why": "Air is a solution of oxygen and other gases in nitrogen."
+        },
+        {
+          "q": "Brass and steel are alloys. What is an alloy?",
+          "a": "A solid solution of a metal with other elements",
+          "o": [
+            "A pure element",
+            "A mixture you can see the parts of",
+            "A liquid metal"
+          ],
+          "why": "An alloy is a homogeneous mixture: brass is copper and zinc; steel is iron with carbon."
+        },
+        {
+          "q": "Ana stirs 50 g of salt into 100 g of water at room temperature. Some salt stays at the bottom. The liquid above it is…",
+          "a": "saturated",
+          "o": [
+            "unsaturated",
+            "a colloid",
+            "a pure substance"
+          ],
+          "why": "Salt is left over, so the water holds all the salt it can: saturated."
+        },
+        {
+          "q": "Which of these is NOT a mixture?",
+          "a": "distilled water",
+          "o": [
+            "halo-halo",
+            "air",
+            "sea water"
+          ],
+          "why": "Distilled water is a pure substance. The others have more than one substance mixed."
+        },
+        {
+          "q": "How does stirring help a solute dissolve?",
+          "a": "It brings fresh solvent in contact with the solute",
+          "o": [
+            "It makes more solute",
+            "It cools the solution",
+            "It removes the solvent"
+          ],
+          "why": "Stirring moves dissolved particles away and brings fresh water to the solid."
+        }
+      ],
+      "learn": [
+        {
+          "h": "Mixtures and pure substances",
+          "p": [
+            "A pure substance has only one substance: distilled water, gold, table sugar.",
+            "A mixture has two or more substances that keep their own properties.",
+            "Homogeneous mixtures look the same all through (salt water). Heterogeneous mixtures show their parts (halo-halo)."
+          ],
+          "tags": [
+            "sort"
+          ]
+        },
+        {
+          "h": "Solutions",
+          "p": [
+            "Stirring, warming and crushing help most solids dissolve faster."
+          ],
+          "terms": [
+            [
+              "Solute",
+              "What dissolves (sugar)."
+            ],
+            [
+              "Solvent",
+              "What it dissolves in (water)."
+            ],
+            [
+              "Concentration",
+              "How much solute is in the solution."
+            ],
+            [
+              "Saturated",
+              "No more solute can dissolve at that temperature."
+            ]
+          ],
+          "tags": [
+            "bank",
+            "solub"
+          ]
+        },
+        {
+          "h": "Working out concentration",
+          "p": [],
+          "steps": [
+            "Percent by mass = mass of solute ÷ mass of solution × 100.",
+            "The solution is the solute plus the solvent: 10 g sugar + 90 g water = 100 g.",
+            "10 ÷ 100 × 100 = 10%.",
+            "Percent by volume works the same way in mL: 70% rubbing alcohol has 70 mL of alcohol in every 100 mL."
+          ],
+          "tags": [
+            "conc"
+          ]
+        },
+        {
+          "h": "Solubility graphs",
+          "p": [
+            "Solubility is the most solute that can dissolve in 100 g of water at a given temperature.",
+            "Read up from the temperature to the line, then across to the grams.",
+            "Below the line: unsaturated. On the line: saturated."
+          ],
+          "fig": {
+            "f": "line",
+            "xs": [
+              0,
+              20,
+              40,
+              60,
+              80
+            ],
+            "series": [
+              {
+                "name": "",
+                "ys": [
+                  20,
+                  30,
+                  40,
+                  50,
+                  60
+                ]
+              }
+            ],
+            "xlab": "Temperature (°C)",
+            "ylab": "Grams in 100 g water",
+            "xstep": 20,
+            "ystep": 10,
+            "ymax": 80
+          },
+          "tags": [
+            "solub"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Strong and weak juice, warm and cold water",
+        "need": [
+          "powdered juice or sugar",
+          "a measuring spoon",
+          "3 clear glasses of the same size",
+          "water left in the sun for an hour",
+          "cold water from the refrigerator",
+          "a spoon for stirring"
+        ],
+        "steps": [
+          "Put 1 cup of water in each glass. Add 1, 2 and 3 spoons of powder. Stir the same number of times.",
+          "Line up the glasses from palest to darkest. Which is most concentrated?",
+          "Now drop 1 spoon of sugar into a glass of sun-warmed water and 1 into cold water at the same time. Stir both the same way and time how long each takes to dissolve."
+        ],
+        "safe": "Use clean glasses and spoons. Taste only if a grown-up says it is clean and safe, and only a sip.",
+        "see": "More powder in the same water makes a darker, more concentrated drink. Sugar dissolves faster in the warmer water."
+      }
+    },
+    "g7-sci-motion": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          3
+        ],
+        [
+          "speed",
+          3
+        ],
+        [
+          "disp",
+          3
+        ],
+        [
+          "dt",
+          3
+        ],
+        [
+          "avg",
+          1
+        ]
+      ],
+      "bank": [
+        {
+          "q": "Which is a vector quantity (it has a direction)?",
+          "a": "velocity",
+          "o": [
+            "speed",
+            "distance",
+            "time"
+          ],
+          "why": "Velocity is speed in a given direction, like 30 km/h north."
+        },
+        {
+          "q": "Which is a scalar quantity (it has no direction)?",
+          "a": "speed",
+          "o": [
+            "velocity",
+            "displacement",
+            "acceleration"
+          ],
+          "why": "Speed is only how fast. Velocity, displacement and acceleration all have a direction."
+        },
+        {
+          "q": "What is the difference between speed and velocity?",
+          "a": "Velocity also gives the direction of motion",
+          "o": [
+            "Speed also gives the direction",
+            "They are always different numbers",
+            "Velocity is only for cars"
+          ],
+          "why": "Speed tells how fast; velocity tells how fast and which way."
+        },
+        {
+          "q": "A jeepney drives around a block and stops exactly where it started. What is its displacement?",
+          "a": "zero",
+          "o": [
+            "the distance around the block",
+            "twice that distance",
+            "half that distance"
+          ],
+          "why": "Displacement is measured from start to finish. Same place, so it is zero."
+        },
+        {
+          "q": "A tricycle’s speedometer shows 30 km/h. This is its…",
+          "a": "instantaneous speed",
+          "o": [
+            "average speed for the whole trip",
+            "displacement",
+            "distance"
+          ],
+          "why": "A speedometer shows the speed at that moment."
+        },
+        {
+          "q": "Which has a constant velocity?",
+          "a": "A car going 50 km/h in a straight line due north",
+          "o": [
+            "A car going 50 km/h around a curve",
+            "A ball thrown up in the air",
+            "A jeepney slowing down at a stop"
+          ],
+          "why": "Constant velocity needs the same speed and the same direction. A curve changes direction."
+        },
+        {
+          "q": "On a distance-time graph, a straight sloping line means the object is…",
+          "a": "moving at a steady speed",
+          "o": [
+            "at rest",
+            "speeding up",
+            "slowing down"
+          ],
+          "why": "Equal distances in equal times make a straight line."
+        },
+        {
+          "q": "On a distance-time graph, a steeper line means…",
+          "a": "a greater speed",
+          "o": [
+            "a smaller speed",
+            "the object has stopped",
+            "the object is going backward"
+          ],
+          "why": "Steeper means more distance in the same time."
+        },
+        {
+          "q": "Which is a unit of speed?",
+          "a": "meters per second (m/s)",
+          "o": [
+            "meters (m)",
+            "seconds (s)",
+            "newtons (N)"
+          ],
+          "why": "Speed is distance divided by time, so its unit is distance per time."
+        },
+        {
+          "q": "Acceleration is a change in…",
+          "a": "velocity over time",
+          "o": [
+            "mass",
+            "position only",
+            "color"
+          ],
+          "why": "Speeding up, slowing down or turning are all accelerations."
+        },
+        {
+          "q": "Which shows acceleration?",
+          "a": "A jeepney speeding up as it leaves a stop",
+          "o": [
+            "A parked tricycle",
+            "A car moving at a steady 60 km/h on a straight road",
+            "A book resting on a table"
+          ],
+          "why": "Its velocity is changing (getting faster)."
+        },
+        {
+          "q": "What is 36 km/h in meters per second?",
+          "a": "10 m/s",
+          "o": [
+            "36 m/s",
+            "3.6 m/s",
+            "100 m/s"
+          ],
+          "why": "36 km/h = 36,000 m in 3,600 s. 36,000 ÷ 3,600 = 10 m/s.",
+          "u": 1
+        },
+        {
+          "q": "A runner goes 100 m along a straight track in 20 s and runs back to the start in 25 s. What is the average velocity for the whole run?",
+          "a": "0 m/s",
+          "o": [
+            "4.4 m/s",
+            "5 m/s",
+            "4 m/s"
+          ],
+          "why": "The runner ends at the start, so the displacement is 0 and the average velocity is 0. (The average speed is 200 m ÷ 45 s, about 4.4 m/s.)",
+          "u": 1
+        },
+        {
+          "q": "To say that something is moving, you compare its position with a…",
+          "a": "reference point",
+          "o": [
+            "hypothesis",
+            "vector",
+            "control group"
+          ],
+          "why": "Motion is a change of position compared with something that is not moving, like a post or a building."
+        }
+      ],
+      "learn": [
+        {
+          "h": "Distance and displacement",
+          "p": [
+            "Distance is the whole length of the path. It has no direction.",
+            "Displacement is how far the end is from the start in a straight line, with a direction.",
+            "Walk 5 m east, then 3 m west: distance 8 m, displacement 2 m east."
+          ],
+          "tags": [
+            "disp"
+          ]
+        },
+        {
+          "h": "Speed and velocity",
+          "p": [],
+          "steps": [
+            "Speed = distance ÷ time.",
+            "A jeepney goes 60 km in 2 h: 60 ÷ 2 = 30 km/h.",
+            "Distance = speed × time. Time = distance ÷ speed.",
+            "Average speed = total distance ÷ total time.",
+            "Velocity is speed with a direction: 30 km/h north."
+          ],
+          "tags": [
+            "speed",
+            "avg",
+            "bank"
+          ]
+        },
+        {
+          "h": "Distance-time graphs",
+          "p": [
+            "A flat line: not moving (B).",
+            "A straight sloping line: steady speed.",
+            "Steeper means faster. Speed = how many meters the line goes up ÷ how many seconds it takes. In part A: 40 m ÷ 4 s = 10 m/s."
+          ],
+          "fig": {
+            "f": "line",
+            "xs": [
+              0,
+              4,
+              6,
+              10
+            ],
+            "series": [
+              {
+                "name": "",
+                "ys": [
+                  0,
+                  40,
+                  40,
+                  60
+                ]
+              }
+            ],
+            "xlab": "Time (s)",
+            "ylab": "Distance (m)",
+            "xstep": 2,
+            "ystep": 10,
+            "ymax": 80,
+            "tags": [
+              {
+                "at": 0,
+                "t": "A"
+              },
+              {
+                "at": 1,
+                "t": "B"
+              },
+              {
+                "at": 2,
+                "t": "C"
+              }
+            ]
+          },
+          "tags": [
+            "dt"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "How fast do you walk?",
+        "need": [
+          "a tape measure or a meter stick",
+          "chalk or stones to mark the ground",
+          "a phone or watch that shows seconds",
+          "a partner"
+        ],
+        "steps": [
+          "Mark a straight 10 m track in a safe, open space.",
+          "Walk the track while your partner times you. Then do it walking fast.",
+          "Work out each speed: 10 m ÷ your time.",
+          "Walk 6 m forward, then 2 m back. Work out the distance and the displacement."
+        ],
+        "safe": "Use a yard, court or field away from traffic. Walk, do not run, if the ground is slippery.",
+        "see": "A shorter time means a higher speed. Walking forward and back gives a distance of 8 m but a displacement of only 4 m."
+      }
+    }
+  },
+  "assets": []
+}

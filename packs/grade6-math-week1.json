@@ -1,0 +1,384 @@
+{
+  "id": "grade6-math-week1",
+  "title": "Grade 6 math, week 1",
+  "grade": "6",
+  "week": 1,
+  "skills": [
+    "g6-ratio",
+    "g6-percent"
+  ],
+  "lessons": {
+    "g6-ratio": {
+      "kinds": [
+        "equiv",
+        "simplify",
+        "share",
+        "proportion",
+        "unitrate",
+        "better",
+        "speed",
+        "speed",
+        "word",
+        "word"
+      ],
+      "cue": {
+        "equiv": "Hanapin ang nawawalang bilang.",
+        "simplify": "Isulat sa pinakamababang anyo.",
+        "share": "Hatiin ayon sa ratio.",
+        "proportion": "Hanapin muna ang presyo ng isa.",
+        "unitrate": "Magkano ang isa?",
+        "better": "Alin ang mas mura sa bawat isa?",
+        "speed": "Bilis, layo at oras.",
+        "recipe": "Ilan ang kailangan?",
+        "map": "Gaano kalayo talaga?",
+        "mix": "Ilan ang kailangan?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "goods": [
+        {
+          "one": "kilo of rice",
+          "many": "kilos of rice",
+          "unit": "kilo",
+          "col": "kilos",
+          "price": [
+            42,
+            60
+          ]
+        },
+        {
+          "one": "egg",
+          "many": "eggs",
+          "unit": "egg",
+          "col": "eggs",
+          "price": [
+            7,
+            10
+          ]
+        },
+        {
+          "one": "pandesal",
+          "many": "pandesal",
+          "unit": "pandesal",
+          "col": "pieces",
+          "price": [
+            3,
+            6
+          ]
+        },
+        {
+          "one": "kilo of galunggong",
+          "many": "kilos of galunggong",
+          "unit": "kilo",
+          "col": "kilos",
+          "price": [
+            150,
+            240
+          ]
+        },
+        {
+          "one": "notebook",
+          "many": "notebooks",
+          "unit": "notebook",
+          "col": "notebooks",
+          "price": [
+            18,
+            45
+          ]
+        },
+        {
+          "one": "bottle of water",
+          "many": "bottles of water",
+          "unit": "bottle",
+          "col": "bottles",
+          "price": [
+            12,
+            25
+          ]
+        },
+        {
+          "one": "kilo of sugar",
+          "many": "kilos of sugar",
+          "unit": "kilo",
+          "col": "kilos",
+          "price": [
+            70,
+            95
+          ]
+        }
+      ],
+      "movers": [
+        {
+          "who": "a jeepney",
+          "speed": [
+            30,
+            50
+          ]
+        },
+        {
+          "who": "a bus",
+          "speed": [
+            50,
+            80
+          ]
+        },
+        {
+          "who": "a tricycle",
+          "speed": [
+            20,
+            35
+          ]
+        },
+        {
+          "who": "a cyclist",
+          "speed": [
+            10,
+            20
+          ]
+        },
+        {
+          "who": "a motor banca",
+          "speed": [
+            10,
+            25
+          ]
+        },
+        {
+          "who": "a hiker",
+          "speed": [
+            3,
+            6
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "op": "recipe",
+          "en": "A puto recipe uses {a} cups of rice flour for {b} pieces. How many cups of rice flour are needed for {n} pieces?",
+          "unit": "cups"
+        },
+        {
+          "op": "recipe",
+          "en": "{a} cups of rice make {b} servings of arroz caldo. How many cups of rice are needed for {n} servings?",
+          "unit": "cups"
+        },
+        {
+          "op": "map",
+          "en": "On a map, 1 cm stands for {k} km. Two towns are {cm} cm apart on the map. How far apart are they really, in km?",
+          "unit": "km"
+        },
+        {
+          "op": "map",
+          "en": "A road map uses a scale of 1 cm to {k} km. The road from the town to the beach is {cm} cm long on the map. How long is the real road, in km?",
+          "unit": "km"
+        },
+        {
+          "op": "mix",
+          "en": "To make a calamansi drink, {name} mixes {a} glasses of calamansi juice with {b} glasses of water. How many glasses of water go with {x} glasses of juice?",
+          "unit": "glasses"
+        },
+        {
+          "op": "mix",
+          "en": "Paint for a parol is mixed {a} cans of red to {b} cans of yellow. {name} uses {x} cans of red. How many cans of yellow are needed?",
+          "unit": "cans"
+        },
+        {
+          "op": "mix",
+          "en": "In a dance club, there are {b} girls for every {a} boys. There are {x} boys. How many girls are there?",
+          "unit": "girls"
+        },
+        {
+          "op": "share",
+          "en": "{name} and {name2} share {t} in the ratio {r}. Find {ask}.",
+          "money": true
+        },
+        {
+          "op": "share",
+          "en": "A prize of {t} is shared by two teams in the ratio {r}. Find {ask}.",
+          "money": true
+        },
+        {
+          "op": "share",
+          "en": "{t} kg of rice is shared by two families in the ratio {r}. Find {ask}, in kg.",
+          "unit": "kg"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g6-percent": {
+      "kinds": [
+        "pctof",
+        "whatpct",
+        "whole",
+        "discount",
+        "discount",
+        "change",
+        "change",
+        "vat",
+        "vat",
+        "word"
+      ],
+      "cue": {
+        "pctof": "Hanapin ang porsiyento ng bilang.",
+        "whatpct": "Ilang porsiyento ito?",
+        "whole": "Hanapin ang kabuuan.",
+        "sale": "Magkano ang presyo ngayong sale?",
+        "off": "Magkano ang diskwento?",
+        "up": "Ilang porsiyento ang itinaas?",
+        "down": "Ilang porsiyento ang ibinaba?",
+        "upnew": "Magkano ang bagong presyo?",
+        "downnew": "Magkano na ngayon?",
+        "vatadd": "Idagdag ang 12% VAT.",
+        "vatfree": "Ang presyong may VAT ay 112%.",
+        "vatamt": "Magkano ang VAT?"
+      },
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Jun",
+        "Rosa",
+        "Paolo",
+        "Liza",
+        "Joy",
+        "Marco",
+        "Bea",
+        "Kiko",
+        "Rina",
+        "Tess",
+        "Ramon",
+        "Nena"
+      ],
+      "stories": [
+        {
+          "op": "pctof",
+          "en": "There are {w} pupils in the school. {p}% of them joined the clean-up drive. How many pupils joined?",
+          "money": false,
+          "unit": "pupils"
+        },
+        {
+          "op": "whatpct",
+          "en": "{name} got {part} out of {w} items right on a test. What percent is that?",
+          "money": false
+        },
+        {
+          "op": "whole",
+          "en": "{p}% of the pupils in a school wear glasses. That is {part} pupils. How many pupils are in the school?",
+          "money": false,
+          "unit": "pupils"
+        },
+        {
+          "op": "pctof",
+          "en": "A farmer harvested {w} kg of mangoes. {p}% of them were sold at the palengke. How many kilograms were sold?",
+          "money": false,
+          "unit": "kg"
+        },
+        {
+          "op": "whatpct",
+          "en": "Out of {w} seedlings planted, {part} grew. What percent of the seedlings grew?",
+          "money": false
+        },
+        {
+          "op": "whole",
+          "en": "{name} has saved {part}. That is {p}% of the price of a bicycle. What is the price of the bicycle?",
+          "money": true
+        },
+        {
+          "op": "sale",
+          "en": "A pair of shoes costs {price}. It is on sale at {d}% off. What is the sale price?",
+          "money": true
+        },
+        {
+          "op": "off",
+          "en": "A school bag priced at {price} has a {d}% discount. How much is the discount?",
+          "money": true
+        },
+        {
+          "op": "sale",
+          "en": "A rice cooker is marked {price}. The store gives {d}% off for paying in cash. How much is paid in cash?",
+          "money": true
+        },
+        {
+          "op": "off",
+          "en": "At the fiesta sale, a fan priced at {price} is {d}% off. How much money is saved?",
+          "money": true
+        },
+        {
+          "op": "up",
+          "en": "The price of a sack of rice went up from {old} to {now}. By what percent did the price go up?",
+          "money": true
+        },
+        {
+          "op": "down",
+          "en": "A school had {old} pupils last year and {now} this year. By what percent did the number of pupils go down?",
+          "money": false
+        },
+        {
+          "op": "upnew",
+          "en": "A bag of fertilizer cost {old}. The price went up by {p}%. What is the new price?",
+          "money": true
+        },
+        {
+          "op": "downnew",
+          "en": "The family's electricity bill was {old}. After saving energy, it went down by {p}%. What is the new bill?",
+          "money": true
+        },
+        {
+          "op": "up",
+          "en": "A barangay had {old} trees. After a tree-planting drive it had {now}. By what percent did the number of trees go up?",
+          "money": false
+        },
+        {
+          "op": "vatadd",
+          "en": "A blender costs {price} before VAT. VAT is 12%. What is the price with VAT?",
+          "money": true
+        },
+        {
+          "op": "vatfree",
+          "en": "A receipt shows {price}, which includes 12% VAT. What is the price without VAT?",
+          "money": true
+        },
+        {
+          "op": "vatamt",
+          "en": "An electric fan costs {price}, including 12% VAT. How much of that is VAT?",
+          "money": true
+        },
+        {
+          "op": "vatadd",
+          "en": "A store lists a printer at {price} plus 12% VAT. How much do you pay in all?",
+          "money": true
+        },
+        {
+          "op": "vatfree",
+          "en": "A school uniform costs {price}, VAT included (12%). What is its VAT-free price?",
+          "money": true
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

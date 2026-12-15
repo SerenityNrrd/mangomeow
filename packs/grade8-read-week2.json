@@ -1,0 +1,641 @@
+{
+  "id": "grade8-read-week2",
+  "title": "Grade 8 reading, week 2",
+  "grade": "8",
+  "week": 2,
+  "skills": [
+    "g8-eng-fallacies",
+    "g8-fil-hikayat"
+  ],
+  "lessons": {
+    "g8-eng-fallacies": {
+      "lang": "en",
+      "guide": {
+        "title": "Spotting weak arguments",
+        "points": [
+          "A fallacy is a mistake in reasoning. The argument may sound convincing, but its reasons do not really support the claim.",
+          "Ask three questions of any argument: Is the reason true? Is it relevant to the claim? Is it enough?",
+          "Attacking a person, following the crowd, or quoting a celebrity does not prove anything about the issue itself.",
+          "Strong evidence is specific, comes from a source that would know, and covers enough cases."
+        ]
+      },
+      "sets": [
+        {
+          "id": "name",
+          "label": "Name the fallacy",
+          "q": "Which fallacy does this argument use?",
+          "labels": [
+            "Ad hominem: attacking the person",
+            "Hasty generalization",
+            "False dilemma: only two choices",
+            "Bandwagon: everyone is doing it",
+            "Slippery slope",
+            "False authority",
+            "Circular reasoning",
+            "Red herring: changing the subject",
+            "False cause",
+            "Straw man: twisting the other view"
+          ],
+          "w": 12,
+          "rule": "Ask what the argument does instead of giving a real reason: attack the person, follow the crowd, jump from a few cases, offer only two choices, predict a chain of disasters, quote a non-expert, repeat itself, change the subject, confuse \"before\" with \"because\", or twist the other view.",
+          "ex": "\"Don't listen to Carlo's plan for the class fund; he can't even keep his shoes clean.\" This attacks Carlo, not his plan (ad hominem).",
+          "items": [
+            {
+              "s": "Don't listen to Carlo's plan for the class fund. He can't even keep his shoes clean.",
+              "a": "Ad hominem: attacking the person",
+              "why": "It attacks the speaker instead of answering the argument."
+            },
+            {
+              "s": "Of course Ms. Garcia supports the new library. She's a teacher, so she would say anything to get more books.",
+              "a": "Ad hominem: attacking the person",
+              "why": "It attacks the speaker instead of answering the argument."
+            },
+            {
+              "s": "Why should we believe Mika's report on the river? She failed science last year.",
+              "a": "Ad hominem: attacking the person",
+              "why": "It attacks the speaker instead of answering the argument."
+            },
+            {
+              "s": "I bought two mangoes from that stall and both were sour. Everything they sell is bad.",
+              "a": "Hasty generalization",
+              "why": "It jumps to a big conclusion from too few examples."
+            },
+            {
+              "s": "Two students from Section B were late today. Section B students are always late.",
+              "a": "Hasty generalization",
+              "why": "It jumps to a big conclusion from too few examples."
+            },
+            {
+              "s": "My cousin from the city was rude to me, so people from the city are rude.",
+              "a": "Hasty generalization",
+              "why": "It jumps to a big conclusion from too few examples."
+            },
+            {
+              "s": "Either we cancel the field trip or someone will surely get lost.",
+              "a": "False dilemma: only two choices",
+              "why": "It pretends there are only two choices when there are more."
+            },
+            {
+              "s": "You are either with the class president on everything or you are against the class.",
+              "a": "False dilemma: only two choices",
+              "why": "It pretends there are only two choices when there are more."
+            },
+            {
+              "s": "We must either ban all snacks at school or accept that every student will be unhealthy.",
+              "a": "False dilemma: only two choices",
+              "why": "It pretends there are only two choices when there are more."
+            },
+            {
+              "s": "Everyone in our barangay is buying this water filter, so it must be the best one.",
+              "a": "Bandwagon: everyone is doing it",
+              "why": "It says something is right or good because many people do it."
+            },
+            {
+              "s": "Most of the class already copied the answers, so it can't be that wrong.",
+              "a": "Bandwagon: everyone is doing it",
+              "why": "It says something is right or good because many people do it."
+            },
+            {
+              "s": "This song has a million views. It must be a good song.",
+              "a": "Bandwagon: everyone is doing it",
+              "why": "It says something is right or good because many people do it."
+            },
+            {
+              "s": "If we let students use phones during break, soon they will use them in class, then stop studying, and finally fail school.",
+              "a": "Slippery slope",
+              "why": "It claims one small step will lead, without proof, to a chain of disasters."
+            },
+            {
+              "s": "If the barangay allows one karaoke night a week, next it will be every night, and soon no one will be able to sleep in the whole town.",
+              "a": "Slippery slope",
+              "why": "It claims one small step will lead, without proof, to a chain of disasters."
+            },
+            {
+              "s": "If you skip breakfast once, you will start skipping all your meals and end up in the hospital.",
+              "a": "Slippery slope",
+              "why": "It claims one small step will lead, without proof, to a chain of disasters."
+            },
+            {
+              "s": "A famous actor says this vitamin cures colds, so it must work.",
+              "a": "False authority",
+              "why": "It leans on someone who is famous but not an expert on the topic."
+            },
+            {
+              "s": "A popular singer said that the earthquake will happen next Tuesday, so we should leave the city.",
+              "a": "False authority",
+              "why": "It leans on someone who is famous but not an expert on the topic."
+            },
+            {
+              "s": "My favorite basketball player uses this math app, so it is the best way to learn algebra.",
+              "a": "False authority",
+              "why": "It leans on someone who is famous but not an expert on the topic."
+            },
+            {
+              "s": "This book is the best in the library because no other book is as good.",
+              "a": "Circular reasoning",
+              "why": "The reason given just repeats the claim in other words."
+            },
+            {
+              "s": "We should trust the news site because it is trustworthy.",
+              "a": "Circular reasoning",
+              "why": "The reason given just repeats the claim in other words."
+            },
+            {
+              "s": "Ana is the best leader because she leads better than anyone else.",
+              "a": "Circular reasoning",
+              "why": "The reason given just repeats the claim in other words."
+            },
+            {
+              "s": "Some say the canteen food is unhealthy. But think of how hard the canteen staff work every morning!",
+              "a": "Red herring: changing the subject",
+              "why": "It brings in an unrelated topic to pull attention away from the real issue."
+            },
+            {
+              "s": "Why worry about the flooding on our street when other countries have bigger floods?",
+              "a": "Red herring: changing the subject",
+              "why": "It brings in an unrelated topic to pull attention away from the real issue."
+            },
+            {
+              "s": "The mayor's road project is over budget. But have you seen how beautiful the new plaza looks?",
+              "a": "Red herring: changing the subject",
+              "why": "It brings in an unrelated topic to pull attention away from the real issue."
+            },
+            {
+              "s": "I wore my lucky socks and we won the game. The socks helped us win.",
+              "a": "False cause",
+              "why": "It assumes that because one thing came before another, it caused it."
+            },
+            {
+              "s": "Our town built a new mall, and then it rained more that year. The mall must have caused the rain.",
+              "a": "False cause",
+              "why": "It assumes that because one thing came before another, it caused it."
+            },
+            {
+              "s": "After the new principal came, a typhoon hit the school. The new principal brings bad luck.",
+              "a": "False cause",
+              "why": "It assumes that because one thing came before another, it caused it."
+            },
+            {
+              "s": "Mika wants fewer plastic bags at the market. So she wants vendors to wrap fish in nothing at all!",
+              "a": "Straw man: twisting the other view",
+              "why": "It twists the other side's view into something weaker and easier to attack."
+            },
+            {
+              "s": "Carlo says we should have shorter homework. He obviously thinks students should never study.",
+              "a": "Straw man: twisting the other view",
+              "why": "It twists the other side's view into something weaker and easier to attack."
+            },
+            {
+              "s": "The council wants a curfew for minors at eleven. They must want to put every teenager in jail.",
+              "a": "Straw man: twisting the other view",
+              "why": "It twists the other side's view into something weaker and easier to attack."
+            }
+          ]
+        },
+        {
+          "id": "strong",
+          "label": "Strong evidence",
+          "q": "Which is the strongest evidence for this claim?",
+          "w": 6,
+          "rule": "Strong evidence is specific, relevant to the claim, and comes from a source that would know. A single story, a celebrity, or what is popular is weak.",
+          "ex": "Claim: the new drainage works. Strong: barangay records show fewer flooded streets this rainy season than last. Weak: my neighbor says it looks nice.",
+          "items": [
+            {
+              "s": "Claim: The school's reading program improves reading scores.",
+              "a": "Grade 7 reading test scores rose from an average of 62 to 75 after one year of the program.",
+              "o": [
+                "The program's books have colorful covers.",
+                "My best friend loves the reading program.",
+                "Many other schools are also starting reading programs."
+              ]
+            },
+            {
+              "s": "Claim: The new pedestrian lane near the school has made crossing safer.",
+              "a": "Barangay records show fewer accidents at that crossing in the year since the lane was painted.",
+              "o": [
+                "The lane is painted bright yellow.",
+                "Most drivers in town like the lane.",
+                "A famous singer posted a photo of the lane."
+              ]
+            },
+            {
+              "s": "Claim: Drinking enough water helps students stay alert in class.",
+              "a": "A health study found that students who drank enough water scored higher on attention tests.",
+              "o": [
+                "Water is cheaper than soft drinks.",
+                "Our teacher always carries a water bottle.",
+                "Water is clear and has no color."
+              ]
+            },
+            {
+              "s": "Claim: Mangroves protect coastal towns from storm waves.",
+              "a": "Coastal scientists measured smaller waves behind wide mangrove belts during storms.",
+              "o": [
+                "Mangroves look beautiful at sunset.",
+                "Many tourists visit the mangrove park.",
+                "An actor planted mangroves last year."
+              ]
+            },
+            {
+              "s": "Claim: The canteen's new menu is healthier.",
+              "a": "A nutritionist compared the menus and found less sugar and salt in the new one.",
+              "o": [
+                "The new menu has more pages.",
+                "Students line up longer for the new menu.",
+                "The canteen manager says the menu is great."
+              ]
+            },
+            {
+              "s": "Claim: Our town's river is cleaner than it was five years ago.",
+              "a": "Water tests by the environment office show lower pollution levels than five years ago.",
+              "o": [
+                "People say the river looks nicer.",
+                "The river is in many old photos.",
+                "Children like to swim in the river on hot days."
+              ]
+            },
+            {
+              "s": "Claim: The study group helped its members do better in math.",
+              "a": "The members' quarterly math grades went up more than those of classmates outside the group.",
+              "o": [
+                "The group meets in the library.",
+                "The members enjoy each other's company.",
+                "The group has a funny name."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fix",
+          "label": "A better reply",
+          "q": "Which reply answers the argument instead of committing a fallacy?",
+          "w": 5,
+          "rule": "A good reply deals with the reasons and evidence of the other side. It does not attack the person, follow the crowd, or change the subject.",
+          "ex": "Not: \"You're just lazy.\" Better: \"Short homework still gives practice; here is how much time it takes.\"",
+          "items": [
+            {
+              "s": "Ana: \"Our class should collect plastic bottles for recycling every Friday.\"",
+              "a": "\"Who would sort the bottles, and where would we keep them until pickup?\"",
+              "o": [
+                "\"You only say that because you want to be class president.\"",
+                "\"Nobody else in school is doing it, so neither should we.\"",
+                "\"Either we collect every day or we don't collect at all.\""
+              ]
+            },
+            {
+              "s": "Carlo: \"The school should start classes thirty minutes later.\"",
+              "a": "\"Would a later start push dismissal into the time when jeepneys are full?\"",
+              "o": [
+                "\"You just want to sleep more because you're lazy.\"",
+                "\"If we start later, soon we'll start at noon and never learn anything.\"",
+                "\"What about the broken chairs in Room 4?\""
+              ]
+            },
+            {
+              "s": "Mika: \"We should replace the canteen's soft drinks with water stations.\"",
+              "a": "\"How much would the stations cost, and how would we pay for them?\"",
+              "o": [
+                "\"Mika drinks soft drinks too, so she can't say that.\"",
+                "\"Everyone loves soft drinks, so they must be fine.\"",
+                "\"So you want to ban all food from school?\""
+              ]
+            },
+            {
+              "s": "Biboy: \"The barangay should build a covered court for rainy days.\"",
+              "a": "\"Is there a lot big enough, and what else would that budget have paid for?\"",
+              "o": [
+                "\"Biboy can't even play basketball well.\"",
+                "\"If we build a court, next people will want a stadium, then a mall.\"",
+                "\"Either we build a court or our youth will all go bad.\""
+              ]
+            },
+            {
+              "s": "Lito: \"Phones should be allowed for research during class.\"",
+              "a": "\"How would the teacher make sure phones are used only for research?\"",
+              "o": [
+                "\"So you want students to play games all day?\"",
+                "\"Lito always has his phone out anyway.\"",
+                "\"A famous vlogger said phones are bad for school.\""
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g8-fil-hikayat": {
+      "lang": "fil",
+      "guide": {
+        "title": "Panghihikayat",
+        "points": [
+          "Ang tekstong nanghihikayat ay naglalayong baguhin ang paniniwala o kilos ng mambabasa.",
+          "Tatlong paraan ng panghihikayat ayon kay Aristotle: ethos (tiwala sa nagsasalita), pathos (damdamin), at logos (katwiran at datos).",
+          "Ang propaganda ay mga paraang ginagamit sa patalastas at kampanya. Kilalanin ang mga ito upang hindi basta madala.",
+          "Ihiwalay ang katotohanan (napatutunayan) sa opinyon (paniniwala o palagay).",
+          "Gumamit ng mga pang-ugnay sa pangangatwiran: dahil, sapagkat, kaya, samakatuwid, gayunman, upang."
+        ]
+      },
+      "sets": [
+        {
+          "id": "paraan",
+          "label": "Ethos, pathos, logos",
+          "q": "Anong paraan ng panghihikayat ang ginamit?",
+          "labels": [
+            "Ethos (kredibilidad ng nagsasalita)",
+            "Pathos (damdamin ng nakikinig)",
+            "Logos (lohika at datos)"
+          ],
+          "w": 7,
+          "rule": "Ethos: nagtitiwala tayo dahil sa kaalaman o katayuan ng nagsasalita. Pathos: inaantig ang ating damdamin (awa, takot, pagmamahal). Logos: gumagamit ng datos, patunay at malinaw na katwiran.",
+          "ex": "\"Bilang doktor sa loob ng dalawampung taon…\" (ethos). \"Isipin ang batang natutulog nang gutom…\" (pathos). \"Ayon sa talaan, bumaba nang kalahati ang aksidente…\" (logos).",
+          "items": [
+            {
+              "s": "Bilang inhinyerong dalawampung taon nang gumagawa ng tulay, masasabi kong hindi ligtas ang lumang tulay sa ating bayan.",
+              "a": "Ethos (kredibilidad ng nagsasalita)"
+            },
+            {
+              "s": "Bilang guro ng agham sa loob ng labinlimang taon, nakita ko kung gaano nakatutulong ang laboratoryo sa pagkatuto.",
+              "a": "Ethos (kredibilidad ng nagsasalita)"
+            },
+            {
+              "s": "Ako ay dating mangingisda rito, kaya alam ko kung paano nasisira ng basura ang ating dagat.",
+              "a": "Ethos (kredibilidad ng nagsasalita)"
+            },
+            {
+              "s": "Isipin ninyo ang batang naglalakad nang dalawang oras sa ulan para lamang makapasok sa paaralan.",
+              "a": "Pathos (damdamin ng nakikinig)"
+            },
+            {
+              "s": "Gusto ba ninyong ang inyong mga apo ay lumaki nang hindi na nakakikita ng malinis na ilog?",
+              "a": "Pathos (damdamin ng nakikinig)"
+            },
+            {
+              "s": "Huwag nating hayaang mawalan ng tahanan ang mga pamilyang ito ngayong Pasko.",
+              "a": "Pathos (damdamin ng nakikinig)"
+            },
+            {
+              "s": "Ayon sa talaan ng barangay, bumaba nang kalahati ang baha sa ating kalye mula nang linisin ang kanal.",
+              "a": "Logos (lohika at datos)"
+            },
+            {
+              "s": "Kung ₱20 ang matitipid ng bawat pamilya kada linggo sa paggamit ng bayong, ₱1,040 ito sa isang taon.",
+              "a": "Logos (lohika at datos)"
+            },
+            {
+              "s": "Ipinakita ng pag-aaral ng paaralan na mas mataas ang marka ng mga mag-aaral na nag-almusal.",
+              "a": "Logos (lohika at datos)"
+            }
+          ]
+        },
+        {
+          "id": "propaganda",
+          "label": "Propaganda",
+          "q": "Anong propaganda device ang ginamit?",
+          "labels": [
+            "Bandwagon (sumunod sa nakararami)",
+            "Testimonial (pag-endorso ng kilalang tao)",
+            "Name calling (paninira sa katunggali)",
+            "Glittering generalities (magagandang salitang walang patunay)",
+            "Plain folks (pagpapakitang karaniwang tao)",
+            "Card stacking (mabuti lamang ang ipinakikita)",
+            "Transfer (paggamit ng simbolong iginagalang)"
+          ],
+          "w": 10,
+          "rule": "Bandwagon: \"lahat ay gumagamit na\". Testimonial: kilalang tao ang nag-eendorso. Name calling: sinisiraan ang kalaban. Glittering generalities: magagandang salitang walang patunay. Plain folks: \"isa rin akong karaniwang tao\". Card stacking: mabuti lamang ang sinasabi, itinatago ang masama. Transfer: ginagamit ang watawat, relihiyon o iginagalang na simbolo.",
+          "ex": "\"Sampung milyong Pilipino na ang lumipat sa Sabon Linis!\" (bandwagon)",
+          "items": [
+            {
+              "s": "Sampung milyong Pilipino na ang gumagamit ng Sabon Linis. Ikaw, kailan ka lilipat?",
+              "a": "Bandwagon (sumunod sa nakararami)"
+            },
+            {
+              "s": "Buong barangay na ang sumali sa paligsahan. Huwag kang magpahuli!",
+              "a": "Bandwagon (sumunod sa nakararami)"
+            },
+            {
+              "s": "\"Ito lang ang shampoo na ginagamit ko,\" sabi ng sikat na aktres sa patalastas.",
+              "a": "Testimonial (pag-endorso ng kilalang tao)"
+            },
+            {
+              "s": "Ayon sa paboritong boksingero ng bayan, ito ang pinakamahusay na bitamina.",
+              "a": "Testimonial (pag-endorso ng kilalang tao)"
+            },
+            {
+              "s": "Huwag ninyong iboto si Kapitan Reyes, ang tamad at walang silbing pinuno!",
+              "a": "Name calling (paninira sa katunggali)"
+            },
+            {
+              "s": "Ang kabilang kandidato ay isang sinungaling na hindi mapagkakatiwalaan.",
+              "a": "Name calling (paninira sa katunggali)"
+            },
+            {
+              "s": "Kape Bida: para sa bagong umaga, bagong pag-asa, at bagong Pilipino!",
+              "a": "Glittering generalities (magagandang salitang walang patunay)"
+            },
+            {
+              "s": "Ihalal si Santos: tapat, makabayan, at para sa kinabukasan!",
+              "a": "Glittering generalities (magagandang salitang walang patunay)"
+            },
+            {
+              "s": "\"Tulad ninyo, lumaki rin ako sa bukid at kumakain ng tuyo at kanin,\" sabi ng kandidato.",
+              "a": "Plain folks (pagpapakitang karaniwang tao)"
+            },
+            {
+              "s": "Sa patalastas, nakasuot ng tsinelas at kumakain sa karinderya ang may-ari ng kompanya.",
+              "a": "Plain folks (pagpapakitang karaniwang tao)"
+            },
+            {
+              "s": "Mabilis, mura, at masarap ang aming noodles! (Hindi binanggit na napakaalat nito.)",
+              "a": "Card stacking (mabuti lamang ang ipinakikita)"
+            },
+            {
+              "s": "Ipinakita ng patalastas ang ganda ng bagong cellphone ngunit hindi ang mahinang baterya nito.",
+              "a": "Card stacking (mabuti lamang ang ipinakikita)"
+            },
+            {
+              "s": "Sa patalastas ng isang kandidato, laging nakawagayway sa likod niya ang watawat ng Pilipinas.",
+              "a": "Transfer (paggamit ng simbolong iginagalang)"
+            },
+            {
+              "s": "Inilagay ng isang kompanya ng sardinas ang araw at tatlong bituin ng watawat sa kanilang lata upang ipakitang makabayan ito.",
+              "a": "Transfer (paggamit ng simbolong iginagalang)"
+            }
+          ]
+        },
+        {
+          "id": "opinyon",
+          "label": "Katotohanan at opinyon",
+          "w": 6,
+          "rule": "Ang katotohanan ay napatutunayan sa pamamagitan ng datos, talaan o obserbasyon. Ang opinyon ay paniniwala o paghuhusga; madalas itong may \"sa palagay ko\", \"dapat\", \"pinakamaganda\", \"sa tingin ko\".",
+          "ex": "Katotohanan: Ang Maynila ang kabisera ng Pilipinas. Opinyon: Ang Maynila ang pinakamagandang lungsod sa bansa.",
+          "items": [
+            {
+              "q": "Alin ang opinyon?",
+              "a": "Ang adobo ang pinakamasarap na ulam sa buong mundo.",
+              "o": [
+                "Ang adobo ay niluluto sa suka, toyo at bawang.",
+                "Maraming paraan ng pagluluto ng adobo sa iba't ibang rehiyon.",
+                "Kadalasang ginagamit ang baboy o manok sa adobo."
+              ]
+            },
+            {
+              "q": "Alin ang katotohanan?",
+              "a": "Ang Bulkang Mayon ay nasa lalawigan ng Albay.",
+              "o": [
+                "Ang Bulkang Mayon ang pinakamagandang tanawin sa bansa.",
+                "Dapat bisitahin ng lahat ang Bulkang Mayon.",
+                "Sa tingin ko, mas maganda ang Mayon kaysa sa Taal."
+              ]
+            },
+            {
+              "q": "Alin ang opinyon?",
+              "a": "Dapat gawing libre ang pamasahe ng lahat ng mag-aaral.",
+              "o": [
+                "Tumaas ang pamasahe sa dyip noong nakaraang taon.",
+                "Maraming mag-aaral ang sumasakay ng dyip papasok sa paaralan.",
+                "May diskuwento sa pamasahe ang mga mag-aaral."
+              ]
+            },
+            {
+              "q": "Alin ang katotohanan?",
+              "a": "Ang Filipino ay isa sa mga opisyal na wika ng Pilipinas.",
+              "o": [
+                "Ang Filipino ang pinakamagandang wika sa daigdig.",
+                "Mas madaling matutuhan ang Filipino kaysa Ingles.",
+                "Dapat Filipino lamang ang gamitin sa lahat ng klase."
+              ]
+            },
+            {
+              "q": "Alin ang opinyon?",
+              "a": "Mas mahalaga ang pagbabasa ng aklat kaysa paglalaro sa cellphone.",
+              "o": [
+                "May aklatan ang aming barangay.",
+                "Bukas ang aklatan mula alas-otso hanggang alas-singko.",
+                "Mahigit isang libo ang aklat sa aklatan ng paaralan."
+              ]
+            },
+            {
+              "q": "Alin ang katotohanan?",
+              "a": "Isinulat ni Francisco Balagtas ang Florante at Laura.",
+              "o": [
+                "Ang Florante at Laura ang pinakamahusay na akdang Pilipino.",
+                "Nakababagot basahin ang Florante at Laura.",
+                "Dapat basahin ng lahat ang Florante at Laura bawat taon."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hudyat",
+          "label": "Pang-ugnay sa pangangatwiran",
+          "q": "Aling pang-ugnay ang angkop sa patlang?",
+          "w": 8,
+          "rule": "Sanhi: dahil, sapagkat, kasi. Bunga: kaya, kaya naman. Konklusyon: samakatuwid, kung gayon. Pagsalungat: ngunit, gayunman, subalit. Layunin: upang, para.",
+          "ex": "Malakas ang ulan, kaya sinuspinde ang klase. Sinuspinde ang klase dahil malakas ang ulan.",
+          "items": [
+            {
+              "s": "Sinuspinde ang klase _____ malakas ang bagyo.",
+              "a": "dahil",
+              "o": [
+                "kaya",
+                "upang",
+                "gayunman"
+              ],
+              "why": "Ang bagyo ang sanhi, kaya \"dahil\"."
+            },
+            {
+              "s": "Malakas ang bagyo, _____ sinuspinde ang klase.",
+              "a": "kaya",
+              "o": [
+                "dahil",
+                "sapagkat",
+                "upang"
+              ],
+              "why": "Ang pagsuspinde ang bunga, kaya \"kaya\"."
+            },
+            {
+              "s": "Nagtanim kami ng bakawan _____ maprotektahan ang baybayin.",
+              "a": "upang",
+              "o": [
+                "ngunit",
+                "sapagkat",
+                "samakatuwid"
+              ],
+              "why": "Layunin ang pagprotekta, kaya \"upang\"."
+            },
+            {
+              "s": "Mahal ang bagong sapatos; _____, binili pa rin ito ni Ana para sa paligsahan.",
+              "a": "gayunman",
+              "o": [
+                "samakatuwid",
+                "dahil dito",
+                "upang"
+              ],
+              "why": "Salungat sa inaasahan ang pagbili, kaya \"gayunman\"."
+            },
+            {
+              "s": "Lahat ng tao ay may karapatang mag-aral. Si Biboy ay tao. _____, may karapatan si Biboy na mag-aral.",
+              "a": "Samakatuwid",
+              "o": [
+                "Gayunman",
+                "Sapagkat",
+                "Ngunit"
+              ],
+              "why": "Konklusyon ito mula sa dalawang naunang pahayag, kaya \"samakatuwid\"."
+            },
+            {
+              "s": "Hindi siya nakapasok _____ siya ay may lagnat.",
+              "a": "sapagkat",
+              "o": [
+                "kaya",
+                "upang",
+                "gayunman"
+              ],
+              "why": "Ang lagnat ang sanhi, kaya \"sapagkat\"."
+            },
+            {
+              "s": "Masipag mag-aral si Mika, _____ hindi pa rin siya pumasa sa unang pagsusulit.",
+              "a": "ngunit",
+              "o": [
+                "kaya",
+                "dahil",
+                "upang"
+              ],
+              "why": "Salungat ang dalawang ideya, kaya \"ngunit\"."
+            },
+            {
+              "s": "Nag-ipon si Carlo ng baon _____ makabili ng aklat.",
+              "a": "para",
+              "o": [
+                "dahil",
+                "ngunit",
+                "samakatuwid"
+              ],
+              "why": "Layunin ang pagbili, kaya \"para\"."
+            },
+            {
+              "s": "Marumi ang kanal sa aming kalye; _____, madaling bumaha kapag umuulan.",
+              "a": "kaya naman",
+              "o": [
+                "gayunman",
+                "sapagkat",
+                "upang"
+              ],
+              "why": "Bunga ng maruming kanal ang pagbaha, kaya \"kaya naman\"."
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

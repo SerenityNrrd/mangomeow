@@ -1,0 +1,127 @@
+{
+  "id": "grade7-math-week3",
+  "title": "Grade 7 math, week 3",
+  "grade": "7",
+  "week": 3,
+  "skills": [
+    "g7-angles",
+    "g7-statistics"
+  ],
+  "lessons": {
+    "g7-angles": {
+      "kinds": [
+        "comp",
+        "supp",
+        "vert",
+        "vert",
+        "parallel",
+        "parallel",
+        "parallel",
+        "name",
+        "algebra",
+        "ratio"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Angle pairs",
+          "body": [
+            "Complementary angles add to 90°. Supplementary angles add to 180°.",
+            "When two lines cross, the angles opposite each other (vertical angles) are equal, and angles side by side on a line add to 180°."
+          ],
+          "ex": "vert"
+        },
+        {
+          "head": "Parallel lines and a transversal",
+          "body": [
+            "When a line crosses two parallel lines, it makes 8 angles. Corresponding angles, alternate interior angles and alternate exterior angles are equal.",
+            "Same-side interior angles add to 180°. Quick check: every acute angle in the picture is equal, every obtuse angle is equal, and an acute and an obtuse angle add to 180°."
+          ],
+          "ex": "parallel"
+        },
+        {
+          "head": "Angles with algebra",
+          "body": [
+            "Write an equation from the angle fact: equal angles, or angles that add to 90° or 180°. Then solve for x."
+          ],
+          "ex": "algebra"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g7-statistics": {
+      "kinds": [
+        "mean",
+        "mean",
+        "median",
+        "median",
+        "mode",
+        "range",
+        "missing",
+        "dots",
+        "best"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Mean",
+          "body": [
+            "The mean is the fair share: add all the values and divide by how many there are."
+          ],
+          "ex": "mean"
+        },
+        {
+          "head": "Median and mode",
+          "body": [
+            "The median is the middle value after sorting. With an even number of values, it is halfway between the two middle ones.",
+            "The mode is the value that appears most often. There may be no mode, or more than one."
+          ],
+          "ex": "median"
+        },
+        {
+          "head": "Choosing a measure",
+          "body": [
+            "One very large or very small value pulls the mean but not the median. For the most popular choice (a size, a fruit), use the mode."
+          ],
+          "ex": "best"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

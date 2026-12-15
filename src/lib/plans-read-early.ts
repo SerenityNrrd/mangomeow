@@ -86,7 +86,7 @@ function plan(skill: Skill, p: Parts): Plan {
   }
 }
 
-const words = (content: any): string[] => (content?.words ?? []).map((p: any) => (typeof p === 'string' ? p : String(p.w).replace(/·/g, '')))
+const words = (content: any): string[] => (Array.isArray(content?.words) ? content.words : []).map((p: any) => (typeof p === 'string' ? p : String(p.w).replace(/·/g, '')))
 const list = (ws: string[], n = 4) => ws.slice(0, n).join(', ')
 
 function picturePlan(skill: Skill, c: any, topic: { en: string; fil?: string; things: string; group: string }): Plan {

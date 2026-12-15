@@ -1,0 +1,1390 @@
+{
+  "id": "grade2-read-week4",
+  "title": "Grade 2 reading, week 4",
+  "grade": "2",
+  "week": 4,
+  "skills": [
+    "g2-nouns-verbs",
+    "g2-stories"
+  ],
+  "lessons": {
+    "g2-nouns-verbs": {
+      "kind": "pos",
+      "lang": "en",
+      "sentences": [
+        {
+          "s": "The dog runs to the gate.",
+          "n": [
+            "dog",
+            "gate"
+          ],
+          "v": [
+            "runs"
+          ]
+        },
+        {
+          "s": "Ana eats a ripe mango.",
+          "n": [
+            "Ana",
+            "mango"
+          ],
+          "v": [
+            "eats"
+          ],
+          "x": [
+            "ripe"
+          ]
+        },
+        {
+          "s": "Lolo sleeps on the long bench.",
+          "n": [
+            "Lolo",
+            "bench"
+          ],
+          "v": [
+            "sleeps"
+          ],
+          "x": [
+            "long"
+          ]
+        },
+        {
+          "s": "The hen sits on her eggs.",
+          "n": [
+            "hen",
+            "eggs"
+          ],
+          "v": [
+            "sits"
+          ]
+        },
+        {
+          "s": "Ben kicks the red ball.",
+          "n": [
+            "Ben",
+            "ball"
+          ],
+          "v": [
+            "kicks"
+          ],
+          "x": [
+            "red"
+          ]
+        },
+        {
+          "s": "The baby cries at night.",
+          "n": [
+            "baby",
+            "night"
+          ],
+          "v": [
+            "cries"
+          ]
+        },
+        {
+          "s": "Mila waters the small plants.",
+          "n": [
+            "Mila",
+            "plants"
+          ],
+          "v": [
+            "waters"
+          ],
+          "x": [
+            "small"
+          ]
+        },
+        {
+          "s": "The cat jumps on the table.",
+          "n": [
+            "cat",
+            "table"
+          ],
+          "v": [
+            "jumps"
+          ]
+        },
+        {
+          "s": "Tatay cooks rice for us.",
+          "n": [
+            "Tatay",
+            "rice"
+          ],
+          "v": [
+            "cooks"
+          ]
+        },
+        {
+          "s": "The bird sings in the tree.",
+          "n": [
+            "bird",
+            "tree"
+          ],
+          "v": [
+            "sings"
+          ]
+        },
+        {
+          "s": "Jun rides his old bike.",
+          "n": [
+            "Jun",
+            "bike"
+          ],
+          "v": [
+            "rides"
+          ],
+          "x": [
+            "old"
+          ]
+        },
+        {
+          "s": "The fish swim in the river.",
+          "n": [
+            "fish",
+            "river"
+          ],
+          "v": [
+            "swim"
+          ]
+        },
+        {
+          "s": "Nanay sweeps the floor.",
+          "n": [
+            "Nanay",
+            "floor"
+          ],
+          "v": [
+            "sweeps"
+          ]
+        },
+        {
+          "s": "The children play in the yard.",
+          "n": [
+            "children",
+            "yard"
+          ],
+          "v": [
+            "play"
+          ]
+        },
+        {
+          "s": "A frog hops into the pond.",
+          "n": [
+            "frog",
+            "pond"
+          ],
+          "v": [
+            "hops"
+          ]
+        },
+        {
+          "s": "Rosa reads a funny book.",
+          "n": [
+            "Rosa",
+            "book"
+          ],
+          "v": [
+            "reads"
+          ],
+          "x": [
+            "funny"
+          ]
+        },
+        {
+          "s": "The carabao pulls the heavy cart.",
+          "n": [
+            "carabao",
+            "cart"
+          ],
+          "v": [
+            "pulls"
+          ],
+          "x": [
+            "heavy"
+          ]
+        },
+        {
+          "s": "Kuya climbs the tall tree.",
+          "n": [
+            "Kuya",
+            "tree"
+          ],
+          "v": [
+            "climbs"
+          ],
+          "x": [
+            "tall"
+          ]
+        },
+        {
+          "s": "The rain falls on the roof.",
+          "n": [
+            "rain",
+            "roof"
+          ],
+          "v": [
+            "falls"
+          ]
+        },
+        {
+          "s": "Lina washes the dirty plates.",
+          "n": [
+            "Lina",
+            "plates"
+          ],
+          "v": [
+            "washes"
+          ],
+          "x": [
+            "dirty"
+          ]
+        },
+        {
+          "s": "The teacher writes on the board.",
+          "n": [
+            "teacher",
+            "board"
+          ],
+          "v": [
+            "writes"
+          ]
+        },
+        {
+          "s": "My sister draws a big star.",
+          "n": [
+            "sister",
+            "star"
+          ],
+          "v": [
+            "draws"
+          ],
+          "x": [
+            "big"
+          ]
+        },
+        {
+          "s": "The boys swim at the beach.",
+          "n": [
+            "boys",
+            "beach"
+          ],
+          "v": [
+            "swim"
+          ]
+        },
+        {
+          "s": "Lola sells fish at the market.",
+          "n": [
+            "Lola",
+            "fish",
+            "market"
+          ],
+          "v": [
+            "sells"
+          ]
+        },
+        {
+          "s": "The puppy digs a deep hole.",
+          "n": [
+            "puppy",
+            "hole"
+          ],
+          "v": [
+            "digs"
+          ],
+          "x": [
+            "deep"
+          ]
+        },
+        {
+          "s": "Carlo throws the ball to Ana.",
+          "n": [
+            "Carlo",
+            "ball",
+            "Ana"
+          ],
+          "v": [
+            "throws"
+          ]
+        }
+      ],
+      "bank": {
+        "n": [
+          "mango",
+          "chair",
+          "school",
+          "teacher",
+          "goat",
+          "spoon",
+          "house",
+          "river",
+          "banana",
+          "jeepney",
+          "pencil",
+          "farmer",
+          "market",
+          "egg",
+          "doctor",
+          "kite",
+          "shoe",
+          "moon",
+          "rice",
+          "window"
+        ],
+        "v": [
+          "eat",
+          "sing",
+          "write",
+          "read",
+          "climb",
+          "sweep",
+          "throw",
+          "carry",
+          "bring",
+          "sit",
+          "give",
+          "buy",
+          "open",
+          "hide",
+          "cut",
+          "fix",
+          "swim",
+          "jump",
+          "run",
+          "wash"
+        ],
+        "x": [
+          "happy",
+          "big",
+          "small",
+          "red",
+          "tall",
+          "soft",
+          "slow",
+          "sweet",
+          "old",
+          "round",
+          "cold",
+          "hot",
+          "kind",
+          "loud",
+          "green"
+        ]
+      },
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g2-stories": {
+      "lang": "en",
+      "passages": [
+        {
+          "id": "palengke",
+          "title": "Lina at the Palengke",
+          "pic": "read/tomato",
+          "lines": [
+            "On Saturday, Lina went to the palengke with Nanay.",
+            "Nanay bought fish, rice and six red tomatoes.",
+            "Lina carried the small bag of tomatoes.",
+            "On the way home, it began to rain.",
+            "They ran under a store roof and waited until the rain stopped."
+          ],
+          "qs": [
+            {
+              "t": "who",
+              "q": "Who went to the palengke with Lina?",
+              "a": "Nanay",
+              "o": [
+                "Lolo",
+                "Her teacher",
+                "Kuya"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "when",
+              "q": "When did they go to the palengke?",
+              "a": "On Saturday",
+              "o": [
+                "On Monday",
+                "At night",
+                "On Sunday"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What did Lina carry?",
+              "a": "The bag of tomatoes",
+              "o": [
+                "The fish",
+                "The rice",
+                "An umbrella"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What happened on the way home?",
+              "a": "It began to rain.",
+              "o": [
+                "Lina lost the bag.",
+                "They met Lolo.",
+                "The store closed."
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Why did they wait under a store roof?",
+              "a": "Because it was raining",
+              "o": [
+                "Because they were tired",
+                "Because the store sold fish",
+                "Because Lina was hungry"
+              ],
+              "at": [
+                3,
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this story, a palengke is a…",
+              "a": "market",
+              "o": [
+                "school",
+                "church",
+                "farm"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chick",
+          "title": "The Lost Chick",
+          "pic": "read/chicken",
+          "lines": [
+            "Lolo has a hen and five yellow chicks.",
+            "One morning, Ben counted only four chicks.",
+            "He looked under the house and behind the water drum.",
+            "At last, he heard a soft peep in the tall grass.",
+            "Ben carried the little chick back to its mother."
+          ],
+          "qs": [
+            {
+              "t": "who",
+              "q": "Who looked for the lost chick?",
+              "a": "Ben",
+              "o": [
+                "Lolo",
+                "The hen",
+                "Nanay"
+              ],
+              "at": [
+                1,
+                2
+              ]
+            },
+            {
+              "t": "what",
+              "q": "How many chicks did Ben count that morning?",
+              "a": "Four",
+              "o": [
+                "Five",
+                "Two",
+                "Six"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Where did Ben find the chick?",
+              "a": "In the tall grass",
+              "o": [
+                "Under the house",
+                "Behind the water drum",
+                "In the kitchen"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What did Ben do last?",
+              "a": "He carried the chick back to its mother.",
+              "o": [
+                "He counted the chicks.",
+                "He looked under the house.",
+                "He heard a soft peep."
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How did Ben most likely feel when he found the chick?",
+              "a": "Happy",
+              "o": [
+                "Angry",
+                "Sleepy",
+                "Scared"
+              ],
+              "at": [
+                3,
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this story, a peep is a…",
+              "a": "small sound",
+              "o": [
+                "big jump",
+                "kind of food",
+                "tall plant"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fiesta",
+          "title": "Fiesta Day",
+          "pic": "read/star",
+          "lines": [
+            "Today is the fiesta in our barangay.",
+            "There are colorful flags over the street.",
+            "Tita Rosa cooks pancit, and Lola makes a big cake.",
+            "In the evening, the children dance in the plaza.",
+            "Mila says, “This is the best day of the year!”"
+          ],
+          "qs": [
+            {
+              "t": "what",
+              "q": "What day is it in the story?",
+              "a": "Fiesta day",
+              "o": [
+                "Christmas Day",
+                "A school day",
+                "A rainy day"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "who",
+              "q": "Who makes a big cake?",
+              "a": "Lola",
+              "o": [
+                "Tita Rosa",
+                "Mila",
+                "The children"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Where do the children dance?",
+              "a": "In the plaza",
+              "o": [
+                "In the school",
+                "In the kitchen",
+                "At the beach"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "when",
+              "q": "When do the children dance?",
+              "a": "In the evening",
+              "o": [
+                "In the morning",
+                "At noon",
+                "Before breakfast"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How does Mila feel about the fiesta?",
+              "a": "She loves it.",
+              "o": [
+                "She is bored.",
+                "She is afraid.",
+                "She is sad."
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Colorful flags have…",
+              "a": "many colors",
+              "o": [
+                "only one color",
+                "many words",
+                "big holes"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "farm-rain",
+          "title": "Rain on the Farm",
+          "pic": "read/carabao",
+          "lines": [
+            "For many days, there was no rain on Mang Tonyo’s farm.",
+            "The rice plants were dry and brown.",
+            "One night, dark clouds came and the rain fell hard.",
+            "In the morning, the rice plants stood up straight and green.",
+            "Mang Tonyo smiled and led his carabao to the field."
+          ],
+          "qs": [
+            {
+              "t": "who",
+              "q": "Who owns the farm?",
+              "a": "Mang Tonyo",
+              "o": [
+                "The carabao",
+                "Aling Nena",
+                "Ben"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What did the rice plants look like before the rain?",
+              "a": "Dry and brown",
+              "o": [
+                "Tall and green",
+                "Wet and yellow",
+                "Big and red"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "when",
+              "q": "When did the rain come?",
+              "a": "One night",
+              "o": [
+                "One morning",
+                "At noon",
+                "After school"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Why did the rice plants turn green again?",
+              "a": "Because the rain came",
+              "o": [
+                "Because the carabao ate them",
+                "Because it was sunny",
+                "Because Mang Tonyo painted them"
+              ],
+              "at": [
+                2,
+                3
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How did Mang Tonyo feel in the morning?",
+              "a": "Glad",
+              "o": [
+                "Angry",
+                "Worried",
+                "Sleepy"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What happened first?",
+              "a": "There was no rain for many days.",
+              "o": [
+                "The rain fell hard.",
+                "The plants turned green.",
+                "Mang Tonyo smiled."
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "store",
+          "title": "The Sari-sari Store",
+          "lines": [
+            "Bea’s family has a small sari-sari store.",
+            "After school, Bea helps sell candy, soap and eggs.",
+            "One day, a boy gave her twenty pesos for a ten-peso snack.",
+            "Bea gave him ten pesos back.",
+            "Her father said, “Good job! You counted the change well.”"
+          ],
+          "qs": [
+            {
+              "t": "where",
+              "q": "Where does Bea help after school?",
+              "a": "At her family’s store",
+              "o": [
+                "At the palengke",
+                "At the farm",
+                "At the church"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What does the store sell?",
+              "a": "Candy, soap and eggs",
+              "o": [
+                "Shoes and bags",
+                "Fish and meat",
+                "Books and pens"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "what",
+              "q": "How much money did Bea give back to the boy?",
+              "a": "Ten pesos",
+              "o": [
+                "Twenty pesos",
+                "Five pesos",
+                "Nothing"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "who",
+              "q": "Who said, “Good job”?",
+              "a": "Bea’s father",
+              "o": [
+                "The boy",
+                "Bea’s teacher",
+                "Bea"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this story, change is…",
+              "a": "the money you get back",
+              "o": [
+                "new clothes",
+                "a kind of candy",
+                "a big store"
+              ],
+              "at": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "t": "main",
+              "q": "What is the story mostly about?",
+              "a": "Bea helping at her family’s store",
+              "o": [
+                "A boy who likes candy",
+                "A trip to the palengke",
+                "How to make soap"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "big-fish",
+          "title": "The Big Fish",
+          "pic": "read/boat",
+          "lines": [
+            "Rico and his uncle rowed their boat out to the sea.",
+            "They waited a long time, but no fish came.",
+            "Then Rico’s line pulled hard.",
+            "He held on tight and pulled up a big fish.",
+            "“We will have fish for dinner!” said his uncle."
+          ],
+          "qs": [
+            {
+              "t": "who",
+              "q": "Who went out to sea with Rico?",
+              "a": "His uncle",
+              "o": [
+                "His sister",
+                "His teacher",
+                "His father"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "what",
+              "q": "How did they go out to the sea?",
+              "a": "By boat",
+              "o": [
+                "By jeepney",
+                "On foot",
+                "By bus"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What happened after they waited a long time?",
+              "a": "Rico’s line pulled hard.",
+              "o": [
+                "They rowed out to sea.",
+                "They ate dinner.",
+                "The boat broke."
+              ],
+              "at": [
+                1,
+                2
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What did Rico catch?",
+              "a": "A big fish",
+              "o": [
+                "A small crab",
+                "An old shoe",
+                "A shell"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this story, rowed means…",
+              "a": "moved a boat with oars",
+              "o": [
+                "sang a song",
+                "slept in a boat",
+                "swam fast"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How did his uncle feel at the end?",
+              "a": "Happy",
+              "o": [
+                "Upset",
+                "Bored",
+                "Scared"
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kite",
+          "title": "Kite Day",
+          "lines": [
+            "It was windy, so Jun and Tina made a kite.",
+            "They used sticks, paper and string.",
+            "First, they tied the sticks into a cross.",
+            "Next, they glued the paper on the sticks.",
+            "Then they ran in the field, and the kite flew high."
+          ],
+          "qs": [
+            {
+              "t": "why",
+              "q": "Why did Jun and Tina make a kite?",
+              "a": "Because it was windy",
+              "o": [
+                "Because it was raining",
+                "Because it was night",
+                "Because their kite was lost"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What did they use to make the kite?",
+              "a": "Sticks, paper and string",
+              "o": [
+                "Leaves and rocks",
+                "Cloth and buttons",
+                "Cups and spoons"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What did they do first?",
+              "a": "They tied the sticks into a cross.",
+              "o": [
+                "They glued the paper on.",
+                "They ran in the field.",
+                "They bought a kite."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What did they do next?",
+              "a": "They glued the paper on the sticks.",
+              "o": [
+                "They tied the sticks.",
+                "They went home.",
+                "They cut the string."
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Where did they fly the kite?",
+              "a": "In the field",
+              "o": [
+                "In the house",
+                "At the beach",
+                "In the classroom"
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "garden",
+          "title": "Lolo’s Garden",
+          "pic": "read/grandpa",
+          "lines": [
+            "Lolo has a garden behind our house.",
+            "He grows tomatoes, eggplants and okra.",
+            "Every morning, I help him water the plants.",
+            "Lolo says plants need water, sun and good soil to grow.",
+            "Next week, we will pick the first red tomatoes."
+          ],
+          "qs": [
+            {
+              "t": "where",
+              "q": "Where is Lolo’s garden?",
+              "a": "Behind the house",
+              "o": [
+                "Near the school",
+                "In the plaza",
+                "On the farm"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What does Lolo grow?",
+              "a": "Tomatoes, eggplants and okra",
+              "o": [
+                "Rice and corn",
+                "Mangoes and bananas",
+                "Only flowers"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "when",
+              "q": "When does the child help Lolo?",
+              "a": "Every morning",
+              "o": [
+                "Every night",
+                "Only on Sundays",
+                "After dinner"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What do plants need to grow?",
+              "a": "Water, sun and good soil",
+              "o": [
+                "Toys and books",
+                "Only rain and wind",
+                "Milk and bread"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "main",
+              "q": "What is the story mostly about?",
+              "a": "Helping Lolo in his garden",
+              "o": [
+                "A trip to the palengke",
+                "Cooking tomatoes",
+                "A big storm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "new-pupil",
+          "title": "The New Pupil",
+          "pic": "read/girl",
+          "lines": [
+            "A new girl came to our class on Monday.",
+            "Her name is Joy, and she is from Cebu.",
+            "At recess, Joy sat alone and looked shy.",
+            "Mila shared her banana and asked Joy to play.",
+            "Now Joy and Mila are good friends."
+          ],
+          "qs": [
+            {
+              "t": "who",
+              "q": "Who is the new pupil?",
+              "a": "Joy",
+              "o": [
+                "Mila",
+                "Bea",
+                "Tina"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Where is Joy from?",
+              "a": "Cebu",
+              "o": [
+                "Manila",
+                "Davao",
+                "Iloilo"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "How did Joy feel at recess?",
+              "a": "Shy",
+              "o": [
+                "Angry",
+                "Silly",
+                "Proud"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "what",
+              "q": "What did Mila share?",
+              "a": "Her banana",
+              "o": [
+                "Her pencil",
+                "Her book",
+                "Her bag"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "word",
+              "q": "In this story, shy means…",
+              "a": "afraid to talk to new people",
+              "o": [
+                "very hungry",
+                "very fast",
+                "good at singing"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "main",
+              "q": "What is the story mostly about?",
+              "a": "Mila making friends with a new girl",
+              "o": [
+                "A trip to Cebu",
+                "A banana tree",
+                "A school test"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brownout",
+          "title": "Brownout",
+          "pic": "read/moon",
+          "lines": [
+            "Last night, there was a brownout in our barangay.",
+            "The house was dark, and the fan stopped.",
+            "Nanay lit a candle and put it on the table.",
+            "We sat outside and looked at the bright moon.",
+            "Tatay told us stories until the lights came back."
+          ],
+          "qs": [
+            {
+              "t": "what",
+              "q": "What happened last night?",
+              "a": "There was a brownout.",
+              "o": [
+                "There was a fiesta.",
+                "It snowed.",
+                "There was a fire."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "who",
+              "q": "Who lit a candle?",
+              "a": "Nanay",
+              "o": [
+                "Tatay",
+                "Lola",
+                "Kuya"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Where did the family sit?",
+              "a": "Outside the house",
+              "o": [
+                "In the kitchen",
+                "Under the table",
+                "In the car"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "word",
+              "q": "A brownout is when…",
+              "a": "there is no electric power",
+              "o": [
+                "the rain is brown",
+                "the house is painted",
+                "the moon is gone"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "What happened at the end?",
+              "a": "The lights came back.",
+              "o": [
+                "Nanay lit a candle.",
+                "The fan stopped.",
+                "The house got dark."
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [
+          "On Saturday, Lina went to the palengke with Nanay.",
+          "Nanay bought fish, rice and six red tomatoes.",
+          "Lina carried the small bag of tomatoes.",
+          "On the way home, it began to rain.",
+          "They ran under a store roof and waited until the rain stopped.",
+          "Lolo has a hen and five yellow chicks.",
+          "One morning, Ben counted only four chicks.",
+          "He looked under the house and behind the water drum.",
+          "At last, he heard a soft peep in the tall grass.",
+          "Ben carried the little chick back to its mother.",
+          "Today is the fiesta in our barangay.",
+          "There are colorful flags over the street.",
+          "Tita Rosa cooks pancit, and Lola makes a big cake.",
+          "In the evening, the children dance in the plaza.",
+          "Mila says, “This is the best day of the year!”",
+          "For many days, there was no rain on Mang Tonyo’s farm.",
+          "The rice plants were dry and brown.",
+          "One night, dark clouds came and the rain fell hard.",
+          "In the morning, the rice plants stood up straight and green.",
+          "Mang Tonyo smiled and led his carabao to the field.",
+          "Bea’s family has a small sari-sari store.",
+          "After school, Bea helps sell candy, soap and eggs.",
+          "One day, a boy gave her twenty pesos for a ten-peso snack.",
+          "Bea gave him ten pesos back.",
+          "Her father said, “Good job! You counted the change well.”",
+          "Rico and his uncle rowed their boat out to the sea.",
+          "They waited a long time, but no fish came.",
+          "Then Rico’s line pulled hard.",
+          "He held on tight and pulled up a big fish.",
+          "“We will have fish for dinner!” said his uncle.",
+          "It was windy, so Jun and Tina made a kite.",
+          "They used sticks, paper and string.",
+          "First, they tied the sticks into a cross.",
+          "Next, they glued the paper on the sticks.",
+          "Then they ran in the field, and the kite flew high.",
+          "Lolo has a garden behind our house.",
+          "He grows tomatoes, eggplants and okra.",
+          "Every morning, I help him water the plants.",
+          "Lolo says plants need water, sun and good soil to grow.",
+          "Next week, we will pick the first red tomatoes.",
+          "A new girl came to our class on Monday.",
+          "Her name is Joy, and she is from Cebu.",
+          "At recess, Joy sat alone and looked shy.",
+          "Mila shared her banana and asked Joy to play.",
+          "Now Joy and Mila are good friends.",
+          "Last night, there was a brownout in our barangay.",
+          "The house was dark, and the fan stopped.",
+          "Nanay lit a candle and put it on the table.",
+          "We sat outside and looked at the bright moon.",
+          "Tatay told us stories until the lights came back."
+        ],
+        "fil": []
+      },
+      "pics": [
+        "read/boat",
+        "read/carabao",
+        "read/chicken",
+        "read/girl",
+        "read/grandpa",
+        "read/moon",
+        "read/star",
+        "read/tomato"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/a-new-girl-came-to-our-class-on-monday.mp3",
+    "/packs/media/en/after-school-bea-helps-sell-candy-soap-and-eggs.mp3",
+    "/packs/media/en/at-last-he-heard-a-soft-peep-in-the-tall-grass.mp3",
+    "/packs/media/en/at-recess-joy-sat-alone-and-looked-shy.mp3",
+    "/packs/media/en/bea-gave-him-ten-pesos-back.mp3",
+    "/packs/media/en/bea-s-family-has-a-small-sari-sari-store.mp3",
+    "/packs/media/en/ben-carried-the-little-chick-back-to-its-mother.mp3",
+    "/packs/media/en/every-morning-i-help-him-water-the-plants.mp3",
+    "/packs/media/en/first-they-tied-the-sticks-into-a-cross.mp3",
+    "/packs/media/en/for-many-days-there-was-no-rain-on-mang-tonyo-s-farm.mp3",
+    "/packs/media/en/he-grows-tomatoes-eggplants-and-okra.mp3",
+    "/packs/media/en/he-held-on-tight-and-pulled-up-a-big-fish.mp3",
+    "/packs/media/en/he-looked-under-the-house-and-behind-the-water-drum.mp3",
+    "/packs/media/en/her-father-said-good-job-you-counted-the-change-well.mp3",
+    "/packs/media/en/her-name-is-joy-and-she-is-from-cebu.mp3",
+    "/packs/media/en/in-the-evening-the-children-dance-in-the-plaza.mp3",
+    "/packs/media/en/in-the-morning-the-rice-plants-stood-up-straight-and-green.mp3",
+    "/packs/media/en/it-was-windy-so-jun-and-tina-made-a-kite.mp3",
+    "/packs/media/en/last-night-there-was-a-brownout-in-our-barangay.mp3",
+    "/packs/media/en/lina-carried-the-small-bag-of-tomatoes.mp3",
+    "/packs/media/en/lolo-has-a-garden-behind-our-house.mp3",
+    "/packs/media/en/lolo-has-a-hen-and-five-yellow-chicks.mp3",
+    "/packs/media/en/lolo-says-plants-need-water-sun-and-good-soil-to-grow.mp3",
+    "/packs/media/en/mang-tonyo-smiled-and-led-his-carabao-to-the-field.mp3",
+    "/packs/media/en/mila-says-this-is-the-best-day-of-the-year.mp3",
+    "/packs/media/en/mila-shared-her-banana-and-asked-joy-to-play.mp3",
+    "/packs/media/en/nanay-bought-fish-rice-and-six-red-tomatoes.mp3",
+    "/packs/media/en/nanay-lit-a-candle-and-put-it-on-the-table.mp3",
+    "/packs/media/en/next-they-glued-the-paper-on-the-sticks.mp3",
+    "/packs/media/en/next-week-we-will-pick-the-first-red-tomatoes.mp3",
+    "/packs/media/en/now-joy-and-mila-are-good-friends.mp3",
+    "/packs/media/en/on-saturday-lina-went-to-the-palengke-with-nanay.mp3",
+    "/packs/media/en/on-the-way-home-it-began-to-rain.mp3",
+    "/packs/media/en/one-day-a-boy-gave-her-twenty-pesos-for-a-ten-peso-snack.mp3",
+    "/packs/media/en/one-morning-ben-counted-only-four-chicks.mp3",
+    "/packs/media/en/one-night-dark-clouds-came-and-the-rain-fell-hard.mp3",
+    "/packs/media/en/rico-and-his-uncle-rowed-their-boat-out-to-the-sea.mp3",
+    "/packs/media/en/tatay-told-us-stories-until-the-lights-came-back.mp3",
+    "/packs/media/en/the-house-was-dark-and-the-fan-stopped.mp3",
+    "/packs/media/en/the-rice-plants-were-dry-and-brown.mp3",
+    "/packs/media/en/then-rico-s-line-pulled-hard.mp3",
+    "/packs/media/en/then-they-ran-in-the-field-and-the-kite-flew-high.mp3",
+    "/packs/media/en/there-are-colorful-flags-over-the-street.mp3",
+    "/packs/media/en/they-ran-under-a-store-roof-and-waited-until-the-rain-stopped.mp3",
+    "/packs/media/en/they-used-sticks-paper-and-string.mp3",
+    "/packs/media/en/they-waited-a-long-time-but-no-fish-came.mp3",
+    "/packs/media/en/tita-rosa-cooks-pancit-and-lola-makes-a-big-cake.mp3",
+    "/packs/media/en/today-is-the-fiesta-in-our-barangay.mp3",
+    "/packs/media/en/we-sat-outside-and-looked-at-the-bright-moon.mp3",
+    "/packs/media/en/we-will-have-fish-for-dinner-said-his-uncle.mp3",
+    "/packs/media/pics/read/boat.svg",
+    "/packs/media/pics/read/carabao.svg",
+    "/packs/media/pics/read/chicken.svg",
+    "/packs/media/pics/read/girl.svg",
+    "/packs/media/pics/read/grandpa.svg",
+    "/packs/media/pics/read/moon.svg",
+    "/packs/media/pics/read/star.svg",
+    "/packs/media/pics/read/tomato.svg"
+  ]
+}

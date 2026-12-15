@@ -1,0 +1,1296 @@
+{
+  "id": "grade12-read-week1",
+  "title": "Grade 12 reading, week 1",
+  "grade": "12",
+  "week": 1,
+  "skills": [
+    "g12-verbal",
+    "g12-rc-filipino"
+  ],
+  "lessons": {
+    "g12-verbal": {
+      "lang": "en",
+      "notes": [
+        {
+          "h": "Analogies",
+          "p": "Name the link between the first pair in a short sentence (“A is a young B”, “A is used to B”), then test each choice with the same sentence.",
+          "kinds": [
+            "analogy"
+          ]
+        },
+        {
+          "h": "Sentence completion",
+          "p": "Look for signal words. But, although and despite mean contrast; because and so mean cause; a colon means an explanation follows.",
+          "kinds": [
+            "complete"
+          ]
+        },
+        {
+          "h": "Error spotting",
+          "p": "Check the verb against its real subject, tense against time words, pronoun forms, parallel lists, and confusing pairs (its/it's, fewer/less, affect/effect).",
+          "kinds": [
+            "error"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "analogy",
+          "name": "Analogies",
+          "tip": "Say the relationship as a sentence, then try it on each choice.",
+          "items": [
+            {
+              "q": "PUPPY : DOG :: ____",
+              "a": "kitten : cat",
+              "o": [
+                "cow : milk",
+                "bird : nest",
+                "horse : saddle"
+              ],
+              "why": "A puppy is a young dog; a kitten is a young cat (young : adult)."
+            },
+            {
+              "q": "SCALPEL : SURGEON :: ____",
+              "a": "chisel : sculptor",
+              "o": [
+                "hospital : patient",
+                "brush : canvas",
+                "book : library"
+              ],
+              "why": "A scalpel is the tool of a surgeon; a chisel is the tool of a sculptor (tool : user)."
+            },
+            {
+              "q": "DROUGHT : THIRST :: ____",
+              "a": "flood : evacuation",
+              "o": [
+                "rain : cloud",
+                "river : bank",
+                "wind : sail"
+              ],
+              "why": "A drought causes thirst; a flood causes evacuation (cause : effect)."
+            },
+            {
+              "q": "PETAL : FLOWER :: ____",
+              "a": "page : book",
+              "o": [
+                "root : soil",
+                "bee : honey",
+                "tree : forest"
+              ],
+              "why": "A petal is part of a flower; a page is part of a book (part : whole)."
+            },
+            {
+              "q": "GENEROUS : STINGY :: ____",
+              "a": "brave : cowardly",
+              "o": [
+                "happy : glad",
+                "tall : giant",
+                "quick : fast"
+              ],
+              "why": "Generous and stingy are opposites; so are brave and cowardly (antonyms)."
+            },
+            {
+              "q": "ARCHIPELAGO : ISLANDS :: ____",
+              "a": "constellation : stars",
+              "o": [
+                "ocean : fish",
+                "mountain : peak",
+                "sky : clouds"
+              ],
+              "why": "An archipelago is a group of islands; a constellation is a group of stars (group : members)."
+            },
+            {
+              "q": "THERMOMETER : TEMPERATURE :: ____",
+              "a": "ruler : length",
+              "o": [
+                "clock : wall",
+                "scale : kitchen",
+                "compass : map"
+              ],
+              "why": "A thermometer measures temperature; a ruler measures length (instrument : what it measures)."
+            },
+            {
+              "q": "FARMER : HARVEST :: ____",
+              "a": "author : manuscript",
+              "o": [
+                "teacher : school",
+                "doctor : hospital",
+                "driver : road"
+              ],
+              "why": "A farmer produces a harvest; an author produces a manuscript (worker : product)."
+            },
+            {
+              "q": "WHISPER : SHOUT :: ____",
+              "a": "drizzle : downpour",
+              "o": [
+                "walk : road",
+                "sleep : bed",
+                "cry : tear"
+              ],
+              "why": "A whisper is a weak form of a shout; a drizzle is a weak form of a downpour (degree)."
+            },
+            {
+              "q": "ABUNDANT : SCARCE :: ____",
+              "a": "ancient : modern",
+              "o": [
+                "large : huge",
+                "clever : smart",
+                "calm : quiet"
+              ],
+              "why": "Abundant and scarce are opposites, as are ancient and modern."
+            },
+            {
+              "q": "BAKER : OVEN :: ____",
+              "a": "potter : kiln",
+              "o": [
+                "tailor : shirt",
+                "singer : song",
+                "pilot : airport"
+              ],
+              "why": "A baker bakes bread in an oven; a potter fires clay in a kiln (worker : the heating place they work with)."
+            },
+            {
+              "q": "CATERPILLAR : BUTTERFLY :: ____",
+              "a": "tadpole : frog",
+              "o": [
+                "egg : nest",
+                "seed : soil",
+                "fish : water"
+              ],
+              "why": "A caterpillar develops into a butterfly; a tadpole develops into a frog (earlier stage : later stage)."
+            },
+            {
+              "q": "PEN : WRITE :: ____",
+              "a": "knife : cut",
+              "o": [
+                "paper : fold",
+                "chair : wood",
+                "door : house"
+              ],
+              "why": "A pen is used to write; a knife is used to cut (object : function)."
+            },
+            {
+              "q": "HUNGRY : FAMISHED :: ____",
+              "a": "tired : exhausted",
+              "o": [
+                "sad : happy",
+                "cold : snow",
+                "wet : rain"
+              ],
+              "why": "Famished is extremely hungry; exhausted is extremely tired (mild : intense)."
+            },
+            {
+              "q": "CANDID : FRANK :: ____",
+              "a": "brief : concise",
+              "o": [
+                "honest : deceitful",
+                "loud : silent",
+                "rich : poor"
+              ],
+              "why": "Candid and frank mean nearly the same; so do brief and concise (synonyms)."
+            },
+            {
+              "q": "LIBRARIAN : BOOKS :: ____",
+              "a": "curator : artworks",
+              "o": [
+                "student : grades",
+                "pilot : clouds",
+                "chef : hunger"
+              ],
+              "why": "A librarian takes care of books; a curator takes care of artworks (keeper : what is kept)."
+            },
+            {
+              "q": "VOLCANO : ERUPT :: ____",
+              "a": "river : overflow",
+              "o": [
+                "mountain : climb",
+                "sea : swim",
+                "road : drive"
+              ],
+              "why": "A volcano may erupt; a river may overflow (what the thing itself does in a disaster)."
+            },
+            {
+              "q": "ISLAND : WATER :: ____",
+              "a": "oasis : desert",
+              "o": [
+                "tree : leaf",
+                "city : people",
+                "house : roof"
+              ],
+              "why": "An island is land surrounded by water; an oasis is a fertile spot surrounded by desert (thing : what surrounds it)."
+            },
+            {
+              "q": "INK : PEN :: ____",
+              "a": "gasoline : car",
+              "o": [
+                "paper : notebook",
+                "wheel : bicycle",
+                "light : lamp"
+              ],
+              "why": "Ink is used up to make a pen work; gasoline is used up to make a car run (fuel : machine)."
+            },
+            {
+              "q": "MAESTRO : ORCHESTRA :: ____",
+              "a": "captain : crew",
+              "o": [
+                "player : ball",
+                "singer : microphone",
+                "fan : stadium"
+              ],
+              "why": "A maestro leads an orchestra; a captain leads a crew (leader : group)."
+            },
+            {
+              "q": "OBSOLETE : CURRENT :: ____",
+              "a": "temporary : permanent",
+              "o": [
+                "broken : damaged",
+                "old : aged",
+                "near : close"
+              ],
+              "why": "Obsolete is the opposite of current; temporary is the opposite of permanent."
+            },
+            {
+              "q": "SEED : TREE :: ____",
+              "a": "idea : invention",
+              "o": [
+                "leaf : branch",
+                "rain : cloud",
+                "fruit : market"
+              ],
+              "why": "A seed grows into a tree; an idea can grow into an invention (origin : what develops from it)."
+            },
+            {
+              "q": "SIESTA : AFTERNOON :: ____",
+              "a": "breakfast : morning",
+              "o": [
+                "lunch : plate",
+                "summer : rain",
+                "clock : time"
+              ],
+              "why": "A siesta is taken in the afternoon; breakfast is eaten in the morning (activity : time of day)."
+            },
+            {
+              "q": "ANTIDOTE : POISON :: ____",
+              "a": "vaccine : infection",
+              "o": [
+                "doctor : hospital",
+                "pill : bottle",
+                "nurse : patient"
+              ],
+              "why": "An antidote works against poison; a vaccine works against infection (remedy : what it counters)."
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "name": "Sentence completion",
+          "tip": "Find the signal word (but, because, despite, so) and the clue that explains the blank.",
+          "items": [
+            {
+              "q": "Although the evidence seemed convincing at first, closer study showed it was ____.",
+              "a": "flawed",
+              "o": [
+                "persuasive",
+                "complete",
+                "accurate"
+              ],
+              "why": "“Although… seemed convincing” signals a contrast, so the evidence turned out to be weak: flawed."
+            },
+            {
+              "q": "The mayor's speech was so ____ that many listeners left before it ended.",
+              "a": "tedious",
+              "o": [
+                "inspiring",
+                "brief",
+                "lively"
+              ],
+              "why": "People leaving early points to a dull, tiresome speech."
+            },
+            {
+              "q": "Because the river had become ____, fishermen could no longer earn enough from their catch.",
+              "a": "polluted",
+              "o": [
+                "crowded with fish",
+                "wider",
+                "famous"
+              ],
+              "why": "“Because… could no longer earn enough” needs a cause that reduces the catch."
+            },
+            {
+              "q": "Ana is usually ____, but today she spoke up confidently in front of the whole school.",
+              "a": "reserved",
+              "o": [
+                "talkative",
+                "bold",
+                "loud"
+              ],
+              "why": "“But today she spoke up confidently” contrasts with her usual quiet manner."
+            },
+            {
+              "q": "The new bridge ____ travel time between the two towns from an hour to fifteen minutes.",
+              "a": "reduced",
+              "o": [
+                "doubled",
+                "delayed",
+                "measured"
+              ],
+              "why": "An hour to fifteen minutes is a decrease."
+            },
+            {
+              "q": "Scientists remain ____ about the cause of the outbreak until more data are collected.",
+              "a": "cautious",
+              "o": [
+                "certain",
+                "careless",
+                "angry"
+              ],
+              "why": "“Until more data are collected” means they are not yet sure, so they are careful about conclusions."
+            },
+            {
+              "q": "The volunteers worked ____ through the night, refusing to rest until every family had been evacuated.",
+              "a": "tirelessly",
+              "o": [
+                "lazily",
+                "briefly",
+                "carelessly"
+              ],
+              "why": "Refusing to rest shows they worked without tiring."
+            },
+            {
+              "q": "Her explanation was ____: even the youngest learners understood it at once.",
+              "a": "lucid",
+              "o": [
+                "confusing",
+                "lengthy",
+                "vague"
+              ],
+              "why": "If everyone understood at once, the explanation was clear (lucid)."
+            },
+            {
+              "q": "The old law was ____ when the new one took effect, so it no longer applied.",
+              "a": "repealed",
+              "o": [
+                "enforced",
+                "printed",
+                "praised"
+              ],
+              "why": "A law that no longer applies has been cancelled: repealed."
+            },
+            {
+              "q": "The store owner was ____ with customers who could not pay on time, giving them extra weeks without penalty.",
+              "a": "lenient",
+              "o": [
+                "strict",
+                "harsh",
+                "rude"
+              ],
+              "why": "Giving extra time without penalty shows a lenient (not strict) attitude."
+            },
+            {
+              "q": "Despite years of ____, the farmers' cooperative finally made a profit this season.",
+              "a": "losses",
+              "o": [
+                "success",
+                "profits",
+                "celebration"
+              ],
+              "why": "“Despite… finally made a profit” signals that the earlier years were bad."
+            },
+            {
+              "q": "The typhoon left the town ____: roads were blocked, power was out and many houses had no roofs.",
+              "a": "devastated",
+              "o": [
+                "untouched",
+                "decorated",
+                "crowded"
+              ],
+              "why": "The details after the colon describe heavy damage."
+            },
+            {
+              "q": "The two reports ____ each other: one says sales rose, while the other says they fell.",
+              "a": "contradict",
+              "o": [
+                "support",
+                "repeat",
+                "summarize"
+              ],
+              "why": "Saying opposite things is to contradict."
+            },
+            {
+              "q": "Rizal's novels were ____ by the colonial authorities, who feared their influence.",
+              "a": "banned",
+              "o": [
+                "celebrated",
+                "translated",
+                "ignored"
+              ],
+              "why": "Authorities who fear a book's influence try to stop people from reading it."
+            },
+            {
+              "q": "A good scientist is ____: she changes her conclusion when new evidence shows she was wrong.",
+              "a": "open-minded",
+              "o": [
+                "stubborn",
+                "careless",
+                "secretive"
+              ],
+              "why": "Changing one's view with new evidence shows an open mind."
+            },
+            {
+              "q": "The tricycle fare was ____ because fuel prices had risen sharply.",
+              "a": "increased",
+              "o": [
+                "lowered",
+                "removed",
+                "fixed forever"
+              ],
+              "why": "Higher fuel costs lead to a higher fare."
+            },
+            {
+              "q": "The instructions were so ____ that every learner followed them differently.",
+              "a": "ambiguous",
+              "o": [
+                "precise",
+                "detailed",
+                "clear"
+              ],
+              "why": "If everyone understood them differently, they could be read in more than one way: ambiguous."
+            },
+            {
+              "q": "Mangroves act as a natural ____, absorbing much of the force of incoming waves.",
+              "a": "barrier",
+              "o": [
+                "magnet",
+                "bridge",
+                "engine"
+              ],
+              "why": "Something that blocks and absorbs the force of waves is a barrier."
+            },
+            {
+              "q": "The candidate's promises were ____; he gave no plan for how any of them would be paid for.",
+              "a": "unrealistic",
+              "o": [
+                "practical",
+                "modest",
+                "detailed"
+              ],
+              "why": "Promises with no plan for payment are not realistic."
+            },
+            {
+              "q": "The ____ of the old church draws tourists from all over the region; it is the oldest stone building in the province.",
+              "a": "antiquity",
+              "o": [
+                "modernity",
+                "smallness",
+                "noise"
+              ],
+              "why": "Being the oldest building points to its great age (antiquity)."
+            }
+          ]
+        },
+        {
+          "id": "error",
+          "name": "Error spotting",
+          "tip": "Read each underlined part slowly. Check subject–verb agreement, tense, pronouns and word choice.",
+          "items": [
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "has",
+              "o": [
+                "Every year",
+                "of the",
+                "their"
+              ],
+              "why": "The subject “the members” is plural, so the verb must be “have”.",
+              "ctx": "<<Every year>>, the members <<of the>> club <<has>> given <<their>> time to clean the shore."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "don't",
+              "o": [
+                "The list",
+                "of supplies",
+                "on the table"
+              ],
+              "why": "“The list” is singular, so the verb is “doesn't”.",
+              "ctx": "<<The list>> <<of supplies>> <<don't>> include rice, so check the list <<on the table>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "more cheaper",
+              "o": [
+                "is",
+                "than",
+                "at the mall"
+              ],
+              "why": "“Cheaper” is already comparative; “more cheaper” is a double comparative.",
+              "ctx": "Rice at the public market <<is>> <<more cheaper>> <<than>> rice <<at the mall>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "me and Carlo",
+              "o": [
+                "finished",
+                "the report",
+                "before noon"
+              ],
+              "why": "As a subject, it should be “Carlo and I”, not “me and Carlo”.",
+              "ctx": "Yesterday <<me and Carlo>> <<finished>> <<the report>> <<before noon>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "goes",
+              "o": [
+                "Last week",
+                "with her family",
+                "to Vigan"
+              ],
+              "why": "“Last week” calls for the past tense: “went”.",
+              "ctx": "<<Last week>>, Ana <<goes>> <<with her family>> <<to Vigan>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "it's",
+              "o": [
+                "The company",
+                "announced",
+                "new policy"
+              ],
+              "why": "The possessive form is “its”. “It's” means “it is”.",
+              "ctx": "<<The company>> <<announced>> <<it's>> <<new policy>> on Monday."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "less",
+              "o": [
+                "There were",
+                "people",
+                "than last year"
+              ],
+              "why": "Use “fewer” for things that can be counted, like people.",
+              "ctx": "<<There were>> <<less>> <<people>> at the fiesta <<than last year>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "was",
+              "o": [
+                "Neither",
+                "nor his brothers",
+                "at home"
+              ],
+              "why": "With “neither… nor”, the verb agrees with the nearer subject, “brothers”, so “were”.",
+              "ctx": "<<Neither>> Paolo <<nor his brothers>> <<was>> <<at home>> when the storm hit."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "who",
+              "o": [
+                "The book",
+                "that I borrowed",
+                "is"
+              ],
+              "why": "“Who” refers to people; for a thing like a book, use “which” or “that”.",
+              "ctx": "<<The book>> <<that I borrowed>>, <<who>> has a torn cover, <<is>> due tomorrow."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "affect",
+              "o": [
+                "The new rule",
+                "will",
+                "every learner"
+              ],
+              "why": "Here a noun is needed: “effect”. “Affect” is usually a verb.",
+              "ctx": "<<The new rule>> <<will>> have a big <<affect>> on <<every learner>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "to swim",
+              "o": [
+                "enjoys",
+                "hiking",
+                "and cycling"
+              ],
+              "why": "Items in a series should be parallel: hiking, swimming and cycling.",
+              "ctx": "Mika <<enjoys>> <<hiking>>, <<to swim>> <<and cycling>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "between",
+              "o": [
+                "The prize",
+                "was shared",
+                "the five winners"
+              ],
+              "why": "Use “among” for more than two.",
+              "ctx": "<<The prize>> <<was shared>> <<between>> <<the five winners>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "had went",
+              "o": [
+                "By the time",
+                "we arrived",
+                "the bus"
+              ],
+              "why": "The past perfect of “go” is “had gone”.",
+              "ctx": "<<By the time>> <<we arrived>>, <<the bus>> <<had went>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "a",
+              "o": [
+                "The learners",
+                "an hour",
+                "to finish"
+              ],
+              "why": "Use “an” before a vowel sound: “an exam”.",
+              "ctx": "<<The learners>> took <<an hour>> <<to finish>> <<a>> exam in science."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "advices",
+              "o": [
+                "The teacher",
+                "gave us",
+                "useful"
+              ],
+              "why": "“Advice” is uncountable and has no plural “advices”.",
+              "ctx": "<<The teacher>> <<gave us>> some <<useful>> <<advices>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "lay",
+              "o": [
+                "After",
+                "the long trip",
+                "on the sofa"
+              ],
+              "why": "To rest is “lie”: “wants to lie down”. “Lay” means to put something down.",
+              "ctx": "<<After>> <<the long trip>>, Lola wants to <<lay>> down <<on the sofa>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "quick",
+              "o": [
+                "The jeepney",
+                "moved",
+                "through the traffic"
+              ],
+              "why": "An adverb is needed to describe how it moved: “quickly”.",
+              "ctx": "<<The jeepney>> <<moved>> <<quick>> <<through the traffic>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "are",
+              "o": [
+                "The news",
+                "about the typhoon",
+                "worrying"
+              ],
+              "why": "“News” is singular: “The news… is worrying”.",
+              "ctx": "<<The news>> <<about the typhoon>> <<are>> <<worrying>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "fastest",
+              "o": [
+                "Of the two",
+                "runners",
+                "is"
+              ],
+              "why": "When comparing two, use “faster”, not “fastest”.",
+              "ctx": "<<Of the two>> <<runners>>, Ben <<is>> the <<fastest>>."
+            },
+            {
+              "q": "Which underlined part contains an error?",
+              "a": "No error",
+              "o": [
+                "has",
+                "its",
+                "since"
+              ],
+              "why": "“The committee has” agrees in number, “its” is the correct possessive, and “since” fits a time in the past. The sentence has no error.",
+              "ctx": "The committee <<has>> not changed <<its>> rules <<since>> 2019."
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    },
+    "g12-rc-filipino": {
+      "lang": "fil",
+      "pace": 90,
+      "notes": [
+        {
+          "h": "Basahin muna ang tanong",
+          "p": "Sa may orasang pagbasa, sulyapan muna ang mga tanong, saka basahin ang teksto nang may layunin."
+        },
+        {
+          "h": "Pangunahing ideya at detalye",
+          "p": "Ang pangunahing ideya ay sumasaklaw sa buong teksto. Ang detalye ay matatagpuan sa iisang pangungusap; balikan ito, huwag umasa sa alaala.",
+          "kinds": [
+            "main",
+            "detail"
+          ]
+        },
+        {
+          "h": "Hinuha at layunin",
+          "p": "Ang hinuha ay hindi tuwirang nakasulat ngunit malakas na sinusuportahan ng teksto. Itanong din: bakit isinulat ito?",
+          "kinds": [
+            "infer",
+            "purpose",
+            "claim"
+          ]
+        },
+        {
+          "h": "Bilis na may ingat",
+          "p": "Mga 90 segundo bawat tanong ang mithiin. Kung natigil, piliin ang pinakamalapit na sagot at magpatuloy."
+        }
+      ],
+      "tips": {
+        "main": "Ang pangunahing ideya ay sumasaklaw sa buong teksto, hindi sa isang talata lamang.",
+        "detail": "Balikan ang teksto at hanapin ang pangungusap na sumasagot sa tanong.",
+        "infer": "Piliin ang sagot na pinakamalakas na sinusuportahan ng teksto.",
+        "vocab": "Basahin ang mga pangungusap sa paligid ng salita.",
+        "purpose": "Tanungin: bakit isinulat ito, at para kanino?",
+        "claim": "Hanapin ang paninindigan ng may-akda, kadalasan sa simula o sa wakas.",
+        "org": "Tingnan kung paano nagsisimula, umuusad at nagtatapos ang teksto.",
+        "tone": "Tingnan ang mga salitang ginamit: ano ang damdamin ng teksto?",
+        "type": "Nagkukuwento ba, naglalahad ng impormasyon, o nagpapahayag ng pananaw?"
+      },
+      "passages": [
+        {
+          "id": "bayanihan",
+          "title": "Ang Bayanihan Noon at Ngayon",
+          "paras": [
+            "Sa mga lumang larawan ng bayanihan, makikita ang isang bahay-kubo na buhat-buhat ng mga kalalakihan sa kanilang balikat, habang naglalakad sila patungo sa bagong lugar. Simbolo ito ng pagtutulungan na walang hinihintay na kapalit maliban sa isang salu-salo pagkatapos.",
+            "Bihira na ngayon ang buong bahay na binubuhat. Ngunit hindi nawala ang diwa ng bayanihan; nagbago lamang ang anyo nito. Makikita ito sa mga community pantry, sa mga nag-aambagan para sa pagpapagamot ng kapitbahay, at sa mga kabataang nagboboluntaryo tuwing may bagyo.",
+            "May nagsasabing mas mahina na ang samahan ng magkakapitbahay sa lungsod. Maaaring totoo ito sa ilang lugar. Gayunman, ipinakikita ng mga halimbawang ito na buhay pa ang bayanihan kapag may tunay na pangangailangan."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing kaisipan ng teksto?",
+              "a": "Buhay pa ang diwa ng bayanihan, bagaman nagbago na ang anyo nito.",
+              "o": [
+                "Wala nang bayanihan sa makabagong panahon.",
+                "Dapat ibalik ang pagbubuhat ng bahay-kubo.",
+                "Mas matulungin ang mga taga-lungsod kaysa sa mga taga-probinsiya."
+              ],
+              "why": "Sinasabi ng ikalawa at ikatlong talata na hindi nawala ang bayanihan; nagbago lamang ang anyo."
+            },
+            {
+              "t": "detail",
+              "q": "Alin ang HINDI binanggit bilang makabagong anyo ng bayanihan?",
+              "a": "Pagbabayad ng buwis sa takdang oras",
+              "o": [
+                "Community pantry",
+                "Pag-aambagan para sa pagpapagamot",
+                "Pagboboluntaryo tuwing may bagyo"
+              ],
+              "why": "Ang tatlong iba ay nakalista sa ikalawang talata; hindi binanggit ang buwis.",
+              "at": 1
+            },
+            {
+              "t": "org",
+              "q": "Paano tinugunan ng may-akda ang pahayag na mahina na ang samahan sa lungsod?",
+              "a": "Inamin niyang maaaring totoo ito sa ilang lugar, pero nagbigay ng mga halimbawang salungat dito.",
+              "o": [
+                "Tuluyan niya itong tinanggihan nang walang paliwanag.",
+                "Lubos siyang sumang-ayon dito.",
+                "Hindi niya ito binanggit."
+              ],
+              "why": "“Maaaring totoo ito sa ilang lugar. Gayunman…” — pagtanggap na may pasubali.",
+              "at": 2
+            },
+            {
+              "t": "vocab",
+              "q": "Sa unang talata, ang “walang hinihintay na kapalit” ay nangangahulugang…",
+              "a": "hindi umaasa ng bayad o gantimpala",
+              "o": [
+                "walang oras para maghintay",
+                "walang lugar na mapupuntahan",
+                "hindi tapos ang trabaho"
+              ],
+              "why": "Tumutulong sila nang hindi naghihintay ng anumang kabayaran.",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "klima",
+          "title": "Ang Pagbabago ng Klima at ang Magsasaka",
+          "paras": [
+            "Sa isang bayan sa Gitnang Luzon, napansin ng mga magsasaka na hindi na nila maasahan ang dating kalendaryo ng pagtatanim. Minsan ay naaantala ang tag-ulan nang ilang linggo; minsan naman ay biglang bumubuhos ang malakas na ulan na lumulunod sa mga punla.",
+            "Upang makaangkop, sinubukan ng ilan ang mga uri ng palay na mas nakatatagal sa baha o sa tagtuyot. Ang iba ay nagtanim ng gulay sa pagitan ng dalawang taniman ng palay upang may kita pa rin kung masira ang isang ani.",
+            "Hindi madali ang mga pagbabagong ito. Kailangan ng puhunan, pagsasanay at tumpak na impormasyon tungkol sa panahon. Kaya mahalaga ang ugnayan ng mga magsasaka sa mga ahensiya ng agrikultura at sa PAGASA."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing paksa ng teksto?",
+              "a": "Kung paano umaangkop ang mga magsasaka sa pabago-bagong panahon",
+              "o": [
+                "Ang kasaysayan ng Gitnang Luzon",
+                "Ang paraan ng pagluluto ng palay",
+                "Kung bakit dapat iwan ng mga magsasaka ang pagsasaka"
+              ],
+              "why": "Inilalarawan ng teksto ang problema (hindi maasahang panahon) at ang mga paraan ng pag-angkop."
+            },
+            {
+              "t": "detail",
+              "q": "Bakit nagtanim ng gulay ang ilang magsasaka sa pagitan ng dalawang taniman ng palay?",
+              "a": "Upang may kita pa rin kung masira ang isang ani",
+              "o": [
+                "Dahil mas mahal ang gulay kaysa sa palay",
+                "Dahil iniutos ito ng PAGASA",
+                "Upang hindi na sila magtanim ng palay"
+              ],
+              "why": "Nasa ikalawang talata ang dahilan.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Batay sa teksto, ano ang maaaring mangyari sa magsasakang walang puhunan at impormasyon?",
+              "a": "Mas mahihirapan siyang makaangkop sa pagbabago ng panahon.",
+              "o": [
+                "Mas lalaki ang kaniyang ani.",
+                "Hindi siya maaapektuhan ng baha.",
+                "Magiging empleyado siya ng PAGASA."
+              ],
+              "why": "Sinabi ng ikatlong talata na kailangan ang puhunan, pagsasanay at impormasyon upang makaangkop.",
+              "at": 2
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng ikatlong talata?",
+              "a": "Ipakita ang mga hadlang sa pag-angkop at ang kahalagahan ng tulong mula sa mga ahensiya",
+              "o": [
+                "Magkuwento tungkol sa isang magsasaka",
+                "Ilarawan ang hitsura ng palayan",
+                "Magbigay ng resipe"
+              ],
+              "why": "Binanggit nito ang mga kailangan (puhunan, pagsasanay, impormasyon) at ang kahalagahan ng ugnayan sa mga ahensiya.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "radyo",
+          "title": "Si Lola at ang Lumang Radyo",
+          "paras": [
+            "Tuwing alas-sais ng umaga, binubuksan ni Lola Ising ang kaniyang lumang radyo. Kulay-kape na ito at may basag na sa gilid, ngunit ayaw niyang palitan. “Dito ko narinig ang balita nang ipanganak ang tatay mo,” lagi niyang sinasabi sa apo niyang si Jun.",
+            "Isang araw, binilhan siya ni Jun ng maliit na speaker na kayang tumugtog ng kahit anong istasyon mula sa cellphone. Ngumiti si Lola, nagpasalamat, at maingat na itinabi ang speaker sa aparador.",
+            "Kinabukasan, alas-sais, muling umalingawngaw sa bahay ang paos na tinig ng lumang radyo. Napailing si Jun, ngunit napangiti rin. Naunawaan niyang hindi tunog ang hinahanap ni Lola, kundi ang alaala."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Bakit ayaw palitan ni Lola Ising ang lumang radyo?",
+              "a": "Dahil may mahahalagang alaala siyang kaugnay nito",
+              "o": [
+                "Dahil hindi niya alam gamitin ang cellphone",
+                "Dahil mas malinaw ang tunog nito",
+                "Dahil sira ang speaker na bigay ni Jun"
+              ],
+              "why": "Sinabi niyang doon niya narinig ang balita ng pagsilang ng anak, at sa huli ay naunawaan ni Jun na alaala ang hinahanap niya.",
+              "at": 0
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang nangingibabaw na damdamin sa kuwento?",
+              "a": "Magiliw at mapagmahal",
+              "o": [
+                "Galit at hinanakit",
+                "Takot at pangamba",
+                "Panunuya at pagbibiro"
+              ],
+              "why": "Ngumiti si Lola, nagpasalamat, at napangiti rin si Jun; puno ng pagmamahal ang mga tagpo."
+            },
+            {
+              "t": "vocab",
+              "q": "Ang “umalingawngaw” sa ikatlong talata ay nangangahulugang…",
+              "a": "kumalat at narinig ang tunog sa buong paligid",
+              "o": [
+                "tumahimik nang tuluyan",
+                "nasira at hindi na gumana",
+                "lumipad palabas ng bintana"
+              ],
+              "why": "Ang tinig ng radyo ay narinig sa buong bahay.",
+              "at": 2
+            },
+            {
+              "t": "main",
+              "q": "Ano ang natutunan ni Jun sa dulo ng kuwento?",
+              "a": "Higit sa gamit, mahalaga kay Lola ang alaalang dala ng radyo.",
+              "o": [
+                "Mas mahusay ang bagong teknolohiya kaysa sa luma.",
+                "Dapat itapon ang mga lumang gamit.",
+                "Hindi marunong magpasalamat si Lola."
+              ],
+              "why": "Tuwirang sinabi sa huling pangungusap: alaala, hindi tunog, ang hinahanap ni Lola.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "wika",
+          "title": "Ang Filipino Bilang Wikang Pambansa",
+          "paras": [
+            "Itinatadhana ng Konstitusyon ng 1987 na Filipino ang wikang pambansa ng Pilipinas, at na habang ito ay nalilinang, ito ay patuloy na pagyayabungin batay sa umiiral na mga wika ng Pilipinas at sa iba pang wika. Para sa komunikasyon at pagtuturo, Filipino at, hangga't walang ibang itinatadhana ang batas, Ingles ang mga opisyal na wika.",
+            "Mahalaga ang salitang “pagyayabungin.” Ipinahihiwatig nito na ang Filipino ay hindi tapos at hindi pag-aari ng iisang rehiyon. Nadaragdagan ito ng mga salita mula sa Cebuano, Ilokano, Hiligaynon, Kapampangan at iba pang wika ng bansa, gayundin ng mga hiram na salita.",
+            "Kaya kapag sinabi ng isang taga-Davao na “mahal kita, day,” o gumamit ang isang taga-Ilocos ng salitang mula sa kaniyang wika habang nagsasalita sa Filipino, hindi ito pagkakamali. Bahagi ito ng paglago ng isang wikang pambansang pag-aari ng lahat."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Ayon sa teksto, ano ang mga opisyal na wika ng Pilipinas?",
+              "a": "Filipino at Ingles",
+              "o": [
+                "Filipino lamang",
+                "Tagalog at Kastila",
+                "Lahat ng wika sa bansa"
+              ],
+              "why": "Nasa unang talata: Filipino at, hangga't walang ibang itinatadhana ang batas, Ingles.",
+              "at": 0
+            },
+            {
+              "t": "vocab",
+              "q": "Ano ang ipinahihiwatig ng salitang “pagyayabungin” ayon sa may-akda?",
+              "a": "Na patuloy na lumalago ang Filipino at hindi pa ito tapos",
+              "o": [
+                "Na dapat ipagbawal ang mga hiram na salita",
+                "Na isang rehiyon lamang ang may-ari ng wika",
+                "Na hindi na magbabago ang wika"
+              ],
+              "why": "Sinabi sa ikalawang talata: ang Filipino ay hindi tapos at hindi pag-aari ng iisang rehiyon.",
+              "at": 1
+            },
+            {
+              "t": "claim",
+              "q": "Alin ang pinakamalapit sa paninindigan ng may-akda?",
+              "a": "Ang paggamit ng mga salita mula sa iba't ibang wika ng bansa ay bahagi ng paglago ng Filipino.",
+              "o": [
+                "Dapat Tagalog lamang ang gamitin sa Filipino.",
+                "Mali ang paghahalo ng mga salitang rehiyonal.",
+                "Dapat palitan ng Ingles ang Filipino."
+              ],
+              "why": "Sinasabi ng ikatlong talata na hindi ito pagkakamali kundi bahagi ng paglago.",
+              "at": 2
+            },
+            {
+              "t": "infer",
+              "q": "Kanino nakatuon ang mensahe ng teksto?",
+              "a": "Sa lahat ng Pilipino, anuman ang rehiyon o unang wika",
+              "o": [
+                "Sa mga taga-Maynila lamang",
+                "Sa mga dayuhang turista",
+                "Sa mga guro ng Ingles lamang"
+              ],
+              "why": "Binibigyang-diin nito na ang wikang pambansa ay pag-aari ng lahat."
+            }
+          ]
+        },
+        {
+          "id": "hagdan",
+          "title": "Ang Hagdan-hagdang Palayan",
+          "paras": [
+            "Sa mga bundok ng Ifugao, inukit ng mga ninuno ang mga palayang parang hagdan na umaakyat sa gilid ng bundok. Ilang daang taon na ang mga ito, at hanggang ngayon ay tinataniman pa ng mga pamilyang nagmana nito.",
+            "Hindi lamang ganda ang dahilan kung bakit hinahangaan ang mga ito. Isa itong sistema: ang kagubatan sa itaas ng bundok ang nag-iipon ng tubig-ulan, na dumadaloy pababa sa mga daluyan at pinapatubigan ang bawat baitang ng palayan. Kapag nakalbo ang gubat, matutuyo rin ang palayan.",
+            "Kinilala ng UNESCO ang mga hagdan-hagdang palayan bilang Pandaigdigang Pamanang Pook. Ngunit may mga hamon: maraming kabataan ang lumuluwas sa lungsod upang magtrabaho, at may mga pader na gumuguho dahil kulang ang mag-aalaga."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Ayon sa teksto, saan nanggagaling ang tubig na dumadaloy sa mga palayan?",
+              "a": "Sa kagubatan sa itaas ng bundok na nag-iipon ng tubig-ulan",
+              "o": [
+                "Sa malalaking poso sa paanan ng bundok",
+                "Sa dagat na malapit sa Ifugao",
+                "Sa mga tangkeng gawa ng pamahalaan"
+              ],
+              "why": "Ipinaliwanag sa ikalawang talata ang papel ng kagubatan.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang maaaring mangyari kung puputulin ang mga puno sa itaas ng bundok?",
+              "a": "Matutuyo ang mga palayan dahil mawawalan ng tubig.",
+              "o": [
+                "Lalawak ang mga palayan.",
+                "Darami ang ani ng palay.",
+                "Walang magbabago sa palayan."
+              ],
+              "why": "Tuwirang sinabi: kapag nakalbo ang gubat, matutuyo rin ang palayan.",
+              "at": 1
+            },
+            {
+              "t": "detail",
+              "q": "Alin ang isang hamong kinakaharap ng hagdan-hagdang palayan?",
+              "a": "Lumuluwas sa lungsod ang maraming kabataan, kaya kulang ang mag-aalaga.",
+              "o": [
+                "Masyadong maraming turista ang nagtatanim.",
+                "Ipinagbawal ng UNESCO ang pagtatanim.",
+                "Walang ulan sa Ifugao."
+              ],
+              "why": "Nasa ikatlong talata ang mga hamon.",
+              "at": 2
+            },
+            {
+              "t": "main",
+              "q": "Ano ang pinakaangkop na pangunahing ideya ng teksto?",
+              "a": "Ang hagdan-hagdang palayan ay isang mahusay na sistemang nakadepende sa kalikasan at sa mga tao, at nangangailangan ng pangangalaga.",
+              "o": [
+                "Ang Ifugao ay may pinakamaraming turista sa bansa.",
+                "Dapat lumipat sa lungsod ang lahat ng kabataan.",
+                "Madaling pangalagaan ang mga palayan."
+              ],
+              "why": "Saklaw ng sagot ang tatlong talata: ang palayan, ang sistema nito, at ang mga hamon."
+            }
+          ]
+        },
+        {
+          "id": "pakikinig",
+          "title": "Ang Sining ng Pakikinig",
+          "paras": [
+            "Madalas nating isipin na ang mahusay na tagapagsalita ang pinakamahusay na kausap. Ngunit sa aking karanasan, ang mga taong pinakanaaalala ko ay ang mga marunong makinig.",
+            "Ang tunay na pakikinig ay hindi lamang paghihintay sa sariling pagkakataong magsalita. Ito ay pagbibigay ng buong pansin: pagtingin sa kausap, pagtatanong upang mas maunawaan, at pagpipigil na agad magbigay ng payo kung hindi naman hinihingi.",
+            "Sa panahong puno ng ingay ng social media, tila mas madali ang magsalita kaysa makinig. Kaya marahil, ang pakikinig ang isa sa pinakabihira at pinakamahalagang regalo na maibibigay natin sa kapuwa."
+          ],
+          "qs": [
+            {
+              "t": "type",
+              "q": "Anong uri ng akda ang teksto?",
+              "a": "Sanaysay na naglalahad ng personal na pananaw",
+              "o": [
+                "Balita tungkol sa isang pangyayari",
+                "Panuto sa paggamit ng social media",
+                "Tula na may sukat at tugma"
+              ],
+              "why": "Naglalahad ito ng kuro-kuro at karanasan ng may-akda (“sa aking karanasan”) tungkol sa isang paksa."
+            },
+            {
+              "t": "detail",
+              "q": "Ayon sa may-akda, alin ang HINDI bahagi ng tunay na pakikinig?",
+              "a": "Agad na pagbibigay ng payo kahit hindi hinihingi",
+              "o": [
+                "Pagtingin sa kausap",
+                "Pagtatanong upang mas maunawaan",
+                "Pagbibigay ng buong pansin"
+              ],
+              "why": "Sinabi sa ikalawang talata na dapat magpigil na agad magbigay ng payo kung hindi hinihingi.",
+              "at": 1
+            },
+            {
+              "t": "claim",
+              "q": "Ano ang pangunahing paninindigan ng may-akda?",
+              "a": "Ang pakikinig ay bihira ngunit napakahalagang regalo sa kapuwa.",
+              "o": [
+                "Mas mahalaga ang mahusay magsalita kaysa sa marunong makinig.",
+                "Dapat iwasan ang social media.",
+                "Ang pakikinig ay paghihintay lamang ng pagkakataong magsalita."
+              ],
+              "why": "Ito ang konklusyon sa huling talata.",
+              "at": 2
+            },
+            {
+              "t": "org",
+              "q": "Paano sinimulan ng may-akda ang sanaysay?",
+              "a": "Sa isang karaniwang paniniwala na kaniyang sasalungatin",
+              "o": [
+                "Sa isang estadistika",
+                "Sa isang diyalogo",
+                "Sa isang listahan ng hakbang"
+              ],
+              "why": "Sinimulan niya sa “Madalas nating isipin…” at agad na sinundan ng “Ngunit…”.",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "elfili",
+          "title": "Isang Buod ng El Filibusterismo",
+          "paras": [
+            "Sa El Filibusterismo, ang ikalawang nobela ni Jose Rizal, nagbalik si Crisostomo Ibarra sa anyo ng mayamang alahero na si Simoun. Sa likod ng kaniyang kayamanan at impluwensiya, may lihim siyang balak: pag-alabin ang galit ng bayan upang bumagsak ang mapang-aping pamahalaan.",
+            "Kasabay nito, sinusundan ng nobela ang mga kabataang tulad ni Basilio at ng mga estudyanteng nagnanais magtayo ng akademya ng wikang Kastila. Ngunit hinarangan ang kanilang kahilingan, at nauwi sa pagkabigo ang kanilang mapayapang pagsisikap.",
+            "Sa huli, nabigo ang marahas na plano ni Simoun. Sa kaniyang mga huling sandali, sinabi sa kaniya ni Padre Florentino na hindi paghihiganti ang tunay na magpapalaya sa bayan, kundi ang kabutihan, sakripisyo at pagmamahal sa bayan."
+          ],
+          "qs": [
+            {
+              "t": "detail",
+              "q": "Sino si Simoun sa nobela?",
+              "a": "Si Crisostomo Ibarra na nagbalik bilang mayamang alahero",
+              "o": [
+                "Isang paring tumulong sa mga estudyante",
+                "Isang estudyanteng nagtayo ng akademya",
+                "Ang gobernador-heneral ng bansa"
+              ],
+              "why": "Nasa unang talata: nagbalik si Ibarra sa anyo ni Simoun.",
+              "at": 0
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng pagkabigo ng mga estudyante sa kanilang mapayapang kahilingan?",
+              "a": "Na mahirap ang pagbabago sa ilalim ng mapang-aping pamahalaan",
+              "o": [
+                "Na madaling makuha ang lahat ng hinihingi",
+                "Na ayaw ng mga estudyante na mag-aral",
+                "Na sinuportahan ng pamahalaan ang mga estudyante"
+              ],
+              "why": "Hinarangan ang kanilang kahilingan, kaya nabigo kahit mapayapa ang paraan.",
+              "at": 1
+            },
+            {
+              "t": "main",
+              "q": "Ayon sa buod, ano ang mensahe ni Padre Florentino sa dulo?",
+              "a": "Hindi paghihiganti kundi kabutihan at sakripisyo ang tunay na magpapalaya sa bayan.",
+              "o": [
+                "Dapat ipagpatuloy ang marahas na plano ni Simoun.",
+                "Dapat kalimutan na ang bayan.",
+                "Ang kayamanan ang susi sa kalayaan."
+              ],
+              "why": "Tuwirang nakasaad ito sa ikatlong talata.",
+              "at": 2
+            },
+            {
+              "t": "org",
+              "q": "Paano isinaayos ang buod?",
+              "a": "Ipinakilala ang tauhan at ang balak, sumunod ang mga kaugnay na pangyayari, at nagtapos sa kinahinatnan at aral",
+              "o": [
+                "Nagsimula sa wakas at bumalik sa simula",
+                "Inihambing ang dalawang nobela",
+                "Naglista ng mga tauhan ayon sa alpabeto"
+              ],
+              "why": "Ang tatlong talata ay sumusunod sa simula, gitna at wakas ng kuwento."
+            }
+          ]
+        },
+        {
+          "id": "fakenews",
+          "title": "Mag-isip Bago Mag-share",
+          "paras": [
+            "Isang umaga, kumalat sa social media ang isang post: wala raw pasok sa lahat ng paaralan sa lalawigan dahil sa paparating na bagyo. Daan-daang beses itong naibahagi. Kinahapunan, lumabas ang paliwanag ng tanggapan ng edukasyon: hindi totoo ang post, at may pasok gaya ng dati.",
+            "Ganito kabilis kumalat ang maling impormasyon. Kadalasan, gumagamit ito ng nakababahalang pamagat, walang malinaw na pinagmulan, at hinihikayat kang ibahagi agad.",
+            "Bago mag-share, tanungin ang sarili: Sino ang naglabas nito? May opisyal bang pahayag mula sa kinauukulang ahensiya? Iniuulat din ba ito ng mapagkakatiwalaang balita? Ilang segundo lamang ang kailangan, ngunit malaki ang maitutulong nito."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Ano ang pangunahing layunin ng teksto?",
+              "a": "Turuan ang mambabasa na suriin muna ang impormasyon bago ito ibahagi",
+              "o": [
+                "Ipaalam na walang pasok sa lahat ng paaralan",
+                "Ilarawan ang isang malakas na bagyo",
+                "Hikayatin ang mambabasa na huwag gumamit ng social media"
+              ],
+              "why": "Ang huling talata ay nagbibigay ng mga tanong na dapat itanong bago mag-share."
+            },
+            {
+              "t": "detail",
+              "q": "Alin ang katangian ng maling impormasyon ayon sa teksto?",
+              "a": "Walang malinaw na pinagmulan",
+              "o": [
+                "Galing sa opisyal na ahensiya",
+                "Iniuulat ng maraming mapagkakatiwalaang balita",
+                "Mabagal kumalat"
+              ],
+              "why": "Nakalista sa ikalawang talata ang mga katangian nito.",
+              "at": 1
+            },
+            {
+              "t": "org",
+              "q": "Bakit nagsimula ang teksto sa kuwento ng post tungkol sa pasok?",
+              "a": "Upang magbigay ng konkretong halimbawa bago ipaliwanag ang problema",
+              "o": [
+                "Upang ipahayag ang pagkansela ng klase",
+                "Upang magreklamo tungkol sa bagyo",
+                "Upang purihin ang mga nagbahagi ng post"
+              ],
+              "why": "Ang kuwento ay halimbawa ng mabilis na pagkalat ng maling impormasyon, na ipinaliwanag sa sumunod na talata.",
+              "at": 0
+            },
+            {
+              "t": "infer",
+              "q": "Kung may makita kang post tungkol sa suspensiyon ng klase, ano ang pinakaangkop na gawin ayon sa teksto?",
+              "a": "Tingnan kung may opisyal na pahayag ang kinauukulang ahensiya",
+              "o": [
+                "Ibahagi agad para malaman ng lahat",
+                "Paniwalaan dahil maraming nagbahagi",
+                "Burahin ang iyong social media account"
+              ],
+              "why": "Isa ito sa mga tanong na iminungkahi sa ikatlong talata.",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "id": "lindol",
+          "title": "Kung Bakit Madalas Lumindol sa Pilipinas",
+          "paras": [
+            "Nakapuwesto ang Pilipinas sa tinatawag na Pacific Ring of Fire, isang malawak na sinturon sa paligid ng Karagatang Pasipiko kung saan nagtatagpo ang malalaking tipak ng crust ng daigdig, na tinatawag na tectonic plates.",
+            "Dahan-dahang gumagalaw ang mga plate na ito. Kapag nagkiskisan o naipit ang mga ito at biglang nakawala, naglalabas sila ng enerhiya na nararamdaman natin bilang lindol. Dito rin nanggagaling ang maraming bulkan sa bansa.",
+            "Binabantayan ng PHIVOLCS ang mga lindol at bulkan. Ngunit hindi pa kayang hulaan ng agham kung kailan eksaktong lilindol. Kaya ang pinakamabisang depensa ay paghahanda: matitibay na gusali, regular na earthquake drill, at kaalaman sa “duck, cover and hold.”"
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya ng teksto?",
+              "a": "Madalas lumindol sa Pilipinas dahil sa lokasyon nito sa Ring of Fire, kaya mahalaga ang paghahanda.",
+              "o": [
+                "Kayang hulaan ng PHIVOLCS ang eksaktong oras ng lindol.",
+                "Walang bulkan sa Pilipinas.",
+                "Ang lindol ay dulot ng malakas na hangin."
+              ],
+              "why": "Ipinaliwanag ng teksto ang sanhi ng lindol at nagtapos sa kahalagahan ng paghahanda."
+            },
+            {
+              "t": "detail",
+              "q": "Ayon sa teksto, ano ang nangyayari kapag biglang nakawala ang mga naipit na plate?",
+              "a": "Naglalabas sila ng enerhiya na nararamdaman bilang lindol.",
+              "o": [
+                "Umuulan nang malakas.",
+                "Tumataas ang temperatura ng dagat.",
+                "Humihinto ang paggalaw ng daigdig."
+              ],
+              "why": "Nasa ikalawang talata.",
+              "at": 1
+            },
+            {
+              "t": "infer",
+              "q": "Bakit sinabi ng may-akda na paghahanda ang pinakamabisang depensa?",
+              "a": "Dahil hindi pa kayang hulaan kung kailan eksaktong lilindol",
+              "o": [
+                "Dahil wala nang lindol sa hinaharap",
+                "Dahil madaling pigilan ang lindol",
+                "Dahil sarado ang PHIVOLCS"
+              ],
+              "why": "Hindi mahuhulaan ang lindol, kaya ang magagawa ay maging handa.",
+              "at": 2
+            },
+            {
+              "t": "vocab",
+              "q": "Sa teksto, ang “tectonic plates” ay…",
+              "a": "malalaking tipak ng crust ng daigdig",
+              "o": [
+                "mga pinggang ginagamit sa laboratoryo",
+                "mga bulkan sa ilalim ng dagat",
+                "mga gusaling matitibay"
+              ],
+              "why": "Ipinaliwanag mismo sa unang talata ang kahulugan nito.",
+              "at": 0
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

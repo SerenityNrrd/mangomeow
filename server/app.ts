@@ -30,11 +30,11 @@ export function loadPacks(dir: string): PackInfo[] {
     const assets: string[] = pack.assets ?? []
     const assetBytes = assets.reduce((n, url) => { try { return n + statSync(join(dir, url.replace(/^\/packs\//, ''))).size } catch { return n } }, 0)
     return { id: pack.id, title: pack.title, grade: String(pack.grade ?? ''), week: pack.week, skills: pack.skills, url: `/packs/${f}`, bytes: statSync(join(dir, f)).size + assetBytes, assets }
-  }).sort((a, b) => (LEVEL[a.grade] ?? 9) - (LEVEL[b.grade] ?? 9) || a.week - b.week || a.id.localeCompare(b.id))
+  }).sort((a, b) => (LEVEL[a.grade] ?? 99) - (LEVEL[b.grade] ?? 99) || a.week - b.week || a.id.localeCompare(b.id))
 }
 
 /** Pack `grade` values in learning order. */
-const LEVEL: Record<string, number> = { prek1: 0, prek2: 1, k: 2, '1': 3 }
+const LEVEL: Record<string, number> = { prek1: 0, prek2: 1, k: 2, '1': 3, '2': 4, '3': 5, '4': 6, '5': 7, '6': 8, '7': 9, '8': 10, '9': 11, '10': 12, '11': 13, '12': 14 }
 
 function deleteLearners(db: DB, where: string, ...args: (string | number)[]) {
   db.prepare(`DELETE FROM syncs WHERE learner_id IN (SELECT id FROM learners WHERE ${where})`).run(...args)

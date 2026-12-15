@@ -1,0 +1,67 @@
+/* Senior High School lessons (Grades 11 and 12): a calm, plain look for older learners. Classes start with shs-.
+   Text and its background use the app's tokens, so high contrast mode works; figures and charts sit on their own cream tile. */
+.shs-q{display:grid;gap:10px;width:100%;text-align:left}
+.shs-tag{justify-self:start;font:600 12px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--amber);background:var(--sun-soft);border-radius:999px;padding:3px 10px}
+.shs-stem{font:600 18px/1.45 var(--display);margin:0;text-wrap:pretty}
+.shs-ctx{font-size:16px;line-height:1.55;margin:0;color:var(--ink)}
+.shs-data{font:600 18px/1.5 var(--display);letter-spacing:.02em;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:8px 12px;margin:0;overflow-wrap:anywhere}
+.shs-lines{display:grid;gap:4px;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:10px 14px}
+.shs-lines p{margin:0;font:500 17px/1.45 var(--display)}
+.shs-u{text-decoration-thickness:2px;text-underline-offset:4px;font-weight:700}
+/* Maths: powers, subscripts and stacked fractions */
+.shs-m sup,.shs-m sub{font-size:.7em;line-height:0}
+.shs-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.92em;line-height:1.15}
+.shs-frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.shs-frac>span:last-child{padding:0 .2em}
+.shs-piece{display:flex;align-items:center;gap:6px;font:500 18px var(--display);background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:8px 12px;overflow-x:auto}
+.shs-piece table{border-left:2.5px solid var(--ink);border-radius:10px 0 0 10px;padding-left:8px;border-collapse:separate;border-spacing:10px 2px}
+.shs-piece td{white-space:nowrap}
+/* Answer choices: numbers and short maths two to a row, sentences one to a row */
+.ans:has(.shs-n),.ans:has(.shs-figopt){grid-template-columns:repeat(2,minmax(0,1fr))}
+.ans button:has(.shs-n){font:700 20px var(--display);padding:6px 8px;overflow-wrap:anywhere}
+.ans:has(.shs-opt){grid-template-columns:minmax(0,1fr)}
+.ans button:has(.shs-opt){font:500 16px/1.4 var(--display);text-align:left;padding:10px 14px;min-height:54px}
+.ans button:has(.shs-figopt){padding:6px}
+.shs-figopt{display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.shs-figopt b{font:700 18px var(--display)}
+/* Figures for abstract reasoning */
+.shs-fig{display:block;flex:none}
+.shs-figrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.shs-grid{display:grid;grid-template-columns:repeat(3,max-content);gap:6px;justify-content:center}
+.shs-figq{display:grid;place-items:center;width:56px;height:56px;border:2px dashed var(--amber);border-radius:10px;font:700 26px var(--display);color:var(--amber)}
+.shs-seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0}
+.shs-seq span{font:700 22px var(--display);background:var(--card);border:1.5px solid var(--line2);border-radius:10px;padding:4px 12px;min-width:44px;text-align:center}
+.shs-seq span.gap{border:2px dashed var(--amber);color:var(--amber)}
+/* Charts and tables */
+.shs-chart{margin:0;display:grid;gap:4px}
+.shs-chart figcaption{font:600 14px var(--display);color:var(--ink)}
+.shs-chart svg{width:100%;max-width:420px;height:auto;justify-self:center;border-radius:12px}
+.shs-table{border-collapse:collapse;background:var(--card);font:500 15px var(--display);margin:0 auto}
+.shs-table caption{font-weight:600;padding-bottom:4px}
+.shs-table th,.shs-table td{border:1.5px solid var(--line2);padding:4px 8px;text-align:center}
+.shs-punnett{border-collapse:collapse;margin:6px auto;font:700 20px var(--display)}
+.shs-punnett td{border:2px solid var(--line2);width:52px;height:44px;text-align:center;background:var(--card)}
+.shs-more summary{cursor:pointer;font:600 14px var(--display);color:var(--leaf);min-height:32px}
+/* Reading passages */
+.shs-text{background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:12px 16px;max-height:52vh;overflow-y:auto}
+.shs-text h4{font:700 18px var(--display);margin:0 0 6px}
+.shs-text p{font:400 16.5px/1.65 var(--display);margin:0 0 8px;max-width:68ch}
+.shs-text p:last-child{margin-bottom:0}
+.shs-src{display:block;font:600 12px var(--display);color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.shs-pace{font:600 13px var(--display);color:var(--soft);margin:0;justify-self:end}
+.shs-pace.over{color:var(--amber)}
+/* Learn */
+.shs-learn{text-align:left;align-items:stretch}
+.shs-learn h3{text-align:center}
+.shs-notes{margin:0;padding-left:20px;display:grid;gap:10px;font-size:16px;line-height:1.5}
+.shs-notes b{font-family:var(--display);display:block}
+.shs-steps{margin:0;padding-left:22px;display:grid;gap:6px;font-size:16px;line-height:1.5}
+.shs-ans{font:600 18px var(--display);margin:0;color:var(--leaf)}
+.shs-why{background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:10px 14px;display:grid;gap:6px}
+.shs-learn .btn.next{align-self:center}
+/* Worksheets */
+.shs-print{display:grid;gap:4px}
+.shs-pl{display:block}
+.shs-pstory{font-size:13px;line-height:1.5;border-left:3px solid #999;padding-left:8px}
+.shs-popts{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+@media print{.shs-text{max-height:none;overflow:visible}}

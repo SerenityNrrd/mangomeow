@@ -1,0 +1,69 @@
+{
+  "id": "grade9-math-week3",
+  "title": "Grade 9 math, week 3",
+  "grade": "9",
+  "week": 3,
+  "skills": [
+    "g9-trig-ratios"
+  ],
+  "lessons": {
+    "g9-trig-ratios": {
+      "kinds": [
+        "ratio",
+        "ratio",
+        "side",
+        "side",
+        "special",
+        "expr",
+        "pyth",
+        "word",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "SOH-CAH-TOA",
+          "body": [
+            "In a right triangle, from an angle θ: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent.",
+            "The hypotenuse is always across from the right angle. Opposite and adjacent depend on which angle you stand at."
+          ],
+          "ex": "ratio"
+        },
+        {
+          "head": "Special triangles",
+          "body": [
+            "30-60-90: sides x, x√3, 2x (the shortest side is opposite 30°). 45-45-90: sides x, x, x√2.",
+            "So sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1, sin 45° = √2/2."
+          ],
+          "ex": "side"
+        },
+        {
+          "head": "Heights and distances",
+          "body": [
+            "Draw the right triangle. Mark the angle, the side you know and the side you want. Pick the ratio that uses those two sides."
+          ],
+          "ex": "word"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

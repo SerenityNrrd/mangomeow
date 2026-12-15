@@ -262,6 +262,8 @@ Source: YouTube Help, set your channel or video's audience.
 - [x] Write the first unit in full (lessons, practice bank, unit test, worksheet) as the template for all others: the unit loop in `src/lessons/Unit.tsx` runs every playable skill
 - [x] Give teachers a weekly lesson plan per unit in the ILAW format (`/plan`); competency codes still to be added once pulled from the curriculum guides
 - [x] Pre-K1, Pre-K2 and Kindergarten: 26 playable skills (math and reading in Filipino and English), 2 to 3 weeks per level, with worksheets and lesson plans; more weeks to add
+- [x] Grades 2 and 3: 28 playable skills (math and reading in Filipino and English), 3 to 4 weeks per grade, with worksheets and lesson plans; Makabansa and GMRC not started
+- [x] Grades 4 to 12: 114 playable skills (Math, English, Filipino and Science per grade; Grade 11 core subjects; Grade 12 college-entrance practice), plus 4 Grade 3 Science skills, worksheets and lesson plans. Not started: Araling Panlipunan, MAPEH, EPP/TLE, GMRC and Values Education, Life and Career Skills, Kasaysayan at Lipunang Pilipino, STEM electives beyond pre-calculus basics
 - [ ] Filipino teacher review of the early lessons' Filipino wording (instructions, animal sounds, syllable splits, coin names)
 - [ ] Connect the Filipino-lore characters from Google Flow and assign a character per subject
 - [ ] Ask DepEd about prior approval for using its materials in monetized content

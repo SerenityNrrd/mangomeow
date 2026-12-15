@@ -1,0 +1,135 @@
+{
+  "id": "grade9-math-week1",
+  "title": "Grade 9 math, week 1",
+  "grade": "9",
+  "week": 1,
+  "skills": [
+    "g9-quadratic-eq",
+    "g9-quadratic-fn"
+  ],
+  "lessons": {
+    "g9-quadratic-eq": {
+      "kinds": [
+        "factor",
+        "factor",
+        "sqrt",
+        "formula",
+        "formula",
+        "disc",
+        "nature",
+        "sumprod",
+        "findk",
+        "word",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Solving by factoring",
+          "body": [
+            "Write the equation as … = 0 and factor. If a product is 0, one of its factors is 0, so set each factor equal to 0."
+          ],
+          "ex": "factor"
+        },
+        {
+          "head": "Square roots",
+          "body": [
+            "If x² = 25, then x = 5 or x = −5. Do not forget the negative root."
+          ],
+          "ex": "sqrt"
+        },
+        {
+          "head": "The quadratic formula",
+          "body": [
+            "For ax² + bx + c = 0: x = (−b ± √(b² − 4ac)) / 2a. It always works. Simplify the square root at the end."
+          ],
+          "ex": "formula"
+        },
+        {
+          "head": "The discriminant",
+          "body": [
+            "D = b² − 4ac tells the kind of roots without solving: D < 0 no real roots; D = 0 one repeated root; D > 0 two roots, rational if D is a perfect square.",
+            "Shortcut: the sum of the roots is −b/a and the product is c/a."
+          ],
+          "ex": "nature"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g9-quadratic-fn": {
+      "kinds": [
+        "vertex",
+        "vertex",
+        "vstd",
+        "axis",
+        "opens",
+        "graph",
+        "graph",
+        "zeros",
+        "eval",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Vertex form",
+          "body": [
+            "y = a(x − h)² + k is a parabola with vertex (h, k). Watch the sign: (x + 3)² means h = −3.",
+            "If a > 0 it opens up and the vertex is the lowest point; if a < 0 it opens down and the vertex is the highest point."
+          ],
+          "ex": "graph"
+        },
+        {
+          "head": "Standard form",
+          "body": [
+            "For y = ax² + bx + c, the axis of symmetry is x = −b/2a. Put that x into the function to get the y of the vertex."
+          ],
+          "ex": "vstd"
+        },
+        {
+          "head": "Greatest and least values",
+          "body": [
+            "The vertex gives the maximum or minimum: the highest point of a thrown ball, the biggest area for a fence."
+          ],
+          "ex": "word"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,156 @@
+{
+  "id": "grade7-math-week1",
+  "title": "Grade 7 math, week 1",
+  "grade": "7",
+  "week": 1,
+  "skills": [
+    "g7-integers",
+    "g7-expressions"
+  ],
+  "lessons": {
+    "g7-integers": {
+      "kinds": [
+        "add",
+        "add",
+        "sub",
+        "sub",
+        "mul",
+        "div",
+        "order",
+        "frac",
+        "frac",
+        "dec",
+        "abs",
+        "word",
+        "word",
+        "word"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Adding integers",
+          "body": [
+            "On a number line, adding a positive number moves right; adding a negative number moves left.",
+            "Same signs: add the distances from 0 and keep the sign. Different signs: subtract the distances and keep the sign of the number farther from 0."
+          ],
+          "ex": "add"
+        },
+        {
+          "head": "Subtracting is adding the opposite",
+          "body": [
+            "8 − (−3) is the same as 8 + 3. Change the subtraction to addition and change the sign of the second number. Then use the adding rules."
+          ],
+          "ex": "sub"
+        },
+        {
+          "head": "Multiplying and dividing",
+          "body": [
+            "Work without the signs first. Then count the negative signs: an even number of them gives a positive answer, an odd number gives a negative answer."
+          ],
+          "ex": "mul"
+        },
+        {
+          "head": "Fractions and decimals with signs",
+          "body": [
+            "The same sign rules work for fractions and decimals. To add or subtract fractions, use a common denominator. Never add the denominators.",
+            "To compare rational numbers, change them to decimals. Among negative numbers, the one farther from 0 is the smaller."
+          ],
+          "ex": "frac"
+        },
+        {
+          "head": "Integers in real life",
+          "body": [
+            "Below sea level, owing money, temperatures below zero and basement floors are negative. Write each change as an integer, then add."
+          ],
+          "ex": "word"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g7-expressions": {
+      "kinds": [
+        "eval",
+        "eval",
+        "eval2",
+        "like",
+        "like",
+        "dist",
+        "dist",
+        "coef",
+        "translate",
+        "translate",
+        "perim"
+      ],
+      "names": [
+        "Ana",
+        "Biboy",
+        "Carlo",
+        "Mika",
+        "Joy",
+        "Paolo",
+        "Rina",
+        "Jun",
+        "Lea",
+        "Nico",
+        "Tess",
+        "Migo"
+      ],
+      "learn": [
+        {
+          "head": "Evaluating",
+          "body": [
+            "Put the number in place of the letter, in brackets. Then follow the order of operations: powers, then multiplying, then adding and subtracting.",
+            "Careful: (−3)² = 9, but −3² = −9. The brackets matter."
+          ],
+          "ex": "eval"
+        },
+        {
+          "head": "Like terms",
+          "body": [
+            "Like terms have the same letters with the same powers: 4x and −7x are like terms; 4x and 4x² are not.",
+            "To combine like terms, add their coefficients. Each term keeps the sign in front of it."
+          ],
+          "ex": "like"
+        },
+        {
+          "head": "The distributive property",
+          "body": [
+            "a(b + c) = ab + ac. The number outside multiplies every term inside.",
+            "A minus sign in front of brackets multiplies every term by −1, so every sign inside changes."
+          ],
+          "ex": "dist"
+        },
+        {
+          "head": "Words into expressions",
+          "body": [
+            "\"5 less than twice n\" is 2n − 5: the 5 is taken away from 2n. \"Three times the sum of n and 4\" is 3(n + 4): the whole sum is multiplied."
+          ],
+          "ex": "translate"
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}

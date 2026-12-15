@@ -19,14 +19,16 @@ export const SOUND: Record<string, [string, string]> = {
 }
 
 const VOWEL = /^[aeiou]$/
-/** Filipino syllables (pantig): a consonant joins the vowel after it, "ng" counts as one sound. gatas → ga·tas, mais → ma·is. */
+/** Filipino syllables (pantig): a consonant joins the vowel after it, "ng" counts as one sound, and a cluster at the start stays together. gatas → ga·tas, mais → ma·is, plato → pla·to, tsinelas → tsi·ne·las. */
 export function pantig(word: string): string[] {
   const units = word.match(/ng|./g) ?? []
   const out: string[] = []
   units.forEach((u, i) => {
     const consonantVowel = !VOWEL.test(u) && VOWEL.test(units[i + 1] ?? '')
     const vowelAfterVowel = VOWEL.test(u) && VOWEL.test(units[i - 1] ?? '')
-    if (i === 0 || consonantVowel || vowelAfterVowel) out.push(u)
+    // Until the first vowel, everything belongs to the first syllable (kambal-katinig: pr, bl, ts).
+    const startCluster = out.length === 1 && !/[aeiou]/.test(out[0])
+    if (i === 0 || ((consonantVowel || vowelAfterVowel) && !startCluster)) out.push(u)
     else out[out.length - 1] += u
   })
   return out
@@ -54,7 +56,7 @@ export function packPhrases(lessons: Record<string, any>, skills: Record<string,
     const kind = skills[skill]?.lesson
     for (const lang of ['en', 'fil'] as const) for (const t of (lesson.say?.[lang] ?? []) as string[]) out[lang].add(t)
     const stage = skills[skill]?.stage
-    if (stage && stage !== 'g1') for (const lang of ['en', 'fil'] as const) for (const t of YOUNG_PHRASES[lang]) out[lang].add(t)
+    if (stage === 'prek1' || stage === 'prek2' || stage === 'k') for (const lang of ['en', 'fil'] as const) for (const t of YOUNG_PHRASES[lang]) out[lang].add(t)
     if (kind === 'phonics') {
       for (const w of lesson.words as string[]) { out.en.add(w); for (const ch of w) if (SOUND[ch]) out.en.add(SOUND[ch][1]) }
     } else if (kind === 'listen') {

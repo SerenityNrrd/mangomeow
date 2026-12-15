@@ -1,0 +1,1399 @@
+{
+  "id": "grade2-read-week3",
+  "title": "Grade 2 reading, week 3",
+  "grade": "2",
+  "week": 3,
+  "skills": [
+    "g2-long-vowels",
+    "g2-fil-kwento"
+  ],
+  "lessons": {
+    "g2-long-vowels": {
+      "lang": "en",
+      "groups": [
+        {
+          "label": "a_e",
+          "sound": [
+            "ay"
+          ],
+          "tip": {
+            "en": "A silent e at the end makes the a say its name: cap, cape. The e says nothing."
+          },
+          "words": [
+            "c.a.k.e",
+            "g.a.m.e",
+            "l.a.k.e",
+            "n.a.m.e",
+            "g.a.t.e",
+            "c.a.p.e",
+            "m.a.d.e",
+            "t.a.p.e",
+            "p.l.a.t.e"
+          ]
+        },
+        {
+          "label": "i_e",
+          "sound": [
+            "eye"
+          ],
+          "tip": {
+            "en": "A silent e at the end makes the i say its name: kit, kite."
+          },
+          "words": [
+            "b.i.k.e",
+            "k.i.t.e",
+            "f.i.v.e",
+            "l.i.n.e",
+            "t.i.m.e",
+            "r.i.d.e",
+            "p.i.n.e",
+            "h.i.d.e",
+            "s.l.i.d.e"
+          ]
+        },
+        {
+          "label": "o_e",
+          "sound": [
+            "oh"
+          ],
+          "tip": {
+            "en": "A silent e at the end makes the o say its name: hop, hope."
+          },
+          "words": [
+            "h.o.m.e",
+            "b.o.n.e",
+            "r.o.p.e",
+            "r.o.d.e",
+            "h.o.l.e",
+            "h.o.p.e",
+            "n.o.t.e",
+            "s.t.o.n.e"
+          ]
+        },
+        {
+          "label": "ai",
+          "sound": [
+            "ay"
+          ],
+          "tip": {
+            "en": "a and i walk together and say the long a: rain."
+          },
+          "words": [
+            "r.ai.n",
+            "t.ai.l",
+            "n.ai.l",
+            "m.ai.l",
+            "p.ai.n.t",
+            "w.ai.t",
+            "t.r.ai.n",
+            "s.ai.l"
+          ]
+        },
+        {
+          "label": "ee",
+          "sound": [
+            "ee"
+          ],
+          "tip": {
+            "en": "Two e letters say the long e: tree, feet."
+          },
+          "words": [
+            "t.r.ee",
+            "f.ee.t",
+            "s.ee",
+            "b.ee",
+            "g.r.ee.n",
+            "s.l.ee.p",
+            "s.ee.d",
+            "w.ee.k"
+          ]
+        },
+        {
+          "label": "oa",
+          "sound": [
+            "oh"
+          ],
+          "tip": {
+            "en": "o and a walk together and say the long o: boat."
+          },
+          "words": [
+            "b.oa.t",
+            "g.oa.t",
+            "c.oa.t",
+            "r.oa.d",
+            "s.oa.p",
+            "l.oa.d",
+            "f.l.oa.t",
+            "t.oa.d"
+          ]
+        }
+      ],
+      "decoys": {
+        "cape": [
+          "cap"
+        ],
+        "tape": [
+          "tap"
+        ],
+        "made": [
+          "mad"
+        ],
+        "kite": [
+          "kit"
+        ],
+        "pine": [
+          "pin"
+        ],
+        "hide": [
+          "hid"
+        ],
+        "ride": [
+          "rid"
+        ],
+        "hope": [
+          "hop"
+        ],
+        "note": [
+          "not"
+        ],
+        "rode": [
+          "rod"
+        ],
+        "rain": [
+          "ran"
+        ],
+        "goat": [
+          "got"
+        ],
+        "coat": [
+          "cot"
+        ],
+        "road": [
+          "rod"
+        ],
+        "feet": [
+          "fit"
+        ]
+      },
+      "words": [
+        "cake",
+        "game",
+        "lake",
+        "name",
+        "gate",
+        "cape",
+        "made",
+        "tape",
+        "plate",
+        "bike",
+        "kite",
+        "five",
+        "line",
+        "time",
+        "ride",
+        "pine",
+        "hide",
+        "slide",
+        "home",
+        "bone",
+        "rope",
+        "rode",
+        "hole",
+        "hope",
+        "note",
+        "stone",
+        "rain",
+        "tail",
+        "nail",
+        "mail",
+        "paint",
+        "wait",
+        "train",
+        "sail",
+        "tree",
+        "feet",
+        "see",
+        "bee",
+        "green",
+        "sleep",
+        "seed",
+        "week",
+        "boat",
+        "goat",
+        "coat",
+        "road",
+        "soap",
+        "load",
+        "float",
+        "toad"
+      ],
+      "say": {
+        "en": [
+          "ay",
+          "cake",
+          "kuh",
+          "game",
+          "guh",
+          "mmm",
+          "lake",
+          "lll",
+          "name",
+          "nnn",
+          "gate",
+          "tuh",
+          "cape",
+          "puh",
+          "made",
+          "duh",
+          "tape",
+          "plate",
+          "eye",
+          "bike",
+          "buh",
+          "kite",
+          "five",
+          "fff",
+          "vvv",
+          "line",
+          "time",
+          "ride",
+          "rrr",
+          "pine",
+          "hide",
+          "huh",
+          "slide",
+          "sss",
+          "oh",
+          "home",
+          "bone",
+          "rope",
+          "rode",
+          "hole",
+          "hope",
+          "note",
+          "stone",
+          "rain",
+          "tail",
+          "nail",
+          "mail",
+          "paint",
+          "wait",
+          "wuh",
+          "train",
+          "sail",
+          "ee",
+          "tree",
+          "feet",
+          "see",
+          "bee",
+          "green",
+          "sleep",
+          "seed",
+          "week",
+          "boat",
+          "goat",
+          "coat",
+          "road",
+          "soap",
+          "load",
+          "float",
+          "toad",
+          "cap",
+          "tap",
+          "mad",
+          "kit",
+          "pin",
+          "hid",
+          "rid",
+          "hop",
+          "not",
+          "rod",
+          "ran",
+          "got",
+          "cot",
+          "fit"
+        ],
+        "fil": []
+      }
+    },
+    "g2-fil-kwento": {
+      "lang": "fil",
+      "passages": [
+        {
+          "id": "payong",
+          "title": "Si Lito at ang Payong",
+          "lines": [
+            "Umaga nang umalis si Lito papuntang paaralan.",
+            "Makulimlim ang langit, kaya nagdala siya ng payong.",
+            "Pagdating ng hapon, bumuhos ang malakas na ulan.",
+            "Nakita niya si Ana na walang payong.",
+            "Pinasilong ni Lito si Ana hanggang makauwi sila."
+          ],
+          "qs": [
+            {
+              "t": "who",
+              "q": "Sino ang walang payong?",
+              "a": "Si Ana",
+              "o": [
+                "Si Lito",
+                "Ang guro",
+                "Si Nanay"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit nagdala ng payong si Lito?",
+              "a": "Dahil makulimlim ang langit",
+              "o": [
+                "Dahil mainit ang araw",
+                "Dahil bago ang payong",
+                "Dahil sinabi ng guro"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "when",
+              "q": "Kailan bumuhos ang ulan?",
+              "a": "Pagdating ng hapon",
+              "o": [
+                "Sa umaga",
+                "Sa gabi",
+                "Bago pumasok"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng makulimlim?",
+              "a": "madilim dahil may makapal na ulap",
+              "o": [
+                "maliwanag at mainit",
+                "malakas ang hangin",
+                "maraming bituin"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Anong ugali ang ipinakita ni Lito?",
+              "a": "Matulungin",
+              "o": [
+                "Madamot",
+                "Tamad",
+                "Magagalitin"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang huling nangyari?",
+              "a": "Pinasilong ni Lito si Ana.",
+              "o": [
+                "Umalis si Lito.",
+                "Bumuhos ang ulan.",
+                "Nagdala siya ng payong."
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "palengke",
+          "title": "Sa Palengke",
+          "pic": "read/fish",
+          "lines": [
+            "Sumama si Mila kay Nanay sa palengke.",
+            "Maingay at maraming tao roon.",
+            "Bumili si Nanay ng isda, gulay at bigas.",
+            "Si Mila ang nagdala ng supot ng gulay.",
+            "Pag-uwi, tinulungan niya si Nanay na magluto ng sinigang."
+          ],
+          "qs": [
+            {
+              "t": "who",
+              "q": "Sino ang kasama ni Mila?",
+              "a": "Si Nanay",
+              "o": [
+                "Si Tatay",
+                "Si Lola",
+                "Si Kuya"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Saan sila pumunta?",
+              "a": "Sa palengke",
+              "o": [
+                "Sa paaralan",
+                "Sa simbahan",
+                "Sa bukid"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang binili ni Nanay?",
+              "a": "Isda, gulay at bigas",
+              "o": [
+                "Tinapay at gatas",
+                "Damit at sapatos",
+                "Prutas lamang"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang dinala ni Mila?",
+              "a": "Ang supot ng gulay",
+              "o": [
+                "Ang isda",
+                "Ang bigas",
+                "Ang pitaka"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "seq",
+              "q": "Ano ang ginawa nila pag-uwi?",
+              "a": "Nagluto sila ng sinigang.",
+              "o": [
+                "Natulog sila.",
+                "Bumalik sila sa palengke.",
+                "Naglaro sila."
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng maingay?",
+              "a": "maraming ingay o tunog",
+              "o": [
+                "tahimik",
+                "malinis",
+                "madilim"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pista",
+          "title": "Ang Pista sa Barangay",
+          "pic": "read/star",
+          "lines": [
+            "Pista sa barangay nina Jun.",
+            "May banderitas sa kalsada at may banda ng musiko.",
+            "Nagluto si Lola ng pansit at puto.",
+            "Dumating ang mga pinsan ni Jun mula sa probinsya.",
+            "Masayang kumain at nagkuwentuhan ang buong pamilya."
+          ],
+          "qs": [
+            {
+              "t": "what",
+              "q": "Ano ang mayroon sa barangay?",
+              "a": "Pista",
+              "o": [
+                "Pasko",
+                "Bagyo",
+                "Halalan"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "who",
+              "q": "Sino ang nagluto ng pansit at puto?",
+              "a": "Si Lola",
+              "o": [
+                "Si Jun",
+                "Ang mga pinsan",
+                "Si Tatay"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Saan galing ang mga pinsan ni Jun?",
+              "a": "Sa probinsya",
+              "o": [
+                "Sa paaralan",
+                "Sa palengke",
+                "Sa ibang bansa"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang banderitas?",
+              "a": "maliliit na bandilang nakasabit",
+              "o": [
+                "isang uri ng pagkain",
+                "malaking tambol",
+                "lumang bahay"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang naramdaman ng pamilya?",
+              "a": "Masaya",
+              "o": [
+                "Malungkot",
+                "Galit",
+                "Takot"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "main",
+              "q": "Tungkol saan ang kuwento?",
+              "a": "Ang masayang pista ng pamilya ni Jun",
+              "o": [
+                "Ang pagluluto ng puto",
+                "Ang banda ng musiko",
+                "Ang biyahe sa probinsya"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kalabaw",
+          "title": "Ang Kalabaw ni Mang Isko",
+          "pic": "read/carabao",
+          "lines": [
+            "Si Mang Isko ay isang magsasaka.",
+            "Tuwing umaga, isinasama niya sa bukid ang kalabaw niyang si Bantay.",
+            "Hinihila ni Bantay ang araro sa palayan.",
+            "Sa tanghali, pinaliliguan ni Mang Isko si Bantay sa ilog.",
+            "Mahal na mahal niya ang kanyang masipag na kalabaw."
+          ],
+          "qs": [
+            {
+              "t": "who",
+              "q": "Sino si Bantay?",
+              "a": "Ang kalabaw",
+              "o": [
+                "Ang magsasaka",
+                "Ang aso",
+                "Ang anak ni Mang Isko"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang trabaho ni Mang Isko?",
+              "a": "Magsasaka",
+              "o": [
+                "Mangingisda",
+                "Guro",
+                "Tindero"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang hinihila ni Bantay?",
+              "a": "Ang araro",
+              "o": [
+                "Ang kariton",
+                "Ang bangka",
+                "Ang lubid"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "when",
+              "q": "Kailan pinaliliguan si Bantay?",
+              "a": "Sa tanghali",
+              "o": [
+                "Sa umaga",
+                "Sa gabi",
+                "Tuwing Linggo"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Saan pinaliliguan si Bantay?",
+              "a": "Sa ilog",
+              "o": [
+                "Sa dagat",
+                "Sa bahay",
+                "Sa palengke"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng masipag?",
+              "a": "laging nagtatrabaho nang mabuti",
+              "o": [
+                "laging natutulog",
+                "mabilis tumakbo",
+                "maraming kumain"
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ulan",
+          "title": "Malakas na Ulan",
+          "lines": [
+            "Biglang dumilim ang langit at umihip ang malakas na hangin.",
+            "Nagmadaling pumasok sa bahay si Bea at ang kapatid niya.",
+            "Isinara ni Tatay ang mga bintana.",
+            "Bumuhos ang ulan at kumulog nang malakas.",
+            "Yumakap si Bea kay Nanay hanggang tumila ang ulan."
+          ],
+          "qs": [
+            {
+              "t": "seq",
+              "q": "Ano ang unang nangyari?",
+              "a": "Dumilim ang langit.",
+              "o": [
+                "Bumuhos ang ulan.",
+                "Isinara ang mga bintana.",
+                "Tumila ang ulan."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "who",
+              "q": "Sino ang nagsara ng mga bintana?",
+              "a": "Si Tatay",
+              "o": [
+                "Si Bea",
+                "Si Nanay",
+                "Ang kapatid ni Bea"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit nagmadaling pumasok sa bahay si Bea?",
+              "a": "Dahil uulan at malakas ang hangin",
+              "o": [
+                "Dahil gutom na siya",
+                "Dahil may bisita",
+                "Dahil gabi na"
+              ],
+              "at": [
+                0,
+                1
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang naramdaman ni Bea nang kumulog?",
+              "a": "Natakot",
+              "o": [
+                "Natuwa",
+                "Nagalit",
+                "Inantok"
+              ],
+              "at": [
+                3,
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng tumila?",
+              "a": "huminto",
+              "o": [
+                "lumakas",
+                "nagsimula",
+                "lumamig"
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pitaka",
+          "title": "Ang Batang Matapat",
+          "lines": [
+            "Naglalakad si Carlo pauwi mula sa paaralan.",
+            "May nakita siyang pitaka sa tabi ng daan.",
+            "May pera at ID sa loob nito.",
+            "Dinala niya ito sa barangay hall.",
+            "Nagpasalamat ang may-ari at pinuri si Carlo dahil sa kanyang katapatan."
+          ],
+          "qs": [
+            {
+              "t": "what",
+              "q": "Ano ang nakita ni Carlo?",
+              "a": "Isang pitaka",
+              "o": [
+                "Isang aso",
+                "Isang bola",
+                "Isang payong"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Saan niya dinala ang pitaka?",
+              "a": "Sa barangay hall",
+              "o": [
+                "Sa bahay nila",
+                "Sa tindahan",
+                "Sa paaralan"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang nasa loob ng pitaka?",
+              "a": "Pera at ID",
+              "o": [
+                "Kendi at laruan",
+                "Lapis at papel",
+                "Susi lamang"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng katapatan?",
+              "a": "pagiging tapat at hindi pagkuha ng hindi sa iyo",
+              "o": [
+                "pagiging mabilis",
+                "pagiging mayaman",
+                "pagiging masaya"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "main",
+              "q": "Ano ang aral ng kuwento?",
+              "a": "Ibalik ang hindi mo pag-aari.",
+              "o": [
+                "Maglakad nang mabilis.",
+                "Huwag pumasok sa paaralan.",
+                "Mag-ipon ng pera."
+              ]
+            },
+            {
+              "t": "who",
+              "q": "Sino ang nagpasalamat kay Carlo?",
+              "a": "Ang may-ari ng pitaka",
+              "o": [
+                "Ang guro",
+                "Ang nanay niya",
+                "Ang tindera"
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "halamanan",
+          "title": "Ang Halamanan ni Lola",
+          "pic": "read/flower",
+          "lines": [
+            "May magandang halamanan si Lola sa harap ng bahay.",
+            "Doon nakatanim ang mga rosas, gumamela at santan.",
+            "Tuwing hapon, dinidiligan ni Rosa ang mga halaman.",
+            "Isang araw, may paruparong dumapo sa gumamela.",
+            "“Ang ganda!” sigaw ni Rosa."
+          ],
+          "qs": [
+            {
+              "t": "where",
+              "q": "Saan ang halamanan ni Lola?",
+              "a": "Sa harap ng bahay",
+              "o": [
+                "Sa likod ng paaralan",
+                "Sa bukid",
+                "Sa palengke"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Anong mga bulaklak ang nakatanim?",
+              "a": "Rosas, gumamela at santan",
+              "o": [
+                "Sampaguita lamang",
+                "Mangga at saging",
+                "Kamatis at talong"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "when",
+              "q": "Kailan dinidiligan ni Rosa ang mga halaman?",
+              "a": "Tuwing hapon",
+              "o": [
+                "Tuwing umaga",
+                "Tuwing gabi",
+                "Tuwing Linggo"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang dumapo sa gumamela?",
+              "a": "Paruparo",
+              "o": [
+                "Ibon",
+                "Bubuyog",
+                "Langgam"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang naramdaman ni Rosa nang makita ang paruparo?",
+              "a": "Natuwa at namangha",
+              "o": [
+                "Natakot",
+                "Nagalit",
+                "Nalungkot"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng dumapo?",
+              "a": "tumigil at kumapit",
+              "o": [
+                "lumipad palayo",
+                "kumain",
+                "nahulog"
+              ],
+              "at": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "linis",
+          "title": "Paglilinis ng Barangay",
+          "lines": [
+            "Sabado ng umaga, naglinis ang buong barangay.",
+            "Nagwalis ang mga bata ng mga tuyong dahon.",
+            "Pinulot naman ng mga nanay ang mga plastik at bote.",
+            "Naglagay ang mga tatay ng bagong basurahan sa kanto.",
+            "Pagsapit ng tanghali, malinis at maaliwalas na ang barangay."
+          ],
+          "qs": [
+            {
+              "t": "when",
+              "q": "Kailan naglinis ang barangay?",
+              "a": "Sabado ng umaga",
+              "o": [
+                "Linggo ng gabi",
+                "Lunes ng hapon",
+                "Biyernes ng umaga"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "who",
+              "q": "Sino ang nagwalis ng mga tuyong dahon?",
+              "a": "Ang mga bata",
+              "o": [
+                "Ang mga nanay",
+                "Ang mga tatay",
+                "Ang kapitan"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang inilagay ng mga tatay sa kanto?",
+              "a": "Bagong basurahan",
+              "o": [
+                "Bagong upuan",
+                "Mga halaman",
+                "Mga ilaw"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng maaliwalas?",
+              "a": "maayos, malinis at magaan sa pakiramdam",
+              "o": [
+                "madilim at masikip",
+                "maingay at magulo",
+                "mainit at maalikabok"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "main",
+              "q": "Tungkol saan ang kuwento?",
+              "a": "Ang pagtutulungan sa paglilinis ng barangay",
+              "o": [
+                "Ang paglalaro ng mga bata",
+                "Ang pagbili ng basurahan",
+                "Ang pagluluto sa tanghali"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bangka",
+          "title": "Ang Bangka ni Tatay",
+          "pic": "read/boat",
+          "lines": [
+            "Mangingisda ang tatay ni Nonoy.",
+            "Madaling-araw pa lang ay pumapalaot na siya sakay ng kanyang bangka.",
+            "Hinihintay ni Nonoy sa dalampasigan ang pagbabalik ni Tatay.",
+            "Isang hapon, maraming isda ang nahuli ni Tatay.",
+            "Ipinagbili nila ang kalahati at iniuwi ang iba para sa hapunan."
+          ],
+          "qs": [
+            {
+              "t": "what",
+              "q": "Ano ang trabaho ng tatay ni Nonoy?",
+              "a": "Mangingisda",
+              "o": [
+                "Magsasaka",
+                "Drayber",
+                "Guro"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "where",
+              "q": "Saan hinihintay ni Nonoy si Tatay?",
+              "a": "Sa dalampasigan",
+              "o": [
+                "Sa palengke",
+                "Sa bukid",
+                "Sa paaralan"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Ano ang ibig sabihin ng pumapalaot?",
+              "a": "pumupunta sa malayong bahagi ng dagat",
+              "o": [
+                "umuuwi sa bahay",
+                "natutulog sa bangka",
+                "naglalaro sa buhangin"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang ginawa nila sa kalahati ng isda?",
+              "a": "Ipinagbili nila",
+              "o": [
+                "Iniuwi nila",
+                "Itinapon nila",
+                "Ibinigay sa pusa"
+              ],
+              "at": [
+                4
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang nangyari isang hapon?",
+              "a": "Maraming isda ang nahuli ni Tatay.",
+              "o": [
+                "Nasira ang bangka.",
+                "Umulan nang malakas.",
+                "Naligaw si Nonoy."
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "when",
+              "q": "Kailan pumapalaot si Tatay?",
+              "a": "Madaling-araw",
+              "o": [
+                "Tanghali",
+                "Gabi",
+                "Hapon"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unang-araw",
+          "title": "Ang Unang Araw sa Paaralan",
+          "pic": "read/girl",
+          "lines": [
+            "Unang araw ni Tina sa Ikalawang Baitang.",
+            "Kinakabahan siya dahil bago ang kanyang guro.",
+            "Ngumiti si Gng. Reyes at binati ang buong klase.",
+            "Nagpakilala ang bawat bata sa harap ng klase.",
+            "Pag-uwi, sinabi ni Tina kay Nanay, “Gusto ko ang bago kong guro!”"
+          ],
+          "qs": [
+            {
+              "t": "who",
+              "q": "Sino ang bagong guro ni Tina?",
+              "a": "Si Gng. Reyes",
+              "o": [
+                "Si Nanay",
+                "Si Gng. Cruz",
+                "Si Lola"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang naramdaman ni Tina sa simula?",
+              "a": "Kinakabahan",
+              "o": [
+                "Galit",
+                "Inaantok",
+                "Gutom"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "why",
+              "q": "Bakit kinakabahan si Tina?",
+              "a": "Dahil bago ang kanyang guro",
+              "o": [
+                "Dahil umuulan",
+                "Dahil nawala ang bag niya",
+                "Dahil gutom siya"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "what",
+              "q": "Ano ang ginawa ng bawat bata?",
+              "a": "Nagpakilala sa harap ng klase",
+              "o": [
+                "Kumanta ng awit",
+                "Naglinis ng silid",
+                "Umuwi nang maaga"
+              ],
+              "at": [
+                3
+              ]
+            },
+            {
+              "t": "feel",
+              "q": "Ano ang naramdaman ni Tina sa huli?",
+              "a": "Masaya",
+              "o": [
+                "Takot",
+                "Galit",
+                "Malungkot"
+              ],
+              "at": [
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": [
+          "Umaga nang umalis si Lito papuntang paaralan.",
+          "Makulimlim ang langit, kaya nagdala siya ng payong.",
+          "Pagdating ng hapon, bumuhos ang malakas na ulan.",
+          "Nakita niya si Ana na walang payong.",
+          "Pinasilong ni Lito si Ana hanggang makauwi sila.",
+          "Sumama si Mila kay Nanay sa palengke.",
+          "Maingay at maraming tao roon.",
+          "Bumili si Nanay ng isda, gulay at bigas.",
+          "Si Mila ang nagdala ng supot ng gulay.",
+          "Pag-uwi, tinulungan niya si Nanay na magluto ng sinigang.",
+          "Pista sa barangay nina Jun.",
+          "May banderitas sa kalsada at may banda ng musiko.",
+          "Nagluto si Lola ng pansit at puto.",
+          "Dumating ang mga pinsan ni Jun mula sa probinsya.",
+          "Masayang kumain at nagkuwentuhan ang buong pamilya.",
+          "Si Mang Isko ay isang magsasaka.",
+          "Tuwing umaga, isinasama niya sa bukid ang kalabaw niyang si Bantay.",
+          "Hinihila ni Bantay ang araro sa palayan.",
+          "Sa tanghali, pinaliliguan ni Mang Isko si Bantay sa ilog.",
+          "Mahal na mahal niya ang kanyang masipag na kalabaw.",
+          "Biglang dumilim ang langit at umihip ang malakas na hangin.",
+          "Nagmadaling pumasok sa bahay si Bea at ang kapatid niya.",
+          "Isinara ni Tatay ang mga bintana.",
+          "Bumuhos ang ulan at kumulog nang malakas.",
+          "Yumakap si Bea kay Nanay hanggang tumila ang ulan.",
+          "Naglalakad si Carlo pauwi mula sa paaralan.",
+          "May nakita siyang pitaka sa tabi ng daan.",
+          "May pera at ID sa loob nito.",
+          "Dinala niya ito sa barangay hall.",
+          "Nagpasalamat ang may-ari at pinuri si Carlo dahil sa kanyang katapatan.",
+          "May magandang halamanan si Lola sa harap ng bahay.",
+          "Doon nakatanim ang mga rosas, gumamela at santan.",
+          "Tuwing hapon, dinidiligan ni Rosa ang mga halaman.",
+          "Isang araw, may paruparong dumapo sa gumamela.",
+          "“Ang ganda!” sigaw ni Rosa.",
+          "Sabado ng umaga, naglinis ang buong barangay.",
+          "Nagwalis ang mga bata ng mga tuyong dahon.",
+          "Pinulot naman ng mga nanay ang mga plastik at bote.",
+          "Naglagay ang mga tatay ng bagong basurahan sa kanto.",
+          "Pagsapit ng tanghali, malinis at maaliwalas na ang barangay.",
+          "Mangingisda ang tatay ni Nonoy.",
+          "Madaling-araw pa lang ay pumapalaot na siya sakay ng kanyang bangka.",
+          "Hinihintay ni Nonoy sa dalampasigan ang pagbabalik ni Tatay.",
+          "Isang hapon, maraming isda ang nahuli ni Tatay.",
+          "Ipinagbili nila ang kalahati at iniuwi ang iba para sa hapunan.",
+          "Unang araw ni Tina sa Ikalawang Baitang.",
+          "Kinakabahan siya dahil bago ang kanyang guro.",
+          "Ngumiti si Gng. Reyes at binati ang buong klase.",
+          "Nagpakilala ang bawat bata sa harap ng klase.",
+          "Pag-uwi, sinabi ni Tina kay Nanay, “Gusto ko ang bago kong guro!”"
+        ]
+      },
+      "pics": [
+        "read/boat",
+        "read/carabao",
+        "read/fish",
+        "read/flower",
+        "read/girl",
+        "read/star"
+      ]
+    }
+  },
+  "assets": [
+    "/packs/media/en/ay.mp3",
+    "/packs/media/en/bee.mp3",
+    "/packs/media/en/bike.mp3",
+    "/packs/media/en/boat.mp3",
+    "/packs/media/en/bone.mp3",
+    "/packs/media/en/buh.mp3",
+    "/packs/media/en/cake.mp3",
+    "/packs/media/en/cap.mp3",
+    "/packs/media/en/cape.mp3",
+    "/packs/media/en/coat.mp3",
+    "/packs/media/en/cot.mp3",
+    "/packs/media/en/duh.mp3",
+    "/packs/media/en/ee.mp3",
+    "/packs/media/en/eye.mp3",
+    "/packs/media/en/feet.mp3",
+    "/packs/media/en/fff.mp3",
+    "/packs/media/en/fit.mp3",
+    "/packs/media/en/five.mp3",
+    "/packs/media/en/float.mp3",
+    "/packs/media/en/game.mp3",
+    "/packs/media/en/gate.mp3",
+    "/packs/media/en/goat.mp3",
+    "/packs/media/en/got.mp3",
+    "/packs/media/en/green.mp3",
+    "/packs/media/en/guh.mp3",
+    "/packs/media/en/hid.mp3",
+    "/packs/media/en/hide.mp3",
+    "/packs/media/en/hole.mp3",
+    "/packs/media/en/home.mp3",
+    "/packs/media/en/hop.mp3",
+    "/packs/media/en/hope.mp3",
+    "/packs/media/en/huh.mp3",
+    "/packs/media/en/kit.mp3",
+    "/packs/media/en/kite.mp3",
+    "/packs/media/en/kuh.mp3",
+    "/packs/media/en/lake.mp3",
+    "/packs/media/en/line.mp3",
+    "/packs/media/en/lll.mp3",
+    "/packs/media/en/load.mp3",
+    "/packs/media/en/mad.mp3",
+    "/packs/media/en/made.mp3",
+    "/packs/media/en/mail.mp3",
+    "/packs/media/en/mmm.mp3",
+    "/packs/media/en/nail.mp3",
+    "/packs/media/en/name.mp3",
+    "/packs/media/en/nnn.mp3",
+    "/packs/media/en/not.mp3",
+    "/packs/media/en/note.mp3",
+    "/packs/media/en/oh.mp3",
+    "/packs/media/en/paint.mp3",
+    "/packs/media/en/pin.mp3",
+    "/packs/media/en/pine.mp3",
+    "/packs/media/en/plate.mp3",
+    "/packs/media/en/puh.mp3",
+    "/packs/media/en/rain.mp3",
+    "/packs/media/en/ran.mp3",
+    "/packs/media/en/rid.mp3",
+    "/packs/media/en/ride.mp3",
+    "/packs/media/en/road.mp3",
+    "/packs/media/en/rod.mp3",
+    "/packs/media/en/rode.mp3",
+    "/packs/media/en/rope.mp3",
+    "/packs/media/en/rrr.mp3",
+    "/packs/media/en/sail.mp3",
+    "/packs/media/en/see.mp3",
+    "/packs/media/en/seed.mp3",
+    "/packs/media/en/sleep.mp3",
+    "/packs/media/en/slide.mp3",
+    "/packs/media/en/soap.mp3",
+    "/packs/media/en/sss.mp3",
+    "/packs/media/en/stone.mp3",
+    "/packs/media/en/tail.mp3",
+    "/packs/media/en/tap.mp3",
+    "/packs/media/en/tape.mp3",
+    "/packs/media/en/time.mp3",
+    "/packs/media/en/toad.mp3",
+    "/packs/media/en/train.mp3",
+    "/packs/media/en/tree.mp3",
+    "/packs/media/en/tuh.mp3",
+    "/packs/media/en/vvv.mp3",
+    "/packs/media/en/wait.mp3",
+    "/packs/media/en/week.mp3",
+    "/packs/media/en/wuh.mp3",
+    "/packs/media/fil/ang-ganda-sigaw-ni-rosa.mp3",
+    "/packs/media/fil/biglang-dumilim-ang-langit-at-umihip-ang-malakas-na-hangin.mp3",
+    "/packs/media/fil/bumili-si-nanay-ng-isda-gulay-at-bigas.mp3",
+    "/packs/media/fil/bumuhos-ang-ulan-at-kumulog-nang-malakas.mp3",
+    "/packs/media/fil/dinala-niya-ito-sa-barangay-hall.mp3",
+    "/packs/media/fil/doon-nakatanim-ang-mga-rosas-gumamela-at-santan.mp3",
+    "/packs/media/fil/dumating-ang-mga-pinsan-ni-jun-mula-sa-probinsya.mp3",
+    "/packs/media/fil/hinihila-ni-bantay-ang-araro-sa-palayan.mp3",
+    "/packs/media/fil/hinihintay-ni-nonoy-sa-dalampasigan-ang-pagbabalik-ni-tatay.mp3",
+    "/packs/media/fil/ipinagbili-nila-ang-kalahati-at-iniuwi-ang-iba-para-sa-hapunan.mp3",
+    "/packs/media/fil/isang-araw-may-paruparong-dumapo-sa-gumamela.mp3",
+    "/packs/media/fil/isang-hapon-maraming-isda-ang-nahuli-ni-tatay.mp3",
+    "/packs/media/fil/isinara-ni-tatay-ang-mga-bintana.mp3",
+    "/packs/media/fil/kinakabahan-siya-dahil-bago-ang-kanyang-guro.mp3",
+    "/packs/media/fil/madaling-araw-pa-lang-ay-pumapalaot-na-siya-sakay-ng-kanyang-bangka.mp3",
+    "/packs/media/fil/mahal-na-mahal-niya-ang-kanyang-masipag-na-kalabaw.mp3",
+    "/packs/media/fil/maingay-at-maraming-tao-roon.mp3",
+    "/packs/media/fil/makulimlim-ang-langit-kaya-nagdala-siya-ng-payong.mp3",
+    "/packs/media/fil/mangingisda-ang-tatay-ni-nonoy.mp3",
+    "/packs/media/fil/masayang-kumain-at-nagkuwentuhan-ang-buong-pamilya.mp3",
+    "/packs/media/fil/may-banderitas-sa-kalsada-at-may-banda-ng-musiko.mp3",
+    "/packs/media/fil/may-magandang-halamanan-si-lola-sa-harap-ng-bahay.mp3",
+    "/packs/media/fil/may-nakita-siyang-pitaka-sa-tabi-ng-daan.mp3",
+    "/packs/media/fil/may-pera-at-id-sa-loob-nito.mp3",
+    "/packs/media/fil/naglagay-ang-mga-tatay-ng-bagong-basurahan-sa-kanto.mp3",
+    "/packs/media/fil/naglalakad-si-carlo-pauwi-mula-sa-paaralan.mp3",
+    "/packs/media/fil/nagluto-si-lola-ng-pansit-at-puto.mp3",
+    "/packs/media/fil/nagmadaling-pumasok-sa-bahay-si-bea-at-ang-kapatid-niya.mp3",
+    "/packs/media/fil/nagpakilala-ang-bawat-bata-sa-harap-ng-klase.mp3",
+    "/packs/media/fil/nagpasalamat-ang-may-ari-at-pinuri-si-carlo-dahil-sa-kanyang-katapatan.mp3",
+    "/packs/media/fil/nagwalis-ang-mga-bata-ng-mga-tuyong-dahon.mp3",
+    "/packs/media/fil/nakita-niya-si-ana-na-walang-payong.mp3",
+    "/packs/media/fil/ngumiti-si-gng-reyes-at-binati-ang-buong-klase.mp3",
+    "/packs/media/fil/pag-uwi-sinabi-ni-tina-kay-nanay-gusto-ko-ang-bago-kong-guro.mp3",
+    "/packs/media/fil/pag-uwi-tinulungan-niya-si-nanay-na-magluto-ng-sinigang.mp3",
+    "/packs/media/fil/pagdating-ng-hapon-bumuhos-ang-malakas-na-ulan.mp3",
+    "/packs/media/fil/pagsapit-ng-tanghali-malinis-at-maaliwalas-na-ang-barangay.mp3",
+    "/packs/media/fil/pinasilong-ni-lito-si-ana-hanggang-makauwi-sila.mp3",
+    "/packs/media/fil/pinulot-naman-ng-mga-nanay-ang-mga-plastik-at-bote.mp3",
+    "/packs/media/fil/pista-sa-barangay-nina-jun.mp3",
+    "/packs/media/fil/sa-tanghali-pinaliliguan-ni-mang-isko-si-bantay-sa-ilog.mp3",
+    "/packs/media/fil/sabado-ng-umaga-naglinis-ang-buong-barangay.mp3",
+    "/packs/media/fil/si-mang-isko-ay-isang-magsasaka.mp3",
+    "/packs/media/fil/si-mila-ang-nagdala-ng-supot-ng-gulay.mp3",
+    "/packs/media/fil/sumama-si-mila-kay-nanay-sa-palengke.mp3",
+    "/packs/media/fil/tuwing-hapon-dinidiligan-ni-rosa-ang-mga-halaman.mp3",
+    "/packs/media/fil/tuwing-umaga-isinasama-niya-sa-bukid-ang-kalabaw-niyang-si-bantay.mp3",
+    "/packs/media/fil/umaga-nang-umalis-si-lito-papuntang-paaralan.mp3",
+    "/packs/media/fil/unang-araw-ni-tina-sa-ikalawang-baitang.mp3",
+    "/packs/media/fil/yumakap-si-bea-kay-nanay-hanggang-tumila-ang-ulan.mp3",
+    "/packs/media/pics/read/boat.svg",
+    "/packs/media/pics/read/carabao.svg",
+    "/packs/media/pics/read/fish.svg",
+    "/packs/media/pics/read/flower.svg",
+    "/packs/media/pics/read/girl.svg",
+    "/packs/media/pics/read/star.svg"
+  ]
+}

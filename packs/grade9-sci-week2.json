@@ -1,0 +1,543 @@
+{
+  "id": "grade9-sci-week2",
+  "title": "Grade 9 science, week 2",
+  "grade": "9",
+  "week": 2,
+  "skills": [
+    "g9-sci-bonding",
+    "g9-sci-energy"
+  ],
+  "lessons": {
+    "g9-sci-bonding": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          3
+        ],
+        [
+          "dots",
+          4
+        ],
+        [
+          "bond",
+          3
+        ],
+        [
+          "formula",
+          3
+        ]
+      ],
+      "bank": [
+        {
+          "q": "Why do atoms form chemical bonds?",
+          "a": "To reach a stable arrangement, usually 8 electrons in the outer shell",
+          "o": [
+            "To gain more protons",
+            "To become radioactive",
+            "To lose all their electrons"
+          ],
+          "why": "Atoms gain, lose or share electrons to fill their outer shell (the octet rule)."
+        },
+        {
+          "q": "In an ionic bond, electrons are…",
+          "a": "transferred from a metal to a nonmetal",
+          "o": [
+            "shared between two nonmetals",
+            "destroyed",
+            "turned into protons"
+          ],
+          "why": "The metal becomes a positive ion and the nonmetal a negative ion, and they attract."
+        },
+        {
+          "q": "In a covalent bond, electrons are…",
+          "a": "shared between nonmetal atoms",
+          "o": [
+            "given from a metal to a nonmetal",
+            "removed from the atom for good",
+            "locked inside the nucleus"
+          ],
+          "why": "Each shared pair of electrons is one covalent bond."
+        },
+        {
+          "q": "Which is typical of ionic compounds like table salt?",
+          "a": "High melting point, and they conduct electricity when dissolved in water",
+          "o": [
+            "Low melting point, and they never conduct electricity",
+            "Soft and gassy at room temperature",
+            "They are always liquids"
+          ],
+          "why": "Strong attraction between ions gives high melting points; dissolved ions can move and carry current."
+        },
+        {
+          "q": "Salt water conducts electricity, but sugar water does not. Why?",
+          "a": "Salt splits into ions that can move; sugar stays as neutral molecules",
+          "o": [
+            "Sugar is heavier than salt",
+            "Salt is a metal",
+            "Sugar water is too sweet"
+          ],
+          "why": "Moving charged particles (ions) carry the current. Sugar is covalent and makes no ions.",
+          "u": 1
+        },
+        {
+          "q": "How many electrons are shared in a double covalent bond?",
+          "a": "four (two pairs)",
+          "o": [
+            "two",
+            "one",
+            "six"
+          ],
+          "why": "Each bond is a shared pair: a double bond is two pairs."
+        },
+        {
+          "q": "In a water molecule (H₂O), how many covalent bonds does oxygen form?",
+          "a": "two",
+          "o": [
+            "one",
+            "three",
+            "four"
+          ],
+          "why": "Oxygen has 6 valence electrons and needs 2 more, so it shares with 2 hydrogen atoms."
+        },
+        {
+          "q": "Which molecule has a triple covalent bond?",
+          "a": "nitrogen gas, N₂",
+          "o": [
+            "hydrogen gas, H₂",
+            "oxygen gas, O₂",
+            "chlorine gas, Cl₂"
+          ],
+          "why": "Each N has 5 valence electrons and needs 3 more, so two N atoms share 3 pairs.",
+          "u": 1
+        },
+        {
+          "q": "Metallic bonding explains why metals…",
+          "a": "conduct electricity and can be hammered into shapes",
+          "o": [
+            "break like glass",
+            "dissolve in water",
+            "are always gases"
+          ],
+          "why": "Metal atoms share a “sea” of free electrons that can move."
+        },
+        {
+          "q": "The octet rule says atoms tend to…",
+          "a": "gain, lose or share electrons to have 8 in the outer shell",
+          "o": [
+            "always have 8 protons",
+            "never form bonds",
+            "lose all their shells"
+          ],
+          "why": "Eight outer electrons is a stable arrangement, like the noble gases."
+        },
+        {
+          "q": "Noble gases rarely form bonds because…",
+          "a": "their outer shells are already full",
+          "o": [
+            "they have no electrons",
+            "they are too heavy",
+            "they are metals"
+          ],
+          "why": "With a full outer shell, they have no need to gain, lose or share."
+        },
+        {
+          "q": "Which compound is held together by covalent bonds?",
+          "a": "carbon dioxide, CO₂",
+          "o": [
+            "sodium chloride, NaCl",
+            "magnesium oxide, MgO",
+            "calcium chloride, CaCl₂"
+          ],
+          "why": "Carbon and oxygen are both nonmetals, so they share electrons."
+        },
+        {
+          "q": "Which compound is ionic?",
+          "a": "potassium chloride, KCl",
+          "o": [
+            "methane, CH₄",
+            "water, H₂O",
+            "ammonia, NH₃"
+          ],
+          "why": "Potassium is a metal and chlorine a nonmetal."
+        },
+        {
+          "q": "Carbon has 4 valence electrons. In methane (CH₄), carbon…",
+          "a": "shares one pair of electrons with each of 4 hydrogen atoms",
+          "o": [
+            "gives 4 electrons to the hydrogens",
+            "takes 4 electrons from the hydrogens",
+            "forms no bonds"
+          ],
+          "why": "Four shared pairs give carbon 8 outer electrons and each hydrogen 2."
+        },
+        {
+          "q": "In water, the electrons in each bond are shared unequally. This is called…",
+          "a": "a polar covalent bond",
+          "o": [
+            "an ionic bond",
+            "a metallic bond",
+            "a nonpolar covalent bond"
+          ],
+          "why": "Oxygen pulls the shared electrons closer, so it is slightly negative and the hydrogens slightly positive.",
+          "u": 1
+        }
+      ],
+      "learn": [
+        {
+          "h": "Valence electrons and dots",
+          "p": [
+            "Valence electrons are in the outermost shell. They take part in bonding.",
+            "An electron-dot structure shows them as dots around the symbol: one on each side first, then in pairs. Oxygen has 6.",
+            "Atoms are most stable with 8 outer electrons (the octet rule). Hydrogen is stable with 2."
+          ],
+          "fig": {
+            "f": "dots",
+            "sym": "O",
+            "n": 6
+          },
+          "tags": [
+            "dots"
+          ]
+        },
+        {
+          "h": "Ionic bonds",
+          "p": [
+            "A metal loses electrons and a nonmetal gains them: sodium gives 1 electron to chlorine.",
+            "The ions, Na⁺ and Cl⁻, attract each other: an ionic bond.",
+            "Ionic compounds have high melting points and conduct electricity when dissolved."
+          ],
+          "tags": [
+            "bond",
+            "bank"
+          ]
+        },
+        {
+          "h": "Writing ionic formulas",
+          "p": [],
+          "steps": [
+            "Magnesium forms Mg²⁺. Chlorine forms Cl⁻.",
+            "The charges must add up to zero: one Mg²⁺ needs two Cl⁻.",
+            "So magnesium chloride is MgCl₂.",
+            "Aluminum oxide: Al³⁺ and O²⁻. 2 × 3+ = 6+ and 3 × 2− = 6−, so Al₂O₃."
+          ],
+          "tags": [
+            "formula"
+          ]
+        },
+        {
+          "h": "Covalent bonds",
+          "p": [
+            "Nonmetals share electrons. Each shared pair is one covalent bond.",
+            "Water (H₂O), carbon dioxide (CO₂) and methane (CH₄) are covalent.",
+            "Covalent compounds often have low melting points and do not conduct electricity."
+          ],
+          "tags": [
+            "bond"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Salt crystals and electron trades",
+        "need": [
+          "table salt",
+          "water",
+          "a dark plate",
+          "a spoon",
+          "a magnifying glass if you have one",
+          "beans and paper circles"
+        ],
+        "steps": [
+          "Stir salt into half a cup of water until no more dissolves. Pour a thin layer onto the dark plate.",
+          "Leave it in the sun for a day or two until the water dries.",
+          "Look closely at the crystals that form.",
+          "With beans as electrons, show sodium giving 1 to chlorine (ionic) and two hydrogens sharing with oxygen (covalent)."
+        ],
+        "safe": "Do not taste the salt water. Keep the plate where it will not be knocked over.",
+        "see": "Salt crystals are small cubes: the ions stack in a regular pattern held by ionic bonds."
+      }
+    },
+    "g9-sci-energy": {
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "mix": [
+        [
+          "bank",
+          3
+        ],
+        [
+          "kepe",
+          4
+        ],
+        [
+          "work",
+          4
+        ],
+        [
+          "sort",
+          2
+        ]
+      ],
+      "sort": [
+        {
+          "name": "forms",
+          "ask": "Which of these is the best example of {cat}?",
+          "back": "{X}: which kind of energy does it mainly have?",
+          "tip": "Moving: kinetic. Stored by height or stretching: potential. Stored in food, fuel and batteries: chemical.",
+          "cats": {
+            "kinetic energy": [
+              "a jeepney moving along the road",
+              "a falling mango",
+              "wind turning a windmill"
+            ],
+            "potential energy": [
+              "a coconut hanging high on a tree",
+              "water held behind a dam",
+              "a stretched slingshot"
+            ],
+            "chemical energy": [
+              "food in a lunchbox",
+              "gasoline in a tank",
+              "a charged battery"
+            ]
+          },
+          "why": {
+            "kinetic energy": "Kinetic energy is the energy of motion.",
+            "potential energy": "Potential energy is stored because of position (height) or stretching.",
+            "chemical energy": "Chemical energy is stored in the bonds of substances such as food and fuel."
+          }
+        },
+        {
+          "name": "work",
+          "ask": "In which of these is it true that {cat}?",
+          "back": "{X}: is work done on the object?",
+          "tip": "Work needs a force and a movement in the direction of the force.",
+          "cats": {
+            "work is done on the object": [
+              "lifting a pail of water from the floor to a table",
+              "pushing a cart across the yard",
+              "pulling a bucket up from a well"
+            ],
+            "no work is done on the object": [
+              "pushing hard on a wall that does not move",
+              "holding a heavy bag still",
+              "standing still with a book in your hands"
+            ]
+          },
+          "why": {
+            "work is done on the object": "A force moves the object in the direction of the force.",
+            "no work is done on the object": "The object does not move, so no work is done on it (even if you get tired)."
+          }
+        }
+      ],
+      "bank": [
+        {
+          "q": "Work is done on an object only when…",
+          "a": "a force moves it in the direction of the force",
+          "o": [
+            "a force is applied, even if it does not move",
+            "the object is heavy",
+            "the object is at rest"
+          ],
+          "why": "W = F × d. No distance, no work."
+        },
+        {
+          "q": "The unit of work and energy is the…",
+          "a": "joule (J)",
+          "o": [
+            "watt (W)",
+            "newton (N)",
+            "meter (m)"
+          ],
+          "why": "1 joule is the work done by a 1 N force over 1 m."
+        },
+        {
+          "q": "The unit of power is the…",
+          "a": "watt (W)",
+          "o": [
+            "joule (J)",
+            "newton (N)",
+            "kilogram (kg)"
+          ],
+          "why": "1 watt is 1 joule per second."
+        },
+        {
+          "q": "If a car’s speed doubles, its kinetic energy becomes…",
+          "a": "four times as big",
+          "o": [
+            "twice as big",
+            "the same",
+            "half as big"
+          ],
+          "why": "KE = ½ m v². Speed is squared: 2² = 4.",
+          "u": 1
+        },
+        {
+          "q": "If a box is moved to a shelf twice as high, its potential energy becomes…",
+          "a": "twice as big",
+          "o": [
+            "four times as big",
+            "the same",
+            "half as big"
+          ],
+          "why": "PE = m g h. Height is not squared, so double the height, double the PE."
+        },
+        {
+          "q": "The law of conservation of energy says energy…",
+          "a": "cannot be created or destroyed, only changed from one form to another",
+          "o": [
+            "is used up and disappears",
+            "can be made from nothing",
+            "only exists as heat"
+          ],
+          "why": "The total energy stays the same; it only changes form."
+        },
+        {
+          "q": "A ball is thrown straight up. At its highest point, it has…",
+          "a": "zero kinetic energy and its greatest potential energy",
+          "o": [
+            "its greatest kinetic energy",
+            "no energy at all",
+            "only chemical energy"
+          ],
+          "why": "For a moment it stops (KE = 0) and is at its greatest height (PE is greatest).",
+          "u": 1
+        },
+        {
+          "q": "In a hydroelectric dam, the main energy changes are…",
+          "a": "potential → kinetic → electrical",
+          "o": [
+            "electrical → kinetic → potential",
+            "chemical → light → heat",
+            "sound → light → heat"
+          ],
+          "why": "Stored water falls (PE to KE) and spins turbines that make electricity."
+        },
+        {
+          "q": "In a flashlight, the energy changes are…",
+          "a": "chemical → electrical → light (and some heat)",
+          "o": [
+            "light → chemical → sound",
+            "kinetic → potential → light",
+            "heat → chemical → sound"
+          ],
+          "why": "The battery’s chemical energy becomes electricity, then light and heat in the bulb."
+        },
+        {
+          "q": "Two students of the same mass climb the same stairs. The one who climbs faster…",
+          "a": "has more power",
+          "o": [
+            "does more work",
+            "has less power",
+            "gains more potential energy"
+          ],
+          "why": "Both do the same work (same mass, same height). Doing it in less time means more power.",
+          "u": 1
+        },
+        {
+          "q": "A machine wastes some energy. Where does most of the wasted energy usually go?",
+          "a": "heat",
+          "o": [
+            "mass",
+            "new energy",
+            "the user’s muscles"
+          ],
+          "why": "Friction turns some energy into heat."
+        },
+        {
+          "q": "Why does a swinging pendulum slowly stop?",
+          "a": "Friction and air resistance change its energy to heat",
+          "o": [
+            "Energy is destroyed",
+            "Gravity switches off",
+            "It runs out of mass"
+          ],
+          "why": "The energy is not destroyed; it spreads out as heat."
+        },
+        {
+          "q": "Which has the most kinetic energy?",
+          "a": "a 1,000 kg car moving at 20 m/s",
+          "o": [
+            "a 1,000 kg car moving at 10 m/s",
+            "a 1,000 kg car that is parked",
+            "a 50 kg runner moving at 10 m/s"
+          ],
+          "why": "KE = ½ m v²: ½ × 1,000 × 400 = 200,000 J, far more than the others."
+        },
+        {
+          "q": "Geothermal power plants in the Philippines, such as those in Albay and Leyte, use…",
+          "a": "heat from inside the Earth",
+          "o": [
+            "energy from the wind",
+            "energy from coal",
+            "energy from ocean tides"
+          ],
+          "why": "Underground heat makes steam that turns turbines."
+        }
+      ],
+      "learn": [
+        {
+          "h": "Work",
+          "p": [],
+          "steps": [
+            "Work = force × distance (W = F × d), in joules (J).",
+            "Push a cart with 50 N for 4 m: 50 × 4 = 200 J.",
+            "No movement, no work: pushing a wall that does not move does no work on it."
+          ],
+          "tags": [
+            "work",
+            "sort"
+          ]
+        },
+        {
+          "h": "Kinetic and potential energy",
+          "p": [],
+          "steps": [
+            "Kinetic energy (moving): KE = ½ × m × v². A 2 kg ball at 3 m/s: ½ × 2 × 9 = 9 J.",
+            "Potential energy (height): PE = m × g × h. A 5 kg box 2 m up: 5 × 10 × 2 = 100 J. (g = 10 m/s² in these lessons.)",
+            "Speed is squared: double the speed, four times the KE.",
+            "A falling object’s PE turns into KE (ignoring air resistance)."
+          ],
+          "tags": [
+            "kepe"
+          ]
+        },
+        {
+          "h": "Power and energy changes",
+          "p": [
+            "Power is how fast work is done: P = W ÷ t, in watts. 600 J in 10 s is 60 W.",
+            "Energy is never created or destroyed, only changed: a falling coconut’s PE becomes KE.",
+            "Some energy always ends up as heat."
+          ],
+          "tags": [
+            "work",
+            "bank"
+          ]
+        }
+      ],
+      "lab": {
+        "title": "Your power on the stairs",
+        "need": [
+          "a flight of stairs with a handrail",
+          "a tape measure",
+          "a phone timer",
+          "a bathroom scale (or a known mass)"
+        ],
+        "steps": [
+          "Measure one step and count the steps to find the height in meters.",
+          "Walk up at a steady pace while a partner times you. Then walk up faster (but safely).",
+          "Work out the work: mass × 10 × height (joules).",
+          "Work out the power each time: work ÷ time (watts)."
+        ],
+        "safe": "Walk, do not run. Hold the handrail. Stop if you feel tired or dizzy.",
+        "see": "The work is the same both times, but going up faster means more power."
+      }
+    }
+  },
+  "assets": []
+}

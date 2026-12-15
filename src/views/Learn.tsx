@@ -108,7 +108,7 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
   const learner = getLearner() ?? first
   const stage = learnerStage(learner)
   // Only the subjects this level has lessons in.
-  const subjects = ([['math', 'Math'], ['fil', 'Filipino'], ['read', 'English']] as const).filter(([k]) => SKILLS.some(s => s.stage === stage && s.subject === k))
+  const subjects = ([['math', 'Math'], ['fil', 'Filipino'], ['read', 'English'], ['sci', 'Science']] as const).filter(([k]) => SKILLS.some(s => s.stage === stage && s.subject === k))
   const [picked, setTab] = useState<Subject>('math')
   const tab = subjects.some(([k]) => k === picked) ? picked : subjects[0]?.[0] ?? 'math'
   const mastery = getMastery()
@@ -120,7 +120,7 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
   const next: (typeof list)[number] | undefined = list.find((s, i) => !locked(i) && s.lesson && level(mastery[s.id]) !== 'mastered') ?? list[0]
   const pending = pendingCount()
   // Reading units have words to read aloud; math does not.
-  const words = next?.lesson === 'phonics' || next?.lesson === 'listen'
+  const words = next?.lesson === 'phonics' || next?.lesson === 'listen' || next?.lesson === 'r23-sounds'
   return (
     <div class="scr">
       <StatusBar />

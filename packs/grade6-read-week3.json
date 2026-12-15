@@ -1,0 +1,320 @@
+{
+  "id": "grade6-read-week3",
+  "title": "Grade 6 reading, week 3",
+  "grade": "6",
+  "week": 3,
+  "skills": [
+    "g6-essay"
+  ],
+  "lessons": {
+    "g6-essay": {
+      "kind": "essay",
+      "lang": "en",
+      "teach": {
+        "title": "Parts of an essay",
+        "intro": "An essay is a short piece of writing about one main point. Every essay has three parts.",
+        "points": [
+          [
+            "Introduction",
+            "Starts with a hook (a question, a surprising fact or a short scene) and ends with the thesis statement: the main point of the whole essay."
+          ],
+          [
+            "Body paragraphs",
+            "Each one starts with a topic sentence that supports the thesis, followed by details: facts, examples and reasons."
+          ],
+          [
+            "Conclusion",
+            "Says the main point again in new words and leaves the reader with a final thought."
+          ]
+        ]
+      },
+      "essays": [
+        {
+          "id": "swim",
+          "title": "Why Every Child Should Learn to Swim",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "Did you know that the Philippines has more than 7,000 islands?",
+            "Many Filipino children live near the sea, a river or a lake.",
+            "That is why every child should learn to swim."
+          ],
+          "body": [
+            [
+              "First, swimming can save lives.",
+              "A child who can swim is less likely to drown in an accident.",
+              "A good swimmer can also help others who fall into the water."
+            ],
+            [
+              "Second, swimming keeps the body strong and healthy.",
+              "It works the arms, legs, heart and lungs all at once.",
+              "It is also a fun way to exercise with friends."
+            ]
+          ],
+          "end": [
+            "For these reasons, swimming is one of the most important skills a child can learn.",
+            "Ask a grown-up to help you find a safe place to start."
+          ]
+        },
+        {
+          "id": "trees",
+          "title": "The Gift of Trees",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "Imagine a street with no trees on a hot afternoon in April.",
+            "There would be no shade, no birds, and no cool breeze.",
+            "Planting trees helps people, animals and the land in many ways."
+          ],
+          "body": [
+            [
+              "Trees help keep people cool and healthy.",
+              "Their leaves give shade on hot days.",
+              "They also help clean the air we breathe."
+            ],
+            [
+              "Trees are homes for many animals.",
+              "Birds build nests in their branches.",
+              "Insects and lizards live in their bark and leaves."
+            ],
+            [
+              "Trees also protect the land.",
+              "Their roots hold the soil so that it does not wash away.",
+              "This helps prevent landslides during heavy rains."
+            ]
+          ],
+          "end": [
+            "In short, trees make life better for people, animals and the land.",
+            "Let us each plant at least one tree this year."
+          ]
+        },
+        {
+          "id": "breakfast",
+          "title": "Start the Day Right",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "Have you ever felt sleepy and grumpy in your first class?",
+            "Many pupils go to school without eating breakfast.",
+            "Eating a good breakfast helps children learn and stay healthy."
+          ],
+          "body": [
+            [
+              "Breakfast gives the brain energy.",
+              "After a whole night without food, the body needs fuel.",
+              "Pupils who eat breakfast can pay attention better in class."
+            ],
+            [
+              "A good breakfast also keeps the body healthy.",
+              "Foods like eggs, rice, fruit and milk give the body what it needs to grow.",
+              "Children who eat breakfast are less likely to fill up on junk food later."
+            ]
+          ],
+          "end": [
+            "Clearly, a good breakfast helps children learn better and stay healthy.",
+            "Even pandesal and an egg can make a big difference."
+          ]
+        },
+        {
+          "id": "jeepney",
+          "title": "The Jeepney: King of the Road",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "Every day, millions of Filipinos ride a jeepney.",
+            "With its bright colors and shiny silver horses on the hood, it is hard to miss.",
+            "The jeepney is an important part of Filipino life and culture."
+          ],
+          "body": [
+            [
+              "The jeepney is an important way to travel.",
+              "Its fare is low, so many workers and pupils can afford it.",
+              "It goes to many places that buses do not reach."
+            ],
+            [
+              "The jeepney is also a work of art.",
+              "Many are painted with bright pictures, names and designs.",
+              "No two jeepneys look exactly the same."
+            ]
+          ],
+          "end": [
+            "Truly, the jeepney is more than a ride; it is a part of who we are as Filipinos.",
+            "The next time you ride one, look closely at its colors."
+          ]
+        },
+        {
+          "id": "water",
+          "title": "Every Drop Counts",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "Turn on the faucet, and water comes out, so it seems there is always plenty.",
+            "But clean water is not endless, and in the dry season some towns run short.",
+            "We should all save water at home and in school."
+          ],
+          "body": [
+            [
+              "Saving water helps our community.",
+              "When everyone uses less, there is enough for all families during the dry months.",
+              "Farmers also need water for their crops."
+            ],
+            [
+              "Saving water also saves money.",
+              "Families pay a smaller water bill when they use less.",
+              "That money can be used for food, books or savings."
+            ],
+            [
+              "Best of all, saving water is easy.",
+              "We can turn off the faucet while brushing our teeth.",
+              "We can catch rainwater to water our plants."
+            ]
+          ],
+          "end": [
+            "Saving water is good for our community, our wallets and our future.",
+            "Remember that every drop counts."
+          ]
+        },
+        {
+          "id": "bhw",
+          "title": "Heroes of the Barangay",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "When my little sister had a high fever late one night, the first person we called was Ate Lorna.",
+            "She is our barangay health worker.",
+            "Barangay health workers are heroes who keep our community healthy."
+          ],
+          "body": [
+            [
+              "They help families when someone is sick.",
+              "They check fevers and blood pressure.",
+              "They tell families when to go to the health center."
+            ],
+            [
+              "They also teach people how to stay healthy.",
+              "They visit homes to talk about clean water and good food.",
+              "They remind parents when their babies need vaccines."
+            ]
+          ],
+          "end": [
+            "Barangay health workers may not wear capes, but they are true heroes of our community.",
+            "Let us thank them whenever we can."
+          ]
+        },
+        {
+          "id": "reading",
+          "title": "The Reading Habit",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "A book can take you to the bottom of the sea or the top of a mountain without leaving your chair.",
+            "Yet many children read only when a teacher tells them to.",
+            "Reading every day makes children smarter and kinder."
+          ],
+          "body": [
+            [
+              "Reading helps children learn new words.",
+              "Each book has words you may not hear at home.",
+              "The more words you know, the better you understand your lessons."
+            ],
+            [
+              "Reading is also good for the heart.",
+              "Stories help you understand how other people feel.",
+              "A good book can even calm you when you are worried."
+            ]
+          ],
+          "end": [
+            "In conclusion, reading every day helps children grow in both mind and heart.",
+            "Start with just fifteen minutes before bed tonight."
+          ]
+        },
+        {
+          "id": "bayanihan",
+          "title": "Bayanihan Lives On",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "Long ago, neighbors carried a whole house on their shoulders to help a family move.",
+            "This spirit of working together is called bayanihan.",
+            "Bayanihan is still alive in Filipino communities today."
+          ],
+          "body": [
+            [
+              "Neighbors help one another after typhoons and floods.",
+              "They share food and clothes with families who lost their homes.",
+              "They help clean the mud from streets and houses."
+            ],
+            [
+              "Bayanihan can also be seen in everyday life.",
+              "Neighbors watch over one another’s children.",
+              "People join clean-up drives to keep the barangay clean."
+            ]
+          ],
+          "end": [
+            "The way we help may have changed, but the spirit of bayanihan lives on.",
+            "Each of us can keep it alive with small acts of help."
+          ]
+        },
+        {
+          "id": "pets",
+          "title": "A Pet Is a Promise",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "A puppy wags its tail, licks your hand, and it is easy to fall in love.",
+            "But a pet is not a toy.",
+            "Pet owners must take full responsibility for their animals."
+          ],
+          "body": [
+            [
+              "Pets need daily care.",
+              "They must be fed and given clean water every day.",
+              "Their sleeping place must be kept clean."
+            ],
+            [
+              "Pets also need protection from sickness.",
+              "Dogs and cats should get anti-rabies shots.",
+              "A sick pet should be brought to a veterinarian."
+            ]
+          ],
+          "end": [
+            "Owning a pet is a big responsibility, not just a fun hobby.",
+            "A pet that is well cared for will be a loyal friend for many years."
+          ]
+        },
+        {
+          "id": "languages",
+          "title": "More Than One Language",
+          "thesis": 2,
+          "restate": 0,
+          "intro": [
+            "“Kumusta?” “How are you?” “Maayong buntag!”",
+            "Many Filipino children hear more than one language every day.",
+            "Knowing more than one language is a great advantage."
+          ],
+          "body": [
+            [
+              "Knowing more languages helps you make friends.",
+              "You can talk with people from other regions.",
+              "People feel welcome when you speak their language."
+            ],
+            [
+              "Knowing more languages also helps you in school and at work.",
+              "You can read books and websites in different languages.",
+              "Many jobs need people who speak more than one language."
+            ]
+          ],
+          "end": [
+            "Speaking more than one language opens many doors in life.",
+            "So keep practicing Filipino, English and the language of your home."
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,293 @@
+{
+  "id": "grade5-read-week3",
+  "title": "Grade 5 reading, week 3",
+  "grade": "5",
+  "week": 3,
+  "skills": [
+    "g5-fact-opinion"
+  ],
+  "lessons": {
+    "g5-fact-opinion": {
+      "kind": "label",
+      "lang": "en",
+      "teach": {
+        "title": "Fact and opinion",
+        "intro": "Good readers know the difference between what is true for everyone and what one person thinks.",
+        "points": [
+          [
+            "Test it",
+            "Ask: can this be checked or proved by counting, measuring, or looking it up? If yes, it is a fact. If people could disagree, it is an opinion."
+          ]
+        ]
+      },
+      "ask": {
+        "label": "Is this sentence a fact or an opinion?",
+        "which": "Which sentence is {a} {kind}?"
+      },
+      "weights": {
+        "label": 2,
+        "which": 2,
+        "meaning": 0
+      },
+      "kinds": [
+        {
+          "id": "fact",
+          "name": "Fact",
+          "tip": "A fact can be proved true: by counting, measuring, checking a record or a book."
+        },
+        {
+          "id": "op",
+          "name": "Opinion",
+          "tip": "An opinion tells what someone thinks or feels, and others may disagree. Watch for words like best, most beautiful, boring, should and I think."
+        }
+      ],
+      "items": [
+        {
+          "l": "fact",
+          "s": "Manila is the capital of the Philippines."
+        },
+        {
+          "l": "fact",
+          "s": "The Philippines is made up of more than 7,000 islands."
+        },
+        {
+          "l": "fact",
+          "s": "José Rizal wrote the novel Noli Me Tangere."
+        },
+        {
+          "l": "fact",
+          "s": "Mount Apo is the highest mountain in the Philippines."
+        },
+        {
+          "l": "fact",
+          "s": "At sea level, water boils at 100 degrees Celsius."
+        },
+        {
+          "l": "fact",
+          "s": "A week has seven days."
+        },
+        {
+          "l": "fact",
+          "s": "Mayon Volcano is in the province of Albay."
+        },
+        {
+          "l": "fact",
+          "s": "The Philippine flag has three stars and a sun."
+        },
+        {
+          "l": "fact",
+          "s": "Rice is grown in many provinces of the Philippines."
+        },
+        {
+          "l": "fact",
+          "s": "A basketball team has five players on the court at a time."
+        },
+        {
+          "l": "fact",
+          "s": "Mangoes grow on trees."
+        },
+        {
+          "l": "fact",
+          "s": "Our barangay hall is beside the plaza."
+        },
+        {
+          "l": "fact",
+          "s": "The Pasig River flows through Metro Manila."
+        },
+        {
+          "l": "fact",
+          "s": "A spider has eight legs."
+        },
+        {
+          "l": "fact",
+          "s": "The sun rises in the east."
+        },
+        {
+          "l": "fact",
+          "s": "Lapu-Lapu fought Magellan’s men in Mactan in 1521."
+        },
+        {
+          "l": "fact",
+          "s": "Tarsiers can be found in Bohol."
+        },
+        {
+          "l": "fact",
+          "s": "The Banaue Rice Terraces are in Ifugao."
+        },
+        {
+          "l": "fact",
+          "s": "Our school canteen opens at seven in the morning."
+        },
+        {
+          "l": "fact",
+          "s": "Ana scored 45 out of 50 on the science test."
+        },
+        {
+          "l": "fact",
+          "s": "Typhoons bring strong winds and heavy rain."
+        },
+        {
+          "l": "fact",
+          "s": "The Philippine eagle is the national bird of the Philippines."
+        },
+        {
+          "l": "fact",
+          "s": "The bakery sells pandesal for three pesos each."
+        },
+        {
+          "l": "fact",
+          "s": "Plants need sunlight to make their own food."
+        },
+        {
+          "l": "fact",
+          "s": "Boracay is an island in the province of Aklan."
+        },
+        {
+          "l": "fact",
+          "s": "Christmas is celebrated on December 25."
+        },
+        {
+          "l": "fact",
+          "s": "Calamansi is a small citrus fruit."
+        },
+        {
+          "l": "fact",
+          "s": "The town library is open from Monday to Friday."
+        },
+        {
+          "l": "fact",
+          "s": "There are 38 pupils in our class."
+        },
+        {
+          "l": "fact",
+          "s": "The jeepney ride from our house to school costs fifteen pesos."
+        },
+        {
+          "l": "op",
+          "s": "Mangoes are the most delicious fruit in the world."
+        },
+        {
+          "l": "op",
+          "s": "Basketball is the most exciting sport to watch."
+        },
+        {
+          "l": "op",
+          "s": "Rizal’s novels are the best books ever written."
+        },
+        {
+          "l": "op",
+          "s": "The beach is the best place to spend a vacation."
+        },
+        {
+          "l": "op",
+          "s": "Everyone should learn to cook adobo."
+        },
+        {
+          "l": "op",
+          "s": "Jeepneys are more fun to ride than buses."
+        },
+        {
+          "l": "op",
+          "s": "Rainy days are boring."
+        },
+        {
+          "l": "op",
+          "s": "I think our school canteen sells the tastiest snacks."
+        },
+        {
+          "l": "op",
+          "s": "Mount Apo is the most beautiful mountain in the country."
+        },
+        {
+          "l": "op",
+          "s": "Halo-halo is the perfect snack for a hot day."
+        },
+        {
+          "l": "op",
+          "s": "Math is the easiest subject."
+        },
+        {
+          "l": "op",
+          "s": "Our town has the friendliest people in the province."
+        },
+        {
+          "l": "op",
+          "s": "Dogs make better pets than cats."
+        },
+        {
+          "l": "op",
+          "s": "Christmas is the happiest time of the year."
+        },
+        {
+          "l": "op",
+          "s": "The new park is ugly."
+        },
+        {
+          "l": "op",
+          "s": "Children should not have homework on weekends."
+        },
+        {
+          "l": "op",
+          "s": "Sinigang tastes better than tinola."
+        },
+        {
+          "l": "op",
+          "s": "The parade this year was the best one ever."
+        },
+        {
+          "l": "op",
+          "s": "Reading is more fun than watching TV."
+        },
+        {
+          "l": "op",
+          "s": "Tarsiers are the cutest animals in Bohol."
+        },
+        {
+          "l": "op",
+          "s": "Everyone should visit the Chocolate Hills at least once."
+        },
+        {
+          "l": "op",
+          "s": "Green is the nicest color for a classroom."
+        },
+        {
+          "l": "op",
+          "s": "Our teacher tells the funniest stories."
+        },
+        {
+          "l": "op",
+          "s": "Pandesal is the best breakfast."
+        },
+        {
+          "l": "op",
+          "s": "Summer is too hot to enjoy."
+        },
+        {
+          "l": "op",
+          "s": "Playing outside is better than playing on a phone."
+        },
+        {
+          "l": "op",
+          "s": "Boracay has the most beautiful beach in the world."
+        },
+        {
+          "l": "op",
+          "s": "Calamansi juice is better than any soda."
+        },
+        {
+          "l": "op",
+          "s": "The library should stay open on Saturdays."
+        },
+        {
+          "l": "op",
+          "s": "Fifteen pesos is too much to pay for a short jeepney ride."
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      }
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,1191 @@
+{
+  "id": "grade9-read-week2",
+  "title": "Grade 9 reading, week 2",
+  "grade": "9",
+  "week": 2,
+  "skills": [
+    "g9-eng-research",
+    "g9-fil-mapanuri"
+  ],
+  "lessons": {
+    "g9-eng-research": {
+      "lang": "en",
+      "guide": {
+        "title": "Research basics",
+        "points": [
+          "A good source is written by someone who knows the topic, says where its facts come from, is recent enough for the question, and has no reason to mislead.",
+          "A primary source comes from the time or the person you are studying (a diary, a photo, survey data, an interview). A secondary source explains or discusses primary sources (a textbook, a review article).",
+          "Paraphrase: put the idea in your own words and sentence pattern, keep the meaning, and still cite the source. Changing a few words is not enough.",
+          "Plagiarism is using someone else's words or ideas as if they were yours. Quote exact words in quotation marks; cite every idea that is not your own or common knowledge.",
+          "Common knowledge (the Philippines is an archipelago) needs no citation. A specific number, finding or opinion from a source always does."
+        ]
+      },
+      "sets": [
+        {
+          "id": "source",
+          "label": "Choosing sources",
+          "q": "Which source is the most reliable for this question?",
+          "w": 7,
+          "rule": "Choose the source written by people who know the topic, that shows where its facts come from, that is recent enough, and that has no reason to mislead (for example, to sell something).",
+          "ex": "For rainfall in your province last year: the weather bureau's records beat a blog post or a neighbor's memory.",
+          "items": [
+            {
+              "s": "Question: How much rain fell in your province last year?",
+              "a": "Rainfall records published by the national weather agency",
+              "o": [
+                "A post on a friend's social media page",
+                "An umbrella company's advertisement",
+                "Your memory of how often it rained"
+              ]
+            },
+            {
+              "s": "Question: What are the side effects of a common medicine?",
+              "a": "The information leaflet approved by health regulators, or a doctor's reference book",
+              "o": [
+                "A video by a popular vlogger",
+                "An online comment from a stranger",
+                "A pharmacy's sale flyer"
+              ]
+            },
+            {
+              "s": "Question: How many students are enrolled in your school this year?",
+              "a": "The school registrar's official enrollment report",
+              "o": [
+                "An estimate from a classmate",
+                "A news story from ten years ago",
+                "The number of chairs in the gym"
+              ]
+            },
+            {
+              "s": "Question: What happened at the Battle of Mactan in 1521?",
+              "a": "A history book by a historian who lists the early accounts it used",
+              "o": [
+                "A movie loosely based on the battle",
+                "A comic strip about Lapu-Lapu",
+                "An unsigned website with no sources"
+              ]
+            },
+            {
+              "s": "Question: Is a new brand of water filter effective?",
+              "a": "Independent laboratory test results",
+              "o": [
+                "The company's own advertisement",
+                "A celebrity's endorsement",
+                "The number of people who bought it"
+              ]
+            },
+            {
+              "s": "Question: What is the current population of your city?",
+              "a": "The latest census figures from the national statistics office",
+              "o": [
+                "An encyclopedia printed thirty years ago",
+                "A travel brochure",
+                "A guess by the jeepney driver"
+              ]
+            },
+            {
+              "s": "Question: How do mangroves protect coastlines?",
+              "a": "A review article in a science journal on coastal ecosystems",
+              "o": [
+                "A resort's website selling beach tours",
+                "A short story set on a beach",
+                "A forum post titled \"Mangroves are useless\""
+              ]
+            }
+          ]
+        },
+        {
+          "id": "primary",
+          "label": "Primary and secondary sources",
+          "q": "Which of these is a primary source?",
+          "w": 6,
+          "rule": "Primary: made at the time, or by the person or event being studied (letters, diaries, photos, original data, interviews, speeches). Secondary: written later to explain or discuss primary sources (textbooks, encyclopedias, reviews).",
+          "ex": "Rizal's own letters are primary; a biography of Rizal is secondary.",
+          "items": [
+            {
+              "s": "Topic: José Rizal's life in Europe",
+              "a": "A letter Rizal wrote to his family from Berlin",
+              "o": [
+                "A textbook chapter about Rizal",
+                "An encyclopedia article on Rizal",
+                "A documentary narrated by a historian"
+              ]
+            },
+            {
+              "s": "Topic: A typhoon that hit your town in 2013",
+              "a": "Photos taken by residents during the typhoon",
+              "o": [
+                "A 2020 article summarizing past typhoons",
+                "A textbook unit on weather",
+                "A blog post about typhoon safety"
+              ]
+            },
+            {
+              "s": "Topic: Students' opinions about the canteen",
+              "a": "The answers from a survey your class gave to students",
+              "o": [
+                "A news article about school canteens in general",
+                "A health book on nutrition",
+                "An encyclopedia entry on food"
+              ]
+            },
+            {
+              "s": "Topic: Life in the Philippines during World War II",
+              "a": "The diary of a teenager who lived in Manila in 1943",
+              "o": [
+                "A history textbook published in 2015",
+                "A movie made in 1990 about the war",
+                "A website summarizing the war"
+              ]
+            },
+            {
+              "s": "Topic: A speech by the school principal at graduation",
+              "a": "A video recording of the speech",
+              "o": [
+                "A newspaper's short summary of the ceremony",
+                "A classmate's memory of it a year later",
+                "A guidebook on how to give speeches"
+              ]
+            },
+            {
+              "s": "Topic: The water quality of the river in your barangay",
+              "a": "Your own measurements of the river water",
+              "o": [
+                "A science textbook chapter on rivers",
+                "An article about rivers in other countries",
+                "An encyclopedia entry on pollution"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "paraphrase",
+          "label": "Paraphrase or plagiarism",
+          "q": "Which is an acceptable paraphrase?",
+          "w": 8,
+          "rule": "An acceptable paraphrase keeps the original meaning, uses your own words and sentence pattern, and still names the source. Copying the sentence with a few words swapped is plagiarism, even with a citation.",
+          "ex": "Original (Reyes, 2020): \"Mangrove roots trap mud and slow down waves.\" Paraphrase: According to Reyes (2020), the roots of mangroves catch sediment and weaken incoming waves.",
+          "items": [
+            {
+              "s": "Original (Santos, 2021): \"Students who sleep at least eight hours remember more of what they studied the day before.\"",
+              "a": "Santos (2021) found that a full night's sleep of eight hours or more helps students recall the previous day's lessons.",
+              "o": [
+                "Students who sleep at least eight hours remember more of what they studied the day before.",
+                "Students who sleep at least eight hours recall more of what they learned the day before (Santos, 2021).",
+                "Students should sleep less so they have more time to study."
+              ]
+            },
+            {
+              "s": "Original (Cruz, 2019): \"The jeepney became popular after the war because surplus army jeeps were cheap and easy to rebuild.\"",
+              "a": "Cruz (2019) explains that jeepneys spread after the war since leftover military jeeps cost little and could be converted easily.",
+              "o": [
+                "The jeepney became popular after the war because surplus army jeeps were cheap and easy to rebuild.",
+                "The jeepney became well liked after the war because extra army jeeps were cheap and easy to rebuild (Cruz, 2019).",
+                "Jeepneys were invented before the war by car factories."
+              ]
+            },
+            {
+              "s": "Original (Garcia, 2018): \"Planting trees along city streets can lower the temperature of nearby sidewalks by several degrees.\"",
+              "a": "Garcia (2018) reports that street trees can make the pavement beside them several degrees cooler.",
+              "o": [
+                "Planting trees along city streets can lower the temperature of nearby sidewalks by several degrees.",
+                "Planting trees along city roads can lower the temperature of nearby sidewalks by several degrees (Garcia, 2018).",
+                "Trees along city streets make the air much hotter."
+              ]
+            },
+            {
+              "s": "Original (Lim, 2022): \"Reading aloud to young children builds their vocabulary faster than television does.\"",
+              "a": "According to Lim (2022), children learn new words more quickly when adults read to them than when they watch TV.",
+              "o": [
+                "Reading aloud to young children builds their vocabulary faster than television does.",
+                "Reading aloud to small children builds their vocabulary faster than TV does (Lim, 2022).",
+                "Television teaches young children more words than books do."
+              ]
+            },
+            {
+              "s": "Original (Ramos, 2020): \"Rice terraces in the Cordillera were carved by hand over many generations.\"",
+              "a": "Ramos (2020) notes that generation after generation of people shaped the Cordillera rice terraces without machines.",
+              "o": [
+                "Rice terraces in the Cordillera were carved by hand over many generations.",
+                "Rice terraces in the Cordillera were cut by hand over many generations (Ramos, 2020).",
+                "The Cordillera rice terraces were built by machines in one year."
+              ]
+            },
+            {
+              "s": "Original (Dizon, 2017): \"Most plastic in the sea comes from land, carried by rivers and drains.\"",
+              "a": "Dizon (2017) points out that the bulk of ocean plastic starts on land and reaches the sea through rivers and drains.",
+              "o": [
+                "Most plastic in the sea comes from land, carried by rivers and drains.",
+                "Most plastic in the ocean comes from land, carried by rivers and canals (Dizon, 2017).",
+                "Most plastic in the sea is dropped by ships."
+              ]
+            },
+            {
+              "s": "Original (Navarro, 2023): \"Regular practice in short sessions is more effective than one long session the night before a test.\"",
+              "a": "Navarro (2023) argues that studying a little at a time on many days works better than cramming the night before an exam.",
+              "o": [
+                "Regular practice in short sessions is more effective than one long session the night before a test.",
+                "Regular practice in brief sessions is more effective than one long session the night before an exam (Navarro, 2023).",
+                "Students should study only on the night before a test."
+              ]
+            },
+            {
+              "s": "Original (Bautista, 2016): \"Carabaos were once the main source of farm power in the Philippines.\"",
+              "a": "Bautista (2016) writes that Filipino farmers used to depend mostly on carabaos to work their fields.",
+              "o": [
+                "Carabaos were once the main source of farm power in the Philippines.",
+                "Carabaos were formerly the main source of farm power in the Philippines (Bautista, 2016).",
+                "Filipino farmers have never used carabaos."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cite",
+          "label": "What needs a citation",
+          "q": "Which statement needs a citation in a research paper?",
+          "w": 6,
+          "rule": "Cite specific numbers, research findings, quotations and other people's opinions or ideas. Common knowledge that is widely known and easy to check in many places does not need a citation.",
+          "ex": "No citation: Manila is the capital of the Philippines. Citation needed: A 2022 survey found that 64% of students in our town walk to school.",
+          "items": [
+            {
+              "a": "A 2022 survey found that 64% of students in our town walk to school.",
+              "o": [
+                "Manila is the capital of the Philippines.",
+                "The Philippines is made up of many islands.",
+                "Water boils when it is heated enough."
+              ]
+            },
+            {
+              "a": "One study estimated that the river's fish catch fell by a third in ten years.",
+              "o": [
+                "Rivers flow toward the sea.",
+                "Fish live in water.",
+                "José Rizal is a national hero of the Philippines."
+              ]
+            },
+            {
+              "a": "Dr. Lopez argues that school gardens improve students' attitudes toward vegetables.",
+              "o": [
+                "Vegetables grow from seeds.",
+                "Schools have classrooms.",
+                "The sun rises in the east."
+              ]
+            },
+            {
+              "a": "\"Education is the foundation of a free society,\" wrote the historian in her book.",
+              "o": [
+                "Students go to school to learn.",
+                "Books are made of paper.",
+                "There are seven days in a week."
+              ]
+            },
+            {
+              "a": "Researchers found that students who ate breakfast scored higher on morning tests.",
+              "o": [
+                "Breakfast is the first meal of the day.",
+                "Rice is a common food in the Philippines.",
+                "Many people eat three meals a day."
+              ]
+            },
+            {
+              "a": "The city engineer reported that 40 of the town's 120 drainage canals were blocked.",
+              "o": [
+                "Heavy rain can cause floods.",
+                "Typhoons often hit the Philippines.",
+                "Canals carry water."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "parts",
+          "label": "Reading a reference",
+          "w": 6,
+          "rule": "A reference entry (APA style) usually gives the author, the year in parentheses, the title, and the publisher or website. In the text, cite the author and year: (Santos, 2021).",
+          "ex": "Santos, M. (2021). Mangroves and coastal towns. Bayani Press.  In-text: (Santos, 2021).",
+          "items": [
+            {
+              "s": "Santos, M. (2021). Mangroves and coastal towns. Bayani Press.",
+              "q": "In this reference, what is \"2021\"?",
+              "a": "The year it was published",
+              "o": [
+                "The page number",
+                "The author's age",
+                "The number of copies sold"
+              ]
+            },
+            {
+              "s": "Santos, M. (2021). Mangroves and coastal towns. Bayani Press.",
+              "q": "Which is the correct in-text citation for this source?",
+              "a": "(Santos, 2021)",
+              "o": [
+                "(Mangroves, Bayani)",
+                "(M., 2021)",
+                "(Bayani Press, Santos)"
+              ]
+            },
+            {
+              "s": "Reyes, A., & Lim, C. (2019). The history of the jeepney. Lungsod Books.",
+              "q": "Who are the authors?",
+              "a": "A. Reyes and C. Lim",
+              "o": [
+                "Lungsod Books",
+                "The jeepney",
+                "Reyes Lim and Company"
+              ]
+            },
+            {
+              "s": "Reyes, A., & Lim, C. (2019). The history of the jeepney. Lungsod Books.",
+              "q": "What is \"Lungsod Books\"?",
+              "a": "The publisher",
+              "o": [
+                "The title",
+                "The second author",
+                "The city where the authors live"
+              ]
+            },
+            {
+              "s": "Dela Cruz, R. (2020). Saving our rivers. Kalikasan Press.",
+              "q": "Which is the title of the work?",
+              "a": "Saving our rivers",
+              "o": [
+                "Dela Cruz, R.",
+                "Kalikasan Press",
+                "2020"
+              ]
+            },
+            {
+              "s": "A student copied this sentence from a book, word for word, into her report.",
+              "q": "What must she do so that it is not plagiarism?",
+              "a": "Put the words in quotation marks and cite the source.",
+              "o": [
+                "Change one or two words.",
+                "Put the sentence in bold.",
+                "Nothing, if the book is old."
+              ]
+            },
+            {
+              "s": "A student paraphrased an idea from a website in his own words.",
+              "q": "Does he still need to cite the website?",
+              "a": "Yes. The idea came from someone else.",
+              "o": [
+                "No, because he used his own words.",
+                "Only if the website is a book.",
+                "Only if he copied more than ten words."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "factop",
+          "label": "Fact or opinion in sources",
+          "w": 4,
+          "rule": "A fact can be checked against records or measurements. An opinion is a judgment or belief, often with words like best, should, beautiful or I believe. A good research paper builds its claims on facts and cites both facts and opinions.",
+          "ex": "Fact: The bridge was built in 1998. Opinion: The bridge is the ugliest in the province.",
+          "items": [
+            {
+              "q": "Which statement is a fact?",
+              "a": "The town library has 3,200 books, according to its catalog.",
+              "o": [
+                "The town library is the best place to study.",
+                "Everyone should visit the library every week.",
+                "The library's books are boring."
+              ]
+            },
+            {
+              "q": "Which statement is an opinion?",
+              "a": "The new seawall is a waste of public money.",
+              "o": [
+                "The new seawall is 2 kilometers long.",
+                "The seawall was finished in June.",
+                "The seawall cost the town ₱50 million, according to the budget report."
+              ]
+            },
+            {
+              "q": "Which statement is a fact?",
+              "a": "Mount Apo is the highest mountain in the Philippines.",
+              "o": [
+                "Mount Apo is the most beautiful mountain to climb.",
+                "Every Filipino should climb Mount Apo once.",
+                "Climbing Mount Apo is too hard for students."
+              ]
+            },
+            {
+              "q": "Which statement is an opinion?",
+              "a": "Online classes are worse than classes in school.",
+              "o": [
+                "Some schools held online classes in 2020.",
+                "Online classes need an internet connection.",
+                "Our school recorded attendance for online classes."
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    },
+    "g9-fil-mapanuri": {
+      "lang": "fil",
+      "timed": true,
+      "guide": {
+        "title": "Mapanuring pagbasa",
+        "points": [
+          "Basahin muna ang buong teksto. Saka basahin ang tanong at balikan ang bahaging tinutukoy nito.",
+          "Hinuha: hindi tuwirang sinabi pero sinusuportahan ng mga pahiwatig sa teksto. Huwag pumili ng sagot na \"maaaring totoo\" lamang.",
+          "Tono: saloobin ng may-akda (nag-aalala, nanunuya, humahanga). Layunin: kung bakit isinulat (magbigay-impormasyon, manghikayat, manlibang, magbabala).",
+          "Katotohanan: napatutunayan. Opinyon: paniniwala o paghuhusga.",
+          "Sa pagsusulit na may oras, huwag magtagal sa iisang tanong. Bumalik dito kung may oras pa."
+        ]
+      },
+      "passages": [
+        {
+          "id": "barako",
+          "title": "Ang Kapeng Barako",
+          "paras": [
+            "Ang kapeng barako ay galing sa uring Liberica, isang uri ng kape na may malalaking butil at matapang na lasa at amoy. Matagal na itong itinatanim sa Batangas at Cavite, at para sa maraming Batangueño, bahagi na ito ng kanilang pagkakakilanlan.",
+            "Noong ika-19 na siglo, ang Lipa, Batangas, ay naging isa sa malalaking pinagmumulan ng kape. Ngunit sinira ng isang sakit ng halaman ang maraming taniman, at lumipat ang maraming magsasaka sa ibang pananim.",
+            "Sa palagay ko, panahon na upang muling pahalagahan ang barako. Higit pa ito sa inumin sa umaga; ito ay pamana. Kung bibili tayo ng kape mula sa ating sariling mga magsasaka, natutulungan natin silang ipagpatuloy ang tradisyong ito."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya ng teksto?",
+              "a": "Ang kapeng barako ay may mahabang kasaysayan at nararapat muling pahalagahan.",
+              "o": [
+                "Ang Liberica ang pinakamasarap na kape sa buong mundo.",
+                "Dapat itigil ang pagtatanim ng kape sa Batangas.",
+                "Ang sakit ng halaman ay laganap pa rin hanggang ngayon."
+              ],
+              "u": true
+            },
+            {
+              "t": "fact",
+              "q": "Alin ang opinyon?",
+              "a": "Panahon na upang muling pahalagahan ang barako.",
+              "o": [
+                "Ang barako ay galing sa uring Liberica.",
+                "Itinatanim ang barako sa Batangas at Cavite.",
+                "Sinira ng isang sakit ng halaman ang maraming taniman."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang layunin ng ikatlong talata?",
+              "a": "Manghikayat na suportahan ang lokal na kape",
+              "o": [
+                "Magbigay ng datos tungkol sa sakit ng halaman",
+                "Ilarawan ang lasa ng kape",
+                "Magkuwento ng buhay ng isang magsasaka"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang mahihinuha sa talata 2?",
+              "a": "Bumaba ang produksiyon ng kape sa Lipa dahil sa sakit ng halaman.",
+              "o": [
+                "Ang Lipa ang pinakamalaking lungsod sa bansa noon.",
+                "Ayaw ng mga magsasaka sa kape.",
+                "Walang kape sa Pilipinas ngayon."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"pamana\" ay nangangahulugang…",
+              "a": "bagay o tradisyong minana sa mga ninuno",
+              "o": [
+                "murang produkto",
+                "bagong imbensiyon",
+                "inuming pampalakas"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "baybayin",
+          "title": "Ang Baybayin",
+          "paras": [
+            "Bago dumating ang mga Espanyol, may sariling paraan na ng pagsulat ang ilang pangkat sa ating kapuluan. Isa rito ang baybayin. Sa baybayin, ang bawat titik na katinig ay may kasamang tunog na \"a.\" Nilalagyan ito ng kudlit sa itaas o sa ibaba upang maging \"e/i\" o \"o/u\" ang tunog.",
+            "Isinulat sa baybayin, kasabay ng Espanyol at Tagalog sa titik Romano, ang ilang bahagi ng Doctrina Christiana, isa sa mga unang aklat na inilimbag sa Pilipinas noong 1593. Nang lumaganap ang alpabetong Romano, unti-unting nawala sa pang-araw-araw na gamit ang baybayin.",
+            "Sa kasalukuyan, makikita muli ang baybayin sa mga logo, tattoo at likhang-sining. May mga nagsasabing dapat itong ituro sa lahat ng paaralan. May iba namang nagsasabing sapat nang kilalanin ito bilang bahagi ng ating kasaysayan."
+          ],
+          "qs": [
+            {
+              "t": "struct",
+              "q": "Paano isinaayos ang teksto?",
+              "a": "Ayon sa panahon: noon, sa panahon ng Espanyol, at ngayon",
+              "o": [
+                "Ayon sa paghahambing ng dalawang bansa",
+                "Suliranin at solusyon",
+                "Mula sa pinakamahalaga hanggang sa pinakamaliit na detalye"
+              ],
+              "u": true
+            },
+            {
+              "t": "detail",
+              "q": "Ano ang gamit ng kudlit sa baybayin?",
+              "a": "Binabago nito ang tunog ng patinig ng titik.",
+              "o": [
+                "Tinatapos nito ang pangungusap.",
+                "Ginagawa nitong malaking titik ang letra.",
+                "Ipinakikita nitong pangalan ang salita."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang tono ng may-akda sa huling talata?",
+              "a": "walang kinikilingan",
+              "o": [
+                "galit",
+                "nangungutya",
+                "nagdadalamhati"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Batay sa talata 2, bakit nawala ang baybayin sa pang-araw-araw na gamit?",
+              "a": "Napalitan ito ng alpabetong Romano na lumaganap sa panahon ng Espanyol.",
+              "o": [
+                "Ipinagbawal ito ng mga Pilipino mismo.",
+                "Masyadong mahirap itong isulat sa papel.",
+                "Walang aklat na gumamit nito kailanman."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"inilimbag\" ay nangangahulugang…",
+              "a": "inimprenta",
+              "o": [
+                "isinulat sa kamay",
+                "isinalin",
+                "sinunog"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peke",
+          "title": "Bago Mo I-share",
+          "paras": [
+            "Ilang segundo lamang ang kailangan upang ibahagi ang isang post. Ngunit ang isang maling balita ay maaaring kumalat sa libu-libong tao bago pa ito maitama. Kapag napaniwala ang marami, mahirap na itong bawiin.",
+            "Bago magbahagi, magtanong muna. Sino ang sumulat nito? May binanggit bang pinagkunan? Ano ang sinasabi ng ibang mapagkakatiwalaang balitaan? Kung ang pamagat ay sumisigaw at nagpapagalit, mas dapat kang mag-ingat, dahil ang galit ang pinakamabilis kumalat.",
+            "Hindi mo kailangang maging mamamahayag upang maging responsable. Sapat nang huminto nang sandali at mag-isip. Ang daliring handang mag-share ay dapat sumunod sa isip na handang magtanong."
+          ],
+          "qs": [
+            {
+              "t": "purpose",
+              "q": "Ano ang pangunahing layunin ng teksto?",
+              "a": "Hikayatin ang mambabasa na suriin muna ang balita bago ito ibahagi",
+              "o": [
+                "Ituro kung paano gumawa ng account sa social media",
+                "Iulat ang isang tiyak na pekeng balita",
+                "Ipagbawal ang paggamit ng cellphone"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Bakit sinabi ng may-akda na mas dapat mag-ingat kapag nagpapagalit ang pamagat?",
+              "a": "Ginagamit ang matinding damdamin upang mapakalat ang balita nang hindi sinusuri.",
+              "o": [
+                "Laging totoo ang mga pamagat na nagpapagalit.",
+                "Mas mahaba ang mga balitang nagpapagalit.",
+                "Bawal magalit habang nagbabasa."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "figure",
+              "q": "Ano ang ibig sabihin ng \"Ang daliring handang mag-share ay dapat sumunod sa isip na handang magtanong\"?",
+              "a": "Mag-isip at magsuri muna bago kumilos.",
+              "o": [
+                "Gamitin ang dalawang kamay sa pag-type.",
+                "Huwag nang gumamit ng social media.",
+                "Magtanong sa kaibigan kung paano mag-share."
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang tono ng teksto?",
+              "a": "nagpapaalala at nanghihikayat",
+              "o": [
+                "nananakot",
+                "nagbibiro",
+                "nalulungkot"
+              ]
+            },
+            {
+              "t": "main",
+              "q": "Alin ang pinakaangkop na buod?",
+              "a": "Mabilis kumalat ang maling balita, kaya dapat munang suriin ang pinagmulan nito bago ibahagi.",
+              "o": [
+                "Lahat ng balita sa internet ay peke.",
+                "Mga mamamahayag lamang ang dapat magbahagi ng balita.",
+                "Mabuti ang galit dahil mabilis itong kumalat."
+              ],
+              "u": true
+            }
+          ]
+        },
+        {
+          "id": "agila",
+          "title": "Ang Haring Ibon",
+          "paras": [
+            "Ang agila ng Pilipinas ay isa sa pinakamalalaking agila sa mundo. Idineklara itong pambansang ibon noong 1995. Makikita ito sa mga kagubatan ng Mindanao, Luzon, Samar at Leyte.",
+            "Mabagal dumami ang agila. Kadalasan, iisang itlog lamang ang inilalagay ng isang pares sa loob ng dalawang taon, at matagal na inaalagaan ng mga magulang ang inakay. Kapag pinutol ang kagubatan o hinuli ang isang agila, mahirap itong mapalitan.",
+            "Kaya ang pagprotekta sa agila ay pagprotekta rin sa buong kagubatan. Kung saan may malusog na populasyon ng agila, malamang na malusog din ang kagubatan at ang maraming hayop at halamang nakatira roon."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Ano ang mahihinuha sa talata 2?",
+              "a": "Malaking kawalan ang pagkamatay ng kahit isang agila dahil mabagal itong dumami.",
+              "o": [
+                "Maraming itlog ang inilalagay ng agila bawat taon.",
+                "Hindi inaalagaan ng agila ang kanyang inakay.",
+                "Madaling magparami ng agila sa bahay."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "reason",
+              "q": "Bakit sinabi ng may-akda na ang pagprotekta sa agila ay pagprotekta rin sa kagubatan?",
+              "a": "Kailangan ng agila ng malusog at malawak na kagubatan upang mabuhay.",
+              "o": [
+                "Kumakain ang agila ng mga puno.",
+                "Ang agila ang nagtatanim ng mga puno.",
+                "Walang ibang hayop sa kagubatan."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "fact",
+              "q": "Alin ang katotohanan?",
+              "a": "Idineklarang pambansang ibon ang agila ng Pilipinas noong 1995.",
+              "o": [
+                "Ang agila ang pinakamagandang ibon sa daigdig.",
+                "Dapat makita ng bawat Pilipino ang agila.",
+                "Mas mahalaga ang agila kaysa sa lahat ng hayop."
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 2, ang \"inakay\" ay nangangahulugang…",
+              "a": "sisiw o batang ibon",
+              "o": [
+                "pugad",
+                "itlog na sira",
+                "kaaway na ibon"
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang pangunahing layunin ng teksto?",
+              "a": "Magbigay-impormasyon at ipakita kung bakit dapat protektahan ang agila",
+              "o": [
+                "Manlibang sa pamamagitan ng kuwento",
+                "Magturo kung paano manghuli ng agila",
+                "Magbenta ng larawan ng agila"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "init",
+          "title": "Ang Init ng Lungsod",
+          "paras": [
+            "Sa tanghaling tapat, parang hurno ang mga kalye ng lungsod. Ang semento at aspalto ay sumisipsip ng init ng araw at naglalabas nito hanggang gabi. Ang mga aircon naman ay nagtataboy ng mainit na hangin palabas, sa mismong kalyeng nilalakaran ng mga tao.",
+            "Kaya mas mainit ang lungsod kaysa sa kanayunang nakapaligid dito. Hindi ito problema ng ginhawa lamang. Ang matinding init ay nagdudulot ng pagkahapo, at mapanganib ito sa matatanda, sa mga bata, at sa mga manggagawang nasa labas buong araw.",
+            "May mga simpleng tugon: mga punong lumililim sa bangketa, mga bubong na mapusyaw ang kulay, at maliliit na parke sa pagitan ng mga gusali. Hindi sapat ang mga ito upang lutasin ang lahat, ngunit sa bawat puno ay may isang taong mas maginhawang makapaglalakad."
+          ],
+          "qs": [
+            {
+              "t": "struct",
+              "q": "Paano isinaayos ang teksto?",
+              "a": "Sanhi ng problema, epekto nito, at mga posibleng solusyon",
+              "o": [
+                "Kuwento ng isang tauhan mula umaga hanggang gabi",
+                "Paghahambing ng dalawang lungsod",
+                "Listahan ng mga tip sa pagluluto"
+              ],
+              "u": true
+            },
+            {
+              "t": "figure",
+              "q": "Ang \"parang hurno ang mga kalye\" ay halimbawa ng…",
+              "a": "pagtutulad",
+              "o": [
+                "pagwawangis",
+                "pagsasatao",
+                "pagmamalabis na walang paghahambing"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit binanggit ng may-akda ang mga manggagawang nasa labas buong araw?",
+              "a": "Upang ipakitang may mga taong lalong nanganganib sa init",
+              "o": [
+                "Upang hikayatin silang magpahinga sa bahay",
+                "Upang ipakitang sila ang sanhi ng init",
+                "Upang ilarawan ang kanilang trabaho"
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang tono ng huling pangungusap?",
+              "a": "makatotohanan ngunit may pag-asa",
+              "o": [
+                "galit",
+                "nangungutya",
+                "walang pakialam"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"mapusyaw\" ay nangangahulugang…",
+              "a": "maputla o hindi matingkad",
+              "o": [
+                "madilim",
+                "makintab",
+                "mabigat"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "baha",
+          "title": "Nang Umapaw ang Ilog",
+          "paras": [
+            "Alas-dos ng madaling-araw nang kumatok si Mang Kardo sa bawat bahay sa aming kalye. \"Tumataas ang ilog!\" sigaw niya. Wala siyang dalang megaphone, ngunit sapat ang lakas ng kanyang boses at ng kanyang tsinelas na tumatampisaw sa baha.",
+            "Sa loob ng isang oras, nasa ikalawang palapag na ng kapilya ang tatlumpung pamilya. Ang mga binata ang nagbuhat sa matatanda. Ang mga nanay ang nagpakulo ng tubig at nagpakain sa mga bata. May nagdala ng gitara, at bandang alas-kuwatro ay may kumakanta na.",
+            "Kinaumagahan, tubig at putik ang naiwan sa aming mga bahay. Mahirap ang mga sumunod na linggo. Ngunit tuwing naaalala ko ang gabing iyon, hindi ang baha ang una kong naiisip kundi ang tunog ng tsinelas ni Mang Kardo."
+          ],
+          "qs": [
+            {
+              "t": "pov",
+              "q": "Anong pananaw ang ginamit sa pagsasalaysay?",
+              "a": "unang panauhan, isang taga-kalye na nakasaksi",
+              "o": [
+                "ikatlong panauhan na nakaaalam ng iniisip ng lahat",
+                "pananaw ni Mang Kardo",
+                "pananaw ng isang reporter na wala roon"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Bakit tunog ng tsinelas ni Mang Kardo ang unang naaalala ng nagsasalaysay?",
+              "a": "Sumisimbolo ito sa malasakit ng kapitbahay na nagligtas sa kanila.",
+              "o": [
+                "Masyadong maingay ang tsinelas.",
+                "Nawala ang tsinelas sa baha.",
+                "Ayaw niyang alalahanin si Mang Kardo."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "char",
+              "q": "Paano ilalarawan si Mang Kardo?",
+              "a": "Mapagmalasakit at maagap",
+              "o": [
+                "Duwag at makasarili",
+                "Mayabang at maingay",
+                "Pabaya at tamad"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "theme",
+              "q": "Ano ang paksang-diwa ng teksto?",
+              "a": "Sa panahon ng sakuna, ang pagtutulungan ang higit na naaalala kaysa sa pinsala.",
+              "o": [
+                "Dapat bumili ang bawat pamilya ng megaphone.",
+                "Mas mabuting tumira sa kapilya.",
+                "Ang baha ay laging nagdudulot ng kasiyahan."
+              ],
+              "u": true
+            },
+            {
+              "t": "mood",
+              "q": "Paano nagbago ang damdamin sa talata 2?",
+              "a": "Mula sa pagkataranta tungo sa kaunting kapanatagan",
+              "o": [
+                "Mula sa saya tungo sa galit",
+                "Mula sa kapayapaan tungo sa takot",
+                "Walang pagbabago"
+              ],
+              "at": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lola",
+          "title": "Ang Sinigang ni Lola",
+          "paras": [
+            "Hindi kailanman sumukat si Lola. Isang dakot ng sampalok, \"sapat\" na asin, at kangkong hanggang \"puno na ang kaldero.\" Nang hingin ko ang kanyang resipe, tumawa lamang siya at sinabing, \"Tikman mo, apo. Ang dila mo ang panukat.\"",
+            "Tatlong beses akong nagluto bago ko nakuha ang tamang asim. Sa una, maputla ang sabaw. Sa ikalawa, napakaasim na halos mapapikit ako. Sa ikatlo, tinikman ni Lola, tumango, at hindi nagsalita. Iyon na ang pinakamataas na papuring natanggap ko.",
+            "Ngayong wala na si Lola, nagluluto pa rin ako ng sinigang tuwing Linggo. Wala pa rin akong panukat. Ngunit tuwing tumitikim ako, naririnig ko ang kanyang tawa."
+          ],
+          "qs": [
+            {
+              "t": "infer",
+              "q": "Ano ang ibig sabihin ni Lola sa \"Ang dila mo ang panukat\"?",
+              "a": "Matututo ang apo sa pamamagitan ng pagtikim at karanasan, hindi ng eksaktong sukat.",
+              "o": [
+                "Dapat bumili ang apo ng panukat.",
+                "Hindi marunong magluto si Lola.",
+                "Masama ang lasa ng sinigang."
+              ],
+              "at": [
+                0
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinakikita ng pagtango ni Lola nang walang salita?",
+              "a": "Nasiyahan siya sa luto ng apo.",
+              "o": [
+                "Galit siya sa apo.",
+                "Hindi niya natikman ang sabaw.",
+                "Pagod na siya sa pagtuturo."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "mood",
+              "q": "Ano ang damdaming nangingibabaw sa huling talata?",
+              "a": "pananabik at magiliw na pag-alaala",
+              "o": [
+                "takot",
+                "galit",
+                "pagkainip"
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "theme",
+              "q": "Ano ang paksang-diwa ng teksto?",
+              "a": "Nabubuhay ang alaala ng mahal sa buhay sa mga itinuro niya sa atin.",
+              "o": [
+                "Mahirap magluto ng sinigang.",
+                "Mas mabuti ang resipeng may eksaktong sukat.",
+                "Ang kangkong ay masustansiyang gulay."
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 1, ang \"dakot\" ay…",
+              "a": "dami na kayang hawakan ng isang palad",
+              "o": [
+                "isang kutsarita",
+                "isang kilo",
+                "isang basong tubig"
+              ],
+              "at": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wika",
+          "title": "Wika at Pagkakakilanlan",
+          "paras": [
+            "Higit sa isandaang wika ang sinasalita sa Pilipinas. Bawat isa ay may sariling mga salita para sa mga bagay na mahalaga sa mga nagsasalita nito: ang mga uri ng bigas, ang galaw ng dagat, ang ugnayan ng magkakamag-anak.",
+            "Kapag namatay ang isang wika, hindi lamang mga salita ang nawawala. Nawawala rin ang mga kuwento, awit at kaalamang minana sa loob ng maraming henerasyon, mga bagay na hindi ganap na maisasalin sa ibang wika.",
+            "Hindi kailangang mamili sa pagitan ng sariling wika at ng Filipino o Ingles. Maaaring matuto ang isang bata ng tatlong wika. Ang mahalaga ay hindi niya ikahiya ang wikang una niyang narinig sa kanyang ina."
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya ng teksto?",
+              "a": "Mahalagang ingatan ang mga katutubong wika dahil dala nito ang kaalaman at pagkakakilanlan ng isang pamayanan.",
+              "o": [
+                "Dapat Ingles lamang ang ituro sa paaralan.",
+                "Iisang wika lamang ang dapat gamitin sa Pilipinas.",
+                "Madaling isalin ang lahat ng salita sa ibang wika."
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Batay sa talata 3, ano ang malamang na pananaw ng may-akda sa pag-aaral ng maraming wika?",
+              "a": "Mabuti ito, basta hindi ikinahihiya ang sariling wika.",
+              "o": [
+                "Masama ito dahil nalilito ang bata.",
+                "Dapat itong ipagbawal.",
+                "Para lamang ito sa mayayaman."
+              ],
+              "at": [
+                2
+              ],
+              "u": true
+            },
+            {
+              "t": "reason",
+              "q": "Bakit sinabi ng may-akda na hindi lamang mga salita ang nawawala kapag namatay ang isang wika?",
+              "a": "Kasama ring nawawala ang mga kuwento at kaalamang nakapaloob dito.",
+              "o": [
+                "Dahil nawawala rin ang mga aklat ng diksiyonaryo.",
+                "Dahil lumilipat ng tirahan ang mga tao.",
+                "Dahil wala nang gustong mag-aral."
+              ],
+              "at": [
+                1
+              ]
+            },
+            {
+              "t": "tone",
+              "q": "Ano ang tono ng teksto?",
+              "a": "mahinahon at nanghihikayat",
+              "o": [
+                "galit at nagbabanta",
+                "nagbibiro",
+                "malungkot at walang pag-asa"
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"ikahiya\" ay nangangahulugang…",
+              "a": "makaramdam ng hiya dahil dito",
+              "o": [
+                "ipagmalaki",
+                "kalimutan nang tuluyan",
+                "ituro sa iba"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "palayan",
+          "title": "Ang Hagdan-hagdang Palayan",
+          "paras": [
+            "Sa kabundukan ng Ifugao ay may mga palayang inukit sa gilid ng bundok, patong-patong na parang hagdan paakyat sa langit. Hinukay at itinayo ang mga ito ng mga ninuno ng mga Ifugao gamit ang kanilang mga kamay at simpleng kasangkapan.",
+            "Hindi lamang ganda ang kahanga-hanga rito. May mahusay na sistema ng patubig na dumadaloy mula sa kagubatan sa itaas, pababa sa bawat baitang ng palayan. Kaya ang pag-iingat sa kagubatan ay pag-iingat din sa palayan.",
+            "Noong 1995, isinama ng UNESCO ang mga palayang ito sa talaan ng World Heritage. Ngunit maraming kabataang Ifugao ang lumilipat na sa lungsod upang magtrabaho, at may mga palayang napapabayaan. Ang tanong ngayon: sino ang mag-aalaga sa pamanang ito?"
+          ],
+          "qs": [
+            {
+              "t": "main",
+              "q": "Ano ang pangunahing ideya ng teksto?",
+              "a": "Kahanga-hanga ang hagdan-hagdang palayan, ngunit nanganganib ito dahil kaunti na ang nag-aalaga.",
+              "o": [
+                "Ang UNESCO ang nagtayo ng mga palayan.",
+                "Mas mabuting magtrabaho sa lungsod kaysa magsaka.",
+                "Walang patubig ang mga palayan."
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang mahihinuha sa talata 2?",
+              "a": "Kapag nasira ang kagubatan sa itaas, maaapektuhan ang tubig ng mga palayan.",
+              "o": [
+                "Hindi kailangan ng tubig ang palay.",
+                "Ang kagubatan ay itinanim noong 1995.",
+                "Ang palayan ang pinagmumulan ng tubig ng kagubatan."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "purpose",
+              "q": "Bakit nagtapos ang teksto sa isang tanong?",
+              "a": "Upang pag-isipin ang mambabasa tungkol sa kinabukasan ng palayan",
+              "o": [
+                "Upang ipakitang hindi alam ng may-akda ang sagot sa lahat",
+                "Upang magbigay ng pagsusulit",
+                "Upang lituhin ang mambabasa"
+              ],
+              "at": [
+                2
+              ]
+            },
+            {
+              "t": "figure",
+              "q": "Ang \"parang hagdan paakyat sa langit\" ay halimbawa ng…",
+              "a": "pagtutulad",
+              "o": [
+                "pagsasatao",
+                "pagtawag",
+                "pag-uyam"
+              ],
+              "at": [
+                0
+              ]
+            },
+            {
+              "t": "word",
+              "q": "Sa talata 3, ang \"napapabayaan\" ay nangangahulugang…",
+              "a": "hindi naaalagaan",
+              "o": [
+                "ipinagbibili",
+                "pinalalawak",
+                "pinagagaling"
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cellphone",
+          "title": "Liham sa Aking Cellphone",
+          "paras": [
+            "Mahal kong Cellphone, salamat sa lahat. Salamat sa paggising mo sa akin tuwing alas-sais, at sa pagpapaalala mo sa akin tuwing alas-sais y medya, alas-siyete, at alas-siyete y kinse, na late na ako.",
+            "Salamat din sa pagtuturo mo sa akin ng napakaraming bagay: kung paano magluto ng ulam na hindi ko kailanman lulutuin, kung ano ang kinain ng kaklase ko kahapon, at kung aling artista ang nag-away nitong linggo. Dahil sa iyo, alam ko ang lahat, maliban sa sagot sa takdang-aralin ko sa Matematika.",
+            "Kaya ngayong gabi, magpapahinga muna tayo. Ilalagay kita sa kabilang kuwarto. Huwag kang magtampo. Babalikan kita bukas, pagkatapos kong matapos ang takdang-aralin."
+          ],
+          "qs": [
+            {
+              "t": "tone",
+              "q": "Ano ang tono ng liham?",
+              "a": "pabirong nangungutya",
+              "o": [
+                "seryoso at malungkot",
+                "galit na galit",
+                "takot at nangangamba"
+              ],
+              "u": true
+            },
+            {
+              "t": "purpose",
+              "q": "Ano ang tunay na layunin ng may-akda?",
+              "a": "Magpatawa habang ipinakikita kung paano nakagagambala ang cellphone sa pag-aaral",
+              "o": [
+                "Magpasalamat nang taos-puso sa isang tunay na kaibigan",
+                "Magbenta ng bagong cellphone",
+                "Magturo ng pagluluto"
+              ],
+              "u": true
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang ipinahihiwatig ng \"alam ko ang lahat, maliban sa sagot sa takdang-aralin ko\"?",
+              "a": "Maraming walang kuwentang impormasyon ang nakukuha niya, pero hindi ang mahalaga.",
+              "o": [
+                "Napakatalino ng may-akda.",
+                "Walang takdang-aralin ang may-akda.",
+                "Itinuturo ng cellphone ang Matematika."
+              ],
+              "at": [
+                1
+              ],
+              "u": true
+            },
+            {
+              "t": "figure",
+              "q": "Ang pagsulat ng liham sa isang cellphone na parang tao ay halimbawa ng…",
+              "a": "pagsasatao",
+              "o": [
+                "pagtutulad",
+                "pagmamalabis",
+                "paghahambing ng datos"
+              ]
+            },
+            {
+              "t": "infer",
+              "q": "Ano ang pasya ng may-akda sa huling talata?",
+              "a": "Ilalayo muna niya ang cellphone upang makapag-aral.",
+              "o": [
+                "Itatapon na niya ang cellphone.",
+                "Bibili siya ng bagong cellphone.",
+                "Hindi na siya mag-aaral kailanman."
+              ],
+              "at": [
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "say": {
+        "en": [],
+        "fil": []
+      },
+      "pics": []
+    }
+  },
+  "assets": []
+}
