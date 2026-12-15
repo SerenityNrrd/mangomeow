@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks'
 import { Cat } from '../Art'
-import { SKILLS, skillById, STAGES, stageOf, type Stage, type Subject } from '../lib/skills'
+import { isYoung, SKILLS, skillById, STAGES, stageOf, type Stage, type Subject } from '../lib/skills'
 import { level, PASS } from '../lib/mastery'
 import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, learnerStage, pendingCount, saveLearner, sendParentEmail, setStage, sync, type Learner } from '../lib/store'
 import { SignInCard } from './SignIn'
@@ -10,7 +10,7 @@ import { ReadAloud } from '../lessons/ReadAloud'
 import { canHear, voiceOn } from '../lib/listen'
 import { VoiceSetup } from './VoiceSetup'
 import { dueReviews, everPassed } from '../lib/review'
-import { connectionType, daysAgo, downloadPacks, isSaved, lessonContent, listPacks, savedPacks, WEEK_MS, weekPacks, type PackInfo } from '../lib/packs'
+import { connectionType, daysAgo, downloadPacks, downloadVoices, isSaved, lessonBytes, lessonContent, listPacks, missingVoices, savedPacks, setVoiceDownloads, voiceDownloads, voicesWithoutAsking, WEEK_MS, weekPacks, type PackInfo, type VoiceDownloads } from '../lib/packs'
 
 // Eye rest: after 20 minutes of lessons, pause for 20 seconds and look far away (the 20-20-20 rule).
 const REST_EVERY_MS = 20 * 60 * 1000
@@ -282,6 +282,10 @@ function WeekCard({ stage }: { stage: Stage }) {
   const [packs, setPacks] = useState<PackInfo[]>([])
   const [progress, setProgress] = useState<number | null>(null)
   const [err, setErr] = useState('')
+  // "Not now" holds until the app is next opened, so the question doesn't come back every time the road shows.
+  const [later, setLaterState] = useState(() => sessionStorage.getItem('mm.voicelater') === '1')
+  const setLater = (v: boolean) => { setLaterState(v); try { v ? sessionStorage.setItem('mm.voicelater', '1') : sessionStorage.removeItem('mm.voicelater') } catch { /* ignore */ } }
+  const [pref, setPref] = useState<VoiceDownloads>(voiceDownloads())
   const [, bump] = useState(0)
   useEffect(() => { void listPacks().then(all => setPacks(weekPacks(all, stage))) }, [stage])
   if (!packs.length) return null
@@ -289,17 +293,24 @@ function WeekCard({ stage }: { stage: Stage }) {
   const missing = packs.filter(p => !isSaved(p.id))
   const oldest = Math.min(...packs.filter(p => saved[p.id]).map(p => saved[p.id].savedAt))
   const stale = !missing.length && Date.now() - oldest > WEEK_MS
-  const size = missing.reduce((n, p) => n + p.bytes, 0)
   const net = connectionType()
-  async function get() {
+  // Voices come along without asking only on Wi-Fi, or when the family chose "always".
+  const auto = voicesWithoutAsking()
+  const todo = missing.length ? missing : packs
+  const size = todo.reduce((n, p) => n + (auto && pref !== 'never' ? p.bytes : lessonBytes(p)), 0)
+  const voices = missingVoices(packs)
+  const run = async (job: (on: (d: number, t: number) => void) => Promise<void>) => {
     setErr(''); setProgress(0)
-    try {
-      await downloadPacks(missing.length ? missing : packs, (d, t) => setProgress(Math.round((d / t) * 100)))
-      setProgress(null); bump(n => n + 1)
-    } catch { setProgress(null); setErr('The download stopped. Try again when the Wi-Fi is stronger.') }
+    try { await job((d, t) => setProgress(Math.round((d / t) * 100))); setProgress(null); bump(n => n + 1) }
+    catch { setProgress(null); setErr('The download stopped. Try again when the signal is stronger.') }
   }
+  const get = () => run(on => downloadPacks(todo, on, auto && pref !== 'never'))
+  const getVoices = () => run(on => downloadVoices(packs, on))
+  const choose = (v: VoiceDownloads) => { setVoiceDownloads(v); setPref(v) }
   const ready = !missing.length
   const weeks = [...new Set(packs.map(p => p.week))]
+  // After the lessons are saved: offer the voices that are still missing, unless the family said never.
+  const askVoices = ready && voices.urls.length > 0 && pref !== 'never' && progress === null
   return (
     <div class={'week' + (ready && !stale ? ' ready' : '')}>
       <div>
@@ -308,13 +319,39 @@ function WeekCard({ stage }: { stage: Stage }) {
         <span>
           {ready
             ? stale ? `Saved ${daysAgo(oldest)} days ago. Next time you're on Wi-Fi, tap Update.` : `Saved on this phone. Learn all week with no mobile data.`
-            : `About ${Math.max(1, Math.round(size / 1024))} KB. Get it once, then learn all week with no mobile data.`}
+            : `About ${formatBytes(size)}. Get it once, then learn all week with no mobile data.`}
         </span>
         {!ready && net === 'cellular' && <span class="warn">You're on mobile data now. It's cheaper to wait for Wi-Fi.</span>}
         {err && <span class="err">{err}</span>}
       </div>
       {progress !== null ? <div class="prog big" role="progressbar" aria-valuenow={progress}><i style={{ width: progress + '%' }} /></div>
-        : (!ready || stale) && <button class="btn" disabled={!navigator.onLine} onClick={get}>{!navigator.onLine ? 'Needs Wi-Fi' : stale ? 'Update' : "Get this week's lessons"}</button>}
+        : (!ready || stale) && <button class="btn" disabled={!navigator.onLine} onClick={get}>{!navigator.onLine ? 'Needs a signal' : stale ? 'Update' : "Get this week's lessons"}</button>}
+      {askVoices && !stale && (later ? (
+        <button class="linkbtn" disabled={!navigator.onLine} onClick={() => setLater(false)}>Add voices ({formatBytes(voices.bytes)})</button>
+      ) : (
+        <div class="voices" role="group" aria-labelledby="vq">
+          <b id="vq">Download the voices too?</b>
+          <span>
+            About {formatBytes(voices.bytes)} more. Lessons work without them: the phone's own voice reads aloud instead, if it has one.
+            {isYoung(stage) && ' Young children learn letter sounds by hearing them, so voices are recommended for this level.'}
+          </span>
+          <span class="warn">{net === 'cellular' ? "You're on mobile data now." : net === 'wifi' ? '' : "This phone doesn't tell us whether it's on Wi-Fi or mobile data."}</span>
+          <div class="row">
+            <button class="btn" disabled={!navigator.onLine} onClick={getVoices}>Download voices</button>
+            <button class="btn alt" onClick={() => setLater(true)}>Not now</button>
+          </div>
+        </div>
+      ))}
+      {(ready && (askVoices || pref === 'never') || pref !== 'ask') && (
+        <details class="vpref">
+          <summary>Voice downloads: {pref === 'always' ? 'always' : pref === 'never' ? 'off' : 'ask me when not on Wi-Fi'}</summary>
+          <div role="radiogroup" aria-label="When to download voices">
+            {([['ask', 'Ask me first when not on Wi-Fi'], ['always', 'Always download voices, even on mobile data'], ['never', "Never download voices (use the phone's own voice)"]] as [VoiceDownloads, string][]).map(([k, label]) => (
+              <label key={k}><input type="radio" name="vdl" checked={pref === k} onChange={() => choose(k)} /> {label}</label>
+            ))}
+          </div>
+        </details>
+      )}
     </div>
   )
 }

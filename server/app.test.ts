@@ -94,6 +94,10 @@ test('packs are listed with their size, by level then week', async () => {
   const g1 = packs.filter(p => p.grade === '1')
   assert.deepEqual(g1.map(p => p.id), ['grade1-week1', 'grade1-week2', 'grade1-week3', 'grade1-week4'])
   assert.ok(g1[0].bytes > 100)
+  // Voice clips are counted on their own, so families can choose to skip them.
+  const g2 = packs.find(p => p.id === 'grade2-math-week1')!
+  assert.ok(g2.voiceBytes > 0 && g2.voiceBytes < g2.bytes, 'voice size is part of the total')
+  assert.equal(packs.find(p => p.id === 'grade7-math-week1')!.voiceBytes, 0)
   const order = { prek1: 0, prek2: 1, k: 2, '1': 3, '2': 4, '3': 5, '4': 6, '5': 7, '6': 8, '7': 9, '8': 10, '9': 11, '10': 12, '11': 13, '12': 14 } as Record<string, number>
   for (let i = 1; i < packs.length; i++) assert.ok(order[packs[i - 1].grade] <= order[packs[i].grade], 'levels in order')
   const res = await (await createApi(openDb(':memory:'), packs).request('/packs')).json()

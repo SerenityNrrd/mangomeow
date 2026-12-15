@@ -19,7 +19,8 @@ export const MAX_SEATS = 60
 /** Data with no activity for this long is deleted automatically (about 13 months, one school year plus a summer). */
 export const RETENTION_MS = 400 * 24 * 3600 * 1000
 
-export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; assets: string[] }
+/** bytes = the pack file and all its media; voiceBytes = the part of that which is voice clips (optional to download). */
+export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; voiceBytes: number; assets: string[] }
 
 /** Reads every pack once at startup. Size = pack file + its media, so families see the cost before downloading. */
 export function loadPacks(dir: string): PackInfo[] {
@@ -28,8 +29,10 @@ export function loadPacks(dir: string): PackInfo[] {
   return files.map(f => {
     const pack = JSON.parse(readFileSync(join(dir, f), 'utf8'))
     const assets: string[] = pack.assets ?? []
-    const assetBytes = assets.reduce((n, url) => { try { return n + statSync(join(dir, url.replace(/^\/packs\//, ''))).size } catch { return n } }, 0)
-    return { id: pack.id, title: pack.title, grade: String(pack.grade ?? ''), week: pack.week, skills: pack.skills, url: `/packs/${f}`, bytes: statSync(join(dir, f)).size + assetBytes, assets }
+    const size = (url: string) => { try { return statSync(join(dir, url.replace(/^\/packs\//, ''))).size } catch { return 0 } }
+    const assetBytes = assets.reduce((n, url) => n + size(url), 0)
+    const voiceBytes = assets.filter(url => url.endsWith('.mp3')).reduce((n, url) => n + size(url), 0)
+    return { id: pack.id, title: pack.title, grade: String(pack.grade ?? ''), week: pack.week, skills: pack.skills, url: `/packs/${f}`, bytes: statSync(join(dir, f)).size + assetBytes, voiceBytes, assets }
   }).sort((a, b) => (LEVEL[a.grade] ?? 99) - (LEVEL[b.grade] ?? 99) || a.week - b.week || a.id.localeCompare(b.id))
 }
 

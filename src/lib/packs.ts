@@ -1,19 +1,52 @@
 // Weekly lesson packs: download a week of lessons on Wi-Fi, then learn with no mobile data.
 // The pack's lesson content is kept in localStorage (small JSON, read instantly);
 // its media and the app itself are kept in Cache Storage, which the service worker serves offline.
+// A week comes in two parts: the lessons (text and pictures, always) and the voices (recorded clips, optional).
+// Voices never use mobile data unless a grown-up says so: on Wi-Fi they come with the lessons, otherwise we ask.
 import { SKILLS, skillById, type Stage } from './skills'
 import { getMastery, sync } from './store'
 import { PASS } from './mastery'
 
-export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; assets: string[] }
+export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; voiceBytes?: number; assets: string[] }
 export interface Pack { id: string; title: string; week: number; skills: string[]; lessons: Record<string, any>; assets: string[] }
-interface Saved { pack: Pack; savedAt: number; bytes: number }
+/** clips: the voice clips saved for this pack. Packs saved before voices were optional have none listed: all of theirs were saved. */
+interface Saved { pack: Pack; savedAt: number; bytes: number; clips?: string[] }
 
 export const PACK_CACHE = 'mangomeow-packs'
 export const WEEK_MS = 7 * 24 * 3600 * 1000
 
 const readSaved = (): Record<string, Saved> => { try { return JSON.parse(localStorage.getItem('mm.packs') || '{}') } catch { return {} } }
-const writeSaved = (v: Record<string, Saved>) => { try { localStorage.setItem('mm.packs', JSON.stringify(v)) } catch { /* full */ } }
+const writeSaved = (v: Record<string, Saved>) => { clipSet = null; try { localStorage.setItem('mm.packs', JSON.stringify(v)) } catch { /* full */ } }
+
+export const isClip = (url: string) => url.endsWith('.mp3')
+const clipsOf = (s: Saved) => s.clips ?? s.pack.assets.filter(isClip)
+let clipSet: Set<string> | null = null
+/** Every voice clip saved on this phone (read once, then kept until packs change). */
+export function savedClips(): Set<string> {
+  if (!clipSet) clipSet = new Set(Object.values(readSaved()).flatMap(clipsOf))
+  return clipSet
+}
+if (typeof window !== 'undefined') window.addEventListener('storage', e => { if (e.key === 'mm.packs') clipSet = null })
+
+/** When voice clips may download: ask first when not on Wi-Fi (the default), always, or never. */
+export type VoiceDownloads = 'ask' | 'always' | 'never'
+export const voiceDownloads = (): VoiceDownloads => { const v = localStorage.getItem('mm.voicedl'); return v === 'always' || v === 'never' ? v : 'ask' }
+export const setVoiceDownloads = (v: VoiceDownloads) => { try { localStorage.setItem('mm.voicedl', v) } catch { /* ignore */ } }
+/** Whether voices may download now without asking. */
+export const voicesWithoutAsking = () => voiceDownloads() === 'always' || (voiceDownloads() === 'ask' && connectionType() === 'wifi')
+
+/** Size of a pack without its voices. */
+export const lessonBytes = (p: PackInfo) => p.bytes - (p.voiceBytes ?? 0)
+/** Voice clips of these packs not yet on the phone, and roughly how big they are. */
+export function missingVoices(packs: PackInfo[]): { urls: string[]; bytes: number } {
+  const have = savedClips(); const urls: string[] = []; let bytes = 0
+  for (const p of packs) {
+    const clips = p.assets.filter(isClip), miss = clips.filter(u => !have.has(u))
+    urls.push(...miss)
+    if (clips.length) bytes += (p.voiceBytes ?? 0) * (miss.length / clips.length)
+  }
+  return { urls, bytes: Math.round(bytes) }
+}
 
 export const savedPacks = readSaved
 export const isSaved = (id: string) => !!readSaved()[id]
@@ -59,9 +92,22 @@ export function connectionType(): 'wifi' | 'cellular' | 'unknown' {
   return c.type === 'wifi' || c.type === 'ethernet' ? 'wifi' : c.type === 'cellular' ? 'cellular' : 'unknown'
 }
 
-/** Downloads packs, keeps the app itself for offline use, and sends queued answers in the same trip. */
-export async function downloadPacks(packs: PackInfo[], onProgress: (done: number, total: number) => void): Promise<void> {
-  const total = packs.reduce((n, p) => n + p.bytes, 0)
+/** Saves one file in the pack cache, skipping it if it is already there. Returns the bytes fetched. */
+async function save(cache: Cache | null, url: string): Promise<number> {
+  if (await cache?.match(url)) return 0
+  const r = await fetch(url)
+  if (!r.ok) throw new Error(`Could not download ${url}`)
+  const blob = await r.blob()
+  await cache?.put(url, new Response(blob, { headers: r.headers }))
+  return blob.size
+}
+
+/**
+ * Downloads packs: lessons and pictures always, voice clips only with `voices`.
+ * Keeps the app itself for offline use, and sends queued answers in the same trip.
+ */
+export async function downloadPacks(packs: PackInfo[], onProgress: (done: number, total: number) => void, voices = false): Promise<void> {
+  const total = packs.reduce((n, p) => n + (voices ? p.bytes : lessonBytes(p)), 0)
   let done = 0
   const saved = readSaved()
   const cache = 'caches' in self ? await caches.open(PACK_CACHE) : null
@@ -70,14 +116,16 @@ export async function downloadPacks(packs: PackInfo[], onProgress: (done: number
     if (!res.ok) throw new Error(`Could not download ${info.title}`)
     const text = await res.text()
     done += text.length; onProgress(done, total)
-    for (const url of info.assets) {
-      const r = await fetch(url)
-      if (!r.ok) throw new Error(`Could not download ${url}`)
-      const blob = await r.blob()
-      await cache?.put(url, new Response(blob, { headers: r.headers }))
-      done += blob.size; onProgress(done, total)
+    const pack: Pack = JSON.parse(text)
+    for (const url of pack.assets.filter(u => !isClip(u))) { done += await save(cache, url); onProgress(done, total) }
+    // Clips saved before stay saved (they are still in the cache); new ones come only with `voices`.
+    const before = new Set(saved[info.id] ? clipsOf(saved[info.id]) : [])
+    const clips: string[] = []
+    for (const url of pack.assets.filter(isClip)) {
+      if (voices) { done += await save(cache, url); onProgress(done, total); clips.push(url) }
+      else if (before.has(url)) clips.push(url)
     }
-    saved[info.id] = { pack: JSON.parse(text), savedAt: Date.now(), bytes: info.bytes }
+    saved[info.id] = { pack, savedAt: Date.now(), bytes: info.bytes, clips }
   }
   writeSaved(saved)
   // Ask the browser not to clear our storage when the phone runs low on space.
@@ -85,6 +133,22 @@ export async function downloadPacks(packs: PackInfo[], onProgress: (done: number
   // Make sure the app itself is stored too (the service worker does the work).
   try { navigator.serviceWorker?.controller?.postMessage('cache-shell') } catch { /* no service worker */ }
   await sync()
+}
+
+/** Adds the voices to packs already saved. */
+export async function downloadVoices(packs: PackInfo[], onProgress: (done: number, total: number) => void): Promise<void> {
+  const { bytes: total } = missingVoices(packs)
+  let done = 0
+  const saved = readSaved()
+  const cache = 'caches' in self ? await caches.open(PACK_CACHE) : null
+  for (const info of packs) {
+    const s = saved[info.id]
+    if (!s) continue
+    const clips = s.pack.assets.filter(isClip)
+    for (const url of clips) { done += await save(cache, url); onProgress(Math.min(done, total), total || 1) }
+    s.clips = clips
+    writeSaved(saved)
+  }
 }
 
 export function removePack(id: string) {

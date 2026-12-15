@@ -27,7 +27,7 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 - **Every round is new:** questions are made at random from rules and pools (14 counting things, every colour and shape taught, about 15 to 25 picture words per reading skill), so a child who repeats a unit many times keeps getting new questions.
 - **Pictures** are small hand-drawn SVGs in `packs/media/pics/` (about 1 KB each) that download with the week's packs. Each lesson lists them in `pics`, and the phrases it speaks in `say`; `npm run voices` records the phrases and lists both in the pack's `assets`.
 
-**Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. Words, syllables, letter sounds and numbers are read by recorded neural voices (Philippine English and Filipino) that come inside the packs, so they play offline. The phone's own voice is only a fallback for anything without a clip. The first visit is about 80 KB (the server sends text gzipped).
+**Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. Words, syllables, letter sounds and numbers are read by recorded neural voices (Philippine English and Filipino), so they play offline. A week downloads in two parts: the lessons (text and pictures, usually under 0.2 MB) and the voices (the clips, up to about 1.7 MB). Voices never use mobile data without a grown-up's say: on Wi-Fi they come with the lessons; otherwise, or when the phone doesn't say which it is on (iPhones never do), the week card asks first. The answer can be "ask me" (default), "always" or "never", and is kept on the phone (`mm.voicedl`). Without saved clips the phone's own voice reads aloud, and a clip is only fetched over the network on Wi-Fi or with "always". The first visit is about 80 KB (the server sends text gzipped).
 
 **Teacher sync:** only children who joined a class, with a parent, guardian or teacher's consent, send anything. Answers queue on the phone and go in one batch in a compact format of about 4 bytes per answer (`src/lib/wire.ts`), well under 1 KB a week.
 
@@ -133,7 +133,7 @@ To back up, copy `/data/mangomeow.db` from the volume.
 | `POST /api/classes` `{name}` | Make a class. Returns `{code, teacherKey, name}`. |
 | `GET /api/classes/:code/exists` | Check a join code. |
 | `GET /api/classes/:code` + header `x-teacher-key` | Class grid: nickname and mastery per skill. |
-| `GET /api/packs` | Weekly packs with sizes. |
+| `GET /api/packs` | Weekly packs with sizes (`bytes` in all, `voiceBytes` of that in voice clips). |
 | `DELETE /api/classes/:code` + header `x-teacher-key` | Delete a class and all its learners' data. |
 | `POST /api/sync` `{id, n, c, k, a}` | Send queued answers (class members with consent only; `a` is the compact format). |
 | `POST /api/signin` `{code}` | Sign in with a card code; returns the learner and saved answers. |
