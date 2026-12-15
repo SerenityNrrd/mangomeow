@@ -4,7 +4,8 @@
   "grade": "1",
   "week": 4,
   "skills": [
-    "add20"
+    "add20",
+    "g1-spell"
   ],
   "lessons": {
     "add20": {
@@ -13,6 +14,56 @@
         "fil": "Ilan lahat? Buuin muna ang 10.",
         "a": 8,
         "b": 5
+      }
+    },
+    "g1-spell": {
+      "lang": "en",
+      "from": [
+        "cvc-a",
+        "cvc-i"
+      ],
+      "words": [
+        "cat",
+        "map",
+        "bag",
+        "can",
+        "sad",
+        "ham",
+        "van",
+        "cap",
+        "pin",
+        "sit",
+        "big",
+        "lip",
+        "pig",
+        "zip",
+        "win",
+        "tin"
+      ],
+      "say": {
+        "en": [
+          "Listen, then spell the word.",
+          "Look at the word. Say each sound. Cover it, then write it.",
+          "cat",
+          "map",
+          "bag",
+          "can",
+          "sad",
+          "ham",
+          "van",
+          "cap",
+          "pin",
+          "sit",
+          "big",
+          "lip",
+          "pig",
+          "zip",
+          "win",
+          "tin"
+        ],
+        "fil": [
+          "Tama!"
+        ]
       }
     }
   },
@@ -38,6 +89,25 @@
     "/packs/media/en/7.mp3",
     "/packs/media/en/8.mp3",
     "/packs/media/en/9.mp3",
-    "/packs/media/en/and.mp3"
+    "/packs/media/en/and.mp3",
+    "/packs/media/en/bag.mp3",
+    "/packs/media/en/big.mp3",
+    "/packs/media/en/can.mp3",
+    "/packs/media/en/cap.mp3",
+    "/packs/media/en/cat.mp3",
+    "/packs/media/en/ham.mp3",
+    "/packs/media/en/lip.mp3",
+    "/packs/media/en/listen-then-spell-the-word.mp3",
+    "/packs/media/en/look-at-the-word-say-each-sound-cover-it-then-write-it.mp3",
+    "/packs/media/en/map.mp3",
+    "/packs/media/en/pig.mp3",
+    "/packs/media/en/pin.mp3",
+    "/packs/media/en/sad.mp3",
+    "/packs/media/en/sit.mp3",
+    "/packs/media/en/tin.mp3",
+    "/packs/media/en/van.mp3",
+    "/packs/media/en/win.mp3",
+    "/packs/media/en/zip.mp3",
+    "/packs/media/fil/tama.mp3"
   ]
 }

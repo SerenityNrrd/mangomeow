@@ -6,8 +6,12 @@ import { listen, matchNumber, matchWord, problemText, voiceOn, voicePrefs, warm 
 import type { Lang } from '../lib/voice'
 import type { Item } from './parts'
 
-/** How an engine's questions can be answered besides tapping. */
-export interface Input { say?: boolean; type?: 'number' | 'word' }
+/**
+ * How an engine's questions can be answered besides tapping. `only`: typing is the way to answer, with no choices
+ * to tap (spelling: picking the right spelling is a different skill). `draw`: the engine's `Act` is the way to answer
+ * (tracing), with the choices kept for a child who skips it.
+ */
+export interface Input { say?: boolean; type?: 'number' | 'word'; only?: boolean; draw?: boolean }
 
 export const Mic = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" fill="currentColor" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
 const Keys = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" stroke="currentColor" stroke-width="2" fill="none" /><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
@@ -23,7 +27,10 @@ export function AnswerTools({ item, input, open, onAnswer }: { item: Item; input
   const [offer, setOffer] = useState<string | number | null>(null)
   const [msg, setMsg] = useState('')
   const stop = useRef<() => void>()
+  const box = useRef<HTMLInputElement>(null)
   useEffect(() => { if (say) warm(lang); return () => stop.current?.() }, [])
+  // The autofocus attribute only works on page load: a box that opens with the question takes the focus itself.
+  useEffect(() => { if (typing) box.current?.focus() }, [typing])
   if (!say && !input.type) return null
 
   function hear() {
@@ -64,7 +71,7 @@ export function AnswerTools({ item, input, open, onAnswer }: { item: Item; input
       )}
       {typing && offer === null && (
         <form class="typed" onSubmit={submit}>
-          <input value={text} aria-label="Type your answer" autoFocus autoComplete="off" autoCapitalize="off" spellcheck={false}
+          <input ref={box} value={text} aria-label="Type your answer" autoFocus autoComplete="off" autoCapitalize="off" spellcheck={false}
             inputMode={input.type === 'number' ? 'decimal' : 'text'} maxLength={input.type === 'number' ? 10 : 24}
             onInput={e => setText(input.type === 'number' ? e.currentTarget.value.replace(/[^\d.,\s-]/g, '') : e.currentTarget.value)} />
           <button class="btn" disabled={!text.trim()}>OK</button>

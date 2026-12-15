@@ -23,4 +23,9 @@ export const G23_READ: Skill[] = [
   // Grade 3, Filipino: phonics step 6, then main idea, summary and reading with expression.
   { id: 'g3-fil-salita', stage: 'g3', subject: 'fil', title: 'Pag-uulit at hiram na titik', sub: 'araw-araw, tatakbo; c f j q v x z: Cebu, zipper', lesson: 'r23-parts', pack: 'grade3-read-week1' },
   { id: 'g3-fil-ideya', stage: 'g3', subject: 'fil', title: 'Pangunahing ideya at buod', sub: 'Pamagat, buod, detalye at pagbasa nang may damdamin', lesson: 'r23-passage', pack: 'grade3-read-week3' },
+  // Hear it, spell it (src/lessons/Spell.tsx), with words from the phonics units above.
+  { id: 'g2-spell', stage: 'g2', subject: 'read', title: 'Spelling: digraphs and blends', sub: 'Hear it, spell it: ship, chin, stop, flag', lesson: 'spell', pack: 'grade2-read-week2' },
+  { id: 'g2-fil-baybay', stage: 'g2', subject: 'fil', title: 'Pagbaybay: kambal-katinig', sub: 'Pakinggan at isulat: prutas, blusa, tsinelas', lesson: 'spell', pack: 'grade2-read-week2' },
+  { id: 'g3-spell', stage: 'g3', subject: 'read', title: 'Spelling: ar, or, er', sub: 'Hear it, spell it: farm, corn, sister', lesson: 'spell', pack: 'grade3-read-week2' },
+  { id: 'g3-fil-baybay', stage: 'g3', subject: 'fil', title: 'Pagbaybay: inuulit at hiram', sub: 'Pakinggan at isulat: araw-araw, tatakbo, zipper', lesson: 'spell', pack: 'grade3-read-week2' },
 ]

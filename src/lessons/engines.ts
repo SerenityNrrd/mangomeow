@@ -15,10 +15,12 @@ import { SHS_ENGINES } from './shs'
 import { listenEngine } from './Listen'
 import { makeTenEngine } from './MakeTen'
 import { phonicsEngine } from './Phonics'
+import { spellEngine } from './Spell'
+import { traceEngine } from './Trace'
 import type { Engine } from './parts'
 
 const ENGINES: Record<string, Engine> = {
-  'bar-add': mathEngine, 'bar-sub': mathEngine, bond: bondEngine, 'make-ten': makeTenEngine, phonics: phonicsEngine, listen: listenEngine,
+  'bar-add': mathEngine, 'bar-sub': mathEngine, bond: bondEngine, 'make-ten': makeTenEngine, phonics: phonicsEngine, listen: listenEngine, trace: traceEngine, spell: spellEngine,
   ...MATH_ENGINES, ...READ_ENGINES, ...G23_MATH_ENGINES, ...G23_READ_ENGINES,
   ...G46_MATH_ENGINES, ...G46_READ_ENGINES, ...G710_MATH_ENGINES, ...G710_READ_ENGINES, ...G36_SCI_ENGINES, ...G710_SCI_ENGINES, ...SHS_ENGINES,
 }

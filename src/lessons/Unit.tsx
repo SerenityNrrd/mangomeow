@@ -1,7 +1,7 @@
 // The unit loop from the curriculum map (docs/CURRICULUM.md, "Mastery model"):
 // quick check → learn → practice → unit test → passed, or reteach the missed items and try again.
 // Every playable skill runs through it, so a new skill only needs an engine (see engines.ts).
-import { useState } from 'preact/hooks'
+import { useEffect, useState } from 'preact/hooks'
 import { Cat } from '../Art'
 import { level, masterOf, MASTERED, passOf, PASS, percent, REVIEW_DAYS, sizesFor, typedTests, weeklyTest } from '../lib/mastery'
 import { lessonContent } from '../lib/packs'
@@ -125,6 +125,10 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<(string | number)[]>([])
   const [results, setResults] = useState<Result[]>([])
+  // The child chose to answer with the choices instead of the engine's own way (tracing).
+  const [skipped, setSkipped] = useState(false)
+  // Keyboard and screen reader users land on the first choice after skipping.
+  useEffect(() => { if (skipped) document.querySelector<HTMLButtonElement>('.les .ans button')?.focus() }, [skipped])
   const it = list[i]
   const graded = mode !== 'practice'
   const over = graded ? picked.length > 0 : picked.includes(it.answer)
@@ -145,22 +149,24 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
   const say = !picked.length ? ''
     : picked[0] === it.answer ? 'Tama!'
       : picked.includes(it.answer) ? 'Yes, that’s it.'
-        : graded ? `Not this time. It is ${shown(it.answer)}.` : E.hint(it)
+        : graded ? `Not this time. It is ${shown(it.answer)}.` : E.hint(it, skipped)
   const last = i === list.length - 1
   const input = E.input?.(it) ?? {}
-  const noChoices = !!typed && graded && input.type === 'number' && typeof it.answer === 'number'
+  const noChoices = (!!input.only && !!input.type) || (!!typed && graded && input.type === 'number' && typeof it.answer === 'number')
+  const act = input.draw && E.Act && !skipped
   return (
     <>
       <LessonBar step={i + (over ? 1 : 0)} of={list.length} onExit={onExit} label={`${label} ${i + 1}/${list.length}`} />
       <div class="les">
         <div class="stage">
           {mode === 'check' && i === 0 && !picked.length && <p class="note">A quick check first. It’s OK not to know yet.</p>}
-          <E.Ask key={i} item={it} mode={mode} />
-          {!noChoices && <Choices options={it.options} answer={it.answer} picked={picked} onPick={pick} reveal={graded} render={E.option ? (v => E.option!(v, it)) : undefined} />}
+          <E.Ask key={i} item={it} mode={mode} picking={skipped} />
+          {act && E.Act ? <E.Act key={i} item={it} mode={mode} done={over} onAnswer={pick} onSkip={() => setSkipped(true)} />
+            : !noChoices && <Choices options={it.options} answer={it.answer} picked={picked} onPick={pick} reveal={graded} render={E.option ? (v => E.option!(v, it)) : undefined} />}
           {!over && <AnswerTools key={i} item={it} input={input} open={noChoices} onAnswer={pick} />}
           {noChoices && over && <p class="typed-ans">Your answer: <b>{shown(picked[0])}</b></p>}
           <p class="say" aria-live="polite">{say}</p>
-          {over && <button class="btn next" onClick={() => { if (last) onDone(results); else { setI(i + 1); setPicked([]) } }}>{last ? 'Finish' : 'Next'}</button>}
+          {over && <button class="btn next" onClick={() => { if (last) onDone(results); else { setI(i + 1); setPicked([]); setSkipped(false) } }}>{last ? 'Finish' : 'Next'}</button>}
         </div>
       </div>
     </>
@@ -171,12 +177,13 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
 const mixed = (items: Item[]): Engine => ({
   items: () => items,
   Ask: p => { const E = engineFor(skillById(p.item.skill)!)!; return <E.Ask {...p} /> },
-  hint: it => engineFor(skillById(it.skill)!)!.hint(it),
+  hint: (it, picking) => engineFor(skillById(it.skill)!)!.hint(it, picking),
   text: it => engineFor(skillById(it.skill)!)!.text(it),
   sheet: { how: '', blank: false },
   option: (v, it) => { const E = engineFor(skillById(it.skill)!)!; return E.option ? E.option(v, it) : <>{v}</> },
   speakOption: (v, it) => { const E = engineFor(skillById(it.skill)!)!; return E.speakOption ? E.speakOption(v, it) : [String(v), it.data?.lang ?? 'en'] },
   input: it => engineFor(skillById(it.skill)!)!.input?.(it) ?? {},
+  Act: p => { const E = engineFor(skillById(p.item.skill)!)!; return E.Act ? <E.Act {...p} /> : <></> },
   Learn: () => <></>,
 })
 

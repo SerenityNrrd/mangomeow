@@ -26,7 +26,8 @@ const AI_USE = 'This plan was drafted by MangoMeow with an AI assistant (Claude,
 // Each band's plan maker answers only for its own skills (null for the rest); the first answer wins.
 const MAKERS = [earlyMathPlan, earlyReadPlan, g23MathPlan, g23ReadPlan, g46MathPlan, g46ReadPlan, g710MathPlan, g710ReadPlan, g36SciPlan, g710SciPlan, shsPlan]
 const planOf = (skill: Skill, content: any) => {
-  if (skill.stage === 'g1') return planFor(skill, content)
+  // Grade 1's first units are in plans.ts; its spelling units share the Grade 2 and 3 spelling plan.
+  if (skill.stage === 'g1') { const p = planFor(skill, content); if (p) return p }
   for (const make of MAKERS) { try { const p = make(skill, content); if (p) return p } catch { /* another band's maker */ } }
   return null
 }

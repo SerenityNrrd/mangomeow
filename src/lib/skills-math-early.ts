@@ -19,4 +19,7 @@ export const EARLY_MATH: Skill[] = [
   { id: 'k-bond10', subject: 'math', stage: 'k', title: 'Number bonds to 10', sub: 'Parts and whole, with things', lesson: 'em-bond', pack: 'k-math-week1' },
   { id: 'k-addsub10', subject: 'math', stage: 'k', title: 'Adding and taking away', sub: 'Within 10, with pictures', lesson: 'em-addsub', pack: 'k-math-week2' },
   { id: 'k-coins', subject: 'math', stage: 'k', title: 'Coins', sub: '1, 5, 10 and 20 piso', lesson: 'em-coins', pack: 'k-math-week2' },
+  // Writing numerals: trace with a finger on writing lines, stroke by stroke (src/lessons/Trace.tsx).
+  { id: 'pk1-write15', subject: 'math', stage: 'prek1', title: 'Writing 1 to 5', sub: 'Trace each number with a finger', lesson: 'trace', pack: 'prek1-math-week2' },
+  { id: 'pk2-write09', subject: 'math', stage: 'prek2', title: 'Writing 0 to 9', sub: 'Trace the numbers, stroke by stroke', lesson: 'trace', pack: 'prek2-math-week2' },
 ]

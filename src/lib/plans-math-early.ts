@@ -164,7 +164,38 @@ const shapes = (skill: Skill, c: any): Parts => {
   }
 }
 
+/** Writing numerals by tracing: big movements first, then a finger on pictures, then a pencil on lines. */
+const writingNumerals = (_skill: Skill, c: any): Parts => {
+  const g: string[] = Array.isArray(c?.glyphs) ? c.glyphs : ['1', '2', '3', '4', '5']
+  const span = `${g[0]} to ${g[g.length - 1]}`
+  return {
+    competency: `Writes the numerals ${span}, starting each stroke in the right place and moving the right way, and matches each numeral to its amount.`,
+    can: [`Trace the numerals ${span} with a finger, from the start dot, following the arrows.`, 'Hold a pencil or crayon with a relaxed grip and stay on the dotted lines.', `Write the numerals ${span} alone on writing lines, sitting on the base line.`],
+    warm: 'Draw numbers in the air with a big arm, saying each stroke: "Down! … Around!" Then count that many claps.',
+    real: [
+      `write a numeral large in a tray of sand, rice or flour with one finger. Say the strokes aloud: "Start at the top, go down." Put that many bottle caps beside it.`,
+      'the child traces your numeral in the tray with a finger, then shakes the tray to erase it. Do each numeral twice.',
+      'the child makes the numeral with play dough snakes or sticks, then counts out that many things to go with it.',
+    ],
+    realCheck: 'Watch where each numeral starts. Starting at the bottom, or going round the wrong way, is the habit to catch now, before it sets.',
+    pictures: [
+      'Tap a number in Learn to watch it written stroke by stroke, with numbers on the strokes and small arrows. Then trace it on the screen with a finger.',
+      'trace the numeral together: the grown-up\'s finger first, then the child\'s on top. Say the strokes aloud.',
+      'the child traces each numeral in the app. Praise a good start at the green dot more than neatness.',
+    ],
+    pictureCheck: 'Can the child start at the green dot without being shown? The app checks the order and direction gently and shows the strokes again after a wrong start.',
+    practice: 'print the tracing page (Worksheets, "Practice sheet"): the first numeral in each row has stroke numbers and arrows, then dotted copies to trace, then two empty boxes. Use a thick pencil or crayon.',
+    practiceCheck: 'A wobbly line is fine at this age. Look for: starts at the dot, goes the way of the arrow, sits on the base line. Reversed numerals (a backwards 2 or 3) are normal; trace the right one together.',
+    objects: 'the sand or rice tray, play dough, and real things to count',
+    stretch: 'write the numeral for a small group of real things, without dots to trace.',
+    home: 'At home: write numbers with a finger on a grown-up\'s back, in the sand, or on a fogged window, and guess which number it is.',
+    integration: 'Physical: big arm movements and finger strength (play dough, picking up seeds). Arts: crayons and drawing. Language: saying the strokes aloud.',
+  }
+}
+
 const PARTS: Record<string, (s: Skill, c: any) => Parts> = {
+  'pk1-write15': writingNumerals,
+  'pk2-write09': writingNumerals,
   'pk1-count5': counting,
   'pk1-count10': counting,
   'pk2-count20': counting,

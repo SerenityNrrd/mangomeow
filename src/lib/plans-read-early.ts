@@ -127,9 +127,56 @@ function picturePlan(skill: Skill, c: any, topic: { en: string; fil?: string; th
   })
 }
 
+/** Writing letters by tracing: big movements, a finger in sand, a finger on the screen, then a pencil on lines. */
+function writingPlan(skill: Skill, c: any): Plan {
+  const fil = c?.lang === 'fil'
+  const gs: string[] = Array.isArray(c?.glyphs) ? c.glyphs : []
+  const few = gs.slice(0, 4).join(', ')
+  const all = gs.join(' ')
+  return plan(skill, {
+    area: fil ? 'Language and early literacy (Filipino): writing' : 'Language and early literacy (English): writing',
+    competency: fil
+      ? `Naisusulat ang malaki at maliit na titik (${all}) sa tamang ayos ng guhit at direksiyon. (Writes the capital and small letters in the right stroke order and direction.)`
+      : `Writes the capital and small letters ${all}, starting each stroke in the right place and moving the right way.`,
+    can: [
+      `Trace each letter with a finger, from the start dot and following the arrows (${few} and the rest).`,
+      'Hold a pencil or crayon with a relaxed grip and keep tall letters between the top and base lines, small letters under the dashed line.',
+      'Write each letter alone in a box, after tracing it, and say its name or sound.',
+    ],
+    warm: fil ? 'Isulat sa hangin ang mga titik gamit ang buong braso, habang sinasabi ang guhit: "Pababa! Paikot!"' : 'Write letters in the air with a whole arm, saying each stroke: "Down! Around!"',
+    hear: {
+      i: 'write a letter large in a tray of sand, rice or flour. Say its name and the strokes aloud: "m: down, up and over, up and over."',
+      we: 'the child traces your letter in the tray, then shakes it smooth. Do each letter of the day twice, capital then small.',
+      you: 'the child makes the letter with play dough snakes or sticks and says its name.',
+      close: '"Which letter was the easiest? Which was tricky?"',
+      resources: ['A tray with sand, rice or flour', 'Play dough or sticks', `MangoMeow lesson "${skill.title}", the Warm-up`],
+      check: 'Watch where each letter starts. Starting at the bottom, or circling the wrong way (a, c, d, o go counterclockwise, starting at the top right), is the habit to catch now.',
+    },
+    see: {
+      i: 'open the Learn step: tap a letter to watch it written stroke by stroke, with stroke numbers and small arrows. Say the strokes along with it.',
+      we: 'trace in the app together: the grown-up\'s finger first, then the child\'s. Press "Watch" to see the strokes again.',
+      you: 'the child traces three letters alone in the app. The app checks gently and shows the strokes again after a wrong start.',
+      close: 'Trace one letter on the child\'s palm or back with a finger; the child guesses which one.',
+      resources: [`MangoMeow lesson "${skill.title}": Learn step`, 'The sand tray from Day 1'],
+      check: 'Can the child start at the green dot without being shown? Praise a good start more than a neat line.',
+    },
+    play: {
+      we: 'print the tracing page (Worksheets, "Practice sheet"). The first letter of each row has stroke numbers and arrows; then dotted copies to trace, then two empty boxes. Trace the first row together, with a thick pencil or crayon.',
+      game: '"Sulat-hula": write a letter with a finger in the air or on a back, and the other person guesses it. Take turns.',
+      check: 'Look at each row: started at the dot, went the way of the arrow, sat on the base line. Reversed letters (b and d) are normal at this age; trace the right one together.',
+    },
+    oral: 'say five letters, one at a time; the child writes each in a box on paper with no dots to trace. Note the start and direction, not only the shape.',
+    objects: 'the sand tray and play dough, and tracing big in the air',
+    stretch: fil ? 'isulat ang sariling pangalan, o isang salitang kilala (aso, bata), sa mga linya.' : 'write their own name, or a short word they know (cat, sun), on the lines.',
+    home: fil ? 'Sa bahay: magsulat ng titik gamit ang daliri sa buhangin, sa likod ng kasama, o sa malabong salamin, at hulaan ito.' : 'At home: write letters with a finger in sand, on a grown-up\'s back, or on a fogged window, and guess which letter it is.',
+    integration: 'Physical: finger strength and big arm movements. Arts: crayons and drawing. Language: letter names and sounds said while writing.',
+  })
+}
+
 /** The plan for one early reading unit. `content` is its lesson content from the weekly pack. */
 export function earlyReadPlan(skill: Skill, content: any): Plan | null {
   const ws = words(content)
+  if (skill.lesson === 'trace' && skill.subject !== 'math') return writingPlan(skill, content)
   switch (skill.id) {
     case 'pk1-hayop': return picturePlan(skill, content, { en: 'animals', fil: 'hayop', things: 'toy animals or animal pictures from a calendar or magazine', group: 'Animal walk: the child moves and makes the sound of the animal the grown-up names.' })
     case 'pk1-animals': return picturePlan(skill, content, { en: 'animals', things: 'toy animals or animal pictures from a calendar or magazine', group: 'Animal walk: the child moves and makes the sound of the animal the grown-up names in English.' })

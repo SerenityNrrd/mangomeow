@@ -1,0 +1,80 @@
+/* Tracing letters and numerals (Trace.tsx), and spelling (Spell.tsx). Classes start with tr- and sp-. */
+.tr-act{display:grid;justify-items:center;gap:10px;width:100%}
+.tr-board{position:relative;margin:4px auto 0;background:var(--card);border:1.5px solid var(--line2);border-radius:18px;overflow:hidden;max-width:100%}
+.tr-board.learn{margin-bottom:6px}
+.tr-guide,.tr-ink{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tr-ink{touch-action:none;cursor:crosshair;color:var(--clay);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tr-board.done .tr-ink{pointer-events:none}
+.tr-board:has(.tr-ink:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
+.tr-lines line{stroke:var(--line2);stroke-width:1.5}
+.tr-lines .mid{stroke-dasharray:6 6}
+.tr-lines .base{stroke:var(--soft);stroke-width:2}
+.tr-lines .tail{stroke-dasharray:2 6}
+.tr-track{fill:none;stroke:color-mix(in srgb,var(--ink) 13%,transparent);stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
+.tr-center{fill:none;stroke:color-mix(in srgb,var(--ink) 40%,transparent);stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round}
+.tr-marks .arrow{fill:none;stroke:var(--soft);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tr-marks .start{fill:var(--soft)}
+.tr-marks .num{fill:var(--card);stroke:var(--soft);stroke-width:1.6}
+.tr-marks text{font:700 12px var(--display);fill:var(--ink)}
+.tr-marks .now .start{fill:var(--leaf);r:7px}
+.tr-marks .now .num{fill:var(--leaf);stroke:var(--leaf-deep)}
+.tr-marks .now text{fill:var(--on-leaf)}
+.tr-marks .did{opacity:.45}
+/* "Watch": each stroke draws itself in turn. Stop motion turns animations off, which leaves them all drawn, still. */
+.tr-demo path{fill:none;stroke:var(--sun-deep);stroke-opacity:.9;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;animation:tr-draw 1s ease-in-out both}
+@keyframes tr-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.tr-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tr-tools .btn{min-height:52px;min-width:96px}
+.tr-msg{min-height:1.6em;margin:0;text-align:center;font-weight:600;color:var(--ink)}
+.tr-skip{min-height:44px;padding:6px 10px;color:var(--soft);font-size:15px}
+.tr-skip.show{color:var(--ink);font-weight:600}
+.tr-let{font:700 44px/1 var(--display)}
+.ans button:has(.tr-let){min-height:96px}
+.tr-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;width:100%}
+.tr-picker button{min-height:72px;border-radius:14px;border:1.5px solid var(--line2);border-bottom-width:4px;background:var(--card);color:var(--ink);cursor:pointer}
+.tr-picker button .tr-let{font-size:34px}
+.tr-picker button.h{background:var(--sun-soft);border-color:var(--sun-deep)}
+.tr-picker button[aria-pressed=true]{background:var(--sun);border-color:var(--sun-deep);color:#2b2118}
+.tr-picker button.er-focus{outline:3px dashed var(--clay);outline-offset:2px}
+@media (max-width:380px){.tr-tools .btn{min-width:84px;padding-inline:14px}.tr-let{font-size:38px}}
+
+/* Printed tracing rows and writing boxes. The sheet is always light, so these are fixed greys that print on any printer. */
+.tr-row{display:block;width:100%;height:auto;margin:0 0 4px;break-inside:avoid;page-break-inside:avoid}
+.tr-row .tr-lines line,.tr-box .tr-lines line{stroke:#777;stroke-width:1.3}
+.tr-row .tr-lines .mid,.tr-box .tr-lines .mid{stroke:#9a9a9a;stroke-dasharray:7 7}
+.tr-row .tr-lines .base,.tr-box .tr-lines .base{stroke:#222;stroke-width:2}
+.tr-row .tr-lines .tail{stroke:#bbb;stroke-dasharray:2 6}
+.tr-model{fill:none;stroke:#c8c8c8;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.tr-row .tr-marks .arrow{stroke:#111;stroke-width:2.2}
+.tr-row .tr-marks .start{fill:#111}
+.tr-row .tr-marks .num{fill:#fff;stroke:#111;stroke-width:1.3}
+.tr-row .tr-marks text{font:700 11.5px var(--display);fill:#111}
+.tr-dots{fill:none;stroke:#555;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:.1 7}
+.tr-startdot{fill:#111}
+.tr-empty{fill:none;stroke:#999;stroke-width:1.5;stroke-dasharray:6 4}
+.tr-sep{stroke:#c8c8c8;stroke-width:1}
+.tr-box{display:block;width:200px;max-width:100%;height:auto}
+.tr-box .box{fill:none;stroke:#999;stroke-width:1.5}
+.tr-page h3{margin-top:10px}
+.tr-how{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;margin:4px 0 10px}
+.tr-how span{display:inline-flex;align-items:center;gap:6px}
+.tr-how i{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid #111;font:700 10px/13px var(--display);font-style:normal;text-align:center}
+.tr-how i.dot{width:8px;height:8px;background:#111;border:0}
+.tr-rows{display:grid;gap:2px}
+/* Spelling */
+.sp-blanks{display:flex;gap:8px;justify-content:center;margin:4px 0 2px}
+.sp-blanks i{width:26px;border-bottom:3px solid var(--line2);height:30px}
+.sp-word{font:700 30px var(--display);letter-spacing:.06em}
+.sp-letters{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.sp-letters b{display:inline-grid;place-items:center;min-width:44px;min-height:52px;padding:0 6px;border-radius:12px;background:var(--card);border:1.5px solid var(--line2);font:700 28px var(--display)}
+.sp-cover{min-height:52px;display:grid;place-items:center}
+.sp-test{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.sp-test li{display:grid;grid-template-columns:2.2em 1fr;align-items:end;break-inside:avoid;page-break-inside:avoid}
+.sp-test li b{font:700 18px var(--display);padding-bottom:10px}
+.sp-test svg{display:block;width:100%;height:46px}
+.sp-test .tr-lines line{stroke:#777;stroke-width:1}
+.sp-test .tr-lines .mid{stroke:#a5a5a5;stroke-dasharray:6 6}
+.sp-test .tr-lines .base{stroke:#222;stroke-width:1.6}
+.sp-key{columns:2;column-gap:32px;font:600 18px/1.9 var(--display);padding-left:1.8em}
+.sp-key li{break-inside:avoid}
+@media print{.tr-row{margin-bottom:2px}.sp-test svg{height:42px}}

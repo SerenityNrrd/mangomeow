@@ -215,8 +215,78 @@ function passagePlan(skill: Skill, c: any, o: { competency: string; can: [string
 }
 
 /** The plan for one Grade 2 or 3 reading unit. `content` is the unit's lesson content from its weekly pack. */
+/** What each spelling unit practises, in a few words, and a tip for the trickiest part. */
+const SPELLING: Record<string, { pattern: string; tip: string; stretch: string }> = {
+  'g1-spell': { pattern: 'short a and short i words (consonant, vowel, consonant)', tip: 'Say the word slowly and write one letter for each sound: c-a-t. Short a and short i are the sounds most often mixed up; stretch the middle sound.', stretch: 'spell a word, then change one letter to make a new one (cat, hat, hit, hip) and spell that too.' },
+  'g1-fil-baybay': { pattern: 'mga salitang may pantig na katinig at patinig (ba·ta, ta·sa, ga·tas)', tip: 'Hatiin ang salita sa pantig at isulat ang bawat pantig: ba-ta. Sa Filipino, ang bawat titik ay may sariling tunog, kaya isulat ang naririnig.', stretch: 'bumuo ng bagong salita sa pagpapalit ng isang pantig (bata, bala, mata) at baybayin ito.' },
+  'g2-spell': { pattern: 'words with digraphs (sh, ch, th, ck) and blends (st, bl, sp, fl, gr, tr)', tip: 'A digraph is two letters for one sound: write both (sh, not s). A blend is two sounds said fast: write both letters (st, not s).', stretch: 'sort the words into digraph words and blend words, then add one of their own to each group.' },
+  'g2-fil-baybay': { pattern: 'mga salitang may kambal-katinig (pr, bl, pl, tr, gr, ts) at ng', tip: 'Ang kambal-katinig ay dalawang katinig sa isang pantig: isulat pareho (pru·tas, hindi pu·tas). Ang ng ay isang tunog pero dalawang titik.', stretch: 'gumawa ng pangungusap gamit ang tatlong salita mula sa listahan at isulat ito.' },
+  'g3-spell': { pattern: 'words with r-controlled vowels (ar, or, er)', tip: 'When r follows a vowel, the vowel changes its sound. Listen for /ar/, /or/ or /er/, and remember -er at the end of words like sister and winter.', stretch: 'find more ar, or and er words in a storybook and add them to a class word wall.' },
+  'g3-fil-baybay': { pattern: 'mga salitang inuulit (may gitling) at mga salitang may hiram na titik (c, f, j, q, v, x, z)', tip: 'Sa pag-uulit na buo, ulitin ang buong salitang-ugat at lagyan ng gitling (araw-araw). Sa pag-uulit na parsyal, ulitin lang ang unang pantig (tatakbo). Ang hiram na salita ay isinusulat gaya ng orihinal (pizza, zipper).', stretch: 'sumulat ng maikling talata tungkol sa araw-araw na gawain gamit ang limang salita mula sa listahan.' },
+}
+
+/** Hear it, spell it (Grades 1 to 3): words from the unit's phonics lessons, said aloud and written from memory. */
+function spellPlan(skill: Skill, c: any): Plan | null {
+  const s = SPELLING[skill.id]
+  if (!s) return null
+  const fil = c?.lang === 'fil'
+  const ws: string[] = c?.words ?? []
+  const n = sizesFor(skill.stage).test
+  return plan(skill, {
+    area: fil ? filipinoArea : englishArea,
+    competency: fil
+      ? `Nababaybay nang wasto ang mga salitang napakinggan: ${s.pattern}. (Spells dictated words correctly.)`
+      : `Spells dictated words correctly: ${s.pattern}.`,
+    can: [
+      fil ? `Hatiin sa pantig o tunog ang salitang naririnig, at isulat ang titik ng bawat isa (${list(ws)}).` : `Break a spoken word into its sounds and write the letters for each (${list(ws)}).`,
+      fil ? 'Gamitin ang "Tingnan, sabihin, takpan, isulat, suriin" para matandaan ang baybay.' : 'Use "look, say, cover, write, check" to learn a spelling.',
+      fil ? 'Isulat nang wasto ang salitang idinikta, sa app o sa papel.' : 'Write a dictated word correctly, in the app or on paper.',
+    ],
+    goal: `Spell ${Math.ceil(n * 0.8)} of ${n} dictated words correctly on the paper spelling test.`,
+    days: [
+      {
+        title: fil ? 'Pakinggan at hatiin' : 'Hear the sounds',
+        pre: `Say three words from last week's phonics unit; learners show with fingers how many sounds (or syllables) each has. ${quick}`,
+        i: `say a word slowly, then once more at normal speed. Tap one finger for each ${fil ? 'pantig' : 'sound'}, then write a letter (or syllable) under each finger on the board. ${s.tip}`,
+        we: `do the same with four more words from the list: ${list(ws.slice(1), 4)}. Learners say the ${fil ? 'pantig' : 'sounds'} with you before you write.`,
+        you: 'partners: one says a word from the list, the other taps the sounds and writes it on a slate or paper. Then swap.',
+        close: '"Which letters were hard to hear?" Circle them on the board.',
+        resources: ['Board and chalk', 'Slates or paper', `The word list: ${ws.join(', ')}`],
+        check: 'Note who leaves out a sound (writes "sip" for "ship", "putas" for "prutas"). They need the tapping step every time this week.',
+      },
+      {
+        title: fil ? 'Tingnan, takpan, isulat' : 'Look, cover, write',
+        pre: 'Two words from yesterday, written from memory on slates. Check together.',
+        i: 'model "look, say, cover, write, check" with one word: look at it, say each sound while pointing, cover it, write it, then uncover and check letter by letter.',
+        we: `the Learn step in the app does the same: it shows a word, says it, hides it, and the learner types it. Do three words together.`,
+        you: `practice in the app: ${sizesFor(skill.stage).practice} words. Each word is said aloud; the learner types it. In practice, the number of letters is shown and a wrong spelling shows the right one.`,
+        close: 'Each learner picks their hardest word and writes it three times, saying the sounds.',
+        resources: [`MangoMeow lesson "${skill.title}": Learn and Practice`, 'Paper folded in three for look, cover, write', 'A phone with the weekly pack saved, if there is one'],
+        check: 'Look at the mistakes, not just the score: a missing letter, a wrong vowel, or letters in the wrong order each need a different reteach.',
+      },
+      {
+        title: fil ? 'Pagsasanay na idinikta' : 'Dictation practice',
+        pre: 'Play "Spelling hop": say a word; learners spell it aloud together, one clap per letter.',
+        i: 'print the spelling test as a practice sheet (Worksheets, "Practice sheet"): it has numbered writing lines, and its answer key lists the words to read aloud.',
+        we: 'read each word, say it in a short sentence, then say it again. Learners write. Check each word together right away.',
+        you: 'learners fix their own mistakes in a different color, then write each fixed word once more.',
+        close: '"What will you remember for the test?" Two or three learners share a tip.',
+        resources: ['Printed practice sheet and its answer key (same set number)', 'Pencils and a colored pencil for fixing'],
+        check: `A learner with ${Math.ceil(n * 0.8)} or more right is ready for the test. Others practise their missed words in the app tonight.`,
+      },
+    ],
+    warm: 'Spell three words from the list aloud together, one clap per letter.',
+    objects: 'tapping the sounds and look-say-cover-write with the missed words',
+    stretch: s.stretch,
+    oral: `Paper spelling test for learners with no device: print the unit test (Worksheets, "Unit test"). Read each word from its answer key, say it in a sentence, then say it again.`,
+    home: fil ? 'Sa bahay: idikta ng nakatatanda ang tatlong salita mula sa listahan; isulat at suriin nang magkasama.' : 'At home: a grown-up says three words from the list; the learner writes them, then they check together.',
+    integration: fil ? 'Pagsulat: gamitin ang mga salita sa sariling pangungusap. English: ihambing ang baybay sa Ingles at Filipino.' : 'Writing: use the words in their own sentences. Filipino: compare how sounds are spelled in English and in Filipino.',
+  }, fil)
+}
+
 export function g23ReadPlan(skill: Skill, content: any): Plan | null {
   const c = content
+  if (skill.lesson === 'spell') return spellPlan(skill, c)
   switch (skill.id) {
     case 'g2-digraphs': return soundsPlan(skill, c, {
       competency: 'Reads and spells words with the digraphs sh, ch, th and ck, where two letters make one sound.',

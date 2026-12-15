@@ -5,7 +5,8 @@
   "week": 3,
   "skills": [
     "bond10",
-    "sight1"
+    "sight1",
+    "g1-fil-baybay"
   ],
   "lessons": {
     "bond10": {
@@ -31,6 +32,55 @@
         "we",
         "you"
       ]
+    },
+    "g1-fil-baybay": {
+      "lang": "fil",
+      "from": [
+        "fil-pantig1",
+        "fil-pantig2"
+      ],
+      "words": [
+        "aso",
+        "isa",
+        "mesa",
+        "mais",
+        "basa",
+        "bibe",
+        "bata",
+        "tasa",
+        "kama",
+        "pato",
+        "gatas",
+        "lapis",
+        "bola",
+        "puno",
+        "tubig",
+        "ulan"
+      ],
+      "say": {
+        "en": [],
+        "fil": [
+          "Pakinggan, saka baybayin ang salita.",
+          "Tingnan ang salita. Sabihin ang bawat tunog. Takpan, saka isulat.",
+          "aso",
+          "isa",
+          "mesa",
+          "mais",
+          "basa",
+          "bibe",
+          "bata",
+          "tasa",
+          "kama",
+          "pato",
+          "gatas",
+          "lapis",
+          "bola",
+          "puno",
+          "tubig",
+          "ulan",
+          "Tama!"
+        ]
+      }
     }
   },
   "assets": [
@@ -66,6 +116,25 @@
     "/packs/media/en/the.mp3",
     "/packs/media/en/to.mp3",
     "/packs/media/en/we.mp3",
-    "/packs/media/en/you.mp3"
+    "/packs/media/en/you.mp3",
+    "/packs/media/fil/aso.mp3",
+    "/packs/media/fil/basa.mp3",
+    "/packs/media/fil/bata.mp3",
+    "/packs/media/fil/bibe.mp3",
+    "/packs/media/fil/bola.mp3",
+    "/packs/media/fil/gatas.mp3",
+    "/packs/media/fil/isa.mp3",
+    "/packs/media/fil/kama.mp3",
+    "/packs/media/fil/lapis.mp3",
+    "/packs/media/fil/mais.mp3",
+    "/packs/media/fil/mesa.mp3",
+    "/packs/media/fil/pakinggan-saka-baybayin-ang-salita.mp3",
+    "/packs/media/fil/pato.mp3",
+    "/packs/media/fil/puno.mp3",
+    "/packs/media/fil/tama.mp3",
+    "/packs/media/fil/tasa.mp3",
+    "/packs/media/fil/tingnan-ang-salita-sabihin-ang-bawat-tunog-takpan-saka-isulat.mp3",
+    "/packs/media/fil/tubig.mp3",
+    "/packs/media/fil/ulan.mp3"
   ]
 }

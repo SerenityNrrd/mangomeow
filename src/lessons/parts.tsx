@@ -12,20 +12,32 @@ export type Mode = 'check' | 'practice' | 'test' | 'review'
 export interface Engine {
   /** `n` fresh questions, no repeats while there are enough to go round. */
   items(skill: Skill, content: any, n: number): Item[]
-  /** The question itself, above the answer buttons. Practice shows the picture; tests show only the abstract form. */
-  Ask(p: { item: Item; mode: Mode }): JSX.Element
-  /** Shown after a wrong answer in practice. */
-  hint(item: Item): string
+  /**
+   * The question itself, above the answer buttons. Practice shows the picture; tests show only the abstract form.
+   * `picking`: the child skipped the engine's own way of answering (`Act`) and now picks from the choices.
+   */
+  Ask(p: { item: Item; mode: Mode; picking?: boolean }): JSX.Element
+  /** Shown after a wrong answer in practice. `picking`: the child skipped `Act` and is picking from the choices. */
+  hint(item: Item, picking?: boolean): string
   /** The question as plain text, for the missed-items list and printed worksheets. */
   text(item: Item): string
-  /** Worksheet instruction (English, then Filipino), and whether each line gets a blank to write in. */
-  sheet: { how: string; blank: boolean }
-  /** Other ways to answer besides tapping a choice: saying it, typing it. None if left out. */
-  input?(item: Item): { say?: boolean; type?: 'number' | 'word' }
+  /**
+   * Worksheet instruction (English, then Filipino), and whether each line gets a blank to write in.
+   * `form`: a paper of its own instead of the question list: 'trace' (letters to trace on writing lines) or 'spell' (a spelling test).
+   */
+  sheet: { how: string; blank: boolean; form?: 'trace' | 'spell' }
+  /** Other ways to answer besides tapping a choice: saying it, typing it, drawing it (see Input in Answer.tsx). None if left out. */
+  input?(item: Item): { say?: boolean; type?: 'number' | 'word'; only?: boolean; draw?: boolean }
   /** Draws one answer choice when the choices are pictures, colors or shapes. Plain text if left out. */
   option?(value: string | number, item: Item): JSX.Element
   /** What to say when a choice is tapped: [text, language], or null. Says the choice itself if left out. Ignored for young learners, who hear praise instead. */
   speakOption?(value: string | number, item: Item): [string, Lang] | null
+  /**
+   * For questions answered by doing something instead of tapping (tracing a letter, see `input().draw`).
+   * Calls `onAnswer` once with the answer when done, or with something else when it did not work out.
+   * `onSkip` swaps it for the answer choices, for a child who can't do it this way. `done`: the question is over.
+   */
+  Act?(p: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void }): JSX.Element
   /** One question as printed on a worksheet, when plain text is not enough (pictures). `text` is used if left out. */
   print?(item: Item): JSX.Element
   /** Concrete and pictorial teaching. `focus` is a missed question to reteach with. */

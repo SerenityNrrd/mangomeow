@@ -60,6 +60,9 @@ const GRADE1: Skill[] = [
   { id: 'sight1', stage: 'g1', subject: 'read', title: 'First sight words', sub: 'the, a, is, I, to, and…', lesson: 'listen', pack: 'grade1-week3' },
   { id: 'fil-pantig1', stage: 'g1', subject: 'fil', title: 'Pantig: m, s, b', sub: 'Unang pantig: ma, sa, ba', lesson: 'listen', pack: 'grade1-week1' },
   { id: 'fil-pantig2', stage: 'g1', subject: 'fil', title: 'Abakada words', sub: 'Mga salita: bata, tasa, gatas', lesson: 'listen', pack: 'grade1-week2' },
+  // Hear it, spell it (src/lessons/Spell.tsx), with words from the phonics units above.
+  { id: 'g1-fil-baybay', stage: 'g1', subject: 'fil', title: 'Pagbaybay', sub: 'Pakinggan at isulat: bata, tasa, gatas', lesson: 'spell', pack: 'grade1-week3' },
+  { id: 'g1-spell', stage: 'g1', subject: 'read', title: 'Spelling: short a and i', sub: 'Hear it, spell it: cat, map, pin, big', lesson: 'spell', pack: 'grade1-week4' },
 ]
 
 export const SKILLS: Skill[] = [...GRADE1, ...EARLY_MATH, ...EARLY_READ, ...G23_MATH, ...G23_READ, ...G46_MATH, ...G46_READ, ...G710_MATH, ...G710_READ, ...G36_SCI, ...G710_SCI, ...SHS]

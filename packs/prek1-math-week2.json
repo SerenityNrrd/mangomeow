@@ -5,7 +5,8 @@
   "week": 2,
   "skills": [
     "pk1-count10",
-    "pk1-size"
+    "pk1-size",
+    "pk1-write15"
   ],
   "lessons": {
     "pk1-count10": {
@@ -370,6 +371,36 @@
         "math/saging",
         "math/sisiw"
       ]
+    },
+    "pk1-write15": {
+      "lang": "en",
+      "glyphs": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "say": {
+        "en": [
+          "Tap a letter or number to watch how it is written.",
+          "Watch, then trace it with your finger.",
+          "Start at the green dot, and follow the arrows.",
+          "Stay on the path. Try again!",
+          "Keep going. Trace all of it.",
+          "Trace the number 1.",
+          "Find the number 1.",
+          "Trace the number 2.",
+          "Find the number 2.",
+          "Trace the number 3.",
+          "Find the number 3.",
+          "Trace the number 4.",
+          "Find the number 4.",
+          "Trace the number 5.",
+          "Find the number 5."
+        ],
+        "fil": []
+      }
     }
   },
   "assets": [
@@ -386,6 +417,11 @@
     "/packs/media/en/big.mp3",
     "/packs/media/en/find-all-the-big-ones.mp3",
     "/packs/media/en/find-all-the-small-ones.mp3",
+    "/packs/media/en/find-the-number-1.mp3",
+    "/packs/media/en/find-the-number-2.mp3",
+    "/packs/media/en/find-the-number-3.mp3",
+    "/packs/media/en/find-the-number-4.mp3",
+    "/packs/media/en/find-the-number-5.mp3",
     "/packs/media/en/good-job.mp3",
     "/packs/media/en/how-many-balloons.mp3",
     "/packs/media/en/how-many-bananas.mp3",
@@ -401,11 +437,21 @@
     "/packs/media/en/how-many-mangoes.mp3",
     "/packs/media/en/how-many-stars.mp3",
     "/packs/media/en/how-many-tomatoes.mp3",
+    "/packs/media/en/keep-going-trace-all-of-it.mp3",
     "/packs/media/en/let-s-count-touch-each-one.mp3",
     "/packs/media/en/small.mp3",
+    "/packs/media/en/start-at-the-green-dot-and-follow-the-arrows.mp3",
+    "/packs/media/en/stay-on-the-path-try-again.mp3",
+    "/packs/media/en/tap-a-letter-or-number-to-watch-how-it-is-written.mp3",
     "/packs/media/en/the-last-number-tells-how-many-in-all.mp3",
     "/packs/media/en/touch-the-big-one-and-the-small-one.mp3",
+    "/packs/media/en/trace-the-number-1.mp3",
+    "/packs/media/en/trace-the-number-2.mp3",
+    "/packs/media/en/trace-the-number-3.mp3",
+    "/packs/media/en/trace-the-number-4.mp3",
+    "/packs/media/en/trace-the-number-5.mp3",
     "/packs/media/en/try-again.mp3",
+    "/packs/media/en/watch-then-trace-it-with-your-finger.mp3",
     "/packs/media/en/which-one-is-big.mp3",
     "/packs/media/en/which-one-is-small.mp3",
     "/packs/media/fil/alin-ang-malaki.mp3",

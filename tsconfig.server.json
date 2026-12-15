@@ -28,6 +28,9 @@
     "src/lib/skills-sci-g710.ts",
     "src/lib/skills-shs.ts",
     "src/lib/wire.ts",
+    "src/lib/strokes.ts",
+    "src/lib/trace.ts",
+    "src/lib/writing.ts",
     "src/lib/voice.ts"
   ]
 }

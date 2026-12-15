@@ -20,4 +20,8 @@ export const EARLY_READ: Skill[] = [
   { id: 'k-salita1', stage: 'k', subject: 'fil', title: 'Salitang may dalawang pantig', sub: 'Read 20 words: aso, mesa, baso', lesson: 'listen', pack: 'k-read-week3' },
   { id: 'k-sounds1', stage: 'k', subject: 'read', title: 'Letter sounds: s a t p i n m d', sub: 'Hear the sound, tap the letter', lesson: 'er-letter-sound', pack: 'k-read-week1' },
   { id: 'k-cvc1', stage: 'k', subject: 'read', title: 'Blend 3 sounds: sat, pin, map', sub: 'Read 20 CVC words', lesson: 'phonics', pack: 'k-read-week2' },
+  // Writing letters: trace with a finger on writing lines, capital and small (src/lessons/Trace.tsx).
+  { id: 'pk2-write-abc', stage: 'prek2', subject: 'read', title: 'Writing letters', sub: 'Trace a b c d i m n p s t, big and small', lesson: 'trace', pack: 'prek2-read-week2' },
+  { id: 'k-sulat', stage: 'k', subject: 'fil', title: 'Pagsulat ng titik', sub: 'Bakasin ang abakada, pati ng at ñ', lesson: 'trace', pack: 'k-read-week2' },
+  { id: 'k-write-abc', stage: 'k', subject: 'read', title: 'Writing a to z', sub: 'Trace every letter, capital and small', lesson: 'trace', pack: 'k-read-week3' },
 ]
