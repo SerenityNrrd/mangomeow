@@ -2,12 +2,12 @@
 // Days 1 to 3 follow the unit loop in the app: hear it or see it with real things, build it with cards, read and practice;
 // Days 4 and 5 (show mastery, reteach and stretch) are shared with every unit (lastDays in plans.ts).
 // Words and stories are taken from the unit's pack, so the plan always matches what the learners see in the app.
-import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS } from './mastery'
-import { lastDays, passMark, type Plan, type PlanDay } from './plans'
+import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { lastDays, type Plan, type PlanDay } from './plans'
 import type { Skill } from './skills'
 
 const quick = `Then the quick check: ${QUICK_CHECK} questions, on phones or asked aloud. A learner with all ${QUICK_CHECK} right already knows this unit and can go to the stretch work.`
-const practice = (_skill: Skill, extra = '') => `You do: practice, ${PRACTICE_ITEMS} questions with hints on phones, or the worksheet.${extra ? ' ' + extra : ''}`
+const practice = (skill: Skill, extra = '') => `You do: practice, ${sizesFor(skill.stage).practice} questions with hints on phones, or the worksheet.${extra ? ' ' + extra : ''}`
 const list = (ws: string[], n = 4) => ws.slice(0, n).join(', ')
 
 interface Session { title: string; pre: string; i: string; we: string; you: string; close: string; resources: string[]; check: string }
@@ -32,7 +32,7 @@ function plan(skill: Skill, p: Parts, fil: boolean): Plan {
   return {
     area: p.area,
     competency: p.competency,
-    objectives: [...p.can, `Score ${passMark} of ${TEST_ITEMS} or better on the unit test.`, ...(p.goal ? [p.goal] : [])],
+    objectives: [...p.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`, ...(p.goal ? [p.goal] : [])],
     days: [...p.days.map(day), ...lastDays(skill, { warm: p.warm, objects: p.objects, stretch: p.stretch, oral: p.oral })],
     integration: p.integration,
     extended: [

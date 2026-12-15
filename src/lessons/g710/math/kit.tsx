@@ -226,6 +226,12 @@ export function ineqFig(s: string): Fig {
 
 /** Builds the engine for one skill from its generators. */
 export function makeEngine(gens: Record<string, Gen>, how: string): Engine {
+  /** The question with its table and expression, without the choices. */
+  const stem = (item: Item) => {
+    const x = item.data as D
+    const tab = x.table ? ' ' + x.table.map(r => r.map(v => (typeof v === 'number' ? n(v) : v)).join(' ')).join('; ') + '.' : ''
+    return plain(`${x.q}${tab}${x.show ? ' ' + x.show : ''}`)
+  }
   const E: Engine = {
     items: (skill: Skill, c: Content, k: number) => fresh(k, () => makeOne(skill.id, gens, c)),
     Ask({ item, mode }) {
@@ -235,8 +241,7 @@ export function makeEngine(gens: Record<string, Gen>, how: string): Engine {
     hint: item => (item.data as D).hint,
     text(item) {
       const x = item.data as D
-      const tab = x.table ? ' ' + x.table.map(r => r.map(v => (typeof v === 'number' ? n(v) : v)).join(' ')).join('; ') + '.' : ''
-      const base = plain(`${x.q}${tab}${x.show ? ' ' + x.show : ''}`)
+      const base = stem(item)
       if (x.typed || x.lines) return base
       return `${base}   Choose: ${item.options.map(o => show(o)).join('  |  ')}`
     },
@@ -248,8 +253,10 @@ export function makeEngine(gens: Record<string, Gen>, how: string): Engine {
       const x = item.data as D
       return (
         <span class="m710-print">
-          <span>{E.text(item)}</span>
+          <span>{stem(item)}</span>
           {x.fig && x.figAll && <Figure f={x.fig} small />}
+          {/* On paper, choices go one per line with a letter to circle. */}
+          {!x.typed && !x.lines && <span class="m710-printopts letters">{item.options.map((o, i) => <span key={i}>{'abcd'[i]}) {show(o)}</span>)}</span>}
           {x.lines && <span class="m710-printopts">{item.options.map((o, i) => <span key={i}>{'ABCD'[i]}. <Figure f={ineqFig(String(o))} small /></span>)}</span>}
         </span>
       )

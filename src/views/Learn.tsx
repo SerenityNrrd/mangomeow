@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'preact/hooks'
 import { Cat } from '../Art'
 import { isYoung, SKILLS, skillById, STAGES, stageOf, type Stage, type Subject } from '../lib/skills'
-import { level, PASS } from '../lib/mastery'
+import { level, masterOf, passOf, PASS, sizesFor, typedTests } from '../lib/mastery'
 import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, learnerStage, pendingCount, saveLearner, sendParentEmail, setStage, sync, type Learner } from '../lib/store'
 import { SignInCard } from './SignIn'
 import { Link } from '../app'
-import { Review, Unit } from '../lessons/Unit'
+import { Review, Unit, weeklyDue, WeeklyTest } from '../lessons/Unit'
 import { ReadAloud } from '../lessons/ReadAloud'
 import { canHear, voiceOn } from '../lib/listen'
 import { VoiceSetup } from './VoiceSetup'
@@ -19,7 +19,7 @@ let restedAt = Date.now()
 
 export function Learn() {
   const [learner, setLearner] = useState<Learner | null>(getLearner())
-  // A skill id, 'review' for the mixed spaced review, 'read:<skill id>' for read-aloud practice, 'voice' for the voice switch, or 'level' to change level.
+  // A skill id, 'review' for the mixed spaced review, 'weekly:<subject>' for the weekly test, 'read:<skill id>' for read-aloud practice, 'voice' for the voice switch, or 'level' to change level.
   const [lesson, setLesson] = useState<string | null>(null)
   const [showData, setShowData] = useState(false)
   const [rest, setRest] = useState(false)
@@ -35,6 +35,7 @@ export function Learn() {
         {!learner ? <Setup onDone={l => { restedAt = Date.now(); setLearner(l) }} />
           : rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
           : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={closeLesson} /></div>
+          : lesson?.startsWith('weekly:') ? <div class="scr"><StatusBar /><WeeklyTest stage={learnerStage(getLearner())} subject={lesson.slice(7) as Subject} onExit={closeLesson} /></div>
           : lesson === 'voice' ? <VoiceSetup onBack={() => setLesson(null)} />
           : lesson === 'level' ? <LevelPick current={learnerStage(getLearner())} onDone={() => setLesson(null)} />
           : lesson?.startsWith('read:') ? <LessonScreen id={lesson.slice(5)} read onExit={closeLesson} />
@@ -119,6 +120,8 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
   const due = dueReviews().filter(id => skillById(id)?.stage === stage && isSaved(skillById(id)?.pack ?? ''))
   const next: (typeof list)[number] | undefined = list.find((s, i) => !locked(i) && s.lesson && level(mastery[s.id]) !== 'mastered') ?? list[0]
   const pending = pendingCount()
+  const size = sizesFor(stage)
+  const weekly = weeklyDue(stage, tab)
   // Reading units have words to read aloud; math does not.
   const words = next?.lesson === 'phonics' || next?.lesson === 'listen' || next?.lesson === 'r23-sounds'
   return (
@@ -142,13 +145,21 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
           <button class="btn" onClick={() => onOpen('review')}>Start review</button>
         </div>
       )}
+      {weekly && (
+        <div class="cont review">
+          <small>Week {weekly.week} test</small>
+          <b>{size.test} mixed questions</b>
+          <span>This week's skills and earlier ones, all in one test{typedTests(stage) ? ', with number answers typed' : ''}. Get {passOf(size.test)} right to pass.</span>
+          <button class="btn" onClick={() => onOpen('weekly:' + tab)}>Start the week test</button>
+        </div>
+      )}
       {!next ? (
         <div class="cont quiet"><small>Coming soon</small><b>Lessons for {stageOf(stage).title}</b><span>They are being made. A grown-up can choose another level for now.</span></div>
       ) : <>
       <div class="cont">
         <small>Next up</small>
         <b>{next.title}</b>
-        <span>{everPassed(next.id) ? `Passed at ${mastery[next.id] ?? 0}%. Get 9 of 10 on the unit test to master it.` : 'Quick check, learn, practice, then a 10-question unit test. Get 8 right to unlock the next skill.'}</span>
+        <span>{everPassed(next.id) ? `Passed at ${mastery[next.id] ?? 0}%. Get ${masterOf(size.test)} of ${size.test} on the unit test to master it.` : `Quick check, learn, practice, then a ${size.test}-question unit test. Get ${passOf(size.test)} right to unlock the next skill.`}</span>
         <button class="btn" onClick={() => onOpen(next.id)}>Start lesson</button>
       </div>
       {canHear() && words && (

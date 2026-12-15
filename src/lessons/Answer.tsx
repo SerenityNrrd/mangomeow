@@ -12,12 +12,13 @@ export interface Input { say?: boolean; type?: 'number' | 'word' }
 export const Mic = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" fill="currentColor" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
 const Keys = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" stroke="currentColor" stroke-width="2" fill="none" /><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
 
-export function AnswerTools({ item, input, onAnswer }: { item: Item; input: Input; onAnswer: (v: string | number) => void }) {
+/** `open`: the typing box is shown from the start and can't be closed (tests with no choices). */
+export function AnswerTools({ item, input, open, onAnswer }: { item: Item; input: Input; open?: boolean; onAnswer: (v: string | number) => void }) {
   const say = !!input.say && voiceOn()
   // Math answers are said in the language the family chose; a word is said in its own language.
   const lang: Lang = typeof item.answer === 'number' ? voicePrefs().lang : item.data?.lang ?? 'en'
   const [listening, setListening] = useState(false)
-  const [typing, setTyping] = useState(false)
+  const [typing, setTyping] = useState(!!open)
   const [text, setText] = useState('')
   const [offer, setOffer] = useState<string | number | null>(null)
   const [msg, setMsg] = useState('')
@@ -43,7 +44,10 @@ export function AnswerTools({ item, input, onAnswer }: { item: Item; input: Inpu
     const v = text.trim().toLowerCase()
     if (!v) return
     // "4,352" and "4 352" are the same number.
-    onAnswer(input.type === 'number' ? Number(v.replace(/[,\s]/g, '')) : v)
+    const n = Number(v.replace(/[,\s]/g, ''))
+    if (input.type === 'number' && Number.isNaN(n)) return setMsg('Type a number, like 12 or −3.5.')
+    // 0.3 typed for an answer worked out as 0.1 + 0.2 is still right.
+    onAnswer(input.type === 'number' ? (typeof item.answer === 'number' && Math.abs(n - item.answer) < 1e-9 ? item.answer : n) : v)
   }
   return (
     <div class="tools">
@@ -55,7 +59,7 @@ export function AnswerTools({ item, input, onAnswer }: { item: Item; input: Inpu
       ) : (
         <div class="toolrow">
           {say && <button class={'pill' + (listening ? ' live' : '')} aria-pressed={listening} onClick={hear}><Mic />{listening ? 'Listening…' : 'Say it'}</button>}
-          {input.type && <button class={'pill' + (typing ? ' on' : '')} aria-pressed={typing} onClick={() => setTyping(!typing)}><Keys />Type it</button>}
+          {input.type && !open && <button class={'pill' + (typing ? ' on' : '')} aria-pressed={typing} onClick={() => setTyping(!typing)}><Keys />Type it</button>}
         </div>
       )}
       {typing && offer === null && (

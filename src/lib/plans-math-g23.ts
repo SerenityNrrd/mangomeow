@@ -1,8 +1,8 @@
 // Weekly teacher lesson plans for the Grade 2 and 3 math units, in the same ILAW layout as plans.ts.
 // The five days follow the unit loop: real things, a drawing, the numbers (with practice), the unit test, then
 // reteach and stretch. Competencies are in plain words; the teacher writes the official code beside them.
-import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS } from './mastery'
-import { lastDays, passMark, type Plan } from './plans'
+import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { lastDays, type Plan } from './plans'
 import type { Skill } from './skills'
 
 interface Parts {
@@ -33,7 +33,7 @@ function plan(skill: Skill, p: Parts): Plan {
   return {
     area: 'Mathematics',
     competency: p.competency,
-    objectives: [...p.can, `Score ${passMark} of ${TEST_ITEMS} or better on the unit test.`],
+    objectives: [...p.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`],
     days: [
       {
         title: 'Real things',
@@ -60,7 +60,7 @@ function plan(skill: Skill, p: Parts): Plan {
         flow: [
           `I do: ${p.write[0]}`,
           `We do: ${p.write[1]}`,
-          `You do: practice, ${PRACTICE_ITEMS} questions with hints on phones (each question has a "Hear it" button for learners who are still slow readers), or the worksheet. Partners check each other and explain one answer.`,
+          `You do: practice, ${sizesFor(skill.stage).practice} questions with hints on phones (each question has a "Hear it" button for learners who are still slow readers), or the worksheet. Partners check each other and explain one answer.`,
           'Close: "When is it faster to write it? When would you still draw it?"',
         ],
         resources: [`MangoMeow practice for "${skill.title}"`, 'Printed worksheet (new questions each time it is opened)', `${p.objects.charAt(0).toUpperCase() + p.objects.slice(1)}, kept on the table for anyone who wants them`],

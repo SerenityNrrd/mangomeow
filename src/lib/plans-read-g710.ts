@@ -4,8 +4,8 @@
 //   rule units (grammar, fallacies, research, essay, gramatika, panghihikayat): notice the rule, practice it, use it in writing
 // Days 4 and 5 (show mastery, reteach and stretch) are shared with every unit (lastDays in plans.ts).
 // Titles, topics and characters come from the unit's pack, so the plan matches what learners see in the app.
-import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS } from './mastery'
-import { lastDays, passMark, type Plan, type PlanDay } from './plans'
+import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { lastDays, type Plan, type PlanDay } from './plans'
 import type { Skill } from './skills'
 
 const quick = `Then the quick check: ${QUICK_CHECK} questions, on phones or read aloud. A learner with all ${QUICK_CHECK} right already knows this unit and can go to the stretch work.`
@@ -162,7 +162,7 @@ function frame(skill: Skill, info: Info, fil: boolean, days: [Session, Session, 
   return {
     area: fil ? 'Filipino' : 'English',
     competency: info.competency,
-    objectives: [...info.can, `Score ${passMark} of ${TEST_ITEMS} or better on the unit test.`],
+    objectives: [...info.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`],
     days: [...days.map(day), ...lastDays(skill, { warm, objects, stretch: info.stretch, oral })],
     integration: info.integration,
     extended: [
@@ -198,7 +198,7 @@ function passagePlan(skill: Skill, c: any, info: Info): Plan {
       pre: `Make a chart of the question types in this unit: main idea, inference, ${lit ? 'character, theme, value' : 'tone, purpose, fact or opinion'}, word in context. Learners say what each one asks for.`,
       i: `model one inference question on ${t(2)}: underline the clues, then show how you rule out choices that are true in life but not supported by the text.`,
       we: `groups of four each take one question type and write a question of that type about ${t(2)}, with four choices. Groups trade and answer.`,
-      you: `practice in the app, ${PRACTICE_ITEMS} questions with hints, or the worksheet. Learners mark the paragraph that gives each answer.`,
+      you: `practice in the app, ${sizesFor(skill.stage).practice} questions with hints, or the worksheet. Learners mark the paragraph that gives each answer.`,
       close: fil ? '"Paano mo nalaman na tama ang sagot mo?" Learners name the clue.' : '"How did you know your answer was right?" Learners name the clue.',
       resources: [`MangoMeow practice for "${skill.title}"`, 'The question-type chart', 'Printed worksheet'],
       check: 'Collect the group questions. A good question has one answer the text clearly supports and three wrong choices that are not silly.',
@@ -250,7 +250,7 @@ function rulesPlan(skill: Skill, c: any, info: Info): Plan {
       pre: 'Quick review: show three items from yesterday and have learners vote on the answer with fingers (1, 2, 3, 4).',
       i: second.length ? `teach ${second.join(' and ')}. ${ex(half) ? `Use the example: ${ex(half)}` : ''}` : 'reteach the hardest rule from yesterday with two new examples.',
       we: 'the class answers five items together. For each wrong choice, a learner explains what makes it wrong.',
-      you: `practice in the app, ${PRACTICE_ITEMS} questions with hints, or the worksheet. Each round mixes all ${labels.length || 'the'} topics.`,
+      you: `practice in the app, ${sizesFor(skill.stage).practice} questions with hints, or the worksheet. Each round mixes all ${labels.length || 'the'} topics.`,
       close: fil ? '"Aling paksa ang pinakamahirap? Bakit?"' : '"Which topic is hardest? Why?"',
       resources: [`MangoMeow practice for "${skill.title}"`, 'Printed worksheet', 'Answer cards 1 to 4'],
       check: `Look at which topic each learner misses most (${labels.join(', ')}). Group learners by it for Day 5.`,

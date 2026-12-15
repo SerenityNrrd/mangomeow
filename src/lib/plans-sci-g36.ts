@@ -3,8 +3,8 @@
 // explain and practice, the unit test, then reteach and stretch. Competencies are in plain words; the teacher
 // writes the official code beside them. Every activity uses kitchen or classroom things, no fire, no wall
 // electricity, and a grown-up present.
-import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS } from './mastery'
-import { lastDays, passMark, type Plan } from './plans'
+import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { lastDays, type Plan } from './plans'
 import type { Skill } from './skills'
 
 interface Parts {
@@ -36,7 +36,7 @@ function plan(skill: Skill, p: Parts): Plan {
   return {
     area: 'Science',
     competency: p.competency,
-    objectives: [...p.can, `Score ${passMark} of ${TEST_ITEMS} or better on the unit test.`],
+    objectives: [...p.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`],
     days: [
       {
         title: 'Observe and explore',
@@ -63,7 +63,7 @@ function plan(skill: Skill, p: Parts): Plan {
         flow: [
           `I do: ${p.explain[0]}`,
           `We do: ${p.explain[1]}`,
-          `You do: practice, ${PRACTICE_ITEMS} questions with hints on phones${skill.stage === 'g3' || skill.stage === 'g4' ? ' ("Hear it" reads each question aloud for slower readers)' : ''}, or the worksheet. Partners check each other and explain one answer with "because".`,
+          `You do: practice, ${sizesFor(skill.stage).practice} questions with hints on phones${skill.stage === 'g3' || skill.stage === 'g4' ? ' ("Hear it" reads each question aloud for slower readers)' : ''}, or the worksheet. Partners check each other and explain one answer with "because".`,
           'Close: go back to Monday\'s questions on the board. Which can we answer now?',
         ],
         resources: [`MangoMeow practice for "${skill.title}"`, 'Printed worksheet (new questions each time it is opened)', up(p.objects) + ', kept on the table'],

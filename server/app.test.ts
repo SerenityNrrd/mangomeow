@@ -103,3 +103,16 @@ test('packs are listed with their size, by level then week', async () => {
   const res = await (await createApi(openDb(':memory:'), packs).request('/packs')).json()
   assert.equal(res.packs.find((p: { id: string }) => p.id === 'grade1-week2').url, '/packs/grade1-week2.json')
 })
+
+test('older grades are scored over their longer tests', async () => {
+  const { masteryBySkill, sizesFor, passOf } = await import('../src/lib/mastery.js')
+  const { skillById } = await import('../src/lib/skills.js')
+  assert.deepEqual([sizesFor('g1').test, sizesFor('g5').test, sizesFor('g8').test, sizesFor('g12').test], [10, 15, 20, 25])
+  assert.equal(passOf(20), 16)
+  const windowOf = (id: string) => sizesFor(skillById(id)?.stage).test
+  // 10 right in a row is a pass in Grade 1, but only half of a Grade 7 test.
+  const run = (skill: string) => Array.from({ length: 10 }, (_, i) => ({ skill, ok: true, at: i }))
+  const m = masteryBySkill([...run('cvc-a'), ...run('g7-linear-eq')], windowOf)
+  assert.equal(m['cvc-a'], 100)
+  assert.equal(m['g7-linear-eq'], 50)
+})

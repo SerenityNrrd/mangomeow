@@ -3,7 +3,7 @@
 // The five days follow the unit loop in the app: real things, a drawing, the numbers or letters, the unit test,
 // then reteach and stretch. Wording here is MangoMeow's own; teachers add the competency code from their
 // curriculum guide and what they know about their own learners.
-import { MASTERED, PASS, PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS } from './mastery'
+import { masterOf, MASTERED, passOf, PASS, PRACTICE_ITEMS, QUICK_CHECK, sizesFor, TEST_ITEMS, typedTests, weeklyTest } from './mastery'
 import { SKILLS, type Skill } from './skills'
 
 export interface PlanDay {
@@ -36,18 +36,21 @@ const nextUnit = (skill: Skill) => {
 /** Days 4 and 5 are the same for every unit: show mastery, then reteach and stretch. */
 export function lastDays(skill: Skill, o: { warm: string; objects: string; stretch: string; oral?: string }): PlanDay[] {
   const next = nextUnit(skill)
+  // Test length, pass and mastery marks grow with the grade (see sizesFor).
+  const n = sizesFor(skill.stage).test, passMark = passOf(n), masterMark = masterOf(n)
+  const week = weeklyTest(skill.stage)
   return [
     {
       title: 'Show mastery',
       pre: `${o.warm} Remind learners that the test shows what to practice next. It is not a grade.`,
       flow: [
-        `You do: the unit test, ${TEST_ITEMS} new questions with no hints, each learner alone. On phones, or the printed worksheet for learners with no device.`,
+        `You do: the unit test, ${n} new questions with no hints, each learner alone. On phones, or the printed unit test (Worksheets page, "Unit test") with its answer sheet for learners with no device.${typedTests(skill.stage) ? ' On phones, questions with a number answer have no choices: learners type the answer, so show working on paper.' : ''}`,
         ...(o.oral ? [o.oral] : []),
         'Early finishers: make up one question for a partner to answer.',
         'Close: each learner tells a partner one thing that felt easy and one that felt hard.',
       ],
-      resources: ['MangoMeow unit test (works with no signal once the weekly pack is saved)', 'Printed worksheet and answer key, one per learner with no device', 'Pencils'],
-      check: `${passMark} of ${TEST_ITEMS} right passes and opens the next unit. ${masterMark} of ${TEST_ITEMS} is mastered. List who is below ${passMark} and which questions they missed. The class page shows this for learners who used the app.`,
+      resources: ['MangoMeow unit test (works with no signal once the weekly pack is saved)', 'Printed unit test and answer sheet, one per learner with no device; one answer key for you (all from the same set number)', 'Pencils'],
+      check: `${passMark} of ${n} right passes and opens the next unit. ${masterMark} of ${n} is mastered. List who is below ${passMark} and which questions they missed. The class page shows this for learners who used the app.`,
     },
     {
       title: 'Reteach and stretch',
@@ -56,10 +59,11 @@ export function lastDays(skill: Skill, o: { warm: string; objects: string; stret
         `I do, with the group below ${passMark}: go back to ${o.objects} and reteach using the very questions they missed.`,
         `We do: that group practices with a partner, then takes the unit test again.`,
         `You do, for learners who passed: ${o.stretch}${next ? ` Learners at ${masterMark} or more may start "${next}".` : ''}`,
+        ...(week ? [`Week test, for everyone who has passed: ${n} mixed questions in the app on this week's units and earlier ones (the app opens it once every unit of the week is passed). Or a mixed quiz on paper from this week's and last week's worksheets.`] : []),
         'Close: everyone says one thing they can do now that they could not do on Day 1.',
       ],
-      resources: ['The missed questions from Day 4', o.objects.charAt(0).toUpperCase() + o.objects.slice(1), 'A fresh worksheet (each print has new questions)'],
-      check: `Retest the reteach group. Record who has now passed. A learner still below ${passMark} keeps working ${/^g([1-3])$|^prek|^k$/.test(skill.stage) ? 'with real things' : 'on this unit, with worked examples'} next week. They do not move on yet.`,
+      resources: ['The missed questions from Day 4', o.objects.charAt(0).toUpperCase() + o.objects.slice(1), 'A fresh practice sheet or unit test ("New questions" gives a new set)'],
+      check: `Retest the reteach group. Record who has now passed.${week ? ` Note anyone below ${passMark} of ${n} on the week test: their weakest unit (shown in the app) goes into next week's warm-ups.` : ''} A learner still below ${passMark} keeps working ${/^g([1-3])$|^prek|^k$/.test(skill.stage) ? 'with real things' : 'on this unit, with worked examples'} next week. They do not move on yet.`,
     },
   ]
 }

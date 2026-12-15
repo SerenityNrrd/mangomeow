@@ -3,15 +3,19 @@ import { useEffect, useState } from 'preact/hooks'
 import { Link } from '../app'
 import { Grow } from '../Art'
 import { BANDS, PHONICS } from '../lib/curriculum'
-import { MASTERED, PASS, QUICK_CHECK, REVIEW_DAYS, TEST_ITEMS } from '../lib/mastery'
-import { SKILLS } from '../lib/skills'
+import { MASTERED, PASS, QUICK_CHECK, REVIEW_DAYS, sizesFor, TEST_ITEMS } from '../lib/mastery'
+import { SKILLS, type Subject } from '../lib/skills'
+
+/** The units in each band are listed under their subject, so a long band stays easy to scan. */
+const SUBJECTS: [Subject, string][] = [['math', 'Mathematics'], ['read', 'English'], ['fil', 'Filipino'], ['sci', 'Science']]
 
 const LOOP: [string, string][] = [
   ['Quick check', `${QUICK_CHECK} questions first. All right? Skip straight to the unit test.`],
   ['Learn', 'Real objects first, then a drawing, then the numbers or letters.'],
   ['Practice', 'Hints after a wrong answer, and as many tries as it takes.'],
-  ['Unit test', `${TEST_ITEMS} new questions. ${PASS}% passes and opens the next unit; ${MASTERED}% is mastered.`],
+  ['Unit test', `New questions, no hints: ${TEST_ITEMS} up to Grade 3, ${sizesFor('g4').test} in Grades 4 to 6, ${sizesFor('g7').test} in Grades 7 to 10 and ${sizesFor('g11').test} in Grades 11 and 12. From Grade 7, number answers are typed, not picked. ${PASS}% passes and opens the next unit; ${MASTERED}% is mastered.`],
   ['Not yet?', 'See the exact questions missed, learn them again, practice, then retry.'],
+  ['Week test', 'From Grade 4: once a week\'s skills are passed, one mixed test of this week\'s and earlier skills, so nothing is quietly forgotten.'],
   ['Review', `Passed units come back after about ${REVIEW_DAYS.join(', ').replace(/, (\d+)$/, ' and $1')} days so they stick.`],
 ]
 
@@ -45,9 +49,17 @@ export default function Curriculum() {
               {b.status === 'open' && (
                 <>
                   <p><b>In the app now:</b></p>
-                  <ul class="units">
-                    {SKILLS.filter(s => b.stages?.includes(s.stage)).map(s => <li key={s.id}>{s.title} <span class="note">{s.sub}</span> {s.lesson ? <><Link href={`/worksheet?unit=${s.id}`}>Worksheet</Link> · <Link href={`/plan?unit=${s.id}`}>Lesson plan</Link></> : <span class="note">coming soon</span>}</li>)}
-                  </ul>
+                  {SUBJECTS.map(([sub, name]) => {
+                    const units = SKILLS.filter(s => s.subject === sub && b.stages?.includes(s.stage))
+                    return units.length > 0 && (
+                      <details class="subj" key={sub}>
+                        <summary><b>{name}</b> <span class="note">{units.length} {units.length === 1 ? 'unit' : 'units'}</span></summary>
+                        <ul class="units">
+                          {units.map(s => <li key={s.id}>{s.title} <span class="note">{s.sub}</span> {s.lesson ? <><Link href={`/worksheet?unit=${s.id}`}>Worksheet</Link> · <Link href={`/plan?unit=${s.id}`}>Lesson plan</Link></> : <span class="note">coming soon</span>}</li>)}
+                        </ul>
+                      </details>
+                    )
+                  })}
                 </>
               )}
             </article>

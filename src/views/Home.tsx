@@ -110,7 +110,7 @@ export function Home() {
           <div class="card">
             <div class="ic"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="21" fill="var(--leaf)" /><path d="M18 29l7 7 14-15" stroke="#fff6e0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
             <span class="step">Step 4</span>
-            <h3>Show mastery</h3><p>A 10-question unit test: 8 right unlocks the next skill, 9 marks it mastered. Passed skills come back for review after 1, 7 and 30 days.</p>
+            <h3>Show mastery</h3><p>A unit test with no hints: 80% unlocks the next skill, 90% marks it mastered. Tests grow with the grade, from 10 questions in the early years to 25 in senior high. Passed skills come back for review after 1, 7 and 30 days.</p>
           </div>
         </div>
       </div></section>

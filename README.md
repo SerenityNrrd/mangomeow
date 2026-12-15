@@ -15,7 +15,18 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 | `/plan?unit=<skill>` | One-week teacher lesson plan for a unit in DepEd's ILAW format (Intentions, Learning experience, Assessment, Ways forward, Day 1 to Day 5). Prints in landscape. The teacher types their own details into the shaded fields; those stay on the device. |
 | `/privacy` | Plain-language privacy policy (draft, needs legal review). |
 
-**Mastery rule** (`src/lib/mastery.ts`, shared by the app and the server): a skill's score is the share right among the last 10 answers. 80% passes and unlocks the next skill, 90% is mastered.
+**Mastery rule** (`src/lib/mastery.ts`, shared by the app and the server): a skill's score is the share right among its last answers, as many as its unit test has. 80% passes and unlocks the next skill, 90% is mastered.
+
+**Tests grow with the grade** (`sizesFor` in `src/lib/mastery.ts`):
+
+| Level | Practice | Unit test | Pass / master | Review per skill |
+|---|---|---|---|---|
+| Pre-K to Grade 3 | 5 | 10 | 8 / 9 | 3 |
+| Grades 4 to 6 | 6 | 15 | 12 / 14 | 5 |
+| Grades 7 to 10 | 8 | 20 | 16 / 18 | 5 |
+| Grades 11 and 12 | 8 | 25 | 20 / 23 | 5 |
+
+From Grade 7, a test question with a number answer has no choices: the learner types (or says) it, so it can't be guessed. From Grade 4, a **week test** opens once every skill of a week is passed: the unit-test length, half on this week's skills and half on the four before, with a score for each skill. It counts towards each skill's score like any test, and its result is kept on the phone (`mm.weekly`).
 
 **Unit loop** (`src/lessons/Unit.tsx`, from the curriculum map's mastery model): quick check (5 questions; all right skips to the test), learn (concrete then pictorial), practice (hints, not scored), unit test (10 new questions). Below 80% shows the missed questions and reteaches with one of them. Only check, test and review answers are recorded, so the last 10 answers are the latest unit test. Passed units stay open and come back in mixed review after about 1, 7 and 30 days (`src/lib/review.ts`, kept on the phone). A new skill only needs an engine in `src/lessons/engines.ts`: question maker, question view, hint, plain-text form for worksheets, and a learn step.
 
@@ -91,6 +102,19 @@ npm run voices
 It needs [uv](https://docs.astral.sh/uv/) (for `uvx edge-tts`) and ffmpeg. It records only missing clips and writes each pack's `assets` list. MP3 rather than Opus because every phone, iPhones included, plays it.
 
 The free Edge voice service is not an official API for other apps. Before launch, switch `record()` in `scripts/voices.ts` to Azure AI Speech, which has the same voices under a proper licence (its free tier covers far more than we need). Clips are made once, so nothing else changes.
+
+## Worksheets and tests on paper
+
+For learners with no phone, every unit has two papers at `/worksheet?unit=<id>` (`src/views/Worksheet.tsx`):
+
+- **Practice sheet:** 8 questions for Pre-K and Kindergarten, 12 from Grade 1, on one skill.
+- **Unit test:** as long as the in-app test at that grade (10, 15, 20 or 25), with a score box.
+
+Each paper has a **set number**, which seeds the questions: the same set always prints the same questions, so an answer key printed later still matches (`&set=4821`). The **answer key** is a separate view, printed on its own and kept away from learners. From Grade 4, learners write on a separate **answer sheet** that follows the questions: a numbered box per question, letters to circle for choices, and ruled working space for calculations (more room in higher grades). Pre-K to Grade 3 write beside each question instead; either layout can be chosen (`&layout=sheet|inline`). A multiple-choice question whose printed form leaves out its choices gets them added as lettered lines. Paper is always printed in light colours, even in dark mode.
+
+## Kept out of search engines and AI
+
+MangoMeow is only for people who have the link (`server/bots.ts`). `robots.txt` turns every crawler away; every response carries `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai`, and the page has the same `<meta name="robots">`; and requests from known search engines, AI crawlers and agents, link-preview bots (so shared links show no preview), SEO tools, archives and scripting tools get an empty 403. The container's health check (`/api/health`) is let through. A scraper pretending to be an ordinary browser can still read the pages: only a sign-in would stop that.
 
 ## Run it locally
 

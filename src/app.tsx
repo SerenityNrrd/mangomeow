@@ -23,8 +23,9 @@ const Plan = later(() => import('./views/Plan'))
 
 const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan }
 
-export function go(path: string) {
-  history.pushState(null, '', path)
+/** Opens a page of the app. `replace` changes the address without adding a step to Back (for settings on the same page). */
+export function go(path: string, replace = false) {
+  if (replace) history.replaceState(null, '', path); else history.pushState(null, '', path)
   dispatchEvent(new PopStateEvent('popstate'))
   scrollTo(0, 0)
 }

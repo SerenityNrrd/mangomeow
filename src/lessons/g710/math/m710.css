@@ -21,6 +21,8 @@
 .m710-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Figures */
 .m710-fig{width:100%;max-width:340px;height:auto;color:var(--ink);overflow:visible}
+/* A graphed line stops at the edge of the grid instead of running across the page */
+.m710-fig.plane{overflow:hidden}
 .m710-fig.small{max-width:200px;vertical-align:middle}
 .m710-fig.nl{max-width:360px}
 .m710-fig.plane{max-width:300px}
@@ -68,6 +70,7 @@
 .m710-print{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
 .m710-print .m710-fig{max-width:180px}
 .m710-printopts{display:flex;flex-wrap:wrap;gap:4px 12px}
+.m710-printopts.letters{flex-basis:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin-top:4px;font-weight:500}
 @media (max-width:420px){.m710-ask{font-size:17px}.stage:has(.m710-q) > .ans button{font-size:17px}.m710-work .m{font-size:16px}}
 /* Wide value tables scroll sideways on a phone rather than push the card wider. */
 @media (max-width:480px){.m710-table{display:block;overflow-x:auto;font-size:14px}.m710-table th,.m710-table td{padding:4px 6px}}

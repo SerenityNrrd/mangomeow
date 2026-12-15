@@ -2,8 +2,8 @@
 // Older learners work from worked examples instead of objects: Day 1 the ideas and a worked example, Day 2 guided
 // practice, Day 3 applying it to a real task, Day 4 the unit test, Day 5 reteach and stretch.
 // Competencies are in plain words; the teacher writes the official code from the curriculum guide beside them.
-import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS } from './mastery'
-import { lastDays, passMark, type Plan } from './plans'
+import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { lastDays, type Plan } from './plans'
 import type { Skill } from './skills'
 
 interface Parts {
@@ -34,7 +34,7 @@ function plan(skill: Skill, p: Parts): Plan {
   return {
     area: p.area,
     competency: p.competency,
-    objectives: [...p.can, `Score ${passMark} of ${TEST_ITEMS} or better on the unit test.`],
+    objectives: [...p.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`],
     days: [
       {
         title: 'Key ideas',
@@ -49,7 +49,7 @@ function plan(skill: Skill, p: Parts): Plan {
         flow: [
           `I do: ${p.guide[0]}`,
           `We do: ${p.guide[1]}`,
-          `You do: practice, ${PRACTICE_ITEMS} questions with hints on phones, or the printed worksheet. After each wrong answer, learners read the worked solution before moving on.`,
+          `You do: practice, ${sizesFor(skill.stage).practice} questions with hints on phones, or the printed worksheet. After each wrong answer, learners read the worked solution before moving on.`,
           'Close: pairs compare one question they got wrong and explain the right reasoning to each other.',
         ],
         resources: [`MangoMeow practice for "${skill.title}"`, 'Printed worksheet (new questions each time it is opened) and its answer key', 'Board and chalk'],

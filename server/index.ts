@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs'
 import { openDb } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
 import { createMailer } from './mail.js'
+import { lockdown } from './bots.js'
 
 const port = Number(process.env.PORT ?? 3000)
 const dbFile = process.env.DATABASE_PATH ?? './data/mangomeow.db'
@@ -21,6 +22,9 @@ setInterval(() => cleanup(db), 24 * 3600 * 1000).unref()
 // Text (pages, scripts, styles, packs, API answers) is sent gzipped: about a third of the size on mobile data.
 // Audio and fonts are already compressed and pass through as they are.
 app.use('*', compress())
+
+// Not for search engines, AI crawlers or link previews: only people with the link (see bots.ts).
+app.use('*', lockdown())
 
 const indexHtml = readFileSync('./dist/index.html', 'utf8')
 // The page has one inline script (it applies the accessibility settings before first paint). It is allowed by its exact hash, so no other inline script can run.

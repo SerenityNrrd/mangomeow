@@ -3,8 +3,8 @@ import { randomBytes } from 'node:crypto'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DB } from './db.js'
-import { masteryBySkill } from '../src/lib/mastery.js'
-import { SKILL_IDS } from '../src/lib/skills.js'
+import { masteryBySkill, sizesFor } from '../src/lib/mastery.js'
+import { skillById, SKILL_IDS } from '../src/lib/skills.js'
 import { decodeAnswers } from '../src/lib/wire.js'
 import { addAccountRoutes, ensureCode, isSaved, type AccountOptions } from './accounts.js'
 
@@ -112,7 +112,7 @@ export function createApi(db: DB, packs: PackInfo[] = [], accounts: AccountOptio
       seats: seats.map(s => {
         const here = learners.filter(l => l.seat === s.seat)
         const answers = here.flatMap(l => (syncs.all(l.id) as { answers: string }[]).flatMap(r => decodeAnswers(r.answers) ?? []))
-        return { seat: s.seat, consentAt: s.consent_at, nickname: here.at(-1)?.nickname ?? null, signInCode: s.consent_at ? here.at(-1)?.sign_in_code ?? null : null, mastery: masteryBySkill(answers) }
+        return { seat: s.seat, consentAt: s.consent_at, nickname: here.at(-1)?.nickname ?? null, signInCode: s.consent_at ? here.at(-1)?.sign_in_code ?? null : null, mastery: masteryBySkill(answers, id => sizesFor(skillById(id)?.stage).test) }
       }),
     })
   })

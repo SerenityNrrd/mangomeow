@@ -1,6 +1,6 @@
 // Everything a child does is kept on the phone first, then sent in small batches when online.
 import { skillById, type Stage } from './skills'
-import { masteryBySkill, type Answer } from './mastery'
+import { masteryBySkill, sizesFor, type Answer } from './mastery'
 import { encodeAnswers } from './wire'
 
 export interface Learner {
@@ -55,7 +55,9 @@ export async function deleteMyData(): Promise<boolean> {
 }
 
 export const getAnswers = () => read<Answer[]>('mm.answers', [])
-export const getMastery = () => masteryBySkill(getAnswers())
+/** How many recent answers count for a skill: its unit test length. */
+export const windowOf = (id: string) => sizesFor(skillById(id)?.stage).test
+export const getMastery = () => masteryBySkill(getAnswers(), windowOf)
 
 export function recordAnswer(skill: string, ok: boolean) {
   const a: Answer = { skill, ok, at: Date.now() }
