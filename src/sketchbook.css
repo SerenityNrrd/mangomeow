@@ -2,6 +2,7 @@
 html{scroll-padding-top:105px;scroll-padding-bottom:80px}
 body{overflow-wrap:anywhere}
 @media screen{
+ html{scrollbar-gutter:stable}
  body:after{content:"";pointer-events:none;position:fixed;inset:0;opacity:.052;mix-blend-mode:multiply;z-index:8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h165v165h-165z'/%3E%3C/svg%3E")}
  :where(h1,h2,.h2):not(.sheet *){font-family:var(--title);font-weight:800;line-height:1.06}
  h1.h2{font-size:clamp(2rem,4.2vw,3.4rem)}
@@ -33,8 +34,9 @@ body:has(dialog[open]){overflow:hidden}
 .wordmark{display:inline-flex;align-items:center;gap:8px;font:800 1.875rem/1 var(--title);letter-spacing:-1.2px}
 .wordmark .mascot{width:2em;height:1.8em;transform:rotate(-5deg);filter:drop-shadow(0 0 .24px currentColor)}
 .mast nav{display:flex;align-items:center;gap:clamp(1rem,2.4vw,3rem);margin-right:2%}
-.mast nav a,.drawer nav a{position:relative;display:flex;align-items:center;min-height:44px;font-size:1rem;font-weight:560}
-nav a[aria-current]{font-weight:700}
+.mast nav a,.drawer nav a{position:relative;display:flex;align-items:center;min-height:44px;font-size:1rem;font-weight:600}
+/* Emphasize the current link without changing its width when the route changes. */
+nav a[aria-current]{-webkit-text-stroke:.025em}
 nav a[aria-current]::after{content:"";position:absolute;height:8px;background:var(--sun);left:-7%;width:115%;bottom:3px;transform:rotate(-3deg);clip-path:polygon(2% 15%,88% 1%,98% 15%,94% 20%,99% 37%,94% 72%,9% 98%,13% 76%,0 78%,4% 55%,0 38%)}
 .settings,.lang,.menu,.drawer-head{display:flex;align-items:center}
 .appearance,.theme-dialog .drawer-head button{display:grid;place-items:center;min-width:44px;padding:0}
@@ -125,7 +127,6 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .mast nav a{white-space:nowrap}
 .mast .wordmark,.mast .settings{flex:none}
  .mast .wordmark{white-space:nowrap}
-.mast .settings:empty{display:none}
 .forms .form h2{font-size:1.5rem}
 .sample .mascot,.coach .mascot,.welcome .mascot{aspect-ratio:242/265;filter:drop-shadow(0 0 .28px currentColor)}
 .sample.write .mascot{max-width:100%}
@@ -283,6 +284,7 @@ html:not([data-a11y-contrast]) .a11y-btn{--leaf:#0f655d}
 html[data-a11y-contrast] :is(.activities,.sample,.exercise,.primary,.secondary,.answers button){color:var(--ink);background:var(--bg)}
 html[data-a11y-contrast] .marker,html[data-a11y-contrast] body:after{display:none}
 html[data-a11y-contrast] .progress i.current{background:var(--ink)}
+html[data-a11y-contrast] nav a[aria-current]::after{background:var(--ink)}
 html[data-a11y-font]{--title:var(--display);--notes:var(--display)}
 html[data-a11y-font] .pitch h1{font-size:clamp(2.3rem,5.9vw,5rem);line-height:1.12}
 html[data-a11y-font] .hello{font-size:4cqw}
@@ -413,9 +415,11 @@ html[data-a11y-font] .wordmark{letter-spacing:-.06em}
  html:is([data-a11y-font],[data-a11y-text]) .mast .page-row{display:grid;grid-template-columns:minmax(0,1fr) auto}
  html:is([data-a11y-font],[data-a11y-text]) .mast .lang{letter-spacing:0;font-size:.78rem;padding-inline:5px}
 }
-@media(max-width:390px){
+@media(max-width:420px){
  html:is([data-a11y-font],[data-a11y-text],[data-a11y-spacing]) .mast .wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  html:is([data-a11y-font],[data-a11y-text],[data-a11y-spacing]) .mast .wordmark .mascot{width:54px;height:46px}
+}
+@media(max-width:390px){
  .mast .lang .draw-icon{display:block;width:23px;height:23px}
  .mast .lang{min-width:38px}
  .mast .lang span{display:none}
@@ -441,8 +445,8 @@ html[data-a11y-contrast] .sk.p .dot{color:var(--forest)}
   html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .mast .lang span{display:none}
 }
 @media(min-width:1121px) and (max-width:1260px){
-  html[lang=fil] .mast nav{display:none}
-  html[lang=fil] .mast .menu{display:grid;place-items:center;min-width:44px}
+  .mast[lang=fil] nav{display:none}
+  .mast[lang=fil] .menu{display:grid;place-items:center;min-width:44px}
 }
 
 /* Keep the menu reachable when text is enlarged independently of the viewport. */
@@ -456,7 +460,10 @@ html[data-a11y-contrast] .sk.p .dot{color:var(--forest)}
   .mast .lang{min-width:38px;padding-inline:0}
   .mast .lang span{display:none}
 }
-@container (width < 20rem){
+@container (width < 21rem){
+  .mast .wordmark{font-size:1.2rem}
+}
+@container (width < 19rem){
   .mast .wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .mast .wordmark .mascot{width:54px;height:46px}
 }

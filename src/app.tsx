@@ -53,11 +53,11 @@ const titles: Record<string, string> = {
 }
 
 function AudioPrompt() {
-  const { tr } = useCopy()
+  const { lang, tr } = useCopy()
   const [help, setHelp] = useState<AudioHelp>(null)
   useLayoutEffect(() => onAudioHelp(setHelp), [])
   return (
-    <div class="audio-prompt noprint" role="status">
+    <div class="audio-prompt noprint" role="status" lang={lang}>
       {help && <button type="button" class="primary" onClick={retryAudio}>
         <Icon n="speaker" />
         {help === 'tap' ? tr('Tap to hear the lesson', 'Pindutin para marinig ang aralin')
@@ -123,8 +123,8 @@ function Appearance() {
   </>
 }
 
-function Navigation({ path, change }: { path: string; change?: () => void }) {
-  const { tr } = useCopy()
+function Navigation({ path, change }: { path: string; change: () => void }) {
+  const { lang, tr } = useCopy()
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const links: [string, string][] = [
@@ -150,18 +150,18 @@ function Navigation({ path, change }: { path: string; change?: () => void }) {
     return () => removeEventListener('resize', closeIfWide)
   }, [])
   return <>
-    <a class="skip noprint" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>{tr('Skip to content', 'Pumunta sa nilalaman')}</a>
-    <header class="mast noprint"><div class="page-row">
+    <a class="skip noprint" lang={lang} href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>{tr('Skip to content', 'Pumunta sa nilalaman')}</a>
+    <header class="mast noprint" lang={lang}><div class="page-row">
       <Brand />{nav(false)}
       <div class="settings">
         <Appearance />
-        {change && <button type="button" class="lang" onClick={change} aria-label={tr('View in Filipino', 'View in English')}>
+        <button type="button" class="lang" lang="en" onClick={change} aria-label={tr('View in Filipino', 'View in English')}>
           <Icon n="globe" /><span lang={tr('fil', 'en')}>{tr('Filipino', 'English')}</span>
-        </button>}
+        </button>
         <button ref={trigger} type="button" class="menu" aria-label={tr('Open menu', 'Buksan ang menu')} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}><Icon n="hamburger" /></button>
       </div>
     </div></header>
-    <dialog ref={dialog} class="drawer noprint" aria-label="Menu">
+    <dialog ref={dialog} class="drawer noprint" lang={lang} aria-label="Menu">
       <div class="drawer-head"><strong>Menu</strong><button aria-label={tr('Close menu', 'Isara ang menu')} onClick={() => dialog.current?.close()}><Icon n="close" /></button></div>
       {nav(true)}
       <Drawing name="tiny" />
@@ -170,8 +170,8 @@ function Navigation({ path, change }: { path: string; change?: () => void }) {
 }
 
 function Footer() {
-  const { tr } = useCopy()
-  return <footer class="site-foot noprint"><div class="page-row">
+  const { lang, tr } = useCopy()
+  return <footer class="site-foot noprint" lang={lang}><div class="page-row">
     <Brand />
     <nav aria-label={tr('More resources', 'Iba pang sanggunian')}>
       <Link href="/teacher">{tr('Teachers', 'Mga guro')}</Link>
@@ -190,8 +190,10 @@ export function App() {
     try { return localStorage.getItem('mm.language') === 'fil' ? 'fil' : 'en' } catch { return 'en' }
   })
   const path = url.split(/[?#]/)[0]
-  const bilingual = ['/', '/grades', '/try', '/families'].includes(path) || (path === '/worksheet' && !location.search)
-  const lang = bilingual ? choice : 'en'
+  // Navigation follows the saved preference even when the page content stays in English.
+  const bilingual = ['/', '/grades', '/try', '/families'].includes(path) ||
+    (path === '/worksheet' && !new URLSearchParams(location.search).get('unit'))
+  const pageLang = bilingual ? choice : 'en'
   const change = () => {
     const value = choice === 'fil' ? 'en' : 'fil'
     setChoice(value)
@@ -206,7 +208,7 @@ export function App() {
   const previous = useRef('')
   useLayoutEffect(() => {
     document.title = (titles[path] ?? 'Home') + ' · MangoMeow'
-    document.documentElement.lang = lang
+    document.documentElement.lang = pageLang
     if (location.hash === '#activities') {
       const node = document.getElementById('activities')
       node?.focus({ preventScroll: true })
@@ -215,11 +217,11 @@ export function App() {
       document.getElementById('main')?.focus({ preventScroll: true })
     }
     previous.current = path
-  }, [url, lang])
+  }, [url, pageLang])
   const View = ROUTES[path] ?? Home
   return (
-    <Language.Provider value={lang}>
-      <Navigation path={path} change={bilingual ? change : undefined} />
+    <Language.Provider value={choice}>
+      <Navigation path={path} change={change} />
       <main id="main" tabIndex={-1}><AudioPrompt /><View key={url} /></main>
       <Footer />
       <div lang="en" class="noprint"><A11y /></div>
