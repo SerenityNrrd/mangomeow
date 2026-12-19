@@ -24,7 +24,7 @@
     </g>
     <g id="portrait">
       <use href="#shady-face"/>
-      <g fill="none" stroke="#201c19" stroke-width="1.7" stroke-linecap="round">
+      <g id="shady-eyes" fill="none" stroke="#201c19" stroke-width="1.7" stroke-linecap="round">
         <path fill="#a6ef91" d="M76 101C66 91 72 75 85 75C96 75 102 88 95 97Q86 97 76 101ZM119 97C112 88 118 75 129 75C142 75 148 91 138 101Q128 97 119 97Z"/>
         <g fill="#201c19" stroke="none">
           <circle cx="86" cy="88" r="8.6"/><circle cx="128" cy="88" r="8.6"/>

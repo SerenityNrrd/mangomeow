@@ -14,7 +14,7 @@ test('the player, installed icon and offline shell use the current Shady artwork
   const svg = readFileSync('public/icon.svg', 'utf8')
   const revision = createHash('sha256').update(svg).digest('hex').slice(0, 8)
   assert.equal(shadyArt, '/icon.svg?v=' + revision)
-  for (const id of ['portrait', 'mango', 'shady-body', 'shady-face']) {
+  for (const id of ['portrait', 'mango', 'shady-body', 'shady-face', 'shady-eyes']) {
     assert.ok(svg.includes(`id="${id}"`), id)
   }
   assert.equal(JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8')).icons[0].src, shadyArt)

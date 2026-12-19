@@ -174,15 +174,17 @@ function Word({ story, y }: { story: Story; y: number }) {
   </text>
 }
 
-function Shady({ tilt, blink, talk, hum }: { tilt: number; blink: boolean; talk: number; hum: boolean }) {
+function Shady({ tilt, blink, talk, hum }: { tilt: number; blink: number; talk: number; hum: boolean }) {
   return <g class="m-cat">
     <ellipse cx="198" cy="338" rx="93" ry="12" fill="#658e50" opacity=".48"/>
     <g transform="translate(193 337) scale(-1 1) translate(-107 -278)">
       <use href={shadyArt + '#shady-body'}/>
       <g transform={`rotate(${-tilt} 108 136)`}>
-        <use href={shadyArt + (blink ? '#shady-face' : '#portrait')}/>
-        {blink && <path d="M72 91Q81 79 94 88M122 88Q135 79 144 92" stroke="#201c19" stroke-width="3" stroke-linecap="round" fill="none"/>}
-        {talk > 0 && <ellipse cx="106" cy="115" rx="4" ry={talk} fill="#422e22"/>}
+        {/* Keep every layer mounted. Changing an external SVG fragment mid-blink can blank the whole head. */}
+        <use href={shadyArt + '#shady-face'}/>
+        <use href={shadyArt + '#shady-eyes'} transform={`translate(0 89) scale(1 ${1 - blink}) translate(0 -89)`}/>
+        <path opacity={blink} d="M72 91Q81 79 94 88M122 88Q135 79 144 92" stroke="#201c19" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <ellipse cx="106" cy="115" rx="4" ry={talk} fill="#422e22"/>
       </g>
     </g>
     {hum && <g transform="translate(215 55) rotate(-6)">
@@ -221,14 +223,17 @@ export function MangoScene({ story, cue, fraction, seconds, still }: { story: St
   const moving = !!cue && !still
   const writing = id && ['write', 'down', 'lift', 'slant', 'up', 'finish', 'try'].includes(id)
   const hum = id === 'hum' || id === 'listen'
-  const tilt = moving ? (hum ? 7 : 4) * Math.sin(seconds * 3) : 0
+  // Ease the head in and out of the story without snapping at caption boundaries.
+  const settle = moving ? ease((story.duration - seconds) / .6) : 0
+  const tilt = settle * (2.2 * Math.sin(seconds * 1.8) + .55 * Math.sin(seconds * 3))
+  const blink = settle * ease(1 - Math.abs(seconds % 5.3 - 3.4) / .19)
   const sparkle = moving ? 1 + .18 * Math.sin(5 * seconds) : 1
-  const talk = moving && !hum && t < .78 ? 4 * Math.sin(10 * seconds) ** 2 : 0
+  const talk = moving && !hum ? 3.5 * Math.sin(8 * seconds) ** 2 * ease(t * 12) * ease((.8 - t) * 10) : 0
   return (
     <svg class={writing ? 'm-grove writing' : 'm-grove'} viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice"
       aria-hidden="true" data-phase={id ?? 'cover'}>
       <Grove/>
-      <Shady tilt={tilt} blink={moving && seconds % 3.6 > 3.43} talk={talk} hum={hum}/>
+      <Shady tilt={tilt} blink={blink} talk={talk} hum={hum}/>
       <MangoBird story={story} t={moving ? t : 1} phase={id} flap={moving ? .8 + Math.sin(seconds * 11) : .4}
         blink={id === 'hum' || (moving && seconds % 3.3 > 3.12) || (id === 'look' && story.word === 'quiet')}/>
       <g class="m-center">
