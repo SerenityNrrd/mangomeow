@@ -120,7 +120,7 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
 
 /** One round of questions. Practice lets the child try again with a hint; checks, tests and reviews take the first answer and record it. */
 /** `typed`: a question with a number answer that can be typed shows no choices, so it has to be worked out, not picked. */
-export function Round({ engine: E, items, mode, label, young, typed, onDone, onExit }: { engine: Engine; items: Item[]; mode: Mode; label: string; young?: boolean; typed?: boolean; onDone: (r: Result[]) => void; onExit: () => void }) {
+export function Round({ engine: E, items, mode, label, young, typed, onDone, onExit, exitLabel }: { engine: Engine; items: Item[]; mode: Mode; label: string; young?: boolean; typed?: boolean; onDone: (r: Result[]) => void; onExit: () => void; exitLabel?: string }) {
   const [list] = useState(items)
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<(string | number)[]>([])
@@ -156,7 +156,7 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
   const act = input.draw && E.Act && !skipped
   return (
     <>
-      <LessonBar step={i + (over ? 1 : 0)} of={list.length} onExit={onExit} label={`${label} ${i + 1}/${list.length}`} />
+      <LessonBar step={i + (over ? 1 : 0)} of={list.length} onExit={onExit} exitLabel={exitLabel} label={`${label} ${i + 1}/${list.length}`} />
       <div class="les">
         <div class="stage">
           {mode === 'check' && i === 0 && !picked.length && <p class="note">A quick check first. It’s OK not to know yet.</p>}

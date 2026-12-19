@@ -44,10 +44,10 @@ export interface Engine {
   Learn(p: { skill: Skill; content: any; focus?: Item; onDone: () => void }): JSX.Element
 }
 
-export function LessonBar({ step, of, onExit, label }: { step: number; of: number; onExit: () => void; label?: string }) {
+export function LessonBar({ step, of, onExit, label, exitLabel = 'Back to my road' }: { step: number; of: number; onExit: () => void; label?: string; exitLabel?: string }) {
   return (
     <div class="lbar">
-      <button aria-label="Back to my road" onClick={onExit}>‹</button>
+      <button aria-label={exitLabel} onClick={onExit}>‹</button>
       <div class="prog" role="progressbar" aria-label={label ?? 'Lesson progress'} aria-valuemin={0} aria-valuemax={of} aria-valuenow={step}><i style={{ width: (step / of) * 100 + '%' }} /></div>
       {label && <h2 class="phase">{label}</h2>}
     </div>

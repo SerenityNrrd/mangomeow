@@ -6,11 +6,11 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai">
   <meta name="theme-color" content="#fffdf5">
   <meta name="description" content="Free lessons from Pre-K to Grade 12, made for Filipino homes. Light on mobile data.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <title>MangoMeow</title>
-  <!-- Re-applies the accessibility adjustments before first paint (src/A11y.tsx). The server allows this one script by its hash. -->
-  <script>(function(){try{var s=JSON.parse(localStorage.getItem('mm.a11y')||'{}'),d=document.documentElement;if(s.text>0)d.setAttribute('data-a11y-text',String(s.text));['contrast','font','spacing','links','motion'].forEach(function(k){if(s[k])d.setAttribute('data-a11y-'+k,'')})}catch(e){}})()</script>
+  <!-- Restore appearance and accessibility before first paint. The server allows this one script by its hash. -->
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('mm.theme');d.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var s=JSON.parse(localStorage.getItem('mm.a11y')||'{}');if(s.text>0)d.setAttribute('data-a11y-text',String(s.text));['contrast','font','spacing','links','motion'].forEach(function(k){if(s[k])d.setAttribute('data-a11y-'+k,'')})}catch(e){}})()</script>
 </head>
 <body>
   <div id="app"></div>

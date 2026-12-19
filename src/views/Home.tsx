@@ -1,4 +1,4 @@
-import { Drawing } from '../Art'
+import { Drawing, Mango } from '../Art'
 import { Link } from '../app'
 import { Marker, Icon, Scene } from '../Sketch'
 import { useCopy } from '../Language'
@@ -7,7 +7,12 @@ import { useActivities } from './MiniLesson'
 
 function Activities() {
   const { tr } = useCopy()
-  const activities = useActivities()
+  const activities = [
+    ...useActivities().map(a => ({ ...a, href: '/try?activity=' + a.id })),
+    { id: 'time', href: '/try?unit=g2-time', title: tr('Set the clock', 'Itakda ang oras'), level: tr('Grade 2', 'Baitang 2'), sketch: 'tiny' },
+    { id: 'living', href: '/try?unit=g3-sci-living', title: tr('Living things', 'Mga bagay na may buhay'), level: tr('Grade 3', 'Baitang 3'), sketch: 'bird' },
+    { id: 'equation', href: '/try?unit=g7-linear-eq', title: tr('Solve for x', 'Hanapin ang x'), level: tr('Grade 7', 'Baitang 7'), sketch: 'lab' },
+  ] as const
   return (
     <section class="activities">
       <div class="page-row">
@@ -16,9 +21,13 @@ function Activities() {
           {tr('Try a mini lesson', 'Subukan ang maikling aralin')}
           <i aria-hidden="true" />
         </h2>
+        <p class="try-note">{tr(
+          'Try three questions. Get a hint if you need one. No sign-up or saved scores.',
+          'Sagutan ang tatlong tanong. May pahiwatig kapag kailangan. Walang rehistrasyon o itatalang marka.',
+        )}</p>
         <div class="choices">
           {activities.map((a) => (
-            <Link class={'sample ' + a.id} href={'/try?activity=' + a.id} key={a.id}>
+            <Link class={'sample ' + a.id} href={a.href} key={a.id}>
               <Drawing name={a.sketch} />
               <div>
                 <span>{a.level}</span>
@@ -75,17 +84,17 @@ export function Home() {
       </section>
       <Activities />
       <section class="page-row about">
-        <Drawing name="lab" />
+        <div class="grade-guide"><Drawing name="lab" /><Mango /></div>
         <div>
           <h2>{tr('Find your grade', 'Piliin ang baitang')}</h2>
           <p>
             {tr(
-              'See what your child can practice this year, from the first sounds of a word to a senior high science experiment.',
-              'Tingnan ang mga aralin ngayong taon, mula sa mga unang tunog hanggang sa agham sa senior high.',
+              'Pick a grade and a subject to try an actual lesson. See how it works, then practice without creating a profile.',
+              'Pumili ng baitang at paksa. Tingnan ang halimbawa at magsanay kahit walang profile.',
             )}
           </p>
           <Link class="link" href="/grades">
-            {tr('Explore by grade', 'Tingnan ang kurikulum')} <Icon n="next" />
+            {tr('Try lessons by grade', 'Subukan ang mga aralin')} <Icon n="next" />
           </Link>
         </div>
       </section>
@@ -100,7 +109,7 @@ export function Families() {
       <h1>{tr('For grown-ups', 'Para sa mga magulang at guro')}</h1>
       <p>
         {tr(
-          'Try a short activity together. The three mini lessons work without signing in and leave your child’s progress untouched.',
+          'Try a short activity together or choose a lesson by grade. You can practice without signing in or changing your child’s progress.',
           'Subukan ang isang maikling gawain. Hindi kailangan ng account at walang itatalang marka.',
         )}
       </p>

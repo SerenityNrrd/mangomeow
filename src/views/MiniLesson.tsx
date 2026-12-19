@@ -1,12 +1,13 @@
 // These three activities are practice only. They never write answers or unlock units.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { Drawing } from '../Art'
-import { Fruit, Icon } from '../Sketch'
+import { Drawing, Mango } from '../Art'
+import { Icon } from '../Sketch'
 import { Link } from '../app'
 import { useCopy } from '../Language'
 import { TraceAct } from '../lessons/Trace'
 import { speak, stopSpeaking } from '../lib/speak'
 import { pickAsk, traceAsk } from '../lib/writing'
+import { LessonPreview } from './LessonPreview'
 
 export function useActivities() {
   const { tr } = useCopy()
@@ -37,6 +38,8 @@ export function useActivities() {
 
 export function MiniLesson() {
   const { lang } = useCopy()
+  const unit = new URLSearchParams(location.search).get('unit')
+  if (unit) return <LessonPreview key={unit} id={unit} />
   return <Play key={lang} />
 }
 
@@ -176,7 +179,7 @@ function Play() {
               aria-label={tr(Array(amount).fill('one mango').join(', '), Array(amount).fill('isang mangga').join(', '))}
             >
               {Array.from({ length: amount }, () => (
-                <Fruit />
+                <Mango />
               ))}
             </div>
           )}

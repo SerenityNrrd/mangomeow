@@ -16,6 +16,7 @@ button:not(:disabled){cursor:pointer}
 a{text-underline-offset:4px}
 :where(main,h1,h2,section)[tabindex="-1"]:focus{outline:none}
 .sketch{display:block;flex:none;height:auto;pointer-events:none}
+.sketch-bird image{filter:brightness(0)}
 .mascot{flex:none}
 .mast .menu{min-height:44px}
 .band-guide{display:inline-block;flex:none}
@@ -36,6 +37,23 @@ body:has(dialog[open]){overflow:hidden}
 nav a[aria-current]{font-weight:700}
 nav a[aria-current]::after{content:"";position:absolute;height:8px;background:var(--sun);left:-7%;width:115%;bottom:3px;transform:rotate(-3deg);clip-path:polygon(2% 15%,88% 1%,98% 15%,94% 20%,99% 37%,94% 72%,9% 98%,13% 76%,0 78%,4% 55%,0 38%)}
 .settings,.lang,.menu,.drawer-head{display:flex;align-items:center}
+.appearance,.theme-dialog .drawer-head button{display:grid;place-items:center;min-width:44px;padding:0}
+.appearance .draw-icon{width:24px;height:24px}
+.appearance span{display:none}
+@media(min-width:1370px){
+  html:not([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .appearance{display:flex;gap:.5em;margin-right:1em}
+  .appearance span{display:inline;font-weight:550}
+  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .appearance span{display:none}
+}
+.theme-dialog{width:min(21rem,92%);max-height:90dvh;background:var(--bg);color:var(--ink);border:2px solid;border-radius:16px;padding:0;box-shadow:3px 4px var(--ink)}
+.theme-dialog::backdrop{background:#061d1d88}
+.theme-dialog>div{padding:1.15em;white-space:normal}
+.theme-dialog .drawer-head{justify-content:space-between;margin-bottom:.5rem}
+.theme-dialog h2{margin:0;font:800 1.75rem var(--title)}
+.theme-dialog button[aria-pressed]{width:100%;display:flex;align-items:center;gap:.7em;border:1px solid var(--line2);border-radius:10px;margin:.6rem 0;padding:.7em}
+.theme-dialog button[aria-pressed=true]{background:var(--leaf);color:var(--on-leaf)}
+.theme-dialog button[aria-pressed=true] svg:last-child{margin-left:auto}
+.theme-dialog p{font-size:.9rem;margin:1rem 0 0}
 .lang{font-weight:550;font-size:.99rem;gap:9px;padding:0 12px;justify-content:center}
 .lang .draw-icon{width:1.38em;height:1.38em}
 .menu{display:none}
@@ -67,6 +85,9 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .scene .sketch{position:absolute}
 .scene .mascot{width:65%;top:6.4%;left:23%;aspect-ratio:242/265}
 .scene .sketch-bird{width:14.5%;bottom:11.5%;left:6%;transform:rotate(-9deg)}
+.mango-pair{position:absolute;display:flex;align-items:end;width:24%;bottom:8%;left:66%;pointer-events:none}
+.mango-pair .mango{flex:none;width:69%;height:auto;transform:scaleX(-1) rotate(-10deg)}
+.mango-pair .mango+.mango{width:58%;margin-left:-26%;transform:rotate(15deg) translateY(4%)}
 .hello{display:block;position:absolute;top:13.1%;left:-3.6%;transform:rotate(-9deg);width:26%;text-align:center;font:700 5.5cqw/1 var(--notes);color:#0e5a56}
 .activities{position:relative;background:var(--leaf-soft);padding:2.1rem 0 3rem}
 .activities:before{content:"";height:22px;width:100%;position:absolute;bottom:calc(100% - 1px);background:inherit;clip-path:polygon(0 45%,1.3% 49%,2.2% 39%,5.4% 43%,6.7% 31%,7.8% 38%,10% 33%,13% 42%,14% 37%,15% 50%,17.5% 42%,21% 62%,23% 54%,23.4% 48%,29% 42%,31% 45%,33.6% 36%,34.3% 41%,36% 25%,39% 33%,40% 35%,42% 25%,44% 29%,45% 22%,48% 45%,50% 38%,52% 54%,53.4% 59%,55% 56%,57% 35%,60% 41%,65% 46%,68% 37%,69% 46%,70% 42%,72% 53%,76% 46%,78% 40%,81% 45%,83% 32%,86% 36%,87% 28%,88% 35%,91% 42%,94% 39%,95% 48%,97% 28%,100% 40%,100% 100%,0 100%)}
@@ -74,6 +95,7 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .activities h2 i{width:.67em;height:.084em;background:currentColor;position:relative;border-radius:80% 35% 65% 40%;transform:rotate(4deg)}
 .activities h2 i:before,.activities h2 i:after{content:"";position:absolute;inset:0 0 0 14%;background:inherit;transform:translateY(-.3em) rotate(28deg);border-radius:70% 30% 50% 20%}
 .activities h2 i:after{transform:translateY(.3em) rotate(-26deg)}
+.try-note{text-align:center;text-wrap:balance;color:var(--soft);margin:.7em auto 0;max-width:65ch}
 .activities h2 i:last-child{transform:scaleX(-1)}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.8vw,2rem);margin-top:1.5rem}
 .sample{display:flex;align-items:center;gap:4%;padding:1.4em 4.6% 1.4em 3%;position:relative;min-height:143px;border:2px solid var(--ink);border-radius:14px 18px 15px 10px/14px 12px 16px 18px;box-shadow:2px 4px 0 var(--ink);background:var(--sun-soft)}
@@ -85,12 +107,18 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .sample.write{background:var(--bg);rotate:.65deg}
 .sample.spell{background:var(--clay-soft);rotate:-.7deg}
 .sample.count{rotate:-1.1deg}
+.sample.time{background:var(--clay-soft);rotate:.8deg}
+.sample.equation{background:var(--bg);rotate:.55deg}
+.sample.living{rotate:-.6deg}
+.sample.living .sketch{padding:0 2.5%}
 .sample .draw-icon{width:1.6em;height:1.6em}
 .sample:hover{rotate:0deg;color:var(--ink);box-shadow:2px 5px var(--ink)}
 .sample:hover h3{text-decoration:underline;text-underline-offset:5px}
 .about{display:flex;justify-content:center;align-items:center;gap:6%;padding-block:4.5em}
 .about p,.compact p{margin:1em 0;color:var(--soft);max-width:50ch;font-size:1.13em}
-.about .sketch{width:19%;rotate:-3deg}
+.grade-guide{position:relative;width:19%}
+.grade-guide .sketch{width:100%;rotate:-3deg}
+.grade-guide .mango{position:absolute;width:35%;height:auto;bottom:7%;left:12%;rotate:-8deg}
 .site-foot{padding:1.8rem 0 4rem;border-top:1px solid var(--line)}
 .site-foot .wordmark{font-size:1.44rem}
 .mast nav{padding-inline:.75rem}
@@ -120,6 +148,11 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .progress i.complete{background:var(--leaf)}
 .progress i.current{background:var(--sun)}
 .lesson-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:5%;align-items:center}
+.preview .lesson-grid{align-items:start;margin-top:1.2em}
+.preview .phone{width:100%;padding:.75rem 0 .25rem}
+.preview .les{padding-bottom:1rem}
+.preview .coach h1{font-size:clamp(2rem,3.6vw,3.45rem)}
+.preview .lesson-head{gap:1em;flex-wrap:wrap}
 .coach{padding-left:4%}
 .coach h1{font-size:clamp(2.25rem,4.5vw,3.75rem);margin:.18em 0 .36em;line-height:1}
 .coach .tag{color:var(--leaf);font:700 1.75rem/1.2 var(--notes)}
@@ -127,9 +160,9 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .listen{min-height:48px;font-size:1rem;gap:.55em;padding:.66em 1em}
 .exercise{background:var(--card);border:2px solid var(--ink);border-radius:24px 20px 28px 18px/18px 22px 15px 34px;box-shadow:4px 6px var(--ink);padding:clamp(1.5rem,3.5vw,3rem);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1em;min-height:29rem}
 .bunch{display:flex;flex-wrap:wrap;gap:4%;justify-content:center;width:100%;padding:1em 0}
-.fruit{width:27%;max-width:120px;height:auto}
-.fruit:nth-child(even){transform:rotate(-12deg)}
-.fruit:nth-child(3){transform:rotate(9deg)}
+.bunch .mango{width:27%;max-width:120px;height:auto}
+.bunch .mango:nth-child(even){transform:rotate(-12deg)}
+.bunch .mango:nth-child(3){transform:rotate(9deg)}
 .answers{display:flex;gap:4%;width:100%;margin:1em auto 0}
 .answers button{flex:1;border:2px solid var(--ink);color:var(--ink);border-radius:13px;min-height:68px;font:680 2.25rem/1.15 var(--display);box-shadow:1px 3px 0 var(--ink);background:var(--bg)}
 .answers button.yes,.answers button:hover{background:var(--sun);color:var(--forest);opacity:1}
@@ -207,12 +240,13 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .bands header{flex-wrap:wrap}
 .bands .band-guide .sketch{max-height:55px;object-fit:contain}
 :is(.scroll,.planscroll){overscroll-behavior-inline:contain}
-@media screen and (prefers-color-scheme:dark){
-  img.sketch{filter:invert(1)}
-  .scene-bg{--leaf:#10665f}
-  .scene .mascot,.mascot{filter:drop-shadow(0 0 1.5px #fffdf5)}
-  .marker{opacity:.25}
-  html:not([data-a11y-contrast]) .a11y-btn{color:#fff}
+@media screen{
+  html[data-theme=light]{color-scheme:light}
+  html[data-theme=dark]{color-scheme:dark}
+  html[data-theme=dark] .scene-bg{--leaf:#10665f}
+  html[data-theme=dark] :is(svg.sketch,.mascot){filter:drop-shadow(0 0 1px #fffdf5)}
+  html[data-theme=dark] .marker{opacity:.25}
+  html[data-theme=dark]:not([data-a11y-contrast]) .a11y-btn{color:#fff}
 }
 @media(max-width:650px){
   .filters{grid-template-columns:1fr}
@@ -333,7 +367,7 @@ html[data-a11y-links] a{text-decoration:underline!important}
  .activities h2{font-size:1.85rem}
  .sample h3{font-size:1.38rem}
  .about{flex-direction:column;gap:1.25em}
- .about .sketch{width:35%}
+ .grade-guide{width:35%}
  .compact{padding-top:2rem}
  .compact h1{font-size:2.25rem}
  .compact h2{font-size:1.7rem}
@@ -375,9 +409,11 @@ html[data-a11y-font] .wordmark{letter-spacing:-.06em}
  html:is([data-a11y-font],[data-a11y-text]) .mast .lang{letter-spacing:0;font-size:.78rem;padding-inline:5px}
 }
 @media(max-width:390px){
- html[data-a11y-text] .mast .lang .draw-icon{display:block;width:23px;height:23px}
- html[data-a11y-text] .mast .lang{min-width:36px}
- html[data-a11y-text] .mast .lang span{display:none}
+ html:is([data-a11y-font],[data-a11y-text],[data-a11y-spacing]) .mast .wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ html:is([data-a11y-font],[data-a11y-text],[data-a11y-spacing]) .mast .wordmark .mascot{width:54px;height:46px}
+ .mast .lang .draw-icon{display:block;width:23px;height:23px}
+ .mast .lang{min-width:38px}
+ .mast .lang span{display:none}
  html:is([data-a11y-font],[data-a11y-text]) .sample .draw-icon{display:none}
  html:is([data-a11y-font],[data-a11y-text]) .sample{gap:.65em;padding:.65em}
  html[data-a11y-text] .sample h3{font-size:1.23rem}
@@ -392,6 +428,12 @@ html[data-a11y-contrast] .sk.p .dot{color:var(--forest)}
 @media(max-width:600px){
   .mast .settings{gap:.1rem}
   .directory>.sketch{width:26%}
+  .preview .les{padding-inline:8px}
+  .preview .stage{padding-inline:9px}
+  .preview .coach .secondary{font-size:.95rem;max-width:78%}
+  .try-note{max-width:82%}
+  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .mast .lang .draw-icon{display:block}
+  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .mast .lang span{display:none}
 }
 @media(min-width:1121px) and (max-width:1260px){
   html[lang=fil] .mast nav{display:none}

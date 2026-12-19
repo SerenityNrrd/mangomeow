@@ -38,8 +38,8 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
               'Pumili ng aralin para sa pagsasanay, pagsusulit at susi sa pagwawasto. May iba’t ibang tanong sa bawat set.',
             )
           : tr(
-              'Explore each subject or open the full curriculum map. Your grade here won’t change your learning path.',
-              'Tingnan ang mga paksa o ang buong kurikulum. Hindi mababago rito ang baitang mo sa mga aralin.',
+              'Open a subject and pick a lesson to see an example and try three questions. No sign-up needed. Practice here won’t change your progress.',
+              'Pumili ng paksa at aralin para makakita ng halimbawa at sumagot ng tatlong tanong. Walang kailangang account at walang itatalang marka.',
             )}
       </p>
       <Link class="link" href={paper ? '/plan' : '/curriculum'}>
@@ -85,9 +85,10 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
                     {units.map((s) => (
                       <li key={s.id}>
                         <div lang={s.subject === 'fil' ? 'fil' : 'en'}>
-                          <Link href={'/worksheet?unit=' + s.id}>{s.title}</Link>
+                          <Link href={(paper ? '/worksheet' : '/try') + '?unit=' + s.id}>{s.title}</Link>
                           <span>{s.sub}</span>
                         </div>
+                        {!paper && <Link href={'/worksheet?unit=' + s.id}>{tr('Worksheet', 'Pagsasanay')}</Link>}
                         <Link href={'/plan?unit=' + s.id}>{tr('Lesson plan', 'Plano')}</Link>
                       </li>
                     ))}

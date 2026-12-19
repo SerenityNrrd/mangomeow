@@ -19,6 +19,16 @@ const app = new Hono()
 cleanup(db)
 setInterval(() => cleanup(db), 24 * 3600 * 1000).unref()
 
+// Keep the HTML exactly as served, including at / and /index.html. Cloudflare
+// otherwise injects an analytics script that our privacy policy and CSP exclude.
+// Set this after Hono has compressed the response.
+app.use('*', async (c, next) => {
+  await next()
+  if (c.res.headers.get('Content-Type')?.startsWith('text/html')) {
+    c.header('Cache-Control', 'no-cache, no-transform')
+  }
+})
+
 // Text (pages, scripts, styles, packs, API answers) is sent gzipped: about a third of the size on mobile data.
 // Audio and fonts are already compressed and pass through as they are.
 app.use('*', compress())
@@ -60,9 +70,6 @@ app.use('/sw.js', async (c, next) => {
 app.use('/*', serveStatic({ root: './dist' }))
 
 // Every other path is a page of the single-page app.
-app.get('*', c => {
-  c.header('Cache-Control', 'no-cache')
-  return c.html(indexHtml)
-})
+app.get('*', c => c.html(indexHtml))
 
 serve({ fetch: app.fetch, port }, info => console.log(`MangoMeow on http://localhost:${info.port} (db: ${dbFile})`))

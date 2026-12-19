@@ -1,6 +1,9 @@
-import { Drawing } from './Art'
+import { Drawing, Mango } from './Art'
 
 const strokes = {
+  sun: 'M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12 M12 2V4M12 20V22M2 12H4M20 12H22 M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5',
+  moon: 'M20.8 14A9 9 0 1 1 10 3.2Q6.5 9 11 13Q15 17 20.8 14Z',
+  auto: 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12 M12 3V21M15 5V19M18 7V17',
   next: 'M2 12Q12 11 22 12M14 4L22 12 14 20',
   back: 'M22 12Q12 11 2 12M10 4L2 12 10 20',
   hamburger: 'M2 5Q10 4 22 5 M2 12Q10 12.5 21 12 M2 19Q12 18 22 19',
@@ -94,8 +97,8 @@ export function Scene() {
           <Spark x={91} y={215} size={0.95} angle={-12} />
           <Spark x={135} y={233} size={0.48} angle={8} empty />
           <Spark x={551} y={185} size={0.74} angle={8} />
-          <Spark x={500} y={367} size={0.89} angle={-8} />
-          <Spark x={535} y={384} size={0.45} angle={8} empty />
+          <Spark x={513} y={324} size={0.75} angle={-8} />
+          <Spark x={537} y={349} size={0.38} angle={8} empty />
           <path
             transform="translate(14 -9)"
             d="M131 379L134 388 144 389 136 395 137 404 130 398 122 403 126 394 119 388 129 388Z"
@@ -106,22 +109,10 @@ export function Scene() {
       </svg>
       <Drawing name="tall" />
       <Drawing name="bird" />
+      <div class="mango-pair"><Mango /><Mango /></div>
       <span class="hello" lang="fil">
         Kumusta!
       </span>
     </div>
-  )
-}
-export function Fruit() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 100 108" width="88" height="94" class="fruit">
-      <g stroke="#174643" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M64 29C94 43 85 75 48 94Q21 107 14 82C12 72 21 67 22 52C23 32 38 17 64 29Z" fill="#ffc947" />
-        <path d="M66 48Q84 65 50 84Q29 96 23 86Q58 79 66 48" fill="#f39930" stroke="none" />
-        <path d="M40 35Q26 39 29 57" stroke="#fff7d8" stroke-width="6" fill="none" />
-        <path d="M61 29Q66 14 53 6 M16 72Q5 104 41 98T82 51Q76 23 49 25" fill="none" stroke-width="2" />
-        <path d="M63 21Q70 3 93 12Q81 26 63 21" fill="#85c995" />
-      </g>
-    </svg>
   )
 }
