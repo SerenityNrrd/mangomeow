@@ -1,0 +1,12 @@
+{
+  "appId": "net.nrrdy.meow",
+  "appName": "MangoMeow",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "appStartPath": "/index.html"
+  }
+}

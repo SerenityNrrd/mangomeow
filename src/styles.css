@@ -411,3 +411,12 @@ html[data-a11y-motion] *,html[data-a11y-motion] *::before,html[data-a11y-motion]
 .week .vpref [role=radiogroup]{display:grid;gap:8px;padding:6px 0 2px}
 .week .vpref label{display:flex;gap:8px;align-items:flex-start;color:var(--ink)}
 .week .vpref input{margin-top:3px;width:18px;height:18px;accent-color:var(--leaf)}
+
+/* When zoom leaves less than 12rem for the header, put controls on their own line. */
+@container (width < 12rem) {
+  header.mast .page-row { flex-wrap: wrap; justify-content: center; gap: 0 }
+  header.mast .settings { gap: 0 }
+}
+@media (max-width: 380px) {
+  header.mast .page-row { flex-wrap: wrap }
+}

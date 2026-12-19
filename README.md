@@ -177,3 +177,7 @@ To back up, copy `/data/mangomeow.db` from the volume.
 - DepEd competency codes on each skill, once pulled from the MATATAG guides.
 - Finish the launch privacy checklist in docs/PRIVACY-NOTES.md.
 - Opus audio and Lottie animation files inside the weekly packs.
+
+## Offline classroom sharing
+
+The Android and iPhone classroom builds share signed whole-grade or quarter selections on local Wi-Fi. An iPhone can also send directly over Bluetooth to compatible iPhones and Android 10+ phones. Each phone checks storage before saving. The website has a size planner at `/classroom`. See the [teacher and build guide](docs/CLASSROOM.md) and [grade size report](docs/CLASSROOM-SIZES.md). Run `npm run packs:report` before adding large content sets.

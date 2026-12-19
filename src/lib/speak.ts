@@ -1,5 +1,6 @@
 // Play the recorded Edge voice on demand. Only bulk downloads of a week's
 // recordings depend on Wi-Fi detection. Saved clips also play offline.
+import { classroom, localMedia } from './classroom'
 import { savedClips, voiceDownloads } from './packs'
 import { clipUrl, type Lang } from './voice'
 
@@ -30,7 +31,7 @@ export function retryAudio() {
 }
 
 export const playing = (text: string, lang: Lang) =>
-  !!player && !player.paused && !player.ended && player.getAttribute('src') === clipUrl(text, lang)
+  !!player && !player.paused && !player.ended && player.dataset.clip === clipUrl(text, lang)
 
 function robot(text: string, lang: Lang) {
   try {
@@ -48,7 +49,15 @@ async function playNext() {
   const [text, lang] = next
   const url = clipUrl(text, lang)
   const current = queue
-  if (!savedClips().has(url) && (!navigator.onLine || voiceDownloads() === 'never')) {
+  let source = url
+  if (classroom) {
+    try { source = await localMedia(url) }
+    catch {
+      if (queue === current) { queue.unshift(next); setHelp('retry') }
+      return
+    }
+    if (queue !== current) return
+  } else if (!savedClips().has(url) && (!navigator.onLine || voiceDownloads() === 'never')) {
     // The app also saves demo audio outside the weekly pack index. Keep online
     // playback synchronous so a phone can start it directly from the child's tap.
     const cached = navigator.serviceWorker?.controller && 'caches' in window && await caches.match(url).catch(() => undefined)
@@ -59,7 +68,8 @@ async function playNext() {
       return
     }
   }
-  player.src = url
+  player.dataset.clip = url
+  player.src = source
   player.play().catch((e: unknown) => {
     // An interrupted recording must never replace a newer prompt.
     if (queue !== current) return

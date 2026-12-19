@@ -24,7 +24,7 @@ export function setVoicePrefs(p: Partial<VoicePrefs>) {
 
 const Rec = (): any => (typeof window === 'undefined' ? undefined : (window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition)
 /** This browser can listen at all (Chrome on Android, Safari on iPhone and iPad; not Firefox). */
-export const canHear = () => !!Rec()
+export const canHear = () => import.meta.env.MODE !== 'classroom' && !!Rec()
 /** A grown-up has turned voice on, and this browser can listen. */
 export const voiceOn = () => canHear() && voicePrefs().on
 

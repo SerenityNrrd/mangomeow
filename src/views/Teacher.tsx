@@ -52,6 +52,7 @@ export function Teacher() {
     <section class="band"><div class="wrap">
       <div class="illustrated-heading"><Drawing name="typing" /></div>
       <h1 class="h2">Your classroom</h1>
+      <p><Link href="/classroom" class="btn">Share offline lessons</Link></p>
       <p>Make a class and you get a class code and numbered seats. Write each student's real name next to their seat number on your own list: MangoMeow never stores names. Send home a consent form for each seat, and mark it received when it comes back signed. Nothing is shared for a child until then.</p>
       <p>Just want the materials? Every unit has a <Link href="/plan">weekly lesson plan in the ILAW format</Link> and a <Link href="/worksheet">printable worksheet</Link>, no class needed.</p>
       <div class="forms">
@@ -74,6 +75,7 @@ export function Teacher() {
         <details><summary>Show teacher key</summary><code>{cls.teacherKey}</code></details>
       </div>
       <div class="row-actions">
+        <Link href="/classroom" class="btn">Share offline lessons</Link>
         <Link href="/forms/consent" class="btn">Print consent forms</Link>
         <Link href="/forms/school" class="btn alt">Print school agreement</Link>
         <Link href="/forms/cards" class="btn alt">Print sign-in cards</Link>

@@ -1,5 +1,7 @@
+import { useCopy } from '../Language'
 // Plain-language privacy policy. DRAFT: needs review by a lawyer before launch (see docs/PRIVACY-NOTES.md).
 export function Privacy() {
+  const { tr, lang } = useCopy()
   return (
     <section class="band"><div class="wrap doc">
       <h1>Privacy policy</h1>
@@ -8,6 +10,12 @@ export function Privacy() {
 
       <h2>What stays on the phone only</h2>
       <p>A child's nickname, their recent answers, and downloaded lesson packs are stored on the phone itself. If the child does not join a class, nothing is sent to us at all.</p>
+
+      <section lang={lang}>
+      <h2>{tr('Offline classroom sharing', 'Pagbabahagi sa klase kahit walang internet')}</h2>
+      <p>{tr('The classroom app can prepare lessons from MangoMeow on Wi-Fi. When you share, anyone nearby with a connection and your temporary code can download the selected lessons while sharing is open. Only show the code to your class. Stop sharing when you are done.', 'Puwedeng maghanda ng mga aralin sa MangoMeow gamit ang Wi-Fi sa app ng klase. Habang bukas ang pagbabahagi, mada-download ng sinumang malapit na may koneksyon ang mga piniling aralin gamit ang pansamantalang code. Ipakita lang sa klase ang code. Ihinto ang pagbabahagi kapag tapos na.')}</p>
+      <p>{tr('The camera reads the code on the receiving phone. Images stay on that phone. The phones connect using Bluetooth or local Wi-Fi. Android 10 and 11 require location permission for Bluetooth discovery. MangoMeow does not read your location. They exchange lesson requests and verified lesson files. The classroom app keeps learner names, sign-in details and answers out of this exchange.', 'Binabasa ng kamera ng tumatanggap na telepono ang code. Sa teleponong iyon lang ang mga larawan. Bluetooth o lokal na Wi-Fi ang gamit sa pagpapalitan ng kahilingan at nasuring file ng aralin. Sa Android 10 at 11, kailangan ng pahintulot sa lokasyon para sa pagtuklas gamit ang Bluetooth. Hindi binabasa ng MangoMeow ang lokasyon mo. Hindi kasama ang mga pangalan ng mag-aaral, detalye sa pag-sign in at mga sagot.')}</p>
+      </section>
 
       <h2>What we receive when a child joins a class</h2>
       <ul>

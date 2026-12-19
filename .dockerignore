@@ -4,3 +4,7 @@ dist-server
 data
 .git
 *.db
+
+mobile
+*.pem
+*.key

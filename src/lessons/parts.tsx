@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'preact/hooks'
+import { classroom, localMedia } from '../lib/classroom'
 import type { JSX } from 'preact'
 import type { Skill } from '../lib/skills'
 import { picUrl, type Lang } from '../lib/voice'
@@ -56,7 +58,15 @@ export function LessonBar({ step, of, onExit, label, exitLabel = 'Back to my roa
 
 /** A picture from the packs (media/pics). Downloaded with the week's lessons, so it shows offline. */
 export function Pic({ name, alt, size = 64, class: cls }: { name: string; alt: string; size?: number; class?: string }) {
-  return <img class={'pic' + (cls ? ' ' + cls : '')} src={picUrl(name)} alt={alt} width={size} height={size} draggable={false} />
+  const [source, setSource] = useState<string>()
+  useEffect(() => {
+    if (!classroom) return
+    let active = true
+    setSource(undefined)
+    localMedia(picUrl(name)).then(url => { if (active) setSource(url) }).catch(() => {})
+    return () => { active = false }
+  }, [name])
+  return <img class={'pic' + (cls ? ' ' + cls : '')} src={classroom ? source : picUrl(name)} alt={alt} width={size} height={size} draggable={false} />
 }
 
 /** Answer buttons. With `reveal`, one pick ends the question and the right answer is shown. `render` draws a choice (pictures). */

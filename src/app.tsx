@@ -1,3 +1,4 @@
+import { classroom } from './lib/classroom'
 import { A11y } from './A11y'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Cat, Drawing } from './Art'
@@ -24,10 +25,11 @@ function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
     return View ? <View /> : <section class="band"><div class="wrap"><p>{err ? 'This page needs a signal the first time. Try again when online.' : 'Loading…'}</p></div></section>
   }
 }
+const Classroom = later(() => import('./views/Classroom'))
 const Curriculum = later(() => import('./views/Curriculum'))
 const Plan = later(() => import('./views/Plan'))
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan }
 
 /** Opens a page of the app. `replace` changes the address without adding a step to Back (for settings on the same page). */
 export function go(path: string, replace = false) {
@@ -46,8 +48,8 @@ export function Link({ href, class: cls, children, onFollow }: { href: string; c
 }
 
 const titles: Record<string, string> = {
-  '/': 'Home', '/learn': 'Learn', '/grades': 'Lessons by grade', '/curriculum': 'Curriculum map',
-  '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/teacher': 'Teachers', '/families': 'For grown-ups',
+  '/classroom': 'Classroom sharing', '/': classroom ? 'Classroom sharing' : 'Home', '/learn': 'Learn', '/grades': 'Lessons by grade', '/curriculum': 'Curriculum map',
+  '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/teacher': classroom ? 'Share lessons' : 'Teachers', '/families': 'For grown-ups',
   '/signin': 'Sign in', '/card': 'Sign-in card', '/confirm': 'Confirm email', '/privacy': 'Privacy',
   '/plan': 'Lesson plans', '/forms/cards': 'Class cards', '/forms/consent': 'Consent forms', '/forms/school': 'School agreement',
 }
@@ -127,7 +129,7 @@ function Navigation({ path, change }: { path: string; change: () => void }) {
   const { lang, tr } = useCopy()
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
-  const links: [string, string][] = [
+  const links: [string, string][] = classroom ? [['/', tr('Classroom', 'Silid-aralan')], ['/learn', tr('Learn', 'Mag-aral')], ['/teacher', tr('Share lessons', 'Magbahagi ng mga aralin')]] : [
     ['/', tr('Home', 'Simula')], ['/learn', tr('Learn', 'Mag-aral')],
     ['/grades', tr('By grade', 'Mga baitang')], ['/worksheet', tr('Worksheets', 'Pagsasanay')],
     ['/families', tr('For grown-ups', 'Sa matatanda')],
@@ -174,9 +176,11 @@ function Footer() {
   return <footer class="site-foot noprint" lang={lang}><div class="page-row">
     <Brand />
     <nav aria-label={tr('More resources', 'Iba pang sanggunian')}>
+      {classroom ? <Link href="/">{tr('Classroom sharing', 'Bahaginan sa klase')}</Link> : <>
       <Link href="/teacher">{tr('Teachers', 'Mga guro')}</Link>
       <Link href="/plan">{tr('Lesson plans', 'Mga plano')}</Link>
       <Link href="/curriculum">{tr('Curriculum map', 'Kurikulum')}</Link>
+      </>}
       <Link href="/privacy">{tr('Privacy', 'Pagkapribado')}</Link>
     </nav>
   </div></footer>
@@ -191,7 +195,7 @@ export function App() {
   })
   const path = url.split(/[?#]/)[0]
   // Navigation follows the saved preference even when the page content stays in English.
-  const bilingual = ['/', '/grades', '/try', '/families'].includes(path) ||
+  const bilingual = (classroom && !['/learn', '/privacy'].includes(path)) || ['/classroom', '/', '/grades', '/try', '/families'].includes(path) ||
     (path === '/worksheet' && !new URLSearchParams(location.search).get('unit'))
   const pageLang = bilingual ? choice : 'en'
   const change = () => {
@@ -218,7 +222,7 @@ export function App() {
     }
     previous.current = path
   }, [url, pageLang])
-  const View = ROUTES[path] ?? Home
+  const View = classroom && !['/learn', '/privacy'].includes(path) ? Classroom : ROUTES[path] ?? Home
   return (
     <Language.Provider value={choice}>
       <Navigation path={path} change={change} />

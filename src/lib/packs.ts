@@ -3,13 +3,14 @@
 // its media and the app itself are kept in Cache Storage, which the service worker serves offline.
 // A week comes in two parts: the lessons (text and pictures, always) and the voices (recorded clips, optional).
 // Whole voice packs come with the lessons on Wi-Fi by default. Individual prompts play on demand (speak.ts).
+import { classroom, installed } from './classroom'
 import { SKILLS, skillById, type Stage } from './skills'
 import { getMastery, sync } from './store'
 import { PASS } from './mastery'
 import { demoClips } from './demo'
 
 export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; voiceBytes?: number; assets: string[] }
-export interface Pack { id: string; title: string; week: number; skills: string[]; lessons: Record<string, any>; assets: string[] }
+export interface Pack { id: string; title: string; grade?: string | number; quarter?: number; week: number; skills: string[]; lessons: Record<string, any>; assets: string[] }
 /** clips: the voice clips saved for this pack. Packs saved before voices were optional have none listed: all of theirs were saved. */
 interface Saved { pack: Pack; savedAt: number; bytes: number; clips?: string[] }
 
@@ -24,6 +25,7 @@ const clipsOf = (s: Saved) => s.clips ?? s.pack.assets.filter(isClip)
 let clipSet: Set<string> | null = null
 /** Every voice clip saved on this phone (read once, then kept until packs change). */
 export function savedClips(): Set<string> {
+  if (classroom) return new Set(Object.values(installed).flatMap(p => p.assets.filter(isClip)))
   if (!clipSet) clipSet = new Set(Object.values(readSaved()).flatMap(clipsOf))
   return clipSet
 }
@@ -55,16 +57,18 @@ export function missingVoices(packs: PackInfo[]): { urls: string[]; bytes: numbe
 }
 
 export const savedPacks = readSaved
-export const isSaved = (id: string) => !!readSaved()[id]
+export const isSaved = (id: string) => classroom ? !!installed[id] : !!readSaved()[id]
 
 /** Lesson content for a skill, from a saved pack. */
 export function lessonContent(skillId: string): any | null {
   const packId = SKILLS.find(s => s.id === skillId)?.pack
+  if (classroom) return packId ? installed[packId]?.lessons[skillId] ?? null : null
   return packId ? readSaved()[packId]?.pack.lessons[skillId] ?? null : null
 }
 
 /** The pack list is cached so the week card still shows offline. */
 export async function listPacks(): Promise<PackInfo[]> {
+  if (classroom) return []
   const cached = (): PackInfo[] => {
     try { return JSON.parse(localStorage.getItem('mm.packlist') || '[]') } catch { return [] }
   }

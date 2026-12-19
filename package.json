@@ -15,12 +15,17 @@
     "build:server": "tsc -p tsconfig.server.json",
     "start": "node dist-server/server/index.js",
     "voices": "npm run build:server && node dist-server/scripts/voices.js",
-    "test": "npm run build:server && node --test dist-server/server/*.test.js"
+    "test": "npm run build:server && node --test dist-server/server/*.test.js",
+    "packs:report": "npm run build:server && node dist-server/scripts/report.js",
+    "mobile:sync": "tsc -p tsconfig.json --noEmit && vite build --mode classroom && node mobile/icons.mjs && cd mobile && npx cap sync",
+    "packs:snapshot": "npm run build:server && node dist-server/scripts/report.js --markdown > docs/CLASSROOM-SIZES.md"
   },
   "dependencies": {
+    "@capacitor/core": "^9.2.0",
     "@fontsource-variable/lexend": "^5.3.1",
     "@hono/node-server": "^1.19.19",
     "hono": "^4.13.24",
+    "jsqr": "^1.4.0",
     "nodemailer": "^6.10.1",
     "preact": "^10.29.8",
     "qrcode-generator": "^1.4.4"

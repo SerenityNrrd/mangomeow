@@ -73,6 +73,7 @@ export const pendingCount = () => read<Answer[]>('mm.queue', []).length
 let syncing = false
 /** Sends queued answers in one request. Safe to call often; it does nothing offline. */
 export async function sync(): Promise<boolean> {
+  if (import.meta.env.MODE === 'classroom') return false
   const learner = getLearner()
   const queue = read<Answer[]>('mm.queue', [])
   // Children with no class and no parent-confirmed save keep everything on the phone: nothing is sent.

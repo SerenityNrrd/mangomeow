@@ -1,3 +1,4 @@
+import { classroom, installed } from '../lib/classroom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Cat } from '../Art'
 import { isYoung, SKILLS, skillById, STAGES, stageOf, type Stage, type Subject } from '../lib/skills'
@@ -63,7 +64,11 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
   const [seat, setSeat] = useState('')
-  const [stage, setStageChoice] = useState<Stage | null>(null)
+  const [stage, setStageChoice] = useState<Stage | null>(() => {
+    if (!classroom) return null
+    const levels = new Set(Object.values(installed).flatMap(p => p.skills.map(id => skillById(id)?.stage)))
+    return levels.size === 1 ? [...levels][0] ?? null : null
+  })
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   async function submit(e: Event) {
@@ -98,7 +103,8 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
           <p>Choose a nickname. Keep your full name private.</p>
         </div>
       </div>
-      <p class="have"><Link href="/signin">Already have a sign-in card? Sign in</Link></p>
+      <p class="have"><Link href="/classroom?receive">Get lessons from a teacher</Link></p>
+      {!classroom && <p class="have"><Link href="/signin">Already have a sign-in card? Sign in</Link></p>}
       <label for="nick">Nickname</label>
       <input id="nick" value={name} maxLength={30} autoComplete="nickname" onInput={e => setName(e.currentTarget.value)} />
       <label for="lvl">Grade level (a grown-up picks)</label>
@@ -106,6 +112,7 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
         <option value="">Choose a level</option>
         {STAGES.map(s => <option key={s.id} value={s.id}>{s.title} · {s.ages}</option>)}
       </select>
+      {!classroom && <>
       <label for="code">Class code from your teacher (optional)</label>
       <input id="code" value={code} maxLength={8} autoComplete="off" autoCapitalize="characters" onInput={e => setCode(e.currentTarget.value)} />
       {code.trim() ? (
@@ -115,9 +122,10 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
           <p class="note">Nothing is shared until your teacher has the consent form signed by your parent or guardian. Until then, answers wait on this phone. <Link href="/privacy">Privacy policy</Link></p>
         </>
       ) : <p class="note">With no class code, nothing leaves this phone.</p>}
+      </>}
       {err && <p class="err" role="alert">{err}</p>}
       <button class="btn" disabled={busy}>{busy ? 'Checking…' : "Let's start"}</button>
-      <p class="try-first"><Link href="/#activities">Try a mini lesson first</Link></p>
+      {!classroom && <p class="try-first"><Link href="/#activities">Try a mini lesson first</Link></p>}
     </form>
   )
 }
@@ -154,7 +162,10 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
           <button key={k} aria-pressed={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
         ))}
       </div>
-      <WeekCard stage={stage} />
+      {classroom ? <div class="week ready">
+        <b>{Object.values(installed).filter(p => p.skills.some(id => skillById(id)?.stage === stage)).length} packs saved for {stageOf(stage).title}</b>
+        <Link href="/classroom?receive">Get lessons from a teacher</Link>
+      </div> : <><WeekCard stage={stage} /><p class="tiny"><Link href="/classroom?receive">Get lessons from a teacher</Link></p></>}
       {due.length > 0 && (
         <div class="cont review">
           <small>Review time</small>
@@ -228,12 +239,12 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
           : <p>With the teacher of {learner.className ?? 'class ' + learner.classCode}, seat {learner.seat}: the nickname, and for each answer the skill, right or wrong, and the time. Deleted automatically after 13 months with no lessons. Only the teacher's own list says who sits in seat {learner.seat}.</p>
         : <p>Nothing. No class was joined, so nothing has left this phone.</p>}
       <p>Never collected: real name, phone number, photos, location, contacts or ads tracking. A parent's email, if given, is kept only in scrambled form.</p>
-      <h3>Sign in on another phone</h3>
+      {!classroom && <><h3>Sign in on another phone</h3>
       {learner.signInCode
         ? <><SignInCard nickname={learner.nickname} code={learner.signInCode} sub={learner.className ? `${learner.className}, seat ${learner.seat}` : undefined} /><Link href="/card" class="btn alt">Print this card</Link></>
         : learner.classCode
           ? <p>Your sign-in card appears here once your teacher has the signed form. Your teacher can also print it for you.</p>
-          : <ParentSave learner={learner} />}
+          : <ParentSave learner={learner} />}</>}
       <p><Link href="/privacy">Read the privacy policy</Link></p>
       {err && <p class="err" role="alert">{err}</p>}
       {sure
@@ -279,7 +290,8 @@ function LevelPick({ current, onDone }: { current: Stage; onDone: () => void }) 
 
 function StatusBar() {
   const [b, setB] = useState(0)
-  useEffect(() => { const t = setInterval(() => setB(bytesThisVisit()), 2000); setB(bytesThisVisit()); return () => clearInterval(t) }, [])
+  useEffect(() => { if (classroom) return; const t = setInterval(() => setB(bytesThisVisit()), 2000); setB(bytesThisVisit()); return () => clearInterval(t) }, [])
+  if (classroom) return <div class="sb">Offline lessons · Saved on this phone</div>
   return <div class="sb"><span>{navigator.onLine ? 'Online' : 'Offline, still works'}</span><span>{b ? `${formatBytes(b)} used this visit` : ''}</span></div>
 }
 
@@ -289,6 +301,7 @@ function LessonScreen({ id, read, onExit }: { id: string; read?: boolean; onExit
   const [err, setErr] = useState('')
   useEffect(() => {
     if (content || !s?.pack) return
+    if (classroom) { setErr('Get this lesson from your teacher in Classroom sharing.'); return }
     // Not downloaded yet: fetch just this lesson's pack now (a few KB).
     listPacks()
       .then(all => { const p = all.find(x => x.id === s.pack); if (!p) throw new Error(); return downloadPacks([p], () => {}) })
@@ -300,7 +313,7 @@ function LessonScreen({ id, read, onExit }: { id: string; read?: boolean; onExit
     <div class="scr">
       <StatusBar />
       {!content ? (
-        <div class="les"><div class="stage">{err ? <><h3>No signal</h3><p>{err}</p><button class="btn next" onClick={onExit}>Back to my road</button></> : <h3>Getting your lesson…</h3>}</div></div>
+        <div class="les"><div class="stage">{err ? <><h3>{classroom ? 'Lesson not saved yet' : 'No signal'}</h3><p>{err}</p>{classroom && <Link href="/classroom?receive">Get lessons</Link>}<button class="btn next" onClick={onExit}>Back to my road</button></> : <h3>Getting your lesson…</h3>}</div></div>
       ) : read ? <ReadAloud skill={s} content={content} onExit={onExit} /> : <Unit skill={s} content={content} onExit={onExit} />}
     </div>
   )
