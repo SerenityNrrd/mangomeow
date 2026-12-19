@@ -4,6 +4,7 @@ import bird from '../../../../illustrations/bird.svg?raw'
 import { StoryProp } from './StoryProp'
 import { Spark } from '../../../../Sketch'
 import type { Cue, Story } from '../../../../lib/mango'
+import { shadyArt } from '../../../../lib/shady'
 import { along, glyph, pathD, strokeLength } from '../../../../lib/strokes'
 
 // Everything on the page uses the same clock, including Mango’s star.
@@ -177,9 +178,9 @@ function Shady({ tilt, blink, talk, hum }: { tilt: number; blink: boolean; talk:
   return <g class="m-cat">
     <ellipse cx="198" cy="338" rx="93" ry="12" fill="#658e50" opacity=".48"/>
     <g transform="translate(193 337) scale(-1 1) translate(-107 -278)">
-      <use href="/icon.svg#shady-body"/>
+      <use href={shadyArt + '#shady-body'}/>
       <g transform={`rotate(${-tilt} 108 136)`}>
-        <use href={blink ? '/icon.svg#shady-face' : '/icon.svg#portrait'}/>
+        <use href={shadyArt + (blink ? '#shady-face' : '#portrait')}/>
         {blink && <path d="M72 91Q81 79 94 88M122 88Q135 79 144 92" stroke="#201c19" stroke-width="3" stroke-linecap="round" fill="none"/>}
         {talk > 0 && <ellipse cx="106" cy="115" rx="4" ry={talk} fill="#422e22"/>}
       </g>

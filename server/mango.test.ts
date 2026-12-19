@@ -1,12 +1,25 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 import { alphabet, storyFor } from '../src/lib/mango.js'
+import { shadyArt } from '../src/lib/shady.js'
 import { glyph } from '../src/lib/strokes.js'
 import { clipUrl, YOUNG_PHRASES } from '../src/lib/voice.js'
 import { TRACE_TIPS } from '../src/lib/writing.js'
 
 const pack = JSON.parse(readFileSync('packs/k-read-week1.json', 'utf8'))
+
+test('the player, installed icon and offline shell use the current Shady artwork', () => {
+  const svg = readFileSync('public/icon.svg', 'utf8')
+  const revision = createHash('sha256').update(svg).digest('hex').slice(0, 8)
+  assert.equal(shadyArt, '/icon.svg?v=' + revision)
+  for (const id of ['portrait', 'mango', 'shady-body', 'shady-face']) {
+    assert.ok(svg.includes(`id="${id}"`), id)
+  }
+  assert.equal(JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8')).icons[0].src, shadyArt)
+  assert.ok(readFileSync('public/sw.js', 'utf8').includes(shadyArt))
+})
 
 test('M introduces the bird and ends on the air activity', () => {
   const en = storyFor('en', 'M')

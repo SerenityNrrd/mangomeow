@@ -1,4 +1,5 @@
 import type { Story } from '../../../../lib/mango'
+import { shadyArt } from '../../../../lib/shady'
 
 // Bundle just the small pictures used here. They also work on the first
 // classroom screen, before a teacher has transferred any picture packs.
@@ -18,7 +19,7 @@ function Prop({ word, t }: { word: string; t: number }) {
   const pic = pictures[`../../../../../packs/media/pics/read/${props[word] ?? word}.svg`]
   if (pic) return <image href={pic} width="100" height="100"/>
   switch (word) {
-    case 'cat': case 'pusa': return <use href="/icon.svg#portrait" transform="translate(-14 0) scale(.6)"/>
+    case 'cat': case 'pusa': return <use href={shadyArt + '#portrait'} transform="translate(-14 0) scale(.6)"/>
     case 'zigzag': return <path d="M6 45L26 21L49 76L72 21L94 52" stroke-width="10" stroke="#156859"/>
     case 'hug': case 'yakap': return <path fill="#ff8c6d" d="M50 34C19 -18 -26 42 50 88C126 42 81 -18 50 34Z"/>
     case 'ngiti': return <g><circle cx="50" cy="50" r="41" fill="#ffd463"/><path d="M27 40Q33 28 39 40M61 40Q67 28 73 40M24 57Q50 91 76 57" stroke-width="5"/></g>
