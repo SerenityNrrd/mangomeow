@@ -1,6 +1,7 @@
 // A one-week lesson plan for a unit in DepEd's ILAW format, ready to print in landscape.
 // The teacher types their own details into the shaded fields before printing; nothing typed here leaves the device.
 // Loaded only when opened, to keep the home page light.
+import { Drawing } from '../Art'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Link } from '../app'
 import { unitContent } from '../lib/packs'
@@ -141,6 +142,7 @@ export default function PlanPage() {
   if (!skill) {
     return (
       <section class="band"><div class="wrap doc">
+        <div class="illustrated-heading"><Drawing name="lab" /></div>
         <h1 class="h2">Weekly lesson plans</h1>
         <p>One ready plan per unit in DepEd's ILAW format: Intentions, Learning experience, Assessment and Ways forward, across Day 1 to Day 5. Type in your name, section and what you know about your learners, then print.</p>
         {STAGES.filter(st => SKILLS.some(s => s.stage === st.id && s.lesson)).map(st => (
@@ -175,7 +177,7 @@ export default function PlanPage() {
         </div>
         {err && <p class="err" role="alert">{err}</p>}
       </div>
-      {plan && <div class="planscroll"><Sheet title={skill.title} sub={skill.sub} id={skill.id} plan={plan} level={stageOf(skill.stage).title} /></div>}
+      {plan && <div class="planscroll" role="region" aria-label="Weekly lesson plan" tabIndex={0}><Sheet title={skill.title} sub={skill.sub} id={skill.id} plan={plan} level={stageOf(skill.stage).title} /></div>}
     </div></section>
   )
 }

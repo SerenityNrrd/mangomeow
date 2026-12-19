@@ -1,0 +1,268 @@
+// These three activities are practice only. They never write answers or unlock units.
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { Drawing } from '../Art'
+import { Fruit, Icon } from '../Sketch'
+import { Link } from '../app'
+import { useCopy } from '../Language'
+import { TraceAct } from '../lessons/Trace'
+import { speak, stopSpeaking } from '../lib/speak'
+import { pickAsk, traceAsk } from '../lib/writing'
+
+export function useActivities() {
+  const { tr } = useCopy()
+  return [
+    {
+      id: 'count',
+      title: tr('Count mangoes', 'Bilangin ang mangga'),
+      level: 'Pre-K',
+      subject: tr('Math', 'Matematika'),
+      sketch: 'round',
+    },
+    {
+      id: 'write',
+      title: tr('Trace letters', 'Bakasin ang titik'),
+      level: tr('Kindergarten', 'Kinder'),
+      subject: tr('Writing', 'Pagsulat'),
+      sketch: 'tall',
+    },
+    {
+      id: 'spell',
+      title: tr('Spell a word', 'Baybayin ang salita'),
+      level: tr('Grade 1', 'Baitang 1'),
+      subject: tr('Spelling', 'Pagbaybay'),
+      sketch: 'typing',
+    },
+  ] as const
+}
+
+export function MiniLesson() {
+  const { lang } = useCopy()
+  return <Play key={lang} />
+}
+
+function Play() {
+  const { lang, tr } = useCopy()
+  const activities = useActivities()
+  const activity = new URLSearchParams(location.search).get('activity')
+  const item = activities.find((a) => a.id === activity) ?? activities[0]
+  const { id } = item
+  const [at, setAt] = useState(0)
+  const [correct, right] = useState(false)
+  const [wrong, miss] = useState(false)
+  const [peek, show] = useState(false)
+  const [pick, picking] = useState(false)
+  const [answer, input] = useState('')
+  const panel = useRef<HTMLHeadingElement>(null)
+  const next = useRef<HTMLButtonElement>(null)
+  const first = useRef<HTMLButtonElement>(null)
+  const amount = [3, 5, 4][at]
+  const g = ['M', 'A', 'S'][at]
+  const word = tr(['cat', 'map', 'pin'], ['bata', 'aso', 'lapis'])[at]
+  const choices =
+    id === 'count'
+      ? [
+          [1, 3, 5],
+          [5, 4, 3],
+          [3, 5, 4],
+        ][at]
+      : [
+          ['A', 'M', 'S'],
+          ['A', 'S', 'M'],
+          ['M', 'A', 'S'],
+        ][at]
+  const question =
+    id === 'count'
+      ? tr('How many mangoes?', 'Ilan ang mangga?')
+      : id === 'spell'
+        ? tr('Spell the word', 'Baybayin ang salita')
+        : pick
+          ? tr('Find the capital letter ', 'Hanapin ang malaking titik ') + g
+          : tr('Trace the letter ', 'Bakasin ang titik ') + g
+  const prompt = !g ? '' : id === 'write' ? (pick ? pickAsk : traceAsk)(g, { lang, glyphs: [g] })[0] : id === 'spell' ? word : question
+
+  function check(value: string | number) {
+    const ok = value === { count: amount, write: g, spell: word }[id]
+    miss(!ok)
+    if (ok) {
+      right(true)
+      speak('Tama!', 'fil')
+    } else {
+      speak('Subukan ulit.', 'fil')
+      if (id === 'spell') document.querySelector<HTMLInputElement>('#spelling')?.select()
+    }
+  }
+
+  useLayoutEffect(() => {
+    if (correct) next.current?.focus()
+    else if (pick) first.current?.focus()
+    else if (at > 0) {
+      panel.current?.focus({ preventScroll: true })
+      scrollTo(0, 0)
+    }
+  }, [at, pick, correct])
+
+  useEffect(() => {
+    if (!prompt) return
+    const timer = setTimeout(() => {
+      if (!next.current) speak(prompt, lang)
+    }, 350)
+    return () => {
+      clearTimeout(timer)
+      stopSpeaking()
+    }
+  }, [prompt, lang])
+
+  if (at === 3)
+    return (
+      <section class="page-row compact finish">
+        <Drawing name="tiny" />
+        <h1 ref={panel} tabIndex={-1} lang="fil">
+          Magaling!
+        </h1>
+        <p>{tr('You finished all three. Ready to try something else?', 'Natapos mo ang tatlo. Susubok ka pa ba ng iba?')}</p>
+        <div class="actions">
+          <Link class="primary" href="/#activities">
+            {tr('Choose another lesson', 'Pumili ng ibang aralin')}
+            <Icon n="next" />
+          </Link>
+          <Link class="link" href="/learn">
+            {tr('Go to my lessons', 'Mga aralin ko')}
+          </Link>
+        </div>
+      </section>
+    )
+
+  function advance() {
+    miss(false)
+    right(false)
+    show(false)
+    picking(false)
+    input('')
+    setAt(at + 1)
+  }
+  return (
+    <section class="page-row session">
+      <div class="lesson-head">
+        <Link href="/#activities">
+          <Icon n="back" />
+          {tr('All activities', 'Mga gawain')}
+        </Link>
+        <strong>{at + 1} / 3</strong>
+      </div>
+      <div class="progress" aria-hidden="true">
+        {[0, 1, 2].map((n) => (
+          <i class={n < at || (n === at && correct) ? 'complete' : n === at ? 'current' : ''} />
+        ))}
+      </div>
+      <div class="lesson-grid">
+        <div class="coach">
+          <div class="tag">
+            {item.subject} · {item.level}
+          </div>
+          <h1 ref={panel} tabIndex={-1}>
+            {question}
+          </h1>
+          <button class="listen secondary" onClick={() => speak(prompt, lang)}>
+            <Icon n="speaker" />
+            {id === 'spell' ? tr('Hear the word', 'Pakinggan ang salita') : tr('Hear it again', 'Pakinggan muli')}
+          </button>
+          <Drawing name={item.sketch} />
+        </div>
+        <div class="exercise" key={at}>
+          {id === 'count' && (
+            <div
+              class="bunch"
+              role="img"
+              aria-label={tr(Array(amount).fill('one mango').join(', '), Array(amount).fill('isang mangga').join(', '))}
+            >
+              {Array.from({ length: amount }, () => (
+                <Fruit />
+              ))}
+            </div>
+          )}
+          {id === 'write' && !pick && (
+            <TraceAct
+              key={g}
+              item={{ skill: 'mini', key: g, options: [], answer: g, data: { g, tip: lang } }}
+              mode="practice"
+              done={correct}
+              onAnswer={check}
+              onSkip={() => picking(true)}
+            />
+          )}
+          {choices && (id === 'count' || pick) && (
+            <div class="answers">
+              {choices.map((c, i) => (
+                <button
+                  ref={!i ? first : null}
+                  disabled={correct}
+                  class={correct && c === (pick ? g : amount) ? 'yes' : ''}
+                  onClick={() => check(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          )}
+          {id === 'spell' && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                if (answer.trim() && !correct) check(answer.trim().toLowerCase())
+              }}
+            >
+              <div class="memory" aria-live="polite">
+                {peek || correct ? word : word.split('').map(() => <i aria-hidden="true" />)}
+              </div>
+              <label for="spelling">{tr('Type the word', 'I-type ang salita')}</label>
+              <input
+                type="text"
+                maxLength={16}
+                id="spelling"
+                autoComplete="off"
+                autocapitalize="off"
+                spellcheck={false}
+                value={answer}
+                disabled={correct}
+                onInput={(e) => {
+                  input(e.currentTarget.value)
+                  miss(false)
+                }}
+              />
+              {!correct && (
+                <div class="spell-buttons">
+                  <button class="primary" disabled={!answer.trim()}>
+                    {tr('Check', 'Suriin')}
+                  </button>
+                  <button class="link" type="button" onClick={() => show(!peek)}>
+                    {peek ? tr('Hide word', 'Takpan') : tr('Show word', 'Ipakita')}
+                  </button>
+                </div>
+              )}
+            </form>
+          )}
+          <p class="feedback" role="status">
+            {correct ? (
+              <span lang="fil">Tama!</span>
+            ) : wrong ? (
+              id === 'count' ? (
+                tr('Point to each mango as you count.', 'Ituro ang bawat mangga habang nagbibilang.')
+              ) : id === 'spell' ? (
+                tr('Listen again or take a peek at the word.', 'Pakinggan muli o tingnan ang salita.')
+              ) : (
+                tr('Look for the letter ', 'Hanapin ang titik ') + g
+              )
+            ) : (
+              ''
+            )}
+          </p>
+          {correct && (
+            <button ref={next} class="primary" onClick={advance}>
+              {at === 2 ? tr('Finish', 'Tapos na') : tr('Next', 'Susunod')} <Icon n="next" />
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

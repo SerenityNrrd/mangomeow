@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Cat } from '../Art'
 import { isYoung, SKILLS, skillById, STAGES, stageOf, type Stage, type Subject } from '../lib/skills'
 import { level, masterOf, passOf, PASS, sizesFor, typedTests } from '../lib/mastery'
@@ -24,6 +24,15 @@ export function Learn() {
   const [showData, setShowData] = useState(false)
   const [rest, setRest] = useState(false)
   const [, bump] = useState(0)
+  // These screens share /learn. Don't carry the scroll position of a tapped lesson into its first question.
+  const mounted = useRef(false)
+  useLayoutEffect(() => {
+    if (mounted.current) {
+      document.getElementById('main')?.focus({ preventScroll: true })
+      scrollTo(0, 0)
+    }
+    mounted.current = true
+  }, [learner?.id, lesson, showData, rest])
   useEffect(() => { void sync().then(() => bump(n => n + 1)) }, [lesson])
   useEffect(() => { restedAt = Date.now() }, [])
   // Only between lessons, never in the middle of a question.
@@ -31,7 +40,8 @@ export function Learn() {
 
   return (
     <section class="band learn"><div class="wrap">
-      <div class="phone">
+      <div class={'phone' + (!learner ? ' onboarding' : !lesson && !rest && !showData ? ' dashboard' : '')}>
+        {learner && (rest || lesson || showData) && <h1 class="visually-hidden">{rest ? 'Rest your eyes' : showData ? 'My data' : lesson === 'level' ? 'Choose a level' : lesson === 'review' ? 'Review' : lesson === 'voice' ? 'Voice answers' : skillById(lesson ?? '')?.title ?? 'Practice'}</h1>}
         {!learner ? <Setup onDone={l => { restedAt = Date.now(); setLearner(l) }} />
           : rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
           : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={closeLesson} /></div>
@@ -79,16 +89,21 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
   }
   return (
     <form class="setup" onSubmit={submit}>
-      <Cat size={110} />
-      <h2>Hi! What should we call you?</h2>
-      <p class="have"><Link href="/signin">Already have a sign-in card? Sign in</Link></p>
-      <p>Ano ang palayaw mo? Use a nickname, not your full name.</p>
-      <label for="nick">Nickname</label>
-      <input id="nick" value={name} maxLength={30} autoComplete="off" onInput={e => setName(e.currentTarget.value)} />
-      <span class="lab" id="lvl">Level (a grown-up picks)</span>
-      <div class="levels" role="radiogroup" aria-labelledby="lvl">
-        {STAGES.map(s => <button type="button" key={s.id} role="radio" aria-checked={stage === s.id} class={'lvl' + (stage === s.id ? ' on' : '')} onClick={() => setStageChoice(s.id)}><b>{s.title}</b><small>{s.ages}</small></button>)}
+      <div class="welcome">
+        <Cat size={122} full />
+        <div><span lang="fil">Kumusta!</span>
+          <h1>What should we call you?</h1>
+          <p>Choose a nickname. Keep your full name private.</p>
+        </div>
       </div>
+      <p class="have"><Link href="/signin">Already have a sign-in card? Sign in</Link></p>
+      <label for="nick">Nickname</label>
+      <input id="nick" value={name} maxLength={30} autoComplete="nickname" onInput={e => setName(e.currentTarget.value)} />
+      <label for="lvl">Grade level (a grown-up picks)</label>
+      <select id="lvl" value={stage ?? ''} onChange={e => setStageChoice(e.currentTarget.value as Stage || null)}>
+        <option value="">Choose a level</option>
+        {STAGES.map(s => <option key={s.id} value={s.id}>{s.title} · {s.ages}</option>)}
+      </select>
       <label for="code">Class code from your teacher (optional)</label>
       <input id="code" value={code} maxLength={8} autoComplete="off" autoCapitalize="characters" onInput={e => setCode(e.currentTarget.value)} />
       {code.trim() ? (
@@ -100,6 +115,7 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
       ) : <p class="note">With no class code, nothing leaves this phone.</p>}
       {err && <p class="err" role="alert">{err}</p>}
       <button class="btn" disabled={busy}>{busy ? 'Checking…' : "Let's start"}</button>
+      <p class="try-first"><Link href="/#activities">Try a mini lesson first</Link></p>
     </form>
   )
 }
@@ -129,11 +145,11 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
       <StatusBar />
       <div class="ah">
         <Cat />
-        <div><h3>Hi, {learner.nickname}!</h3><p>Tara, mag-aral tayo.{learner.className ? ` ${learner.className}, seat ${learner.seat}` : ''}</p><p class="lvlline">{stageOf(stage).title} · <button class="linkbtn" onClick={() => onOpen('level')}>Change level</button></p></div>
+        <div><h1>Hi, {learner.nickname}!</h1><p>Tara, mag-aral tayo.{learner.className ? ` ${learner.className}, seat ${learner.seat}` : ''}</p><p class="lvlline">{stageOf(stage).title} · <button class="linkbtn" onClick={() => onOpen('level')}>Change level</button></p></div>
       </div>
-      <div class="chips" role="tablist">
+      <div class="chips" role="group" aria-label="Subject">
         {subjects.map(([k, label]) => (
-          <button key={k} role="tab" aria-selected={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
+          <button key={k} aria-pressed={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
         ))}
       </div>
       <WeekCard stage={stage} />
@@ -335,7 +351,7 @@ function WeekCard({ stage }: { stage: Stage }) {
         {!ready && net === 'cellular' && <span class="warn">You're on mobile data now. It's cheaper to wait for Wi-Fi.</span>}
         {err && <span class="err">{err}</span>}
       </div>
-      {progress !== null ? <div class="prog big" role="progressbar" aria-valuenow={progress}><i style={{ width: progress + '%' }} /></div>
+      {progress !== null ? <div class="prog big" role="progressbar" aria-label="Lesson download" aria-valuenow={progress}><i style={{ width: progress + '%' }} /></div>
         : (!ready || stale) && <button class="btn" disabled={!navigator.onLine} onClick={get}>{!navigator.onLine ? 'Needs a signal' : stale ? 'Update' : "Get this week's lessons"}</button>}
       {askVoices && !stale && (later ? (
         <button class="linkbtn" disabled={!navigator.onLine} onClick={() => setLater(false)}>Add voices ({formatBytes(voices.bytes)})</button>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks'
 import { SKILLS, type Stage } from '../lib/skills'
 import { level } from '../lib/mastery'
 import { getTeacherClass, saveTeacherClass, type TeacherClass } from '../lib/store'
+import { Drawing } from '../Art'
 import { Link } from '../app'
 
 interface Seat { seat: number; consentAt: number | null; nickname: string | null; signInCode?: string | null; mastery: Record<string, number> }
@@ -49,7 +50,8 @@ export function Teacher() {
 
   if (!cls) return (
     <section class="band"><div class="wrap">
-      <h1 class="h2">See who has mastered each skill, without grading anything</h1>
+      <div class="illustrated-heading"><Drawing name="typing" /></div>
+      <h1 class="h2">Your classroom</h1>
       <p>Make a class and you get a class code and numbered seats. Write each student's real name next to their seat number on your own list: MangoMeow never stores names. Send home a consent form for each seat, and mark it received when it comes back signed. Nothing is shared for a child until then.</p>
       <p>Just want the materials? Every unit has a <Link href="/plan">weekly lesson plan in the ILAW format</Link> and a <Link href="/worksheet">printable worksheet</Link>, no class needed.</p>
       <div class="forms">
@@ -120,14 +122,14 @@ function NewClass({ onMade }: { onMade: (c: TeacherClass) => void }) {
         onMade(await res.json())
       } catch { setErr('Could not make the class. Check your signal and try again.') }
     }}>
-      <h3>Make a new class</h3>
+      <h2>Make a new class</h2>
       <label for="cname">Class name</label>
       <input id="cname" value={name} maxLength={60} placeholder="Sampaguita" onInput={e => setName(e.currentTarget.value)} />
       <label for="cgrade">Grade</label>
       <select id="cgrade" value={grade} onChange={e => setGrade(e.currentTarget.value)}>{GRADES.map(g => <option key={g}>{g}</option>)}</select>
       <label for="ccount">Number of students</label>
       <input id="ccount" value={count} inputMode="numeric" maxLength={2} onInput={e => setCount(e.currentTarget.value.replace(/\D/g, ''))} />
-      {err && <p class="err">{err}</p>}
+      {err && <p class="err" role="alert">{err}</p>}
       <button class="btn">Make class</button>
     </form>
   )
@@ -138,7 +140,7 @@ function OpenClass({ onOpen }: { onOpen: (c: TeacherClass) => void }) {
   const [key, setKey] = useState('')
   return (
     <form class="card form" onSubmit={e => { e.preventDefault(); if (code && key) onOpen({ code: code.trim().toUpperCase(), teacherKey: key.trim(), name: 'My class' }) }}>
-      <h3>Open a class you already made</h3>
+      <h2>Open a class you already made</h2>
       <label for="ocode">Class code</label>
       <input id="ocode" value={code} maxLength={8} autoCapitalize="characters" onInput={e => setCode(e.currentTarget.value)} />
       <label for="okey">Teacher key</label>
@@ -158,7 +160,7 @@ function Grid({ seats, onConsent, grade }: { seats: Seat[]; onConsent?: (seat: n
         <span><i class="m" />Mastered, 9 of last 10</span><span><i class="p" />Passed, 8 of last 10</span>
         <span><i class="w" />Still learning</span><span>Dash means not started</span>
       </div>
-      <div class="scroll">
+      <div class="scroll" tabIndex={0} role="region" aria-label="Class progress by skill">
         <table>
           <thead><tr><th>Seat</th><th>Signed form</th><th>Nickname</th>{SKILLS.map(s => <th key={s.id}>{s.title}</th>)}</tr></thead>
           <tbody>

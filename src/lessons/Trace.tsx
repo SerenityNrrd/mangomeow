@@ -82,7 +82,7 @@ function Guide({ f, next, demo }: { f: Frame; next?: number; demo?: number }) {
  * strokes as the letter has (after a short pause), or when they press "Done". Practice never runs out of tries;
  * in a check or test, the third try counts. A right shape in the wrong order passes on the third try too.
  */
-function TraceAct({ item, mode, done, onAnswer, onSkip }: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void }) {
+export function TraceAct({ item, mode, done, onAnswer, onSkip }: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void }) {
   const g: string = item.data.g
   const tl: Lang = item.data.tip
   const tips = TRACE_TIPS[tl]

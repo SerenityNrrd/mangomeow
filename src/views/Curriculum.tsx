@@ -1,7 +1,7 @@
 // The curriculum map for parents and teachers. Loaded only when opened, to keep the home page light.
 import { useEffect, useState } from 'preact/hooks'
 import { Link } from '../app'
-import { Grow } from '../Art'
+import { Drawing, Grow } from '../Art'
 import { BANDS, PHONICS } from '../lib/curriculum'
 import { MASTERED, PASS, QUICK_CHECK, REVIEW_DAYS, sizesFor, TEST_ITEMS } from '../lib/mastery'
 import { SKILLS, type Subject } from '../lib/skills'
@@ -26,7 +26,9 @@ export default function Curriculum() {
   return (
     <>
       <section class="band"><div class="wrap doc wide">
+        <div class="illustrated-heading"><Drawing name="lab" /></div>
         <h1 class="h2">What your child learns, from Pre-K to Grade 12</h1>
+        <p><Link href="/grades">Browse lessons by grade</Link></p>
         <p>MangoMeow follows the DepEd curriculum (MATATAG for Kindergarten to Grade 10, the new Senior High School for Grades 11 and 12), so a child who learns at home stays in step with school. On top of it we add Singapore-style math, step-by-step phonics in Filipino and English, and moving up as soon as a skill is mastered, not when the school year ends.</p>
         <p class="note">Version 1 of the map, December 2026. Some details are still being checked against the official DepEd curriculum guides.</p>
 
@@ -68,7 +70,7 @@ export default function Curriculum() {
 
         <h2>The reading ladder</h2>
         <p>Filipino spelling is regular, one letter, one sound, so it gives early wins. Children learn both languages side by side, with stories that only use the letters taught so far.</p>
-        <div class="scroll">
+        <div class="scroll" role="region" aria-label="Reading ladder" tabIndex={0}>
           <table class="ladder">
             <thead><tr><th>Step</th><th>Age</th><th>English</th><th>Filipino</th><th>To move up</th></tr></thead>
             <tbody>{PHONICS.map((p, i) => <tr key={p.step}><td><b>{i + 1}. {p.step}</b></td><td>{p.age}</td><td>{p.en}</td><td>{p.fil}</td><td>{p.check}</td></tr>)}</tbody>

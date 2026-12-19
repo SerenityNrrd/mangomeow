@@ -35,15 +35,15 @@ export function ConsentForms() {
           <div class="seatbox"><div><small>Class code</small><b>{cls.code}</b></div><div><small>Seat number</small><b>{s.seat}</b></div><div><small>Class</small><b>{cls.name}{cls.grade ? `, ${cls.grade}` : ''}</b></div></div>
           {line('School')}{line('Teacher')}
           <p>Your child's class uses <b>MangoMeow</b>, a free learning app for math and reading practice. It has no ads and costs nothing. We ask your permission before your child's teacher can see their practice results.</p>
-          <h3>What the teacher will see</h3>
+          <h2>What the teacher will see</h2>
           <ul>
             <li>A nickname your child chooses (not their real name).</li>
             <li>For each practice question: the skill, whether it was right or wrong, and when.</li>
           </ul>
           <p>Only the teacher's own class list says which child sits in seat {s.seat}. MangoMeow never receives your child's name, or this form.</p>
-          <h3>What is never collected</h3>
+          <h2>What is never collected</h2>
           <p>Real name, birthday, address, phone number, email, photos, voice, location, contacts, or anything for advertising.</p>
-          <h3>How long, and your rights</h3>
+          <h2>How long, and your rights</h2>
           <p>Results are deleted 13 months after your child's last lesson. You can see or delete them any time in the app under "My data", or ask the teacher to withdraw this consent: the teacher's tap deletes your child's results at once. If you do not sign, your child can still use MangoMeow at home; nothing is shared.</p>
           <p class="agree">☐ I am this child's parent or legal guardian. I agree that my child may use MangoMeow in this class, and that the results described above are shared with the teacher.</p>
           <div class="sigs">{line('Parent or guardian name')}{line('Relationship to child')}{line('Signature')}{line('Date')}</div>
@@ -88,7 +88,7 @@ export function SchoolAgreement() {
 }
 
 function NoClass() {
-  return <section class="band"><div class="wrap"><p>Open your class on the <Link href="/teacher">teacher page</Link> first.</p></div></section>
+  return <section class="band"><div class="wrap"><h1>Class forms</h1><p>Open your class on the <Link href="/teacher">teacher page</Link> first.</p></div></section>
 }
 
 /** Sign-in cards for every seat that has one, to cut out and give to the children. */

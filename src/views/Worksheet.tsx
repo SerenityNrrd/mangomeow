@@ -6,12 +6,13 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import type { JSX } from 'preact'
 import { Link, go as open } from '../app'
+import { Directory } from './Directory'
 import { Bar } from '../lessons/BarLesson'
 import { engineFor } from '../lessons/engines'
 import { TraceRow } from '../lessons/Trace'
 import type { Engine, Item } from '../lessons/parts'
 import { unitContent } from '../lib/packs'
-import { isYoung, SKILLS, skillById, stageOf, type Skill } from '../lib/skills'
+import { isYoung, skillById, stageOf, type Skill } from '../lib/skills'
 import { MASTERED, passOf, sizesFor } from '../lib/mastery'
 import { capital } from '../lib/strokes'
 import { formName, traceForms, type TraceContent } from '../lib/writing'
@@ -113,7 +114,7 @@ function TracePage({ forms, skill, set }: { forms: string[]; skill: Skill; set: 
     <article class="sheet ws tr-page">
       <header class="sheet-head"><b>Tracing page</b><span>{stageOf(skill.stage).title} · {skill.title} · Set {set}</span></header>
       <div class="sigs">{['Name', 'Date'].map(l => <div class="sig" key={l}><span /><small>{l}</small></div>)}</div>
-      <h3>Trace, then write it on your own. Bakasin, saka isulat nang mag-isa.</h3>
+      <h2>Trace, then write it on your own. Bakasin, saka isulat nang mag-isa.</h2>
       <p class="tr-how">
         <span><i>1</i> Start at stroke 1, then 2. Unahin ang 1, saka 2.</span>
         <span><i class="dot" /> Put your pencil on the dot. Ilagay ang lapis sa tuldok.</span>
@@ -159,16 +160,7 @@ export function Worksheet() {
 
   const items = useMemo(() => (skill && E && content && set ? itemsFor(E, skill, content, sizeOf(skill, kind), set) : []), [content, id, kind, set])
 
-  if (!skill || !E) {
-    return (
-      <section class="band"><div class="wrap">
-        <h1 class="h2">Worksheets and tests</h1>
-        <p>Every unit has a practice sheet and a unit test to print, each with its own answer key. Each set number has its own questions.</p>
-        <ul>{SKILLS.filter(s => s.lesson).map(s => <li key={s.id}><Link href={`/worksheet?unit=${s.id}`}>{s.title}</Link> <span class="note">{stageOf(s.stage).title} · {s.sub}</span></li>)}</ul>
-        <p>Teaching a class? Each unit also has a <Link href="/plan">weekly lesson plan</Link> in the ILAW format.</p>
-      </div></section>
-    )
-  }
+  if (!skill || !E) return <Directory paper />
   const n = sizeOf(skill, kind)
   const pass = passOf(n)
   const title = kind === 'test' ? 'Unit test' : 'Practice sheet'
@@ -192,20 +184,20 @@ export function Worksheet() {
       <div class="noprint">
         <h1 class="h2">{skill.title}</h1>
         <p class="note">{stageOf(skill.stage).title} · {skill.sub}</p>
-        <div class="chips" role="tablist" aria-label="Which paper">
+        <div class="chips" role="group" aria-label="Which paper">
           {([['practice', `Practice sheet (${practiceSize(skill)})`], ['test', `Unit test (${sizesFor(skill.stage).test})`]] as [Kind, string][]).map(([k, label]) => (
-            <button key={k} role="tab" aria-selected={kind === k} class={'chip' + (kind === k ? ' on' : '')} onClick={() => go({ kind: k, view: 'paper' })}>{label}</button>
+            <button key={k} aria-pressed={kind === k} class={'chip' + (kind === k ? ' on' : '')} onClick={() => go({ kind: k, view: 'paper' })}>{label}</button>
           ))}
         </div>
-        <div class="chips" role="tablist" aria-label="Questions or answers">
+        <div class="chips" role="group" aria-label="Questions or answers">
           {([['paper', 'Questions'], ['key', 'Answer key']] as [View, string][]).map(([k, label]) => (
-            <button key={k} role="tab" aria-selected={view === k} class={'chip' + (view === k ? ' on' : '')} onClick={() => go({ view: k })}>{label}</button>
+            <button key={k} aria-pressed={view === k} class={'chip' + (view === k ? ' on' : '')} onClick={() => go({ view: k })}>{label}</button>
           ))}
         </div>
         {view === 'paper' && !E.sheet.form && (
-          <div class="chips" role="tablist" aria-label="Where learners write answers">
+          <div class="chips" role="group" aria-label="Where learners write answers">
             {([['sheet', 'Answers on a separate sheet'], ['inline', 'Answers beside each question']] as [Layout, string][]).map(([k, label]) => (
-              <button key={k} role="tab" aria-selected={layout === k} class={'chip' + (layout === k ? ' on' : '')} onClick={() => go({ layout: k })}>{label}</button>
+              <button key={k} aria-pressed={layout === k} class={'chip' + (layout === k ? ' on' : '')} onClick={() => go({ layout: k })}>{label}</button>
             ))}
           </div>
         )}
@@ -227,7 +219,7 @@ export function Worksheet() {
           {head}
           <div class="sigs">{['Name', 'Date'].map(l => <div class="sig" key={l}><span /><small>{l}</small></div>)}</div>
           {kind === 'test' && <p class="wsrules"><span>No hints. Work on your own.</span><span class="score">Score: ______ / {n}</span></p>}
-          <h3>{E.sheet.how}</h3>
+          <h2>{E.sheet.how}</h2>
           <p class="note">The grown-up reads each word from the answer key: the word, a short sentence with it, then the word again.</p>
           <ol class="sp-test">{items.map((_, i) => <li key={i}><b>{i + 1}.</b><SpellLine /></li>)}</ol>
           <p class="sheet-foot">MangoMeow · {title} · Set {set} · free learning for Filipino children · {location.host}/learn</p>
@@ -240,19 +232,19 @@ export function Worksheet() {
           {kind === 'test' && <p class="wsrules"><span>No hints. Work on your own.{work ? ' Show your working.' : ''}</span><span class="score">Score: ______ / {n}</span></p>}
           {story && (
             <>
-              <h3>1. Draw it. Iguhit.</h3>
+              <h2>1. Draw it. Iguhit.</h2>
               <p>{story.en} {story.fil}</p>
               <p>Look at the bar model. Write the number sentence and the answer.</p>
               <div class="wsbar"><Bar a={story.a} b={story.b} add={skill.lesson === 'bar-add'} whole="?" /></div>
               <p class="wsline">_____ {skill.lesson === 'bar-add' ? '+' : '−'} _____ = _____</p>
             </>
           )}
-          <h3>{story ? 2 : 1}. {E.sheet.how}</h3>
+          <h2>{story ? 2 : 1}. {E.sheet.how}</h2>
           {apart && <p class="wsrules apart">Write your answers on the answer sheet, the page after the questions. Isulat ang sagot sa answer sheet.</p>}
           <ol class={grid}>{items.map((it, i) => <li key={i}>{E.print ? E.print(it) : E.text(it)}{missingChoices(skill, E, it) && <span class="printopts">{it.options.map((o, j) => <span key={j}>{'abcdefgh'[j]}) {shown(o)}</span>)}</span>} {!apart && E.sheet.blank && <span class="blank" />}{!apart && workSpace(skill, it) > 0 && <span class="workspace" aria-hidden="true" style={{ height: workSpace(skill, it) + 'px' }}><small>Work it out here</small></span>}</li>)}</ol>
           {words && (
             <>
-              <h3>{story ? 3 : 2}. Read these words to a grown-up. Basahin sa isang nakatatanda.</h3>
+              <h2>{story ? 3 : 2}. Read these words to a grown-up. Basahin sa isang nakatatanda.</h2>
               <p class="wswords">{words.join('   ')}</p>
               <p class="note">Grown-up: tick each word read correctly. {Math.ceil((words.length * MASTERED) / 100)} of {words.length} is the goal for this step.</p>
             </>

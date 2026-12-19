@@ -1,7 +1,12 @@
 import { A11y } from './A11y'
-import { useEffect, useState } from 'preact/hooks'
-import { Cat } from './Art'
-import { Home } from './views/Home'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { Cat, Drawing } from './Art'
+import { Icon } from './Sketch'
+import { Language, useCopy } from './Language'
+import { MiniLesson } from './views/MiniLesson'
+import { Directory } from './views/Directory'
+import type { Lang } from './lib/voice'
+import { Home, Families } from './views/Home'
 import { Learn } from './views/Learn'
 import { Teacher } from './views/Teacher'
 import { Privacy } from './views/Privacy'
@@ -21,47 +26,134 @@ function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
 const Curriculum = later(() => import('./views/Curriculum'))
 const Plan = later(() => import('./views/Plan'))
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan }
 
 /** Opens a page of the app. `replace` changes the address without adding a step to Back (for settings on the same page). */
 export function go(path: string, replace = false) {
   if (replace) history.replaceState(null, '', path); else history.pushState(null, '', path)
   dispatchEvent(new PopStateEvent('popstate'))
-  scrollTo(0, 0)
+  if (!location.hash) scrollTo(0, 0)
 }
 
 /** Plain links that switch pages without a reload (and without extra downloads). */
 export function Link({ href, class: cls, children }: { href: string; class?: string; children: preact.ComponentChildren }) {
   return (
-    <a href={href} class={cls} onClick={e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(href) }}>
+    <a href={href} class={cls} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(href) }}>
       {children}
     </a>
   )
 }
 
-export function App() {
-  // The page is chosen by the path; the query (?unit=add10) picks what a page shows, so a new query redraws it too.
-  const [url, setUrl] = useState(location.pathname + location.search)
-  const path = url.split('?')[0]
+const titles: Record<string, string> = {
+  '/': 'Home', '/learn': 'Learn', '/grades': 'Lessons by grade', '/curriculum': 'Curriculum map',
+  '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/teacher': 'Teachers', '/families': 'For grown-ups',
+  '/signin': 'Sign in', '/card': 'Sign-in card', '/confirm': 'Confirm email', '/privacy': 'Privacy',
+  '/plan': 'Lesson plans', '/forms/cards': 'Class cards', '/forms/consent': 'Consent forms', '/forms/school': 'School agreement',
+}
+
+function Brand() {
+  return <Link href="/" class="wordmark"><Cat size={60} />MangoMeow</Link>
+}
+
+function Navigation({ path, change }: { path: string; change?: () => void }) {
+  const { tr } = useCopy()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const links: [string, string][] = [
+    ['/', tr('Home', 'Simula')], ['/learn', tr('Learn', 'Mag-aral')],
+    ['/grades', tr('By grade', 'Mga baitang')], ['/worksheet', tr('Worksheets', 'Pagsasanay')],
+    ['/families', tr('For grown-ups', 'Sa matatanda')],
+  ]
+  const nav = (mobile: boolean) => (
+    <nav aria-label={tr('Main', 'Pangunahin')}>
+      {links.map(([href, label]) => (
+        <a key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+          e.preventDefault()
+          if (mobile) dialog.current?.close()
+          go(href)
+        }}>{label}</a>
+      ))}
+    </nav>
+  )
   useEffect(() => {
-    const on = () => setUrl(location.pathname + location.search)
+    const closeIfWide = () => { if (!trigger.current?.offsetWidth) dialog.current?.close() }
+    addEventListener('resize', closeIfWide)
+    return () => removeEventListener('resize', closeIfWide)
+  }, [])
+  return <>
+    <a class="skip noprint" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>{tr('Skip to content', 'Pumunta sa nilalaman')}</a>
+    <header class="mast noprint"><div class="page-row">
+      <Brand />{nav(false)}
+      <div class="settings">
+        {change && <button type="button" class="lang" onClick={change} aria-label={tr('View in Filipino', 'View in English')}>
+          <Icon n="globe" /><span lang={tr('fil', 'en')}>{tr('Filipino', 'English')}</span>
+        </button>}
+        <button ref={trigger} type="button" class="menu" aria-label={tr('Open menu', 'Buksan ang menu')} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}><Icon n="hamburger" /></button>
+      </div>
+    </div></header>
+    <dialog ref={dialog} class="drawer noprint" aria-label="Menu">
+      <div class="drawer-head"><strong>Menu</strong><button aria-label={tr('Close menu', 'Isara ang menu')} onClick={() => dialog.current?.close()}><Icon n="close" /></button></div>
+      {nav(true)}
+      <Drawing name="tiny" />
+    </dialog>
+  </>
+}
+
+function Footer() {
+  const { tr } = useCopy()
+  return <footer class="site-foot noprint"><div class="page-row">
+    <Brand />
+    <nav aria-label={tr('More resources', 'Iba pang sanggunian')}>
+      <Link href="/teacher">{tr('Teachers', 'Mga guro')}</Link>
+      <Link href="/plan">{tr('Lesson plans', 'Mga plano')}</Link>
+      <Link href="/curriculum">{tr('Curriculum map', 'Kurikulum')}</Link>
+      <Link href="/privacy">{tr('Privacy', 'Pagkapribado')}</Link>
+    </nav>
+  </div></footer>
+}
+
+const address = () => location.pathname + location.search + location.hash
+
+export function App() {
+  const [url, setUrl] = useState(address)
+  const [choice, setChoice] = useState<Lang>(() => {
+    try { return localStorage.getItem('mm.language') === 'fil' ? 'fil' : 'en' } catch { return 'en' }
+  })
+  const path = url.split(/[?#]/)[0]
+  const bilingual = ['/', '/grades', '/try', '/families'].includes(path) || (path === '/worksheet' && !location.search)
+  const lang = bilingual ? choice : 'en'
+  const change = () => {
+    const value = choice === 'fil' ? 'en' : 'fil'
+    setChoice(value)
+    try { localStorage.setItem('mm.language', value) } catch { /* optional preference */ }
+  }
+  // A keyboard activation can arrive on the first painted frame.
+  useLayoutEffect(() => {
+    const on = () => setUrl(address())
     addEventListener('popstate', on)
     return () => removeEventListener('popstate', on)
   }, [])
+  const previous = useRef('')
+  useLayoutEffect(() => {
+    document.title = (titles[path] ?? 'Home') + ' · MangoMeow'
+    document.documentElement.lang = lang
+    if (location.hash === '#activities') {
+      const node = document.getElementById('activities')
+      node?.focus({ preventScroll: true })
+      node?.scrollIntoView()
+    } else if (previous.current && previous.current !== path) {
+      document.getElementById('main')?.focus({ preventScroll: true })
+    }
+    previous.current = path
+  }, [url, lang])
   const View = ROUTES[path] ?? Home
-  const nav: [string, string][] = [['/', 'Home'], ['/learn', 'Learn'], ['/curriculum', 'Curriculum'], ['/teacher', 'Teachers']]
   return (
-    <>
-      <header class={'top noprint' + (path === '/learn' ? ' kid' : '')}>
-        <Link href="/" class="brand"><Cat size={36} />MangoMeow</Link>
-        <nav class="tabs" aria-label="Main">
-          {nav.map(([href, label]) => (
-            <a key={href} href={href} aria-current={path === href || (href === '/teacher' && path.startsWith('/forms')) ? 'page' : undefined} onClick={e => { e.preventDefault(); go(href) }}>{label}</a>
-          ))}
-        </nav>
-      </header>
-      <main><View key={url} /></main>
-      <A11y />
-    </>
+    <Language.Provider value={lang}>
+      <Navigation path={path} change={bilingual ? change : undefined} />
+      <main id="main" tabIndex={-1}><View key={url} /></main>
+      <Footer />
+      <div lang="en" class="noprint"><A11y /></div>
+    </Language.Provider>
   )
 }

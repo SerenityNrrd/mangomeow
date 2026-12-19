@@ -59,15 +59,17 @@ export function lessonContent(skillId: string): any | null {
 
 /** The pack list is cached so the week card still shows offline. */
 export async function listPacks(): Promise<PackInfo[]> {
+  const cached = (): PackInfo[] => {
+    try { return JSON.parse(localStorage.getItem('mm.packlist') || '[]') } catch { return [] }
+  }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return cached()
   try {
     const res = await fetch('/api/packs')
     if (!res.ok) throw new Error()
     const { packs } = await res.json()
     try { localStorage.setItem('mm.packlist', JSON.stringify(packs)) } catch { /* ignore */ }
     return packs
-  } catch {
-    try { return JSON.parse(localStorage.getItem('mm.packlist') || '[]') } catch { return [] }
-  }
+  } catch { return cached() }
 }
 
 /**

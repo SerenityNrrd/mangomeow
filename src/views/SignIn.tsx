@@ -98,9 +98,10 @@ export function SignInCard({ nickname, code, sub }: { nickname: string; code: st
 
 export function CardPage() {
   const l = getLearner()
-  if (!l?.signInCode) return <section class="band"><div class="wrap"><p>No sign-in card on this phone yet. <Link href="/learn">Back</Link></p></div></section>
+  if (!l?.signInCode) return <section class="band"><div class="wrap"><h1>Sign-in card</h1><p>No sign-in card on this phone yet. <Link href="/learn">Back</Link></p></div></section>
   return (
     <section class="band"><div class="wrap">
+      <h1 class="noprint">Sign-in card</h1>
       <div class="noprint row-actions"><button class="btn" onClick={() => { try { print() } catch { /* blocked */ } }}>Print card</button><Link href="/learn" class="btn alt">Back</Link></div>
       <div class="cards"><SignInCard nickname={l.nickname} code={l.signInCode} sub={l.className ? `${l.className}, seat ${l.seat}` : undefined} /></div>
     </div></section>

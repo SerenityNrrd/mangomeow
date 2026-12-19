@@ -38,6 +38,13 @@ function playNext() {
   })
 }
 
+/** Stop a prompt when leaving a practice activity. */
+export function stopSpeaking() {
+  queue = []
+  player?.pause()
+  try { speechSynthesis.cancel() } catch { /* no system voice */ }
+}
+
 /** Says a word, or several in a row (["4", "and", "3"]). A new call cuts off whatever is playing. */
 export function speak(text: string | string[], lang: Lang = 'en') {
   speakAll((Array.isArray(text) ? text : [text]).map(t => [t, lang]))

@@ -1,5 +1,6 @@
 import { render } from 'preact'
 import './styles.css'
+import './sketchbook.css'
 import { App } from './app'
 import { sync } from './lib/store'
 
