@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { classroom, localMedia } from '../../../../lib/classroom'
 import type { Story } from '../../../../lib/mango'
-import { savedClips, voiceDownloads } from '../../../../lib/packs'
+import { offlineRecording, savedClips, voiceDownloads } from '../../../../lib/packs'
 import { stopSpeaking } from '../../../../lib/speak'
-import { clipUrl, type Lang } from '../../../../lib/voice'
+import { clipUrl, recordingUrl, type Lang } from '../../../../lib/voice'
 
 export function useStill() {
   const [query] = useState(() => matchMedia('(prefers-reduced-motion: reduce)'))
@@ -44,13 +44,13 @@ export function useStory(story: Story, still: boolean, silent: boolean) {
     a.pause()
     source.current = ''
     setMissing(false)
-    if (!(navigator.onLine && voiceDownloads() !== 'never') && !savedClips().has(url)) {
-      setMissing(true)
-      return
-    }
     try {
-      const src = classroom ? await localMedia(url) : url
+      let src: string | undefined
+      if (classroom) src = await localMedia(url)
+      else if ((navigator.onLine && voiceDownloads() !== 'never') || savedClips().has(url)) src = recordingUrl(url)
+      else if (url !== story.url) src = await offlineRecording(url)
       if (token !== request.current) return
+      if (!src) { setMissing(true); return }
       source.current = url
       if (a.getAttribute('src') !== src) a.src = src
       a.currentTime = at

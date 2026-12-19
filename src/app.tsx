@@ -34,8 +34,9 @@ function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
 const Classroom = later(() => import('./views/Classroom'))
 const Curriculum = later(() => import('./views/Curriculum'))
 const Plan = later(() => import('./views/Plan'))
+const Resources = later(() => import('./views/Resources'))
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan, '/resources': Resources }
 
 /** Opens a page of the app. `replace` changes the address without adding a step to Back (for settings on the same page). */
 export function go(path: string, replace = false) {
@@ -54,6 +55,7 @@ export function Link({ href, class: cls, children, onFollow }: { href: string; c
 }
 
 const titles: Record<string, string> = {
+  '/resources': 'Shady’s audio library',
   '/classroom': 'Classroom sharing', '/': classroom ? 'Classroom sharing' : 'Home', '/learn': 'Learn', '/grades': 'Lessons by grade', '/curriculum': 'Curriculum map',
   '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/teacher': classroom ? 'Share lessons' : 'Teachers', '/families': 'For grown-ups',
   '/signin': 'Sign in', '/card': 'Sign-in card', '/confirm': 'Confirm email', '/privacy': 'Privacy',
@@ -61,6 +63,7 @@ const titles: Record<string, string> = {
 }
 
 const filTitles: typeof titles = {
+  '/resources': 'Mga rekording ni Shady',
   '/classroom': 'Bahaginan sa klase', '/': classroom ? 'Bahaginan sa klase' : 'Simula', '/learn': 'Mag-aral', '/grades': 'Mga aralin sa bawat baitang', '/curriculum': 'Kurikulum',
   '/try': 'Maikling aralin', '/worksheet': 'Mga pagsasanay', '/teacher': classroom ? 'Magbahagi ng mga aralin' : 'Mga guro', '/families': 'Para sa mga magulang at guro',
   '/signin': 'Mag-sign in', '/card': 'Kard sa pag-sign in', '/confirm': 'Kumpirmahin ang email', '/privacy': 'Pagkapribado',
@@ -191,6 +194,7 @@ function Footer() {
     <nav aria-label={tr('More resources', 'Iba pang sanggunian')}>
       {classroom ? <Link href="/">{tr('Classroom sharing', 'Bahaginan sa klase')}</Link> : <>
       <Link href="/teacher">{tr('Teachers', 'Mga guro')}</Link>
+      <Link href="/resources">{tr('Audio library', 'Mga rekording')}</Link>
       <Link href="/plan">{tr('Lesson plans', 'Mga plano')}</Link>
       <Link href="/curriculum">{tr('Curriculum map', 'Kurikulum')}</Link>
       </>}

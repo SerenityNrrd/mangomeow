@@ -26,7 +26,7 @@ for (const discover of [false, true]) {
     assert.equal(await robots.text(), robotsText(discover))
     assert.equal(robotsText(discover).includes('Sitemap:'), discover)
     for (const ua of ['WhatsApp/2.23.20.0', 'facebookexternalhit/1.1', 'Twitterbot', 'LinkedInBot', PHONE]) {
-      for (const path of ['/', storyPath, storyPath + '&letter=Ng&lang=fil', '/share/card-m.jpg', '/grades?grade=k']) {
+      for (const path of ['/', '/resources', storyPath, storyPath + '&letter=Ng&lang=fil', '/share/card-m.jpg', '/grades?grade=k']) {
         const r = await get(path, ua)
         assert.equal(r.status, 200, ua + path)
         assert.equal(r.headers.get('x-robots-tag'), discover ? indexRobots : previewRobots)

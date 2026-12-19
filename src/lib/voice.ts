@@ -3,8 +3,11 @@
 
 export type Lang = 'en' | 'fil'
 
-/** Neural voices used to record the clips (Microsoft Edge text-to-speech): Philippine English and Filipino. */
-export const VOICES: Record<Lang, string> = { en: 'en-PH-RosaNeural', fil: 'fil-PH-BlessicaNeural' }
+// Keep signed classroom paths stable. Web caches need a new key when a clip
+// is re-recorded at the same path. Continuous letter stories have separate files.
+export const voiceRevision = 'shady-1'
+export const recordingUrl = (url: string) =>
+  /^\/packs\/media\/(en|fil)\//.test(url) ? url + '?v=' + voiceRevision : url
 
 /** Clips sit with the packs, so they download with a week's lessons and play offline. */
 export const clipUrl = (text: string, lang: Lang) =>

@@ -1,86 +1,80 @@
-// Records every word, syllable, letter sound, number and instruction the lessons say, with Microsoft Edge's neural voices
-// (Philippine English and Filipino), and lists each pack's clips in its `assets` so they download with that week.
-//
-//   npm run voices
-//
-// Needs `uvx` (from uv) or EDGE_TTS set to an edge-tts command, plus ffmpeg. Only missing clips are made,
-// so re-running after adding words is quick. Clips are trimmed of silence and kept small (mono MP3, 32 kbps).
-import { execFile } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
-import { promisify } from 'node:util'
+// Build the library and weekly manifests from the same phrases used in lessons.
+// --plan emits missing scripts for fal MCP. This script never submits paid jobs.
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { demoPhrases } from '../src/lib/demo.js'
 import { alphabet, storyFor } from '../src/lib/mango.js'
 import { SKILLS } from '../src/lib/skills.js'
-import { clipUrl, packPhrases, packPics, VOICES, type Lang } from '../src/lib/voice.js'
-import { letters, tracePrompt } from '../src/lib/demo.js'
+import { clipUrl, packPhrases, packPics, SOUND, type Lang } from '../src/lib/voice.js'
 
-const run = promisify(execFile)
-const PACKS = 'packs'
-const EDGE = (process.env.EDGE_TTS ?? 'uvx --from edge-tts edge-tts').split(' ')
-/** A little slower than normal speech, for young learners. */
-const RATE = '-15%'
-const skills = Object.fromEntries(SKILLS.map(s => [s.id, { lesson: s.lesson, stage: s.stage }]))
-const tmp = mkdtempSync(join(tmpdir(), 'mm-voices-'))
+const languages = ['en', 'fil'] as const
+const skills = Object.fromEntries(SKILLS.map(s => [s.id, s]))
+const recordings = { en: new Map<string, string>(), fil: new Map<string, string>() }
+const files = new Map<string, string>()
+const problems: string[] = []
+const missing = []
+const sounds = new Set(Object.values(SOUND).map(([, sound]) => sound))
+const available = (url: string) => existsSync('.' + url) && statSync('.' + url).size > 0
 
-async function record(text: string, lang: Lang, file: string) {
-  const raw = join(tmp, `${lang}-${Math.random().toString(36).slice(2)}.mp3`)
-  await run(EDGE[0], [...EDGE.slice(1), '--voice', VOICES[lang], `--rate=${RATE}`, '--text', text, '--write-media', raw])
-  mkdirSync(dirname(file), { recursive: true })
-  // Trim silence at both ends, then mono 22 kHz at 32 kbps: about 2 KB a word.
-  const trim = 'silenceremove=start_periods=1:start_threshold=-45dB'
-  await run('ffmpeg', ['-loglevel', 'error', '-y', '-i', raw, '-af', `${trim},areverse,${trim},areverse`, '-ac', '1', '-ar', '22050', '-b:a', '32k', file])
+function include(text: string, lang: Lang) {
+  const url = clipUrl(text, lang)
+  // Some prompts also occur mid-sentence, with different casing or punctuation.
+  if (!recordings[lang].has(url)) recordings[lang].set(url, text)
+  return url
 }
 
-const jobs = new Map<string, () => Promise<void>>()
-// Keep the demo at Edge's original 24 kHz quality. Copy the MP3 frames after the short lead-in.
-for (const letter of letters) {
-  const text = tracePrompt(letter, 'en')
-  const file = clipUrl(text, 'en').slice(1)
-  if (!existsSync(file)) jobs.set(file, async () => {
-    const raw = join(tmp, `demo-${letter}.mp3`)
-    await run(EDGE[0], [...EDGE.slice(1), '--voice', 'en-US-EmmaNeural', '--rate=-8%', '--text', text, '--write-media', raw])
-    mkdirSync(dirname(file), { recursive: true })
-    await run('ffmpeg', ['-loglevel', 'error', '-y', '-i', raw, '-ss', '0.12', '-c:a', 'copy', file])
-  })
+function style(text: string, lang: Lang) {
+  const language = lang === 'en' ? 'clear Philippine English' : 'native Filipino (Tagalog) with natural Manila pronunciation'
+  const instruction = lang === 'en' && sounds.has(text)
+    ? 'Demonstrate the phonics sound once, without saying the letter name.'
+    : 'Read only the exact text once, even if it is a sentence fragment. Do not add numbers or finish the sentence.'
+  return 'You are Shady, a friendly cat teaching a kindergarten child in ' + language +
+    '. Warm, bright, expressive, conversational, never shout. Speak slowly, gently and clearly, with a warm smile, at a steady teaching pace. ' +
+    instruction + ' No music or sound effects.'
 }
-for (const f of readdirSync(PACKS).filter(f => f.endsWith('.json'))) {
-  const path = join(PACKS, f)
+
+for (const name of readdirSync('packs').filter(f => f.endsWith('.json')).sort()) {
+  const path = 'packs/' + name
   const pack = JSON.parse(readFileSync(path, 'utf8'))
   const phrases = packPhrases(pack.lessons, skills)
-  const urls = new Set<string>()
-  for (const lang of ['en', 'fil'] as const) {
-    for (const text of phrases[lang]) {
-      const url = clipUrl(text, lang)
-      urls.add(url)
-      const file = join(PACKS, url.replace(/^\/packs\//, ''))
-      if (!existsSync(file) && !jobs.has(file)) jobs.set(file, () => record(text, lang, file).then(() => console.log(`  ${lang} ${text}`)))
+  const assets = packPics(pack.lessons)
+  for (const lang of languages) {
+    if (pack.id === 'k-read-week1') {
+      for (const letter of alphabet[lang]) assets.add(storyFor(lang, letter).url)
     }
   }
-  // The letter stories are continuous fal recordings with their own cue times.
-  // Keep them in the optional voice download without synthesizing them again.
-  if (pack.id === 'k-read-week1') {
-    for (const lang of ['en', 'fil'] as const) {
-      for (const letter of alphabet[lang]) urls.add(storyFor(lang, letter).url)
-    }
-  }
-  // Pictures are drawn by hand (SVG in media/pics), not recorded: list them, and warn about any that are missing.
-  for (const url of packPics(pack.lessons)) {
-    urls.add(url)
-    if (!existsSync(join(PACKS, url.replace(/^\/packs\//, '')))) console.warn(`  missing picture ${url}`)
-  }
-  pack.assets = [...urls].sort()
-  writeFileSync(path, JSON.stringify(pack, null, 2) + '\n')
-  console.log(`${pack.id}: ${urls.size} clips`)
+  for (const url of assets) if (!available(url)) problems.push('Missing picture or story ' + url)
+  for (const lang of languages) for (const text of phrases[lang]) assets.add(include(text, lang))
+  pack.assets = [...assets].sort()
+  files.set(path, JSON.stringify(pack, null, 2) + '\n')
 }
 
-// A few at a time, to be gentle with the voice service.
-const todo = [...jobs.values()]
-console.log(`Recording ${todo.length} new clips…`)
-let failed = 0
-await Promise.all(Array.from({ length: 4 }, async () => {
-  for (let job = todo.shift(); job; job = todo.shift()) await job().catch(e => { failed++; console.error(String(e.stderr || e)) })
-}))
-rmSync(tmp, { recursive: true, force: true })
-if (failed) { console.error(`${failed} clips failed. Run again to retry them.`); process.exit(1) }
-console.log('Done.')
+const library = { en: [] as string[], fil: [] as string[] }
+for (const lang of languages) {
+  for (const text of demoPhrases(lang)) include(text, lang)
+  for (const [url, text] of recordings[lang]) {
+    library[lang].push(text)
+    if (!available(url)) missing.push({
+      file: url.slice(1), endpoint_id: 'google/gemini-3.8-flash-tts',
+      input: { voice: 'Sulafat', prompt: text, style_instructions: style(text, lang) },
+    })
+  }
+  const dir = '/packs/media/' + lang
+  for (const name of readdirSync('.' + dir)) {
+    const url = dir + '/' + name
+    if (name.endsWith('.mp3') && !recordings[lang].has(url)) problems.push('Unused recording ' + url)
+  }
+}
+files.set('src/lib/audio-library.json', JSON.stringify(library, null, 2) + '\n')
+
+if (process.argv.includes('--plan')) {
+  console.log(JSON.stringify({ missing, problems }, null, 2))
+} else {
+  for (const job of missing) problems.push('Missing recording ' + job.file + ' (run npm run voices -- --plan)')
+  if (!problems.length) for (const [path, contents] of files) {
+    if (existsSync(path) && readFileSync(path, 'utf8') === contents) continue
+    if (process.argv.includes('--check')) problems.push('Run npm run voices to update ' + path)
+    else writeFileSync(path, contents)
+  }
+  if (problems.length) throw Error(problems.join('\n'))
+  console.log('Shady recordings checked in English and Filipino', library.en.length, library.fil.length)
+}

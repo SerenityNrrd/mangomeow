@@ -13,6 +13,7 @@ const pages = new Map([
   ['/families', ['How to use MangoMeow at home', 'Get started with a child, choose a grade and save lessons for offline practice in English or Filipino.']],
   ['/grades', ['Browse free lessons by grade', 'Choose a level from Pre-K to Grade 12. Find a subject, try a sample lesson or print a worksheet.']],
   ['/worksheet', ['Printable worksheets and unit tests', 'Find free practice sheets and tests by grade and subject. Print the questions and answer keys separately.']],
+  ['/resources', ['Shady’s audio library', 'Find and download free MP3 recordings of letter stories, words, numbers and classroom prompts in English and Filipino.']],
   ['/curriculum', ['Curriculum and lesson guide by grade', 'Explore the MangoMeow curriculum and find the topics children can practise at each level.']],
   ['/privacy', ['Privacy at MangoMeow', 'Learn how MangoMeow handles learner progress, information stored on a device and optional classroom features.']],
   ['/try?activity=count', ['Count mangoes with MangoMeow', 'Tap each mango once and count along in this free Pre-K maths activity.']],
@@ -107,7 +108,7 @@ export function structuredData(page: PublicPage) {
   const website = { '@type': 'WebSite', name: 'MangoMeow', url: site + '/', inLanguage: ['en', 'fil'] }
   return JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': page.path === '/' ? 'WebSite' : lesson ? 'LearningResource' : page.path.startsWith('/grades') ? 'CollectionPage' : 'WebPage',
+    '@type': page.path === '/' ? 'WebSite' : lesson ? 'LearningResource' : page.path.startsWith('/grades') || page.path === '/resources' ? 'CollectionPage' : 'WebPage',
     name: page.path === '/' ? 'MangoMeow' : title,
     description, url, image, isAccessibleForFree: true,
     inLanguage: page.story ? lang : ['en', 'fil'],

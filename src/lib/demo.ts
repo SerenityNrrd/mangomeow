@@ -12,14 +12,15 @@ export function tracePrompt(g: string, lang: Lang, pick = false) {
   return lang === 'en' ? `Let's trace the capital letter ${g}!` : traceAsk(g, content)[0]
 }
 
+export function demoPhrases(lang: Lang) {
+  const { start, stay, more } = TRACE_TIPS[lang]
+  return [
+    countQuestion[lang], ...spellingWords[lang], start, stay, more,
+    ...letters.flatMap(g => [tracePrompt(g, lang), tracePrompt(g, lang, true)]),
+    ...(lang === 'en' ? ['1', '2', '3', '4', '5'] : ['Tama!', 'Subukan ulit.']),
+  ]
+}
+
 export function demoClips() {
-  return (['en', 'fil'] as const).flatMap(lang => {
-    const { start, stay, more } = TRACE_TIPS[lang]
-    const phrases = [
-      countQuestion[lang], ...spellingWords[lang], start, stay, more,
-      ...letters.flatMap(g => [tracePrompt(g, lang), tracePrompt(g, lang, true)]),
-      ...(lang === 'en' ? ['1', '2', '3', '4', '5'] : ['Tama!', 'Subukan ulit.']),
-    ]
-    return phrases.map(text => clipUrl(text, lang))
-  })
+  return (['en', 'fil'] as const).flatMap(lang => demoPhrases(lang).map(text => clipUrl(text, lang)))
 }

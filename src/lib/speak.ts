@@ -1,8 +1,8 @@
-// Play the recorded Edge voice on demand. Only bulk downloads of a week's
+// Play Shady's recording on demand. Only bulk downloads of a week's
 // recordings depend on Wi-Fi detection. Saved clips also play offline.
 import { classroom, localMedia } from './classroom'
-import { savedClips, voiceDownloads } from './packs'
-import { clipUrl, type Lang } from './voice'
+import { offlineRecording, savedClips, voiceDownloads } from './packs'
+import { clipUrl, recordingUrl, type Lang } from './voice'
 
 // One audio element for the whole app: once a tap has started it, phones (iPhones especially)
 // let it play again later without a tap, e.g. when a question reads itself out.
@@ -49,7 +49,7 @@ async function playNext() {
   const [text, lang] = next
   const url = clipUrl(text, lang)
   const current = queue
-  let source = url
+  let source = recordingUrl(url)
   if (classroom) {
     try { source = await localMedia(url) }
     catch {
@@ -60,13 +60,14 @@ async function playNext() {
   } else if (!savedClips().has(url) && (!navigator.onLine || voiceDownloads() === 'never')) {
     // The app also saves demo audio outside the weekly pack index. Keep online
     // playback synchronous so a phone can start it directly from the child's tap.
-    const cached = navigator.serviceWorker?.controller && 'caches' in window && await caches.match(url).catch(() => undefined)
+    const cached = await offlineRecording(url)
     if (queue !== current) return
     if (!cached) {
       robot([text, ...queue.filter(q => q[1] === lang).map(q => q[0])].join(' '), lang)
       queue = []
       return
     }
+    source = cached
   }
   player.dataset.clip = url
   player.src = source

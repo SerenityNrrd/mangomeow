@@ -8,11 +8,12 @@ import { SKILLS, skillById, type Stage } from './skills'
 import { getMastery, sync } from './store'
 import { PASS } from './mastery'
 import { demoClips } from './demo'
+import { recordingUrl, voiceRevision } from './voice'
 
 export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; voiceBytes?: number; assets: string[] }
 export interface Pack { id: string; title: string; grade?: string | number; quarter?: number; week: number; skills: string[]; lessons: Record<string, any>; assets: string[] }
 /** clips: the voice clips saved for this pack. Packs saved before voices were optional have none listed: all of theirs were saved. */
-interface Saved { pack: Pack; savedAt: number; bytes: number; clips?: string[] }
+interface Saved { pack: Pack; savedAt: number; bytes: number; clips?: string[]; voiceRevision?: string }
 
 export const PACK_CACHE = 'mangomeow-packs'
 export const WEEK_MS = 7 * 24 * 3600 * 1000
@@ -21,7 +22,10 @@ const readSaved = (): Record<string, Saved> => { try { return JSON.parse(localSt
 const writeSaved = (v: Record<string, Saved>) => { clipSet = null; try { localStorage.setItem('mm.packs', JSON.stringify(v)) } catch { /* full */ } }
 
 export const isClip = (url: string) => url.endsWith('.mp3')
-const clipsOf = (s: Saved) => s.clips ?? s.pack.assets.filter(isClip)
+function clipsOf(s: Saved) {
+  const clips = s.clips ?? s.pack.assets.filter(isClip)
+  return s.voiceRevision === voiceRevision ? clips : clips.filter(url => recordingUrl(url) === url)
+}
 let clipSet: Set<string> | null = null
 /** Every voice clip saved on this phone (read once, then kept until packs change). */
 export function savedClips(): Set<string> {
@@ -30,6 +34,15 @@ export function savedClips(): Set<string> {
   return clipSet
 }
 if (typeof window !== 'undefined') window.addEventListener('storage', e => { if (e.key === 'mm.packs') clipSet = null })
+
+// Demos can be cached outside the weekly index. Keep previous downloads
+// available offline until a family chooses to refresh the pack.
+export async function offlineRecording(url: string) {
+  if (!navigator.serviceWorker?.controller || !('caches' in window)) return
+  const current = recordingUrl(url)
+  if (await caches.match(current).catch(() => undefined)) return current
+  if (current !== url && await caches.match(url).catch(() => undefined)) return url
+}
 
 /** When voice clips may download: ask first when not on Wi-Fi (the default), always, or never. */
 export type VoiceDownloads = 'ask' | 'always' | 'never'
@@ -106,11 +119,13 @@ export function connectionType(): 'wifi' | 'cellular' | 'unknown' {
 
 /** Saves one file in the pack cache, skipping it if it is already there. Returns the bytes fetched. */
 async function save(cache: Cache | null, url: string): Promise<number> {
-  if (await cache?.match(url)) return 0
-  const r = await fetch(url)
+  const key = recordingUrl(url)
+  if (await cache?.match(key)) return 0
+  const r = await fetch(key)
   if (!r.ok) throw new Error(`Could not download ${url}`)
   const blob = await r.blob()
-  await cache?.put(url, new Response(blob, { headers: r.headers }))
+  await cache?.put(key, new Response(blob, { headers: r.headers }))
+  if (key !== url) await cache?.delete(url)
   return blob.size
 }
 
@@ -144,7 +159,7 @@ export async function downloadPacks(packs: PackInfo[], onProgress: (done: number
       if (voices) { done += await save(cache, url); onProgress(done, total); clips.push(url) }
       else if (before.has(url)) clips.push(url)
     }
-    saved[info.id] = { pack, savedAt: Date.now(), bytes: info.bytes, clips }
+    saved[info.id] = { pack, savedAt: Date.now(), bytes: info.bytes, clips, voiceRevision }
   }
   writeSaved(saved)
   // Ask the browser not to clear our storage when the phone runs low on space.
@@ -163,9 +178,10 @@ export async function downloadVoices(packs: PackInfo[], onProgress: (done: numbe
   for (const info of packs) {
     const s = saved[info.id]
     if (!s) continue
-    const clips = s.pack.assets.filter(isClip)
+    const clips = info.assets.filter(isClip)
     for (const url of clips) { done += await save(cache, url); onProgress(Math.min(done, total), total || 1) }
     s.clips = clips
+    s.voiceRevision = voiceRevision
     writeSaved(saved)
   }
 }

@@ -170,6 +170,9 @@ export function Families() {
         <Link class="secondary" href="/worksheet">
           {tr('Worksheets', 'Pagsasanay')}
         </Link>
+        <Link class="secondary" href="/resources">
+          <Icon n="speaker" />{tr('Audio library', 'Mga rekording')}
+        </Link>
       </div>
     </section>
   )
