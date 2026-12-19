@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="236" viewBox="0 0 282 236" fill="none" stroke="#201c19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Pip, the actor</title>
+  <desc>A cinnamon tabby winks behind square glasses. He wears a plum dinner jacket and a bow tie with a gold button, and holds an open clapperboard.</desc>
+  <!-- A curling tail behind the tails of his jacket. -->
+  <g class="helper-tail" transform-origin="101 194">
+    <path fill="#d98851" d="M108 183C72 218 45 191 38 167C31 144 7 151 14 173C23 204 65 237 113 201Z"/>
+    <path fill="#fff0ce" d="M38 167C31 144 7 151 14 173L19 183L26 175L30 178L34 170L40 172Z"/>
+    <path stroke="#884326" stroke-width="5" d="M45 185L32 193M54 195L44 203"/>
+  </g>
+  <path fill="#443750" d="M100 174L92 210H123L132 191L141 210H172L158 174Z"/>
+  <path fill="#fff0ce" d="M93 204Q70 206 75 220Q80 226 119 221L123 205ZM141 205L145 221Q187 226 190 219Q194 207 170 203Z"/>
+  <path stroke-width="2.1" d="M85 222Q83 216 89 213M96 222Q94 216 100 213M169 222Q171 216 165 213M180 222Q182 216 176 213"/>
+  <!-- One open paw presents the show. -->
+  <g class="helper-wave" transform-origin="58 131">
+    <g transform="rotate(-12 41 119)">
+      <path fill="#fff0ce" d="M52 134Q33 139 18 119C7 110 15 103 22 108C19 98 28 96 33 105Q38 95 46 111C46 99 58 102 58 117Q63 126 52 134Z"/>
+      <path stroke-width="2.1" d="M22 108L30 116M33 105L37 112M46 111Q48 118 44 122"/>
+    </g>
+    <path fill="#fffaf0" d="M43 139L52 117L68 126L55 146Z"/>
+  </g>
+  <path fill="#805093" d="M103 115Q85 135 62 120L46 147Q66 164 89 156L80 195Q109 196 131 174Q155 195 185 192L176 157Q201 203 235 175L218 150Q194 158 176 124L151 108Z"/>
+  <path fill="#fffaf0" d="M96 115L132 176L163 110Z"/>
+  <path fill="#3e3049" d="M99 114L79 132L98 137L91 145L130 176ZM158 111L182 130L162 136L171 143L132 176Z"/>
+  <path stroke-width="2.4" d="M89 156L91 147M176 157L175 146M55 148L67 126"/>
+  <g fill="#ffce50" stroke-width="2">
+    <circle cx="132" cy="151" r="2.6"/><circle cx="132" cy="162" r="2.6"/>
+  </g>
+  <path fill="#dc4743" d="M128 122Q99 105 103 124L105 137Q107 146 127 133L137 133Q161 146 161 132L161 118Q160 109 137 122Z"/>
+  <path stroke-width="2" d="M114 125L124 128L116 132M149 123L139 128L148 131"/>
+  <circle fill="#ffce50" cx="132" cy="127" r="9"/>
+  <path stroke="#fff7cd" stroke-width="2.3" d="M127 126L130 123"/>
+  <!-- Swept tuft, cream cheeks, oversized frames and a wink. -->
+  <g class="helper-head" transform-origin="128 107">
+    <g transform="rotate(-6 126 75)">
+      <path fill="#d98851" d="M69 57Q62 39 65 11Q86 16 103 32Q131 24 150 32Q166 19 186 14Q189 39 182 60L190 75L184 76L195 86L181 87L188 94Q163 115 127 116Q88 116 65 93L72 89L57 85L68 76L61 74Z"/>
+      <path fill="#ffaf8b" stroke-width="2.2" d="M74 23L93 36L77 49ZM159 37L178 25L174 50Z"/>
+      <path fill="#fff0ce" stroke="none" d="M72 97Q85 83 108 84Q120 84 126 68Q134 84 144 84Q169 85 182 96Q161 114 126 114Q96 114 72 97Z"/>
+      <path fill="#95462c" d="M90 42C111 41 114 7 140 19Q134 20 134 25Q149 19 160 34Q151 32 142 39Q133 47 115 44Q120 42 121 37Q108 47 90 42Z"/>
+      <path stroke="#ed9b63" stroke-width="2.5" d="M120 29L126 25M134 34L143 31"/>
+      <path fill="#fffaf1" stroke-width="5.6" d="M70 53Q92 49 115 53Q122 54 120 63L118 75Q117 85 106 86H87Q76 86 75 77ZM134 55Q154 50 180 54L175 77Q174 86 163 86H144Q134 86 133 76L131 63Q130 57 134 55Z"/>
+      <path stroke-width="5.6" d="M120 61Q125 57 131 61M69 54L63 53M179 55L186 55"/>
+      <g class="helper-eyes">
+        <ellipse cx="99" cy="69" rx="11" ry="13" fill="#f3ad43" stroke-width="2.1"/>
+        <ellipse cx="100" cy="68" rx="8.7" ry="11" fill="#201c19" stroke="none"/>
+        <circle cx="96" cy="64" r="3.8" fill="#fff" stroke="none"/>
+        <circle cx="104" cy="72" r="1.6" fill="#fff" stroke="none"/>
+      </g>
+      <path class="helper-smile" opacity="0" fill="none" stroke-width="4" d="M87 72Q99 54 111 71"/>
+      <path stroke-width="4.2" d="M143 71Q155 59 166 72"/>
+      <path fill="#201c19" stroke="none" d="M119 84Q126 81 133 84Q127 95 119 84Z"/>
+      <path fill="#ff996e" stroke="none" d="M83 93Q92 89 101 94Q92 100 83 93ZM149 94Q158 89 167 93Q158 100 149 94Z"/>
+      <path fill="#66302a" stroke-width="2.5" d="M110 95L143 94Q138 109 127 109Q117 107 110 95Z"/>
+      <path fill="#ff8d85" stroke="none" d="M118 103Q126 97 137 101Q128 113 118 103Z"/>
+      <path fill="#fff0ce" stroke-width="2.5" d="M107 92Q119 100 126 90Q134 99 146 90"/>
+      <path stroke-width="2" d="M81 88L60 82M81 94L62 99M169 88L190 82M169 94L190 99"/>
+    </g>
+  </g>
+  <!-- Film slate with a hinged, striped top. -->
+  <g transform="translate(188 112) rotate(-8)">
+    <rect width="76" height="58" rx="5" fill="#303142"/>
+    <g class="helper-slate" transform-origin="5 5">
+      <g transform="rotate(-19 5 6)">
+        <rect y="-9" width="77" height="14" rx="3" fill="#303142"/>
+        <path fill="#fffaf1" stroke="none" d="M9 -7H18L26 3H17ZM30 -7H39L47 3H38ZM51 -7H60L68 3H59Z"/>
+      </g>
+    </g>
+    <path fill="#fffaf1" stroke="none" d="M16 3H25L17 13H8ZM37 3H46L38 13H29ZM58 3H67L59 13H50Z"/>
+    <path stroke="#fffaf1" stroke-width="2" d="M2 16H74M40 26H66M40 35H57M40 44H63"/>
+    <path fill="#ffcf50" stroke-width="1.6" d="M22 22L26 31L36 32L29 39L31 49L22 44L13 49L15 39L8 32L18 31Z"/>
+    <circle cx="5" cy="4" r="3.5" fill="#b9c8c8" stroke-width="1.8"/>
+  </g>
+  <path fill="#fff0ce" d="M209 171Q208 163 216 161Q218 153 226 157Q234 151 238 159C248 156 252 173 237 178Q214 187 209 171Z"/>
+  <path stroke-width="2.2" d="M216 161L219 167M226 157L228 164M238 159L238 166"/>
+  <path fill="#ffcf50" stroke-width="2.4" d="M29 54Q30 69 44 70Q30 71 29 86Q27 71 14 70Q27 69 29 54Z"/>
+  <path stroke="#d57e24" stroke-width="3.5" d="M212 51L215 40M222 56L232 48"/>
+</svg>

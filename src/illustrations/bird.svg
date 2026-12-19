@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="186" viewBox="0 0 176 186" fill="none" stroke="#201c19" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mango, the little bird</title>
+  <desc>A little golden bird with a tuft of feathers, folded wings, big dark eyes and a cream heart on the belly.</desc>
+  <path fill="#ffae5e" stroke-width="2.4" d="M76 159Q68 169 56 177L69 175L66 181L76 176L77 182L91 167ZM103 165L121 179L120 173L128 177L131 171L138 173Q136 162 117 157Z"/>
+  <g class="wing-left" transform-origin="35 79">
+    <path fill="#ffc550" d="M33 64Q23 74 16 100L12 88Q-4 124 31 134L42 124Z"/>
+    <path stroke-width="2" d="M16 100Q16 112 22 119M25 90Q21 107 30 115"/>
+  </g>
+  <g class="wing-right" transform-origin="141 83">
+    <path fill="#ffc550" d="M138 64Q152 69 157 95L163 76Q180 116 143 136L134 127Z"/>
+    <path stroke-width="2" d="M157 95Q157 107 151 114M164 98Q162 119 149 125"/>
+  </g>
+  <g class="helper-head" transform-origin="89 142">
+    <path fill="#ffda70" d="M31 63Q39 25 66 7L66 17L91 3L87 13Q98 5 110 7L101 18L113 21Q139 46 145 82Q151 118 132 145Q115 173 87 169Q59 166 42 137Q18 99 31 63Z"/>
+    <path fill="#ffbb48" stroke="none" d="M114 26C154 88 115 178 55 151Q69 166 88 168C145 173 169 83 114 26Z"/>
+    <path fill="#fff1b6" stroke="none" d="M41 66Q47 34 67 24Q51 40 48 67Z"/>
+    <path stroke-width="1.9" d="M66 17L70 14M87 13L82 23M101 18L96 22"/>
+    <g class="helper-eyes">
+      <path fill="#fffdf6" d="M48 90C34 68 48 39 63 44Q78 49 79 75Q64 76 48 90ZM96 72C92 48 105 32 118 43Q136 59 131 87Q118 75 96 72Z"/>
+      <path fill="#201c19" stroke="none" d="M52 86C46 69 56 48 66 54Q76 58 77 74Q65 75 52 86ZM97 71C95 49 111 44 121 57Q128 66 128 84Q117 74 97 71Z"/>
+      <path stroke-width="1.7" d="M41 61Q47 40 64 43M101 45Q112 32 124 47"/>
+      <g fill="#fff" stroke="none">
+        <circle cx="64" cy="60" r="4.6"/><circle cx="111" cy="56" r="4.6"/>
+        <circle cx="70" cy="67" r="1.8"/><circle cx="118" cy="63" r="1.8"/>
+      </g>
+    </g>
+    <path class="helper-smile" opacity="0" fill="none" stroke-width="4" d="M46 78Q61 53 76 73M98 70Q112 50 130 74"/>
+    <path fill="#ff9261" stroke="none" d="M45 97Q54 91 65 96Q55 103 45 97ZM108 95Q117 90 128 94Q119 101 108 95Z"/>
+    <path fill="#ffad6b" d="M75 86L85 77L98 84L89 105Z"/>
+    <path stroke-width="1.8" d="M85 78L89 100M82 85L83 87M91 84L91 86"/>
+    <path fill="#fff9e7" d="M55 149Q53 138 65 133Q62 117 77 120Q82 121 90 128Q99 112 110 124L114 130Q132 127 132 145Q118 168 98 169Q71 172 55 149Z"/>
+    <path stroke-width="2.2" d="M65 133L72 137M82 145L94 156L90 150Q101 142 100 134"/>
+  </g>
+</svg>

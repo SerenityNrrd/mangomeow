@@ -2,7 +2,8 @@
 // because phones mishear young voices and accents, and a wrong "wrong" would be unfair.
 // A child can ask for help with a word (hear it, then read it), or skip one, but skips are few so they keep trying.
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { Cat } from '../Art'
+import { HelperResult } from '../Helpers'
+import { useHelperAnswer } from '../HelperReactions'
 import { listen, matchWord, problemText, warm } from '../lib/listen'
 import type { Skill } from '../lib/skills'
 import { speak } from '../lib/speak'
@@ -27,6 +28,7 @@ function Reader({ skill, content, onExit, onAgain }: { skill: Skill; content: an
   const all: string[] = content.words
   const [words] = useState(() => shuffle(all).slice(0, WORDS))
   const [i, setI] = useState(0)
+  const reactToAnswer = useHelperAnswer(i)
   const [step, setStep] = useState<Step>('read')
   const [tries, setTries] = useState(0)
   const [helped, setHelped] = useState(false)
@@ -48,6 +50,7 @@ function Reader({ skill, content, onExit, onAgain }: { skill: Skill; content: an
     stop.current = listen(lang, h => {
       if (!h.said.length) { setStep('read'); return setMsg(problemText(h.problem ?? 'silence', lang, 'For now, read the word to a grown-up.')) }
       const m = matchWord(h.said, word, all)
+      reactToAnswer(m.kind === 'right')
       if (m.kind === 'right') { setStep('right'); return setMsg('') }
       const heard = m.kind === 'other' ? `I heard "${m.value}".` : m.heard ? `I heard "${m.heard}".` : ''
       if (tries === 0) { setTries(1); setStep('read'); setMsg(`${heard} Look at each letter and try once more.`) }
@@ -68,7 +71,7 @@ function Reader({ skill, content, onExit, onAgain }: { skill: Skill; content: an
       <>
         <LessonBar step={1} of={1} onExit={onExit} />
         <div class="les"><div class="stage done">
-          <Cat size={96} />
+          <HelperResult />
           <h3>{count('alone') === words.length ? 'You read them all! Magaling!' : 'Good reading!'}</h3>
           <div class="eq">{count('alone')} / {words.length}</div>
           <p>Read by yourself: {count('alone')}. With help: {count('helped')}. Skipped: {count('skipped')}.</p>

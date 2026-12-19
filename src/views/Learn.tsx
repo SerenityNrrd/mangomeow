@@ -1,6 +1,8 @@
 import { classroom, installed } from '../lib/classroom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { Cat } from '../Art'
+import { Drawing } from '../Art'
+import { HelperButton, HelperChoices, HelperResult, Helpers } from '../Helpers'
+import { helperFor, readHelper, saveHelper, type HelperId } from '../lib/helpers'
 import { isYoung, SKILLS, skillById, STAGES, stageOf, type Stage, type Subject } from '../lib/skills'
 import { level, masterOf, passOf, PASS, sizesFor, typedTests } from '../lib/mastery'
 import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, learnerStage, pendingCount, saveLearner, sendParentEmail, setStage, sync, type Learner } from '../lib/store'
@@ -46,7 +48,8 @@ export function Learn() {
       <div class={'phone' + (!learner ? ' onboarding' : !lesson && !rest && !showData ? ' dashboard' : '')}>
         {learner && (rest || lesson || showData) && <h1 class="visually-hidden">{rest ? 'Rest your eyes' : showData ? 'My data' : lesson === 'level' ? 'Choose a level' : lesson === 'review' ? 'Review' : lesson === 'voice' ? 'Voice answers' : skillById(lesson ?? '')?.title ?? 'Practice'}</h1>}
         {!learner ? <Setup onDone={l => { restedAt = Date.now(); setLearner(l) }} />
-          : rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
+          : <Helpers key={learner.id} learnerId={learner.id}>
+          {rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
           : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={closeLesson} /></div>
           : lesson?.startsWith('weekly:') ? <div class="scr"><StatusBar /><WeeklyTest stage={learnerStage(getLearner())} subject={lesson.slice(7) as Subject} onExit={closeLesson} /></div>
           : lesson === 'voice' ? <VoiceSetup onBack={() => setLesson(null)} />
@@ -55,12 +58,14 @@ export function Learn() {
           : lesson ? <LessonScreen id={lesson} onExit={closeLesson} />
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
           : <Road learner={getLearner() ?? learner} onOpen={setLesson} onData={() => setShowData(true)} />}
+          </Helpers>}
       </div>
     </div></section>
   )
 }
 
 function Setup({ onDone }: { onDone: (l: Learner) => void }) {
+  const [helper, pickHelper] = useState<HelperId>(() => helperFor(readHelper()).id)
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
   const [seat, setSeat] = useState('')
@@ -92,12 +97,15 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
         waiting = !body.seat.consent
       } catch { setBusy(false); return setErr('No signal right now. Leave the class code empty and add it later.') }
     }
-    onDone(saveLearner(nickname, c || null, c ? n : undefined, className, c ? waiting : undefined, stage))
+    const learner = saveLearner(nickname, c || null, c ? n : undefined, className, c ? waiting : undefined, stage)
+    saveHelper(helper, learner.id)
+    saveHelper(null)
+    onDone(learner)
   }
   return (
     <form class="setup" onSubmit={submit}>
       <div class="welcome">
-        <Cat size={122} full />
+        <Drawing name={helper} />
         <div><span lang="fil">Kumusta!</span>
           <h1>What should we call you?</h1>
           <p>Choose a nickname. Keep your full name private.</p>
@@ -123,6 +131,7 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
         </>
       ) : <p class="note">With no class code, nothing leaves this phone.</p>}
       </>}
+      <HelperChoices value={helper} onPick={pickHelper}/>
       {err && <p class="err" role="alert">{err}</p>}
       <button class="btn" disabled={busy}>{busy ? 'Checking…' : "Let's start"}</button>
       {!classroom && <p class="try-first"><Link href="/#activities">Try a mini lesson first</Link></p>}
@@ -154,7 +163,7 @@ function Road({ learner: first, onOpen, onData }: { learner: Learner; onOpen: (i
     <div class="scr">
       <StatusBar />
       <div class="ah">
-        <Cat />
+        <HelperButton dashboard />
         <div><h1>Hi, {learner.nickname}!</h1><p>Tara, mag-aral tayo.{learner.className ? ` ${learner.className}, seat ${learner.seat}` : ''}</p><p class="lvlline">{stageOf(stage).title} · <button class="linkbtn" onClick={() => onOpen('level')}>Change level</button></p></div>
       </div>
       <div class="chips" role="group" aria-label="Subject">
@@ -231,7 +240,7 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
     <div class="scr"><div class="les mydata">
       <div class="lbar"><button aria-label="Back" onClick={onBack}>‹</button><h3>{learner.nickname}'s data</h3></div>
       <h3>On this phone</h3>
-      <p>Nickname "{learner.nickname}", {count} recent answers, and any downloaded lesson packs.</p>
+      <p>Nickname "{learner.nickname}", helper cat, {count} recent answers, and any downloaded lesson packs.</p>
       <h3>Shared</h3>
       {learner.classCode
         ? learner.waiting
@@ -260,7 +269,7 @@ function RestEyes({ onDone }: { onDone: () => void }) {
   useEffect(() => { if (left <= 0) return; const t = setTimeout(() => setLeft(left - 1), 1000); return () => clearTimeout(t) }, [left])
   return (
     <div class="scr"><div class="les"><div class="stage done rest">
-      <Cat size={96} />
+      <HelperResult />
       <h3>{left > 0 ? 'Time to rest your eyes' : 'All rested!'}</h3>
       <p>Look at something far away, like a tree or the sky. Tumingin sa malayo.</p>
       <div class="eq" aria-live="off">{left > 0 ? left : '✓'}</div>

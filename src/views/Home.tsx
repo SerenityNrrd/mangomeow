@@ -1,10 +1,11 @@
-import { Drawing, Mango } from '../Art'
+import { Drawing } from '../Art'
 import { Link } from '../app'
 import { Marker, Icon, Scene } from '../Sketch'
 import { useCopy } from '../Language'
 import { getLearner } from '../lib/store'
 import { speak } from '../lib/speak'
 import { useActivities } from './MiniLesson'
+import './grade-friends.css'
 
 function Activities() {
   const { lang, tr } = useCopy()
@@ -86,7 +87,10 @@ export function Home() {
       </section>
       <Activities />
       <section class="page-row about">
-        <div class="grade-guide"><Drawing name="lab" /><Mango /></div>
+        <div class="grade-friends">
+          <Drawing name="playful" />
+          <Drawing name="badminton" />
+        </div>
         <div>
           <h2>{tr('Find your grade', 'Piliin ang baitang')}</h2>
           <p>

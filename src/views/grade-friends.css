@@ -1,0 +1,13 @@
+.grade-friends {
+  display: flex;
+  align-items: end;
+  width: 38%;
+  flex: none;
+}
+
+.grade-friends .sketch-playful { width: 47% }
+.grade-friends .sketch-badminton { width: 53% }
+
+@media (max-width: 500px) {
+  .grade-friends { width: min(100%, 340px) }
+}

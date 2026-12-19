@@ -1,0 +1,30 @@
+// These keys are the only drawings that can be a child's lesson helper.
+// The site mascot and lesson illustrations stay outside the picker.
+export const helpers = [
+  { id: 'round', name: 'Haley', en: 'Pink kitten', fil: 'Kuting na rosas' },
+  { id: 'playful', name: 'Z', en: 'Blue shirt', fil: 'Asul na damit' },
+  { id: 'typing', name: 'Mia', en: 'Gamer', fil: 'Gamer' },
+  { id: 'badminton', name: 'Teo', en: 'Badminton', fil: 'Badminton' },
+  { id: 'tiny', name: 'Pip', en: 'Actor', fil: 'Aktor' },
+  { id: 'lab', name: 'Myles', en: 'Scientist', fil: 'Siyentista' },
+] as const
+
+export type HelperId = typeof helpers[number]['id']
+export const helperFor = (value: unknown) => helpers.find(cat => cat.id === value) ?? helpers[0]
+
+// Like a level choice, this belongs to one learner on this device, not their answer history.
+const key = (learnerId?: string) => 'mm.helper.' + (learnerId ?? 'guest')
+
+export function readHelper(learnerId?: string): HelperId | null {
+  try {
+    const id = localStorage.getItem(key(learnerId))
+    return helpers.find(cat => cat.id === id)?.id ?? null
+  } catch { return null }
+}
+
+export function saveHelper(id: HelperId | null, learnerId?: string) {
+  try {
+    if (id === null) localStorage.removeItem(key(learnerId))
+    else localStorage.setItem(key(learnerId), helperFor(id).id)
+  } catch { /* The current lesson can still use the in-memory choice. */ }
+}

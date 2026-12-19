@@ -1,8 +1,10 @@
+import { useCopy } from '../Language'
 // The unit loop from the curriculum map (docs/CURRICULUM.md, "Mastery model"):
 // quick check → learn → practice → unit test → passed, or reteach the missed items and try again.
 // Every playable skill runs through it, so a new skill only needs an engine (see engines.ts).
 import { useEffect, useState } from 'preact/hooks'
-import { Cat } from '../Art'
+import { HelperFeedback, HelperResult } from '../Helpers'
+import { useHelperAnswer } from '../HelperReactions'
 import { level, masterOf, MASTERED, passOf, PASS, percent, REVIEW_DAYS, sizesFor, typedTests, weeklyTest } from '../lib/mastery'
 import { lessonContent } from '../lib/packs'
 import { dueReviews, everPassed, markPassed, reviewDone } from '../lib/review'
@@ -53,7 +55,7 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
     const skip = pct >= MASTERED
     body = (
       <div class="stage done">
-        <Cat size={96} />
+        <HelperResult />
         <h3>{skip ? 'You already know this!' : 'Thanks! Now we know where to start.'}</h3>
         <p>{right} of {results.length} right on the quick check.</p>
         <p>{skip ? 'You can skip straight to the unit test.' : 'Let’s learn it together, then practice.'}</p>
@@ -66,7 +68,7 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
   } else if (phase === 'ready') {
     body = (
       <div class="stage done">
-        <Cat size={96} />
+        <HelperResult />
         <h3>Ready for the unit test?</h3>
         <p>{right} of {results.length} right on the first try in practice.</p>
         <p>{size.test} new questions. Get {passOf(size.test)} right to pass and open the next skill.</p>
@@ -84,7 +86,7 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
     const after = list[list.indexOf(skill) + 1]
     body = (
       <div class="stage done">
-        <Cat size={96} />
+        <HelperResult />
         <h3>{lv === 'mastered' ? 'Mastered! Magaling!' : lv === 'passed' ? 'Passed! Kaya mo!' : 'Not yet. Kaya mo yan!'}</h3>
         <div class="eq">{right} / {results.length}</div>
         <p>
@@ -121,8 +123,10 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
 /** One round of questions. Practice lets the child try again with a hint; checks, tests and reviews take the first answer and record it. */
 /** `typed`: a question with a number answer that can be typed shows no choices, so it has to be worked out, not picked. */
 export function Round({ engine: E, items, mode, label, young, typed, onDone, onExit, exitLabel }: { engine: Engine; items: Item[]; mode: Mode; label: string; young?: boolean; typed?: boolean; onDone: (r: Result[]) => void; onExit: () => void; exitLabel?: string }) {
+  const { tr } = useCopy()
   const [list] = useState(items)
   const [i, setI] = useState(0)
+  const reactToAnswer = useHelperAnswer(i)
   const [picked, setPicked] = useState<(string | number)[]>([])
   const [results, setResults] = useState<Result[]>([])
   // The child chose to answer with the choices instead of the engine's own way (tracing).
@@ -140,6 +144,7 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
     }
     setPicked([...picked, v])
     const right = v === it.answer
+    reactToAnswer(right)
     // Pre-readers hear how they did, since they can't read the words below. A wrong answer in a check or test gets no sound.
     if (young) { if (right) speak(picked.length ? 'Magaling!' : 'Tama!', 'fil'); else if (!graded) speak('Subukan ulit.', 'fil'); return }
     const said = E.speakOption ? E.speakOption(v, it) : it.options.includes(v) ? [String(v), it.data?.lang] as const : null
@@ -147,9 +152,10 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
     if (said) speak(said[0], said[1])
   }
   const say = !picked.length ? ''
-    : picked[0] === it.answer ? 'Tama!'
-      : picked.includes(it.answer) ? 'Yes, that’s it.'
-        : graded ? `Not this time. It is ${shown(it.answer)}.` : E.hint(it, skipped)
+    : picked[0] === it.answer ? tr('That’s right!', 'Tama!')
+      : picked.includes(it.answer) ? tr('Yes, that’s it.', 'Oo, iyan nga!')
+        : graded ? tr(`Good try! The answer is ${shown(it.answer)}.`, `Salamat sa pagsubok! Ang sagot ay ${shown(it.answer)}.`)
+          : tr('You can do it! ', 'Kaya mo ’yan! ') + E.hint(it, skipped)
   const last = i === list.length - 1
   const input = E.input?.(it) ?? {}
   const noChoices = (!!input.only && !!input.type) || (!!typed && graded && input.type === 'number' && typeof it.answer === 'number')
@@ -165,7 +171,7 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
             : !noChoices && <Choices options={it.options} answer={it.answer} picked={picked} onPick={pick} reveal={graded} render={E.option ? (v => E.option!(v, it)) : undefined} />}
           {!over && <AnswerTools key={i} item={it} input={input} open={noChoices} onAnswer={pick} />}
           {noChoices && over && <p class="typed-ans">Your answer: <b>{shown(picked[0])}</b></p>}
-          <p class="say" aria-live="polite">{say}</p>
+          <HelperFeedback message={say} subject={skillById(it.skill)?.subject}/>
           {over && <button class="btn next" onClick={() => { if (last) onDone(results); else { setI(i + 1); setPicked([]); setSkipped(false) } }}>{last ? 'Finish' : 'Next'}</button>}
         </div>
       </div>
@@ -209,7 +215,7 @@ export function Review({ onExit }: { onExit: () => void }) {
       <LessonBar step={1} of={1} onExit={onExit} />
       <div class="les">
         <div class="stage done">
-          <Cat size={96} />
+          <HelperResult />
           <h3>{right === results.length ? 'Still remembered! Magaling!' : 'Good review!'}</h3>
           <div class="eq">{right} / {results.length}</div>
           <p>{right === results.length ? 'These skills come back again later, with a longer wait.' : 'The ones you missed come back tomorrow for another look.'}</p>
@@ -283,7 +289,7 @@ export function WeeklyTest({ stage, subject, onExit }: { stage: Skill['stage']; 
       <LessonBar step={1} of={1} onExit={onExit} />
       <div class="les">
         <div class="stage done">
-          <Cat size={96} />
+          <HelperResult />
           <h3>{ok ? `Week ${due.week} test passed! Magaling!` : 'Not yet. Kaya mo yan!'}</h3>
           <div class="eq">{right} / {results.length}</div>
           <p>{ok ? 'You still know this week’s skills and the ones before.' : `You need ${passOf(results.length)} right. Practice the skills below, then take it again.`}</p>

@@ -1,8 +1,11 @@
+import { useCopy } from '../../../Language'
 // Letters, two ways. Pre-K2: hear a letter's name, tap it ('er-letter-name'). Kindergarten: hear a letter's
 // sound, tap it ('er-letter-sound'), in English (s a t p i n m d) or Filipino (m s a, then i o e u b).
 // Each letter comes with a picture of a word that starts with it, for the Learn step.
-import { useState } from 'preact/hooks'
-import { speakAll } from '../../../lib/speak'
+import { useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { speakAll, stopSpeaking } from '../../../lib/speak'
+import { Mango } from '../../../Art'
+import { MangoLesson, mangoTitle } from './mango/MangoLesson'
 import { SOUND, type Lang } from '../../../lib/voice'
 import { fresh, Pic, shuffle, type Engine, type Item } from '../../parts'
 import { any, HearBtn, pick, useSay, type Phrases, type PicWord, type Say } from './common'
@@ -80,7 +83,7 @@ function letterEngine(kind: Kind): Engine {
         <span class="er-letters">{it.options.map(o => <b key={o}>{it.data.show === 'up' ? up(String(o)) : it.data.show === 'both' ? `${up(String(o))}${o}` : o}</b>)}</span>
       </span>
     ),
-    Learn: p => <LetterLearn {...p} kind={kind} />,
+    Learn: p => <LetterLearn {...p} kind={kind} hasStory={p.skill.id === 'k-sounds1' || p.skill.id === 'k-titik1'} />,
   }
 }
 
@@ -107,16 +110,27 @@ function LetterAsk({ item, kind }: { item: Item; kind: Kind }) {
 }
 
 /** All the letters in teaching order. Tap each to hear it with its picture word; the missed one is marked to start with. */
-function LetterLearn({ content: c, focus, onDone, kind }: { content: LetterContent; focus?: Item; onDone: () => void; kind: Kind }) {
+function LetterLearn({ content: c, focus, onDone, kind, hasStory }: { content: LetterContent; focus?: Item; onDone: () => void; kind: Kind; hasStory: boolean }) {
+  const { tr } = useCopy()
+  const [watch, setWatch] = useState(false)
+  const opener = useRef<HTMLButtonElement>(null)
+  const returning = useRef(false)
   const [heard, setHeard] = useState<string[]>([])
   const [at, setAt] = useState<{ x: Letter; p: PicWord } | null>(null)
   // A different picture word for each letter from time to time (s: sun or sock).
   const [word] = useState(() => Object.fromEntries(c.letters.map(x => [x.l, any(x.words)])))
   const learn = TXT[kind].learn[c.lang]
-  useSay(() => [[learn, c.lang]], 0)
+  useSay(() => watch ? [] : [[learn, c.lang]], watch)
+  useLayoutEffect(() => {
+    if (!watch && returning.current) opener.current?.focus()
+  }, [watch])
   const fil = c.lang === 'fil'
+  if (watch) return <MangoLesson lang={tr(c.lang, 'fil')} onExit={() => { returning.current = true; setWatch(false) }}/>
   return (
     <div class="stage">
+      {hasStory && <button type="button" class="btn m-open" ref={opener} onClick={() => { stopSpeaking(); setWatch(true) }}>
+        <Mango size={32}/>{mangoTitle[tr(c.lang, 'fil')]}
+      </button>}
       <h3>{learn}</h3>
       <p class="note">{fil ? (kind === 'name' ? 'Tap each letter to hear its name.' : 'Tap each letter to hear its sound.') : kind === 'name' ? 'Pindutin ang bawat titik.' : 'Pindutin ang bawat titik para marinig ang tunog.'}</p>
       <div class="er-picbox" aria-live="polite">

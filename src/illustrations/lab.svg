@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="291" height="275" viewBox="0 0 236 223" fill="none" stroke="#201c19" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+  <title>Myles, the science cat</title>
+  <desc>A blue-gray tabby with amber eyes, round glasses, a striped tie and two pens in his lab coat pocket.</desc>
+  <!-- Ringed tail and tucked hind paws. -->
+  <g class="helper-tail" transform-origin="100 190">
+    <path fill="#91adc1" d="M106 185C79 187 59 182 45 169C19 145 5 164 17 177Q40 202 106 198Z"/>
+    <path fill="#536e88" d="M31 160C16 155 6 166 17 177Q21 182 31 186Q24 173 37 164Z"/>
+    <path fill="#536e88" stroke="none" d="M44 170L51 176Q46 183 48 191L41 189Q39 178 44 170ZM60 180L68 183Q64 191 66 195L58 194Q56 186 60 180Z"/>
+  </g>
+  <path fill="#91adc1" d="M110 169Q101 179 89 180C71 181 69 198 86 199L117 197L178 198Q212 204 216 192Q220 179 194 179L185 168Z"/>
+  <path stroke-width="2" d="M83 198Q81 193 85 190M92 199Q90 193 94 190M208 198Q210 193 206 190M199 199Q201 193 197 190"/>
+  <!-- Lab coat, lapels, tie and pocket. -->
+  <path fill="#fffdf6" d="M102 92Q79 138 82 184L109 188L105 196L143 197L148 187L154 197L191 196L187 187L211 182Q205 131 178 92Z"/>
+  <path fill="#d3ece4" d="M102 96L92 128L107 123L105 133L140 163L134 108ZM178 96L193 124L179 121L181 131L147 162L145 106Z"/>
+  <path fill="#fffdf6" stroke-width="2.3" d="M105 92L125 136L141 114L162 135L176 92Z"/>
+  <g class="helper-tie" transform-origin="142 126">
+    <path fill="#ff996c" d="M134 124L141 114L150 124L146 133L155 164L147 180L137 165L140 133Z"/>
+    <path fill="#245d5e" stroke="none" d="M140.6 145L146.5 141L148 146L140 152ZM139.5 158L149.5 151L151 156L139 164Z"/>
+  </g>
+  <path stroke-width="2" d="M140 133H146M107 145L111 184M173 161L178 183M148 181L148 188"/>
+  <path fill="#ffc951" stroke-width="2" d="M166 141L164 129L169 128L171 140Z"/>
+  <path fill="#ff8464" stroke-width="2" d="M174 140L173 126L178 126L179 139Z"/>
+  <path fill="#fffdf6" stroke-width="2.2" d="M161 141L185 138L186 154L175 161L163 157Z"/>
+  <path stroke-width="1.7" d="M167 146L181 144"/>
+  <path fill="#9fbccd" d="M103 186L133 182Q140 197 133 205C126 214 100 211 101 198Q101 190 103 186ZM156 184L185 181Q196 195 190 203C183 213 157 211 156 198Z"/>
+  <path stroke-width="2" d="M113 209Q110 203 113 198M124 209Q120 203 124 197M169 208Q166 202 169 196M180 208Q177 201 180 195"/>
+  <!-- Ears, a ruffled tuft and the tabby M. -->
+  <g class="helper-head" transform-origin="142 108">
+    <path fill="#91adc1" d="M96 55Q92 34 100 10Q114 22 125 39L134 36L127 26Q138 25 145 32L151 20Q157 26 157 37L179 11Q191 34 187 53L198 62L191 77L203 85L193 86L197 94Q173 96 151 111Q143 119 133 113Q111 99 89 96L94 90L81 88L92 78L84 65Z"/>
+    <path fill="#ffac8c" stroke-width="1.9" d="M103 48L104 23L118 42ZM165 41L177 24L181 47Z"/>
+    <path fill="#526d86" stroke="none" d="M127 40L134 40L136 49Q131 47 127 40ZM138 38L148 38L143 52ZM152 40L159 40L149 49Z"/>
+    <path fill="#fff6df" stroke="none" d="M97 94Q111 82 127 84C138 85 136 71 143 69C152 74 148 85 161 83Q176 81 189 93Q168 96 150 110Q142 117 134 112Q116 100 97 94Z"/>
+    <path stroke-width="3" d="M112 50Q118 45 126 48M157 46Q165 42 172 46"/>
+    <g fill="#fff" stroke-width="4.6">
+      <circle cx="119" cy="72" r="19"/><circle cx="165" cy="70" r="19"/>
+      <path d="M138 71Q142 67 146 71M99 68L89 63M185 65L194 61"/>
+    </g>
+    <g stroke="none">
+      <g class="helper-eyes">
+        <g fill="#efae41">
+          <ellipse cx="121" cy="72" rx="10.3" ry="12.6"/><ellipse cx="163" cy="70" rx="10.3" ry="12.6"/>
+        </g>
+      </g>
+      <g fill="#201c19">
+        <g class="helper-eyes">
+          <ellipse cx="121" cy="70" rx="8.4" ry="10.6"/><ellipse cx="163" cy="68" rx="8.4" ry="10.6"/>
+        </g>
+        <path d="M135 86Q142 83 149 86Q145 92 142 92Z"/>
+      </g>
+      <g class="helper-eyes">
+        <circle fill="#fff" cx="118" cy="66" r="3.3"/><circle fill="#fff" cx="160" cy="64" r="3.3"/>
+      </g>
+      <path fill="#ffac89" d="M109 94Q117 91 125 95Q118 102 109 94ZM160 94Q168 89 176 92Q168 100 160 94Z"/>
+    </g>
+    <path class="helper-smile" opacity="0" fill="none" stroke-width="4" d="M109 75Q120 56 132 74M152 72Q164 54 176 72"/>
+    <path fill="#ff9a73" stroke-width="2" d="M132 96Q146 98 154 93Q145 114 132 96Z"/>
+    <path fill="#fff6df" stroke-width="2.2" d="M129 94Q136 100 142 91Q148 98 156 92"/>
+    <path stroke-width="2" d="M108 86L80 81M108 92L83 98M177 84L201 77M178 90L205 94"/>
+  </g>
+</svg>

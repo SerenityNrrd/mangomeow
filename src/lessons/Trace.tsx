@@ -2,8 +2,9 @@
 // over a faint guide on writing lines. The check (lib/trace.ts) is rough and kind: near the guide, all of it,
 // roughly in the right order and direction. A child who can't trace can skip to tapping the right one instead.
 // The same strokes draw the printed tracing pages (TraceRow, used by the worksheets).
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { speakAll } from '../lib/speak'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { AnswerSignal } from '../HelperReactions'
+import { speak, speakAll } from '../lib/speak'
 import { glyph, marks, pathD, placed, type Pt } from '../lib/strokes'
 import { checkTrace } from '../lib/trace'
 import { formName, isNumeral, pickAsk, tipLang, traceAsk, traceForms, TRACE_TIPS, type TraceContent } from '../lib/writing'
@@ -82,7 +83,7 @@ function Guide({ f, next, demo }: { f: Frame; next?: number; demo?: number }) {
  * strokes as the letter has (after a short pause), or when they press "Done". Practice never runs out of tries;
  * in a check or test, the third try counts. A right shape in the wrong order passes on the third try too.
  */
-export function TraceAct({ item, mode, done, onAnswer, onSkip }: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void }) {
+export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip }: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void; sayTip?: (text: string, lang: Lang) => void }) {
   const g: string = item.data.g
   const tl: Lang = item.data.tip
   const tips = TRACE_TIPS[tl]
@@ -94,6 +95,7 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip }: { item: Item; m
   const timer = useRef<number>()
   const [strokes, setStrokes] = useState(0)
   const [tries, setTries] = useState(0)
+  const reactToAnswer = useContext(AnswerSignal)
   const [msg, setMsg] = useState('')
   const [demo, setDemo] = useState(0)
   const graded = mode !== 'practice'
@@ -146,9 +148,11 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip }: { item: Item; m
     stale.current = true
     paint()
     if (graded && n >= 3) { setMsg(''); onAnswer(''); return }
+    reactToAnswer(false)
     const tip = res.verdict === 'order' ? tips.start : res.verdict === 'short' ? tips.more : tips.stay
     setMsg(tip)
-    speakAll([[YOUNG_PHRASES.fil[2], 'fil'], [tip, tl]])
+    if (sayTip) sayTip(tip, tl)
+    else speakAll([[YOUNG_PHRASES.fil[2], 'fil'], [tip, tl]])
     // Show the strokes again after a wrong start, so the order can be seen.
     if (res.verdict === 'order' || n >= 2) setDemo(d => d + 1)
   }
@@ -195,7 +199,7 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip }: { item: Item; m
       {!done && (
         <>
           <div class="tr-tools">
-            <button class="btn alt" onClick={() => { setDemo(d => d + 1); speakAll([[tips.start, tl]]) }}>{tl === 'fil' ? 'Panoorin' : 'Watch'}</button>
+            <button class="btn alt" onClick={() => { setDemo(d => d + 1); (sayTip ?? speak)(tips.start, tl) }}>{tl === 'fil' ? 'Panoorin' : 'Watch'}</button>
             <button class="btn alt" disabled={!strokes} onClick={clear}>{tl === 'fil' ? 'Burahin' : 'Clear'}</button>
             <button class="btn" disabled={!strokes} onClick={check}>{tl === 'fil' ? 'Tapos na' : 'Done'}</button>
           </div>

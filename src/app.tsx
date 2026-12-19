@@ -2,9 +2,12 @@ import { classroom } from './lib/classroom'
 import { A11y } from './A11y'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Cat, Drawing } from './Art'
+import { Helpers } from './Helpers'
+import { getLearner } from './lib/store'
 import { Icon } from './Sketch'
 import { Language, useCopy } from './Language'
 import { MiniLesson } from './views/MiniLesson'
+import { MangoPreview } from './views/MangoPreview'
 import { Directory } from './views/Directory'
 import type { Lang } from './lib/voice'
 import { onAudioHelp, retryAudio, type AudioHelp } from './lib/speak'
@@ -222,11 +225,18 @@ export function App() {
     }
     previous.current = path
   }, [url, pageLang])
-  const View = classroom && !['/learn', '/privacy'].includes(path) ? Classroom : ROUTES[path] ?? Home
+  const View = classroom && !['/learn', '/privacy'].includes(path) ? Classroom
+    : path === '/try' && new URLSearchParams(location.search).get('activity') === 'mango'
+    ? MangoPreview : ROUTES[path] ?? Home
   return (
     <Language.Provider value={choice}>
       <Navigation path={path} change={change} />
-      <main id="main" tabIndex={-1}><AudioPrompt /><View key={url} /></main>
+      <main id="main" tabIndex={-1}>
+        <AudioPrompt />
+        {path === '/try' && !classroom
+          ? <Helpers preview learnerId={getLearner()?.id}><View key={url} /></Helpers>
+          : <View key={url} />}
+      </main>
       <Footer />
       <div lang="en" class="noprint"><A11y /></div>
     </Language.Provider>

@@ -1,3 +1,15 @@
+import { createContext } from 'preact'
+import { useContext } from 'preact/hooks'
+import type { HelperId } from './lib/helpers'
+import { ReactionContext, ReactionMarks } from './HelperReactions'
+import bird from './illustrations/bird.svg?raw'
+import badminton from './illustrations/badminton.svg?raw'
+import lab from './illustrations/lab.svg?raw'
+import playful from './illustrations/playful.svg?raw'
+import round from './illustrations/round.svg?raw'
+import tiny from './illustrations/tiny.svg?raw'
+import typing from './illustrations/typing.svg?raw'
+
 /** The face and the full mascot share the drawing in the installed app icon. */
 export function Cat({ size = 54, title, full = false }: { size?: number; title?: string; full?: boolean }) {
   return (
@@ -15,46 +27,37 @@ export function Cat({ size = 54, title, full = false }: { size?: number; title?:
   )
 }
 
-// The original pen strokes are transparent. Fit the paper and peach accents
-// underneath them in each sketch's own coordinates, leaving the edges clear.
+// Bundle the cat illustrations with the offline app.
 const sketches = {
-  bird: {
-    width: 176, height: 186,
-    paper: 'M31 63Q39 22 66 6L66 16L92 1L86 11Q99 4 110 6L101 17L114 20Q130 35 141 67L147 64Q152 72 156 89L164 75Q181 117 145 136L142 132Q137 147 127 158Q140 162 138 173L132 171L128 176L122 173L123 179L108 169L89 170L78 182L76 177L67 181L70 175L56 178L71 165Q49 152 37 129L31 134Q4 127 7 99L13 88L16 100Q19 75 31 63Z',
-    peach: 'M76 87L85 77L98 85L88 105Z M46 96Q54 91 64 96Q55 103 46 96 M109 96Q117 90 127 95Q118 103 109 96',
-  },
-  round: {
-    width: 253, height: 193,
-    paper: 'M150 157Q171 146 180 102C189 67 214 37 237 49C253 59 240 87 221 93Q190 105 180 140Q172 160 156 165Z M20 163Q12 109 27 35L14 15L46 15Q80 -3 125 12L155 11L143 31Q176 100 159 155Q183 178 151 182L121 181Q105 189 89 176Q71 189 53 180Q30 193 11 183Q-2 175 20 163Z',
-    peach: 'M23 20L37 23L29 31Z M137 21L149 15L142 26Z M37 83Q46 79 53 84Q45 91 37 83 M117 81Q125 75 134 79Q128 88 117 81',
-  },
-  typing: {
-    width: 315, height: 298,
-    paper: 'M59 196L58 178Q81 168 89 156Q80 146 73 143Q95 133 99 124L78 127L98 113L89 112L97 103L90 102L106 89L92 93L118 71Q126 60 118 52Q102 43 103 7L143 28Q170 11 208 34L239 7Q251 40 227 60L236 77L255 92L236 88L246 99L240 97L249 124L267 151L258 144L281 190L296 193L309 213L306 219L269 217L276 239Q171 231 76 238L82 212L71 214Q65 222 44 220L40 230L17 234L1 226L8 207L22 206L6 204L21 195L13 193L28 190L25 185L39 190L36 185Z',
-    peach: 'M110 17L131 30L117 44Z M220 34L236 19L231 44Z M122 96Q132 90 144 96Q133 104 122 96 M205 99Q215 92 226 97Q218 105 205 99',
-  },
-  tiny: {
-    width: 282, height: 236,
-    paper: 'M158 131C185 129 177 96 186 76C203 21 272 14 276 51C272 83 238 46 215 60Q197 65 198 90Q204 135 170 149Z M47 201C13 168 -17 105 45 107L42 83L33 68L54 66L36 10L79 27Q108 18 147 30L173 15L187 25L171 69L181 71L171 104L181 119C214 123 200 175 160 202Q179 204 178 213Q178 229 138 221L75 220Q43 230 33 216Q29 206 47 201Z',
-    peach: 'M49 21L72 35L60 47Z M157 38L177 25L167 50Z M65 125Q78 118 89 126Q78 134 65 125 M131 127Q141 118 154 124Q143 132 131 127',
-  },
-  lab: {
-    width: 291, height: 275,
-    paper: 'M155 235Q101 230 52 246C-13 264 -11 227 62 233L155 232Z M162 120Q151 105 153 73L164 54L165 10L185 43Q200 39 222 42L237 14Q244 38 245 58L256 68L245 115L282 235Q300 250 258 256L232 257L227 248L199 251Q198 278 165 259L140 258Q132 245 150 241L146 232Q150 141 162 120Z',
-    peach: 'M169 24L180 43L168 50Z M226 43L237 25L239 47Z M169 103Q177 98 186 104Q176 111 169 103 M222 104Q232 99 239 104Q229 111 222 104',
-  },
+  badminton: { width: 260, height: 260, art: badminton },
+  playful: { width: 260, height: 260, art: playful },
+  bird: { width: 176, height: 186, art: bird },
+  round: { width: 253, height: 193, art: round },
+  typing: { width: 315, height: 298, art: typing },
+  tiny: { width: 282, height: 236, art: tiny },
+  lab: { width: 291, height: 275, art: lab },
 }
 
 export type Sketch = keyof typeof sketches | 'tall'
 
+// Only the coach and finish drawings in /try use this override. Outside a
+// preview, the home page, picker and wordmark keep their original artwork.
+export const PreviewGuide = createContext<HelperId | null | undefined>(undefined)
+
 export function Drawing({ name }: { name: Sketch }) {
+  const preview = useContext(PreviewGuide)
+  const reaction = useContext(ReactionContext)
+  if (preview !== undefined) name = preview ?? (name === 'tall' ? 'tiny' : name)
   if (name === 'tall') return <Cat full size={240} />
-  const { width, height, paper, peach } = sketches[name]
+  const sketch = sketches[name]
+  const { width, height } = sketch
   return (
     <svg class={'sketch sketch-' + name} viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true">
-      <path fill="#fffdf6" d={paper} />
-      <path fill="#ffbd91" d={peach} />
-      <image href={`/sketches/${name}.png`} width={width} height={height} />
+      <g key={reaction?.id ?? 0} data-reaction={reaction?.kind}>
+        {/* Only the bundled, locally authored SVGs above supply markup. Keep their joints addressable. */}
+        <g class="helper-pose" dangerouslySetInnerHTML={{ __html: sketch.art }} />
+        {reaction && <g transform={`scale(${width / 100} ${width / 100})`}><ReactionMarks kind={reaction.kind}/></g>}
+      </g>
     </svg>
   )
 }

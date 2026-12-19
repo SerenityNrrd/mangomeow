@@ -1,6 +1,7 @@
 // These three activities are practice only. They never write answers or unlock units.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Drawing, Mango } from '../Art'
+import { useHelperAnswer } from '../HelperReactions'
 import { Icon } from '../Sketch'
 import { Link } from '../app'
 import { useCopy } from '../Language'
@@ -85,6 +86,7 @@ function Play() {
   const item = activities.find((a) => a.id === activity) ?? activities[0]
   const { id } = item
   const [at, setAt] = useState(0)
+  const reactToAnswer = useHelperAnswer(at)
   const [correct, right] = useState(false)
   const [wrong, miss] = useState(false)
   const [peek, show] = useState(false)
@@ -122,6 +124,7 @@ function Play() {
   function check(value: string | number) {
     clearTimeout(cue.current)
     const ok = value === { count: amount, write: g, spell: word }[id]
+    reactToAnswer(ok)
     miss(!ok)
     if (ok) {
       right(true)
@@ -276,6 +279,7 @@ function Play() {
             </form>
           )}
           <p class="feedback" role="status">
+            {(correct || wrong) && <Drawing name={item.sketch}/>}
             {correct ? (
               <span lang="fil">Tama!</span>
             ) : wrong ? (

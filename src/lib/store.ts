@@ -1,3 +1,4 @@
+import { saveHelper } from './helpers'
 // Everything a child does is kept on the phone first, then sent in small batches when online.
 import { skillById, type Stage } from './skills'
 import { masteryBySkill, sizesFor, type Answer } from './mastery'
@@ -50,6 +51,7 @@ export async function deleteMyData(): Promise<boolean> {
   if (l?.classCode) {
     try { const r = await fetch(`/api/learners/${l.id}`, { method: 'DELETE' }); if (!r.ok) return false } catch { return false }
   }
+  saveHelper(null, l?.id)
   for (const k of ['mm.learner', 'mm.answers', 'mm.queue', 'mm.review']) try { localStorage.removeItem(k) } catch { /* ignore */ }
   return true
 }

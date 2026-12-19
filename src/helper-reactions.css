@@ -1,0 +1,84 @@
+/* Each joint has an origin in its own drawing. The still poses also work
+   when the accessibility panel or the operating system turns motion off. */
+.helper-pose > svg, .sketch:has(> [data-reaction]) { overflow: visible }
+[data-reaction="cheer"] .helper-eyes { opacity: 0 }
+[data-reaction="cheer"] .helper-smile { opacity: 1 }
+.helper-spark, .helper-heart { transform-box: fill-box; transform-origin: center }
+.sketch-badminton .helper-marks { transform: translateY(-9px) }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reaction="cheer"] .helper-pose { animation: helper-hop 1.05s ease-in-out }
+  [data-reaction="cheer"] .helper-head { animation: helper-tilt 1.16s ease-in-out }
+  [data-reaction="cheer"] .helper-spark { animation: helper-twinkle 1.5s both }
+  [data-reaction="cheer"] .helper-spark + .helper-spark { animation-delay: .09s }
+  [data-reaction="cheer"] .helper-tail { --turn: 10deg; animation: helper-swing .5s ease-in-out 2 }
+  [data-reaction="cheer"] .helper-wave { --turn: 16deg; animation: helper-swing .43s ease-in-out 3 }
+  [data-reaction="cheer"] .helper-tie { --turn: 19deg; animation: helper-swing .5s ease-in-out 2 }
+  [data-reaction="cheer"] .helper-slate { animation: helper-clap .55s ease-in-out 2 }
+  [data-reaction="cheer"] .helper-punch { animation: helper-pump .53s ease-in-out 2 }
+  [data-reaction="cheer"] .helper-pixels { animation: helper-pulse .6s ease-in-out 2 }
+  [data-reaction="cheer"] .helper-keys { --turn: 6deg; animation: helper-swing .27s ease-in-out 4 }
+  [data-reaction="cheer"] .helper-racket { --turn: 13deg; animation: helper-swing .65s ease-in-out 2 }
+  [data-reaction="cheer"] .helper-thumb { animation: helper-pump .6s ease-in-out 2 }
+  [data-reaction="cheer"] .helper-shuttle { animation: helper-toss 1.1s ease-in-out }
+  [data-reaction="cheer"] .wing-left { --turn: 22deg; animation: helper-flap .35s ease-in-out 3 }
+  [data-reaction="cheer"] .wing-right { --turn: -22deg; animation: helper-flap .35s ease-in-out 3 }
+
+  [data-reaction="encourage"] .helper-head { animation: helper-nod 1.3s ease-in-out }
+  [data-reaction="encourage"] .helper-heart { animation: helper-kind 1.55s ease-in-out both }
+  [data-reaction="encourage"] .helper-tail { --turn: 6deg; animation: helper-swing 1.4s ease-in-out }
+}
+@keyframes helper-hop {
+  9% { transform: translateY(2%) }
+  29% { transform: translateY(-10%) }
+  51% { transform: translateY(0) }
+  68% { transform: translateY(-4%) }
+  85% { transform: translateY(0) }
+}
+@keyframes helper-tilt {
+  25% { transform: rotate(-5deg) }
+  60% { transform: rotate(4deg) }
+}
+@keyframes helper-twinkle {
+  0%, 100% { transform: scale(.25) rotate(-25deg); opacity: 0 }
+  20%, 64% { transform: scale(1.1) rotate(6deg); opacity: 1 }
+  40%, 84% { transform: scale(.9); opacity: 1 }
+}
+@keyframes helper-swing {
+  25% { transform: rotate(var(--turn)) }
+  75% { transform: rotate(calc(-.6 * var(--turn))) }
+}
+@keyframes helper-clap { 40%, 53% { transform: rotate(19deg) } }
+@keyframes helper-pump { 45% { transform: translateY(-4%) rotate(9deg) } }
+@keyframes helper-pulse { 50% { transform: scale(1.19) } }
+@keyframes helper-toss { 45% { transform: translate(11%, -12%) rotate(42deg) } }
+@keyframes helper-flap { 50% { transform: rotate(var(--turn)) } }
+@keyframes helper-nod {
+  20%, 63% { transform: translateY(2.4%) rotate(4deg) }
+  40% { transform: translateY(-.5%) rotate(1deg) }
+}
+@keyframes helper-kind {
+  0% { transform: translateY(35%) scale(.4); opacity: 0 }
+  23%, 61% { transform: scale(1.06); opacity: 1 }
+  42%, 80% { transform: scale(.92); opacity: 1 }
+  100% { transform: translateY(-20%) scale(.72); opacity: 0 }
+}
+
+/* On phones the title often scrolls away when focus moves to Next. */
+:is(.feedback, .say) > .sketch { display: none }
+@media (max-width: 770px) {
+  :is(.feedback, .say):has(> .sketch) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    max-width: 100%;
+  }
+  :is(.feedback, .say) > .sketch {
+    display: block;
+    flex: none;
+    width: min(23vw, 86px);
+    height: min(21vw, 80px);
+  }
+  .lesson-grid:has(:is(.feedback, .say) > .sketch) .coach .sketch { visibility: hidden }
+}
