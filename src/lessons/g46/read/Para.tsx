@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Building a paragraph, Grade 4 (English and Filipino): the topic sentence, supporting sentences in a sensible order,
 // a closing sentence, and spotting the sentence that does not belong. Each paragraph in the pack is original and has
 // its sentences in order, one off-topic sentence and a closing sentence. Questions, at random:
@@ -102,11 +103,12 @@ export const paraEngine: Engine = {
 }
 
 function ParaAsk({ item }: { item: Item }) {
+  const { lessonLang } = useCopy()
   const d = item.data
   const lang: Lang = d.lang
   return (
     <>
-      {d.given && <div class="r46-given"><small>{tr(lang, 'Topic sentence', 'Pangungusap na pantopiko')}</small><p>{d.given}</p></div>}
+      {d.given && <div class="r46-given"><small>{tr(lessonLang(lang), 'Topic sentence', 'Pangungusap na pantopiko')}</small><p>{d.given}</p></div>}
       {d.shown && <div class="r46-story"><p>{(d.shown as string[]).join(' ')} <span class="r46-gap">…</span></p></div>}
       {d.listed && <ol class="r46-listed">{(d.listed as string[]).map(s => <li key={s}>{s}</li>)}</ol>}
       <h3 class="r46-q">{d.ask}</h3>
@@ -116,6 +118,7 @@ function ParaAsk({ item }: { item: Item }) {
 
 /** The parts of a paragraph, then build one: tap the sentences in order and leave out the one that does not belong. */
 function ParaLearn({ content: c, focus, onDone }: { content: ParaContent; focus?: Item; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const lang = c.lang
   const [p] = useState(() => c.paras.find(x => x.id === focus?.data.id) ?? any(c.paras))
   const [pile] = useState(() => shuffle([p.topic, ...p.body, p.end, p.off]))
@@ -125,10 +128,10 @@ function ParaLearn({ content: c, focus, onDone }: { content: ParaContent; focus?
   const [msg, setMsg] = useState('')
   const done = built.length === p.body.length + 2
   function tap(s: string) {
-    if (s === p.off) { setOut(true); setMsg(tr(lang, 'Good eye: that one is not about the topic, so it is left out.', 'Tama: hindi iyan tungkol sa paksa, kaya hindi isasama.')); return }
+    if (s === p.off) { setOut(true); setMsg(tr(lessonLang(lang), 'Good eye: that one is not about the topic, so it is left out.', 'Tama: hindi iyan tungkol sa paksa, kaya hindi isasama.')); return }
     if (!built.length && s !== p.topic) { setMsg(PARA_TIPS.topic[lang]); return }
     const bodyLeft = p.body.filter(b => !built.includes(b))
-    if (s === p.end && bodyLeft.length) { setMsg(tr(lang, 'That one sums up the paragraph. Save it for the end.', 'Nagbubuod iyan ng talata. Ilagay iyan sa huli.')); return }
+    if (s === p.end && bodyLeft.length) { setMsg(tr(lessonLang(lang), 'That one sums up the paragraph. Save it for the end.', 'Nagbubuod iyan ng talata. Ilagay iyan sa huli.')); return }
     if (p.ordered && s !== p.end && s !== p.topic && s !== bodyLeft[0]) { setMsg(PARA_TIPS.next[lang]); return }
     setBuilt([...built, s]); setMsg('')
   }
@@ -141,14 +144,14 @@ function ParaLearn({ content: c, focus, onDone }: { content: ParaContent; focus?
           <dl>{c.teach.points.map(([t, s]) => <div key={t}><dt>{t}</dt><dd>{s}</dd></div>)}</dl>
           {focus && <p class="r46-tip">{focus.data.tip}</p>}
         </div>
-        <button class="btn next" onClick={() => setStep(1)}>{tr(lang, 'Build a paragraph', 'Bumuo ng talata')}</button>
+        <button class="btn next" onClick={() => setStep(1)}>{tr(lessonLang(lang), 'Build a paragraph', 'Bumuo ng talata')}</button>
       </div>
     )
   }
   return (
     <div class="stage">
-      <h3>{tr(lang, 'Build the paragraph', 'Buuin ang talata')}</h3>
-      <p class="note">{tr(lang, 'Tap the sentences in order. One sentence does not belong: find it too.', 'Pindutin ang mga pangungusap ayon sa tamang ayos. May isang hindi kabilang: hanapin din ito.')}</p>
+      <h3>{tr(lessonLang(lang), 'Build the paragraph', 'Buuin ang talata')}</h3>
+      <p class="note">{tr(lessonLang(lang), 'Tap the sentences in order. One sentence does not belong: find it too.', 'Pindutin ang mga pangungusap ayon sa tamang ayos. May isang hindi kabilang: hanapin din ito.')}</p>
       <div class="r46-story r46-built">
         <p>{built.length ? built.map((s, i) => <span key={i} class={i === 0 ? 'r46-line r46-topic' : s === p.end ? 'r46-line r46-end' : 'r46-line'}>{s} </span>) : <span class="r46-gap">…</span>}</p>
       </div>
@@ -157,8 +160,8 @@ function ParaLearn({ content: c, focus, onDone }: { content: ParaContent; focus?
           <button key={s} class={'r46-chip' + (s === p.off && out ? ' gone' : '')} disabled={s === p.off && out} onClick={() => tap(s)}>{s}</button>
         ))}
       </div>
-      <p class="say" aria-live="polite">{done ? (out ? tr(lang, 'A complete paragraph: topic sentence, details, and a closing sentence.', 'Buo na ang talata: pangungusap na pantopiko, mga detalye, at pangwakas na pangungusap.') : tr(lang, 'Now find the sentence that does not belong.', 'Hanapin naman ang pangungusap na hindi kabilang.')) : msg}</p>
-      <button class="btn next" disabled={!done || !out} onClick={onDone}>{tr(lang, 'Now you try', 'Ikaw naman')}</button>
+      <p class="say" aria-live="polite">{done ? (out ? tr(lessonLang(lang), 'A complete paragraph: topic sentence, details, and a closing sentence.', 'Buo na ang talata: pangungusap na pantopiko, mga detalye, at pangwakas na pangungusap.') : tr(lessonLang(lang), 'Now find the sentence that does not belong.', 'Hanapin naman ang pangungusap na hindi kabilang.')) : msg}</p>
+      <button class="btn next" disabled={!done || !out} onClick={onDone}>{tr(lessonLang(lang), 'Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

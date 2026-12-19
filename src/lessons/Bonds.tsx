@@ -1,3 +1,4 @@
+import { useCopy } from '../Language'
 // Number bonds to 10: a whole splits into two parts. Concrete (move mangoes between two baskets),
 // pictorial (the bond diagram), abstract (7 = 4 + ?).
 import { useState } from 'preact/hooks'
@@ -31,6 +32,7 @@ export const bondEngine: Engine = {
 }
 
 function BondLearn({ content, focus, onDone }: { content: BondContent; focus?: Item; onDone: () => void }) {
+  const { tr } = useCopy()
   const f = focus?.data as Q | undefined
   const whole = f?.whole ?? content.story.whole
   const en = f ? `Let's look again: ${whole} mangoes in two baskets.` : content.story.en
@@ -46,8 +48,8 @@ function BondLearn({ content, focus, onDone }: { content: BondContent; focus?: I
   if (step === 0) {
     return (
       <div class="stage">
-        <h3>{en}</h3>
-        <p>Tap a mango to move it to the other basket. Find {need} different ways.</p>
+        <h3>{tr(en, `May ${whole} mangga si Lola. Inilagay niya ang mga ito sa dalawang basket.`)}</h3>
+        <p>{tr(`Tap a mango to move it to the other basket. Find ${need} different ways.`, `Pindutin ang mangga para lumipat sa kabilang basket. Sumubok ng ${need} paraan.`)}</p>
         <div class="baskets">
           {[false, true].map(side => (
             <div class="basket" key={String(side)}>
@@ -64,19 +66,19 @@ function BondLearn({ content, focus, onDone }: { content: BondContent; focus?: I
           ))}
         </div>
         <Bond whole={whole} a={a} b={b} />
-        <p class="say">{ways.size >= need ? `Magaling! ${whole} can be split many ways.` : `${a} and ${b} make ${whole}. ${fil}`}</p>
-        <button class="btn next" disabled={ways.size < need} onClick={() => setStep(1)}>Next</button>
+        <p class="say">{ways.size >= need ? tr(`Magaling! ${whole} can be split many ways.`, `Magaling! Maraming paraan para hatiin ang ${whole}.`) : tr(`${a} and ${b} make ${whole}. ${fil}`, `${a} at ${b} ay ${whole}. Ilan sa bawat basket?`)}</p>
+        <button class="btn next" disabled={ways.size < need} onClick={() => setStep(1)}>{tr('Next', 'Susunod')}</button>
       </div>
     )
   }
   const pa = f?.part ?? Math.ceil(whole / 2)
   return (
     <div class="stage">
-      <h3>A number bond</h3>
+      <h3>{tr('A number bond', 'Mga bahaging bumubuo sa isang bilang')}</h3>
       <Bond whole={whole} a={pa} b={whole - pa} />
-      <p>The whole is on top. The two parts join to make it. Ang buo ay nasa itaas; ang dalawang bahagi ay bumubuo nito.</p>
+      <p>{tr('The whole is on top. The two parts join to make it. ', '')}Ang buo ay nasa itaas. Ang dalawang bahagi ay bumubuo nito.</p>
       <div class="eq">{whole} = {pa} + {whole - pa}</div>
-      <button class="btn next" onClick={onDone}>Now you try</button>
+      <button class="btn next" onClick={onDone}>{tr('Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

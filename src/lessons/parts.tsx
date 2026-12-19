@@ -1,12 +1,21 @@
-import { HelperButton } from '../Helpers'
+import { filScience } from './sci36/fil'
+import { useCopy } from '../Language'
 import { useEffect, useState } from 'preact/hooks'
 import { classroom, localMedia } from '../lib/classroom'
+import { HelperButton } from '../Helpers'
 import type { JSX } from 'preact'
 import type { Skill } from '../lib/skills'
 import { picUrl, type Lang } from '../lib/voice'
 
 /** One question. `data` belongs to the engine that made it. */
 export interface Item { skill: string; key: string; options: (string | number)[]; answer: string | number; data: any }
+
+// Keep answer keys and feedback consistent with the displayed options without changing grading values.
+export function shown(value: string | number, item?: Item, lang: Lang = 'en'): string {
+  const text = typeof value === 'number' && value < 0 ? `−${-value}` : String(value)
+  if (lang === 'fil' && item && /^g[3-6]-sci-/.test(item.skill)) return item.data?.fil?.[text] ?? filScience(text)
+  return text
+}
 
 /** How a round uses its questions: practice gives hints and is not scored; the others are recorded. */
 export type Mode = 'check' | 'practice' | 'test' | 'review'
@@ -21,7 +30,7 @@ export interface Engine {
    */
   Ask(p: { item: Item; mode: Mode; picking?: boolean }): JSX.Element
   /** Shown after a wrong answer in practice. `picking`: the child skipped `Act` and is picking from the choices. */
-  hint(item: Item, picking?: boolean): string
+  hint(item: Item, picking?: boolean, ui?: Lang): string
   /** The question as plain text, for the missed-items list and printed worksheets. */
   text(item: Item): string
   /**
@@ -42,16 +51,17 @@ export interface Engine {
    */
   Act?(p: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void }): JSX.Element
   /** One question as printed on a worksheet, when plain text is not enough (pictures). `text` is used if left out. */
-  print?(item: Item): JSX.Element
+  print?(item: Item, ui?: Lang): JSX.Element
   /** Concrete and pictorial teaching. `focus` is a missed question to reteach with. */
   Learn(p: { skill: Skill; content: any; focus?: Item; onDone: () => void }): JSX.Element
 }
 
-export function LessonBar({ step, of, onExit, label, exitLabel = 'Back to my road' }: { step: number; of: number; onExit: () => void; label?: string; exitLabel?: string }) {
+export function LessonBar({ step, of, onExit, label, exitLabel }: { step: number; of: number; onExit: () => void; label?: string; exitLabel?: string }) {
+  const { tr } = useCopy()
   return (
     <div class="lbar">
-      <button aria-label={exitLabel} onClick={onExit}>‹</button>
-      <div class="prog" role="progressbar" aria-label={label ?? 'Lesson progress'} aria-valuemin={0} aria-valuemax={of} aria-valuenow={step}><i style={{ width: (step / of) * 100 + '%' }} /></div>
+      <button aria-label={exitLabel ?? tr('Back to my road', 'Bumalik sa mga aralin ko')} onClick={onExit}>‹</button>
+      <div class="prog" role="progressbar" aria-label={label ?? tr('Lesson progress', 'Pag-unlad sa aralin')} aria-valuemin={0} aria-valuemax={of} aria-valuenow={step}><i style={{ width: (step / of) * 100 + '%' }} /></div>
       {label && <h2 class="phase">{label}</h2>}
       {label && <HelperButton/>}
     </div>

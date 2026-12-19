@@ -22,10 +22,11 @@ import { Worksheet } from './views/Worksheet'
 /** A page that is downloaded only when someone opens it. */
 function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
   return function Later() {
+    const { tr } = useCopy()
     const [View, setView] = useState<(() => preact.JSX.Element) | null>(null)
     const [err, setErr] = useState(false)
     useEffect(() => { load().then(m => setView(() => m.default)).catch(() => setErr(true)) }, [])
-    return View ? <View /> : <section class="band"><div class="wrap"><p>{err ? 'This page needs a signal the first time. Try again when online.' : 'Loading…'}</p></div></section>
+    return View ? <View /> : <section class="band"><div class="wrap"><p>{err ? tr('This page needs a signal the first time. Try again when online.', 'Kailangan ng internet sa unang pagbukas ng pahinang ito. Subukan muli kapag may internet.') : tr('Loading…', 'Binubuksan…')}</p></div></section>
   }
 }
 const Classroom = later(() => import('./views/Classroom'))
@@ -55,6 +56,13 @@ const titles: Record<string, string> = {
   '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/teacher': classroom ? 'Share lessons' : 'Teachers', '/families': 'For grown-ups',
   '/signin': 'Sign in', '/card': 'Sign-in card', '/confirm': 'Confirm email', '/privacy': 'Privacy',
   '/plan': 'Lesson plans', '/forms/cards': 'Class cards', '/forms/consent': 'Consent forms', '/forms/school': 'School agreement',
+}
+
+const filTitles: typeof titles = {
+  '/classroom': 'Bahaginan sa klase', '/': classroom ? 'Bahaginan sa klase' : 'Simula', '/learn': 'Mag-aral', '/grades': 'Mga aralin sa bawat baitang', '/curriculum': 'Kurikulum',
+  '/try': 'Maikling aralin', '/worksheet': 'Mga pagsasanay', '/teacher': classroom ? 'Magbahagi ng mga aralin' : 'Mga guro', '/families': 'Para sa mga magulang at guro',
+  '/signin': 'Mag-sign in', '/card': 'Kard sa pag-sign in', '/confirm': 'Kumpirmahin ang email', '/privacy': 'Pagkapribado',
+  '/plan': 'Mga plano ng aralin', '/forms/cards': 'Mga kard ng klase', '/forms/consent': 'Mga pormularyo ng pahintulot', '/forms/school': 'Kasunduan sa paaralan',
 }
 
 function AudioPrompt() {
@@ -197,10 +205,6 @@ export function App() {
     try { return localStorage.getItem('mm.language') === 'fil' ? 'fil' : 'en' } catch { return 'en' }
   })
   const path = url.split(/[?#]/)[0]
-  // Navigation follows the saved preference even when the page content stays in English.
-  const bilingual = (classroom && !['/learn', '/privacy'].includes(path)) || ['/classroom', '/', '/grades', '/try', '/families'].includes(path) ||
-    (path === '/worksheet' && !new URLSearchParams(location.search).get('unit'))
-  const pageLang = bilingual ? choice : 'en'
   const change = () => {
     const value = choice === 'fil' ? 'en' : 'fil'
     setChoice(value)
@@ -214,8 +218,10 @@ export function App() {
   }, [])
   const previous = useRef('')
   useLayoutEffect(() => {
-    document.title = (titles[path] ?? 'Home') + ' · MangoMeow'
-    document.documentElement.lang = pageLang
+    document.title = (choice === 'fil' ? filTitles[path] ?? filTitles['/'] : titles[path] ?? titles['/']) + ' · MangoMeow'
+    document.documentElement.lang = choice
+  }, [path, choice])
+  useLayoutEffect(() => {
     if (location.hash === '#activities') {
       const node = document.getElementById('activities')
       node?.focus({ preventScroll: true })
@@ -224,7 +230,7 @@ export function App() {
       document.getElementById('main')?.focus({ preventScroll: true })
     }
     previous.current = path
-  }, [url, pageLang])
+  }, [url])
   const View = classroom && !['/learn', '/privacy'].includes(path) ? Classroom
     : path === '/try' && new URLSearchParams(location.search).get('activity') === 'mango'
     ? MangoPreview : ROUTES[path] ?? Home
@@ -238,7 +244,7 @@ export function App() {
           : <View key={url} />}
       </main>
       <Footer />
-      <div lang="en" class="noprint"><A11y /></div>
+      <div class="noprint"><A11y /></div>
     </Language.Provider>
   )
 }

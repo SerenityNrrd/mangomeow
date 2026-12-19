@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Junior High language skills taught as rules with many short examples: grammar review (voice, modifiers, parallelism,
 // common errors), weak arguments and fallacies, research basics, formal essay structure, Filipino gramatika (pokus at
 // aspekto ng pandiwa) and panghihikayat. A unit's content is a set of topics; each topic has its rule, an example, and
@@ -153,6 +154,7 @@ function ChooseAsk({ d }: { d: Item['data'] }) {
 
 /** The topics, one card at a time (or the missed one first), then one question answered together with the reason. */
 function ChooseLearn({ skill, content: c, focus, onDone }: { skill: { id: string }; content: ChooseContent; focus?: Item; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const lang: Lang = c?.lang === 'fil' ? 'fil' : 'en'
   const sets = list<CSet>(c?.sets)
   const [it] = useState<Item | null>(() => {
@@ -163,14 +165,14 @@ function ChooseLearn({ skill, content: c, focus, onDone }: { skill: { id: string
   const order = focusSet ? [focusSet] : sets
   const [step, setStep] = useState(0)
   const [picked, setPicked] = useState<string[]>([])
-  if (!it) return <div class="stage"><button class="btn next" onClick={onDone}>{tr(lang, 'Start', 'Simulan')}</button></div>
+  if (!it) return <div class="stage"><button class="btn next" onClick={onDone}>{tr(lessonLang(lang), 'Start', 'Simulan')}</button></div>
   const card = order[step - 1]
   if (step === 0) {
     return (
       <div class="stage r710-stage">
         <Guide title={c?.guide?.title ?? ''} points={list<string>(c?.guide?.points)} />
-        <p class="note">{focusSet ? tr(lang, `Let us look again at: ${focusSet.label}.`, `Balikan natin: ${focusSet.label}.`) : tr(lang, `${sets.length} topics in this unit.`, `${sets.length} paksa sa yunit na ito.`)}</p>
-        <button class="btn next" onClick={() => setStep(1)}>{tr(lang, 'Next', 'Susunod')}</button>
+        <p class="note">{focusSet ? tr(lessonLang(lang), `Let us look again at: ${focusSet.label}.`, `Balikan natin: ${focusSet.label}.`) : tr(lessonLang(lang), `${sets.length} topics in this unit.`, `${sets.length} paksa sa yunit na ito.`)}</p>
+        <button class="btn next" onClick={() => setStep(1)}>{tr(lessonLang(lang), 'Next', 'Susunod')}</button>
       </div>
     )
   }
@@ -183,7 +185,7 @@ function ChooseLearn({ skill, content: c, focus, onDone }: { skill: { id: string
           <p>{card.rule}</p>
           {card.ex && <p class="r710-ex">{card.ex}</p>}
         </div>
-        <button class="btn next" onClick={() => setStep(step + 1)}>{step < order.length ? tr(lang, 'Next', 'Susunod') : tr(lang, 'Try one', 'Subukan ang isa')}</button>
+        <button class="btn next" onClick={() => setStep(step + 1)}>{step < order.length ? tr(lessonLang(lang), 'Next', 'Susunod') : tr(lessonLang(lang), 'Try one', 'Subukan ang isa')}</button>
       </div>
     )
   }
@@ -194,11 +196,11 @@ function ChooseLearn({ skill, content: c, focus, onDone }: { skill: { id: string
       <ChooseAsk d={d} />
       <Choices options={it.options as string[]} answer={String(it.answer)} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <Opt v={v} />} />
       <p class="say r710-say" aria-live="polite">
-        {!picked.length ? tr(lang, 'Try it. Then we look at why.', 'Subukan mo. Saka natin tingnan kung bakit.')
-          : over ? `${picked[0] === it.answer ? tr(lang, 'Right. ', 'Tama. ') : ''}${d.why ?? d.rule}`
-            : `${d.rule} ${tr(lang, 'Try again.', 'Subukan muli.')}`}
+        {!picked.length ? tr(lessonLang(lang), 'Try it. Then we look at why.', 'Subukan mo. Saka natin tingnan kung bakit.')
+          : over ? `${picked[0] === it.answer ? tr(lessonLang(lang), 'Right. ', 'Tama. ') : ''}${d.why ?? d.rule}`
+            : `${d.rule} ${tr(lessonLang(lang), 'Try again.', 'Subukan muli.')}`}
       </p>
-      <button class="btn next" disabled={!over} onClick={onDone}>{tr(lang, 'Now you try', 'Ikaw naman')}</button>
+      <button class="btn next" disabled={!over} onClick={onDone}>{tr(lessonLang(lang), 'Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

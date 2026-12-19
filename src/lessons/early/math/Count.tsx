@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Counting objects one by one (Pre-K1 to 5 and to 10, Pre-K2 to 20): touch each picture once, hear its number,
 // and the last number said is how many. Answers are numerals with dots under them, so a pre-reader can match by counting.
 import { useState } from 'preact/hooks'
@@ -38,13 +39,14 @@ export const countEngine: Engine = {
 }
 
 function CountAsk({ item, mode }: { item: Item; mode: string }) {
+  const { tr: copy } = useCopy()
   const q = item.data as Q
   const { marks, count, tap, reset } = useCount(q.n)
   return (
     <>
       <Hear say={q.thing.ask} />
       <Things thing={q.thing} n={q.n} size={sizeFor(q.n)} marks={marks} numbers={mode === 'practice'} onTap={tap} />
-      {count > 0 && <button class="linkbtn" onClick={reset}>Count again · Ulitin</button>}
+      {count > 0 && <button class="linkbtn" onClick={reset}>{copy('Count again · Ulitin', 'Bilangin muli')}</button>}
     </>
   )
 }
@@ -66,6 +68,7 @@ function CountLearn({ content: c, focus, onDone }: { content: CountContent; focu
 }
 
 function LearnRound({ n, thing, dots, learn, last, onNext }: { n: number; thing: Thing & { ask: Say }; dots: boolean; learn: CountContent['learn']; last: boolean; onNext: () => void }) {
+  const { tr: copy } = useCopy()
   const { marks, count, tap } = useCount(n)
   const done = count === n
   const [told, setTold] = useState(false)
@@ -78,7 +81,7 @@ function LearnRound({ n, thing, dots, learn, last, onNext }: { n: number; thing:
         if (count + 1 === n) setTimeout(() => { setTold(true); speakAll([[learn.last.fil, 'fil'], [learn.last.en, 'en'], [String(n), 'en']]) }, 900)
       }} />
       {done && <div class="em-total"><NumCard n={n} dots={dots} /></div>}
-      {told && <p class="say">{learn.last.en} {n} {thing.many}. <button class="linkbtn" onClick={() => sayBoth(learn.last, n)}>Hear it</button></p>}
+      {told && <p class="say">{copy(`${learn.last.en} ${n} ${thing.many}.`, `${learn.last.fil} ${n}.`)} <button class="linkbtn" onClick={() => sayBoth(learn.last, n)}>{copy('Hear it', 'Pakinggan')}</button></p>}
       <NextBtn ok={done} last={last} onClick={onNext} />
     </div>
   )

@@ -1,3 +1,4 @@
+import { useCopy } from '../Language'
 // Adding within 20 with the make-10 strategy: fill one ten frame first, then add what is left.
 // Concrete (move counters into the first frame), pictorial (two ten frames), abstract (8 + 5 = 10 + 3 = 13).
 import { useState } from 'preact/hooks'
@@ -30,6 +31,7 @@ export const makeTenEngine: Engine = {
 }
 
 function TenLearn({ content, focus, onDone }: { content: TenContent; focus?: Item; onDone: () => void }) {
+  const { tr } = useCopy()
   const f = focus?.data as Q | undefined
   const { a, b, en, fil } = f ? { a: f.a, b: f.b, en: `Let's look again: ${f.a} + ${f.b}.`, fil: 'Buuin muna ang 10.' } : content.story
   const k = 10 - a
@@ -39,22 +41,22 @@ function TenLearn({ content, focus, onDone }: { content: TenContent; focus?: Ite
     const done = moved === k
     return (
       <div class="stage">
-        <h3>{en}</h3>
-        <p>{done ? fil : `Tap the green counters to fill the first frame. Ilipat ang berde.`}</p>
+        <h3>{tr(en, f ? `Balikan natin ang ${a} + ${b}.` : `May ${a} mangga si Ana. Binigyan siya ni Kuya ng ${b} pa.`)}</h3>
+        <p>{done ? fil : tr('Tap the green counters to fill the first frame. Ilipat ang berde.', 'Pindutin ang mga berdeng pananda para mapuno ang unang kahon.')}</p>
         <Frames first={[a, moved]} second={b - moved} onTap={done ? undefined : () => { setMoved(moved + 1); speak(String(a + moved + 1)) }} />
         <div class="eq">{done ? `10 + ${b - k}` : `${a} + ${b}`}</div>
-        <p class="say">{done ? `Magaling! A full ten and ${b - k} more: ${a + b}.` : `${a + moved} in the first frame.`}</p>
-        <button class="btn next" disabled={!done} onClick={() => setStep(1)}>Next</button>
+        <p class="say">{done ? tr(`Magaling! A full ten and ${b - k} more: ${a + b}.`, `Magaling! Ang 10 at ${b - k} pa ay ${a + b}.`) : tr(`${a + moved} in the first frame.`, `May ${a + moved} sa unang kahon.`)}</p>
+        <button class="btn next" disabled={!done} onClick={() => setStep(1)}>{tr('Next', 'Susunod')}</button>
       </div>
     )
   }
   return (
     <div class="stage">
-      <h3>Make 10, then add the rest</h3>
+      <h3>{tr('Make 10, then add the rest', 'Buuin ang 10, saka idagdag ang natitira')}</h3>
       <Frames first={[a, k]} second={b - k} />
-      <p>Take {k} from {b} to make 10. Then 10 and {b - k} is {a + b}.</p>
+      <p>{tr(`Take ${k} from ${b} to make 10. Then 10 and ${b - k} is ${a + b}.`, `Kumuha ng ${k} mula sa ${b} para mabuo ang 10. Ang 10 at ${b - k} ay ${a + b}.`)}</p>
       <div class="eq">{a} + {b} = 10 + {b - k} = {a + b}</div>
-      <button class="btn next" onClick={onDone}>Now you try</button>
+      <button class="btn next" onClick={onDone}>{tr('Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

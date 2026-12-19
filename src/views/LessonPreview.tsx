@@ -6,7 +6,7 @@ import { Icon } from '../Sketch'
 import { engineFor } from '../lessons/engines'
 import { Round } from '../lessons/Unit'
 import type { Engine } from '../lessons/parts'
-import { isYoung, skillById, stageOf, type Skill } from '../lib/skills'
+import { isYoung, skillById, type Skill } from '../lib/skills'
 import { unitContent } from '../lib/packs'
 import { stopSpeaking } from '../lib/speak'
 import { lessons as clocks } from '../../packs/grade2-math-week4.json'
@@ -22,7 +22,7 @@ const featured = new Map<string, unknown>([
 ])
 
 export function LessonPreview({ id }: { id: string }) {
-  const { tr } = useCopy()
+  const { tr, skillTitle } = useCopy()
   const skill = skillById(id)
   const engine = skill && engineFor(skill)
   const [content, load] = useState(() => featured.get(id))
@@ -39,7 +39,7 @@ export function LessonPreview({ id }: { id: string }) {
   if (skill && engine && content) return <Example skill={skill} engine={engine} content={content} />
   return (
     <section class="page-row compact">
-      <h1>{skill?.title ?? tr('Lesson unavailable', 'Walang ganitong aralin')}</h1>
+      <h1>{skill ? skillTitle(skill) : tr('Lesson unavailable', 'Walang ganitong aralin')}</h1>
       {engine && (failed ? <>
         <p role="alert">{tr('This lesson needs a connection the first time. You can still try the home page activities offline.',
           'Kailangan ng signal para sa unang pagbukas. Puwede pa ring subukan ang mga gawain sa unang pahina.')}</p>
@@ -55,12 +55,12 @@ const guides: Record<Skill['subject'], Sketch> = { math: 'lab', read: 'typing', 
 // Only the teaching step and ungraded practice are available here. Unit tests,
 // saved results and unlocking the next skill stay in the learner's own road.
 function Example({ skill, engine: E, content }: { skill: Skill; engine: Engine; content: unknown }) {
-  const { tr } = useCopy()
+  const { tr, lang, skillTitle, gradeName } = useCopy()
   const [step, setStep] = useState<'learn' | 'practice' | 'done'>('learn')
   const heading = useRef<HTMLHeadingElement>(null)
-  const grade = stageOf(skill.stage).title
+  const grade = gradeName(skill.stage)
   const browse = '/grades?grade=' + skill.stage
-  const language = skill.subject === 'fil' ? 'fil' : 'en'
+  const language = skill.subject === 'fil' ? 'fil' : lang
   const practice = () => setStep('practice')
   const learn = () => setStep('learn')
   const example = tr('Show me how', 'Ipakita ang halimbawa')
@@ -93,7 +93,7 @@ function Example({ skill, engine: E, content }: { skill: Skill; engine: Engine; 
       <div class="lesson-grid">
         <div class="coach">
           <div class="tag">{grade} · {step === 'learn' ? tr('Learn', 'Alamin') : tr('Practice', 'Magsanay')}</div>
-          <h1 ref={heading} tabIndex={-1} lang={language}>{skill.title}</h1>
+          <h1 ref={heading} tabIndex={-1} lang={language}>{skillTitle(skill)}</h1>
           <button class="secondary" onClick={step === 'learn' ? practice : learn}>
             {step === 'learn' ? tr('Try 3 questions', 'Subukan ang 3 tanong') : example} <Icon n="next" />
           </button>

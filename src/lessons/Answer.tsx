@@ -1,3 +1,4 @@
+import { useCopy } from '../Language'
 // Two more ways to answer besides tapping a choice: say it, or type it.
 // Saying is only offered when a grown-up has turned voice on (see lib/listen.ts) and the answer is something
 // a child can say without being told it first (a number). Typing always works, with no signal.
@@ -18,6 +19,7 @@ const Keys = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="
 
 /** `open`: the typing box is shown from the start and can't be closed (tests with no choices). */
 export function AnswerTools({ item, input, open, onAnswer }: { item: Item; input: Input; open?: boolean; onAnswer: (v: string | number) => void }) {
+  const { tr } = useCopy()
   const say = !!input.say && voiceOn()
   // Math answers are said in the language the family chose; a word is said in its own language.
   const lang: Lang = typeof item.answer === 'number' ? voicePrefs().lang : item.data?.lang ?? 'en'
@@ -43,7 +45,7 @@ export function AnswerTools({ item, input, open, onAnswer }: { item: Item; input
       if (m.kind === 'right') onAnswer(item.answer)
       // Never mark a child wrong on what the phone thinks it heard: ask first.
       else if (m.kind === 'other') setOffer(m.value)
-      else setMsg('I did not catch that. Try again, or tap your answer.')
+      else setMsg(tr('I did not catch that. Try again, or tap your answer.', 'Hindi ko narinig. Subukan muli o pindutin ang sagot mo.'))
     })
   }
   function submit(e: Event) {
@@ -52,7 +54,7 @@ export function AnswerTools({ item, input, open, onAnswer }: { item: Item; input
     if (!v) return
     // "4,352" and "4 352" are the same number.
     const n = Number(v.replace(/[,\s]/g, ''))
-    if (input.type === 'number' && Number.isNaN(n)) return setMsg('Type a number, like 12 or −3.5.')
+    if (input.type === 'number' && Number.isNaN(n)) return setMsg(tr('Type a number, like 12 or −3.5.', 'Mag-type ng numero, gaya ng 12 o −3.5.'))
     // 0.3 typed for an answer worked out as 0.1 + 0.2 is still right.
     onAnswer(input.type === 'number' ? (typeof item.answer === 'number' && Math.abs(n - item.answer) < 1e-9 ? item.answer : n) : v)
   }
@@ -60,21 +62,21 @@ export function AnswerTools({ item, input, open, onAnswer }: { item: Item; input
     <div class="tools">
       {offer !== null ? (
         <div class="heard">
-          <p>I heard <b>{offer}</b>. Is that your answer?</p>
-          <div><button class="pill on" onClick={() => onAnswer(offer)}>Yes</button><button class="pill" onClick={() => setOffer(null)}>No, try again</button></div>
+          <p>{tr('I heard', 'Narinig ko ang')} <b>{offer}</b>{tr('. Is that your answer?', '. Iyan ba ang sagot mo?')}</p>
+          <div><button class="pill on" onClick={() => onAnswer(offer)}>{tr('Yes', 'Oo')}</button><button class="pill" onClick={() => setOffer(null)}>{tr('No, try again', 'Hindi, subukan muli')}</button></div>
         </div>
       ) : (
         <div class="toolrow">
-          {say && <button class={'pill' + (listening ? ' live' : '')} aria-pressed={listening} onClick={hear}><Mic />{listening ? 'Listening…' : 'Say it'}</button>}
-          {input.type && !open && <button class={'pill' + (typing ? ' on' : '')} aria-pressed={typing} onClick={() => setTyping(!typing)}><Keys />Type it</button>}
+          {say && <button class={'pill' + (listening ? ' live' : '')} aria-pressed={listening} onClick={hear}><Mic />{listening ? tr('Listening…', 'Nakikinig…') : tr('Say it', 'Sabihin')}</button>}
+          {input.type && !open && <button class={'pill' + (typing ? ' on' : '')} aria-pressed={typing} onClick={() => setTyping(!typing)}><Keys />{tr('Type it', 'I-type')}</button>}
         </div>
       )}
       {typing && offer === null && (
         <form class="typed" onSubmit={submit}>
-          <input ref={box} value={text} aria-label="Type your answer" autoFocus autoComplete="off" autoCapitalize="off" spellcheck={false}
+          <input ref={box} value={text} aria-label={tr('Type your answer', 'I-type ang sagot mo')} autoFocus autoComplete="off" autoCapitalize="off" spellcheck={false}
             inputMode={input.type === 'number' ? 'decimal' : 'text'} maxLength={input.type === 'number' ? 10 : 24}
             onInput={e => setText(input.type === 'number' ? e.currentTarget.value.replace(/[^\d.,\s-]/g, '') : e.currentTarget.value)} />
-          <button class="btn" disabled={!text.trim()}>OK</button>
+          <button class="btn" disabled={!text.trim()}>{tr('OK', 'Sige')}</button>
         </form>
       )}
       {msg && <p class="note" aria-live="polite">{msg}</p>}

@@ -2,7 +2,7 @@
 // The docs file is the full version with sources; keep the two in step.
 // This file is only loaded by the /curriculum page, so it costs nothing on the home page or in the kid app.
 
-import type { Stage } from './skills'
+import type { Stage } from './skills.js'
 
 export interface Band {
   id: string
@@ -91,4 +91,79 @@ export const PHONICS: { step: string; age: string; en: string; fil: string; chec
   { step: 'Long vowels', age: '6 to 7', en: 'Silent e, ai ee oa, y as a vowel', fil: 'Longer words; mag-, -um-, -in-', check: 'About 60 words a minute' },
   { step: 'Complex patterns', age: '7 to 8', en: 'ar or er, diphthongs, prefixes and suffixes', fil: 'Reduplication; c f j q v x z', check: 'About 90 words a minute, 4 of 5 questions' },
   { step: 'Fluency to meaning', age: '8 and up', en: 'Morphology, vocabulary, comprehension', fil: 'Pag-unawa sa binasa', check: 'Moves to the comprehension ladder' },
+]
+
+// Share the stage membership, program names and availability of the English map.
+export const FIL_BANDS: Record<string, Pick<Band, 'title' | 'areas' | 'check'>> = {
+  prek: {
+    title: 'Pre-K1 at Pre-K2',
+    areas: [
+      ['Panimulang pagbasa', 'Mga kuwento, tugma at awit sa Filipino at Ingles, unang tunog (hakbang 1), sariling pangalan at pangalan ng 10 titik'],
+      ['Panimulang matematika', 'Pagbilang hanggang 10 at ng mga bagay hanggang 20, pag-uuri ayon sa kulay, hugis at laki, mas marami at mas kaunti, padron na AB'],
+      ['Kabuuang pag-unlad', 'Damdamin, paghihintay ng pagkakataon, po at opo, paghawak ng krayola at pagbakat, pamilya, hayop, panahon at kuwentong-bayan'],
+    ],
+    check: 'Sa maiikling larong pinanonood ng magulang, sabihin ang unang tunog, magbilang ng 10 bagay at ituloy ang padrong AB. Walang takdang oras.',
+  },
+  k: {
+    title: 'Kinder',
+    areas: [
+      ['Pagbasa at pagsulat', 'Mga hakbang 2 at 3, tunog ng mga titik, pagsasama ng mga tunog sa mga salitang CVC, pantig sa Filipino (ma, me, mi) at pagsulat ng mga titik'],
+      ['Pagbilang', 'Mga numero hanggang 100, mga pares na bumubuo sa 10 gamit ang mga bagay, pagdaragdag at pagbabawas hanggang 10, mga barya at araw ng linggo'],
+      ['Mga paksa', 'Sarili, pamilya, paaralan, pamayanan, kapaligiran at larong Pinoy'],
+    ],
+    check: 'Bumasa ng 20 salitang CVC o may dalawang pantig, magdagdag at magbawas hanggang 10, at makakuha ng 90% sa mga pares na bumubuo sa 10.',
+  },
+  'g1-3': {
+    title: 'Baitang 1 hanggang 3',
+    areas: [
+      ['Pagbasa sa Filipino at Ingles', 'Mga hakbang 3 hanggang 6, pagbasa nang may damdamin at pagbubuod. Pormal na nagsisimula ang pagbasa sa Ingles sa Baitang 2.'],
+      ['Matematika', 'Halaga ng puwesto, pagdaragdag at pagbabawas sa pagbuo ng 10, mga modelong bar sa suliranin, talahanayan ng pagpaparami hanggang 10, praksiyon, oras, pera at haba'],
+      ['Makabansa, GMRC at Agham', 'Pamilya, pamayanan at rehiyon, paggalang at katapatan. Nagsisimula ang Agham sa Baitang 3.'],
+    ],
+    check: 'Pagsusulit sa aralin at sa pangkat ng mga baitang. Mabilis na pagdaragdag hanggang 20 sa pagtatapos ng Baitang 1, talahanayan ng pagpaparami sa pagtatapos ng Baitang 3, at pagbasa ng teksto na may mga tanong.',
+  },
+  'g4-6': {
+    title: 'Baitang 4 hanggang 6',
+    areas: [
+      ['Filipino at Ingles', 'Pangunahing ideya at mga detalye, paghihinuha, uri ng teksto, matalinghagang pananalita, mula talata hanggang sanaysay'],
+      ['Matematika', 'Praksiyon at desimal, porsiyento, ratio at proporsiyon, lawak at bolyum, mga integer at panimulang alhebra'],
+      ['Agham at Araling Panlipunan', 'Materya, siklo ng buhay, sistema ng katawan, enerhiya, daigdig at kalawakan, mga panganib sa lugar, heograpiya at kasaysayan ng Pilipinas'],
+    ],
+    check: 'Pagsusulit sa aralin at sa pangkat ng mga baitang. Lutasin ang mga suliraning may modelong bar nang walang pahiwatig at makakuha ng 80%.',
+  },
+  'g7-10': {
+    title: 'Baitang 7 hanggang 10',
+    areas: [
+      ['Matematika', 'Alhebra, mga linyar at kuwadratikong function, heometriya, mga ratio sa trigonometriya, estadistika at probabilidad'],
+      ['Agham', 'Taunang pagpapalalim ng biyolohiya, kimika, pisika at agham ng daigdig'],
+      ['Panitikan at pangangatwiran', 'Panitikang Pilipino, Afro-Asyano, Anglo-Amerikano at pandaigdig, mula Ibong Adarna hanggang El Filibusterismo, at pang-araw-araw na palaisipan'],
+    ],
+    check: 'Pagsusulit sa aralin at bawat markahan. Mga tanong na gaya ng sa pagsusulit sa pagpasok sa kolehiyo mula Baitang 9 at pagsasanay sa CB-NCAE sa Baitang 9 at 10.',
+  },
+  'g11-12': {
+    title: 'Baitang 11 at 12',
+    areas: [
+      ['5 pangunahing asignatura', 'Mabisang komunikasyon, pangkalahatang matematika at agham, mga kasanayan sa buhay at karera, kasaysayan at lipunang Pilipino'],
+      ['Mga mapagpipiliang asignatura', 'STEM at ASSH muna (pre-calculus, batayang calculus, biyolohiya, kimika at pisika), saka TechPro'],
+    ],
+    check: 'Mga pagsusulit na kasinghirap ng sa pagpasok sa kolehiyo, sanaysay at pagsusulit sa pagbasa.',
+  },
+  college: {
+    title: 'Pagpasok sa kolehiyo',
+    areas: [
+      ['Mga karaniwang kasanayan', 'Matematika, agham, pagbasa sa Ingles at Filipino, at pangangatwirang abstrakto, pasalita, pamilang at lohikal'],
+      ['Pagsasanay', 'Pagbasa na may takdang oras mula Baitang 9, mga orihinal at buong pagsubok na pagsusulit at buwanang sanaysay na may takdang oras sa Baitang 12'],
+    ],
+    check: 'Makikita sa pagsubok na pagsusulit ang tinatayang saklaw ng marka at mga araling dapat balikan.',
+  },
+}
+
+export const FIL_PHONICS: typeof PHONICS = [
+  { step: 'Laro sa tunog', age: '3–4', en: 'Tugma, pagpalakpak sa mga pantig, unang tunog', fil: 'Tugma, pantig', check: 'Unang tunog ng 8 sa 10 binigkas na salita' },
+  { step: 'Mga unang titik', age: '4–5', en: 's a t p i n m d, pagsamahin sa sat at pin', fil: 'm s a, saka i o e u b', check: 'Sabihin ang tunog ng bawat titik at pagsamahin ang 3 tunog' },
+  { step: 'Lahat ng titik', age: '5', en: 'Maiikling patinig at mga salitang CVC', fil: 'Abakada, pantig na ma, me, mi', check: '20 salita, 90% ang tama' },
+  { step: 'Pinagsamang tunog at digrapo', age: '6', en: 'sh ch th ck, st bl', fil: 'Kambal-katinig (pr, bl, ts), ng', check: 'Basahin ang teksto gamit ang mga tunog na natutuhan, 90% ang tama' },
+  { step: 'Mahahabang patinig', age: '6–7', en: 'Di-binibigkas na e, ai ee oa, y bilang patinig', fil: 'Mas mahahabang salita, mag-, -um-, -in-', check: 'Mga 60 salita kada minuto' },
+  { step: 'Mas masalimuot na padron', age: '7–8', en: 'ar or er, diptonggo, unlapi at hulapi', fil: 'Pag-uulit, c f j q v x z', check: 'Mga 90 salita kada minuto at 4 sa 5 tanong' },
+  { step: 'Mula sa matatas na pagbasa tungo sa pag-unawa', age: '8 pataas', en: 'Morpolohiya, talasalitaan, pag-unawa', fil: 'Pag-unawa sa binasa', check: 'Sumulong sa mga hakbang sa pag-unawa' },
 ]

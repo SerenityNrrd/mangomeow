@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Phonics steps 4 to 6, letter patterns inside words: English digraphs (sh ch th ck), blends (st bl),
 // long vowels (silent e; ai ee oa) and r-controlled vowels (ar or er), and Filipino kambal-katinig (pr bl ts) and ng.
 // Each word is written in its parts, separated by dots: English by sound ("sh.i.p", "c.a.k.e"), Filipino by pantig ("pru.tas").
@@ -181,6 +182,7 @@ function gapSegs(it: Item): (string | null)[] {
 }
 
 function SoundsAsk({ item }: { item: Item }) {
+  const { lessonLang, lang: ui } = useCopy()
   const { kind, lang, word, label } = item.data as { kind: Kind; lang: Lang; word: string; label: string }
   const sound: string[] = item.data.sound ?? []
   const say = (): Say => (kind === 'spot' ? sound.map(s => [s, lang] as [string, Lang]) : [[word, lang]])
@@ -188,8 +190,8 @@ function SoundsAsk({ item }: { item: Item }) {
   if (kind === 'find') {
     return (
       <>
-        <h3>{tr(lang, 'Which word do you hear?', 'Aling salita ang narinig mo?')}</h3>
-        <p class="note">{tr(lang, 'Aling salita ang narinig mo?', 'Which word do you hear?')}</p>
+        <h3>{tr(lessonLang(lang), 'Which word do you hear?', 'Aling salita ang narinig mo?')}</h3>
+        {ui === 'en' && <p class="note">{tr(lang, 'Aling salita ang narinig mo?', 'Which word do you hear?')}</p>}
         <HearBtn say={say} lang={lang} />
       </>
     )
@@ -198,7 +200,7 @@ function SoundsAsk({ item }: { item: Item }) {
     const segs = gapSegs(item)
     return (
       <>
-        <h3>{tr(lang, 'Which letters are missing?', 'Anong mga titik ang kulang?')}</h3>
+        <h3>{tr(lessonLang(lang), 'Which letters are missing?', 'Anong mga titik ang kulang?')}</h3>
         <p class="r23-word" aria-label={segs.map(s => s ?? (lang === 'fil' ? 'patlang' : 'blank')).join(', ')}>
           {segs.map((s, i) => (s === null ? <span key={i} class="r23-gap" aria-hidden="true">?</span> : <span key={i} aria-hidden="true">{s}</span>))}
         </p>
@@ -208,15 +210,16 @@ function SoundsAsk({ item }: { item: Item }) {
   }
   return (
     <>
-      <h3>{tr(lang, 'Which word has these letters?', 'Aling salita ang may ganitong mga titik?')}</h3>
+      <h3>{tr(lessonLang(lang), 'Which word has these letters?', 'Aling salita ang may ganitong mga titik?')}</h3>
       <p class="r23-label">{label}</p>
-      {sound.length > 0 && <HearBtn say={say} lang={lang} label={tr(lang, 'Hear the sound', 'Pakinggan ang tunog')} />}
+      {sound.length > 0 && <HearBtn say={say} lang={lang} label={tr(lessonLang(lang), 'Hear the sound', 'Pakinggan ang tunog')} />}
     </>
   )
 }
 
 /** Tap a pattern to hear it, then build three words part by part (the missed word first, when reteaching). */
 function SoundsLearn({ content: c, focus, onDone }: { content: SoundsContent; focus?: Item; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const lang = c.lang
   const all = entries(c)
   const [list] = useState(() => {
@@ -235,8 +238,8 @@ function SoundsLearn({ content: c, focus, onDone }: { content: SoundsContent; fo
   const tip = (lang === 'fil' ? e.g.tip.fil : undefined) ?? e.g.tip.en
   return (
     <div class="stage">
-      <h3>{tr(lang, 'Tap each part to hear it', 'Pindutin ang bawat pantig')}</h3>
-      <div class="r23-chips" role="group" aria-label={tr(lang, 'Patterns in this lesson', 'Mga titik sa araling ito')}>
+      <h3>{tr(lessonLang(lang), 'Tap each part to hear it', 'Pindutin ang bawat pantig')}</h3>
+      <div class="r23-chips" role="group" aria-label={tr(lessonLang(lang), 'Patterns in this lesson', 'Mga titik sa araling ito')}>
         {c.groups.map(g => (
           <button key={g.label} class={'r23-chip' + (g === e.g ? ' on' : '')} onClick={() => {
             const s = g.sound ?? []
@@ -254,10 +257,10 @@ function SoundsLearn({ content: c, focus, onDone }: { content: SoundsContent; fo
           }}>{p}</button>
         ))}
       </div>
-      <p class="say">{done ? `${e.parts.join(' + ')} = ${e.w}` : tr(lang, `Word ${w + 1} of ${list.length}`, `Salita ${w + 1} sa ${list.length}`)}</p>
-      {done && <button class="btn alt hear" onClick={() => speak(e.w, lang)}>{tr(lang, `Hear “${e.w}”`, `Pakinggan ang “${e.w}”`)}</button>}
+      <p class="say">{done ? `${e.parts.join(' + ')} = ${e.w}` : tr(lessonLang(lang), `Word ${w + 1} of ${list.length}`, `Salita ${w + 1} sa ${list.length}`)}</p>
+      {done && <button class="btn alt hear" onClick={() => speak(e.w, lang)}>{tr(lessonLang(lang), `Hear “${e.w}”`, `Pakinggan ang “${e.w}”`)}</button>}
       <button class="btn next" disabled={!done} onClick={() => { if (w + 1 < list.length) { setW(w + 1); setHeard(0) } else onDone() }}>
-        {w + 1 < list.length ? tr(lang, 'Next word', 'Susunod na salita') : tr(lang, 'Now you try', 'Ikaw naman')}
+        {w + 1 < list.length ? tr(lessonLang(lang), 'Next word', 'Susunod na salita') : tr(lessonLang(lang), 'Now you try', 'Ikaw naman')}
       </button>
     </div>
   )

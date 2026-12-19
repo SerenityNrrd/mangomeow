@@ -4,7 +4,7 @@
 import { useState } from 'preact/hooks'
 import { fresh, rand, type Engine, type Item } from '../../parts'
 import { NextBtn } from '../../early/math/kit'
-import { choices, near, pick, Pile, Plates, Q, say, type Thing } from './kit'
+import { ActionLabel, choices, near, pick, Pile, Plates, Q, say, type Thing } from './kit'
 import { join, line, nums, sayChoice, type Line, type Say } from './talk'
 
 type Kind = 'full' | 'quot' | 'rem'
@@ -101,7 +101,7 @@ function DivRemLearn({ content: c, focus, onDone }: { content: DivRemContent; fo
         {bags > 0 && <Plates thing={thing} groups={Array(bags).fill(d)} bag alt={`${bags} bags of ${d}`} />}
         {done
           ? <Q line={line(c.learn.left, { r, d, n, q })} big={`${n} ÷ ${d} = ${rem(q, r)}`} />
-          : <button type="button" class="btn sun" onClick={() => { setBags(bags + 1); say(nums(bags + 1)) }}>{c.learn.go}</button>}
+          : <button type="button" class="btn sun" onClick={() => { setBags(bags + 1); say(nums(bags + 1)) }}><ActionLabel text={c.learn.go} /></button>}
         <NextBtn ok={done} onClick={() => setPage(1)} />
       </div>
     )

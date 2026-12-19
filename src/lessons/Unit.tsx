@@ -13,15 +13,13 @@ import { speak } from '../lib/speak'
 import { recordAnswer, getLearner, learnerStage } from '../lib/store'
 import { engineFor } from './engines'
 import { AnswerTools } from './Answer'
-import { Choices, LessonBar, shuffle, type Engine, type Item, type Mode } from './parts'
+import { Choices, LessonBar, shown, shuffle, type Engine, type Item, type Mode } from './parts'
 
 interface Result { item: Item; ok: boolean }
 type Phase = 'check' | 'checked' | 'learn' | 'practice' | 'ready' | 'test' | 'result'
 
-/** A negative answer is shown with a true minus sign (−6), as the lessons print it. */
-const shown = (v: unknown) => (typeof v === 'number' && v < 0 ? `−${-v}` : String(v))
-
 export function Unit({ skill, content, onExit }: { skill: Skill; content: any; onExit: () => void }) {
+  const { tr, lang, skillTitle } = useCopy()
   const E = engineFor(skill)!
   // A unit already passed skips the quick check and goes straight to learning and practice.
   const [phase, setPhase] = useState<Phase>(() => (everPassed(skill.id) ? 'learn' : 'check'))
@@ -37,7 +35,7 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
     const count = phase === 'check' ? size.check : phase === 'practice' ? size.practice : size.test
     // Young learners and the grown-up beside them see friendlier names for the same steps.
     const young = isYoung(skill.stage)
-    const label = phase === 'check' ? (young ? 'Warm-up' : 'Quick check') : phase === 'practice' ? (young ? 'Play' : 'Practice') : (young ? 'Show me' : 'Unit test')
+    const label = phase === 'check' ? (young ? tr('Warm-up', 'Panimula') : tr('Quick check', 'Maikling pagsusulit')) : phase === 'practice' ? (young ? tr('Play', 'Maglaro') : tr('Practice', 'Pagsasanay')) : (young ? tr('Show me', 'Ipakita sa akin') : tr('Unit test', 'Pagsusulit sa aralin'))
     return (
       <Round key={n} engine={E} items={E.items(skill, content, count)} mode={phase} label={label} young={young} typed={phase === 'test' && typedTests(skill.stage)} onExit={onExit}
         onDone={rs => {
@@ -56,12 +54,12 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
     body = (
       <div class="stage done">
         <HelperResult />
-        <h3>{skip ? 'You already know this!' : 'Thanks! Now we know where to start.'}</h3>
-        <p>{right} of {results.length} right on the quick check.</p>
-        <p>{skip ? 'You can skip straight to the unit test.' : 'Let’s learn it together, then practice.'}</p>
+        <h3>{skip ? tr('You already know this!', 'Alam mo na ito!') : tr('Thanks! Now we know where to start.', 'Salamat! Alam na natin kung saan magsisimula.')}</h3>
+        <p>{right} {tr('of', 'sa')} {results.length} {tr('right on the quick check.', 'ang tama sa maikling pagsusulit.')}</p>
+        <p>{skip ? tr('You can skip straight to the unit test.', 'Puwede ka nang dumiretso sa pagsusulit sa aralin.') : tr('Let’s learn it together, then practice.', 'Pag-aralan natin ito at saka magsanay.')}</p>
         <div class="btns next">
-          {skip && <button class="btn" onClick={() => go('test')}>Skip to the unit test</button>}
-          <button class={'btn' + (skip ? ' alt' : '')} onClick={() => go('learn')}>{skip ? 'Learn it first' : 'Let’s learn'}</button>
+          {skip && <button class="btn" onClick={() => go('test')}>{tr('Skip to the unit test', 'Dumiretso sa pagsusulit')}</button>}
+          <button class={'btn' + (skip ? ' alt' : '')} onClick={() => go('learn')}>{skip ? tr('Learn it first', 'Mag-aral muna') : tr('Let’s learn', 'Mag-aral tayo')}</button>
         </div>
       </div>
     )
@@ -69,13 +67,13 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
     body = (
       <div class="stage done">
         <HelperResult />
-        <h3>Ready for the unit test?</h3>
-        <p>{right} of {results.length} right on the first try in practice.</p>
-        <p>{size.test} new questions. Get {passOf(size.test)} right to pass and open the next skill.</p>
-        {typedTests(skill.stage) && <p class="note">Questions with a number answer have no choices on the test: type or say your answer.</p>}
+        <h3>{tr('Ready for the unit test?', 'Handa ka na ba sa pagsusulit?')}</h3>
+        <p>{right} {tr('of', 'sa')} {results.length} {tr('right on the first try in practice.', 'ang tama sa unang subok sa pagsasanay.')}</p>
+        <p>{size.test} {tr('new questions. Get', 'bagong tanong. Kailangan ng')} {passOf(size.test)} {tr('right to pass and open the next skill.', 'tamang sagot para pumasa at mabuksan ang susunod na aralin.')}</p>
+        {typedTests(skill.stage) && <p class="note">{tr('Questions with a number answer have no choices on the test: type or say your answer.', 'Kung numero ang sagot, walang pagpipilian. I-type o sabihin ang sagot mo.')}</p>}
         <div class="btns next">
-          <button class="btn" onClick={() => go('test')}>Start the test</button>
-          <button class="btn alt" onClick={() => go('practice')}>Practice more</button>
+          <button class="btn" onClick={() => go('test')}>{tr('Start the test', 'Simulan ang pagsusulit')}</button>
+          <button class="btn alt" onClick={() => go('practice')}>{tr('Practice more', 'Magsanay pa')}</button>
         </div>
       </div>
     )
@@ -87,25 +85,25 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
     body = (
       <div class="stage done">
         <HelperResult />
-        <h3>{lv === 'mastered' ? 'Mastered! Magaling!' : lv === 'passed' ? 'Passed! Kaya mo!' : 'Not yet. Kaya mo yan!'}</h3>
+        <h3>{lv === 'mastered' ? tr('Mastered! Magaling!', 'Bihasa ka na! Magaling!') : lv === 'passed' ? tr('Passed! Kaya mo!', 'Pumasa ka! Kaya mo!') : tr('Not yet. Kaya mo yan!', 'Hindi pa. Kaya mo ’yan!')}</h3>
         <div class="eq">{right} / {results.length}</div>
         <p>
-          {lv === 'mastered' ? `${skill.title} is mastered.${after ? ` Try the next level up: ${after.title}.` : ''}`
-            : lv === 'passed' ? `${skill.title} is passed, so the next skill is open. Get ${masterOf(size.test)} right next time to master it.`
-              : `You need ${passOf(size.test)} right to pass. Let’s look again at the ones you missed.`}
+          {lv === 'mastered' ? tr(`${skill.title} is mastered.${after ? ` Try the next level up: ${after.title}.` : ''}`, `Bihasa ka na sa ${skillTitle(skill)}.${after ? ` Subukan ang susunod na aralin, ${skillTitle(after)}.` : ''}`)
+            : lv === 'passed' ? tr(`${skill.title} is passed, so the next skill is open. Get ${masterOf(size.test)} right next time to master it.`, `Naipasa mo ang ${skillTitle(skill)} kaya bukas na ang susunod na aralin. Sikaping makakuha ng ${masterOf(size.test)} tamang sagot para maging bihasa.`)
+              : tr(`You need ${passOf(size.test)} right to pass. Let’s look again at the ones you missed.`, `Kailangan mo ng ${passOf(size.test)} tamang sagot para pumasa. Balikan natin ang mga tanong na mali ang sagot.`)}
         </p>
-        {lv !== 'learning' && <p class="note">It comes back for a short review in about {REVIEW_DAYS[0]} day, so it sticks.</p>}
+        {lv !== 'learning' && <p class="note">{tr('It comes back for a short review in about', 'Babalikan natin ito pagkalipas ng mga')} {REVIEW_DAYS[0]} {tr('day, so it sticks.', 'araw para matandaan mo.')}</p>}
         {missed.length > 0 && (
-          <ul class="missed" aria-label="Questions to look at again">
-            {missed.map((r, i) => <li key={i}><span>{E.text(r.item)}</span> <b>{shown(r.item.answer)}</b></li>)}
+          <ul class="missed" aria-label={tr('Questions to look at again', 'Mga tanong na babalikan')}>
+            {missed.map((r, i) => <li key={i}><span>{E.text(r.item)}</span> <b>{shown(r.item.answer, r.item, lang)}</b></li>)}
           </ul>
         )}
         <div class="btns next">
           {lv === 'learning'
-            ? <button class="btn" onClick={() => { setFocus(missed[0]?.item); go('learn') }}>Learn it again</button>
-            : <button class="btn" onClick={onExit}>Back to my road</button>}
-          {lv === 'learning' ? <button class="btn alt" onClick={onExit}>Back to my road</button>
-            : lv === 'passed' && <button class="btn alt" onClick={() => go('practice')}>Practice more</button>}
+            ? <button class="btn" onClick={() => { setFocus(missed[0]?.item); go('learn') }}>{tr('Learn it again', 'Pag-aralan muli')}</button>
+            : <button class="btn" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button>}
+          {lv === 'learning' ? <button class="btn alt" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button>
+            : lv === 'passed' && <button class="btn alt" onClick={() => go('practice')}>{tr('Practice more', 'Magsanay pa')}</button>}
         </div>
       </div>
     )
@@ -114,7 +112,7 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
   const at = phase === 'checked' ? 1 : phase === 'ready' ? 3 : steps.indexOf(phase)
   return (
     <>
-      <LessonBar step={at} of={steps.length - 1} onExit={onExit} label={phase === 'learn' ? (focus ? 'Learn again' : 'Learn') : undefined} />
+      <LessonBar step={at} of={steps.length - 1} onExit={onExit} label={phase === 'learn' ? (focus ? tr('Learn again', 'Mag-aral muli') : tr('Learn', 'Mag-aral')) : undefined} />
       <div class="les">{body}</div>
     </>
   )
@@ -123,7 +121,7 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
 /** One round of questions. Practice lets the child try again with a hint; checks, tests and reviews take the first answer and record it. */
 /** `typed`: a question with a number answer that can be typed shows no choices, so it has to be worked out, not picked. */
 export function Round({ engine: E, items, mode, label, young, typed, onDone, onExit, exitLabel }: { engine: Engine; items: Item[]; mode: Mode; label: string; young?: boolean; typed?: boolean; onDone: (r: Result[]) => void; onExit: () => void; exitLabel?: string }) {
-  const { tr } = useCopy()
+  const { tr, lang } = useCopy()
   const [list] = useState(items)
   const [i, setI] = useState(0)
   const reactToAnswer = useHelperAnswer(i)
@@ -154,8 +152,8 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
   const say = !picked.length ? ''
     : picked[0] === it.answer ? tr('That’s right!', 'Tama!')
       : picked.includes(it.answer) ? tr('Yes, that’s it.', 'Oo, iyan nga!')
-        : graded ? tr(`Good try! The answer is ${shown(it.answer)}.`, `Salamat sa pagsubok! Ang sagot ay ${shown(it.answer)}.`)
-          : tr('You can do it! ', 'Kaya mo ’yan! ') + E.hint(it, skipped)
+        : graded ? tr(`Good try! The answer is ${shown(it.answer)}.`, `Salamat sa pagsubok! Ang sagot ay ${shown(it.answer, it, lang)}.`)
+          : tr('You can do it! ', 'Kaya mo ’yan! ') + E.hint(it, skipped, lang)
   const last = i === list.length - 1
   const input = E.input?.(it) ?? {}
   const noChoices = (!!input.only && !!input.type) || (!!typed && graded && input.type === 'number' && typeof it.answer === 'number')
@@ -165,14 +163,14 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
       <LessonBar step={i + (over ? 1 : 0)} of={list.length} onExit={onExit} exitLabel={exitLabel} label={`${label} ${i + 1}/${list.length}`} />
       <div class="les">
         <div class="stage">
-          {mode === 'check' && i === 0 && !picked.length && <p class="note">A quick check first. It’s OK not to know yet.</p>}
+          {mode === 'check' && i === 0 && !picked.length && <p class="note">{tr('A quick check first. It’s OK not to know yet.', 'Maikling pagsusulit muna. Ayos lang kung hindi mo pa alam.')}</p>}
           <E.Ask key={i} item={it} mode={mode} picking={skipped} />
           {act && E.Act ? <E.Act key={i} item={it} mode={mode} done={over} onAnswer={pick} onSkip={() => setSkipped(true)} />
             : !noChoices && <Choices options={it.options} answer={it.answer} picked={picked} onPick={pick} reveal={graded} render={E.option ? (v => E.option!(v, it)) : undefined} />}
           {!over && <AnswerTools key={i} item={it} input={input} open={noChoices} onAnswer={pick} />}
-          {noChoices && over && <p class="typed-ans">Your answer: <b>{shown(picked[0])}</b></p>}
+          {noChoices && over && <p class="typed-ans">{tr('Your answer:', 'Sagot mo')} <b>{shown(picked[0])}</b></p>}
           <HelperFeedback message={say} subject={skillById(it.skill)?.subject}/>
-          {over && <button class="btn next" onClick={() => { if (last) onDone(results); else { setI(i + 1); setPicked([]); setSkipped(false) } }}>{last ? 'Finish' : 'Next'}</button>}
+          {over && <button class="btn next" onClick={() => { if (last) onDone(results); else { setI(i + 1); setPicked([]); setSkipped(false) } }}>{last ? tr('Finish', 'Tapusin') : tr('Next', 'Susunod')}</button>}
         </div>
       </div>
     </>
@@ -183,7 +181,7 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
 const mixed = (items: Item[]): Engine => ({
   items: () => items,
   Ask: p => { const E = engineFor(skillById(p.item.skill)!)!; return <E.Ask {...p} /> },
-  hint: (it, picking) => engineFor(skillById(it.skill)!)!.hint(it, picking),
+  hint: (it, picking, ui) => engineFor(skillById(it.skill)!)!.hint(it, picking, ui),
   text: it => engineFor(skillById(it.skill)!)!.text(it),
   sheet: { how: '', blank: false },
   option: (v, it) => { const E = engineFor(skillById(it.skill)!)!; return E.option ? E.option(v, it) : <>{v}</> },
@@ -195,16 +193,17 @@ const mixed = (items: Item[]): Engine => ({
 
 /** Mixed review of the skills that are due: a few questions each. */
 export function Review({ onExit }: { onExit: () => void }) {
+  const { tr } = useCopy()
   const [items] = useState(() => shuffle(dueReviews().filter(id => skillById(id)?.stage === learnerStage(getLearner())).slice(0, 3).flatMap(id => {
     const s = skillById(id); const content = lessonContent(id); const E = s && engineFor(s)
     return s && E && content ? E.items(s, content, sizesFor(s.stage).review) : []
   })))
   const [results, setResults] = useState<Result[] | null>(null)
   if (!items.length) {
-    return <div class="les"><div class="stage"><h3>Nothing to review right now</h3><p>Reviews need this week’s lessons on the phone.</p><button class="btn next" onClick={onExit}>Back to my road</button></div></div>
+    return <div class="les"><div class="stage"><h3>{tr('Nothing to review right now', 'Wala pang babalikan ngayon')}</h3><p>{tr('Reviews need this week’s lessons on the phone.', 'Kailangan sa telepono ang mga aralin ngayong linggo para makapagbalik-aral.')}</p><button class="btn next" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button></div></div>
   }
   if (!results) {
-    return <Round engine={mixed(items)} items={items} mode="review" label="Review" young={items.some(it => isYoung(skillById(it.skill)!.stage))} onExit={onExit} onDone={rs => {
+    return <Round engine={mixed(items)} items={items} mode="review" label={tr('Review', 'Balik-aral')} young={items.some(it => isYoung(skillById(it.skill)!.stage))} onExit={onExit} onDone={rs => {
       for (const id of new Set(rs.map(r => r.item.skill))) reviewDone(id, rs.every(r => r.item.skill !== id || r.ok))
       setResults(rs)
     }} />
@@ -216,10 +215,10 @@ export function Review({ onExit }: { onExit: () => void }) {
       <div class="les">
         <div class="stage done">
           <HelperResult />
-          <h3>{right === results.length ? 'Still remembered! Magaling!' : 'Good review!'}</h3>
+          <h3>{right === results.length ? tr('Still remembered! Magaling!', 'Naalala mo pa! Magaling!') : tr('Good review!', 'Magaling ang pagbabalik-aral mo!')}</h3>
           <div class="eq">{right} / {results.length}</div>
-          <p>{right === results.length ? 'These skills come back again later, with a longer wait.' : 'The ones you missed come back tomorrow for another look.'}</p>
-          <button class="btn next" onClick={onExit}>Back to my road</button>
+          <p>{right === results.length ? tr('These skills come back again later, with a longer wait.', 'Babalikan natin ang mga kasanayang ito pagkaraan ng mas mahabang panahon.') : tr('The ones you missed come back tomorrow for another look.', 'Babalikan natin bukas ang mga tanong na mali ang sagot.')}</p>
+          <button class="btn next" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button>
         </div>
       </div>
     </>
@@ -251,6 +250,7 @@ export function weeklyDue(stage: Skill['stage'], subject: Skill['subject']): { p
 }
 
 export function WeeklyTest({ stage, subject, onExit }: { stage: Skill['stage']; subject: Skill['subject']; onExit: () => void }) {
+  const { tr, skillTitle } = useCopy()
   const [due] = useState(() => weeklyDue(stage, subject))
   const [items] = useState(() => {
     if (!due) return []
@@ -268,10 +268,10 @@ export function WeeklyTest({ stage, subject, onExit }: { stage: Skill['stage']; 
   })
   const [results, setResults] = useState<Result[] | null>(null)
   if (!due || !items.length) {
-    return <div class="les"><div class="stage"><h3>No weekly test right now</h3><p>It opens when every skill of a week is passed, and needs that week's lessons on the phone.</p><button class="btn next" onClick={onExit}>Back to my road</button></div></div>
+    return <div class="les"><div class="stage"><h3>{tr('No weekly test right now', 'Wala pang lingguhang pagsusulit')}</h3><p>{tr('It opens when every skill of a week is passed, and needs that week\'s lessons on the phone.', 'Magbubukas ito kapag naipasa na ang lahat ng aralin sa isang linggo at nasa telepono ang mga aralin.')}</p><button class="btn next" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button></div></div>
   }
   if (!results) {
-    return <Round engine={mixed(items)} items={items} mode="test" label={`Week ${due.week} test`} typed={typedTests(stage)} onExit={onExit} onDone={rs => {
+    return <Round engine={mixed(items)} items={items} mode="test" label={tr(`Week ${due.week} test`, `Pagsusulit sa linggo ${due.week}`)} typed={typedTests(stage)} onExit={onExit} onDone={rs => {
       const right = rs.filter(r => r.ok).length
       try { localStorage.setItem(WEEKLY_KEY, JSON.stringify({ ...weeklyResults(), [due.pack]: { at: Date.now(), right, of: rs.length } })) } catch { /* full */ }
       setResults(rs)
@@ -290,13 +290,13 @@ export function WeeklyTest({ stage, subject, onExit }: { stage: Skill['stage']; 
       <div class="les">
         <div class="stage done">
           <HelperResult />
-          <h3>{ok ? `Week ${due.week} test passed! Magaling!` : 'Not yet. Kaya mo yan!'}</h3>
+          <h3>{ok ? tr(`Week ${due.week} test passed! Magaling!`, `Pumasa ka sa pagsusulit sa linggo ${due.week}! Magaling!`) : tr('Not yet. Kaya mo yan!', 'Hindi pa. Kaya mo ’yan!')}</h3>
           <div class="eq">{right} / {results.length}</div>
-          <p>{ok ? 'You still know this week’s skills and the ones before.' : `You need ${passOf(results.length)} right. Practice the skills below, then take it again.`}</p>
-          <ul class="missed" aria-label="Score by skill">
-            {by.map(b => <li key={b.id}><span>{skillById(b.id)!.title}</span> <b>{b.right} / {b.of}</b></li>)}
+          <p>{ok ? tr('You still know this week’s skills and the ones before.', 'Naalala mo pa ang mga aralin sa linggong ito at sa mga nakaraang linggo.') : tr(`You need ${passOf(results.length)} right. Practice the skills below, then take it again.`, `Kailangan ng ${passOf(results.length)} tamang sagot. Magsanay sa mga kasanayan sa ibaba at subukan muli.`)}</p>
+          <ul class="missed" aria-label={tr('Score by skill', 'Iskor sa bawat kasanayan')}>
+            {by.map(b => <li key={b.id}><span>{skillTitle(skillById(b.id)!)}</span> <b>{b.right} / {b.of}</b></li>)}
           </ul>
-          <button class="btn next" onClick={onExit}>Back to my road</button>
+          <button class="btn next" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button>
         </div>
       </div>
     </>

@@ -1,3 +1,4 @@
+import { useCopy } from '../../Language'
 // Shared pieces for the Senior High School (Grades 11 and 12) engines.
 // Learners this age read well, so nothing is spoken: questions, passages and choices are on screen only.
 // Every engine is made with `build`: it gives the unit loop the question, a worked solution for Learn,
@@ -93,13 +94,14 @@ export function Q({ tag, children, lang }: { tag?: string; children: ComponentCh
 
 /** A quiet timer for timed-style reading: how long this question has taken, against a target pace. */
 export function Pace({ target, lang }: { target: number; lang?: string }) {
+  const { lang: ui } = useCopy()
   const [s, setS] = useState(0)
   useEffect(() => { const t = setInterval(() => setS(x => x + 1), 1000); return () => clearInterval(t) }, [])
   const mmss = (v: number) => `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`
   const over = s > target
   return (
     <p class={'shs-pace' + (over ? ' over' : '')} role="timer" aria-live="off">
-      {lang === 'fil' ? `Oras: ${mmss(s)} · mithiin: ${mmss(target)}` : `Time: ${mmss(s)} · aim for ${mmss(target)}`}
+      {ui === 'fil' || lang === 'fil' ? `Oras: ${mmss(s)} · mithiin: ${mmss(target)}` : `Time: ${mmss(s)} · aim for ${mmss(target)}`}
     </p>
   )
 }
@@ -155,8 +157,9 @@ export function build(g: Gen): Engine {
 
 /** Key ideas, then a worked example revealed a step at a time, then one question to try with its solution. */
 function LearnFlow({ g, skill, c, focus, onDone, show }: { g: Gen; skill: Skill; c: any; focus?: Item; onDone: () => void; show: (v: string | number, it: Item) => string }) {
+  const { lessonLang } = useCopy()
   const lang = g.lang?.(c) ?? 'en'
-  const t = T[lang]
+  const t = T[lessonLang(lang)]
   const [ex] = useState<Item>(() => focus ?? g.make(skill, c))
   const [mine] = useState<Item>(() => {
     // A different question of the same kind to try.

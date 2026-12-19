@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Telling time (Grade 2): the hour, half past, quarter past and quarter to, on a clock with hands.
 // Concrete: turn the minute hand 15 minutes at a time and watch the hour hand creep along. Pictorial: the clock.
 // Abstract: digital time (3:45) and the words ("quarter to 4").
@@ -23,6 +24,12 @@ interface D { kind: Kind; t: T; q: Line; clocks?: T[]; k?: number; from?: T }
 
 const LETTERS = ['A', 'B', 'C']
 export const show = ({ h, m }: T) => `${h}:${String(m).padStart(2, '0')}`
+const timeWords = ({ h, m }: T) => {
+  if (m === 0) return `ganap na ika-${h}`
+  if (m === 15) return `labinlimang minuto makalipas ang ika-${h}`
+  if (m === 30) return `ika-${h} at kalahati`
+  return `labinlimang minuto bago mag-ika-${norm(h + 1)}`
+}
 const norm = (h: number) => ((h - 1 + 12) % 12) + 1
 const add = ({ h, m }: T, k: number): T => ({ h: norm(h + Math.floor((m + k) / 60)), m: (m + k) % 60 })
 /** How the time is said with numbers: "3 45", "3 o'clock". */
@@ -67,15 +74,17 @@ function make(skill: string, c: ClockContent): Item {
     return { skill, key: `l${answer}+${k}`, answer: ans, options: choices(ans, wrong), data: { kind, t: to, from, k, q: line(c.ask.later, { t: timeVal(c, from), k }) } satisfies D }
   }
   const q = kind === 'words' ? line(c.ask.words, { w: wordsVal(c, t) }) : line(c.ask.read)
+  if (kind === 'words') q.fil = `Aling oras ang ${timeWords(t)}?`
   return { skill, key: `${kind[0]}${answer}`, answer, options: choices(answer, misreads(c, t)), data: { kind, t, q } satisfies D }
 }
 
 /** A clock face with an hour hand and a minute hand. */
 export function ClockFace({ t, size = 150 }: { t: T; size?: number }) {
+  const { tr } = useCopy()
   const ha = ((t.h % 12) + t.m / 60) * 30, ma = t.m * 6
   const hand = (a: number, len: number) => `M50 50 L${(50 + len * Math.sin((a * Math.PI) / 180)).toFixed(1)} ${(50 - len * Math.cos((a * Math.PI) / 180)).toFixed(1)}`
   return (
-    <svg class="m23-clock" width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={`A clock. The short hand ${t.m ? `is between ${t.h} and ${norm(t.h + 1)}` : `points to ${t.h}`}. The long hand points to ${t.m / 5 || 12}.`}>
+    <svg class="m23-clock" width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={tr(`A clock. The short hand ${t.m ? `is between ${t.h} and ${norm(t.h + 1)}` : `points to ${t.h}`}. The long hand points to ${t.m / 5 || 12}.`, `Orasan. Ang maikling kamay ay ${t.m ? `nasa pagitan ng ${t.h} at ${norm(t.h + 1)}` : `nakaturo sa ${t.h}`}. Ang mahabang kamay ay nakaturo sa ${t.m / 5 || 12}.`)}>
       <circle cx="50" cy="50" r="46" fill="#fff6e0" stroke="#6b3f12" stroke-width="3" />
       {range(60).map(i => <path key={i} d={hand(i * 6, 44).replace('M50 50', `M${(50 + (i % 5 ? 42 : 40) * Math.sin((i * 6 * Math.PI) / 180)).toFixed(1)} ${(50 - (i % 5 ? 42 : 40) * Math.cos((i * 6 * Math.PI) / 180)).toFixed(1)}`)} stroke="#6b3f12" stroke-width={i % 5 ? 0.6 : 1.6} />)}
       {range(12).map(i => { const a = ((i + 1) * 30 * Math.PI) / 180; return <text key={i} x={50 + 33 * Math.sin(a)} y={50 - 33 * Math.cos(a) + 4} text-anchor="middle" font-size="11" font-weight="700" fill="#2b2118" font-family="system-ui, sans-serif">{i + 1}</text> })}
@@ -95,8 +104,13 @@ export const clockEngine: Engine = {
     if (x.kind === 'words') return <Q line={x.q} />
     return <Q line={x.q}><ClockFace t={x.t} /></Q>
   },
-  hint(item) {
+  hint(item, _, ui) {
     const x = item.data as D
+    if (ui === 'fil') {
+      if (x.kind === 'later') return `Iusog ng ${x.k} minuto ang mahabang kamay. Dagdagan ng isang oras kapag lumampas sa 12.`
+      if (x.kind === 'words') return 'Ang sangkapat ng oras ay 15 minuto. Ang kalahating oras ay 30 minuto.'
+      return 'Ang maikling kamay ang nagpapakita ng oras. Para sa minuto, bumilang nang tiglilima hanggang sa mahabang kamay.'
+    }
     if (x.kind === 'later') return `Move the long hand ${x.k} minutes. When it passes 12, the hour goes up by 1.`
     if (x.kind === 'words') return 'Quarter past is 15 minutes after the hour. Half past is 30. Quarter to is 15 minutes before the next hour.'
     return 'The short hand shows the hour: use the number it has just passed. The long hand shows the minutes: count by 5s.'
@@ -110,17 +124,18 @@ export const clockEngine: Engine = {
   },
   sheet: { how: 'Write the time. Isulat ang oras.', blank: true },
   speakOption: () => null,
-  print(item) {
+  print(item, ui) {
     const x = item.data as D
-    if (x.kind === 'read') return <span class="m23-print">What time is it? <ClockFace t={x.t} size={70} /></span>
-    if (x.kind === 'pick') return <span class="m23-print">Which clock shows {show(x.t)}? {x.clocks!.map((t, i) => <span key={i}>{LETTERS[i]} <ClockFace t={t} size={64} /></span>)}</span>
-    return <>{clockEngine.text(item)}</>
+    if (x.kind === 'read') return <span class="m23-print">{ui === 'fil' ? 'Anong oras na?' : 'What time is it?'} <ClockFace t={x.t} size={70} /></span>
+    if (x.kind === 'pick') return <span class="m23-print">{ui === 'fil' ? 'Aling orasan ang nagpapakita ng' : 'Which clock shows'} {show(x.t)}? {x.clocks!.map((t, i) => <span key={i}>{LETTERS[i]} <ClockFace t={t} size={64} /></span>)}</span>
+    return <>{ui === 'fil' ? x.q.fil : clockEngine.text(item)}</>
   },
   Learn: ClockLearn,
 }
 
 /** Set the clock 15 minutes at a time to a target time, then see the four times for one hour side by side. */
 function ClockLearn({ content: c, focus, onDone }: { content: ClockContent; focus?: Item; onDone: () => void }) {
+  const { tr } = useCopy()
   const [target] = useState<T>(() => {
     const t = (focus?.data as D | undefined)?.t ?? time(c)
     return t.m === 0 ? { h: t.h, m: pick([15, 30, 45]) } : t
@@ -136,8 +151,8 @@ function ClockLearn({ content: c, focus, onDone }: { content: ClockContent; focu
         <ClockFace t={t} size={180} />
         <div class="eq">{show(t)}</div>
         <div class="m23-ops">
-          <button type="button" class="btn alt" disabled={t.m === 0} onClick={() => move(-15 + 720)}>{c.learn.back}</button>
-          <button type="button" class="btn sun" disabled={done} onClick={() => move(15)}>{c.learn.go}</button>
+          <button type="button" class="btn alt" disabled={t.m === 0} onClick={() => move(-15 + 720)}>{tr(c.learn.back, '−15 minuto')}</button>
+          <button type="button" class="btn sun" disabled={done} onClick={() => move(15)}>{tr(c.learn.go, '+15 minuto')}</button>
         </div>
         {done && <Q line={line(c.learn.done, { t: timeVal(c, t), w: wordsVal(c, t) })} />}
         <NextBtn ok={done} onClick={() => setPage(1)} />
@@ -155,7 +170,7 @@ function ClockLearn({ content: c, focus, onDone }: { content: ClockContent; focu
             <button key={x.m} type="button" class="m23-tile" onClick={() => say(w.parts)}>
               <ClockFace t={x} size={86} />
               <b>{show(x)}</b>
-              <small>{w.text}</small>
+              <small>{tr(w.text, timeWords(x))}</small>
             </button>
           )
         })}

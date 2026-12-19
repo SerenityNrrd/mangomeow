@@ -1,3 +1,4 @@
+import { useCopy } from '../Language'
 // Phonics: hear each sound, blend, then pick the word that matches the sounds.
 import { useEffect, useState } from 'preact/hooks'
 import { speak } from '../lib/speak'
@@ -35,32 +36,34 @@ export const phonicsEngine: Engine = {
 }
 
 function PhonicsAsk({ item }: { item: Item }) {
+  const { tr } = useCopy()
   const word: string = item.data.word
   useEffect(() => { const t = setTimeout(() => speak(word), 300); return () => clearTimeout(t) }, [item.key])
   return (
     <>
-      <h3>Which word is this?</h3>
-      <button class="btn alt hear" onClick={() => speak(word)}>Hear it again</button>
+      <h3>{tr('Which word is this?', 'Anong salita ito?')}</h3>
+      <button class="btn alt hear" onClick={() => speak(word)}>{tr('Hear it again', 'Pakinggan muli')}</button>
       <p class="sounds">{sounds(word)}</p>
     </>
   )
 }
 
 function PhonicsLearn({ content, focus, onDone }: { skill: Skill; content: PhonicsContent; focus?: Item; onDone: () => void }) {
+  const { tr, lang } = useCopy()
   const [intro] = useState(() => focus?.data.word ?? shuffle(content.words)[0])
   const [heard, setHeard] = useState(0)
   const letters = [...intro]
   return (
     <div class="stage">
-      <h3>Tap each letter to hear its sound</h3>
-      <p>Pindutin ang bawat titik.</p>
+      <h3>{tr('Tap each letter to hear its sound', 'Pindutin ang bawat titik para marinig ang tunog nito.')}</h3>
+      {lang === 'en' && <p lang="fil">Pindutin ang bawat titik.</p>}
       <div class="letters">
         {letters.map((l, i) => (
           <button key={i} class={heard > i ? 'h' : ''} onClick={() => { speak(SOUND[l]?.[1] ?? l); if (i === heard) { setHeard(heard + 1); if (heard + 1 === letters.length) setTimeout(() => speak(intro), 900) } }}>{l}</button>
         ))}
       </div>
-      <p class="say">{heard >= letters.length ? `Now blend: ${sounds(intro)} … ${intro}!` : sounds(intro)}</p>
-      <button class="btn next" disabled={heard < letters.length} onClick={onDone}>Now you try</button>
+      <p class="say">{heard >= letters.length ? tr(`Now blend: ${sounds(intro)} … ${intro}!`, `Pagsamahin ang mga tunog, ${sounds(intro)} … ${intro}!`) : sounds(intro)}</p>
+      <button class="btn next" disabled={heard < letters.length} onClick={onDone}>{tr('Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

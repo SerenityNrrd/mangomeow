@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // AB patterns (Pre-K2): mangga, saging, mangga, saging … what comes next? Units are pictures, colors or shapes.
 // Learn chants the pattern aloud, one touch per unit, then shows how to find the next one.
 import { useState } from 'preact/hooks'
@@ -81,6 +82,7 @@ export const patternEngine: Engine = {
 
 /** Chant a pattern one touch at a time, then touch the "?" to see and hear what comes next. */
 function PatternLearn({ content: k, focus, onDone }: { content: PatternContent; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const f = focus?.data as Q | undefined
   const [seq] = useState(() => {
     const pair: [string, string] = f ? [f.seq[0].id, f.seq[1].id] : randomPair(k)
@@ -101,7 +103,7 @@ function PatternLearn({ content: k, focus, onDone }: { content: PatternContent; 
             </button>
           ))}
         </div>
-        {said === shown.length && <button class="btn alt" onClick={() => chant(6)}>Say it all · Sabihin lahat</button>}
+        {said === shown.length && <button class="btn alt" onClick={() => chant(6)}>{copy('Say it all · Sabihin lahat', 'Sabihin lahat')}</button>}
         <NextBtn ok={said === shown.length} onClick={() => setStep(1)} />
       </div>
     )

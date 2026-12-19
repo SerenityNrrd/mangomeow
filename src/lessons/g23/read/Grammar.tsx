@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Sentences: naming words and action words (nouns and verbs, Grade 2), and verb tenses (past, present, right now; Grade 3).
 // Content says which: `kind: 'pos'` or `kind: 'tense'`. Questions are built from parts at random, so rounds differ:
 //   pos    find the naming word or action word in a sentence, pick one from a list, or fill a blank with the kind that fits
@@ -126,6 +127,7 @@ function GrammarLearn(p: { content: GrammarContent; focus?: Item; onDone: () => 
 
 /** The two kinds of word, then a sentence to tap word by word to see which kind each one is. */
 function PosLearn({ content: c, focus, onDone }: { content: PosContent; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const [s] = useState(() => {
     const fromFocus = focus?.data.sentence ? c.sentences.find(x => x.s === focus.data.sentence || blankOut(x.s, String(focus.answer)) === focus.data.sentence) : undefined
     return fromFocus ?? any(c.sentences)
@@ -136,39 +138,41 @@ function PosLearn({ content: c, focus, onDone }: { content: PosContent; focus?: 
   const clean = (w: string) => w.replace(/[.,!?]/g, '')
   const kindOf = (w: string) => (s.n.includes(clean(w)) ? 'n' : s.v.includes(clean(w)) ? 'v' : '')
   const need = words.map((w, i) => (kindOf(w) ? i : -1)).filter(i => i >= 0)
-  const done = need.every(i => tapped.includes(i))
+  const found = need.filter(i => tapped.includes(i)).length
+  const done = found === need.length
   const color = (x: PosSentence) => x.s.split(' ').map((w, i) => {
     const k = x.n.includes(clean(w)) ? 'n' : x.v.includes(clean(w)) ? 'v' : ''
     return <span key={i} class={k ? 'r23-' + k : ''}>{w} </span>
   })
   return (
     <div class="stage">
-      <h3>Naming words and action words</h3>
+      <h3>{copy('Naming words and action words', 'Mga pangngalan at pandiwa')}</h3>
       <ul class="r23-rules">
-        <li><b class="r23-n">Naming word</b> (noun): a person, animal, place or thing. Lola, dog, school, mango.</li>
-        <li><b class="r23-v">Action word</b> (verb): what someone or something does. runs, eats, sings.</li>
+        <li><b class="r23-n">{copy('Naming word', 'Pangngalan')}</b> {copy('(noun): a person, animal, place or thing. Lola, dog, school, mango.', '(noun) ang tawag sa tao, hayop, lugar o bagay. Lola, dog, school, mango.')}</li>
+        <li><b class="r23-v">{copy('Action word', 'Salitang kilos')}</b> {copy('(verb): what someone or something does. runs, eats, sings.', '(verb) ang ginagawa ng tao o bagay. runs, eats, sings.')}</li>
       </ul>
       <p class="r23-sent">{color(example)}</p>
-      <p>Now tap every word in this sentence. Find all the naming words and action words.</p>
+      <p>{copy('Now tap every word in this sentence. Find all the naming words and action words.', 'Pindutin ang bawat salita sa pangungusap. Hanapin ang lahat ng pangngalan at pandiwa.')}</p>
       <p class="r23-sent r23-tapwords">
         {words.map((w, i) => {
           const k = kindOf(w)
           const shown = tapped.includes(i)
           return (
             <button key={i} class={'r23-tapword' + (shown && k ? ' r23-' + k : '') + (shown && !k ? ' plain' : '')} onClick={() => !shown && setTapped([...tapped, i])}>
-              {w}{shown && <small>{k === 'n' ? 'naming' : k === 'v' ? 'action' : '—'}</small>}
+              {w}{shown && <small>{k === 'n' ? copy('naming', 'pangngalan') : k === 'v' ? copy('action', 'pandiwa') : '—'}</small>}
             </button>
           )
         })}
       </p>
-      <p class="say">{done ? 'You found them all. Magaling!' : `${need.filter(i => tapped.includes(i)).length} of ${need.length} found`}</p>
-      <button class="btn next" disabled={!done} onClick={onDone}>Now you try</button>
+      <p class="say">{done ? copy('You found them all. Magaling!', 'Nahanap mo silang lahat. Magaling!') : copy(`${found} of ${need.length} found`, `Nahanap mo ang ${found} sa ${need.length}.`)}</p>
+      <button class="btn next" disabled={!done} onClick={onDone}>{copy('Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }
 
 /** Time words and the verb that goes with them, shown with one verb (the missed one, when reteaching). */
 function TenseLearn({ content: c, focus, onDone }: { content: TenseContent; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const [v] = useState(() => {
     const f = focus ? c.verbs.find(x => [x.base, x.s, x.ed, x.ing].includes(String(focus.answer)) || (focus.data.sentence ?? '').includes(` ${x.rest}.`)) : undefined
     return f ?? any(c.verbs)
@@ -182,8 +186,8 @@ function TenseLearn({ content: c, focus, onDone }: { content: TenseContent; focu
   ]
   return (
     <div class="stage">
-      <h3>When does it happen?</h3>
-      <p>The time word tells you which action word to use.</p>
+      <h3>{copy('When does it happen?', 'Kailan ito nangyayari?')}</h3>
+      <p>{copy('The time word tells you which action word to use.', 'Ang salitang nagsasaad ng oras ang magsasabi kung aling pandiwa ang gagamitin.')}</p>
       <div class="r23-tense">
         {rows.slice(0, step + 1).map(([time, s, why]) => (
           <div key={time} class="r23-trow">
@@ -194,8 +198,8 @@ function TenseLearn({ content: c, focus, onDone }: { content: TenseContent; focu
         ))}
       </div>
       {step < rows.length - 1
-        ? <button class="btn next" onClick={() => setStep(step + 1)}>Next</button>
-        : <button class="btn next" onClick={onDone}>Now you try</button>}
+        ? <button class="btn next" onClick={() => setStep(step + 1)}>{copy('Next', 'Susunod')}</button>
+        : <button class="btn next" onClick={onDone}>{copy('Now you try', 'Ikaw naman')}</button>}
     </div>
   )
 }

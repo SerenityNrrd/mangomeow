@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Word parts: a root word and what is added to it. English prefixes and suffixes (un- re-, -s -ed -ing),
 // Filipino panlapi (mag-, -um-, -in-), pag-uulit (araw-araw, tatakbo), and the letters of borrowed words (c f j q v x z).
 // Questions, picked at random from what each word allows:
@@ -195,6 +196,7 @@ const Segs = ({ segs, big }: { segs: Seg[]; big?: boolean }) => (
 )
 
 function PartsAsk({ item }: { item: Item }) {
+  const { lessonLang } = useCopy()
   const { kind, lang, w, prompt } = item.data as { kind: Kind; lang: Lang; w: string; prompt: string }
   const say = (): Say => (kind === 'letter' ? [[w, lang]] : [])
   useSay(say, item.key)
@@ -203,7 +205,7 @@ function PartsAsk({ item }: { item: Item }) {
     return (
       <>
         <h3>{prompt}</h3>
-        <p class="r23-word" aria-label={segs.map(s => (s.added ? tr(lang, 'blank', 'patlang') : s.t)).join(', ')}>
+        <p class="r23-word" aria-label={segs.map(s => (s.added ? tr(lessonLang(lang), 'blank', 'patlang') : s.t)).join(', ')}>
           {segs.map((s, i) => (s.added ? <span key={i} class="r23-gap" aria-hidden="true">?</span> : <span key={i} aria-hidden="true">{s.t}</span>))}
         </p>
         <HearBtn say={say} lang={lang} />
@@ -228,6 +230,7 @@ function partsChips(item: Item) {
 
 /** What each part does, then three words taken apart (the missed one first, when reteaching). */
 function PartsLearn({ content: c, focus, onDone }: { content: PartsContent; focus?: Item; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const lang = c.lang
   const voiced = new Set(partsPhrases(c)[lang])
   const [list] = useState(() => {
@@ -242,11 +245,11 @@ function PartsLearn({ content: c, focus, onDone }: { content: PartsContent; focu
   if (step < 0) {
     return (
       <div class="stage">
-        <h3>{tr(lang, 'Word parts', 'Mga bahagi ng salita')}</h3>
+        <h3>{tr(lessonLang(lang), 'Word parts', 'Mga bahagi ng salita')}</h3>
         <ul class="r23-rules">
           {c.affixes.map(a => <li key={a.a}><b class="r23-add">{a.a}</b> {a.how}</li>)}
         </ul>
-        <button class="btn next" onClick={() => setStep(0)}>{tr(lang, 'See some words', 'Tingnan ang mga halimbawa')}</button>
+        <button class="btn next" onClick={() => setStep(0)}>{tr(lessonLang(lang), 'See some words', 'Tingnan ang mga halimbawa')}</button>
       </div>
     )
   }
@@ -255,14 +258,14 @@ function PartsLearn({ content: c, focus, onDone }: { content: PartsContent; focu
   const hear = () => { if (voiced.has(p.w)) speak(p.w, lang); setSeen(true) }
   return (
     <div class="stage">
-      <h3>{tr(lang, 'Tap the word to hear it', 'Pindutin ang salita para marinig')}</h3>
+      <h3>{tr(lessonLang(lang), 'Tap the word to hear it', 'Pindutin ang salita para marinig')}</h3>
       <button class="r23-wordbtn" onClick={hear}><Segs segs={segs} big /></button>
-      {p.root && <p>{tr(lang, 'Root word', 'Salitang-ugat')}: <b class="r23-root">{p.root}</b>{(p.aff ?? []).length > 0 && <> · {tr(lang, 'added', 'idinagdag')}: <b class="r23-add">{(p.aff ?? []).join(', ')}</b></>}</p>}
-      {p.letter && <p>{tr(lang, 'Borrowed letter', 'Hiram na titik')}: <b class="r23-add">{p.letter}</b></p>}
-      {p.mean && <p class="r23-tip">{tr(lang, 'It means', 'Ibig sabihin')}: {p.mean}</p>}
-      <p class="say">{tr(lang, `Word ${step + 1} of ${list.length}`, `Salita ${step + 1} sa ${list.length}`)}</p>
+      {p.root && <p>{tr(lessonLang(lang), 'Root word', 'Salitang-ugat')}: <b class="r23-root">{p.root}</b>{(p.aff ?? []).length > 0 && <> · {tr(lessonLang(lang), 'added', 'idinagdag')}: <b class="r23-add">{(p.aff ?? []).join(', ')}</b></>}</p>}
+      {p.letter && <p>{tr(lessonLang(lang), 'Borrowed letter', 'Hiram na titik')}: <b class="r23-add">{p.letter}</b></p>}
+      {p.mean && <p class="r23-tip">{tr(lessonLang(lang), 'It means', 'Ibig sabihin')}: {p.mean}</p>}
+      <p class="say">{tr(lessonLang(lang), `Word ${step + 1} of ${list.length}`, `Salita ${step + 1} sa ${list.length}`)}</p>
       <button class="btn next" disabled={!seen} onClick={() => { if (step + 1 < list.length) { setStep(step + 1); setSeen(false) } else onDone() }}>
-        {step + 1 < list.length ? tr(lang, 'Next word', 'Susunod na salita') : tr(lang, 'Now you try', 'Ikaw naman')}
+        {step + 1 < list.length ? tr(lessonLang(lang), 'Next word', 'Susunod na salita') : tr(lessonLang(lang), 'Now you try', 'Ikaw naman')}
       </button>
     </div>
   )

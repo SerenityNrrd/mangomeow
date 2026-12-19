@@ -1,3 +1,4 @@
+import { filScience } from './fil'
 // Lesson engines for Grade 3 to 6 science, by the name a skill's `lesson` uses. All four make questions the same way
 // (core.tsx: a skill's pack content mixes sorting, labelled drawings, "why" questions, short texts and circuits);
 // they differ in the hands-on step of Learn:
@@ -14,7 +15,7 @@ import './s36.css'
 const engine = (play: PlayKind): Engine => ({
   items: (skill, c: SciContent, n) => makeItems(skill.id, c, n),
   Ask,
-  hint: it => it.data.why,
+  hint: (it, _, ui) => ui === 'fil' ? filScience(it.data.why) : it.data.why,
   text,
   sheet: { how: 'Read each question. Circle the best answer. Basahin ang bawat tanong. Bilugan ang pinakamahusay na sagot.', blank: false },
   option: (v, it) => h(Opt, { v, item: it }),

@@ -1,6 +1,26 @@
 // Translate known application and server responses at render time, even after an error is shown.
 const messages: Record<string, string> = {
+  "Type a nickname first. Isulat muna ang palayaw.": "Ilagay muna ang palayaw mo.",
+  "Choose a level. A grown-up can change it later.": "Pumili ng antas. Puwede itong palitan ng nakatatanda mamaya.",
+  "Type your seat number too. Your teacher gave it to you with the class code.": "Ilagay din ang numero ng upuan na ibinigay ng guro kasama ng code ng klase.",
+  "That class code was not found. Check it with your teacher.": "Walang klase na may ganyang code. Itanong ito sa guro mo.",
+  "No signal right now. Leave the class code empty and add it later.": "Walang signal ngayon. Iwanang blangko ang code ng klase at idagdag ito mamaya.",
+  "Could not reach the server to delete shared data. Try again when online.": "Hindi makakonekta sa server para burahin ang ibinahaging datos. Subukan muli kapag may internet.",
   "Get this lesson from your teacher in Classroom sharing.": "Kunin ang araling ito sa guro sa Bahaginan sa klase.",
+  "This lesson isn't on your phone yet. Next time you're on Wi-Fi, tap \"Get this week's lessons\".": "Wala pa sa telepono ang araling ito. Kapag may Wi-Fi na, pindutin ang “Kunin ang mga aralin ngayong linggo”.",
+  "The download stopped. Try again when the signal is stronger.": "Naputol ang pag-download. Subukan muli kapag mas malakas na ang signal.",
+  "The parent or guardian needs to tick the box.": "Kailangang lagyan ng tsek ng magulang o tagapag-alaga ang kahon.",
+  "Could not send.": "Hindi maipadala.",
+  "Could not reach the server. Check your signal and try again.": "Hindi makakonekta sa server. Suriin ang signal at subukan muli.",
+  "Could not save. Check your signal and try again.": "Hindi mai-save. Suriin ang signal at subukan muli.",
+  "Could not delete the class. Check your signal and try again.": "Hindi mabura ang klase. Suriin ang signal at subukan muli.",
+  "Could not make the class. Check your signal and try again.": "Hindi magawa ang klase. Suriin ang signal at subukan muli.",
+  "Could not sign in.": "Hindi makapag-sign in.",
+  "If that email saved a child on MangoMeow, the sign-in links are on their way. Check the inbox and spam folder.": "Kung ginamit ang email na iyon sa pag-iimbak ng tala ng bata, paparating na ang mga link sa pag-sign in. Tingnan ang inbox at spam folder.",
+  "Could not send. Check your signal.": "Hindi maipadala. Suriin ang signal.",
+  "No signal. Open the link again when you are online.": "Walang signal. Buksan muli ang link kapag may internet na.",
+  "Could not get this unit. Check your signal and try again.": "Hindi makuha ang aralin. Suriin ang signal at subukan muli.",
+  "This unit has no lesson plan yet.": "Wala pang plano para sa araling ito.",
   "Could not check storage on this phone. Try again before saving.": "Hindi masuri ang espasyo sa telepono. Subukan muli bago magtabi.",
   "Free up storage on this phone, then try again.": "Magbakante ng espasyo sa teleponong ito at subukan muli.",
   "The lesson files do not match this app. Check for an app update on Wi-Fi.": "Hindi tugma ang mga aralin sa app. Tingnan sa Wi-Fi kung may bagong bersyon.",
@@ -26,8 +46,21 @@ const messages: Record<string, string> = {
   "Sharing ended. Start again for a new code.": "Tapos na ang pagbabahagi. Magsimula muli para sa bagong code.",
   "Check your Wi-Fi and try again.": "Suriin ang Wi-Fi at subukan muli.",
   "Use the temporary sharing code shown in your teacher’s app.": "Gamitin ang pansamantalang code na makikita sa app ng guro.",
+  "Email is not set up on this server yet": "Hindi pa nakahanda ang email sa server na ito.",
+  "Too many tries. Wait 10 minutes.": "Napakaraming pagsubok. Maghintay ng 10 minuto.",
+  "Check the email address and tick the box": "Suriin ang email at lagyan ng tsek ang kahon.",
+  "This link has expired. Ask for a new one in the app.": "Paso na ang link na ito. Humingi ng bago sa app.",
+  "This learner was deleted.": "Nabura na ang tala ng mag-aaral na ito.",
+  "That code was not found. Check each letter and number.": "Walang ganyang code. Suriin ang bawat titik at numero.",
+  "Check the email address": "Suriin ang email.",
+  "Class not found or wrong teacher key": "Walang ganitong klase o mali ang susi ng guro.",
+  "Class or seat not found": "Hindi makita ang klase o upuan.",
+  "Could not sign in. Check your signal.": "Hindi makapag-sign in. Suriin ang signal.",
+  "No learner on this phone": "Walang mag-aaral sa teleponong ito.",
+  "Failed to fetch": "Hindi makakonekta. Suriin ang signal."
 }
-
 export function filMessage(text: string) {
+  const seat = /^Seat (\d+) is not in this class\. Check the number with your teacher\.$/.exec(text)
+  if (seat) return `Walang upuang bilang ${seat[1]} sa klaseng ito. Itanong ang numero sa guro mo.`
   return Object.hasOwn(messages, text) ? messages[text] : text
 }

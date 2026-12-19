@@ -1,3 +1,4 @@
+import { useCopy } from '../Language'
 // Tracing letters and numerals ('trace'): watch how it is written, then trace it with a finger, stylus or mouse
 // over a faint guide on writing lines. The check (lib/trace.ts) is rough and kind: near the guide, all of it,
 // roughly in the right order and direction. A child who can't trace can skip to tapping the right one instead.
@@ -84,8 +85,9 @@ function Guide({ f, next, demo }: { f: Frame; next?: number; demo?: number }) {
  * in a check or test, the third try counts. A right shape in the wrong order passes on the third try too.
  */
 export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip }: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void; sayTip?: (text: string, lang: Lang) => void }) {
+  const { tr } = useCopy()
   const g: string = item.data.g
-  const tl: Lang = item.data.tip
+  const tl: Lang = tr(item.data.tip, 'fil')
   const tips = TRACE_TIPS[tl]
   const [f] = useState(() => frame(g)!)
   const cv = useRef<HTMLCanvasElement>(null)
@@ -96,7 +98,7 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip }: { item:
   const [strokes, setStrokes] = useState(0)
   const [tries, setTries] = useState(0)
   const reactToAnswer = useContext(AnswerSignal)
-  const [msg, setMsg] = useState('')
+  const [msg, setMsg] = useState<'' | 'start' | 'more' | 'stay'>('')
   const [demo, setDemo] = useState(0)
   const graded = mode !== 'practice'
 
@@ -149,8 +151,9 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip }: { item:
     paint()
     if (graded && n >= 3) { setMsg(''); onAnswer(''); return }
     reactToAnswer(false)
-    const tip = res.verdict === 'order' ? tips.start : res.verdict === 'short' ? tips.more : tips.stay
-    setMsg(tip)
+    const reason = res.verdict === 'order' ? 'start' : res.verdict === 'short' ? 'more' : 'stay'
+    const tip = tips[reason]
+    setMsg(reason)
     if (sayTip) sayTip(tip, tl)
     else speakAll([[YOUNG_PHRASES.fil[2], 'fil'], [tip, tl]])
     // Show the strokes again after a wrong start, so the order can be seen.
@@ -203,7 +206,7 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip }: { item:
             <button class="btn alt" disabled={!strokes} onClick={clear}>{tl === 'fil' ? 'Burahin' : 'Clear'}</button>
             <button class="btn" disabled={!strokes} onClick={check}>{tl === 'fil' ? 'Tapos na' : 'Done'}</button>
           </div>
-          <p class="note tr-msg" aria-live="polite">{msg}</p>
+          <p class="note tr-msg" aria-live="polite">{msg && tips[msg]}</p>
           <button class={'linkbtn tr-skip' + (tries >= 2 ? ' show' : '')} onClick={onSkip}>
             {tl === 'fil' ? `Hindi makabakas? Piliin na lang ang ${g}.` : `Can't trace? Pick the ${isNumeral(g) ? 'number' : 'letter'} instead.`}
           </button>
@@ -214,6 +217,7 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip }: { item:
 }
 
 function TraceAsk({ item, picking }: { item: Item; picking?: boolean }) {
+  const { lang: ui } = useCopy()
   // After "Can't trace?", the child picks the form from the choices, so the heading and voice say "Find", not "Trace".
   const ask: [string, Lang] = picking ? item.data.pick : item.data.ask
   const tl: Lang = item.data.tip
@@ -224,8 +228,8 @@ function TraceAsk({ item, picking }: { item: Item; picking?: boolean }) {
     : (l === 'fil' ? `Isulat ang ${formName(g, 'fil')}` : `Trace the ${formName(g, 'en')}`)
   return (
     <>
-      <h3>{title(tl)}</h3>
-      <p class="note">{title(other(tl))}</p>
+      <h3>{title(ui === 'fil' ? ui : tl)}</h3>
+      {ui === 'en' && <p class="note">{title(other(tl))}</p>}
       <HearBtn say={() => [ask]} lang={tl} />
     </>
   )
@@ -233,8 +237,9 @@ function TraceAsk({ item, picking }: { item: Item; picking?: boolean }) {
 
 /** Learn: tap a letter to watch it being written, stroke by stroke, with its numbers and arrows. */
 function TraceLearn({ content: c, focus, onDone }: { content: TraceContent; focus?: Item; onDone: () => void }) {
+  const { lang: ui } = useCopy()
   const forms = traceForms(c)
-  const tl = tipLang(c)
+  const tl = ui === 'fil' ? ui : tipLang(c)
   const tips = TRACE_TIPS[tl]
   const [at, setAt] = useState<string>(() => (focus?.answer as string) ?? forms[0])
   const [seen, setSeen] = useState<string[]>([])
@@ -250,12 +255,12 @@ function TraceLearn({ content: c, focus, onDone }: { content: TraceContent; focu
   return (
     <div class="stage">
       <h3>{tips.learn}</h3>
-      <p class="note">{TRACE_TIPS[other(tl)].learn}</p>
+      {ui === 'en' && <p class="note">{TRACE_TIPS[other(tl)].learn}</p>}
       {f && <div class="tr-board learn" style={{ width: `min(100%, calc(min(34vh, 260px) * ${(f.w / f.h).toFixed(3)}))`, aspectRatio: `${f.w} / ${f.h}` }}><Guide f={f} demo={demo} /></div>}
       <button class="btn alt" onClick={() => show(at)}>{tl === 'fil' ? 'Panoorin ulit' : 'Watch again'}</button>
       <div class="tr-picker">
         {forms.map(g => (
-          <button key={g} aria-label={formName(g, 'en')} aria-pressed={g === at}
+          <button key={g} aria-label={formName(g, ui)} aria-pressed={g === at}
             class={(seen.includes(g) ? 'h' : '') + (focus?.answer === g && !seen.includes(g) ? ' er-focus' : '')} onClick={() => show(g)}>
             <span class="tr-let">{g}</span>
           </button>
@@ -288,8 +293,8 @@ export const traceEngine: Engine = {
   },
   Ask: TraceAsk,
   // A child who skipped tracing is picking from the choices, so the tracing tip (green dot, arrows) no longer fits.
-  hint: (it, picking) => {
-    const tl: Lang = it.data.tip
+  hint: (it, picking, ui) => {
+    const tl: Lang = ui === 'fil' ? ui : it.data.tip
     if (!picking) return TRACE_TIPS[tl].start
     return tl === 'fil' ? `Tingnan ulit, saka hanapin ang ${formName(it.data.g, 'fil')}.` : `Look again, then find the ${formName(it.data.g, 'en')}.`
   },
@@ -310,6 +315,7 @@ const ROW = 900
  * (each with a dot where every stroke starts), then empty boxes to write it alone.
  */
 export function TraceRow({ text }: { text: string }) {
+  const { lang, tr } = useCopy()
   const g = glyph(text)
   if (!g) return null
   const gw = g.maxX - g.minX
@@ -321,9 +327,9 @@ export function TraceRow({ text }: { text: string }) {
   const top = Math.min(-32, g.minY - 28), bottom = tail ? TAIL + 12 : 118
   const at = (k: number) => 12 + k * slot + (slot - gw) / 2
   const model = placed(g, at(0))
-  const name = formName(text, 'en')
+  const name = formName(text, lang)
   return (
-    <svg class="tr-row" viewBox={`0 ${top} ${ROW} ${bottom - top}`} role="img" aria-label={`${name}: one to look at, ${copies} to trace, ${boxes} boxes to write it alone`}>
+    <svg class="tr-row" viewBox={`0 ${top} ${ROW} ${bottom - top}`} role="img" aria-label={tr(`${name}: one to look at, ${copies} to trace, ${boxes} boxes to write it alone`, `${name}, isang halimbawa, ${copies} na babakasin, ${boxes} kahon para isulat nang mag-isa`)}>
       <Lines x0={0} x1={ROW} tail={tail} />
       {model.map((s, i) => <path key={'m' + i} class="tr-model" d={pathD(s)} />)}
       <Marks strokes={model} small />

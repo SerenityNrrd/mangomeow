@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Shared pieces for the Grade 2 and 3 reading engines: picking helpers, the "Hear it" button,
 // and the two-language wording. Every phrase an engine says must be listed in its lesson's `say` in the pack;
 // each engine exports a `...Phrases(content)` function that lists them, so the pack can be checked.
@@ -46,7 +47,8 @@ const Speaker = () => (
 
 /** A button that says something again: the word, the sound, or a whole story sentence by sentence. */
 export function HearBtn({ say, lang, label }: { say: () => Say; lang: Lang; label?: string }) {
-  return <button class="btn alt hear r23-hear" onClick={() => speakAll(say())}><Speaker />{label ?? tr(lang, 'Hear it again', 'Pakinggan muli')}</button>
+  const { lessonLang } = useCopy()
+  return <button class="btn alt hear r23-hear" onClick={() => speakAll(say())}><Speaker />{label ?? tr(lessonLang(lang), 'Hear it again', 'Pakinggan muli')}</button>
 }
 
 /** A word as an answer choice: smaller type than the default, so long words fit three across on a phone. */

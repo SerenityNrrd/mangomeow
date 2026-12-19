@@ -2,13 +2,14 @@ import { useState } from 'preact/hooks'
 import { Link } from '../app'
 import { Drawing } from '../Art'
 import { Icon } from '../Sketch'
+import { filSkills } from '../lib/skill-copy'
 import { useCopy } from '../Language'
 import { SKILLS, STAGES, type Subject } from '../lib/skills'
 import { getLearner, learnerStage } from '../lib/store'
 
 /** Browse without changing the learner's level or unlocking course work. */
 export function Directory({ paper = false }: { paper?: boolean } = {}) {
-  const { tr } = useCopy()
+  const { tr, lang, gradeName, ages, skillTitle, skillSub } = useCopy()
   const [grade, select] = useState<string>(
     () => new URLSearchParams(location.search).get('grade') ?? (paper ? '' : learnerStage(getLearner())),
   )
@@ -23,7 +24,7 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
     (s) =>
       s.lesson &&
       (!grade || grade === s.stage) &&
-      (s.title + ' ' + s.sub + ' ' + s.lesson).toLowerCase().includes(query.trim().toLowerCase()),
+      [s.title, s.sub, ...(filSkills[s.id] ?? []), s.lesson].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   )
   return (
     <section class="page-row compact directory">
@@ -52,7 +53,7 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
             <option value="">{tr('All grades', 'Lahat ng baitang')}</option>
             {STAGES.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.title} · {s.ages}
+                {gradeName(s.id)} · {ages(s.ages)}
               </option>
             ))}
           </select>
@@ -72,7 +73,7 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
         if (!list.length) return null
         return (
           <div class="catalog" key={stage.id}>
-            <h2>{stage.title}</h2>
+            <h2>{gradeName(stage.id)}</h2>
             {subjects.map(([subject, label]) => {
               const units = list.filter((s) => s.subject === subject)
               if (!units.length) return null
@@ -84,9 +85,9 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
                   <ul>
                     {units.map((s) => (
                       <li key={s.id}>
-                        <div lang={s.subject === 'fil' ? 'fil' : 'en'}>
-                          <Link href={(paper ? '/worksheet' : '/try') + '?unit=' + s.id}>{s.title}</Link>
-                          <span>{s.sub}</span>
+                        <div lang={s.subject === 'fil' ? 'fil' : lang}>
+                          <Link href={(paper ? '/worksheet' : '/try') + '?unit=' + s.id}>{skillTitle(s)}</Link>
+                          <span>{skillSub(s)}</span>
                         </div>
                         {!paper && <Link href={'/worksheet?unit=' + s.id}>{tr('Worksheet', 'Pagsasanay')}</Link>}
                         <Link href={'/plan?unit=' + s.id}>{tr('Lesson plan', 'Plano')}</Link>

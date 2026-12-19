@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Shared pieces for the early math engines (Pre-K1, Pre-K2, Kindergarten).
 // Pre-readers hear every instruction: the words live in the lesson pack (so each has a recorded clip),
 // never in this code. Numbers are said in English, as many Filipino homes and schools count.
@@ -25,14 +26,21 @@ export function sayBoth(p: Say, n?: number) {
 
 /** The spoken instruction: said when it appears, again on the big button. The words are shown too, for the grown-up. */
 export function Hear({ say, n, secret }: { say: Say; n?: number; secret?: boolean }) {
-  useEffect(() => { const t = setTimeout(() => sayBoth(say, n), 350); return () => clearTimeout(t) }, [say.fil, n])
+  const { lang, tr } = useCopy()
+  const play = () => {
+    if (lang === 'en') return sayBoth(say, n)
+    const parts: [string, Lang][] = [[say.fil, 'fil']]
+    if (n !== undefined) parts.push([String(n), 'en'])
+    speakAll(parts)
+  }
+  useEffect(() => { const t = setTimeout(play, 350); return () => clearTimeout(t) }, [say.fil, n, lang])
   // `secret`: the number is the answer to find, so it is heard but not shown.
   const tail = n === undefined || secret ? '' : ` ${n}`
   return (
     <div class="em-hear">
       <h3 lang="fil">{say.fil}{tail}</h3>
-      <p class="note">{say.en}{tail}</p>
-      <button class="btn alt em-again" onClick={() => sayBoth(say, n)}><Ear /> Hear it again · Pakinggan muli</button>
+      {lang === 'en' && <p class="note">{say.en}{tail}</p>}
+      <button class="btn alt em-again" onClick={play}><Ear /> {tr('Hear it again · Pakinggan muli', 'Pakinggan muli')}</button>
     </div>
   )
 }
@@ -71,6 +79,7 @@ export function NumCard({ n, dots }: { n: number; dots?: boolean }) {
 export function Things({ thing, n, size = 40, marks, numbers, onTap, crossed = 0 }: {
   thing: Thing; n: number; size?: number; marks?: number[]; numbers?: boolean; onTap?: (i: number) => void; crossed?: number
 }) {
+  const { tr } = useCopy()
   return (
     // Five to a row: each picture takes its size plus padding (at least 44px, the touch target) plus the gap.
     <div class="em-things" style={{ maxWidth: `${(Math.max(size + 6, 44) + 4) * 5}px` }}>
@@ -84,7 +93,7 @@ export function Things({ thing, n, size = 40, marks, numbers, onTap, crossed = 0
           </>
         )
         return onTap && !m && !x
-          ? <button key={i} class={'em-t' + (x ? ' x' : '')} aria-label={`Count this ${thing.alt}`} onClick={() => onTap(i)}>{body}</button>
+          ? <button key={i} class={'em-t' + (x ? ' x' : '')} aria-label={tr(`Count this ${thing.alt}`, `Bilangin ang larawang ito (${i + 1})`)} onClick={() => onTap(i)}>{body}</button>
           : <span key={i} class={'em-t' + (m ? ' on' : '') + (x ? ' x' : '')}>{body}</span>
       })}
     </div>
@@ -129,7 +138,8 @@ export const SHAPE_COLORS = ['#ffc233', '#f08a6c', '#6dc08b', '#e8a64a', '#d98bb
 
 /** The "Next" button at the end of a Learn step. */
 export function NextBtn({ ok, last, onClick }: { ok: boolean; last?: boolean; onClick: () => void }) {
-  return <button class="btn next" disabled={!ok} onClick={onClick}>{last ? 'Now you try · Ikaw naman' : 'Next · Susunod'}</button>
+  const { tr } = useCopy()
+  return <button class="btn next" disabled={!ok} onClick={onClick}>{last ? tr('Now you try · Ikaw naman', 'Ikaw naman') : tr('Next · Susunod', 'Susunod')}</button>
 }
 
 /** "Find all the red ones": a sorting game. Touch every one that fits; a wrong touch just wiggles. */

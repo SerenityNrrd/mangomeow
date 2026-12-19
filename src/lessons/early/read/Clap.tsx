@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Pre-K2 sound play in Filipino (phonics step 1): clap the syllables (pantig) of a word.
 // Two kinds of question: "kalabaw: ilang palakpak?" (tap the number) and "Alin ang may tatlong palakpak?" (tap the picture).
 // The syllables are written in the pack with dots (ka·la·baw), so each word claps the way a teacher would say it.
@@ -77,6 +78,7 @@ export const clapEngine: Engine = {
 }
 
 function ClapAsk({ item, mode }: { item: Item; mode: string }) {
+  const { tr: copy } = useCopy()
   const find: number | undefined = item.data.find
   const say = (): Say => (find ? [[FIND[find - 1], 'fil']] : [[item.data.w, 'fil'], [ASK, 'fil']])
   useSay(say, item.key)
@@ -85,7 +87,7 @@ function ClapAsk({ item, mode }: { item: Item; mode: string }) {
       <>
         <span class="er-claps er-big"><span class="er-dots" aria-hidden="true">{Array.from({ length: find }, (_, i) => <i key={i} />)}</span></span>
         <h3>{FIND[find - 1]}</h3>
-        <p class="note">Which picture has {find} claps? Say each one and clap.</p>
+        <p class="note">{copy(`Which picture has ${find} claps? Say each one and clap.`, 'Sabihin ang pangalan ng bawat larawan at pumalakpak.')}</p>
         <div class="er-tools">
           <HearBtn say={say} lang="fil" />
           <HearMore say={() => item.options.map(o => [String(o), 'fil'] as [string, 'fil'])} label="Sabihin ang mga larawan" />
@@ -97,7 +99,7 @@ function ClapAsk({ item, mode }: { item: Item; mode: string }) {
     <>
       <Pic name={item.data.pic} alt={item.data.w} size={120} class="er-target" />
       <h3>Ilang palakpak ang "{item.data.w}"?</h3>
-      <p class="note">Say it and clap each syllable. How many claps?</p>
+      <p class="note">{copy('Say it and clap each syllable. How many claps?', 'Bigkasin ang salita at pumalakpak sa bawat pantig.')}</p>
       <div class="er-tools">
         <HearBtn say={say} lang="fil" />
         {/* Practice only: hearing the syllables one by one gives the answer away. */}
@@ -109,6 +111,7 @@ function ClapAsk({ item, mode }: { item: Item; mode: string }) {
 
 /** Three words (the missed one first). Tap each syllable to clap it; a dot lights for each, then the count is said. */
 function ClapLearn({ content: c, focus, onDone }: { content: ClapContent; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const [words] = useState(() => {
     const first = c.words.find(p => word(p.w) === focus?.data.w)
     // A spread of lengths: one of each where the pack has them.
@@ -125,7 +128,7 @@ function ClapLearn({ content: c, focus, onDone }: { content: ClapContent; focus?
   return (
     <div class="stage">
       <h3>{LEARN}</h3>
-      <p class="note">Clap for each syllable. Tap each part of the word. ({at + 1} of {words.length})</p>
+      <p class="note">{copy('Clap for each syllable. Tap each part of the word.', 'Pindutin ang bawat pantig at pumalakpak.')} ({at + 1} {copy('of', 'sa')} {words.length})</p>
       <button class="er-card er-wordpic" onClick={() => speak(word(p.w), 'fil')}><Pic name={p.pic} alt={word(p.w)} size={110} /><span>{word(p.w)}</span></button>
       <div class="letters syl">
         {parts.map((s, i) => (

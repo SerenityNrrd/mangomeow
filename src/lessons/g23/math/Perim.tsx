@@ -4,7 +4,7 @@
 import { useState } from 'preact/hooks'
 import { fresh, rand, shuffle, type Engine, type Item } from '../../parts'
 import { NextBtn } from '../../early/math/kit'
-import { choices, near, pick, Q, range } from './kit'
+import { ActionLabel, choices, near, pick, Q, range } from './kit'
 import { line, sayChoice, type Line, type Say } from './talk'
 
 type Kind = 'rect' | 'square' | 'tri' | 'lshape' | 'grid' | 'missing' | 'story'
@@ -200,7 +200,7 @@ function PerimLearn({ content: c, focus, onDone }: { content: PerimContent; focu
         <Q line={line(c.learn.walk, { u })} />
         <Shape kind="rect" sides={[l, w]} unit={unit} lit={walked} />
         <div class="eq long">{walked.map(i => e[i]).join(' + ') || '…'}{done && ` = ${2 * (l + w)}`}</div>
-        {!done && <button type="button" class="btn sun" onClick={() => setWalked([...walked, walked.length])}>{c.learn.go}</button>}
+        {!done && <button type="button" class="btn sun" onClick={() => setWalked([...walked, walked.length])}><ActionLabel text={c.learn.go} /></button>}
         {done && <Q line={line(c.learn.total, { p: 2 * (l + w), u })} />}
         <NextBtn ok={done} onClick={() => setPage(1)} />
       </div>

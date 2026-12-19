@@ -4,7 +4,7 @@
 import { useState } from 'preact/hooks'
 import { fresh, rand, type Engine, type Item } from '../../parts'
 import { NextBtn } from '../../early/math/kit'
-import { Blocks, choices, digits, near, pick, Q, range } from './kit'
+import { ActionLabel, Blocks, choices, digits, near, pick, Q, range } from './kit'
 import { fmt, line, sayChoice, type Line, type Say } from './talk'
 
 type Kind = 'add' | 'sub'
@@ -157,7 +157,7 @@ function AddSubLearn({ content: k, focus, onDone }: { content: AddSubContent; fo
         {next
           ? <>
             <Q line={line(k.learn.steps[next.step], { k: next.k })} />
-            <button type="button" class="btn sun" onClick={() => setAt(at + 1)}>{k.learn.go}</button>
+            <button type="button" class="btn sun" onClick={() => setAt(at + 1)}><ActionLabel text={k.learn.go} /></button>
           </>
           : <Q line={line(k.learn.done[kind], { a, b, c: answer })} big={`= ${fmt(answer)}`} />}
         <NextBtn ok={done} onClick={() => setPage(1)} />

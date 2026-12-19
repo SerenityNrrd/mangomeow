@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Sentences sorted into kinds, and words worked out from context. One engine for several Grade 5 and 6 skills:
 //   fact and opinion; figures of speech (simile, metaphor, personification, hyperbole) and tayutay;
 //   context clues (synonym, antonym, definition, example) in English and Filipino.
@@ -117,6 +118,7 @@ function LabelAsk({ item }: { item: Item }) {
 
 /** The kinds with an example of each, then three sentences to sort or work out together. */
 function LabelLearn({ skill, content: c, focus, onDone }: { skill: { id: string }; content: LabelContent; focus?: Item; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const lang = c.lang
   const [eg] = useState(() => c.kinds.map(k => {
     const own = c.items.filter(x => x.l === k.id)
@@ -147,7 +149,7 @@ function LabelLearn({ skill, content: c, focus, onDone }: { skill: { id: string 
           </dl>
           {c.teach.points.length > 0 && <dl>{c.teach.points.map(([t, s]) => <div key={t}><dt>{t}</dt><dd>{s}</dd></div>)}</dl>}
         </div>
-        <button class="btn next" onClick={() => setStep(1)}>{tr(lang, 'Let’s try some', 'Subukan natin')}</button>
+        <button class="btn next" onClick={() => setStep(1)}>{tr(lessonLang(lang), 'Let’s try some', 'Subukan natin')}</button>
       </div>
     )
   }
@@ -161,8 +163,8 @@ function LabelLearn({ skill, content: c, focus, onDone }: { skill: { id: string 
       <h3>{it.data.ask}</h3>
       {over && it.data.clue ? <Lit s={it.data.s} part={it.data.clue} /> : <Marked s={it.data.s} at={it.data.at} />}
       <Choices options={it.options} answer={it.answer} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <O v={v} />} />
-      <p class="say" aria-live="polite">{!picked.length ? '' : over ? `${picked[0] === it.answer ? tr(lang, 'Yes!', 'Tama!') : ''} ${labelEngine.hint(it)}` : `${labelEngine.hint(it)} ${tr(lang, 'Try again.', 'Subukan ulit.')}`}</p>
-      <button class="btn next" disabled={!over} onClick={() => { if (last) onDone(); else { setStep(step + 1); setPicked([]) } }}>{last ? tr(lang, 'Now you try', 'Ikaw naman') : tr(lang, 'Next', 'Susunod')}</button>
+      <p class="say" aria-live="polite">{!picked.length ? '' : over ? `${picked[0] === it.answer ? tr(lessonLang(lang), 'Yes!', 'Tama!') : ''} ${labelEngine.hint(it)}` : `${labelEngine.hint(it)} ${tr(lessonLang(lang), 'Try again.', 'Subukan ulit.')}`}</p>
+      <button class="btn next" disabled={!over} onClick={() => { if (last) onDone(); else { setStep(step + 1); setPicked([]) } }}>{last ? tr(lessonLang(lang), 'Now you try', 'Ikaw naman') : tr(lessonLang(lang), 'Next', 'Susunod')}</button>
     </div>
   )
 }

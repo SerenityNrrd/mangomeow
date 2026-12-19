@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Pre-K2 sound play (phonics step 1): hear a sound, tap the picture whose name starts with it.
 // Two kinds of question: "Which picture starts with this sound? mmm" and "Which one starts like moon?" (a word that is not
 // among the pictures). Ears only: no letters on screen for the child, only /m/ for the grown-up.
@@ -47,13 +48,14 @@ export const firstSoundEngine: Engine = {
 }
 
 function FirstSoundAsk({ item }: { item: Item }) {
+  const { lang, tr: copy } = useCopy()
   const like: string | null = item.data.like
   const say = (): Say => (like ? [[likeOf(like), 'en']] : [[ASK, 'en'], [said(item.data.s), 'en']])
   useSay(say, item.key)
   return (
     <>
-      <h3>{like ? `Which one starts like “${like}”?` : <>Which picture starts with {shown(item.data.s)}?</>}</h3>
-      <p class="note">{like ? `Alin ang kapareho ng simula ng “${like}”? (${shown(item.data.s)})` : 'Alin ang nagsisimula sa tunog na ito?'}</p>
+      <h3>{like ? copy(`Which one starts like “${like}”?`, `Alin ang katunog ng “${like}” sa simula?`) : copy(`Which picture starts with ${shown(item.data.s)}?`, `Alin ang nagsisimula sa tunog na ${shown(item.data.s)}?`)}</h3>
+      {lang === 'en' && <p class="note">{like ? `Alin ang kapareho ng simula ng “${like}”? (${shown(item.data.s)})` : 'Alin ang nagsisimula sa tunog na ito?'}</p>}
       <div class="er-tools">
         <HearBtn say={say} lang="en" />
         <HearMore say={() => item.options.map(o => [String(o), 'en'] as [string, 'en'])} label="Say the pictures" />
@@ -64,6 +66,7 @@ function FirstSoundAsk({ item }: { item: Item }) {
 
 /** Three sounds, one at a time, each with its pictures: tap a picture to hear its first sound, then the word. */
 function FirstSoundLearn({ content: c, focus, onDone }: { content: FirstSoundContent; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const [sounds] = useState(() => {
     const all = shuffle([...new Set(c.words.map(p => p.s))])
     const first: string | undefined = focus?.data.s
@@ -77,8 +80,8 @@ function FirstSoundLearn({ content: c, focus, onDone }: { content: FirstSoundCon
   const done = cards.every(p => heard.includes(p.w))
   return (
     <div class="stage">
-      <h3>{LEARN}</h3>
-      <p class="note">Pakinggan ang unang tunog. ({at + 1} of {sounds.length})</p>
+      <h3>{copy(LEARN, 'Pakinggan ang unang tunog ng bawat salita.')}</h3>
+      <p class="note">Pakinggan ang unang tunog. ({at + 1} {copy('of', 'sa')} {sounds.length})</p>
       <button class="er-sound" onClick={() => speak(said(s))} aria-label={`Hear the sound ${shown(s)}`}>{shown(s)}</button>
       <div class="er-grid">
         {cards.map(p => (
@@ -90,7 +93,7 @@ function FirstSoundLearn({ content: c, focus, onDone }: { content: FirstSoundCon
         ))}
       </div>
       <button class="btn next" disabled={!done} onClick={() => (at + 1 < sounds.length ? setAt(at + 1) : onDone())}>
-        {at + 1 < sounds.length ? 'Next sound' : 'Now you try'}
+        {at + 1 < sounds.length ? copy('Next sound', 'Susunod na tunog') : copy('Now you try', 'Ikaw naman')}
       </button>
     </div>
   )

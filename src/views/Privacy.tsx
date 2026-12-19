@@ -1,66 +1,64 @@
 import { useCopy } from '../Language'
 // Plain-language privacy policy. DRAFT: needs review by a lawyer before launch (see docs/PRIVACY-NOTES.md).
 export function Privacy() {
-  const { tr, lang } = useCopy()
+  const { tr } = useCopy()
   return (
     <section class="band"><div class="wrap doc">
-      <h1>Privacy policy</h1>
-      <p class="draft"><b>Draft, not yet reviewed by a lawyer.</b> The operator's legal name, address and privacy contact will be added here before launch.</p>
-      <p>MangoMeow is a free learning app for children. We collect as little as possible, we never sell data, we show no ads, and we use no trackers or analytics. This policy is written to meet the Philippine Data Privacy Act of 2012, the US Children's Online Privacy Protection Act (COPPA), and the EU General Data Protection Regulation (GDPR).</p>
+      <h1>{tr('Privacy policy', 'Patakaran sa pagkapribado')}</h1>
+      <p class="draft"><b>{tr('Draft, not yet reviewed by a lawyer.', 'Burador pa lang ito at hindi pa nasusuri ng abogado.')}</b> {tr('The operator\'s legal name, address and privacy contact will be added here before launch.', 'Ilalagay rito bago ang paglulunsad ang legal na pangalan, tirahan at detalye sa pakikipag-ugnayan sa nagpapatakbo ng app tungkol sa pagkapribado.')}</p>
+      <p>{tr('MangoMeow is a free learning app for children. We collect as little as possible, we never sell data, we show no ads, and we use no trackers or analytics. This policy is written to meet the Philippine Data Privacy Act of 2012, the US Children\'s Online Privacy Protection Act (COPPA), and the EU General Data Protection Regulation (GDPR).', 'Ang MangoMeow ay isang libreng app para sa pag-aaral ng mga bata. Pinakakaunting datos lang ang kinokolekta namin. Hindi kami nagbebenta ng datos, nagpapakita ng ad, o gumagamit ng mga tagasubaybay o analytics. Isinulat ang patakarang ito upang matugunan ang Philippine Data Privacy Act of 2012, ang Children’s Online Privacy Protection Act (COPPA) ng US at ang General Data Protection Regulation (GDPR) ng EU.')}</p>
 
-      <h2>What stays on the phone only</h2>
-      <p>A child's nickname, their recent answers, and downloaded lesson packs are stored on the phone itself. If the child does not join a class, nothing is sent to us at all.</p>
+      <h2>{tr('What stays on the phone only', 'Sa telepono lang nakatabi')}</h2>
+      <p>{tr('A child\'s nickname, their recent answers, and downloaded lesson packs are stored on the phone itself. If the child does not join a class, nothing is sent to us at all.', 'Nasa telepono ang palayaw ng bata, mga kamakailang sagot at mga na-download na aralin. Kung hindi sasali sa klase ang bata, walang ipapadala sa amin.')}</p>
 
-      <section lang={lang}>
       <h2>{tr('Offline classroom sharing', 'Pagbabahagi sa klase kahit walang internet')}</h2>
       <p>{tr('The classroom app can prepare lessons from MangoMeow on Wi-Fi. When you share, anyone nearby with a connection and your temporary code can download the selected lessons while sharing is open. Only show the code to your class. Stop sharing when you are done.', 'Puwedeng maghanda ng mga aralin sa MangoMeow gamit ang Wi-Fi sa app ng klase. Habang bukas ang pagbabahagi, mada-download ng sinumang malapit na may koneksyon ang mga piniling aralin gamit ang pansamantalang code. Ipakita lang sa klase ang code. Ihinto ang pagbabahagi kapag tapos na.')}</p>
       <p>{tr('The camera reads the code on the receiving phone. Images stay on that phone. The phones connect using Bluetooth or local Wi-Fi. Android 10 and 11 require location permission for Bluetooth discovery. MangoMeow does not read your location. They exchange lesson requests and verified lesson files. The classroom app keeps learner names, sign-in details and answers out of this exchange.', 'Binabasa ng kamera ng tumatanggap na telepono ang code. Sa teleponong iyon lang ang mga larawan. Bluetooth o lokal na Wi-Fi ang gamit sa pagpapalitan ng kahilingan at nasuring file ng aralin. Sa Android 10 at 11, kailangan ng pahintulot sa lokasyon para sa pagtuklas gamit ang Bluetooth. Hindi binabasa ng MangoMeow ang lokasyon mo. Hindi kasama ang mga pangalan ng mag-aaral, detalye sa pag-sign in at mga sagot.')}</p>
-      </section>
 
-      <h2>What we receive when a child joins a class</h2>
+      <h2>{tr('What we receive when a child joins a class', 'Ano ang natatanggap namin kapag sumali sa klase ang bata')}</h2>
       <ul>
-        <li>The nickname (we ask for a nickname, not a real name).</li>
-        <li>A random learner number made on the phone. It is not linked to the phone, a SIM or an account.</li>
-        <li>The class code and a seat number. The teacher's own class list, kept by the school, says which child sits in which seat. We never receive real names.</li>
-        <li>For each practice answer: the skill, whether it was right or wrong, and the time.</li>
+        <li>{tr('The nickname (we ask for a nickname, not a real name).', 'Palayaw ng bata. Palayaw lang ang hinihingi namin, hindi tunay na pangalan.')}</li>
+        <li>{tr('A random learner number made on the phone. It is not linked to the phone, a SIM or an account.', 'Numero ng mag-aaral na sapalarang binuo sa telepono. Walang kaugnayan ito sa telepono, SIM o account.')}</li>
+        <li>{tr('The class code and a seat number. The teacher\'s own class list, kept by the school, says which child sits in which seat. We never receive real names.', 'Code ng klase at numero ng upuan. Ang listahan ng guro na nasa paaralan ang nagsasaad kung sino ang nakaupo sa bawat upuan. Hindi namin natatanggap ang mga tunay na pangalan.')}</li>
+        <li>{tr('For each practice answer: the skill, whether it was right or wrong, and the time.', 'Sa bawat sagot sa pagsasanay, ang kasanayan, kung tama o mali ang sagot, at ang oras.')}</li>
       </ul>
-      <p>We store none of this until the teacher has the child's paper consent form, signed by a parent or guardian, and marks it received in the app. Until then, answers wait on the child's phone. The signed form stays with the school; we never receive it.</p>
-      <p>For teachers we keep the class name and a private teacher key. We never collect real names, phone numbers, birthdays, photos, voice recordings, location, contacts or advertising IDs. The server does not record IP addresses.</p>
+      <p>{tr('We store none of this until the teacher has the child\'s paper consent form, signed by a parent or guardian, and marks it received in the app. Until then, answers wait on the child\'s phone. The signed form stays with the school; we never receive it.', 'Wala kaming iniimbak sa mga ito hanggang matanggap ng guro ang papel na pirmado ng magulang o tagapag-alaga at markahan ito sa app. Habang naghihintay, nasa telepono ng bata ang mga sagot. Nasa paaralan ang pirmadong pormularyo at hindi namin ito natatanggap.')}</p>
+      <p>{tr('For teachers we keep the class name and a private teacher key. We never collect real names, phone numbers, birthdays, photos, voice recordings, location, contacts or advertising IDs. The server does not record IP addresses.', 'Para sa mga guro, iniimbak namin ang pangalan ng klase at ang lihim na susi ng guro. Hindi kami nangongolekta ng mga tunay na pangalan, numero ng telepono, kaarawan, larawan, rekording ng boses, lokasyon, kontak o ID para sa ad. Hindi itinatala ng server ang mga IP address.')}</p>
 
-      <h2>Voice answers (optional)</h2>
-      <p>A parent or teacher can turn on voice answers, so a child can say a math answer or read words aloud. It is off until a grown-up turns it on, and the microphone listens only after the child taps the microphone button, for a few seconds.</p>
-      <p>The phone's own speech service (Google's on Android and Chrome, Apple's on iPhone and iPad) turns the sound into words, and the sound may be sent to that company to do so, under its own privacy terms. MangoMeow never receives, records or stores a child's voice. We only get the words back on the phone, check the answer and discard them. Read-aloud practice is not scored and is not shared with anyone.</p>
+      <h2>{tr('Voice answers (optional)', 'Pasalitang sagot (opsyonal)')}</h2>
+      <p>{tr('A parent or teacher can turn on voice answers, so a child can say a math answer or read words aloud. It is off until a grown-up turns it on, and the microphone listens only after the child taps the microphone button, for a few seconds.', 'Maaaring paganahin ng magulang o guro ang pasalitang sagot para masabi ng bata ang sagot sa matematika o makabasa nang malakas. Naka-off ito hanggang paganahin ng nakatatanda. Ilang segundo lang nakikinig ang mikropono matapos pindutin ng bata ang pindutan nito.')}</p>
+      <p>{tr('The phone\'s own speech service (Google\'s on Android and Chrome, Apple\'s on iPhone and iPad) turns the sound into words, and the sound may be sent to that company to do so, under its own privacy terms. MangoMeow never receives, records or stores a child\'s voice. We only get the words back on the phone, check the answer and discard them. Read-aloud practice is not scored and is not shared with anyone.', 'Ang serbisyo ng telepono (Google sa Android at Chrome, Apple sa iPhone at iPad) ang nagsasalin ng tunog sa salita. Maaaring ipadala sa kompanyang iyon ang tunog ayon sa sarili nitong patakaran sa pagkapribado. Hindi tinatanggap, inirerekord o iniimbak ng MangoMeow ang boses ng bata. Ang mga salita lang ang natatanggap sa telepono at inaalis agad matapos suriin ang sagot. Walang marka ang pagsasanay sa pagbasa nang malakas at hindi ito ibinabahagi kaninuman.')}</p>
 
-      <h2>Signing in on another phone</h2>
-      <p>A child whose progress is saved gets a sign-in card with a short code and a QR code. Anyone holding the card can sign in as that child and see their progress, so keep it like a library card. Teachers can print a new card for their class.</p>
-      <p>A child without a class can have their progress saved by a parent or guardian, who types their email and opens the link we send. Opening that link is the parent's consent. We store the email only as a one-way scrambled code (a salted hash). We cannot read it back, and we use it only to send the sign-in links again if the parent asks.</p>
+      <h2>{tr('Signing in on another phone', 'Pag-sign in sa ibang telepono')}</h2>
+      <p>{tr('A child whose progress is saved gets a sign-in card with a short code and a QR code. Anyone holding the card can sign in as that child and see their progress, so keep it like a library card. Teachers can print a new card for their class.', 'Kapag naitabi ang tala ng pag-unlad, makakakuha ang bata ng kard na may maikling code at QR code. Makakapag-sign in bilang bata at makikita ang pag-unlad niya ng sinumang may hawak ng kard. Ingatan ito tulad ng kard sa aklatan. Puwedeng mag-print ng bagong kard ang guro.')}</p>
+      <p>{tr('A child without a class can have their progress saved by a parent or guardian, who types their email and opens the link we send. Opening that link is the parent\'s consent. We store the email only as a one-way scrambled code (a salted hash). We cannot read it back, and we use it only to send the sign-in links again if the parent asks.', 'Kung walang klase ang bata, maitatabi ng magulang o tagapag-alaga ang tala ng pag-unlad sa paglalagay ng email at pagbukas ng link na ipapadala namin. Ang pagbukas ng link ang pahintulot ng magulang. Ang email ay itinatago lang bilang code na hindi na mababasa pabalik (salted hash). Ginagamit lang namin ito sa muling pagpapadala ng mga link sa pag-sign in kung hihilingin ng magulang.')}</p>
 
-      <h2>Why, and on what basis</h2>
-      <p>Only to show the child and their teacher which skills the child has learned and where they need help. The legal basis is consent: a parent or guardian signs a paper consent form that the school keeps, and the school signs an agreement with us for classroom use. We never use children's data for advertising, profiling, selling or training AI.</p>
+      <h2>{tr('Why, and on what basis', 'Layunin at batayan')}</h2>
+      <p>{tr('Only to show the child and their teacher which skills the child has learned and where they need help. The legal basis is consent: a parent or guardian signs a paper consent form that the school keeps, and the school signs an agreement with us for classroom use. We never use children\'s data for advertising, profiling, selling or training AI.', 'Para lang maipakita sa bata at guro ang mga kasanayang natutuhan at kung saan kailangan ng tulong. Pahintulot ang legal na batayan. Pipirma ang magulang o tagapag-alaga sa pormularyong itatago ng paaralan at pipirma ang paaralan sa kasunduan sa amin para sa paggamit sa klase. Hindi ginagamit ang datos ng bata sa patalastas, pagbuo ng profile, pagbebenta o pagsasanay ng AI.')}</p>
 
-      <h2>Who can see it</h2>
-      <p>Only the class teacher, using their private teacher key, sees nicknames and skill percentages. Whoever holds a child's sign-in card can see that child's progress. Our hosting provider stores the data for us under contract and may not use it, and our email provider only carries the messages a parent asks for. No one else.</p>
+      <h2>{tr('Who can see it', 'Sino ang makakakita')}</h2>
+      <p>{tr('Only the class teacher, using their private teacher key, sees nicknames and skill percentages. Whoever holds a child\'s sign-in card can see that child\'s progress. Our hosting provider stores the data for us under contract and may not use it, and our email provider only carries the messages a parent asks for. No one else.', 'Ang guro lang ng klase ang makakakita ng mga palayaw at porsiyento sa bawat kasanayan gamit ang lihim na susi. Makikita ng may hawak ng kard ang pag-unlad ng bata. Kontrata ang batayan ng pag-iimbak ng datos ng aming tagapagbigay ng hosting at bawal niya itong gamitin. Ang tagapagbigay ng email ay naghahatid lang ng mensaheng hiningi ng magulang. Wala nang iba.')}</p>
 
-      <h2>How long we keep it</h2>
-      <p>Until it is deleted, and never longer than 13 months after the child's last lesson. After that it is deleted automatically.</p>
+      <h2>{tr('How long we keep it', 'Gaano katagal itinatago')}</h2>
+      <p>{tr('Until it is deleted, and never longer than 13 months after the child\'s last lesson. After that it is deleted automatically.', 'Hanggang sa burahin ito, at hindi lalampas sa 13 buwan matapos ang huling aralin ng bata. Pagkatapos ay awtomatiko itong binubura.')}</p>
 
-      <h2>Your rights</h2>
+      <h2>{tr('Your rights', 'Mga karapatan ninyo')}</h2>
       <ul>
-        <li><b>See it:</b> in the app, tap "My data" on the learning page.</li>
-        <li><b>Delete it:</b> "My data" then "Delete all data" removes it from the phone and our server at once. A teacher can delete a seat's data or a whole class.</li>
-        <li><b>Withdraw consent:</b> ask the teacher. Their tap deletes the child's results at once and stops all sharing.</li>
-        <li><b>Correct it:</b> change the nickname by deleting and starting again, or ask us.</li>
+        <li><b>{tr('See it:', 'Tingnan')}</b> {tr('in the app, tap "My data" on the learning page.', 'ang datos sa “Aking datos” sa pahina ng pag-aaral.')}</li>
+        <li><b>{tr('Delete it:', 'Burahin')}</b> {tr('"My data" then "Delete all data" removes it from the phone and our server at once. A teacher can delete a seat\'s data or a whole class.', 'ang datos sa “Aking datos” gamit ang pindutang pambura. Agad itong mawawala sa telepono at server. Puwedeng burahin ng guro ang datos ng isang upuan o buong klase.')}</li>
+        <li><b>{tr('Withdraw consent:', 'Bawiin ang pahintulot')}</b> {tr('ask the teacher. Their tap deletes the child\'s results at once and stops all sharing.', 'sa pamamagitan ng guro. Sa isang pindot, agad na mabubura ang resulta ng bata at titigil ang pagbabahagi.')}</li>
+        <li><b>{tr('Correct it:', 'Iwasto')}</b> {tr('change the nickname by deleting and starting again, or ask us.', 'ang palayaw sa pamamagitan ng pagbura at pagsisimulang muli, o makipag-ugnayan sa amin.')}</li>
       </ul>
-      <p>You can also complain to a regulator: in the Philippines the National Privacy Commission (privacy.gov.ph), in the US the Federal Trade Commission (ftc.gov), and in the EU your country's data protection authority.</p>
+      <p>{tr('You can also complain to a regulator: in the Philippines the National Privacy Commission (privacy.gov.ph), in the US the Federal Trade Commission (ftc.gov), and in the EU your country\'s data protection authority.', 'Maaari rin kayong magreklamo sa National Privacy Commission (privacy.gov.ph) sa Pilipinas, sa Federal Trade Commission (ftc.gov) sa US, o sa awtoridad sa proteksiyon ng datos ng inyong bansa sa EU.')}</p>
 
-      <h2>Cookies and storage</h2>
-      <p>We use no cookies. The app uses the phone's local storage only to work: to remember the nickname, progress and lesson packs.</p>
+      <h2>{tr('Cookies and storage', 'Cookies at imbakan')}</h2>
+      <p>{tr('We use no cookies. The app uses the phone\'s local storage only to work: to remember the nickname, progress and lesson packs.', 'Hindi kami gumagamit ng cookies. Ginagamit lamang ng app ang imbakan ng telepono para matandaan ang palayaw, pag-unlad at mga aralin.')}</p>
 
-      <h2>Security</h2>
-      <p>All traffic uses HTTPS. Class data needs the teacher's private key. We keep as little as possible, so there is little to lose.</p>
+      <h2>{tr('Security', 'Seguridad')}</h2>
+      <p>{tr('All traffic uses HTTPS. Class data needs the teacher\'s private key. We keep as little as possible, so there is little to lose.', 'Lahat ng komunikasyon ay gumagamit ng HTTPS. Kailangan ang lihim na susi ng guro para sa datos ng klase. Pinakakaunti lang ang iniimbak namin para kaunti lang ang maaaring mawala.')}</p>
 
-      <h2>Changes</h2>
-      <p>If this policy changes, we will say so in the app before the change applies. We will ask again before using data in any new way.</p>
+      <h2>{tr('Changes', 'Mga pagbabago')}</h2>
+      <p>{tr('If this policy changes, we will say so in the app before the change applies. We will ask again before using data in any new way.', 'Kung babaguhin ang patakarang ito, ipaaalam namin sa app bago ito magkabisa. Hihingi muli kami ng pahintulot bago gamitin ang datos sa bagong paraan.')}</p>
     </div></section>
   )
 }

@@ -91,6 +91,7 @@ export const letterNameEngine = letterEngine('name')
 export const letterSoundEngine = letterEngine('sound')
 
 function LetterAsk({ item, kind }: { item: Item; kind: Kind }) {
+  const { lang: ui, tr } = useCopy()
   const x: Letter = { l: item.data.l, sound: item.data.sound, words: [] }
   const lang: Lang = item.data.lang
   const start: PicWord | null = item.data.start
@@ -102,8 +103,8 @@ function LetterAsk({ item, kind }: { item: Item; kind: Kind }) {
   return (
     <>
       {start && <Pic name={start.pic} alt={start.w} size={120} class="er-target" />}
-      <h3>{h}</h3>
-      <p class="note">{sub}</p>
+      <h3>{tr(h, kind === 'name' ? `Hanapin ang titik ${up(x.l)}.` : lang === 'fil' ? h : sub)}</h3>
+      {ui === 'en' && <p class="note">{sub}</p>}
       <HearBtn say={say} lang={kind === 'name' ? 'en' : lang} />
     </>
   )
@@ -111,7 +112,7 @@ function LetterAsk({ item, kind }: { item: Item; kind: Kind }) {
 
 /** All the letters in teaching order. Tap each to hear it with its picture word; the missed one is marked to start with. */
 function LetterLearn({ content: c, focus, onDone, kind, hasStory }: { content: LetterContent; focus?: Item; onDone: () => void; kind: Kind; hasStory: boolean }) {
-  const { tr } = useCopy()
+  const { lang: ui, tr } = useCopy()
   const [watch, setWatch] = useState(false)
   const opener = useRef<HTMLButtonElement>(null)
   const returning = useRef(false)
@@ -124,22 +125,22 @@ function LetterLearn({ content: c, focus, onDone, kind, hasStory }: { content: L
   useLayoutEffect(() => {
     if (!watch && returning.current) opener.current?.focus()
   }, [watch])
-  const fil = c.lang === 'fil'
+  const fil = ui === 'fil' || c.lang === 'fil'
   if (watch) return <MangoLesson lang={tr(c.lang, 'fil')} onExit={() => { returning.current = true; setWatch(false) }}/>
   return (
     <div class="stage">
       {hasStory && <button type="button" class="btn m-open" ref={opener} onClick={() => { stopSpeaking(); setWatch(true) }}>
         <Mango size={32}/>{mangoTitle[tr(c.lang, 'fil')]}
       </button>}
-      <h3>{learn}</h3>
-      <p class="note">{fil ? (kind === 'name' ? 'Tap each letter to hear its name.' : 'Tap each letter to hear its sound.') : kind === 'name' ? 'Pindutin ang bawat titik.' : 'Pindutin ang bawat titik para marinig ang tunog.'}</p>
+      <h3>{tr(learn, TXT[kind].learn.fil)}</h3>
+      {ui === 'en' && <p class="note">{fil ? (kind === 'name' ? 'Tap each letter to hear its name.' : 'Tap each letter to hear its sound.') : kind === 'name' ? 'Pindutin ang bawat titik.' : 'Pindutin ang bawat titik para marinig ang tunog.'}</p>}
       <div class="er-picbox" aria-live="polite">
         {at ? <><Pic name={at.p.pic} alt={at.p.w} size={96} /><span><b>{kind === 'name' ? `${up(at.x.l)} ${at.x.l}` : at.x.l}</b> {at.p.w}</span></> : <span class="note">{fil ? 'Pumili ng titik.' : 'Choose a letter.'}</span>}
       </div>
       <div class="er-lettergrid">
         {c.letters.map(x => (
           <button key={x.l} class={(heard.includes(x.l) ? 'h' : '') + (focus?.data.l === x.l && !heard.includes(x.l) ? ' er-focus' : '')}
-            aria-label={kind === 'name' ? `Letter ${up(x.l)}` : `Letter ${x.l}, its sound`}
+            aria-label={kind === 'name' ? tr(`Letter ${up(x.l)}`, `Titik ${up(x.l)}`) : tr(`Letter ${x.l}, its sound`, `Tunog ng titik ${x.l}`)}
             onClick={() => { const p = word[x.l]; setAt({ x, p }); speakAll(TXT[kind].hear(x, c.lang, p.w)); if (!heard.includes(x.l)) setHeard([...heard, x.l]) }}>
             <Glyph l={x.l} show={kind === 'name' ? 'both' : 'low'} />
           </button>

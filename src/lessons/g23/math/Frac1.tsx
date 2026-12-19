@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Unit fractions (Grade 2): one half, one third, one fourth of a shape and of a set.
 // Concrete: cut and shade a strip (like a bar of kakanin). Pictorial: shapes cut into equal parts, and
 // things shared into equal groups. Abstract: 1/3, and 1/3 of 12 = 4. Equal parts are the whole idea, so
@@ -126,6 +127,7 @@ export const frac1Engine: Engine = {
 
 /** Shade one part of strips cut into 2, 3 and 4; then equal against unequal parts; then a fraction of a set. */
 function Frac1Learn({ content: k, focus, onDone }: { content: Frac1Content; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const f = focus?.data as D | undefined
   const [order] = useState(() => (f ? [f.d, ...k.dens.filter(d => d !== f.d)] : [...k.dens]))
   const [at, setAt] = useState(0)
@@ -159,7 +161,7 @@ function Frac1Learn({ content: k, focus, onDone }: { content: Frac1Content; focu
       </div>
       <Q line={line(k.learn.set, { frac: fe, n, m: n / d, thing: thing.en }, { frac: ff, thing: thing.fil })} />
       <Plates thing={thing} groups={Array(d).fill(n / d)} alt={`${n} ${thing.en} in ${d} equal groups`} />
-      <div class="eq"><Frac n={1} d={d} /> of {n} = {n / d}</div>
+      <div class="eq"><Frac n={1} d={d} /> {copy('of', 'sa')} {n} = {n / d}</div>
       <NextBtn ok last onClick={onDone} />
     </div>
   )

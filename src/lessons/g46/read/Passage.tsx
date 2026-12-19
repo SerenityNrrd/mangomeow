@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Reading for meaning, Grades 4 to 6: an original passage (5 to 10 sentences in Grade 4, up to three short paragraphs
 // in Grade 6), then mixed questions: main idea, details, order, cause and effect, inference, word meaning,
 // the author's purpose, text structure, the kind of folk story, its lesson. This is the core of the band.
@@ -156,6 +157,7 @@ export function TeachCard({ teach, extra }: { teach: Teach; extra?: string }) {
 
 /** What the skill is, then a passage to read, then one question answered together with the evidence lit up. */
 function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: string }; content: PassageContent; focus?: Item; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const lang = c.lang
   const [it] = useState(() => {
     if (focus) {
@@ -178,22 +180,22 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
     return (
       <div class="stage">
         <h3>{c.teach.title}</h3>
-        <TeachCard teach={c.teach} extra={focus ? `${tr(lang, 'Look out for this kind of question:', 'Bigyang-pansin ang ganitong tanong:')} ${tip}` : undefined} />
-        <button class="btn next" onClick={() => setStep('read')}>{tr(lang, 'Read a passage', 'Magbasa ng teksto')}</button>
+        <TeachCard teach={c.teach} extra={focus ? `${tr(lessonLang(lang), 'Look out for this kind of question:', 'Bigyang-pansin ang ganitong tanong:')} ${tip}` : undefined} />
+        <button class="btn next" onClick={() => setStep('read')}>{tr(lessonLang(lang), 'Read a passage', 'Magbasa ng teksto')}</button>
       </div>
     )
   }
   if (step === 'read') {
     return (
       <div class="stage">
-        <h3>{tr(lang, 'Read it all first', 'Basahin muna ang lahat')}</h3>
+        <h3>{tr(lessonLang(lang), 'Read it all first', 'Basahin muna ang lahat')}</h3>
         <Story title={title} paras={d.paras} />
         <ol class="r46-steps">
-          <li>{tr(lang, 'Read the whole passage once, for what it is mostly about.', 'Basahin ang buong teksto para malaman kung tungkol saan ito.')}</li>
-          <li>{tr(lang, 'Read the question and every choice.', 'Basahin ang tanong at ang bawat pagpipilian.')}</li>
-          <li>{tr(lang, 'Go back to the passage and find the proof for your answer.', 'Balikan ang teksto at hanapin ang patunay ng iyong sagot.')}</li>
+          <li>{tr(lessonLang(lang), 'Read the whole passage once, for what it is mostly about.', 'Basahin ang buong teksto para malaman kung tungkol saan ito.')}</li>
+          <li>{tr(lessonLang(lang), 'Read the question and every choice.', 'Basahin ang tanong at ang bawat pagpipilian.')}</li>
+          <li>{tr(lessonLang(lang), 'Go back to the passage and find the proof for your answer.', 'Balikan ang teksto at hanapin ang patunay ng iyong sagot.')}</li>
         </ol>
-        <button class="btn next" onClick={() => setStep('ask')}>{tr(lang, 'I read it', 'Nabasa ko na')}</button>
+        <button class="btn next" onClick={() => setStep('ask')}>{tr(lessonLang(lang), 'I read it', 'Nabasa ko na')}</button>
       </div>
     )
   }
@@ -203,11 +205,11 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
       <h3 class="r46-q">{d.q}</h3>
       <Choices options={it.options as string[]} answer={String(it.answer)} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <Opt v={v} />} />
       <p class="say" aria-live="polite">
-        {!picked.length ? tr(lang, 'Try it. Then we look at the proof together.', 'Subukan mo. Pagkatapos, sabay nating titingnan ang patunay.')
-          : over ? `${picked[0] === it.answer ? tr(lang, 'Yes!', 'Tama!') : ''} ${tip}${d.at.length ? ' ' + tr(lang, 'The proof is in the highlighted sentence.', 'Nasa may kulay na pangungusap ang patunay.') : ''}`
-            : `${tip} ${tr(lang, 'Try again.', 'Subukan ulit.')}`}
+        {!picked.length ? tr(lessonLang(lang), 'Try it. Then we look at the proof together.', 'Subukan mo. Pagkatapos, sabay nating titingnan ang patunay.')
+          : over ? `${picked[0] === it.answer ? tr(lessonLang(lang), 'Yes!', 'Tama!') : ''} ${tip}${d.at.length ? ' ' + tr(lessonLang(lang), 'The proof is in the highlighted sentence.', 'Nasa may kulay na pangungusap ang patunay.') : ''}`
+            : `${tip} ${tr(lessonLang(lang), 'Try again.', 'Subukan ulit.')}`}
       </p>
-      <button class="btn next" disabled={!over} onClick={onDone}>{tr(lang, 'Now you try', 'Ikaw naman')}</button>
+      <button class="btn next" disabled={!over} onClick={onDone}>{tr(lessonLang(lang), 'Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

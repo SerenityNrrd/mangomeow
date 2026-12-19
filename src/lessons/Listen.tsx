@@ -1,3 +1,4 @@
+import { useCopy } from '../Language'
 // Hear a word, find it written: English sight words, and Filipino words read by syllable (pantig),
 // the Marungko-style start of the Filipino reading ladder (docs/CURRICULUM.md, phonics steps 2 and 3).
 import { useEffect, useState } from 'preact/hooks'
@@ -30,19 +31,21 @@ export const listenEngine: Engine = {
 }
 
 function ListenAsk({ item }: { item: Item }) {
+  const { lang: ui } = useCopy()
   const { word, lang } = item.data
   useEffect(() => { const t = setTimeout(() => speak(word, lang), 300); return () => clearTimeout(t) }, [item.key])
   return (
     <>
-      <h3>{lang === 'fil' ? 'Hanapin ang salitang narinig mo.' : 'Find the word you hear.'}</h3>
-      <p>{lang === 'fil' ? 'Find the word you hear.' : 'Hanapin ang salitang narinig mo.'}</p>
-      <button class="btn alt hear" onClick={() => speak(word, lang)}>{lang === 'fil' ? 'Pakinggan muli' : 'Hear it again'}</button>
+      <h3>{ui === 'fil' || lang === 'fil' ? 'Hanapin ang salitang narinig mo.' : 'Find the word you hear.'}</h3>
+      {ui === 'en' && <p>{lang === 'fil' ? 'Find the word you hear.' : 'Hanapin ang salitang narinig mo.'}</p>}
+      <button class="btn alt hear" onClick={() => speak(word, lang)}>{ui === 'fil' || lang === 'fil' ? 'Pakinggan muli' : 'Hear it again'}</button>
     </>
   )
 }
 
 /** Three words, one at a time: tap each part (syllable, or the whole sight word) to hear it, then hear it blended. */
 function ListenLearn({ content, focus, onDone }: { content: ListenContent; focus?: Item; onDone: () => void }) {
+  const { tr } = useCopy()
   const { lang } = content
   const [words] = useState(() => {
     const rest = shuffle(content.words.filter(w => w !== focus?.data.word)).slice(0, focus ? 2 : 3)
@@ -56,8 +59,8 @@ function ListenLearn({ content, focus, onDone }: { content: ListenContent; focus
   const fil = lang === 'fil'
   return (
     <div class="stage">
-      <h3>{fil ? 'Pindutin ang bawat pantig.' : 'Tap the word to hear it.'}</h3>
-      <p>{fil ? 'Tap each syllable, then read the whole word.' : 'Pindutin ang salita. You will see it in many stories.'} ({w + 1} of {words.length})</p>
+      <h3>{fil ? 'Pindutin ang bawat pantig.' : tr('Tap the word to hear it.', 'Pindutin ang salita para marinig ito.')}</h3>
+      <p>{fil ? tr('Tap each syllable, then read the whole word.', 'Pagkatapos, basahin ang buong salita.') : tr('Pindutin ang salita. You will see it in many stories.', 'Makikita mo ito sa maraming kuwento.')} ({w + 1} {tr('of', 'sa')} {words.length})</p>
       <div class="letters syl">
         {ps.map((p, i) => (
           <button key={word + i} class={heard > i ? 'h' : ''} onClick={() => {
@@ -68,7 +71,7 @@ function ListenLearn({ content, focus, onDone }: { content: ListenContent; focus
       </div>
       <p class="say">{done ? (fil ? `${ps.join(' + ')} = ${word}!` : `${word}! Magaling.`) : fil ? ps.join(' · ') : ''}</p>
       <button class="btn next" disabled={!done} onClick={() => { if (w + 1 < words.length) { setW(w + 1); setHeard(0) } else onDone() }}>
-        {w + 1 < words.length ? 'Next word' : 'Now you try'}
+        {w + 1 < words.length ? tr('Next word', 'Susunod na salita') : tr('Now you try', 'Ikaw naman')}
       </button>
     </div>
   )

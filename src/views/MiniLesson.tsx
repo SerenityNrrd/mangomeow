@@ -44,10 +44,9 @@ export function useActivities() {
 }
 
 export function MiniLesson() {
-  const { lang } = useCopy()
   const unit = new URLSearchParams(location.search).get('unit')
   if (unit) return <LessonPreview key={unit} id={unit} />
-  return <Play key={lang} />
+  return <Play />
 }
 
 function Mangoes({ amount, onCount }: { amount: number; onCount: () => void }) {
@@ -98,7 +97,10 @@ function Play() {
   const cue = useRef<number>()
   const amount = [3, 5, 4][at]
   const g = letters[at]
-  const word = item.id === 'spell' ? item.words[at] : ''
+  // Keep a word already being answered in its teaching language.
+  const [startedIn, setStartedIn] = useState<typeof lang>()
+  const voice = id === 'spell' ? startedIn ?? lang : lang
+  const word = id === 'spell' ? spellingWords[voice][at] : ''
   const choices =
     id === 'count'
       ? [
@@ -148,16 +150,16 @@ function Play() {
     if (!prompt) return
     // A tap on a homepage card already started the prompt. Direct links
     // and later questions still need their own cue.
-    if (!playing(prompt, lang)) {
+    if (!playing(prompt, voice)) {
       cue.current = window.setTimeout(() => {
-        if (!next.current) speak(prompt, lang)
+        if (!next.current) speak(prompt, voice)
       }, 350)
     }
     return () => {
       clearTimeout(cue.current)
       stopSpeaking()
     }
-  }, [prompt, lang])
+  }, [prompt, voice])
 
   if (at === 3)
     return (
@@ -184,7 +186,7 @@ function Play() {
     right(false)
     show(false)
     picking(false)
-    input('')
+    setStartedIn(undefined); input('')
     setAt(at + 1)
   }
   return (
@@ -209,7 +211,7 @@ function Play() {
           <h1 ref={panel} tabIndex={-1}>
             {question}
           </h1>
-          <button class="listen secondary" onClick={() => { clearTimeout(cue.current); speak(prompt, lang) }}>
+          <button class="listen secondary" onClick={() => { clearTimeout(cue.current); speak(prompt, voice) }}>
             <Icon n="speaker" />
             {id === 'spell' ? tr('Hear the word', 'Pakinggan ang salita') : tr('Hear it again', 'Pakinggan muli')}
           </button>
@@ -262,7 +264,7 @@ function Play() {
                 value={answer}
                 disabled={correct}
                 onInput={(e) => {
-                  input(e.currentTarget.value)
+                  setStartedIn(voice); input(e.currentTarget.value)
                   miss(false)
                 }}
               />

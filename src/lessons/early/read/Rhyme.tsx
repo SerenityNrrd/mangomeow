@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Pre-K2 sound play (phonics step 1): hear a word, find the picture that rhymes with it.
 import { useState } from 'preact/hooks'
 import { speak } from '../../../lib/speak'
@@ -47,13 +48,14 @@ export const rhymeEngine: Engine = {
 }
 
 function RhymeAsk({ item }: { item: Item }) {
+  const { tr: copy, lang } = useCopy()
   const say = (): Say => [[askOf(item.data.w), 'en']]
   useSay(say, item.key)
   return (
     <>
       <Pic name={item.data.pic} alt={item.data.w} size={120} class="er-target" />
-      <h3>Which one rhymes with {item.data.w}?</h3>
-      <p class="note">Alin ang katugma nito?</p>
+      <h3>{copy(askOf(item.data.w), `Alin ang katugma ng ${item.data.w}?`)}</h3>
+      {lang === 'en' && <p class="note">Alin ang katugma nito?</p>}
       <div class="er-tools">
         <HearBtn say={say} lang="en" />
         <HearMore say={() => item.options.map(o => [String(o), 'en'] as [string, 'en'])} label="Say the pictures" />
@@ -64,6 +66,7 @@ function RhymeAsk({ item }: { item: Item }) {
 
 /** Three rhyming pairs (the missed one first). Tap a pair to hear both words. */
 function RhymeLearn({ content: c, focus, onDone }: { content: RhymeContent; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const [pairs] = useState(() => {
     const first = c.pairs.find(p => p.includes(focus?.data.w))
     const groups = first ? [first, ...pick(c.pairs, 2, p => p !== first)] : shuffle(c.pairs).slice(0, 3)
@@ -73,8 +76,8 @@ function RhymeLearn({ content: c, focus, onDone }: { content: RhymeContent; focu
   useSay(() => [[LEARN, 'en']], 0)
   return (
     <div class="stage">
-      <h3>Rhyming words sound the same at the end.</h3>
-      <p class="note">Tap each pair and listen. Magkatugma: pareho ang tunog sa dulo.</p>
+      <h3>{copy('Rhyming words sound the same at the end.', 'Magkapareho ang tunog ng mga salitang magkatugma sa dulo.')}</h3>
+      <p class="note">{copy('Tap each pair and listen. Magkatugma: pareho ang tunog sa dulo.', 'Pindutin ang bawat pares at makinig. Magkatugma ang mga salitang magkapareho ang tunog sa dulo.')}</p>
       <div class="er-pairs">
         {pairs.map(([a, b], i) => (
           <button key={a} class={'er-card er-pair' + (heard.includes(i) ? ' h' : '')} onClick={() => { speak([a, b]); if (!heard.includes(i)) setHeard([...heard, i]) }}>
@@ -85,7 +88,7 @@ function RhymeLearn({ content: c, focus, onDone }: { content: RhymeContent; focu
           </button>
         ))}
       </div>
-      <button class="btn next" disabled={heard.length < pairs.length} onClick={onDone}>Now you try</button>
+      <button class="btn next" disabled={heard.length < pairs.length} onClick={onDone}>{copy('Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

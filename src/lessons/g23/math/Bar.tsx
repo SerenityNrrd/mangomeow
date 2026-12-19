@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Word problems with bar models (Grade 2): joining, taking away, a missing part, and comparing
 // (more, fewer, how many more). Stories come from the pack with random names, things and numbers.
 // Practice draws the bar model; the unit test gives only the story, so the child chooses the operation.
@@ -116,6 +117,7 @@ export const barEngine: Engine = {
 
 /** Part-whole first, then comparing (or the kind the child missed first): read, draw, choose add or subtract. */
 function BarLearn({ content: k, focus, onDone }: { content: BarContent; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const [pages] = useState(() => {
     const f = focus?.data as D | undefined
     const tpl = (cmp: boolean) => pick(k.stories.map((s, i) => [s, i] as const).filter(([s]) => isCompare(s.kind) === cmp && k.kinds.includes(s.kind)))[1]
@@ -133,7 +135,7 @@ function BarLearn({ content: k, focus, onDone }: { content: BarContent; focus?: 
     <div class="stage" key={page}>
       <Q line={d.q} />
       {!drawn
-        ? <button type="button" class="btn sun" onClick={() => setDrawn(true)}>{line(k.learn.draw).en}</button>
+        ? <button type="button" class="btn sun" onClick={() => setDrawn(true)}>{copy(line(k.learn.draw).en, 'Iguhit ang modelong bar')}</button>
         : <>
           <BarModel {...model(d, right)} />
           <Q line={line(k.learn.which)} />

@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Junior High reading: a passage (an original text, or our own summary of a public-domain classic), then mixed questions:
 // main idea, inference, tone, mood, point of view, author's purpose, vocabulary in context, fact or opinion, character,
 // theme, and for arguments claim, evidence and reasoning. From Grade 9 some questions are worded like UPCAT reading items.
@@ -148,18 +149,19 @@ export const passageEngine: Engine = {
 
 /** The passage card. `lit` marks paragraphs to look at. Long passages scroll inside the card so the question stays near. */
 function Text({ d, lit = [] }: { d: Item['data']; lit?: number[] }) {
+  const { lessonLang } = useCopy()
   const paras: string[] = d.paras
   const lang: Lang = d.lang
   const long = d.words > LONG
   const many = paras.length > 1
   return (
-    <div class={'r710-text' + (long ? ' long' : '')} tabIndex={long ? 0 : undefined} role={long ? 'region' : undefined} aria-label={long ? tr(lang, 'Passage', 'Teksto') : undefined}>
+    <div class={'r710-text' + (long ? ' long' : '')} tabIndex={long ? 0 : undefined} role={long ? 'region' : undefined} aria-label={long ? tr(lessonLang(lang), 'Passage', 'Teksto') : undefined}>
       <h4>{d.title}</h4>
       {d.src && <p class="r710-src">{d.src}</p>}
       {d.quote && <blockquote class="r710-quote"><p>“{d.quote.text}”</p><cite>{d.quote.from}</cite></blockquote>}
       {paras.map((p, i) => (
         <p key={i} class={'r710-para' + (lit.includes(i) ? ' on' : '')}>
-          {many && <span class="r710-pn" aria-label={tr(lang, `Paragraph ${i + 1}`, `Talata ${i + 1}`)}>{i + 1}</span>}
+          {many && <span class="r710-pn" aria-label={tr(lessonLang(lang), `Paragraph ${i + 1}`, `Talata ${i + 1}`)}>{i + 1}</span>}
           {p}
         </p>
       ))}
@@ -168,13 +170,14 @@ function Text({ d, lit = [] }: { d: Item['data']; lit?: number[] }) {
 }
 
 function QHead({ d }: { d: Item['data'] }) {
+  const { lessonLang } = useCopy()
   const lang: Lang = d.lang
   return (
     <div class="r710-qhead">
       <p class="r710-tags">
         <span>{typeName(d.t, lang)}</span>
-        {d.u && <span class="r710-u">{tr(lang, 'Entrance-test style', 'Estilong pagsusulit pangkolehiyo')}</span>}
-        {d.timed && d.first && <span>{tr(lang, `${d.words} words`, `${d.words} salita`)}</span>}
+        {d.u && <span class="r710-u">{tr(lessonLang(lang), 'Entrance-test style', 'Estilong pagsusulit pangkolehiyo')}</span>}
+        {d.timed && d.first && <span>{tr(lessonLang(lang), `${d.words} words`, `${d.words} salita`)}</span>}
       </p>
       <h3 class="r710-q">{d.q}</h3>
     </div>
@@ -192,6 +195,7 @@ function PassageAsk({ item }: { item: Item }) {
 
 /** A stopwatch for reading stamina: start, read, stop, and see words per minute. */
 function Stopwatch({ words, lang }: { words: number; lang: Lang }) {
+  const { lessonLang } = useCopy()
   const [start, setStart] = useState<number | null>(null)
   const [now, setNow] = useState(0)
   const [done, setDone] = useState<number | null>(null)
@@ -204,19 +208,19 @@ function Stopwatch({ words, lang }: { words: number; lang: Lang }) {
   const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`
   const wpm = Math.round((words / secs) * 60)
   if (start === null) {
-    return <button class="btn alt" onClick={() => { const t = Date.now(); setStart(t); setNow(t) }}>{tr(lang, 'Start the reading timer', 'Simulan ang orasan')}</button>
+    return <button class="btn alt" onClick={() => { const t = Date.now(); setStart(t); setNow(t) }}>{tr(lessonLang(lang), 'Start the reading timer', 'Simulan ang orasan')}</button>
   }
   if (done === null) {
     return (
       <div class="r710-watch">
         <span aria-live="off">{clock}</span>
-        <button class="btn alt" onClick={() => setDone(Date.now())}>{tr(lang, 'I finished reading', 'Tapos na akong magbasa')}</button>
+        <button class="btn alt" onClick={() => setDone(Date.now())}>{tr(lessonLang(lang), 'I finished reading', 'Tapos na akong magbasa')}</button>
       </div>
     )
   }
   return (
     <p class="r710-tip" aria-live="polite">
-      {tr(lang,
+      {tr(lessonLang(lang),
         `${words} words in ${clock}: about ${wpm} words a minute. On a timed test, keep a steady pace you can hold while still understanding. Speed comes with practice, not with skipping.`,
         `${words} salita sa loob ng ${clock}: mga ${wpm} salita bawat minuto. Sa pagsusulit na may oras, panatilihin ang tuloy-tuloy na bilis na hindi nawawala ang pag-unawa. Bumibilis ito sa pagsasanay, hindi sa paglaktaw.`)}
     </p>
@@ -225,6 +229,7 @@ function Stopwatch({ words, lang }: { words: number; lang: Lang }) {
 
 /** Strategy first (and the cast of a literary work), then read a passage, then answer one question together. */
 function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: string }; content: PassageContent; focus?: Item; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const lang: Lang = c?.lang === 'fil' ? 'fil' : 'en'
   const [it] = useState(() => {
     const ps = list<Passage>(c?.passages).filter(p => list(p.qs).length && list(p.paras).length)
@@ -241,7 +246,7 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
   })
   const [step, setStep] = useState<'guide' | 'read' | 'ask'>('guide')
   const [picked, setPicked] = useState<string[]>([])
-  if (!it) return <div class="stage"><button class="btn next" onClick={onDone}>{tr(lang, 'Start', 'Simulan')}</button></div>
+  if (!it) return <div class="stage"><button class="btn next" onClick={onDone}>{tr(lessonLang(lang), 'Start', 'Simulan')}</button></div>
   const d = it.data
   const tip = tipFor(d.t, lang)
   const over = picked.includes(String(it.answer))
@@ -250,26 +255,26 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
   if (step === 'guide') {
     return (
       <div class="stage r710-stage">
-        {focus && <p class="r710-tip"><b>{tr(lang, `Let us look again at a ${typeName(d.t, lang)} question.`, `Balikan natin ang isang tanong tungkol sa ${typeName(d.t, lang)}.`)}</b> {tip}</p>}
-        <Guide title={c?.guide?.title ?? tr(lang, 'How to read closely', 'Paano magbasa nang mabuti')} points={list<string>(c?.guide?.points)} />
+        {focus && <p class="r710-tip"><b>{tr(lessonLang(lang), `Let us look again at a ${typeName(d.t, lang)} question.`, `Balikan natin ang isang tanong tungkol sa ${typeName(d.t, lang)}.`)}</b> {tip}</p>}
+        <Guide title={c?.guide?.title ?? tr(lessonLang(lang), 'How to read closely', 'Paano magbasa nang mabuti')} points={list<string>(c?.guide?.points)} />
         {chars.length > 0 && (
           <details class="r710-chars">
-            <summary>{tr(lang, 'Characters', 'Mga tauhan')} ({chars.length})</summary>
+            <summary>{tr(lessonLang(lang), 'Characters', 'Mga tauhan')} ({chars.length})</summary>
             <dl>{chars.map(ch => <div key={ch.name}><dt>{ch.name}</dt><dd>{ch.who}</dd></div>)}</dl>
           </details>
         )}
-        <button class="btn next" onClick={() => setStep('read')}>{tr(lang, 'Read a passage', 'Magbasa ng teksto')}</button>
+        <button class="btn next" onClick={() => setStep('read')}>{tr(lessonLang(lang), 'Read a passage', 'Magbasa ng teksto')}</button>
       </div>
     )
   }
   if (step === 'read') {
     return (
       <div class="stage r710-stage">
-        <h3>{tr(lang, 'Read the whole passage first', 'Basahin muna ang buong teksto')}</h3>
-        <p class="note">{tr(lang, `${d.words} words. Read it once for the big picture; you can look back when you answer.`, `${d.words} salita. Basahin muna para sa kabuuan; maaari mo itong balikan sa pagsagot.`)}</p>
+        <h3>{tr(lessonLang(lang), 'Read the whole passage first', 'Basahin muna ang buong teksto')}</h3>
+        <p class="note">{tr(lessonLang(lang), `${d.words} words. Read it once for the big picture; you can look back when you answer.`, `${d.words} salita. Basahin muna para sa kabuuan; maaari mo itong balikan sa pagsagot.`)}</p>
         {d.timed && <Stopwatch words={d.words} lang={lang} />}
         <Text d={d} />
-        <button class="btn next" onClick={() => setStep('ask')}>{tr(lang, 'I read it', 'Nabasa ko na')}</button>
+        <button class="btn next" onClick={() => setStep('ask')}>{tr(lessonLang(lang), 'I read it', 'Nabasa ko na')}</button>
       </div>
     )
   }
@@ -279,11 +284,11 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
       <QHead d={d} />
       <Choices options={it.options as string[]} answer={String(it.answer)} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <Opt v={v} />} />
       <p class="say r710-say" aria-live="polite">
-        {!picked.length ? tr(lang, 'Try it. Then we look at why.', 'Subukan mo. Saka natin tingnan kung bakit.')
-          : over ? `${picked[0] === it.answer ? tr(lang, 'Right. ', 'Tama. ') : ''}${tip}${d.at.length ? ' ' + tr(lang, 'The answer comes from the marked paragraph.', 'Nagmumula ang sagot sa may markang talata.') : ''}`
-            : `${tip} ${tr(lang, 'Try again.', 'Subukan muli.')}`}
+        {!picked.length ? tr(lessonLang(lang), 'Try it. Then we look at why.', 'Subukan mo. Saka natin tingnan kung bakit.')
+          : over ? `${picked[0] === it.answer ? tr(lessonLang(lang), 'Right. ', 'Tama. ') : ''}${tip}${d.at.length ? ' ' + tr(lessonLang(lang), 'The answer comes from the marked paragraph.', 'Nagmumula ang sagot sa may markang talata.') : ''}`
+            : `${tip} ${tr(lessonLang(lang), 'Try again.', 'Subukan muli.')}`}
       </p>
-      <button class="btn next" disabled={!over} onClick={onDone}>{tr(lang, 'Now you try', 'Ikaw naman')}</button>
+      <button class="btn next" disabled={!over} onClick={onDone}>{tr(lessonLang(lang), 'Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

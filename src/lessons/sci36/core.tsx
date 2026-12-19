@@ -1,3 +1,5 @@
+import { filScience } from './fil'
+import { useCopy } from '../../Language'
 // Grade 3 to 6 science: the question maker shared by every s36 engine.
 // A skill's pack content holds sections of different kinds, and a round mixes them:
 //   sort     things to put in the right group (solid, liquid or gas; push or pull; producer, consumer or decomposer)
@@ -284,8 +286,9 @@ const Speaker = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" /><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
 )
 export function HearIt({ say, label = 'Hear it' }: { say: string[]; label?: string }) {
+  const { tr } = useCopy()
   if (!say.length) return null
-  return <button class="pill s36-hear" type="button" onClick={() => speakAll(say.map(t => [t, 'en'] as [string, Lang]))}><Speaker /> {label}</button>
+  return <button class="pill s36-hear" type="button" onClick={() => speakAll(say.map(t => [t, 'en'] as [string, Lang]))}><Speaker /> {tr(label, 'Pakinggan sa Ingles')}</button>
 }
 
 export function Text({ d }: { d: D }) {
@@ -298,34 +301,37 @@ export function Text({ d }: { d: D }) {
 }
 
 export function Ask({ item }: { item: Item }) {
+  const { tr } = useCopy()
   const d: D = item.data
   return (
     <div class="s36-q">
       {d.lines && <Text d={d} />}
       {d.fig && <Figure f={d.fig} />}
-      {d.card && <div class="s36-card">{d.card}</div>}
-      <h3 class="s36-ask">{d.q}</h3>
+      {d.card && <div class="s36-card">{tr(d.card, filScience(d.card))}</div>}
+      <h3 class="s36-ask">{tr(d.q, filScience(d.q))}</h3>
       <HearIt say={d.hear} />
     </div>
   )
 }
 
 export function Opt({ v, item }: { v: string | number; item: Item }) {
+  const { tr, lang } = useCopy()
   const d: D = item.data
   const fil = d.fil?.[String(v)]
-  return <span class={d.long ? 's36-opt long' : 's36-opt'}>{v}{fil && <small lang="fil">{fil}</small>}</span>
+  return <span class={d.long ? 's36-opt long' : 's36-opt'}>{tr(v, fil ?? filScience(String(v)))}{lang === 'en' && fil && <small lang="fil">{fil}</small>}</span>
 }
 
 export const text = (it: Item) => { const d: D = it.data; return d.lines ? `${d.title}: ${d.q}` : d.ctx ? `${d.ctx}: ${d.q}` : d.q }
 
 export function Print({ item }: { item: Item }) {
+  const { tr } = useCopy()
   const d: D = item.data
   return (
     <span class="s36-print">
       {d.lines && d.first && <span class="s36-pstory"><b>{d.title}. </b>{d.lines.join(' ')}</span>}
       {d.fig && <Figure f={d.fig} small />}
-      <span>{d.card ? <b>{d.card}. </b> : null}{d.q}</span>
-      <span class="s36-popts">{item.options.map((o, i) => <span key={i}>{'abc'[i]}) {o}</span>)}</span>
+      <span>{d.card ? <b>{tr(d.card, filScience(d.card))}. </b> : null}{tr(d.q, filScience(d.q))}</span>
+      <span class="s36-popts">{item.options.map((o, i) => <span key={i}>{'abc'[i]}) {tr(o, d.fil?.[String(o)] ?? filScience(String(o)))}</span>)}</span>
     </span>
   )
 }

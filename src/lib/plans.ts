@@ -5,8 +5,10 @@
 // curriculum guide and what they know about their own learners.
 import { masterOf, MASTERED, passOf, PASS, PRACTICE_ITEMS, QUICK_CHECK, sizesFor, TEST_ITEMS, typedTests, weeklyTest } from './mastery'
 import { SKILLS, type Skill } from './skills'
+import { filLastDays } from './plans-fil'
 
 export interface PlanDay {
+  fil?: PlanDay
   /** What this session is for, in two or three words. */
   title: string
   pre: string
@@ -30,17 +32,20 @@ export const passMark = Math.ceil((TEST_ITEMS * PASS) / 100)
 export const masterMark = Math.ceil((TEST_ITEMS * MASTERED) / 100)
 const nextUnit = (skill: Skill) => {
   const same = SKILLS.filter(s => s.subject === skill.subject)
-  return same[same.indexOf(skill) + 1]?.title
+  return same[same.indexOf(skill) + 1]
 }
 
 /** Days 4 and 5 are the same for every unit: show mastery, then reteach and stretch. */
 export function lastDays(skill: Skill, o: { warm: string; objects: string; stretch: string; oral?: string }): PlanDay[] {
-  const next = nextUnit(skill)
+  const following = nextUnit(skill)
+  const next = following?.title
   // Test length, pass and mastery marks grow with the grade (see sizesFor).
   const n = sizesFor(skill.stage).test, passMark = passOf(n), masterMark = masterOf(n)
   const week = weeklyTest(skill.stage)
+  const [assessment, reteach] = filLastDays(skill, o, n, passMark, masterMark, typedTests(skill.stage), week, following)
   return [
     {
+      fil: assessment,
       title: 'Show mastery',
       pre: `${o.warm} Remind learners that the test shows what to practice next. It is not a grade.`,
       flow: [
@@ -53,6 +58,7 @@ export function lastDays(skill: Skill, o: { warm: string; objects: string; stret
       check: `${passMark} of ${n} right passes and opens the next unit. ${masterMark} of ${n} is mastered. List who is below ${passMark} and which questions they missed. The class page shows this for learners who used the app.`,
     },
     {
+      fil: reteach,
       title: 'Reteach and stretch',
       pre: 'Give back results one by one. Praise effort and the exact thing each learner can do now.',
       flow: [

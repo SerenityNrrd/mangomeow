@@ -1,3 +1,4 @@
+import { useCopy } from '../../Language'
 // The Grade 7 to 10 science engine. One engine plays every unit in the band: each lesson pack says which
 // kinds of question to mix (`mix`) and holds the unit's own material: a bank of concept questions with
 // explanations, word lists to sort, orders to follow, experiments and data sets, and the Learn cards.
@@ -73,9 +74,10 @@ function QText({ q }: { q: string }) {
 }
 
 function Question({ d }: { d: Made }) {
+  const { tr: copy } = useCopy()
   return (
     <div class="s710-q">
-      {d.ups && <p class="s710-ups">Entrance-test style</p>}
+      {d.ups && <p class="s710-ups">{copy('Entrance-test style', 'Gaya sa pagsusulit sa pagpasok')}</p>}
       {d.pre && <p class="s710-pre">{d.pre}</p>}
       {d.fig && <FigView fig={d.fig} />}
       {d.table && <DataTable t={d.table} />}
@@ -136,6 +138,7 @@ export const sciEngine: Engine = {
 
 /** One Learn card: a few short points, maybe a figure to explore, a worked example or key words. */
 function CardView({ card }: { card: Card }) {
+  const { tr: copy } = useCopy()
   const [on, setOn] = useState<string>()
   const part = card.parts?.find(p => p.id === on)
   const fig = card.fig && card.fig.f === 'cell' && on ? { ...card.fig, hi: on as CellPart } : card.fig
@@ -146,7 +149,7 @@ function CardView({ card }: { card: Card }) {
       {fig && <FigView fig={fig} />}
       {card.parts && (
         <>
-          <p class="note">Tap a part to see what it does.</p>
+          <p class="note">{copy('Tap a part to see what it does.', 'Pindutin ang bahagi para makita ang gawain nito.')}</p>
           <div class="s710-parts">{card.parts.map(p => <button key={p.id} type="button" class={'pill' + (on === p.id ? ' on' : '')} aria-pressed={on === p.id} onClick={() => setOn(p.id)}>{p.name}</button>)}</div>
           <p class="s710-why" aria-live="polite">{part ? <><b>{part.name}:</b> {part.does}</> : ' '}</p>
         </>
@@ -159,6 +162,7 @@ function CardView({ card }: { card: Card }) {
 
 /** Answer one question with the explanation shown after: retries allowed, nothing recorded. */
 function TryOne({ item, onDone, label }: { item: Item; onDone: () => void; label: string }) {
+  const { tr: copy } = useCopy()
   const [picked, setPicked] = useState<(string | number)[]>([])
   const d = item.data as Made
   const over = picked.includes(item.answer)
@@ -168,21 +172,22 @@ function TryOne({ item, onDone, label }: { item: Item; onDone: () => void; label
       <Question d={d} />
       <Choices options={item.options} answer={item.answer} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <Opt v={v} unit={d.unit} />} />
       <p class="say" aria-live="polite">{over ? (picked.length === 1 ? 'Tama! Right.' : 'Yes, that’s it.') : wrong ? d.hint ?? 'Not quite. Read it once more.' : ''}</p>
-      {over && <p class="s710-why"><b>Why:</b> {d.why}</p>}
+      {over && <p class="s710-why"><b>{copy('Why:', 'Paliwanag')}</b> {d.why}</p>}
       <button class="btn next" disabled={!over} onClick={onDone}>{label}</button>
     </>
   )
 }
 
 function LabView({ lab }: { lab: Lab }) {
+  const { tr: copy } = useCopy()
   return (
     <div class="s710-card">
-      <p class="eyebrow">Try at home, with a grown-up</p>
+      <p class="eyebrow">{copy('Try at home, with a grown-up', 'Subukan sa bahay kasama ang nakatatanda')}</p>
       <h3>{lab.title}</h3>
-      <p><b>You need:</b> {lab.need.join(', ')}.</p>
+      <p><b>{copy('You need:', 'Kailangan mo')}</b> {lab.need.join(', ')}.</p>
       <ol class="s710-steps">{lab.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
-      <p><b>What to look for:</b> {lab.see}</p>
-      <p class="s710-safe"><b>Stay safe:</b> {lab.safe}</p>
+      <p><b>{copy('What to look for:', 'Obserbahan')}</b> {lab.see}</p>
+      <p class="s710-safe"><b>{copy('Stay safe:', 'Mag-ingat')}</b> {lab.safe}</p>
     </div>
   )
 }
@@ -190,6 +195,7 @@ function LabView({ lab }: { lab: Lab }) {
 /** The cards of the unit, one try with an explanation, and the home activity. With a missed question (`focus`):
  *  that question explained, the card that teaches it, and a similar question to try. */
 function SciLearn({ skill, content: c, focus, onDone }: { skill: Skill; content: SciContent; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const f = focus?.data as Made | undefined
   const [plan] = useState(() => {
     if (f) {
@@ -218,20 +224,20 @@ function SciLearn({ skill, content: c, focus, onDone }: { skill: Skill; content:
   if (step === 'focus' && f && focus) {
     body = (
       <>
-        <p class="eyebrow">Let’s look again</p>
+        <p class="eyebrow">{copy('Let’s look again', 'Balikan natin')}</p>
         <Question d={f} />
-        <p class="s710-ans">Answer: <b>{withUnit(focus.answer, f.unit)}</b></p>
-        <p class="s710-why"><b>Why:</b> {f.why}</p>
+        <p class="s710-ans">{copy('Answer:', 'Sagot')} <b>{withUnit(focus.answer, f.unit)}</b></p>
+        <p class="s710-why"><b>{copy('Why:', 'Paliwanag')}</b> {f.why}</p>
         {f.fig?.f === 'cell' && f.fig.labels && <ul class="s710-pts">{Object.entries(f.fig.labels).sort((x, y) => String(x[1]).localeCompare(String(y[1]))).map(([p, L]) => <li key={p}><b>{L}</b>: {p}, which {cellDoes[p as CellPart]}</li>)}</ul>}
-        <button class="btn next" onClick={next}>Next</button>
+        <button class="btn next" onClick={next}>{copy('Next', 'Susunod')}</button>
       </>
     )
   } else if (step?.startsWith('card')) {
-    body = <><CardView key={step} card={c.learn[Number(step.slice(4))]} /><button class="btn next" onClick={next}>Next</button></>
+    body = <><CardView key={step} card={c.learn[Number(step.slice(4))]} /><button class="btn next" onClick={next}>{copy('Next', 'Susunod')}</button></>
   } else if (step === 'try') {
-    body = <><p class="eyebrow">{f ? 'Now a similar one' : 'Try one'}</p><TryOne item={tryItem} onDone={next} label={last ? 'Start practice' : 'Next'} /></>
+    body = <><p class="eyebrow">{f ? copy('Now a similar one', 'Subukan ang kahalintulad na tanong') : copy('Try one', 'Subukan mo')}</p><TryOne item={tryItem} onDone={next} label={last ? copy('Start practice', 'Simulan ang pagsasanay') : copy('Next', 'Susunod')} /></>
   } else {
-    body = <><LabView lab={c.lab!} /><button class="btn next" onClick={onDone}>Start practice</button></>
+    body = <><LabView lab={c.lab!} /><button class="btn next" onClick={onDone}>{copy('Start practice', 'Simulan ang pagsasanay')}</button></>
   }
   return <div class="stage s710">{body}</div>
 }

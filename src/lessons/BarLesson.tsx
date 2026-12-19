@@ -1,3 +1,4 @@
+import { useCopy } from '../Language'
 // Singapore-style math: concrete (tap mangoes), pictorial (bar model), abstract (number sentence).
 import { useState } from 'preact/hooks'
 import { Mango } from '../Art'
@@ -38,8 +39,9 @@ export const mathEngine: Engine = {
       </>
     )
   },
-  hint(item) {
+  hint(item, _, ui) {
     const { a, b, add } = item.data as Q
+    if (ui === 'fil') return add ? `Magsimula sa ${a} at magdagdag ng ${b}.` : `Magsimula sa ${a} at bumilang nang paatras ng ${b}.`
     return add ? `Almost. Count on from ${a}: add ${b} more.` : `Almost. Start at ${a} and count back ${b}.`
   },
   text(item) { const { a, b, add } = item.data as Q; return `${a} ${sign(add)} ${b} =` },
@@ -49,6 +51,7 @@ export const mathEngine: Engine = {
 }
 
 function MathLearn({ skill, content, focus, onDone }: { skill: Skill; content: BarContent; focus?: Item; onDone: () => void }) {
+  const { tr } = useCopy()
   const add = isAdd(skill)
   const f = focus?.data as Q | undefined
   // Reteach uses a question the child missed; the first time uses the pack's story.
@@ -63,13 +66,13 @@ function MathLearn({ skill, content, focus, onDone }: { skill: Skill; content: B
     const done = add ? tapped === count : tapped === sb
     return (
       <div class="stage">
-        <h3>{en}</h3>
-        <p>{add ? 'Tap each mango to count them all.' : `Tap ${sb} mangoes to take them away.`}</p>
+        <h3>{tr(en, add ? `May ${sa} mangga si Ana. Binigyan siya ni Lola ng ${sb} pa.` : `May ${sa} mangga. Kumain si Kuya ng ${sb}.`)}</h3>
+        <p>{add ? tr('Tap each mango to count them all.', 'Pindutin ang bawat mangga para mabilang lahat.') : tr(`Tap ${sb} mangoes to take them away.`, `Pindutin ang ${sb} mangga para alisin ang mga ito.`)}</p>
         <div class="mangos">
           {Array.from({ length: count }, (_, i) => {
             const on = add ? i < tapped : i >= count - tapped
             return (
-              <button key={i} class={'mg' + (on && add ? ' c' : '') + (i === sa && add ? ' gap' : '')} aria-label={`Mango ${i + 1}`}
+              <button key={i} class={'mg' + (on && add ? ' c' : '') + (i === sa && add ? ' gap' : '')} aria-label={tr(`Mango ${i + 1}`, `Mangga ${i + 1}`)}
                 onClick={() => { if (!done) { const n = tapped + 1; setTapped(n); speak(add ? String(n) : String(count - n)) } }}>
                 <Mango faded={!add && on} />
               </button>
@@ -77,18 +80,18 @@ function MathLearn({ skill, content, focus, onDone }: { skill: Skill; content: B
           })}
         </div>
         <div class="eq">{add ? (tapped || '?') : count - tapped}</div>
-        <p class="say">{done ? (add ? `Magaling! ${count} mangoes in all.` : `Magaling! ${sa - sb} mangoes are left.`) : fil}</p>
-        <button class="btn next" disabled={!done} onClick={() => setStep(1)}>Next</button>
+        <p class="say">{done ? (add ? tr(`Magaling! ${count} mangoes in all.`, `Magaling! ${count} ang lahat ng mangga.`) : tr(`Magaling! ${sa - sb} mangoes are left.`, `Magaling! ${sa - sb} ang natirang mangga.`)) : tr(fil, add ? 'Ilan lahat?' : 'Ilan ang matitira?')}</p>
+        <button class="btn next" disabled={!done} onClick={() => setStep(1)}>{tr('Next', 'Susunod')}</button>
       </div>
     )
   }
   return (
     <div class="stage">
-      <h3>Draw it as a bar model</h3>
+      <h3>{tr('Draw it as a bar model', 'Iguhit ito bilang modelong bar')}</h3>
       <Bar a={sa} b={sb} add={add} whole={add ? '?' : String(sa)} />
-      <p>{add ? 'Two parts join to make the whole. Ang dalawang bahagi ay bumubuo ng kabuuan.' : 'Take a part away from the whole. What is left is the other part.'}</p>
+      <p>{add ? tr('Two parts join to make the whole. Ang dalawang bahagi ay bumubuo ng kabuuan.', 'Ang dalawang bahagi ay bumubuo ng kabuuan.') : tr('Take a part away from the whole. What is left is the other part.', 'Alisin ang isang bahagi sa kabuuan. Ang matitira ang isa pang bahagi.')}</p>
       <div class="eq">{add ? `${sa} + ${sb} = ${sa + sb}` : `${sa} − ${sb} = ${sa - sb}`}</div>
-      <button class="btn next" onClick={onDone}>Now you try</button>
+      <button class="btn next" onClick={onDone}>{tr('Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

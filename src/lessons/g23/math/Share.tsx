@@ -4,7 +4,7 @@
 import { useState } from 'preact/hooks'
 import { fresh, rand, type Engine, type Item } from '../../parts'
 import { NextBtn } from '../../early/math/kit'
-import { choices, Dots, near, pick, Pile, Plates, Q, say, type Thing } from './kit'
+import { ActionLabel, choices, Dots, near, pick, Pile, Plates, Q, say, type Thing } from './kit'
 import { line, nums, sayChoice, type Line, type Say } from './talk'
 
 type Kind = 'share' | 'group' | 'sentence' | 'story'
@@ -96,7 +96,7 @@ function ShareLearn({ content: c, focus, onDone }: { content: ShareContent; focu
         <Plates thing={thing} groups={Array(d).fill(round)} alt={`${d} plates with ${round} on each`} />
         {done
           ? <Q line={line(c.learn.each, { n, d, q })} big={`${n} ÷ ${d} = ${q}`} />
-          : <button type="button" class="btn sun" onClick={() => { setRound(round + 1); say(nums(round + 1)) }}>{c.learn.go}</button>}
+          : <button type="button" class="btn sun" onClick={() => { setRound(round + 1); say(nums(round + 1)) }}><ActionLabel text={c.learn.go} /></button>}
         <NextBtn ok={done} onClick={() => setPage(1)} />
       </div>
     )

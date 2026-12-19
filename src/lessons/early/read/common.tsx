@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Shared pieces for the early reading engines: spoken instructions, the big "Hear it again" button,
 // picture choices and the plain helpers that pick questions.
 import { useEffect } from 'preact/hooks'
@@ -32,7 +33,8 @@ export const AGAIN: Record<Lang, string> = { en: 'Hear it again', fil: 'Pakingga
 
 /** The big button that says the question again. */
 export function HearBtn({ say, lang, label }: { say: () => Say; lang: Lang; label?: string }) {
-  return <button class="btn sun er-hear" onClick={() => speakAll(say())}><Speaker />{label ?? AGAIN[lang]}</button>
+  const { tr } = useCopy()
+  return <button class="btn sun er-hear" onClick={() => speakAll(say())}><Speaker />{label ?? tr(AGAIN[lang], AGAIN.fil)}</button>
 }
 
 /** A smaller button for a second thing to hear (the names of the pictures, the syllables). */

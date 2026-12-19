@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Reading for meaning: a short original story or paragraph (3 to 7 sentences), then questions about it.
 // The check to move up a grade in docs/CURRICULUM.md is "a grade-level passage with comprehension questions", so this is the core.
 // A round takes 2 or 3 questions from a story, then moves to another story, so a child reads several in one test.
@@ -118,11 +119,12 @@ function Story({ d, lit = [], onLine }: { d: Item['data']; lit?: number[]; onLin
 const hearStory = (d: Item['data']): Say => (d.lines as string[]).map(l => [l, d.lang] as [string, Lang])
 
 function PassageAsk({ item }: { item: Item }) {
+  const { lessonLang } = useCopy()
   const lang: Lang = item.data.lang
   return (
     <>
       <Story d={item.data} />
-      <HearBtn say={() => hearStory(item.data)} lang={lang} label={tr(lang, 'Hear the story', 'Pakinggan ang kuwento')} />
+      <HearBtn say={() => hearStory(item.data)} lang={lang} label={tr(lessonLang(lang), 'Hear the story', 'Pakinggan ang kuwento')} />
       <h3 class="r23-q">{item.data.q}</h3>
     </>
   )
@@ -130,6 +132,7 @@ function PassageAsk({ item }: { item: Item }) {
 
 /** Read a story (tap a sentence to hear it), then answer one question together and see where the answer is. */
 function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: string }; content: PassageContent; focus?: Item; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const lang = c.lang
   const [it] = useState(() => {
     if (focus) {
@@ -151,16 +154,16 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
   if (step === 'read') {
     return (
       <div class="stage">
-        <h3>{tr(lang, 'Read the story', 'Basahin ang kuwento')}</h3>
-        <p class="note">{tr(lang, 'Tap a sentence to hear it. Read it yourself too.', 'Pindutin ang pangungusap para marinig ito. Basahin mo rin.')}</p>
+        <h3>{tr(lessonLang(lang), 'Read the story', 'Basahin ang kuwento')}</h3>
+        <p class="note">{tr(lessonLang(lang), 'Tap a sentence to hear it. Read it yourself too.', 'Pindutin ang pangungusap para marinig ito. Basahin mo rin.')}</p>
         <Story d={d} lit={read} onLine={i => { speak(d.lines[i], lang); if (!read.includes(i)) setRead([...read, i]) }} />
-        <HearBtn say={() => hearStory(d)} lang={lang} label={tr(lang, 'Hear the whole story', 'Pakinggan ang buong kuwento')} />
+        <HearBtn say={() => hearStory(d)} lang={lang} label={tr(lessonLang(lang), 'Hear the whole story', 'Pakinggan ang buong kuwento')} />
         <ol class="r23-steps">
-          <li>{tr(lang, 'Read the whole story first.', 'Basahin muna ang buong kuwento.')}</li>
-          <li>{tr(lang, 'Read the question carefully.', 'Basahing mabuti ang tanong.')}</li>
-          <li>{tr(lang, 'Look back in the story to find the answer.', 'Balikan ang kuwento para hanapin ang sagot.')}</li>
+          <li>{tr(lessonLang(lang), 'Read the whole story first.', 'Basahin muna ang buong kuwento.')}</li>
+          <li>{tr(lessonLang(lang), 'Read the question carefully.', 'Basahing mabuti ang tanong.')}</li>
+          <li>{tr(lessonLang(lang), 'Look back in the story to find the answer.', 'Balikan ang kuwento para hanapin ang sagot.')}</li>
         </ol>
-        <button class="btn next" onClick={() => setStep('ask')}>{tr(lang, 'I read it', 'Nabasa ko na')}</button>
+        <button class="btn next" onClick={() => setStep('ask')}>{tr(lessonLang(lang), 'I read it', 'Nabasa ko na')}</button>
       </div>
     )
   }
@@ -170,11 +173,11 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
       <h3 class="r23-q">{d.q}</h3>
       <Choices options={it.options as string[]} answer={String(it.answer)} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <span class="r23-opt">{v}</span>} />
       <p class="say" aria-live="polite">
-        {!picked.length ? tr(lang, 'Try it. We will look at the answer together.', 'Subukan mo. Sabay nating titingnan ang sagot.')
-          : over ? `${picked[0] === it.answer ? tr(lang, 'Yes!', 'Tama!') : ''} ${tip}${d.at.length ? ' ' + tr(lang, 'The answer is in the bright sentence.', 'Nasa may kulay na pangungusap ang sagot.') : ''}`
-            : `${tip} ${tr(lang, 'Try again.', 'Subukan ulit.')}`}
+        {!picked.length ? tr(lessonLang(lang), 'Try it. We will look at the answer together.', 'Subukan mo. Sabay nating titingnan ang sagot.')
+          : over ? `${picked[0] === it.answer ? tr(lessonLang(lang), 'Yes!', 'Tama!') : ''} ${tip}${d.at.length ? ' ' + tr(lessonLang(lang), 'The answer is in the bright sentence.', 'Nasa may kulay na pangungusap ang sagot.') : ''}`
+            : `${tip} ${tr(lessonLang(lang), 'Try again.', 'Subukan ulit.')}`}
       </p>
-      <button class="btn next" disabled={!over} onClick={onDone}>{tr(lang, 'Now you try', 'Ikaw naman')}</button>
+      <button class="btn next" disabled={!over} onClick={onDone}>{tr(lessonLang(lang), 'Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

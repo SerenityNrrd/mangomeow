@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Parts of an essay, Grade 6: the introduction (a hook, then the thesis statement), body paragraphs (each with a topic
 // sentence and details), and the conclusion (the main point said again). Every essay in the pack is original and short.
 // Questions, at random:
@@ -138,11 +139,12 @@ export const essayEngine: Engine = {
 }
 
 function EssayAsk({ item }: { item: Item }) {
+  const { lessonLang } = useCopy()
   const d = item.data
   const lang: Lang = d.lang
   return (
     <>
-      {d.given && <div class="r46-given"><small>{tr(lang, 'Topic sentence', 'Pangungusap na pantopiko')}</small><p>{d.given}</p></div>}
+      {d.given && <div class="r46-given"><small>{tr(lessonLang(lang), 'Topic sentence', 'Pangungusap na pantopiko')}</small><p>{d.given}</p></div>}
       {d.paras && (
         <div class="r46-story">
           {(d.paras as string[][]).map((p, i) => (
@@ -157,6 +159,7 @@ function EssayAsk({ item }: { item: Item }) {
 
 /** A whole essay with its parts named: tap a part to see what it does. */
 function EssayLearn({ content: c, focus, onDone }: { content: EssayContent; focus?: Item; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const lang = c.lang
   const [e] = useState(() => c.essays.find(x => x.id === focus?.data.id) ?? any(c.essays))
   const [step, setStep] = useState(0)
@@ -180,14 +183,14 @@ function EssayLearn({ content: c, focus, onDone }: { content: EssayContent; focu
           <dl>{c.teach.points.map(([t, s]) => <div key={t}><dt>{t}</dt><dd>{s}</dd></div>)}</dl>
           {focus && <p class="r46-tip">{focus.data.tip}</p>}
         </div>
-        <button class="btn next" onClick={() => setStep(1)}>{tr(lang, 'Look at an essay', 'Tingnan ang isang sanaysay')}</button>
+        <button class="btn next" onClick={() => setStep(1)}>{tr(lessonLang(lang), 'Look at an essay', 'Tingnan ang isang sanaysay')}</button>
       </div>
     )
   }
   return (
     <div class="stage">
       <h3>{e.title}</h3>
-      <p class="note">{tr(lang, 'Tap each part to see what it does.', 'Pindutin ang bawat bahagi para makita ang gamit nito.')}</p>
+      <p class="note">{tr(lessonLang(lang), 'Tap each part to see what it does.', 'Pindutin ang bawat bahagi para makita ang gamit nito.')}</p>
       <div class="r46-essay">
         {parts.map(([k, name, lines, key]) => (
           <button key={k} class={'r46-part' + (seen.includes(k) ? ' on' : '')} onClick={() => !seen.includes(k) && setSeen([...seen, k])}>
@@ -197,7 +200,7 @@ function EssayLearn({ content: c, focus, onDone }: { content: EssayContent; focu
           </button>
         ))}
       </div>
-      <button class="btn next" disabled={!all} onClick={onDone}>{tr(lang, 'Now you try', 'Ikaw naman')}</button>
+      <button class="btn next" disabled={!all} onClick={onDone}>{tr(lessonLang(lang), 'Now you try', 'Ikaw naman')}</button>
     </div>
   )
 }

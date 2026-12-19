@@ -3,7 +3,7 @@
 import { useState } from 'preact/hooks'
 import { fresh, rand, shuffle, type Engine, type Item } from '../../parts'
 import { NextBtn } from '../../early/math/kit'
-import { choices, Dots, near, pick, Q, say, type Thing } from './kit'
+import { ActionLabel, choices, Dots, near, pick, Q, say, type Thing } from './kit'
 import { line, nums, sayChoice, type Line, type Say } from './talk'
 
 type Kind = 'fact' | 'missing' | 'array' | 'skip' | 'story'
@@ -103,7 +103,7 @@ function TimesLearn({ content: c, focus, onDone }: { content: TimesContent; focu
         <div class="eq">{Array.from({ length: rows }, (_, i) => (i + 1) * b).join(', ') || '…'}</div>
         {done
           ? <Q line={line(c.learn.built, { a, b, c: a * b })} big={`${a} × ${b} = ${a * b}`} />
-          : <button type="button" class="btn sun" onClick={() => { setRows(rows + 1); say(nums((rows + 1) * b)) }}>{c.learn.go}</button>}
+          : <button type="button" class="btn sun" onClick={() => { setRows(rows + 1); say(nums((rows + 1) * b)) }}><ActionLabel text={c.learn.go} /></button>}
         <NextBtn ok={done} onClick={() => setPage(1)} />
       </div>
     )

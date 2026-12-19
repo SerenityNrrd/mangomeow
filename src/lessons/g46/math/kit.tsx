@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Shared pieces for the Grade 4 to 6 math engines: number and fraction helpers, the question card,
 // answer choices drawn as fractions, money or signed numbers, and one Learn shape for every unit:
 // a short concrete start, then for each kind of question a worked example ("Watch") and one to try ("Your turn").
@@ -116,10 +117,11 @@ export interface D46 {
 
 /** The question card: words, an optional Filipino cue, the big sum, then whatever the engine draws. */
 export function Q46({ d, children }: { d: Pick<D46, 'q' | 'fil' | 'big'>; children?: ComponentChildren }) {
+  const { lang, tr } = useCopy()
   return (
     <div class="m46-q">
-      <p class="m46-ask"><Rich t={d.q} /></p>
-      {d.fil && <p class="m46-fil" lang="fil">{d.fil}</p>}
+      <p class="m46-ask"><Rich t={tr(d.q, d.fil || d.q)} /></p>
+      {lang === 'en' && d.fil && <p class="m46-fil" lang="fil">{d.fil}</p>}
       {d.big && <div class="eq m46-big"><Rich t={d.big} /></div>}
       {children}
     </div>
@@ -170,6 +172,7 @@ interface Page { key: string; kind: 'intro' | 'watch' | 'try'; title: string; li
 
 /** Intro, then a worked example and one to try for each kind taught. A missed question (`focus`) is worked first. */
 function Learn46({ spec, skill, content, focus, onDone }: { spec: Spec; skill: { id: string }; content: any; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const [pages] = useState<Page[]>(() => {
     const out: Page[] = []
     const kinds = spec.teach(content).slice(0, 3)
@@ -201,7 +204,7 @@ function Learn46({ spec, skill, content, focus, onDone }: { spec: Spec; skill: {
   const next = () => { if (last) onDone(); else { setAt(at + 1); setPicked([]) } }
   return (
     <div class="stage m46-learn" key={p.key}>
-      <p class="m46-step">{p.kind === 'intro' ? 'Start here' : p.title} · {at + 1} of {pages.length}</p>
+      <p class="m46-step">{p.kind === 'intro' ? copy('Start here', 'Dito magsimula') : p.title} · {at + 1} {copy('of', 'sa')} {pages.length}</p>
       {p.kind === 'intro' && <>
         <h3 class="m46-h">{p.title}</h3>
         {D && p.fig && <D fig={p.fig} practice />}
@@ -216,17 +219,18 @@ function Learn46({ spec, skill, content, focus, onDone }: { spec: Spec; skill: {
           {solved && <Steps d={d} answer={it.answer} />}
         </>}
       </>}
-      <button class="btn next" disabled={!solved} onClick={next}>{last ? 'Now practice' : 'Next'}</button>
+      <button class="btn next" disabled={!solved} onClick={next}>{last ? copy('Now practice', 'Magsanay na') : copy('Next', 'Susunod')}</button>
     </div>
   )
 }
 
 /** A worked solution, one line per step, ending with the answer. */
 function Steps({ d, answer }: { d: D46; answer: string | number }) {
+  const { tr: copy } = useCopy()
   return (
     <ol class="m46-steps" aria-label="Worked solution">
       {d.steps.map((s, i) => <li key={i}><Rich t={s} /></li>)}
-      <li class="m46-ans">Answer: <b><Opt v={answer} money={d.money} suf={d.suf} /></b>{d.unit && ' ' + d.unit}</li>
+      <li class="m46-ans">{copy('Answer:', 'Sagot')} <b><Opt v={answer} money={d.money} suf={d.suf} /></b>{d.unit && ' ' + d.unit}</li>
     </ol>
   )
 }

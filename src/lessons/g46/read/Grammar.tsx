@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Grammar, Grade 4. Content says which: `kind: 'agree'` or `kind: 'bahagi'`.
 //   agree   (English) subject-verb agreement and the simple tenses: one person takes -s, more than one or I/you do not;
 //           yesterday, every day and tomorrow pick the verb form; is, are, was, were; has and have.
@@ -177,6 +178,7 @@ function GrammarLearn(p: { skill: { id: string }; content: GrammarContent; focus
 
 /** One question at a time with its hint shown after each pick: the "we do" part of Learn. */
 function Guided({ items, hint, lang, onDone }: { items: Item[]; hint: (it: Item) => string; lang: Lang; onDone: () => void }) {
+  const { lessonLang } = useCopy()
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<(string | number)[]>([])
   const it = items[i]
@@ -188,14 +190,15 @@ function Guided({ items, hint, lang, onDone }: { items: Item[]; hint: (it: Item)
       <p class="note">{i + 1} / {items.length}</p>
       <GrammarAsk item={it} />
       <Choices options={it.options} answer={it.answer} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <O v={v} />} />
-      <p class="say" aria-live="polite">{!picked.length ? '' : over ? `${picked[0] === it.answer ? tr(lang, 'Yes!', 'Tama!') : ''} ${hint(it)}` : `${hint(it)} ${tr(lang, 'Try again.', 'Subukan ulit.')}`}</p>
-      <button class="btn next" disabled={!over} onClick={() => { if (last) onDone(); else { setI(i + 1); setPicked([]) } }}>{last ? tr(lang, 'Now you try', 'Ikaw naman') : tr(lang, 'Next', 'Susunod')}</button>
+      <p class="say" aria-live="polite">{!picked.length ? '' : over ? `${picked[0] === it.answer ? tr(lessonLang(lang), 'Yes!', 'Tama!') : ''} ${hint(it)}` : `${hint(it)} ${tr(lessonLang(lang), 'Try again.', 'Subukan ulit.')}`}</p>
+      <button class="btn next" disabled={!over} onClick={() => { if (last) onDone(); else { setI(i + 1); setPicked([]) } }}>{last ? tr(lessonLang(lang), 'Now you try', 'Ikaw naman') : tr(lessonLang(lang), 'Next', 'Susunod')}</button>
     </>
   )
 }
 
 /** The rules with one verb (the missed one, when reteaching), then four guided questions with that verb. */
 function AgreeLearn({ skill, content: c, focus, onDone }: { skill: { id: string }; content: AgreeContent; focus?: Item; onDone: () => void }) {
+  const { tr: copy } = useCopy()
   const [v] = useState(() => c.verbs.find(x => x.base === focus?.data.verb) ?? any(c.verbs))
   const [step, setStep] = useState(0)
   const [guided] = useState(() => {
@@ -209,9 +212,9 @@ function AgreeLearn({ skill, content: c, focus, onDone }: { skill: { id: string 
   if (step === 0) {
     return (
       <div class="stage">
-        <h3>Subject and verb agree</h3>
+        <h3>{copy('Subject and verb agree', 'Pagkakatugma ng simuno at pandiwa')}</h3>
         <div class="r46-teach">
-          <p>The verb must match its subject. Find the subject first: who or what does the action?</p>
+          <p>{copy('The verb must match its subject. Find the subject first: who or what does the action?', 'Dapat tumugma ang pandiwa sa simuno. Hanapin muna ang simuno. Sino o ano ang gumagawa ng kilos?')}</p>
           <table class="r46-table">
             <thead><tr><th>Subject</th><th>Every day</th></tr></thead>
             <tbody>
@@ -222,14 +225,14 @@ function AgreeLearn({ skill, content: c, focus, onDone }: { skill: { id: string 
           </table>
           <p class="r46-tip">Look past the extra words: in “The girl in the red dress {v.s}”, the subject is the girl (one).</p>
         </div>
-        <button class="btn next" onClick={() => setStep(1)}>Next</button>
+        <button class="btn next" onClick={() => setStep(1)}>{copy('Next', 'Susunod')}</button>
       </div>
     )
   }
   if (step === 1) {
     return (
       <div class="stage">
-        <h3>The time word picks the tense</h3>
+        <h3>{copy('The time word picks the tense', 'Ibinabatay ang panahunan sa salitang nagsasaad ng oras')}</h3>
         <div class="r46-teach">
           <table class="r46-table">
             <thead><tr><th>When</th><th>One</th><th>More than one</th></tr></thead>
@@ -242,7 +245,7 @@ function AgreeLearn({ skill, content: c, focus, onDone }: { skill: { id: string 
             </tbody>
           </table>
         </div>
-        <button class="btn next" onClick={() => setStep(2)}>Let’s try some</button>
+        <button class="btn next" onClick={() => setStep(2)}>{copy('Let’s try some', 'Subukan natin')}</button>
       </div>
     )
   }

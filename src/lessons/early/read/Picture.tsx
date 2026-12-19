@@ -1,3 +1,4 @@
+import { useCopy } from '../../../Language'
 // Pre-K1 naming: hear a word, tap its picture. Animals, family, body, food and things at home, in Filipino or English.
 import { useState } from 'preact/hooks'
 import { speak } from '../../../lib/speak'
@@ -54,13 +55,14 @@ export const pictureEngine: Engine = {
 }
 
 function PictureAsk({ item }: { item: Item }) {
+  const { lang: ui, lessonLang } = useCopy()
   const lang: Lang = item.data.lang
   const say = (): Say => [[item.data.ask, lang]]
   useSay(say, item.key)
   return (
     <>
-      <h3>{TXT[lang].h}</h3>
-      <p class="note">{TXT[lang].sub}</p>
+      <h3>{TXT[lessonLang(lang)].h}</h3>
+      {ui === 'en' && <p class="note">{TXT[lang].sub}</p>}
       <HearBtn say={say} lang={lang} />
     </>
   )
@@ -68,17 +70,18 @@ function PictureAsk({ item }: { item: Item }) {
 
 /** Four pictures (the missed one first, when reteaching). Tap each to hear its name. */
 function PictureLearn({ content: c, focus, onDone }: { content: PictureContent; focus?: Item; onDone: () => void }) {
-  const t = TXT[c.lang]
+  const { lang: ui, lessonLang } = useCopy()
+  const t = TXT[lessonLang(c.lang)]
   const [cards] = useState(() => {
     const first = c.words.find(p => p.w === focus?.data.w)
     return first ? [first, ...pick(c.words, 3, p => p !== first)] : shuffle(c.words).slice(0, 4)
   })
   const [heard, setHeard] = useState<string[]>([])
-  useSay(() => [[t.learn, c.lang]], 0)
+  useSay(() => [[TXT[c.lang].learn, c.lang]], 0)
   return (
     <div class="stage">
       <h3>{t.learn}</h3>
-      <p class="note">{t.learnSub}</p>
+      {ui === 'en' && <p class="note">{t.learnSub}</p>}
       <div class="er-grid">
         {cards.map(p => (
           <button key={p.w} class={'er-card' + (heard.includes(p.w) ? ' h' : '')} onClick={() => { speak(p.w, c.lang); if (!heard.includes(p.w)) setHeard([...heard, p.w]) }}>

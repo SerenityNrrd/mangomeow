@@ -1,3 +1,5 @@
+import { filMath } from './fil'
+import { useCopy } from '../../../Language'
 // Shared pieces for the Grade 7 to 10 math engines: number formatting, maths written with <sup> and stacked
 // fractions, answer choices built from common mistakes, and one engine shape that every skill uses.
 // Each skill is a set of generators (one per kind of question). A generator makes one problem from rules and
@@ -111,6 +113,7 @@ const show = (v: string | number) => (typeof v === 'number' ? n(v) : v)
 
 /** One problem from a generator: the question, its answer and the worked solution. */
 export interface Prob {
+  fil?: { q: string; start: string; hint: string }
   /** Same key = same question (a round has no repeats). */
   key: string
   q: string
@@ -156,6 +159,8 @@ function makeOne(skill: string, gens: Record<string, Gen>, c: Content, kind?: st
 
 /** Maths in a string, drawn: superscripts become <sup>, and 3/4 (or √2/2) is drawn top over bottom. */
 export function Mx({ s }: { s: string }) {
+  const { tr } = useCopy()
+  s = tr(s, filMath(s))
   const out: (string | JSX.Element)[] = []
   const re = /(\d+√\d+|√\d+|\d+)\/(\d+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)|\^\(([^)]*)\)/g
   let last = 0, i = 0
@@ -163,7 +168,7 @@ export function Mx({ s }: { s: string }) {
     const before = s[m.index - 1]
     if (m[1] && before && /[\d.]/.test(before)) continue
     out.push(s.slice(last, m.index))
-    if (m[1]) out.push(<span key={i++} class="m710-frac" aria-label={`${m[1]} over ${m[2]}`}><b>{m[1]}</b><b>{m[2]}</b></span>)
+    if (m[1]) out.push(<span key={i++} class="m710-frac" aria-label={tr(`${m[1]} over ${m[2]}`, `${m[1]} sa ${m[2]}`)}><b>{m[1]}</b><b>{m[2]}</b></span>)
     else if (m[3]) out.push(<sup key={i++}>{m[3].split('').map(ch => Object.keys(SUP).find(k => SUP[k] === ch)).join('').replace('-', MINUS)}</sup>)
     else out.push(<sup key={i++}>{m[4]}</sup>)
     last = m.index + m[0].length
@@ -175,13 +180,14 @@ export function Mx({ s }: { s: string }) {
 export const plain = (s: string) => s.replace(/\n/g, ';  ')
 
 /** A worked solution. Lines appear one at a time when `upto` is given. */
-export function Work({ steps, upto }: { steps: string[]; upto?: number }) {
+export function Work({ steps, upto, start }: { steps: string[]; upto?: number; start?: string }) {
+  const { tr } = useCopy()
   const shown = upto === undefined ? steps : steps.slice(0, upto)
   return (
     <ol class="m710-work">
       {shown.map((st, i) => {
         const [m, why] = st.split(' | ')
-        return <li key={i}><span class="m"><Mx s={m} /></span>{why && <small><Mx s={why} /></small>}</li>
+        return <li key={i}><span class="m"><Mx s={i === 0 && start ? tr(m, start) : m} /></span>{why && <small><Mx s={why} /></small>}</li>
       })}
     </ol>
   )
@@ -189,10 +195,11 @@ export function Work({ steps, upto }: { steps: string[]; upto?: number }) {
 
 /** The question: words, an optional table and figure, and the equation big. */
 function Question({ x, figure }: { x: D; figure: boolean }) {
+  const { tr } = useCopy()
   return (
     <div class="m710-q">
       {x.tag && <small class="m710-tag">{x.tag}</small>}
-      <p class="m710-ask"><Mx s={x.q} /></p>
+      <p class="m710-ask"><Mx s={tr(x.q, x.fil?.q ?? x.q)} /></p>
       {x.table && <Table rows={x.table} />}
       {x.fig && figure && <Figure f={x.fig} />}
       {x.show && <div class="m710-eq"><Mx s={x.show} /></div>}
@@ -227,10 +234,10 @@ export function ineqFig(s: string): Fig {
 /** Builds the engine for one skill from its generators. */
 export function makeEngine(gens: Record<string, Gen>, how: string): Engine {
   /** The question with its table and expression, without the choices. */
-  const stem = (item: Item) => {
+  const stem = (item: Item, ui?: 'en' | 'fil') => {
     const x = item.data as D
     const tab = x.table ? ' ' + x.table.map(r => r.map(v => (typeof v === 'number' ? n(v) : v)).join(' ')).join('; ') + '.' : ''
-    return plain(`${x.q}${tab}${x.show ? ' ' + x.show : ''}`)
+    return plain(`${ui === 'fil' ? x.fil?.q ?? filMath(x.q) : x.q}${tab}${x.show ? ' ' + x.show : ''}`)
   }
   const E: Engine = {
     items: (skill: Skill, c: Content, k: number) => fresh(k, () => makeOne(skill.id, gens, c)),
@@ -238,7 +245,10 @@ export function makeEngine(gens: Record<string, Gen>, how: string): Engine {
       const x = item.data as D
       return <Question x={x} figure={mode === 'practice' || !!x.figAll} />
     },
-    hint: item => (item.data as D).hint,
+    hint: (item, _, ui) => {
+      const x = item.data as D
+      return ui === 'fil' ? x.fil?.hint ?? filMath(x.hint) : x.hint
+    },
     text(item) {
       const x = item.data as D
       const base = stem(item)
@@ -249,11 +259,11 @@ export function makeEngine(gens: Record<string, Gen>, how: string): Engine {
     input: item => ((item.data as D).typed ? { type: 'number' } : {}),
     option: (v, item) => <Opt v={v} x={item.data as D} />,
     speakOption: () => null,
-    print(item) {
+    print(item, ui) {
       const x = item.data as D
       return (
         <span class="m710-print">
-          <span>{stem(item)}</span>
+          <span>{stem(item, ui)}</span>
           {x.fig && x.figAll && <Figure f={x.fig} small />}
           {/* On paper, choices go one per line with a letter to circle. */}
           {!x.typed && !x.lines && <span class="m710-printopts letters">{item.options.map((o, i) => <span key={i}>{'abcd'[i]}) {show(o)}</span>)}</span>}
@@ -269,6 +279,7 @@ export function makeEngine(gens: Record<string, Gen>, how: string): Engine {
 /** Learn: a missed question worked again (reteach), then the pack's short explanations, each with a worked
  *  example shown one step at a time, then one to try with the steps shown after. */
 function Learn({ content, focus, onDone, gens, skill }: { skill: Skill; content: Content; focus?: Item; onDone: () => void; gens: Record<string, Gen> }) {
+  const { tr } = useCopy()
   const [pages] = useState(() => {
     const out: { head: string; body: string[]; ex?: D; again?: boolean }[] = []
     if (focus?.data?.steps) out.push({ head: 'The one you missed, step by step', body: ['Read each step. Say why it is allowed before you go on.'], ex: focus.data as D, again: true })
@@ -293,16 +304,16 @@ function Learn({ content, focus, onDone, gens, skill }: { skill: Skill; content:
     const done = step >= steps.length
     return (
       <div class="stage m710-learn">
-        <small class="m710-tag">{at + 1} of {pages.length + 1}</small>
-        <h3>{pg.head}</h3>
+        <small class="m710-tag">{at + 1} {tr('of', 'sa')} {pages.length + 1}</small>
+        <h3>{tr(pg.head, filMath(pg.head))}</h3>
         {pg.body.map((b, i) => <p key={i} class="m710-body"><Mx s={b} /></p>)}
         {pg.ex && (
           <div class="m710-ex">
-            <small class="m710-tag">{pg.again ? 'Your question' : 'Example'}</small>
+            <small class="m710-tag">{pg.again ? tr('Your question', 'Tanong mo') : tr('Example', 'Halimbawa')}</small>
             <Question x={pg.ex} figure />
-            {!pg.again && pg.ex.lines && <p class="m710-body">Answer: <b>{pg.ex.answer}</b></p>}
-            <Work steps={steps} upto={step} />
-            {!done && <button type="button" class="btn sun" onClick={() => setStep(step + 1)}>Show the next step</button>}
+            {!pg.again && pg.ex.lines && <p class="m710-body">{tr('Answer:', 'Sagot')} <b>{pg.ex.answer}</b></p>}
+            <Work start={pg.ex.fil?.start} steps={steps} upto={step} />
+            {!done && <button type="button" class="btn sun" onClick={() => setStep(step + 1)}>{tr('Show the next step', 'Ipakita ang susunod na hakbang')}</button>}
           </div>
         )}
         <Nav back={at > 0 ? () => go(at - 1) : undefined} next={() => go(at + 1)} ok={done} />
@@ -313,23 +324,24 @@ function Learn({ content, focus, onDone, gens, skill }: { skill: Skill; content:
   const over = picked.includes(try1.answer) || picked.length >= 2
   return (
     <div class="stage m710-learn">
-      <small class="m710-tag">{pages.length + 1} of {pages.length + 1}</small>
-      <h3>Try one</h3>
+      <small class="m710-tag">{pages.length + 1} {tr('of', 'sa')} {pages.length + 1}</small>
+      <h3>{tr('Try one', 'Subukan mo')}</h3>
       <Question x={x} figure />
       <Choices options={try1.options} answer={try1.answer} picked={picked} reveal={false} onPick={v => setPicked([...picked, v])}
         render={v => <Opt v={v} x={x} />} />
-      <p class="say" aria-live="polite">{!picked.length ? '' : picked.includes(try1.answer) ? (picked[0] === try1.answer ? 'Right.' : 'Yes, that one.') : over ? '' : x.hint}</p>
-      {over && <><p class="m710-body">{picked.includes(try1.answer) ? 'Here is the full working:' : <>The answer is <b><Mx s={show(try1.answer)} /></b>. Here is how:</>}</p><Work steps={x.steps} /></>}
+      <p class="say" aria-live="polite">{!picked.length ? '' : picked.includes(try1.answer) ? (picked[0] === try1.answer ? tr('Right.', 'Tama!') : tr('Yes, that one.', 'Oo, iyan!')) : over ? '' : tr(x.hint, x.fil?.hint ?? filMath(x.hint))}</p>
+      {over && <><p class="m710-body">{picked.includes(try1.answer) ? tr('Here is the full working:', 'Narito ang buong solusyon.') : <>{tr('The answer is', 'Ang sagot ay')} <b><Mx s={show(try1.answer)} /></b>{tr('. Here is how:', '. Ganito ang paraan.')}</>}</p><Work start={x.fil?.start} steps={x.steps} /></>}
       <Nav back={pages.length ? () => go(pages.length - 1) : undefined} next={onDone} ok={over} last />
     </div>
   )
 }
 
 function Nav({ back, next, ok, last }: { back?: () => void; next: () => void; ok: boolean; last?: boolean }) {
+  const { tr } = useCopy()
   return (
     <div class="btns next m710-nav">
-      {back && <button type="button" class="btn alt" onClick={back}>Back</button>}
-      <button type="button" class="btn" disabled={!ok} onClick={next}>{last ? 'Start practice' : 'Next'}</button>
+      {back && <button type="button" class="btn alt" onClick={back}>{tr('Back', 'Bumalik')}</button>}
+      <button type="button" class="btn" disabled={!ok} onClick={next}>{last ? tr('Start practice', 'Simulan ang pagsasanay') : tr('Next', 'Susunod')}</button>
     </div>
   )
 }
