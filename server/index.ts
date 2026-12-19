@@ -9,6 +9,8 @@ import { openDb } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
 import { createMailer } from './mail.js'
 import { lockdown } from './bots.js'
+import { guide, publicHtml, sitemap } from './discovery.js'
+import { discoveryEnabled, indexRobots, previewRobots, publicPage } from '../src/lib/share.js'
 
 const port = Number(process.env.PORT ?? 3000)
 const dbFile = process.env.DATABASE_PATH ?? './data/mangomeow.db'
@@ -33,7 +35,7 @@ app.use('*', async (c, next) => {
 // Audio and fonts are already compressed and pass through as they are.
 app.use('*', compress())
 
-// Not for search engines, AI crawlers or link previews: only people with the link (see bots.ts).
+// Allow previews only on public routes. See bots.ts for the discovery policy.
 app.use('*', lockdown())
 
 const indexHtml = readFileSync('./dist/index.html', 'utf8')
@@ -66,6 +68,19 @@ app.use('/assets/*', async (c, next) => {
 app.use('/sw.js', async (c, next) => {
   await next()
   c.header('Cache-Control', 'no-cache')
+})
+if (discoveryEnabled) {
+  app.get('/sitemap.xml', c => c.body(sitemap, 200, { 'Content-Type': 'application/xml; charset=utf-8' }))
+  app.get('/llms.txt', c => c.text(guide))
+}
+app.get('/sitemap.xml', c => c.notFound())
+app.get('/llms.txt', c => c.notFound())
+
+// Render before static file handling, which also serves index.html at /.
+app.get('*', async (c, next) => {
+  const page = publicPage(new URL(c.req.url))
+  if (page) return c.html(publicHtml(indexHtml, page, discoveryEnabled ? indexRobots : previewRobots))
+  await next()
 })
 app.use('/*', serveStatic({ root: './dist' }))
 

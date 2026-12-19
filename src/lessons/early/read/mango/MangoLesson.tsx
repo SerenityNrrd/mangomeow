@@ -19,7 +19,14 @@ function PlayIcon({ pause }: { pause: boolean }) {
 const clock = (s: number) => Math.floor(s / 60) + ':' + String(Math.floor(s) % 60).padStart(2, '0')
 type Step = 'watch' | 'trace' | 'pick' | 'done'
 
-export function MangoLesson({ lang, onExit, initial = 'M' }: { lang: Lang; onExit?: () => void; initial?: string }) {
+interface LessonProps {
+  lang: Lang
+  onExit?: () => void
+  initial?: string
+  onStory?: (story: Story) => void
+}
+
+export function MangoLesson({ lang, onExit, initial = 'M', onStory }: LessonProps) {
   const letters = alphabet[lang]
   const [selected, select] = useState(() => letters.find(l => l.toLowerCase() === initial.toLowerCase()) ?? 'M')
   const letter = letters.includes(selected) ? selected : 'M'
@@ -28,6 +35,7 @@ export function MangoLesson({ lang, onExit, initial = 'M' }: { lang: Lang; onExi
   const [chosen, setChosen] = useState(false)
   const story = useMemo(() => storyFor(lang, letter), [lang, letter])
   const fil = lang === 'fil'
+  useLayoutEffect(() => { onStory?.(story) }, [onStory, story])
   const next = letters[(letters.indexOf(letter) + 1) % letters.length]
   function choose(l: string) {
     if (letter === l) {

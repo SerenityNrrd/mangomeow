@@ -114,9 +114,13 @@ For learners with no phone, every unit has two papers at `/worksheet?unit=<id>` 
 
 Each paper has a **set number**, which seeds the questions: the same set always prints the same questions, so an answer key printed later still matches (`&set=4821`). The **answer key** is a separate view, printed on its own and kept away from learners. From Grade 4, learners write on a separate **answer sheet** that follows the questions: a numbered box per question, letters to circle for choices, and ruled working space for calculations (more room in higher grades). Pre-K to Grade 3 write beside each question instead; either layout can be chosen (`&layout=sheet|inline`). A multiple-choice question whose printed form leaves out its choices gets them added as lettered lines. Paper is always printed in light colours, even in dark mode.
 
-## Kept out of search engines and AI
+## Sharing lessons
 
-MangoMeow is only for people who have the link (`server/bots.ts`). `robots.txt` turns every crawler away; every response carries `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai`, and the page has the same `<meta name="robots">`; and requests from known search engines, AI crawlers and agents, link-preview bots (so shared links show no preview), SEO tools, archives and scripting tools get an empty 403. The container's health check (`/api/health`) is let through. A scraper pretending to be an ordinary browser can still read the pages: only a sign-in would stop that.
+Public pages and sample activities have an HTML title, description, canonical link, Open Graph and X cards, and structured data. The server includes a reading view for browsers without JavaScript. The player updates the address when a family picks a different letter or language. For example, [/try?activity=mango](https://meow.nrrdy.net/try?activity=mango) opens M and [/try?activity=mango&letter=Ng&lang=fil](https://meow.nrrdy.net/try?activity=mango&letter=Ng&lang=fil) opens Filipino Ng.
+
+`src/lib/share.ts` defines the public pages and the `discoveryEnabled` switch. With discovery off, sharing services can still fetch approved pages and card images. Turning it on also enables public search and AI search, `/sitemap.xml` and `/llms.txt`. The production server handles `/robots.txt` according to that setting. The static file denies indexing by default.
+
+Both modes exclude personal and classroom routes, account links, nonpublic API responses, and worksheet answers from previews and search. The crawler rules in `server/bots.ts` also exclude training crawlers. These rules are instructions to crawlers and cannot replace account permissions.
 
 ## Run it locally
 

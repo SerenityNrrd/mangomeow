@@ -1,4 +1,6 @@
 import { classroom } from './lib/classroom'
+import { publicPage } from './lib/share'
+import { syncHead } from './pageHead'
 import { A11y } from './A11y'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Cat, Drawing } from './Art'
@@ -202,6 +204,9 @@ const address = () => location.pathname + location.search + location.hash
 export function App() {
   const [url, setUrl] = useState(address)
   const [choice, setChoice] = useState<Lang>(() => {
+    const url = new URL(location.href)
+    const story = publicPage(url)?.story
+    if (story && (url.searchParams.has('lang') || story.lang === 'fil')) return story.lang
     try { return localStorage.getItem('mm.language') === 'fil' ? 'fil' : 'en' } catch { return 'en' }
   })
   const path = url.split(/[?#]/)[0]
@@ -212,15 +217,22 @@ export function App() {
   }
   // A keyboard activation can arrive on the first painted frame.
   useLayoutEffect(() => {
-    const on = () => setUrl(address())
+    const on = () => {
+      const url = new URL(location.href)
+      const story = publicPage(url)?.story
+      if (story && (url.searchParams.has('lang') || story.lang === 'fil')) setChoice(story.lang)
+      setUrl(address())
+    }
     addEventListener('popstate', on)
     return () => removeEventListener('popstate', on)
   }, [])
   const previous = useRef('')
   useLayoutEffect(() => {
-    document.title = (choice === 'fil' ? filTitles[path] ?? filTitles['/'] : titles[path] ?? titles['/']) + ' · MangoMeow'
+    const title = (choice === 'fil' ? filTitles[path] ?? filTitles['/'] : titles[path] ?? titles['/']) + ' · MangoMeow'
+    if (classroom) document.title = title
+    else syncHead(title, choice)
     document.documentElement.lang = choice
-  }, [path, choice])
+  }, [url, choice])
   useLayoutEffect(() => {
     if (location.hash === '#activities') {
       const node = document.getElementById('activities')
