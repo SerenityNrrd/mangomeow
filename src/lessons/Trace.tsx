@@ -5,12 +5,12 @@ import { useCopy } from '../Language'
 // The same strokes draw the printed tracing pages (TraceRow, used by the worksheets).
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { AnswerSignal } from '../HelperReactions'
+import { useHelperFeedback } from '../Helpers'
 import { speak, speakAll } from '../lib/speak'
 import { glyph, marks, pathD, placed, type Pt } from '../lib/strokes'
 import { checkTrace } from '../lib/trace'
 import { formName, isNumeral, pickAsk, tipLang, traceAsk, traceForms, TRACE_TIPS, type TraceContent } from '../lib/writing'
 import type { Lang } from '../lib/voice'
-import { YOUNG_PHRASES } from '../lib/voice'
 import { fresh, shuffle, type Engine, type Item, type Mode } from './parts'
 import { HearBtn, useSay } from './early/read/common'
 import './trace.css'
@@ -84,8 +84,9 @@ function Guide({ f, next, demo }: { f: Frame; next?: number; demo?: number }) {
  * strokes as the letter has (after a short pause), or when they press "Done". Practice never runs out of tries;
  * in a check or test, the third try counts. A right shape in the wrong order passes on the third try too.
  */
-export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip }: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void; sayTip?: (text: string, lang: Lang) => void }) {
-  const { tr } = useCopy()
+export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip, silent }: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void; sayTip?: (text: string, lang: Lang) => void; silent?: boolean }) {
+  const { lang, tr } = useCopy()
+  const feedback = useHelperFeedback()
   const g: string = item.data.g
   const tl: Lang = tr(item.data.tip, 'fil')
   const tips = TRACE_TIPS[tl]
@@ -154,8 +155,11 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip }: { item:
     const reason = res.verdict === 'order' ? 'start' : res.verdict === 'short' ? 'more' : 'stay'
     const tip = tips[reason]
     setMsg(reason)
-    if (sayTip) sayTip(tip, tl)
-    else speakAll([[YOUNG_PHRASES.fil[2], 'fil'], [tip, tl]])
+    if (!silent) {
+      if (feedback) speakAll([feedback.encourage, [tip, tl]])
+      else if (sayTip) sayTip(tip, tl)
+      else speakAll([[tr('Try again.', 'Subukan ulit.'), lang], [tip, tl]])
+    }
     // Show the strokes again after a wrong start, so the order can be seen.
     if (res.verdict === 'order' || n >= 2) setDemo(d => d + 1)
   }
@@ -202,11 +206,11 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip }: { item:
       {!done && (
         <>
           <div class="tr-tools">
-            <button class="btn alt" onClick={() => { setDemo(d => d + 1); (sayTip ?? speak)(tips.start, tl) }}>{tl === 'fil' ? 'Panoorin' : 'Watch'}</button>
+            <button class="btn alt" onClick={() => { setDemo(d => d + 1); if (!silent) (sayTip ?? speak)(tips.start, tl) }}>{tl === 'fil' ? 'Panoorin' : 'Watch'}</button>
             <button class="btn alt" disabled={!strokes} onClick={clear}>{tl === 'fil' ? 'Burahin' : 'Clear'}</button>
             <button class="btn" disabled={!strokes} onClick={check}>{tl === 'fil' ? 'Tapos na' : 'Done'}</button>
           </div>
-          <p class="note tr-msg" aria-live="polite">{msg && tips[msg]}</p>
+          <p class="note tr-msg" aria-live="polite">{msg && <>{feedback && feedback.encourage.text + ' '}{tips[msg]}</>}</p>
           <button class={'linkbtn tr-skip' + (tries >= 2 ? ' show' : '')} onClick={onSkip}>
             {tl === 'fil' ? `Hindi makabakas? Piliin na lang ang ${g}.` : `Can't trace? Pick the ${isNumeral(g) ? 'number' : 'letter'} instead.`}
           </button>

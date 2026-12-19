@@ -3,13 +3,13 @@ import { useCopy } from '../Language'
 // quick check → learn → practice → unit test → passed, or reteach the missed items and try again.
 // Every playable skill runs through it, so a new skill only needs an engine (see engines.ts).
 import { useEffect, useState } from 'preact/hooks'
-import { HelperFeedback, HelperResult } from '../Helpers'
+import { HelperFeedback, HelperResult, useHelperFeedback } from '../Helpers'
 import { useHelperAnswer } from '../HelperReactions'
 import { level, masterOf, MASTERED, passOf, PASS, percent, REVIEW_DAYS, sizesFor, typedTests, weeklyTest } from '../lib/mastery'
 import { lessonContent } from '../lib/packs'
 import { dueReviews, everPassed, markPassed, reviewDone } from '../lib/review'
 import { isYoung, SKILLS, skillById, type Skill } from '../lib/skills'
-import { speak } from '../lib/speak'
+import { speak, speakAll, stopSpeaking } from '../lib/speak'
 import { recordAnswer, getLearner, learnerStage } from '../lib/store'
 import { engineFor } from './engines'
 import { AnswerTools } from './Answer'
@@ -125,6 +125,8 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
   const [list] = useState(items)
   const [i, setI] = useState(0)
   const reactToAnswer = useHelperAnswer(i)
+  const feedback = useHelperFeedback()
+  useEffect(() => stopSpeaking, [i])
   const [picked, setPicked] = useState<(string | number)[]>([])
   const [results, setResults] = useState<Result[]>([])
   // The child chose to answer with the choices instead of the engine's own way (tracing).
@@ -143,17 +145,24 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
     setPicked([...picked, v])
     const right = v === it.answer
     reactToAnswer(right)
-    // Pre-readers hear how they did, since they can't read the words below. A wrong answer in a check or test gets no sound.
-    if (young) { if (right) speak(picked.length ? 'Magaling!' : 'Tama!', 'fil'); else if (!graded) speak('Subukan ulit.', 'fil'); return }
+    // A graded miss ends the question, so don't invite the child to try it again.
+    const reply = right ? feedback?.cheer : !graded ? feedback?.encourage : null
+    if (young) {
+      if (reply) speakAll([reply])
+      else if (right) speak(tr('Good job!', picked.length ? 'Magaling!' : 'Tama!'), lang)
+      else if (!graded) speak(tr('Try again.', 'Subukan ulit.'), lang)
+      return
+    }
     const said = E.speakOption ? E.speakOption(v, it) : it.options.includes(v) ? [String(v), it.data?.lang] as const : null
     // A typed answer may be any word or number: only say aloud the ones that have a recorded clip.
-    if (said) speak(said[0], said[1])
+    if (said || reply) speakAll([...(said ? [said] : []), ...(reply ? [reply] : [])])
   }
   const say = !picked.length ? ''
+    : feedback && picked.includes(it.answer) ? feedback.cheer.text
     : picked[0] === it.answer ? tr('That’s right!', 'Tama!')
       : picked.includes(it.answer) ? tr('Yes, that’s it.', 'Oo, iyan nga!')
         : graded ? tr(`Good try! The answer is ${shown(it.answer)}.`, `Salamat sa pagsubok! Ang sagot ay ${shown(it.answer, it, lang)}.`)
-          : tr('You can do it! ', 'Kaya mo ’yan! ') + E.hint(it, skipped, lang)
+          : (feedback?.encourage.text ?? tr('You can do it!', 'Kaya mo ’yan!')) + ' ' + E.hint(it, skipped, lang)
   const last = i === list.length - 1
   const input = E.input?.(it) ?? {}
   const noChoices = (!!input.only && !!input.type) || (!!typed && graded && input.type === 'number' && typeof it.answer === 'number')

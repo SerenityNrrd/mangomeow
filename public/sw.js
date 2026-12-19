@@ -3,7 +3,7 @@
 // - Pages: network first, falling back to the saved copy. Built files: saved copy first (their names change each release).
 // - Pack media (/packs/...) live in their own cache, which updates never clear.
 // - API calls are never cached: answers wait in the app's own queue instead.
-const SHELL_CACHE = 'mangomeow-shell-v11'
+const SHELL_CACHE = 'mangomeow-shell-v12'
 const PACK_CACHE = 'mangomeow-packs'
 const PAGES = [
   '/', '/learn', '/teacher', '/icon.svg?v=2e87c54f', '/favicon.svg?v=3', '/manifest.webmanifest',
@@ -64,7 +64,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return
 
   const range = e.request.headers.get('Range')
-  if (range && url.pathname.startsWith('/packs/media/') && url.pathname.endsWith('.mp3')) {
+  if (range && (url.pathname.startsWith('/packs/media/') || url.pathname.startsWith('/audio/helpers/')) && url.pathname.endsWith('.mp3')) {
     e.respondWith(caches.match(e.request).then(hit => hit ? cachedAudio(hit, range) : fetch(e.request)))
     return
   }

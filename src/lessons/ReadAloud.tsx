@@ -3,11 +3,11 @@ import { useCopy } from '../Language'
 // because phones mishear young voices and accents, and a wrong "wrong" would be unfair.
 // A child can ask for help with a word (hear it, then read it), or skip one, but skips are few so they keep trying.
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { HelperResult } from '../Helpers'
+import { HelperResult, useHelperFeedback } from '../Helpers'
 import { useHelperAnswer } from '../HelperReactions'
 import { listen, matchWord, problemText, warm } from '../lib/listen'
 import type { Skill } from '../lib/skills'
-import { speak } from '../lib/speak'
+import { speak, speakAll, stopSpeaking } from '../lib/speak'
 import { pantig, type Lang } from '../lib/voice'
 import { Mic } from './Answer'
 import { LessonBar, shuffle } from './parts'
@@ -31,6 +31,7 @@ function Reader({ skill, content, onExit, onAgain }: { skill: Skill; content: an
   const [words] = useState(() => shuffle(all).slice(0, WORDS))
   const [i, setI] = useState(0)
   const reactToAnswer = useHelperAnswer(i)
+  const feedback = useHelperFeedback()
   const [step, setStep] = useState<Step>('read')
   const [tries, setTries] = useState(0)
   const [helped, setHelped] = useState(false)
@@ -43,19 +44,26 @@ function Reader({ skill, content, onExit, onAgain }: { skill: Skill; content: an
   const parts = lang === 'fil' ? pantig(word).join(' · ') : ''
 
   function next(how: How) {
+    stopSpeaking()
     stop.current?.()
     setDone([...done, how]); setI(i + 1); setStep('read'); setTries(0); setHelped(false); setMsg('')
   }
   function hear() {
+    stopSpeaking()
     if (step === 'listening') { stop.current?.(); setStep('read'); return }
     setMsg(''); setStep('listening')
     stop.current = listen(lang, h => {
       if (!h.said.length) { setStep('read'); return setMsg(problemText(h.problem ?? 'silence', lang, tr('For now, read the word to a grown-up.', 'Sa ngayon, basahin ang salita sa nakatatanda.'))) }
       const m = matchWord(h.said, word, all)
       reactToAnswer(m.kind === 'right')
+      if (feedback && (m.kind === 'right' || tries === 0)) speakAll([m.kind === 'right' ? feedback.cheer : feedback.encourage])
       if (m.kind === 'right') { setStep('right'); return setMsg('') }
       const heard = m.kind === 'other' ? tr(`I heard "${m.value}".`, `Narinig ko ang “${m.value}”.`) : m.heard ? tr(`I heard "${m.heard}".`, `Narinig ko ang “${m.heard}”.`) : ''
-      if (tries === 0) { setTries(1); setStep('read'); setMsg(tr(`${heard} Look at each letter and try once more.`, `${heard} Tingnan ang bawat titik at subukan muli.`)) }
+      if (tries === 0) {
+        setTries(1); setStep('read')
+        setMsg(feedback ? [heard, feedback.encourage.text, tr('Look at each letter.', 'Tingnan ang bawat titik.')].join(' ')
+          : tr(`${heard} Look at each letter and try once more.`, `${heard} Tingnan ang bawat titik at subukan muli.`))
+      }
       // Two honest tries: say the word for them and move on. It comes back in another round.
       else { setStep('shown'); setMsg(heard); speak(word, lang) }
     })
@@ -102,7 +110,7 @@ function Reader({ skill, content, onExit, onAgain }: { skill: Skill; content: an
         {parts && (helped || step === 'shown') && <p class="sounds">{parts}</p>}
         {step === 'right' ? (
           <>
-            <p class="say" aria-live="polite">{helped ? tr('Yes! You read it.', 'Oo! Nabasa mo!') : tr('Tama! I heard you.', 'Tama! Narinig kita.')}</p>
+            <p class="say" aria-live="polite">{feedback?.cheer.text ?? (helped ? tr('Yes! You read it.', 'Oo! Nabasa mo!') : tr('Tama! I heard you.', 'Tama! Narinig kita.'))}</p>
             <button class="btn next" onClick={() => next(helped ? 'helped' : 'alone')}>{tr('Next', 'Susunod')}</button>
           </>
         ) : step === 'shown' ? (

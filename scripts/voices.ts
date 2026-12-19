@@ -2,6 +2,8 @@
 // --plan emits missing scripts for fal MCP. This script never submits paid jobs.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { demoPhrases } from '../src/lib/demo.js'
+import { helpers } from '../src/lib/helpers.js'
+import { helperClip, helperLines, helperVoices } from '../src/lib/helperVoice.js'
 import { alphabet, storyFor } from '../src/lib/mango.js'
 import { SKILLS } from '../src/lib/skills.js'
 import { clipUrl, packPhrases, packPics, SOUND, type Lang } from '../src/lib/voice.js'
@@ -50,6 +52,19 @@ for (const name of readdirSync('packs').filter(f => f.endsWith('.json')).sort())
 
 const library = { en: [] as string[], fil: [] as string[] }
 for (const lang of languages) {
+  for (const cat of helpers) for (const line of helperLines) {
+    const { text, url } = helperClip(cat.id, lang, line)
+    const file = 'public' + url
+    if (!existsSync(file) || !statSync(file).size) missing.push({
+      file, endpoint_id: 'google/gemini-3.8-flash-tts',
+      input: {
+        voice: helperVoices[cat.id].voice, prompt: text.replace(' Z!', ' Zee!').replace('Myles', 'Miles'),
+        style_instructions: 'You are a friendly cartoon kitten learning buddy. Speak in ' +
+          (lang === 'en' ? 'clear Philippine English' : 'native Filipino (Tagalog)') +
+          ' with a natural, expressive young voice. Say exactly the script. No music or extra sounds.',
+      },
+    })
+  }
   for (const text of demoPhrases(lang)) include(text, lang)
   for (const [url, text] of recordings[lang]) {
     library[lang].push(text)

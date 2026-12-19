@@ -1,31 +1,75 @@
 import { createContext, type ComponentChildren } from 'preact'
-import { useContext, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Drawing, PreviewGuide } from './Art'
 import { AnswerReactions } from './HelperReactions'
 import { useCopy } from './Language'
 import { Icon } from './Sketch'
 import { helperFor, helpers, readHelper, saveHelper, type HelperId } from './lib/helpers'
+import { helperClip } from './lib/helperVoice'
+import type { Lang } from './lib/voice'
+import { classroom } from './lib/classroom'
+import { offlineRecording, saveHelperVoices, voiceDownloads } from './lib/packs'
+import { speakAll, stopSpeaking } from './lib/speak'
 import type { Subject } from './lib/skills'
 import './helpers.css'
 
-type Choice = { selected: HelperId | null; open: () => void; preview: boolean }
+type Choice = { selected: HelperId | null; open: () => void; preview: boolean; picking: boolean }
 const Helper = createContext<Choice | null>(null)
+
+// A preview keeps Shady narrating until a child actually chooses a cat.
+// Registered learners see their saved cat, or the default shown in the picker.
+export function useHelperFeedback(language?: Lang) {
+  const selected = useContext(Helper)?.selected
+  const { lang } = useCopy()
+  return selected ? {
+    cheer: helperClip(selected, language ?? lang, 'cheer'),
+    encourage: helperClip(selected, language ?? lang, 'encourage'),
+  } : null
+}
+export const usePickingHelper = () => useContext(Helper)?.picking ?? false
 
 export function HelperChoices({ value, onPick }: { value: HelperId; onPick: (id: HelperId) => void }) {
   const { lang, tr } = useCopy()
+  const intro = helperClip(value, lang, 'intro')
+  const name = helperFor(value).name
+  const [unavailable, setUnavailable] = useState(false)
+  useLayoutEffect(() => stopSpeaking, [lang])
+  useEffect(() => {
+    let active = true
+    const refresh = async () => {
+      const canPlay = classroom || (navigator.onLine && voiceDownloads() !== 'never') || await offlineRecording(intro.url)
+      if (active) setUnavailable(!canPlay)
+    }
+    void refresh()
+    window.addEventListener('online', refresh)
+    window.addEventListener('offline', refresh)
+    return () => {
+      active = false
+      window.removeEventListener('online', refresh)
+      window.removeEventListener('offline', refresh)
+    }
+  }, [intro.url])
   return (
     <fieldset class="helper-options" lang={lang}>
       <legend>{tr('Pick your helper', 'Pumili ng kasama')}</legend>
       <div class="helper-grid">
         {helpers.map(cat => (
           <label key={cat.id} class={'helper-card' + (value === cat.id ? ' chosen' : '')}>
-            <input type="radio" name="helper" value={cat.id} checked={value === cat.id} onChange={() => onPick(cat.id)}/>
+            <input type="radio" name="helper" value={cat.id} checked={value === cat.id} onChange={() => onPick(cat.id)}
+              onClick={() => speakAll([helperClip(cat.id, lang, 'intro')])}/>
             <span class="helper-check" aria-hidden="true">{value === cat.id && <Icon n="check"/>}</span>
             <Drawing name={cat.id}/>
             <b>{cat.name}</b>
             <span>{cat[lang]}</span>
           </label>
         ))}
+      </div>
+      <div class="helper-intro">
+        {unavailable ? <small role="status">{tr('This voice isn’t saved on this device.', 'Hindi nakatabi ang boses na ito sa device.')}</small> :
+        <button type="button" onClick={() => speakAll([intro])}>
+          <Icon n="speaker" />{tr('Hear ', 'Pakinggan si ')}{name}
+        </button>}
+        <span>“{intro.text}”</span>
       </div>
     </fieldset>
   )
@@ -65,13 +109,20 @@ export function Helpers({ learnerId, preview = false, children }: {
   preview?: boolean
   children: ComponentChildren
 }) {
-  const [selected, select] = useState(() => readHelper(learnerId))
+  const [selected, select] = useState(() => readHelper(learnerId) ?? (preview ? null : helpers[0].id))
   const [picking, show] = useState(false)
   const { lang, tr } = useCopy()
   const name = helperFor(selected).name
-  const open = () => show(true)
+  const open = () => { stopSpeaking(); show(true) }
+  useEffect(() => {
+    if (!selected) return
+    const save = () => { void saveHelperVoices(selected, lang).catch(() => {}) }
+    save()
+    window.addEventListener('online', save)
+    return () => window.removeEventListener('online', save)
+  }, [selected, lang])
   return (
-    <Helper.Provider value={{ selected, open, preview }}>
+    <Helper.Provider value={{ selected, open, preview, picking }}>
       {preview ? <>
         <div class="page-row helper-preview">
           <button type="button" lang={lang} aria-haspopup="dialog" onClick={open}>

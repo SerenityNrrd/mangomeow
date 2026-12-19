@@ -2,12 +2,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Drawing, Mango } from '../Art'
 import { useHelperAnswer } from '../HelperReactions'
+import { useHelperFeedback, usePickingHelper } from '../Helpers'
 import { Icon } from '../Sketch'
 import { Link } from '../app'
 import { useCopy } from '../Language'
 import { TraceAct } from '../lessons/Trace'
 import { useCount } from '../lessons/early/math/kit'
-import { playing, speak, stopSpeaking } from '../lib/speak'
+import { playing, speak, speakAll, stopSpeaking } from '../lib/speak'
 import { countQuestion, letters, spellingWords, tracePrompt } from '../lib/demo'
 import { LessonPreview } from './LessonPreview'
 
@@ -86,6 +87,8 @@ function Play() {
   const { id } = item
   const [at, setAt] = useState(0)
   const reactToAnswer = useHelperAnswer(at)
+  const feedback = useHelperFeedback()
+  const choosing = usePickingHelper()
   const [correct, right] = useState(false)
   const [wrong, miss] = useState(false)
   const [peek, show] = useState(false)
@@ -128,11 +131,11 @@ function Play() {
     const ok = value === { count: amount, write: g, spell: word }[id]
     reactToAnswer(ok)
     miss(!ok)
+    if (feedback) speakAll([ok ? feedback.cheer : feedback.encourage])
+    else speak(ok ? tr('Good job!', 'Tama!') : tr('Try again.', 'Subukan ulit.'), lang)
     if (ok) {
       right(true)
-      speak('Tama!', 'fil')
     } else {
-      speak('Subukan ulit.', 'fil')
       if (id === 'spell') document.querySelector<HTMLInputElement>('#spelling')?.select()
     }
   }
@@ -145,6 +148,8 @@ function Play() {
       scrollTo(0, 0)
     }
   }, [at, pick, correct])
+
+  useLayoutEffect(() => { if (choosing) clearTimeout(cue.current) }, [choosing])
 
   useEffect(() => {
     if (!prompt) return
@@ -283,15 +288,15 @@ function Play() {
           <p class="feedback" role="status">
             {(correct || wrong) && <Drawing name={item.sketch}/>}
             {correct ? (
-              <span lang="fil">Tama!</span>
+              <span>{feedback?.cheer.text ?? tr('Good job!', 'Tama!')}</span>
             ) : wrong ? (
-              id === 'count' ? (
+              <span>{feedback && feedback.encourage.text + ' '}{id === 'count' ? (
                 tr('Count all the mangoes, then choose the last number.', 'Bilangin lahat ng mangga, saka piliin ang huling bilang.')
               ) : id === 'spell' ? (
                 tr('Listen again or take a peek at the word.', 'Pakinggan muli o tingnan ang salita.')
               ) : (
                 tr('Look for the letter ', 'Hanapin ang titik ') + g
-              )
+              )}</span>
             ) : (
               ''
             )}

@@ -8,7 +8,9 @@ import { SKILLS, skillById, type Stage } from './skills'
 import { getMastery, sync } from './store'
 import { PASS } from './mastery'
 import { demoClips } from './demo'
-import { recordingUrl, voiceRevision } from './voice'
+import type { HelperId } from './helpers'
+import { helperClip, helperLines } from './helperVoice'
+import { recordingUrl, voiceRevision, type Lang } from './voice'
 
 export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; voiceBytes?: number; assets: string[] }
 export interface Pack { id: string; title: string; grade?: string | number; quarter?: number; week: number; skills: string[]; lessons: Record<string, any>; assets: string[] }
@@ -134,6 +136,14 @@ export async function saveDemoVoices() {
   if (!navigator.onLine || voiceDownloads() === 'never' || !('caches' in window)) return
   const cache = await caches.open(PACK_CACHE)
   await Promise.allSettled(demoClips().map(url => save(cache, url)))
+}
+
+/** Keep just the chosen cat's three lines in the current language for offline lessons.
+ * Classroom builds already include these files with the app. */
+export async function saveHelperVoices(id: HelperId, lang: Lang) {
+  if (classroom || !navigator.onLine || voiceDownloads() === 'never' || !('caches' in window)) return
+  const cache = await caches.open(PACK_CACHE)
+  await Promise.allSettled(helperLines.map(line => save(cache, helperClip(id, lang, line).url)))
 }
 
 /**

@@ -41,6 +41,31 @@
   pointer-events: none;
 }
 .chosen .helper-check { background: var(--leaf) }
+.helper-intro {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin-top: 1rem;
+  padding: .7rem .9rem;
+  background: var(--leaf-soft);
+  border-radius: 12px;
+  text-align: left;
+  line-height: 1.4;
+}
+.helper-intro span { flex: 1 1 12rem }
+.helper-intro button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  padding: .45em .7em;
+  font: 600 1rem/1.25 var(--display);
+  color: var(--on-leaf);
+  background: var(--leaf);
+  border: 2px solid var(--leaf);
+  border-radius: 10px;
+}
 .helper-dialog {
   position: fixed;
   inset: 0;

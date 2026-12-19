@@ -1,13 +1,15 @@
-// Play Shady's recording on demand. Only bulk downloads of a week's
+// Play Shady and the selected helper in sequence. Only bulk downloads of a week's
 // recordings depend on Wi-Fi detection. Saved clips also play offline.
 import { classroom, localMedia } from './classroom'
+import type { HelperClip } from './helperVoice'
 import { offlineRecording, savedClips, voiceDownloads } from './packs'
 import { clipUrl, recordingUrl, type Lang } from './voice'
 
 // One audio element for the whole app: once a tap has started it, phones (iPhones especially)
 // let it play again later without a tap, e.g. when a question reads itself out.
 let player: HTMLAudioElement | null = null
-let queue: [string, Lang][] = []
+type Part = readonly [text: string, lang: Lang] | HelperClip
+let queue: Part[] = []
 export type AudioHelp = 'tap' | 'retry' | null
 let help: AudioHelp = null
 let notify: ((state: AudioHelp) => void) | undefined
@@ -46,24 +48,27 @@ function robot(text: string, lang: Lang) {
 async function playNext() {
   const next = queue.shift()
   if (!next || !player) return
-  const [text, lang] = next
-  const url = clipUrl(text, lang)
+  const helper = 'url' in next
+  const [text, lang] = helper ? [next.text, next.lang] : next
+  const url = helper ? next.url : clipUrl(text, lang)
   const current = queue
   let source = recordingUrl(url)
-  if (classroom) {
+  if (classroom && !helper) {
     try { source = await localMedia(url) }
     catch {
       if (queue === current) { queue.unshift(next); setHelp('retry') }
       return
     }
     if (queue !== current) return
-  } else if (!savedClips().has(url) && (!navigator.onLine || voiceDownloads() === 'never')) {
+  } else if (!classroom && !savedClips().has(url) && (!navigator.onLine || voiceDownloads() === 'never')) {
     // The app also saves demo audio outside the weekly pack index. Keep online
     // playback synchronous so a phone can start it directly from the child's tap.
     const cached = await offlineRecording(url)
     if (queue !== current) return
     if (!cached) {
-      robot([text, ...queue.filter(q => q[1] === lang).map(q => q[0])].join(' '), lang)
+      // Never impersonate a helper with the device voice. Keep any queued hint.
+      if (helper) { void playNext(); return }
+      robot([text, ...queue.flatMap(q => !('url' in q) && q[1] === lang ? [q[0]] : [])].join(' '), lang)
       queue = []
       return
     }
@@ -93,11 +98,15 @@ export function speak(text: string | string[], lang: Lang = 'en') {
 }
 
 /** Says phrases in a row, each in its own language: speakAll([['Ilan ang mangga?', 'fil'], ['How many mangoes?', 'en']]). */
-export function speakAll(parts: [string, Lang][]) {
+export function speakAll(parts: Part[]) {
   setHelp(null)
   try { speechSynthesis.cancel() } catch { /* none */ }
   if (!parts.length) return
-  if (typeof Audio === 'undefined') return robot(parts.map(p => p[0]).join(' '), parts[0][1])
+  if (typeof Audio === 'undefined') {
+    const words = parts.filter((p): p is readonly [string, Lang] => !('url' in p))
+    if (words.length) robot(words.map(p => p[0]).join(' '), words[0][1])
+    return
+  }
   if (!player) {
     player = new Audio()
     player.preload = 'auto'

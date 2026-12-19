@@ -53,21 +53,27 @@
       <path stroke-width="2.2" d="M67 90L42 84M66 97L44 100M152 88L175 81M153 95L174 98"/>
     </g>
   </g>
-  <!-- The racket shaft runs all the way into his grip. -->
-  <g class="helper-racket" transform-origin="178 130">
-    <g transform="translate(218 62) rotate(24)">
-      <path stroke-width="5" d="M0 31V115"/>
-      <path stroke="#ffcc53" stroke-width="2" d="M0 37V77"/>
-      <rect x="-5" y="79" width="10" height="40" rx="3" fill="#245e68"/>
-      <path stroke="#99e3d8" stroke-width="2" d="M-3 85L3 88M-3 93L3 96M-3 101L3 104M-3 109L3 112"/>
-      <ellipse rx="27" ry="36" fill="#52cdb9"/>
-      <ellipse rx="22" ry="30" fill="#fffdf6" stroke-width="1.8"/>
-      <path stroke="#41586a" stroke-width="1.25" d="M0 -30V30M-7 -28V28M7 -28V28M-14 -23V23M14 -23V23M-20 0H20M-21 -8H21M-21 8H21M-18 -16H18M-18 16H18M-13 -24H13M-13 24H13"/>
-      <path stroke="#fffdf6" stroke-width="2.5" d="M-17 -24Q-12 -32 0 -33"/>
+  <!-- A single wrist pivot keeps the palm, racket and curled fingers together. -->
+  <g class="helper-racket" transform-origin="177 141">
+    <g transform="translate(181 131) rotate(27)">
+      <path fill="#fff7e5" d="M-5 16Q-15 16-17 7Q-23-3-15-12L5-9L12 9Q9 16-5 16Z"/>
+      <path stroke-width="5" d="M0-50V24"/>
+      <path stroke="#ffcc53" stroke-width="2" d="M0-47V-21"/>
+      <path fill="#245e68" d="M-6-23Q0-26 6-23V30Q0 32-6 30Z"/>
+      <path stroke="#99e3d8" stroke-width="2.4" d="M-4-20L4-17M-4-14L4-11M-4 12L4 15M-4 18L4 21M-4 24L4 27"/>
+      <path fill="#52cdb9" stroke-width="2.5" d="M-6 27Q0 29 6 27L7 32Q0 35-7 32Z"/>
+      <g transform="translate(0 -79)">
+        <ellipse rx="27" ry="36" fill="#52cdb9"/>
+        <ellipse rx="22" ry="30" fill="#fffdf6" stroke-width="1.8"/>
+        <path stroke="#41586a" stroke-width="1.25" d="M0 -30V30M-7 -28V28M7 -28V28M-14 -23V23M14 -23V23M-20 0H20M-21 -8H21M-21 8H21M-18 -16H18M-18 16H18M-13 -24H13M-13 24H13"/>
+        <path stroke="#fffdf6" stroke-width="2.5" d="M-17 -24Q-12 -32 0 -33"/>
+      </g>
+      <!-- Fingertips hook around the tape. The thumb overlaps the first finger. -->
+      <path fill="#fff7e5" d="M-3-12Q-2-16 6-16C15-16 19-11 16-5Q20 0 16 5Q18 13 9 14H0Q-7 14-6 7Q-10 4-8-2Z"/>
+      <path stroke-width="2.3" d="M16-5Q10-7 2-5M16 5Q9 3 0 5"/>
+      <path fill="#fff7e5" d="M-17 7Q-23-3-15-12C-12-16-7-16-4-12L2-5C6 1 1 6-4 3L-10-1"/>
     </g>
   </g>
-  <path fill="#fff7e5" d="M163 141Q155 133 161 126Q162 113 173 116Q182 109 188 118Q202 120 196 131Q199 141 187 144Q182 151 173 145Z"/>
-  <path stroke-width="2.2" d="M173 116Q169 119 171 126M188 118Q181 118 181 128M196 131L190 130M161 126Q165 122 172 129L177 135"/>
   <!-- Raised thumb. -->
   <g class="helper-thumb" transform-origin="28 150">
     <path fill="#fff7e5" d="M13 156Q3 144 15 132L22 126Q23 107 31 109Q42 110 37 128Q54 128 50 139Q54 148 47 152Q46 159 35 158Q23 164 13 156Z"/>

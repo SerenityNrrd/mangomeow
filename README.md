@@ -98,6 +98,12 @@ A round button in the lower-left corner opens a small panel (`src/A11y.tsx`): te
 
 Shady uses the Sulafat voice on fal (`google/gemini-3.8-flash-tts`) for both languages, including the demos. Mango the bird is silent. The app plays the saved MP3s directly. It never sends lesson text or learner information to fal. The homepage demos save about 400 KB of recordings after startup unless voice downloads are off.
 
+### Helper voices
+
+The six cats each have a greeting, a cheer and a gentle invitation to try again in both languages. Select a cat to hear the greeting. The audio library’s **Helper voices** filter lists all 36 clips. For practice, the helper responds to the answer and Shady continues to read the learning material. A graded miss never asks the learner to retry a closed question.
+
+The [helper scripts and voice choices](src/lib/helperVoice.ts) supply the transcripts and filenames. Record each cat’s three lines together in one language for consistent delivery, then split them at the pauses. Store the MP3s under `public/audio/helpers/`. The classroom app bundles these small files. The website saves the chosen cat’s lines for offline use in the current language when voice downloads are enabled.
+
 ### Add or change a recording
 
 1. Update lesson phrases or the demo scripts. Run `npm run voices -- --plan` to list missing files and their fal inputs. The command only reads local files.

@@ -1,9 +1,9 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
-import { HelperResult } from '../../../../Helpers'
+import { HelperResult, useHelperFeedback, usePickingHelper } from '../../../../Helpers'
 import { useHelperAnswer } from '../../../../HelperReactions'
 import { Icon } from '../../../../Sketch'
 import { alphabet, storyFor, type Story } from '../../../../lib/mango'
-import { stopSpeaking } from '../../../../lib/speak'
+import { speakAll, stopSpeaking } from '../../../../lib/speak'
 import type { Lang } from '../../../../lib/voice'
 import { TraceAct } from '../../../Trace'
 import { MangoScene } from './Grove'
@@ -87,8 +87,22 @@ function Player({ story, silent, onMute, focusOnOpen, embedded, next, onNext }: 
   const playButton = useRef<HTMLButtonElement>(null)
   const still = useStill()
   const player = useStory(story, still, silent)
-  const { cue, playing, finished, speak } = player
-  const praise = fil ? 'Magaling!' : 'Good job!'
+  const { cue, playing, finished } = player
+  const feedback = useHelperFeedback(lang)
+  const choosing = usePickingHelper()
+  const praise = feedback?.cheer.text ?? (fil ? 'Magaling!' : 'Good job!')
+  const encouragement = feedback?.encourage.text ?? (fil ? 'Subukan ulit.' : 'Try again.')
+  useLayoutEffect(() => {
+    if (choosing) player.pause()
+  }, [choosing])
+  useLayoutEffect(() => stopSpeaking, [silent])
+
+  function respond(right: boolean) {
+    reactToAnswer(right)
+    if (silent) return
+    if (feedback) speakAll([right ? feedback.cheer : feedback.encourage])
+    else player.speak(right ? praise : encouragement, lang)
+  }
   const replay = fil ? 'Ulitin' : 'Replay'
   const trace = fil ? 'Bakasin sa screen' : 'Trace on screen'
   const soundLabel = silent ? (fil ? 'Buksan ang tunog' : 'Turn sound on') : (fil ? 'Patayin ang tunog' : 'Mute')
@@ -110,15 +124,15 @@ function Player({ story, silent, onMute, focusOnOpen, embedded, next, onNext }: 
   }, [step])
 
   function practice() {
+    stopSpeaking()
     reactToAnswer(null)
     player.pause()
     retry('')
     setStep('trace')
   }
   function success() {
-    reactToAnswer(true)
+    respond(true)
     setStep('done')
-    speak(praise, lang)
   }
   const letters = alphabet[lang]
   const i = letters.indexOf(letter)
@@ -164,16 +178,17 @@ function Player({ story, silent, onMute, focusOnOpen, embedded, next, onNext }: 
             {nextButton}
           </div> : step === 'trace' ?
             <TraceAct item={{ skill: 'mango', key: letter, answer: letter, options: [], data: { g: letter, tip: lang } }}
-              mode="practice" done={false} onAnswer={success} onSkip={() => { reactToAnswer(null); setStep('pick') }} sayTip={speak}/> :
+              mode="practice" done={false} onAnswer={success} onSkip={() => { stopSpeaking(); reactToAnswer(null); setStep('pick') }}
+              silent={silent} sayTip={feedback ? undefined : player.speak}/> :
             <>
               <div class="answers">
                 {options.map(l =>
                   <button type="button" key={l} onClick={() => {
                     if (l === letter) success()
-                    else { reactToAnswer(false); retry(l); speak(fil ? 'Subukan ulit.' : 'Try again.', lang) }
+                    else { respond(false); retry(l) }
                   }}>{l}</button>)}
               </div>
-              <p role="status">{wrong && (fil ? `${wrong} ang napili mo. Hanapin ang ${letter}.` : `You chose ${wrong}. Try again. Look for ${letter}.`)}</p>
+              <p role="status">{wrong && (fil ? `${wrong} ang napili mo. ${encouragement} Hanapin ang ${letter}.` : `You chose ${wrong}. ${encouragement} Look for ${letter}.`)}</p>
             </>}
           <div class="m-actions">
             <button type="button" class="m-tool m-play" onClick={() => { reactToAnswer(null); setStep('watch'); player.start() }}>

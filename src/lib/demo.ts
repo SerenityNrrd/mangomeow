@@ -17,7 +17,7 @@ export function demoPhrases(lang: Lang) {
   return [
     countQuestion[lang], ...spellingWords[lang], start, stay, more,
     ...letters.flatMap(g => [tracePrompt(g, lang), tracePrompt(g, lang, true)]),
-    ...(lang === 'en' ? ['1', '2', '3', '4', '5'] : ['Tama!', 'Subukan ulit.']),
+    ...(lang === 'en' ? ['1', '2', '3', '4', '5', 'Good job!', 'Try again.'] : ['Tama!', 'Subukan ulit.']),
   ]
 }
 

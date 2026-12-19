@@ -4,6 +4,8 @@ import { Cat } from '../Art'
 import { useCopy } from '../Language'
 import { Icon, Marker } from '../Sketch'
 import library from '../lib/audio-library.json'
+import { helpers } from '../lib/helpers'
+import { helperClip, helperLines, type HelperLine } from '../lib/helperVoice'
 import { alphabet, storyFor, type Story } from '../lib/mango'
 import { stopSpeaking } from '../lib/speak'
 import { clipUrl, recordingUrl, type Lang } from '../lib/voice'
@@ -12,6 +14,7 @@ import './resources.css'
 const pageSize = 12
 const types = {
   story: ['Letter stories', 'Mga kuwento ng titik'],
+  helper: ['Helper voices', 'Mga boses ng kasama'],
   word: ['Words and sounds', 'Mga salita at tunog'],
   number: ['Numbers', 'Mga bilang'],
   phrase: ['Phrases and questions', 'Mga parirala at tanong'],
@@ -23,6 +26,8 @@ interface Entry {
   type: keyof typeof types
   url: string
   story?: Story
+  helper?: string
+  line?: HelperLine
 }
 
 const entries: Entry[] = []
@@ -35,12 +40,16 @@ for (const lang of ['en', 'fil'] as const) {
     const type = /^\d+$/.test(title) ? 'number' : title.includes(' ') ? 'phrase' : 'word'
     entries.push({ lang, title, type, url: recordingUrl(clipUrl(title, lang)) })
   }
+  for (const cat of helpers) for (const line of helperLines) {
+    const { text, url } = helperClip(cat.id, lang, line)
+    entries.push({ lang, title: cat.name + ' — ' + text, type: 'helper', url, helper: cat.name, line })
+  }
 }
 // Show a few familiar examples first, then sort numbers numerically and words alphabetically.
 const examples = ['M is for Mango!', 'M para kay Mango!', 'Good job!', 'Magaling!', 'cat', 'pusa']
 const rank = (title: string) => examples.includes(title) ? examples.indexOf(title) : examples.length
 const collator = new Intl.Collator('fil', { numeric: true })
-entries.sort((a, b) => rank(a.title) - rank(b.title) || collator.compare(a.title, b.title))
+entries.sort((a, b) => rank(a.title) - rank(b.title) || collator.compare(a.helper ?? a.title, b.helper ?? b.title))
 
 function find(query: string, language: string, type: string) {
   const q = query.trim().toLowerCase()
@@ -48,7 +57,7 @@ function find(query: string, language: string, type: string) {
   if (!q) return matches
   const score = (e: Entry) => {
     const text = e.title.toLowerCase()
-    if (text === q || e.story?.letter.toLowerCase() === q) return 0
+    if (text === q || e.helper?.toLowerCase() === q || e.story?.letter.toLowerCase() === q) return 0
     if (text.startsWith(q)) return 1
     if (text.includes(q)) return 2
     if (e.story?.cues.some(c => c.text.toLowerCase().includes(q))) return 3
@@ -86,6 +95,7 @@ export default function Resources() {
   const end = Math.min(start + pageSize, matches.length)
   const count = (n: number) => n.toLocaleString(lang)
   const typeLabel = (key: keyof typeof types) => types[key][lang === 'en' ? 0 : 1]
+  const lineLabel = { intro: tr('Introduction', 'Pagpapakilala'), cheer: tr('Correct answer', 'Tamang sagot'), encourage: tr('Try again', 'Subukan ulit') }
 
   useLayoutEffect(() => {
     const player = audio.current!
@@ -163,7 +173,7 @@ export default function Resources() {
       onError={e => setFailed(e.currentTarget.getAttribute('src') || '')} />
     {matches.length === 0 && <p>{tr('Try a shorter word or choose both languages.', 'Subukan ang mas maikling salita o piliin ang parehong wika.')}</p>}
     <ul class="rec-list" role="list">
-      {matches.slice(start, end).map(({ title, lang: tongue, url, type, story }) => {
+      {matches.slice(start, end).map(({ title, lang: tongue, url, type, story, line }) => {
         const active = playing === url
         const name = tongue === 'en' ? 'English' : 'Filipino'
         const description = title + ' (' + name + ')'
@@ -177,7 +187,7 @@ export default function Resources() {
           </button>
           <div class="rec-copy">
             <strong lang={tongue}>{title}</strong>
-            <span>{name} · {typeLabel(type)}{story ? ' · ' + Math.ceil(story.duration) + ' s' : ''}</span>
+            <span>{name} · {typeLabel(type)}{line ? ' · ' + lineLabel[line] : ''}{story ? ' · ' + Math.ceil(story.duration) + ' s' : ''}</span>
             {story && <details><summary>{tr('Read along', 'Sabayang basahin')}</summary>
               <p lang={tongue}>{story.cues.map(c => c.text).join(' ')}</p>
             </details>}
