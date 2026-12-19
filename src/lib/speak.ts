@@ -42,17 +42,23 @@ function robot(text: string, lang: Lang) {
   } catch { /* no voice on this device: the text on screen still works */ }
 }
 
-/** Honor a family's explicit opt-out from downloading new recordings. */
-const canPlay = (url: string) =>
-  savedClips().has(url) || (navigator.onLine && voiceDownloads() !== 'never')
-
-function playNext() {
+async function playNext() {
   const next = queue.shift()
   if (!next || !player) return
   const [text, lang] = next
   const url = clipUrl(text, lang)
-  if (!canPlay(url)) { robot([text, ...queue.filter(q => q[1] === lang).map(q => q[0])].join(' '), lang); queue = []; return }
   const current = queue
+  if (!savedClips().has(url) && (!navigator.onLine || voiceDownloads() === 'never')) {
+    // The app also saves demo audio outside the weekly pack index. Keep online
+    // playback synchronous so a phone can start it directly from the child's tap.
+    const cached = navigator.serviceWorker?.controller && 'caches' in window && await caches.match(url).catch(() => undefined)
+    if (queue !== current) return
+    if (!cached) {
+      robot([text, ...queue.filter(q => q[1] === lang).map(q => q[0])].join(' '), lang)
+      queue = []
+      return
+    }
+  }
   player.src = url
   player.play().catch((e: unknown) => {
     // An interrupted recording must never replace a newer prompt.

@@ -5,19 +5,18 @@ import { Icon } from '../Sketch'
 import { Link } from '../app'
 import { useCopy } from '../Language'
 import { TraceAct } from '../lessons/Trace'
+import { useCount } from '../lessons/early/math/kit'
 import { playing, speak, stopSpeaking } from '../lib/speak'
-import { pickAsk, traceAsk } from '../lib/writing'
+import { countQuestion, letters, spellingWords, tracePrompt } from '../lib/demo'
 import { LessonPreview } from './LessonPreview'
-
-const letters = ['M', 'A', 'S']
 
 export function useActivities() {
   const { lang, tr } = useCopy()
-  const words = tr(['cat', 'map', 'pin'], ['bata', 'aso', 'lapis'])
+  const words = spellingWords[lang]
   return [
     {
       id: 'count',
-      opening: tr('How many mangoes?', 'Ilan ang mangga?'),
+      opening: countQuestion[lang],
       title: tr('Count mangoes', 'Bilangin ang mangga'),
       level: 'Pre-K',
       subject: tr('Math', 'Matematika'),
@@ -25,7 +24,7 @@ export function useActivities() {
     },
     {
       id: 'write',
-      opening: traceAsk(letters[0], { lang, glyphs: letters })[0],
+      opening: tracePrompt(letters[0], lang),
       title: tr('Trace letters', 'Bakasin ang titik'),
       level: tr('Kindergarten', 'Kinder'),
       subject: tr('Writing', 'Pagsulat'),
@@ -48,6 +47,35 @@ export function MiniLesson() {
   const unit = new URLSearchParams(location.search).get('unit')
   if (unit) return <LessonPreview key={unit} id={unit} />
   return <Play key={lang} />
+}
+
+function Mangoes({ amount, onCount }: { amount: number; onCount: () => void }) {
+  const { tr } = useCopy()
+  const { marks, count, tap } = useCount(amount)
+  return (
+    <>
+      <p class="count-tip" id="count-tip">{tr('Tap each mango to count.', 'Pindutin ang bawat mangga para magbilang.')}</p>
+      <div class="bunch" role="group" aria-labelledby="count-tip">
+        {marks.map((number, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-disabled={!!number}
+            aria-label={number ? tr(`Mango counted as ${number}`, `Mangga, bilang ${number}`) : tr('Count this mango', 'Bilangin ang manggang ito')}
+            onClick={() => {
+              if (number) return
+              onCount()
+              tap(i)
+            }}
+          >
+            <Mango />
+            {number > 0 && <span>{number}</span>}
+          </button>
+        ))}
+      </div>
+      <span class="visually-hidden" role="status">{count || ''}</span>
+    </>
+  )
 }
 
 function Play() {
@@ -89,7 +117,7 @@ function Play() {
         : pick
           ? tr('Find the capital letter ', 'Hanapin ang malaking titik ') + g
           : tr('Trace the letter ', 'Bakasin ang titik ') + g
-  const prompt = !g ? '' : id === 'write' ? (pick ? pickAsk : traceAsk)(g, { lang, glyphs: [g] })[0] : id === 'spell' ? word : question
+  const prompt = !g ? '' : id === 'write' ? tracePrompt(g, lang, pick) : id === 'spell' ? word : question
 
   function check(value: string | number) {
     clearTimeout(cue.current)
@@ -185,17 +213,7 @@ function Play() {
           <Drawing name={item.sketch} />
         </div>
         <div class="exercise" key={at}>
-          {id === 'count' && (
-            <div
-              class="bunch"
-              role="img"
-              aria-label={tr(Array(amount).fill('one mango').join(', '), Array(amount).fill('isang mangga').join(', '))}
-            >
-              {Array.from({ length: amount }, () => (
-                <Mango />
-              ))}
-            </div>
-          )}
+          {id === 'count' && <Mangoes amount={amount} onCount={() => { clearTimeout(cue.current); miss(false) }} />}
           {id === 'write' && !pick && (
             <TraceAct
               key={g}
@@ -262,7 +280,7 @@ function Play() {
               <span lang="fil">Tama!</span>
             ) : wrong ? (
               id === 'count' ? (
-                tr('Point to each mango as you count.', 'Ituro ang bawat mangga habang nagbibilang.')
+                tr('Count all the mangoes, then choose the last number.', 'Bilangin lahat ng mangga, saka piliin ang huling bilang.')
               ) : id === 'spell' ? (
                 tr('Listen again or take a peek at the word.', 'Pakinggan muli o tingnan ang salita.')
               ) : (

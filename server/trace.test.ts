@@ -4,6 +4,14 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { capital, glyph, GLYPHS, marks, type Pt } from '../src/lib/strokes.js'
 import { checkTrace } from '../src/lib/trace.js'
+import { demoClips } from '../src/lib/demo.js'
+import { statSync } from 'node:fs'
+
+test('mini lessons have a recording for every prompt, number and hint', () => {
+  for (const url of demoClips()) {
+    assert.ok(statSync('.' + url).size > 0, url)
+  }
+})
 
 const wobble = (strokes: Pt[][], size: number, seed = 1): Pt[][] =>
   strokes.map((s, k) => s.map(([x, y], i): Pt => [x + size * Math.sin(i / 3 + seed + k), y + size * Math.cos(i / 4 + seed * 2 + k)]))

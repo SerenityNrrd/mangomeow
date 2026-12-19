@@ -73,7 +73,10 @@ function Example({ skill, engine: E, content }: { skill: Skill; engine: Engine; 
     <section class="page-row compact finish">
       <Drawing name="tiny" />
       <h1 ref={heading} tabIndex={-1} lang="fil">Magaling!</h1>
-      <p>{tr('You finished the practice questions. Try another lesson or play again.', 'Natapos mo ang pagsasanay. Pumili ng ibang aralin o ulitin ito.')}</p>
+      <p>
+        {tr('You finished the practice questions.', 'Natapos mo ang pagsasanay.')}<br />
+        {tr('Try another lesson or play again.', 'Pumili ng ibang aralin o ulitin ito.')}
+      </p>
       <div class="actions">
         <Link class="primary" href={browse}>{tr('More lessons', 'Iba pang aralin')} <Icon n="next" /></Link>
         <button class="secondary" onClick={practice}>{tr('Play again', 'Ulitin')}</button>

@@ -26,7 +26,7 @@ body:has(dialog[open]){overflow:hidden}
 .skip:focus{transform:none}
 .page-row{width:min(85%,1160px);margin-inline:auto}
 .draw-icon{width:1.28em;height:1.28em;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.mast{position:sticky;top:0;z-index:6;background:var(--bg)}
+.mast{position:sticky;top:0;z-index:6;background:var(--bg);container-type:inline-size}
 .mast:after{content:"";display:block;height:4px;width:100%;background:#578d80;clip-path:polygon(0 10%,22% 45%,68% 20%,100% 40%,100% 55%,75% 53%,29% 72%,0 40%);opacity:.55}
 .mast .page-row, .site-foot .page-row{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .mast .page-row{min-height:81px;width:min(87%,1190px);padding-block:.75rem}
@@ -160,10 +160,14 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .coach .sketch{width:48%;margin:2em 0;rotate:-2deg}
 .listen{min-height:48px;font-size:1rem;gap:.55em;padding:.66em 1em}
 .exercise{background:var(--card);border:2px solid var(--ink);border-radius:24px 20px 28px 18px/18px 22px 15px 34px;box-shadow:4px 6px var(--ink);padding:clamp(1.5rem,3.5vw,3rem);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1em;min-height:29rem}
-.bunch{display:flex;flex-wrap:wrap;gap:4%;justify-content:center;width:100%;padding:1em 0}
-.bunch .mango{width:27%;max-width:120px;height:auto}
-.bunch .mango:nth-child(even){transform:rotate(-12deg)}
-.bunch .mango:nth-child(3){transform:rotate(9deg)}
+.count-tip{margin:0;text-align:center;text-wrap:balance;font-weight:550;color:var(--leaf)}
+.bunch{display:flex;flex-wrap:wrap;gap:.6em 4%;justify-content:center;width:100%}
+.bunch button{position:relative;container-type:inline-size;width:27%;min-width:44px;max-width:120px;padding:0;border:0;border-radius:25%;background:none;touch-action:manipulation}
+.bunch button[aria-disabled=true]{cursor:default}
+.bunch .mango{display:block;width:100%;height:auto}
+.bunch button:nth-child(even) .mango{transform:rotate(-12deg) scale(.92)}
+.bunch button:nth-child(3) .mango{transform:rotate(9deg) scale(.95)}
+.bunch span{position:absolute;left:46%;top:59%;transform:translate(-50%,-50%);color:var(--forest);font:800 2rem/1 var(--title);font-size:42cqi}
 .answers{display:flex;gap:4%;width:100%;margin:1em auto 0}
 .answers button{flex:1;border:2px solid var(--ink);color:var(--ink);border-radius:13px;min-height:68px;font:680 2.25rem/1.15 var(--display);box-shadow:1px 3px 0 var(--ink);background:var(--bg)}
 .answers button.yes,.answers button:hover{background:var(--sun);color:var(--forest);opacity:1}
@@ -181,7 +185,7 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .spell-buttons{margin-top:1.5em;display:flex;align-items:center;gap:1.2em;flex-wrap:wrap}
 .finish{text-align:center}
 .finish>.sketch{width:min(50%,230px);margin:0 auto 1.8em;float:none}
-.finish p{margin:1.2em auto}
+.finish p{margin:1.2em auto;text-wrap:balance}
 
 
 /* The guide, classroom and learner screens share the sketchbook's paper and ink. */
@@ -439,6 +443,22 @@ html[data-a11y-contrast] .sk.p .dot{color:var(--forest)}
 @media(min-width:1121px) and (max-width:1260px){
   html[lang=fil] .mast nav{display:none}
   html[lang=fil] .mast .menu{display:grid;place-items:center;min-width:44px}
+}
+
+/* Keep the menu reachable when text is enlarged independently of the viewport. */
+@container (width < 70rem){
+  .mast nav{display:none}
+  .mast .menu{display:grid;place-items:center;min-width:44px}
+}
+@container (width < 25rem){
+  .mast .page-row{gap:0}
+  .mast .lang .draw-icon{display:block;width:23px;height:23px}
+  .mast .lang{min-width:38px;padding-inline:0}
+  .mast .lang span{display:none}
+}
+@container (width < 20rem){
+  .mast .wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mast .wordmark .mascot{width:54px;height:46px}
 }
 
 :where(.scroll,.planscroll):focus-visible{outline:3px solid var(--amber);outline-offset:3px}

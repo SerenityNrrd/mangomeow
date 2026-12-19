@@ -6,6 +6,7 @@
 import { SKILLS, skillById, type Stage } from './skills'
 import { getMastery, sync } from './store'
 import { PASS } from './mastery'
+import { demoClips } from './demo'
 
 export interface PackInfo { id: string; title: string; grade: string; week: number; skills: string[]; url: string; bytes: number; voiceBytes?: number; assets: string[] }
 export interface Pack { id: string; title: string; week: number; skills: string[]; lessons: Record<string, any>; assets: string[] }
@@ -107,6 +108,13 @@ async function save(cache: Cache | null, url: string): Promise<number> {
   const blob = await r.blob()
   await cache?.put(url, new Response(blob, { headers: r.headers }))
   return blob.size
+}
+
+/** Save the short demo recordings after the app is ready, independently of weekly packs. */
+export async function saveDemoVoices() {
+  if (!navigator.onLine || voiceDownloads() === 'never' || !('caches' in window)) return
+  const cache = await caches.open(PACK_CACHE)
+  await Promise.allSettled(demoClips().map(url => save(cache, url)))
 }
 
 /**

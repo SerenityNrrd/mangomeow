@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path'
 import { promisify } from 'node:util'
 import { SKILLS } from '../src/lib/skills.js'
 import { clipUrl, packPhrases, packPics, VOICES, type Lang } from '../src/lib/voice.js'
+import { letters, tracePrompt } from '../src/lib/demo.js'
 
 const run = promisify(execFile)
 const PACKS = 'packs'
@@ -31,6 +32,17 @@ async function record(text: string, lang: Lang, file: string) {
 }
 
 const jobs = new Map<string, () => Promise<void>>()
+// Keep the demo at Edge's original 24 kHz quality. Copy the MP3 frames after the short lead-in.
+for (const letter of letters) {
+  const text = tracePrompt(letter, 'en')
+  const file = clipUrl(text, 'en').slice(1)
+  if (!existsSync(file)) jobs.set(file, async () => {
+    const raw = join(tmp, `demo-${letter}.mp3`)
+    await run(EDGE[0], [...EDGE.slice(1), '--voice', 'en-US-EmmaNeural', '--rate=-8%', '--text', text, '--write-media', raw])
+    mkdirSync(dirname(file), { recursive: true })
+    await run('ffmpeg', ['-loglevel', 'error', '-y', '-i', raw, '-ss', '0.12', '-c:a', 'copy', file])
+  })
+}
 for (const f of readdirSync(PACKS).filter(f => f.endsWith('.json'))) {
   const path = join(PACKS, f)
   const pack = JSON.parse(readFileSync(path, 'utf8'))
