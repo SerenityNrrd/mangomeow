@@ -2,7 +2,7 @@
 // The pack's lesson content is kept in localStorage (small JSON, read instantly);
 // its media and the app itself are kept in Cache Storage, which the service worker serves offline.
 // A week comes in two parts: the lessons (text and pictures, always) and the voices (recorded clips, optional).
-// Voices never use mobile data unless a grown-up says so: on Wi-Fi they come with the lessons, otherwise we ask.
+// Whole voice packs come with the lessons on Wi-Fi by default. Individual prompts play on demand (speak.ts).
 import { SKILLS, skillById, type Stage } from './skills'
 import { getMastery, sync } from './store'
 import { PASS } from './mastery'
@@ -30,9 +30,14 @@ if (typeof window !== 'undefined') window.addEventListener('storage', e => { if 
 
 /** When voice clips may download: ask first when not on Wi-Fi (the default), always, or never. */
 export type VoiceDownloads = 'ask' | 'always' | 'never'
-export const voiceDownloads = (): VoiceDownloads => { const v = localStorage.getItem('mm.voicedl'); return v === 'always' || v === 'never' ? v : 'ask' }
+export function voiceDownloads(): VoiceDownloads {
+  try {
+    const v = localStorage.getItem('mm.voicedl')
+    return v === 'always' || v === 'never' ? v : 'ask'
+  } catch { return 'ask' }
+}
 export const setVoiceDownloads = (v: VoiceDownloads) => { try { localStorage.setItem('mm.voicedl', v) } catch { /* ignore */ } }
-/** Whether voices may download now without asking. */
+/** Whether the entire week's recordings may download now without asking. */
 export const voicesWithoutAsking = () => voiceDownloads() === 'always' || (voiceDownloads() === 'ask' && connectionType() === 'wifi')
 
 /** Size of a pack without its voices. */

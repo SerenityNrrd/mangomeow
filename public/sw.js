@@ -3,7 +3,7 @@
 // - Pages: network first, falling back to the saved copy. Built files: saved copy first (their names change each release).
 // - Pack media (/packs/...) live in their own cache, which updates never clear.
 // - API calls are never cached: answers wait in the app's own queue instead.
-const SHELL_CACHE = 'mangomeow-shell-v4'
+const SHELL_CACHE = 'mangomeow-shell-v5'
 const PACK_CACHE = 'mangomeow-packs'
 const PAGES = [
   '/', '/learn', '/teacher', '/icon.svg', '/favicon.svg?v=2', '/manifest.webmanifest',
@@ -40,9 +40,35 @@ self.addEventListener('message', e => {
   if (e.data === 'cache-shell') e.waitUntil(cacheShell().catch(() => {}))
 })
 
+// Mobile audio players can probe just the first two bytes before playing.
+// Answer those requests from the full MP3 saved with the weekly pack.
+async function cachedAudio(clip, range) {
+  const match = /^bytes=(\d+)-(\d*)$/.exec(range)
+  if (!match || clip.status !== 200) return clip
+  const data = await clip.blob()
+  const start = Number(match[1])
+  const end = match[2] ? Math.min(Number(match[2]), data.size - 1) : data.size - 1
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + data.size } })
+  return new Response(data.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': 'audio/mpeg',
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(end - start + 1),
+      'Content-Range': `bytes ${start}-${end}/${data.size}`,
+    },
+  })
+}
+
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url)
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return
+
+  const range = e.request.headers.get('Range')
+  if (range && url.pathname.startsWith('/packs/media/') && url.pathname.endsWith('.mp3')) {
+    e.respondWith(caches.match(e.request).then(hit => hit ? cachedAudio(hit, range) : fetch(e.request)))
+    return
+  }
 
   if (e.request.mode === 'navigate') {
     e.respondWith(

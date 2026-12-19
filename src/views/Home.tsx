@@ -3,10 +3,11 @@ import { Link } from '../app'
 import { Marker, Icon, Scene } from '../Sketch'
 import { useCopy } from '../Language'
 import { getLearner } from '../lib/store'
+import { speak } from '../lib/speak'
 import { useActivities } from './MiniLesson'
 
 function Activities() {
-  const { tr } = useCopy()
+  const { lang, tr } = useCopy()
   const activities = [
     ...useActivities().map(a => ({ ...a, href: '/try?activity=' + a.id })),
     { id: 'time', href: '/try?unit=g2-time', title: tr('Set the clock', 'Itakda ang oras'), level: tr('Grade 2', 'Baitang 2'), sketch: 'tiny' },
@@ -27,7 +28,8 @@ function Activities() {
         )}</p>
         <div class="choices">
           {activities.map((a) => (
-            <Link class={'sample ' + a.id} href={a.href} key={a.id}>
+            <Link class={'sample ' + a.id} href={a.href} key={a.id}
+              onFollow={'opening' in a ? () => speak(a.opening, lang) : undefined}>
               <Drawing name={a.sketch} />
               <div>
                 <span>{a.level}</span>

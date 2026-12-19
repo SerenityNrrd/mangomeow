@@ -5,15 +5,19 @@ import { Icon } from '../Sketch'
 import { Link } from '../app'
 import { useCopy } from '../Language'
 import { TraceAct } from '../lessons/Trace'
-import { speak, stopSpeaking } from '../lib/speak'
+import { playing, speak, stopSpeaking } from '../lib/speak'
 import { pickAsk, traceAsk } from '../lib/writing'
 import { LessonPreview } from './LessonPreview'
 
+const letters = ['M', 'A', 'S']
+
 export function useActivities() {
-  const { tr } = useCopy()
+  const { lang, tr } = useCopy()
+  const words = tr(['cat', 'map', 'pin'], ['bata', 'aso', 'lapis'])
   return [
     {
       id: 'count',
+      opening: tr('How many mangoes?', 'Ilan ang mangga?'),
       title: tr('Count mangoes', 'Bilangin ang mangga'),
       level: 'Pre-K',
       subject: tr('Math', 'Matematika'),
@@ -21,6 +25,7 @@ export function useActivities() {
     },
     {
       id: 'write',
+      opening: traceAsk(letters[0], { lang, glyphs: letters })[0],
       title: tr('Trace letters', 'Bakasin ang titik'),
       level: tr('Kindergarten', 'Kinder'),
       subject: tr('Writing', 'Pagsulat'),
@@ -28,6 +33,8 @@ export function useActivities() {
     },
     {
       id: 'spell',
+      opening: words[0],
+      words,
       title: tr('Spell a word', 'Baybayin ang salita'),
       level: tr('Grade 1', 'Baitang 1'),
       subject: tr('Spelling', 'Pagbaybay'),
@@ -58,9 +65,10 @@ function Play() {
   const panel = useRef<HTMLHeadingElement>(null)
   const next = useRef<HTMLButtonElement>(null)
   const first = useRef<HTMLButtonElement>(null)
+  const cue = useRef<number>()
   const amount = [3, 5, 4][at]
-  const g = ['M', 'A', 'S'][at]
-  const word = tr(['cat', 'map', 'pin'], ['bata', 'aso', 'lapis'])[at]
+  const g = letters[at]
+  const word = item.id === 'spell' ? item.words[at] : ''
   const choices =
     id === 'count'
       ? [
@@ -75,7 +83,7 @@ function Play() {
         ][at]
   const question =
     id === 'count'
-      ? tr('How many mangoes?', 'Ilan ang mangga?')
+      ? item.opening
       : id === 'spell'
         ? tr('Spell the word', 'Baybayin ang salita')
         : pick
@@ -84,6 +92,7 @@ function Play() {
   const prompt = !g ? '' : id === 'write' ? (pick ? pickAsk : traceAsk)(g, { lang, glyphs: [g] })[0] : id === 'spell' ? word : question
 
   function check(value: string | number) {
+    clearTimeout(cue.current)
     const ok = value === { count: amount, write: g, spell: word }[id]
     miss(!ok)
     if (ok) {
@@ -106,11 +115,15 @@ function Play() {
 
   useEffect(() => {
     if (!prompt) return
-    const timer = setTimeout(() => {
-      if (!next.current) speak(prompt, lang)
-    }, 350)
+    // A tap on a homepage card already started the prompt. Direct links
+    // and later questions still need their own cue.
+    if (!playing(prompt, lang)) {
+      cue.current = window.setTimeout(() => {
+        if (!next.current) speak(prompt, lang)
+      }, 350)
+    }
     return () => {
-      clearTimeout(timer)
+      clearTimeout(cue.current)
       stopSpeaking()
     }
   }, [prompt, lang])
@@ -165,7 +178,7 @@ function Play() {
           <h1 ref={panel} tabIndex={-1}>
             {question}
           </h1>
-          <button class="listen secondary" onClick={() => speak(prompt, lang)}>
+          <button class="listen secondary" onClick={() => { clearTimeout(cue.current); speak(prompt, lang) }}>
             <Icon n="speaker" />
             {id === 'spell' ? tr('Hear the word', 'Pakinggan ang salita') : tr('Hear it again', 'Pakinggan muli')}
           </button>

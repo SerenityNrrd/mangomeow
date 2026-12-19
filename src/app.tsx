@@ -6,6 +6,7 @@ import { Language, useCopy } from './Language'
 import { MiniLesson } from './views/MiniLesson'
 import { Directory } from './views/Directory'
 import type { Lang } from './lib/voice'
+import { onAudioHelp, retryAudio, type AudioHelp } from './lib/speak'
 import { Home, Families } from './views/Home'
 import { Learn } from './views/Learn'
 import { Teacher } from './views/Teacher'
@@ -36,9 +37,9 @@ export function go(path: string, replace = false) {
 }
 
 /** Plain links that switch pages without a reload (and without extra downloads). */
-export function Link({ href, class: cls, children }: { href: string; class?: string; children: preact.ComponentChildren }) {
+export function Link({ href, class: cls, children, onFollow }: { href: string; class?: string; children: preact.ComponentChildren; onFollow?: () => void }) {
   return (
-    <a href={href} class={cls} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(href) }}>
+    <a href={href} class={cls} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onFollow?.(); go(href) }}>
       {children}
     </a>
   )
@@ -49,6 +50,21 @@ const titles: Record<string, string> = {
   '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/teacher': 'Teachers', '/families': 'For grown-ups',
   '/signin': 'Sign in', '/card': 'Sign-in card', '/confirm': 'Confirm email', '/privacy': 'Privacy',
   '/plan': 'Lesson plans', '/forms/cards': 'Class cards', '/forms/consent': 'Consent forms', '/forms/school': 'School agreement',
+}
+
+function AudioPrompt() {
+  const { tr } = useCopy()
+  const [help, setHelp] = useState<AudioHelp>(null)
+  useLayoutEffect(() => onAudioHelp(setHelp), [])
+  return (
+    <div class="audio-prompt noprint" role="status">
+      {help && <button type="button" class="primary" onClick={retryAudio}>
+        <Icon n="speaker" />
+        {help === 'tap' ? tr('Tap to hear the lesson', 'Pindutin para marinig ang aralin')
+          : tr('Audio didn’t load. Try again', 'Hindi nag-play ang audio. Subukan muli')}
+      </button>}
+    </div>
+  )
 }
 
 function Brand() {
@@ -204,7 +220,7 @@ export function App() {
   return (
     <Language.Provider value={lang}>
       <Navigation path={path} change={bilingual ? change : undefined} />
-      <main id="main" tabIndex={-1}><View key={url} /></main>
+      <main id="main" tabIndex={-1}><AudioPrompt /><View key={url} /></main>
       <Footer />
       <div lang="en" class="noprint"><A11y /></div>
     </Language.Provider>

@@ -140,6 +140,7 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .catalog summary{cursor:pointer;font-weight:600;padding:.8em .2em}
 .catalog details li{padding:5px 0}
 .session{max-width:1040px;padding:2.6em 0 6em}
+.audio-prompt:not(:empty){text-align:center;padding:1em 5% 0}
 .lesson-head{display:flex;justify-content:space-between;align-items:center}
 .lesson-head a{display:inline-flex;gap:.75em;align-items:center;min-height:44px;font-weight:560}
 .lesson-head a:hover{text-decoration:underline}

@@ -9,6 +9,7 @@ import { Review, Unit, weeklyDue, WeeklyTest } from '../lessons/Unit'
 import { ReadAloud } from '../lessons/ReadAloud'
 import { canHear, voiceOn } from '../lib/listen'
 import { VoiceSetup } from './VoiceSetup'
+import { stopSpeaking } from '../lib/speak'
 import { dueReviews, everPassed } from '../lib/review'
 import { connectionType, daysAgo, downloadPacks, downloadVoices, isSaved, lessonBytes, lessonContent, listPacks, missingVoices, savedPacks, setVoiceDownloads, voiceDownloads, voicesWithoutAsking, WEEK_MS, weekPacks, type PackInfo, type VoiceDownloads } from '../lib/packs'
 
@@ -34,6 +35,7 @@ export function Learn() {
     mounted.current = true
   }, [learner?.id, lesson, showData, rest])
   useEffect(() => { void sync().then(() => bump(n => n + 1)) }, [lesson])
+  useEffect(() => stopSpeaking, [lesson])
   useEffect(() => { restedAt = Date.now() }, [])
   // Only between lessons, never in the middle of a question.
   const closeLesson = () => { setLesson(null); if (Date.now() - restedAt > REST_EVERY_MS) setRest(true) }
@@ -357,9 +359,10 @@ function WeekCard({ stage }: { stage: Stage }) {
         <button class="linkbtn" disabled={!navigator.onLine} onClick={() => setLater(false)}>Add voices ({formatBytes(voices.bytes)})</button>
       ) : (
         <div class="voices" role="group" aria-labelledby="vq">
-          <b id="vq">Download the voices too?</b>
+          <b id="vq">Save the voices for offline use?</b>
           <span>
-            About {formatBytes(voices.bytes)} more. Lessons work without them: the phone's own voice reads aloud instead, if it has one.
+            About {formatBytes(voices.bytes)} more. Online, each recording plays as needed and can use mobile data.
+            Save the voices now to hear the same recordings offline.
             {isYoung(stage) && ' Young children learn letter sounds by hearing them, so voices are recommended for this level.'}
           </span>
           <span class="warn">{net === 'cellular' ? "You're on mobile data now." : net === 'wifi' ? '' : "This phone doesn't tell us whether it's on Wi-Fi or mobile data."}</span>
@@ -373,7 +376,7 @@ function WeekCard({ stage }: { stage: Stage }) {
         <details class="vpref">
           <summary>Voice downloads: {pref === 'always' ? 'always' : pref === 'never' ? 'off' : 'ask me when not on Wi-Fi'}</summary>
           <div role="radiogroup" aria-label="When to download voices">
-            {([['ask', 'Ask me first when not on Wi-Fi'], ['always', 'Always download voices, even on mobile data'], ['never', "Never download voices (use the phone's own voice)"]] as [VoiceDownloads, string][]).map(([k, label]) => (
+            {([['ask', 'Ask before saving a whole voice pack when not on Wi-Fi'], ['always', 'Always download voices, even on mobile data'], ['never', "Never download voices (use the phone's own voice)"]] as [VoiceDownloads, string][]).map(([k, label]) => (
               <label key={k}><input type="radio" name="vdl" checked={pref === k} onChange={() => choose(k)} /> {label}</label>
             ))}
           </div>
