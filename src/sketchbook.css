@@ -98,6 +98,8 @@ nav a[aria-current]::after{content:"";position:absolute;height:8px;background:va
 .activities h2 i:before,.activities h2 i:after{content:"";position:absolute;inset:0 0 0 14%;background:inherit;transform:translateY(-.3em) rotate(28deg);border-radius:70% 30% 50% 20%}
 .activities h2 i:after{transform:translateY(.3em) rotate(-26deg)}
 .try-note{text-align:center;text-wrap:balance;color:var(--soft);margin:.7em auto 0;max-width:65ch}
+.story-link{display:flex;justify-content:center;margin-top:1.35rem;text-align:center;text-wrap:balance}
+.story-link a{display:inline-flex;gap:.7em;align-items:center;min-height:48px;color:var(--ink);font-weight:650;text-decoration:underline}
 .activities h2 i:last-child{transform:scaleX(-1)}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.8vw,2rem);margin-top:1.5rem}
 .sample{display:flex;align-items:center;gap:4%;padding:1.4em 4.6% 1.4em 3%;position:relative;min-height:143px;border:2px solid var(--ink);border-radius:14px 18px 15px 10px/14px 12px 16px 18px;box-shadow:2px 4px 0 var(--ink);background:var(--sun-soft)}

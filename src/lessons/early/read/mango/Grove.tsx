@@ -1,16 +1,18 @@
-import { Mango } from '../../../../Art'
+import { memo } from 'preact/compat'
+import { useMemo } from 'preact/hooks'
+import bird from '../../../../illustrations/bird.svg?raw'
+import { StoryProp } from './StoryProp'
 import { Spark } from '../../../../Sketch'
-import type { Cue } from '../../../../lib/mango'
+import type { Cue, Story } from '../../../../lib/mango'
 import { along, glyph, pathD, strokeLength } from '../../../../lib/strokes'
-import type { Lang } from '../../../../lib/voice'
 
-// Everything on the page uses the same clock, including the pencil tip.
+// Everything on the page uses the same clock, including Mango’s star.
 // A still frame shows the end of the current instruction.
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const ease = (v: number) => clamp(v) ** 2 * (3 - 2 * clamp(v))
 const pop = (v: number) => 1 + 2.4 * (clamp(v) - 1) ** 3 + 1.4 * (clamp(v) - 1) ** 2
 
-function Grove() {
+const Grove = memo(function Grove() {
   return (
     <g stroke-linecap="round" stroke-linejoin="round">
       <defs>
@@ -59,121 +61,190 @@ function Grove() {
       <use href="#mm-grass" x="768" y="272"/>
     </g>
   )
+})
+
+// Use the same letter shapes for the introduction, the flight and optional
+// finger practice. Fit Ñ above the line and the tail of Ng below it.
+function shape(text: string) {
+  const g = glyph(text)!
+  const top = Math.min(0, g.minY)
+  const bottom = Math.max(100, g.maxY)
+  const cx = (g.minX + g.maxX) / 2
+  return { ...g, paths: g.strokes.map(pathD), lengths: g.strokes.map(strokeLength),
+    offset: `translate(${-cx} ${-(bottom + top) / 2})`, height: bottom - top }
+}
+type Shape = ReturnType<typeof shape>
+
+function Pair({ upper, lower, t }: { upper: Shape; lower: Shape; t: number }) {
+  const wide = upper.text === 'Ng'
+  return <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    {[upper, lower].map((g, i) => {
+      // Keep the dot and tilde distinct and leave daylight between n and g.
+      const thin = wide || ['i', 'j', 'ñ', 'Ñ'].includes(g.text)
+      const weight = thin ? 11 : i ? 14 : 18
+      const scale = (wide ? 1.19 : 1.76) * pop((t - .18 * i) * 4)
+      const center = (g.maxY + Math.min(g.minY, 0)) / 2
+      const y = 201 + (center - 50) * scale
+      function separate(k: number) {
+        if (wide) return `translate(${k < 2 ? -4 : 4} 0)`
+        if (k === g.paths.length - 1 && thin) return 'translate(0 -10)'
+      }
+      return <g key={i} transform={`translate(${450 + (i ? 1 : -1) * (wide ? 85 : 78)} ${y}) scale(${scale}) ${g.offset}`}>
+        {['#d58b27', '#153e37', i ? '#ffca42' : '#277e69'].map((color, j) =>
+          <g key={color} stroke={color} stroke-width={weight + (j === 2 ? 0 : 4.5)} transform={j === 0 ? 'translate(2 4)' : undefined}>
+            {g.paths.map((d, k) => <path key={k} d={d} transform={separate(k)}/>)}
+          </g>)}
+        <path d={g.paths[0]} transform={wide ? 'translate(-6 -2)' : 'translate(-2 -2)'} pathLength={1} stroke-dasharray=".25 .07 .045 1"
+          stroke={i ? '#fff7b4' : '#97d9a8'} stroke-width="2.7"/>
+      </g>
+    })}
+  </g>
 }
 
-// The same M as the tracing checker. Stroke two has two equal slants,
-// then a vertical the length of stroke one.
-const [left, rest] = glyph('M')!.strokes
-const paths = [pathD(left), pathD(rest)]
-const slant = (1 - strokeLength(left) / strokeLength(rest)) / 2
+// A value of 1.5 means stroke one is finished and stroke two is half drawn.
+// The long second stroke of M has its own three narrated movements.
+function progress(g: Shape, id: Cue['id'], t: number) {
+  if (id === 'try') return g.strokes.length
+  if (g.text !== 'M') return clamp((t - .04) / .9) * g.strokes.length
+  const slant = (1 - g.lengths[0] / g.lengths[1]) / 2
+  switch (id) {
+    case 'down': return ease((t - .32) / .55)
+    case 'lift': return 1
+    case 'slant': return 1 + slant * ease(t)
+    case 'up': return 1 + slant * (1 + ease(t))
+    case 'finish': return 1 + 2 * slant + (1 - 2 * slant) * ease(t)
+    default: return 0
+  }
+}
 
-function Writing({ id, t, still }: { id: Cue['id']; t: number; still: boolean }) {
-  const first = id === 'write' ? 0 : id === 'down' ? ease((t - .43) / .48) : 1
-  const second = id === 'slant' ? ease(t) * slant : id === 'up' ? (1 + ease(t)) * slant
-    : id === 'finish' ? 2 * slant + ease(t) * (1 - 2 * slant) : id === 'try' ? 1 : 0
-  const lift = id === 'lift' ? ease((t - .22) / .62) : 0
-  const [x, y] = second > 0 ? along(rest, second).at : along(left, first * (1 - lift)).at
-  return (
-    <g transform="translate(450 219) scale(2.12) translate(-36 -50)" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-38 -31L109 -33L113 118L-36 120Z" fill="#396751" opacity=".22"/>
-      <path d="M-41 -34L108 -36L110 115L-38 117Z" fill="#fffefa" stroke="#153e37" stroke-width="1.3"/>
-      <path fill="#ffca53" opacity=".8" d="M5 -38L65 -43L64 -30L6 -26Z"/>
-      <path d="M-36 0H104M-34 100H105" stroke="#759c96"/>
-      <path d="M-35 50H104" stroke="#759c96" stroke-dasharray="4 4"/>
-      {paths.map((d, i) => <path key={i} d={d} stroke="#dbe7d9" stroke-width="14" fill="none"/>)}
-      {paths.map((d, i) => <path key={i} d={d} stroke="#546f60" stroke-width="1.6" stroke-dasharray="2 4" fill="none"/>)}
-      {[first, second].map((amount, i) => amount > 0 &&
-        <path key={i} d={paths[i]} pathLength={1} stroke-dasharray="1 1" stroke-dashoffset={1 - amount} stroke="#105b50" stroke-width="10" fill="none"/>)}
-      <circle cx="10" cy="0" r="5" stroke="#13473d" stroke-width="1.5" fill="#7fd58a"/>
-      {still && <g stroke="#143b35" stroke-width="2" fill="none">
-        <path d="M-4 18V74L-10 67M-4 74L2 67M28 9L39 37L32 33M39 37L42 29M48 45L57 20L50 24M57 20L59 28M77 18V74L71 67M77 74L83 67"/>
-        <g font-size="14" font-weight="700" stroke="none" fill="#153e37"><text x="-10" y="11">1</text><text x="23" y="3">2</text></g>
-      </g>}
-      {!still && id !== 'try' &&
-        <g transform={`translate(${x + 18 * Math.sin(lift * Math.PI)} ${y - 9 * Math.sin(lift * Math.PI)}) rotate(${38 + 12 * Math.sin(lift * Math.PI)})`} stroke="#20271b" stroke-width="1.2">
-          <path fill="#ffae97" d="M-5 -48V-56Q0 -60 5 -56V-48Z"/>
-          <path fill="#ffcb4b" d="M-5 -48H5V-12L0 0L-5 -12Z"/>
-          <path fill="#ffeaaf" d="M-5 -12L-2 -14L0 -12L3 -14L5 -12L0 0Z"/>
-          <path d="M-2 -5H2L0 0Z" fill="#113f3e"/>
-          <path d="M-2 -46V-14M3 -46V-14" stroke-width=".7"/>
-          <path fill="#9dd5bc" d="M-6 -50H6V-44H-6Z"/>
-        </g>}
+function Writing({ g, id, t, still }: { g: Shape; id: Cue['id']; t: number; still: boolean }) {
+  const m = g.text === 'M'
+  const n = progress(g, id, t)
+  const i = id === 'lift' || id === 'down' ? 0 : Math.min(Math.floor(n), g.strokes.length - 1)
+  const drawn = m ? n - i : ease((n - i) / .86)
+  const [px, py] = along(g.strokes[i], drawn).at
+  const [nx, ny] = g.strokes[i + 1]?.[0] ?? [px, py]
+  const lift = m ? 0 : ease((n - i - .86) / .14)
+  const back = ease((t - .2) / .7)
+  const x = id === 'lift' ? px - 17 * Math.sin(back * Math.PI) : px + (nx - px) * lift
+  const y = id === 'lift' ? 100 * (1 - back) : py + (ny - py) * lift
+  const show = still || id === 'try'
+  // During the final question the star makes one more pass over the full M.
+  // Keep the guide visible so a child can take longer than the recording.
+  const echo = id === 'try' && m && !still && t > .08 && t < .98
+  const star = !echo ? [x, y] : t < .33 ? along(g.strokes[0], ease((t - .08) / .25)).at
+    : t < .46 ? along(g.strokes[0], 1 - ease((t - .33) / .13)).at
+    : along(g.strokes[1], clamp((t - .46) / .52)).at
+  return <g transform={`translate(450 192) scale(${236 / g.height}) ${g.offset}`} stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none">
+      <path d={g.paths.join(' ')} stroke="#fffefa" stroke-width="20"/>
+      <path d={g.paths.join(' ')} stroke="#486e61" stroke-width="2.5" stroke-dasharray="1 5"/>
+      {g.paths.map((d, j) => {
+        const amount = j < i ? 1 : j === i ? drawn : 0
+        return amount > 0 && <path key={j} d={d} pathLength={1} stroke="#14584a" stroke-width="12"
+          stroke-dasharray="1 1" stroke-dashoffset={1 - amount}/>
+      })}
     </g>
-  )
+    {show && g.strokes.map((s, j) => {
+      const fractions = m && j === 1 ? [.16, .46, .8] : [.43]
+      return <g key={j}>
+        {fractions.map(f => {
+          const { at, angle } = along(s, f)
+          return <path key={f} transform={`translate(${at.join(' ')}) rotate(${angle * 180 / Math.PI})`}
+            d="M-3 -3L1 0L-3 3" stroke={j < n ? '#fffefa' : '#14584a'} stroke-width="2" fill="none"/>
+        })}
+      </g>
+    })}
+    <circle cx={g.strokes[0][0][0]} cy={g.strokes[0][0][1]} r="4.3" fill="#ffca42" stroke="#163a32" stroke-width="1.5"/>
+    {(!show || echo) && <g transform={`translate(${star.join(' ')})`}>
+      <circle r="12" fill="#ffcb50" opacity=".35"/>
+      <path d="M0 -12L3 -4L12 0L3 3L0 12L-3 3L-12 0L-3 -4Z" fill="#ffcd49" stroke="#153e37" stroke-width="1.5"/>
+      <circle r="2.5" fill="#fffbed"/>
+    </g>}
+  </g>
 }
 
-function Letters({ id, t, lang }: { id: string; t: number; lang: Lang }) {
-  const word = id === 'word'
-  const reveal = id === 'letter'
-  return (
-    <g transform="translate(450 200)">
-      {word ? <text text-anchor="middle" y="32" fill="#143f36" font-size={lang === 'fil' ? 72 : 85} font-family="var(--title)" font-weight="800">
-        <tspan fill="#a3361c" text-decoration="underline">m</tspan>{lang === 'fil' ? 'angga' : 'ango'}
-      </text> : <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <g transform={`translate(-76 -5) scale(${reveal ? pop(t * 3.6) : 1})`}>
-          {['#e19b23', '#113f3e', '#277e69'].map((c, i) =>
-            <path key={c} d="M-51 72V-78L0 27L51 -78V72" stroke={c} stroke-width={i === 2 ? 31 : 40} transform={i === 0 ? 'translate(4 7)' : undefined}/>)}
-          <path d="M-59 32V-58M-58 47V52M33 -21L43 -41" stroke="#97d9a8" stroke-width="5"/>
-        </g>
-        <g transform={`translate(79 20) scale(${reveal ? pop((t - .24) * 3) : 1})`}>
-          {['#df9523', '#113f3e', '#ffca42'].map((c, i) =>
-            <path key={c} d="M-54 47V-37M-54 4C-54 -52 1 -52 1 -10V47M1 2C1 -52 56 -52 56 -10V47" stroke={c} stroke-width={i === 2 ? 25 : 34} transform={i === 0 ? 'translate(3 6)' : undefined}/>)}
-          <path d="M-60 -36V13M13 -23Q27 -36 39 -29" stroke="#fff3aa" stroke-width="4"/>
-        </g>
-      </g>}
+function Word({ story, y }: { story: Story; y: number }) {
+  const { word, letter } = story
+  const index = word.toLowerCase().indexOf(letter.toLowerCase())
+  return <text text-anchor="middle" x="450" y={y} fill="#143f36" font-size={Math.min(82, 515 / word.length)}
+    font-family="var(--title)" font-weight="800" stroke="#fffbea" stroke-width="8" paint-order="stroke">
+    {word.slice(0, index)}<tspan fill="#a3361c" text-decoration="underline">{word.slice(index, index + letter.length)}</tspan>{word.slice(index + letter.length)}
+  </text>
+}
+
+function Shady({ tilt, blink, talk, hum }: { tilt: number; blink: boolean; talk: number; hum: boolean }) {
+  return <g class="m-cat">
+    <ellipse cx="198" cy="338" rx="93" ry="12" fill="#658e50" opacity=".48"/>
+    <g transform="translate(193 337) scale(-1 1) translate(-107 -278)">
+      <use href="/icon.svg#shady-body"/>
+      <g transform={`rotate(${-tilt} 108 136)`}>
+        <use href={blink ? '/icon.svg#shady-face' : '/icon.svg#portrait'}/>
+        {blink && <path d="M72 91Q81 79 94 88M122 88Q135 79 144 92" stroke="#201c19" stroke-width="3" stroke-linecap="round" fill="none"/>}
+        {talk > 0 && <ellipse cx="106" cy="115" rx="4" ry={talk} fill="#422e22"/>}
+      </g>
     </g>
-  )
+    {hum && <g transform="translate(215 55) rotate(-6)">
+      <path d="M-37 29Q-78 17 -61 -16C-44 -53 67 -37 61 1Q62 35 -13 32L-43 49Z" fill="#fffefa" stroke="#113f3e" stroke-width="3"/>
+      <text text-anchor="middle" y="12" fill="#113f3e" font-family="var(--notes)" font-size="40">Mmm!</text>
+    </g>}
+  </g>
 }
 
-export function MangoScene({ cue, fraction, lang, still }: { cue?: Cue; fraction: number; lang: Lang; still: boolean }) {
+function MangoBird({ story, t, flap, blink, phase }: { story: Story; t: number; flap: number; blink: boolean; phase?: Cue['id'] }) {
+  const enter = phase === 'look' && story.letter === 'M' ? 1 - ease((t - .2) / .5) : 0
+  const act = phase === 'look' || phase === 'try'
+  const bounce = act && story.motion === 'bounce'
+  const rise = bounce ? 78 * Math.abs(Math.sin(t * Math.PI * 2)) : 12 * Math.sin(2 * Math.PI * t)
+  const wing = (bounce ? 34 : 21) * flap
+  const sway = act && (story.motion === 'wave' || story.motion === 'sway') ? 12 * Math.sin(4 * Math.PI * t) : 0
+  const x = 703 + 210 * enter + sway
+  const y = 225 - rise - 113 * Math.sin(Math.PI * enter)
+  return <g class="m-bird">
+    <ellipse cx="703" cy="330" rx={68 - rise * .35} ry="10" fill="#4e8550" opacity=".45"/>
+    <g transform={`translate(${x} ${y}) rotate(${-6 + 15 * enter + rise / 4 + sway}) scale(1.1) translate(-88 -93)`}>
+      {/* The cast stays the same even with a different preview helper selected. */}
+      <g class={blink ? 'm-wings blink' : 'm-wings'} style={{ '--flap': wing + 'deg' }} dangerouslySetInnerHTML={{ __html: bird }}/>
+    </g>
+    {enter < .1 && !bounce && <g transform={`translate(0 ${-rise})`} fill="none" stroke="#a35419" stroke-width="5" stroke-linecap="round">
+      <path d="M697 86L693 63M721 92L736 65M742 102L763 89"/>
+    </g>}
+  </g>
+}
+
+export function MangoScene({ story, cue, fraction, seconds, still }: { story: Story; cue?: Cue; fraction: number; seconds: number; still: boolean }) {
+  const { letter } = story
+  const [upper, lower] = useMemo(() => [shape(letter), shape(letter.toLowerCase())], [letter])
   const id = cue?.id
   const t = still ? 1 : fraction
-  const motion = !still && !!id
-  const write = id !== undefined && ['write', 'down', 'lift', 'slant', 'up', 'finish', 'try'].includes(id)
+  const moving = !!cue && !still
+  const writing = id && ['write', 'down', 'lift', 'slant', 'up', 'finish', 'try'].includes(id)
   const hum = id === 'hum' || id === 'listen'
-  const blink = motion && !hum && t > .43 && t < .49
-  const tilt = motion ? (hum ? 7 : 4) * Math.sin(t * Math.PI * 2) : 0
-  const drop = id === 'look' && motion ? t : 1
-  const fruitY = drop < .48 ? -316 * (1 - (drop / .48) ** 2) : drop < .8 ? -54 * Math.sin(Math.PI * (drop - .48) / .32) : -9 * Math.sin(Math.PI * (drop - .8) / .2)
-  const sparkle = motion ? 1 + .18 * Math.sin(4 * Math.PI * t) : 1
+  const tilt = moving ? (hum ? 7 : 4) * Math.sin(seconds * 3) : 0
+  const sparkle = moving ? 1 + .18 * Math.sin(5 * seconds) : 1
+  const talk = moving && !hum && t < .78 ? 4 * Math.sin(10 * seconds) ** 2 : 0
   return (
-    <svg class={write ? 'm-grove writing' : 'm-grove'} viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg class={writing ? 'm-grove writing' : 'm-grove'} viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true" data-phase={id ?? 'cover'}>
       <Grove/>
-      <g class="m-cat">
-        <ellipse cx="198" cy="338" rx="93" ry="12" fill="#658e50" opacity=".48"/>
-        <g transform="translate(193 337) scale(-1 1) translate(-107 -278)">
-          <use href="/icon.svg#shady-body"/>
-          <g transform={`rotate(${-tilt} 108 136)`}>
-            <use href={blink ? '/icon.svg#shady-face' : '/icon.svg#portrait'}/>
-            {blink && <path d="M72 91Q81 79 94 88M122 88Q135 79 144 92" stroke="#201c19" stroke-width="3" stroke-linecap="round" fill="none"/>}
-            {motion && !hum && t < .76 && <ellipse cx="106" cy="115" rx="3.4" ry={1 + 3 * Math.sin(10 * t * Math.PI) ** 2} fill="#422e22"/>}
-          </g>
-        </g>
-        {hum && <g transform={`translate(218 49) scale(${id === 'hum' ? sparkle : 1}) rotate(-6)`}>
-          <path d="M-37 29Q-78 17 -61 -16C-44 -53 67 -37 61 1Q62 35 -13 32L-43 49Z" fill="#fffefa" stroke="#113f3e" stroke-width="3"/>
-          <text text-anchor="middle" y="12" fill="#113f3e" font-family="var(--notes)" font-size="40">Mmm!</text>
-        </g>}
-      </g>
-      <g class="m-fruit">
-        <ellipse cx="697" cy="317" rx={74 + fruitY * .17} ry="10" fill="#4e8550" opacity=".46"/>
-        <g transform={`translate(712 ${204 + fruitY}) rotate(${fruitY / 6 - tilt}) scale(${id === 'word' ? 2.02 : 1.85}) translate(-54 -54)`}>
-          <Mango size={108}/>
-        </g>
-        {drop > .49 && !write && <g stroke="#9b5518" stroke-linecap="round" fill="none">
-          <path d="M599 139L575 121M613 116L599 85M636 102L635 81" stroke-width="5"/>
-          <path d="M592 135L576 125M612 117L596 89M638 100L638 89" stroke-width="1.5"/>
-        </g>}
-        <Spark x={777} y={248} size={sparkle} angle={7}/>
-        <Spark x={755} y={279} size={.55 * sparkle} angle={-9} empty/>
-      </g>
+      <Shady tilt={tilt} blink={moving && seconds % 3.6 > 3.43} talk={talk} hum={hum}/>
+      <MangoBird story={story} t={moving ? t : 1} phase={id} flap={moving ? .8 + Math.sin(seconds * 11) : .4}
+        blink={id === 'hum' || (moving && seconds % 3.3 > 3.12) || (id === 'look' && story.word === 'quiet')}/>
       <g class="m-center">
-        {write ? <Writing id={id} t={t} still={still}/> : id === 'look' ? (
-          <path d="M337 199C409 135 455 248 400 250C339 252 435 137 550 206L528 175M551 206L515 212" fill="none" stroke="#175749" stroke-width="5" stroke-dasharray="9 12" stroke-linecap="round"/>
-        ) : <>
-          <Spark x={431} y={74} size={.82 * sparkle} angle={14}/>
-          <Spark x={475} y={103} size={.47 * sparkle} angle={-6} empty/>
-          <Letters id={id ?? ''} t={t} lang={lang}/>
+        {writing ? <Writing g={upper} id={id} t={t} still={still}/> : id === 'look' && letter !== 'M' ? <>
+          <StoryProp story={story} t={t}/>
+          <Word story={story} y={306}/>
+        </> : id === 'word' || id === 'look' ? <>
+          <path d="M312 222Q447 241 572 219L554 208M572 219L558 236" fill="none" stroke="#236552" stroke-width="5" stroke-linecap="round"/>
+          <Word story={story} y={196}/>
+        </> : <>
+          <Spark x={458} y={46} size={.82 * sparkle} angle={14}/>
+          <Spark x={487} y={65} size={.5 * sparkle} angle={-6} empty/>
+          <Pair upper={upper} lower={lower} t={id === 'letter' ? t : 1}/>
         </>}
+        <Spark x={304} y={68} size={.64 * sparkle} angle={-12}/>
+        <Spark x={576} y={writing ? 257 : 80} size={.81 * sparkle} angle={12}/>
+        <Spark x={599} y={writing ? 231 : 57} size={.46 * sparkle} angle={-15} empty/>
       </g>
     </svg>
   )

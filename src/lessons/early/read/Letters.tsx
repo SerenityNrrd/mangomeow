@@ -4,8 +4,8 @@ import { useCopy } from '../../../Language'
 // Each letter comes with a picture of a word that starts with it, for the Learn step.
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { speakAll, stopSpeaking } from '../../../lib/speak'
-import { Mango } from '../../../Art'
-import { MangoLesson, mangoTitle } from './mango/MangoLesson'
+import { Icon } from '../../../Sketch'
+import { MangoLesson } from './mango/MangoLesson'
 import { SOUND, type Lang } from '../../../lib/voice'
 import { fresh, Pic, shuffle, type Engine, type Item } from '../../parts'
 import { any, HearBtn, pick, useSay, type Phrases, type PicWord, type Say } from './common'
@@ -130,7 +130,7 @@ function LetterLearn({ content: c, focus, onDone, kind, hasStory }: { content: L
   return (
     <div class="stage">
       {hasStory && <button type="button" class="btn m-open" ref={opener} onClick={() => { stopSpeaking(); setWatch(true) }}>
-        <Mango size={32}/>{mangoTitle[tr(c.lang, 'fil')]}
+        <Icon n="book"/>{fil ? 'Mga kuwento nina Shady at Mango' : 'Letter stories with Shady and Mango'}
       </button>}
       <h3>{tr(learn, TXT[kind].learn.fil)}</h3>
       {ui === 'en' && <p class="note">{fil ? (kind === 'name' ? 'Tap each letter to hear its name.' : 'Tap each letter to hear its sound.') : kind === 'name' ? 'Pindutin ang bawat titik.' : 'Pindutin ang bawat titik para marinig ang tunog.'}</p>}

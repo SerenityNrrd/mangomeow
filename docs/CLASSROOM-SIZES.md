@@ -1,6 +1,6 @@
 # Classroom content budget
 
-All 100 available packs together use 23.67 MB on one phone. Keeping a separate copy of each pack’s media would use 30.81 MB. Sharing identical files across packs and grades saves 7.14 MB.
+All 100 available packs together use 29.85 MB on one phone. Keeping a separate copy of each pack’s media would use 36.99 MB. Sharing identical files across packs and grades saves 7.14 MB.
 
 These are the lesson files available in this checkout. The 36-week estimate extends the current mix of lessons and recordings. Grades without recorded audio will grow if voices are added.
 
@@ -8,7 +8,7 @@ These are the lesson files available in this checkout. The 36-week estimate exte
 |---|---|---:|---:|---:|---:|---:|
 | Pre-K1 | 1, 2 | 4 | 1.64 | 1.54 | 0.29 | 29.56 |
 | Pre-K2 | 1, 2 | 4 | 2.00 | 1.90 | 0.20 | 35.91 |
-| Kindergarten | 1, 2, 3 | 5 | 3.43 | 3.34 | 0.29 | 41.13 |
+| Kindergarten | 1, 2, 3 | 5 | 9.61 | 9.52 | 0.29 | 115.29 |
 | Grade 1 | 1, 2, 3, 4 | 4 | 0.45 | 0.44 | 0.28 | 4.06 |
 | Grade 2 | 1, 2, 3, 4 | 8 | 5.77 | 5.55 | 1.79 | 51.95 |
 | Grade 3 | 1, 2, 3, 4 | 10 | 8.61 | 8.32 | 1.08 | 77.50 |

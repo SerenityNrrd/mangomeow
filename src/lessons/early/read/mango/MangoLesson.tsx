@@ -1,16 +1,14 @@
-import { useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { Mango } from '../../../../Art'
+import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { HelperResult } from '../../../../Helpers'
 import { useHelperAnswer } from '../../../../HelperReactions'
 import { Icon } from '../../../../Sketch'
-import { duration, recording, story } from '../../../../lib/mango'
+import { alphabet, storyFor, type Story } from '../../../../lib/mango'
+import { stopSpeaking } from '../../../../lib/speak'
 import type { Lang } from '../../../../lib/voice'
 import { TraceAct } from '../../../Trace'
 import { MangoScene } from './Grove'
 import { useStill, useStory } from './useStory'
 import './mango.css'
-
-export const mangoTitle = { en: 'M is for mango!', fil: 'M para sa mangga!' }
 
 function PlayIcon({ pause }: { pause: boolean }) {
   return <svg class="draw-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -18,11 +16,61 @@ function PlayIcon({ pause }: { pause: boolean }) {
   </svg>
 }
 
+const clock = (s: number) => Math.floor(s / 60) + ':' + String(Math.floor(s) % 60).padStart(2, '0')
 type Step = 'watch' | 'trace' | 'pick' | 'done'
 
-export function MangoLesson({ lang, onExit }: { lang: Lang; onExit?: () => void }) {
+export function MangoLesson({ lang, onExit, initial = 'M' }: { lang: Lang; onExit?: () => void; initial?: string }) {
+  const letters = alphabet[lang]
+  const [selected, select] = useState(() => letters.find(l => l.toLowerCase() === initial.toLowerCase()) ?? 'M')
+  const letter = letters.includes(selected) ? selected : 'M'
+  const region = useRef<HTMLDivElement>(null)
+  const [silent, setSilent] = useState(false)
+  const [chosen, setChosen] = useState(false)
+  const story = useMemo(() => storyFor(lang, letter), [lang, letter])
   const fil = lang === 'fil'
-  const Heading = onExit ? 'h3' : 'h2'
+  const next = letters[(letters.indexOf(letter) + 1) % letters.length]
+  function choose(l: string) {
+    if (letter === l) {
+      region.current?.querySelector<HTMLButtonElement>('.m-play')?.focus()
+      return
+    }
+    stopSpeaking()
+    setChosen(true)
+    select(l)
+  }
+
+  return (
+    <div class="m-lesson" lang={lang} ref={region}>
+      {onExit && <button type="button" class="m-tool m-back" onClick={onExit}>
+        <Icon n="back"/>{fil ? 'Balik sa mga titik' : 'Back to letters'}
+      </button>}
+      <Player key={lang + letter} story={story} silent={silent} onMute={() => setSilent(!silent)}
+        focusOnOpen={!!onExit || chosen} embedded={!!onExit} next={next} onNext={() => choose(next)}/>
+      <div class="m-letters" role="group" aria-label={fil ? 'Pumili ng titik' : 'Choose a letter'}>
+        <p>{fil ? 'Pumili ng titik' : 'Choose a letter'}</p>
+        <div class="m-grid">
+          {letters.map(l => <button type="button" key={l} aria-current={l === letter ? 'true' : undefined}
+            onClick={() => choose(l)}>{l}</button>)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+interface PlayerProps {
+  story: Story
+  silent: boolean
+  onMute: () => void
+  focusOnOpen: boolean
+  embedded: boolean
+  next: string
+  onNext: () => void
+}
+
+function Player({ story, silent, onMute, focusOnOpen, embedded, next, onNext }: PlayerProps) {
+  const { letter, lang, duration, title, cues } = story
+  const fil = lang === 'fil'
+  const Heading = embedded ? 'h3' : 'h2'
   const [step, setStep] = useState<Step>('watch')
   const [wrong, retry] = useState('')
   const reactToAnswer = useHelperAnswer()
@@ -30,25 +78,24 @@ export function MangoLesson({ lang, onExit }: { lang: Lang; onExit?: () => void 
   const prompt = useRef<HTMLHeadingElement>(null)
   const playButton = useRef<HTMLButtonElement>(null)
   const still = useStill()
-  const player = useStory(lang, still, () => setStep('trace'))
-  const { cue, playing, silent, speak } = player
-  const question = fil ? 'Sa anong titik nagsisimula ang mangga?' : 'Which letter does mango start with?'
+  const player = useStory(story, still, silent)
+  const { cue, playing, finished, speak } = player
   const praise = fil ? 'Magaling!' : 'Good job!'
-  const tryAgain = fil ? 'Subukan ulit.' : 'Try again.'
   const replay = fil ? 'Ulitin' : 'Replay'
-  const trace = story[story.length - 1]
+  const trace = fil ? 'Bakasin sa screen' : 'Trace on screen'
   const soundLabel = silent ? (fil ? 'Buksan ang tunog' : 'Turn sound on') : (fil ? 'Patayin ang tunog' : 'Mute')
   const sound = (
-    <button class="m-tool" type="button" title={soundLabel} aria-label={soundLabel} onClick={() => player.setSilent(!silent)}>
-      {silent ? <svg class="draw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9H6L12 4V20L6 15H2ZM16 9L22 15M16 15L22 9"/></svg> : <Icon n="speaker"/>}
+    <button key="sound" class="m-tool" type="button" title={soundLabel} aria-label={soundLabel} onClick={onMute}>
+      {silent ? <svg class="draw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9H6L12 4V20L6 15H2ZM16 8L22 15M16 15L22 8"/></svg> : <Icon n="speaker"/>}
     </button>
   )
+  const nextButton = <button type="button" class="m-tool m-try" onClick={onNext}>
+    {fil ? 'Sunod' : 'Next'} {next}<Icon n="next"/>
+  </button>
 
   useLayoutEffect(() => {
-    // Don't steal focus from an open menu or the accessibility panel.
-    if (document.activeElement !== document.body && !region.current?.contains(document.activeElement)) return
     if (step !== 'watch') prompt.current?.focus()
-    else if (onExit || playing) {
+    else if ((focusOnOpen || playing) && !document.activeElement?.closest('.mast, dialog, .a11y')) {
       playButton.current?.focus({ preventScroll: true })
       region.current?.scrollIntoView({ block: 'nearest' })
     }
@@ -59,69 +106,69 @@ export function MangoLesson({ lang, onExit }: { lang: Lang; onExit?: () => void 
     player.pause()
     retry('')
     setStep('trace')
-    speak(...recording(trace, lang))
   }
   function success() {
     reactToAnswer(true)
     setStep('done')
     speak(praise, lang)
   }
+  const letters = alphabet[lang]
+  const i = letters.indexOf(letter)
+  const choices = [letter, letters[(i + 6) % letters.length], letters[(i + 17) % letters.length]]
+  const options = choices.slice(i % 3).concat(choices.slice(0, i % 3))
 
   return (
-    <div ref={region} class="m-lesson" lang={lang}>
+    <div ref={region} class="m-player">
       <audio ref={player.audio} muted={silent} preload="none"/>
-      {onExit && <button type="button" class="m-tool m-back" onClick={onExit}>
-        <Icon n="back"/>{fil ? 'Mga titik' : 'Back to letters'}
-      </button>}
       {step === 'watch' ? (
         <div class="m-book">
-          <MangoScene cue={cue} fraction={player.fraction} lang={lang} still={still}/>
+          <MangoScene story={story} cue={cue} fraction={player.fraction} seconds={player.seconds} still={still || finished}/>
           <div class="m-caption" aria-live="polite" aria-atomic="true">
-            {cue ? <p>{cue[lang]}</p> : <p class="m-title">{mangoTitle[lang]}</p>}
+            {cue ? <p>{cue.text}</p> : <p class="m-title">{title}</p>}
           </div>
           <div class="m-controls">
-            <button ref={playButton} type="button" class="btn m-play" onClick={player.toggle}>
-              <PlayIcon pause={playing}/>
-              {playing ? (fil ? 'Ihinto' : 'Pause') : cue ? (fil ? 'Ituloy' : 'Resume') : (fil ? 'Simulan' : 'Play lesson')}
+            <button ref={playButton} type="button" class="btn m-play" aria-description={title} onClick={player.toggle}>
+              {finished ? <Icon n="replay"/> : <PlayIcon pause={playing}/>}
+              {finished ? replay : playing ? (fil ? 'Ihinto' : 'Pause') : cue ? (fil ? 'Ituloy' : 'Resume') : (fil ? 'Simulan' : 'Play lesson')}
             </button>
-            <button type="button" class="m-tool" aria-label={replay} title={replay} onClick={() => player.start()}><Icon n="replay"/></button>
-            <div class="m-timeline" aria-hidden="true">
+            {!finished && <button type="button" class="m-tool" aria-label={replay} title={replay} onClick={() => player.start()}><Icon n="replay"/></button>}
+            <div key="timeline" class="m-timeline" aria-hidden="true">
               <span><i style={{ width: (player.seconds / duration * 100) + '%' }}/></span>
-              <span class="m-time">0:{String(Math.floor(player.seconds)).padStart(2, '0')} / 0:{Math.round(duration)}</span>
+              <span class="m-time">{clock(player.seconds)} / {clock(duration)}</span>
             </div>
             {sound}
-            <button type="button" class="m-tool m-try" onClick={practice}><Icon n="pen"/>{fil ? 'Subukan' : 'Try it'}</button>
+            {/* Keep the focused button mounted when the last line ends. */}
+            <button type="button" key="activity" class={finished ? 'm-tool' : 'm-tool m-try'}
+              onClick={() => finished ? practice() : player.start(cues[cues.length - 1].start)}>
+              {finished ? <><Icon n="pen"/>{trace}</> : <>{fil ? 'Ikaw naman' : 'Your turn'}<Icon n="next"/></>}
+            </button>
+            {finished && nextButton}
           </div>
         </div>
       ) : (
         <div class="m-book m-practice">
-          {step === 'done' ? <>
-            <HelperResult/>
-            <Heading tabIndex={-1} ref={prompt}>{praise} {mangoTitle[lang]}</Heading>
+          <HelperResult/>
+          <Heading tabIndex={-1} ref={prompt}>{step === 'done' ? praise + ' ' + title : step === 'pick'
+            ? (fil ? `Hanapin ang titik ${letter}.` : `Find the letter ${letter}.`)
+            : (fil ? `Bakasin ang titik ${letter} sa screen.` : `Trace the letter ${letter} on screen.`)}</Heading>
+          {step === 'done' ? <div class="m-actions">
             <button type="button" class="btn" onClick={practice}><Icon n="pen"/>{fil ? 'Isulat muli' : 'Trace again'}</button>
-          </> : <>
-            <div class="m-guides">
-              <HelperResult/>
-              {step === 'pick' && <Mango size={94}/>}
-            </div>
-            <Heading tabIndex={-1} ref={prompt}>{step === 'pick' ? question : (fil ? 'Bakasin ang malaking titik M.' : 'Trace the capital letter M.')}</Heading>
-            {step === 'trace' ?
-              <TraceAct item={{ skill: 'mango', key: 'M', answer: 'M', options: [], data: { g: 'M', tip: lang } }}
-                mode="practice" done={false} onAnswer={success} onSkip={() => { reactToAnswer(null); setStep('pick'); speak(question, lang) }}
-                sayTip={speak}/> :
-              <>
-                <div class="answers">
-                  {['S', 'M', 'A'].map(letter =>
-                    <button type="button" key={letter} onClick={() => {
-                      if (letter === 'M') success()
-                      else { reactToAnswer(false); retry(letter); speak(tryAgain, lang) }
-                    }}>{letter}</button>)}
-                </div>
-                <p role="status">{wrong && (fil ? `${wrong} ang napili mo. Subukan ulit. Hanapin ang M.` : `You chose ${wrong}. Try again. Look for M.`)}</p>
-              </>}
-          </>}
+            {nextButton}
+          </div> : step === 'trace' ?
+            <TraceAct item={{ skill: 'mango', key: letter, answer: letter, options: [], data: { g: letter, tip: lang } }}
+              mode="practice" done={false} onAnswer={success} onSkip={() => { reactToAnswer(null); setStep('pick') }} sayTip={speak}/> :
+            <>
+              <div class="answers">
+                {options.map(l =>
+                  <button type="button" key={l} onClick={() => {
+                    if (l === letter) success()
+                    else { reactToAnswer(false); retry(l); speak(fil ? 'Subukan ulit.' : 'Try again.', lang) }
+                  }}>{l}</button>)}
+              </div>
+              <p role="status">{wrong && (fil ? `${wrong} ang napili mo. Hanapin ang ${letter}.` : `You chose ${wrong}. Try again. Look for ${letter}.`)}</p>
+            </>}
           <div class="m-actions">
-            <button type="button" class="m-tool" onClick={() => { reactToAnswer(null); retry(''); setStep('watch'); player.start() }}>
+            <button type="button" class="m-tool m-play" onClick={() => { reactToAnswer(null); setStep('watch'); player.start() }}>
               <Icon n="replay"/>{replay}
             </button>
             {sound}

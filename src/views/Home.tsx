@@ -40,6 +40,11 @@ function Activities() {
             </Link>
           ))}
         </div>
+        <div class="story-link">
+          <Link href="/try?activity=mango">
+            <Icon n="book"/>{tr('Watch letter stories with Shady and Mango', 'Panoorin ang mga kuwento ng titik nina Shady at Mango')}<Icon n="next"/>
+          </Link>
+        </div>
       </div>
     </section>
   )

@@ -2,7 +2,6 @@
 .m-preview .lesson-head{gap:.8em;flex-wrap:wrap;margin-bottom:1em}
 .m-lesson{width:100%;container-type:inline-size;--edge:var(--ink);text-align:center}
 .m-open{padding:6px 12px;max-width:100%;line-height:1.3}
-.m-open .mango{flex:none}
 .m-book{background:var(--card);border:2.5px solid var(--edge);border-radius:21px 17px 24px 19px/19px 24px 17px 22px;box-shadow:3px 5px 0 var(--edge);overflow:hidden}
 .m-grove{display:block;width:100%;aspect-ratio:9/4;--ink:#113f3e;border-bottom:2px solid var(--ink)}
 .m-caption{display:grid;place-items:center;padding:.45em .7em .25em;font:650 clamp(1.35rem,3.5cqw,2rem)/1.22 var(--display);min-height:3.3em;text-wrap:balance}
@@ -28,7 +27,6 @@
 .m-notice{margin:1em auto 0;color:var(--soft)}
 .m-practice{display:flex;flex-direction:column;align-items:center;gap:1.15rem;padding:1.25rem 4%}
 .m-practice :is(h2,h3){font:800 clamp(1.5rem,5cqw,2.3rem)/1.15 var(--title);margin:0}
-.m-practice .sketch{width:min(56%,225px)}
 .m-practice .answers{max-width:340px;margin:0}
 .m-practice .tr-act{gap:.85rem}
 .m-practice .tr-center{stroke:var(--soft)}
@@ -38,15 +36,13 @@
 .m-practice .tr-msg{font-size:1rem}
 .m-practice .tr-msg:empty{display:none}
 .m-practice .tr-tools .btn{min-width:0;padding-inline:.9em}
-.m-practice :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 /* Use fractions of the SVG viewBox. WebKit scales pixel translations twice
    when the family's text-size preference applies CSS zoom to the page. */
 @container(max-width:680px){
-  .m-controls{gap:.5em;padding:0 4% 1.2em}
-  .m-timeline{order:-1;flex:1 0 96%;margin:.25rem .5rem}
+  .m-controls{padding-block:0 1.2em}
   .m-grove{aspect-ratio:1.75}
   .m-cat{transform:translate(8.22%,14.5%) scale(.84)}
-  .m-fruit{transform:translate(10.11%,15%) scale(.80)}
+  .m-bird{transform:translate(10.11%,15%) scale(.80)}
   .m-center{transform:translate(7%,7%) scale(.86)}
   .m-caption{min-height:3.6em}
   .m-caption p{line-height:1.25}
@@ -59,11 +55,11 @@
   .m-canopy-l{transform:translate(16.78%,-0.5%) rotate(-12deg) scale(1.1)}
   .m-canopy-r{transform:translate(81.44%,-1%) rotate(9deg) scale(-1.1,1.1)}
   .m-cat{transform:translate(17.67%,43.25%) scale(.59)}
-  .m-fruit{transform:translate(21.44%,42.25%) scale(.61)}
+  .m-bird{transform:translate(21.44%,42.25%) scale(.61)}
   .m-center{transform:translate(11%,-3.5%) scale(.78)}
   .writing .m-center{transform:translate(8%,4.25%) scale(.84)}
   .writing .m-cat{transform:translate(18.78%,53.5%) scale(.47)}
-  .writing .m-fruit{transform:translate(27.67%,46.75%) scale(.56)}
+  .writing .m-bird{transform:translate(27.67%,46.75%) scale(.56)}
   .m-caption{font-size:1.2rem;padding-inline:4%}
   .m-caption:lang(fil){min-height:4.6em}
   .m-controls{gap:.3em}
@@ -73,7 +69,7 @@
   .m-practice .tr-tools .btn{padding:.5em}
 }
 @container(max-width:350px){
-  .m-controls{gap:.25em;justify-content:flex-end}
+  .m-controls{gap:.25em}
   .m-play{flex:1 0 100%;margin-bottom:.35em}
 }
 @media(max-width:650px){
@@ -81,6 +77,30 @@
   .m-preview .lesson-head{margin-bottom:.55em;font-size:.93rem}
   .m-preview .lesson-head a{gap:.42em}
 }
-.m-guides{display:flex;align-items:center;justify-content:center;gap:.5rem}
-.m-guides .helper-result{width:96px}
-.m-guides .helper-result .sketch{height:78px}
+.m-wings>svg{overflow:visible}
+.m-wings .wing-left{transform:rotate(var(--flap))}
+.m-wings .wing-right{transform:rotate(calc(-1 * var(--flap)))}
+.m-wings.blink .helper-eyes{opacity:0}
+.m-wings.blink .helper-smile{opacity:1}
+.m-practice .helper-result{width:96px}
+.m-letters{margin:1.5em auto 0}
+.m-letters p{font:800 1.5rem/1.3 var(--title);margin:0 0 .55em}
+.m-grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:.48rem}
+.m-grid:lang(fil){grid-template-columns:repeat(14,minmax(0,1fr))}
+.m-grid button{display:grid;place-items:center;min-height:46px;min-width:0;border-radius:13px 10px;border:2px solid var(--leaf);font:800 1.5rem/1.15 var(--title);padding:.13em 0;background:var(--card);color:var(--ink)}
+.m-grid button:hover{background:var(--leaf-soft)}
+.m-grid button[aria-current]{box-shadow:1px 2px var(--ink);border-color:var(--ink);background:var(--sun);color:var(--forest);text-decoration:underline;text-underline-offset:.12em}
+.m-lesson :focus-visible{outline:3px solid var(--amber);outline-offset:3px;scroll-margin-block:1rem}
+.m-controls button,.m-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.m-player{scroll-margin-block:10px}
+@container(max-width:770px){
+ .m-grid,.m-grid:lang(fil){grid-template-columns:repeat(7,minmax(0,1fr))}
+ .m-controls{gap:.35em;padding-inline:2.5%}
+ .m-timeline{order:-1;flex:1 0 96%;margin:.25rem .5rem}
+}
+@container(max-width:375px){
+ .m-grid,.m-grid:lang(fil){grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@container(max-width:240px){
+ .m-grid,.m-grid:lang(fil){grid-template-columns:repeat(4,minmax(0,1fr))}
+}

@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { promisify } from 'node:util'
+import { alphabet, storyFor } from '../src/lib/mango.js'
 import { SKILLS } from '../src/lib/skills.js'
 import { clipUrl, packPhrases, packPics, VOICES, type Lang } from '../src/lib/voice.js'
 import { letters, tracePrompt } from '../src/lib/demo.js'
@@ -54,6 +55,13 @@ for (const f of readdirSync(PACKS).filter(f => f.endsWith('.json'))) {
       urls.add(url)
       const file = join(PACKS, url.replace(/^\/packs\//, ''))
       if (!existsSync(file) && !jobs.has(file)) jobs.set(file, () => record(text, lang, file).then(() => console.log(`  ${lang} ${text}`)))
+    }
+  }
+  // The letter stories are continuous fal recordings with their own cue times.
+  // Keep them in the optional voice download without synthesizing them again.
+  if (pack.id === 'k-read-week1') {
+    for (const lang of ['en', 'fil'] as const) {
+      for (const letter of alphabet[lang]) urls.add(storyFor(lang, letter).url)
     }
   }
   // Pictures are drawn by hand (SVG in media/pics), not recorded: list them, and warn about any that are missing.
