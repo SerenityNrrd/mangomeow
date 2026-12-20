@@ -2,10 +2,60 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { useCopy } from '../Language'
 import { Icon } from '../Sketch'
 import { packetLabels, packetQuery, schoolMonths, type Packet } from '../lib/month-packet'
-import { STAGES } from '../lib/skills'
+import { STAGES, type Stage } from '../lib/skills'
+import { preparedYear } from '../lib/prepared-year'
+import { matchesEdition, readyDownload } from '../lib/ready-download'
 import type { YearArchive, YearProgress } from '../lib/year-archive'
 
-export function YearDownload({ packet, lockOptions }: { packet: Packet; lockOptions: (locked: boolean) => void }) {
+function ReadyLink({ scope }: { scope: Stage | 'all-grades' }) {
+  const { tr, gradeName } = useCopy()
+  const { href, bytes } = readyDownload(scope)
+  const title = scope === 'all-grades' ? tr('all grades', 'lahat ng baitang') : gradeName(scope)
+  return <a class="btn" href={href} rel="noreferrer" download>
+    <Icon n="download" />
+    <span>{tr('Download', 'I-download ang')} {title}
+      <small>ZIP · {Number((bytes / 1e6).toFixed(1))} MB</small>
+    </span>
+  </a>
+}
+
+export function YearDownload({ packet, choose, lockOptions }: {
+  packet: Packet; choose: (grade: Stage) => void; lockOptions: (locked: boolean) => void
+}) {
+  const { tr, gradeName } = useCopy()
+  const date = (value: string, day = false) => new Date(value + (day ? '' : '-01') + 'T00:00:00Z')
+    .toLocaleDateString(tr('en-PH', 'fil-PH'), { month: 'long', year: 'numeric', day: day ? 'numeric' : undefined, timeZone: 'UTC' })
+  return <section class="year-downloads" id="school-year" aria-labelledby="year-title">
+    <h3 id="year-title">{tr('Whole school year', 'Buong taon ng pag-aaral')}</h3>
+    <p class="ready-dates"><strong>{date(preparedYear.first)} – {date(preparedYear.last)}</strong> · {tr('Weekdays · English · A4', 'Lunes hanggang Biyernes · Ingles · A4')}</p>
+    <p>{tr('Ready to download. Each month has separate PDFs for lesson plans, student worksheets and teacher answer keys.',
+      'Handa nang i-download. Bawat buwan ay may hiwalay na mga PDF para sa mga plano ng aralin, pagsasanay at susi sa pagwawasto.')}</p>
+    <div class="ready-years">
+      <div>
+        <label>{tr('One grade', 'Isang baitang')}
+          <select value={packet.stage} onChange={e => choose(e.currentTarget.value as Stage)}>
+            {STAGES.map(({ id }) => <option key={id} value={id}>{gradeName(id)}</option>)}
+          </select>
+        </label>
+        <span class="note">{tr('12 monthly folders · 36 PDFs', '12 folder para sa bawat buwan · 36 PDF')}</span>
+        <ReadyLink scope={packet.stage} />
+      </div>
+      <div>
+        <strong>{tr('Whole school', 'Buong paaralan')}</strong>
+        <span>{tr('Pre-K1 through Grade 12', 'Pre-K1 hanggang Baitang 12')}</span>
+        <span class="note">{tr('15 grade folders · 540 PDFs', '15 folder para sa bawat baitang · 540 PDF')}</span>
+        <ReadyLink scope="all-grades" />
+      </div>
+    </div>
+    <p class="note">{tr('These ZIPs are hosted on GitHub. The first teaching week begins', 'Nasa GitHub ang mga ZIP na ito. Magsisimula ang unang linggo ng aralin sa')} {date(preparedYear.start, true)}.</p>
+    <details class="custom-year">
+      <summary>{tr('Customize dates, language or print settings', 'Baguhin ang mga petsa, wika o opsiyon sa pag-print')}</summary>
+      <CustomYear packet={packet} lockOptions={lockOptions} />
+    </details>
+  </section>
+}
+
+function CustomYear({ packet, lockOptions }: { packet: Packet; lockOptions: (locked: boolean) => void }) {
   const { tr, lang, gradeName } = useCopy()
   const [allGrades, setAllGrades] = useState(false)
   const startMonth = new Date(packet.start * 86400000).toISOString().slice(0, 7)
@@ -20,6 +70,7 @@ export function YearDownload({ packet, lockOptions }: { packet: Packet; lockOpti
   // The calendar's current grade can change while the school ZIP is being prepared.
   const year = { ...packet, month: first, stage: allGrades ? STAGES[0].id : packet.stage }
   const folders = months * (allGrades ? STAGES.length : 1)
+  const prepared = matchesEdition(year, months, lang)
   const total = folders * 3
   const [state, setState] = useState<'idle' | 'running' | 'paused' | 'failed' | 'ready' | 'cancelled'>('idle')
   const [progress, report] = useState<YearProgress>()
@@ -100,10 +151,7 @@ export function YearDownload({ packet, lockOptions }: { packet: Packet; lockOpti
     }
   }
 
-  return <section class="year-downloads" aria-labelledby="year-title">
-    <h3 id="year-title">{tr('Whole school year', 'Buong taon ng pag-aaral')}</h3>
-    <p>{tr('Each month has separate PDFs for lesson plans, student worksheets and teacher answer keys.',
-      'Bawat buwan ay may hiwalay na mga PDF para sa mga plano ng aralin, pagsasanay at susi sa pagwawasto.')}</p>
+  return <>
     <label class="year-school">
       <input type="checkbox" disabled={busy || locked} checked={allGrades} onChange={e => setAllGrades(e.currentTarget.checked)} />
       <span><strong>{tr('Include all grades', 'Isama ang lahat ng baitang')}</strong> · {tr('Pre-K1 through Grade 12', 'Pre-K1 hanggang Baitang 12')}
@@ -127,19 +175,20 @@ export function YearDownload({ packet, lockOptions }: { packet: Packet; lockOpti
       <p class="year-summary" aria-live="polite"><strong>{allGrades ? allLabel : gradeName(year.stage)} · {label(first)} – {label(last)}</strong> · {tr(
         `${folders} ${allGrades ? 'monthly folders' : folders === 1 ? 'folder' : 'folders'} · ${total} PDFs`,
         `${folders} folder · ${total} PDF`)} · {packet.size}</p>}
-    <p class="note">{tr('Uses the first teaching week and print options above. Keep this page open until the download finishes.',
-      'Susundin ang unang linggo at mga opsiyon sa pag-print sa itaas. Panatilihing bukas ang pahinang ito hanggang matapos ang pag-download.')}</p>
-    {allGrades && <p class="note">{tr('A full year can take 20 minutes or more. Allow about 700 MB for weekdays, or more than 1 GB with extra practice. You can pause and resume on this page.',
+    <p class="note">{prepared ? tr('These settings match the ready-to-download ZIP.', 'Tugma ang mga opsiyon sa nakahandang ZIP.') :
+      tr('Custom ZIPs use your site language, first teaching week and print options above. Keep this page open while the files are prepared.',
+      'Susundin ang wika, unang linggo at mga opsiyon sa pag-print sa itaas. Panatilihing bukas ang pahinang ito habang inihahanda ang mga file.')}</p>
+    {allGrades && !prepared && <p class="note">{tr('A custom year can take 20 minutes or more. Allow about 700 MB for weekdays, or more than 1 GB with extra practice. You can pause and resume on this page.',
       'Maaaring abutin ng 20 minuto o higit pa ang buong taon. Maglaan ng mga 700 MB para sa mga araw ng pasok o higit sa 1 GB kung may dagdag na pagsasanay. Puwedeng ihinto sandali at ituloy sa pahinang ito.')}</p>}
     <div class="year-actions">
-      {state === 'ready' ? <a ref={download} href={url.current} class="btn" download={filename}>
+      {prepared ? <ReadyLink scope={allGrades ? 'all-grades' : year.stage} /> : state === 'ready' ? <a ref={download} href={url.current} class="btn" download={filename}>
         <Icon n="download" />{tr('Save ZIP again', 'I-save muli ang ZIP')}
       </a> : <button ref={action} class={'btn' + (busy ? ' alt' : '')} disabled={!months} onClick={busy ? () => stop(allGrades) : prepare}>
         {!busy && <Icon n="download" />}
         {busy ? (allGrades ? tr('Pause download', 'Ihinto sandali') : tr('Cancel', 'Kanselahin')) :
           resumable ? tr('Resume download', 'Ituloy ang pag-download') :
-          allGrades ? tr('Download all grades · ZIP', 'I-download ang lahat ng baitang · ZIP') :
-          tr('Download school year · ZIP', 'I-download ang buong taon · ZIP')}
+          allGrades ? tr('Prepare custom ZIP for all grades', 'Ihanda ang ZIP para sa lahat ng baitang') :
+          tr('Prepare custom ZIP', 'Ihanda ang ZIP')}
       </button>}
       {resumable && <button class="btn alt" onClick={() => stop(false)}>{tr('Cancel', 'Kanselahin')}</button>}
       {(busy || locked) && <progress value={progress?.done ?? 0} max={total} aria-label={tr('PDFs prepared', 'Mga PDF na handa na')} />}
@@ -153,5 +202,5 @@ export function YearDownload({ packet, lockOptions }: { packet: Packet; lockOpti
       {state === 'cancelled' && tr('Download cancelled.', 'Kinansela ang pag-download.')}
       {state === 'ready' && tr('Your school-year ZIP is ready. If the download didn’t start, use Save ZIP again.', 'Handa na ang ZIP. Kung hindi nagsimula ang pag-download, i-save muli ang ZIP.')}
     </p>
-  </section>
+  </>
 }

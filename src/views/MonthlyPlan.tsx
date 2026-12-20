@@ -128,7 +128,7 @@ export function MonthlyPlan() {
         <button class="btn alt" disabled={year === 2199 && month === 11} onClick={() => select(days[days.length - 1].date + 1)}>{tr('Next month', 'Susunod na buwan')}</button>
       </div>
       <MonthDownloads packet={selection} days={days} heading={heading} change={change} locked={schoolBusy} />
-      <YearDownload packet={selection} lockOptions={lockOptions} />
+      <YearDownload packet={selection} choose={choose} lockOptions={lockOptions} />
       <h3 aria-live="polite">{heading} · {weekdayCount} {tr('weekdays', 'araw ng pasok')}</h3>
       <div class="dates" role="group" aria-label={heading}>
         {tr(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ['Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab', 'Lin']).map(name => <b key={name} aria-hidden="true">{name}</b>)}

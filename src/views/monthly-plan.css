@@ -68,3 +68,18 @@
 @container (max-width: 630px){
   .year-downloads .filters{grid-template-columns:1fr}
 }
+
+#school-year{scroll-margin-top:96px}
+.ready-dates{font-size:1.1rem}
+.ready-years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:1.1rem 0}
+.ready-years>div{display:grid;grid-template-rows:1fr auto auto;gap:.65rem;background:var(--leaf-soft);border-radius:14px;padding:clamp(12px,2.5vw,22px);min-width:0}
+.ready-years>div+div{grid-template-rows:auto 1fr auto auto}
+.ready-years :is(label,strong){margin:0;font:750 1.15rem/1.3 var(--display)}
+.ready-years select{display:block;width:100%;min-width:0;margin-top:.6rem;min-height:48px;background:var(--card);border:2px solid var(--ink);border-radius:12px;font-size:1rem}
+.ready-years .btn,.year-actions a.btn{white-space:normal;min-width:0;padding:10px 12px;text-align:center;line-height:1.35}
+.year-downloads .btn small{display:block;font-size:.9rem;font-weight:500}
+.custom-year{margin-top:1rem;border-top:1px solid var(--line2);padding-top:.5rem}
+.custom-year summary{color:var(--leaf);font-weight:650;text-decoration:underline;cursor:pointer;padding:12px 0}
+@container (max-width:630px){
+  .ready-years{grid-template-columns:1fr}
+}
