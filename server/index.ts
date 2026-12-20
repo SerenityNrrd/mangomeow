@@ -4,7 +4,7 @@ import { secureHeaders } from 'hono/secure-headers'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { installWebShell } from './web-shell.js'
 import { openDb } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
 import { apkName } from '../src/games/mango-links/download.js'
@@ -40,8 +40,9 @@ app.use('*', compress())
 // Allow previews only on public routes. See bots.ts for the discovery policy.
 app.use('*', lockdown())
 
-const indexHtml = readFileSync('./dist/index.html', 'utf8')
-// The page has one inline script (it applies the accessibility settings before first paint). It is allowed by its exact hash, so no other inline script can run.
+// Protect the early appearance and startup recovery scripts by their exact hashes.
+const web = new Hono()
+const indexHtml = installWebShell(web, './dist')
 const inlineScripts = [...indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`)
 
 // No third-party scripts, fonts, trackers or frames: the browser is told to load only from this site.
@@ -55,6 +56,8 @@ app.use('*', secureHeaders({
   // The microphone is for this site only, and only for voice answers a grown-up has turned on (src/lib/listen.ts).
   permissionsPolicy: { camera: [], microphone: ['self'], geolocation: [] },
 }))
+
+app.route('/', web)
 
 const packsDir = './dist/packs'
 const send = createMailer()
@@ -80,16 +83,6 @@ for (const name of [apkName, 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-
   }, serveStatic({ root: './dist' }), c => c.notFound())
 }
 
-// Hashed build files never change, so phones keep them for a year and never re-download.
-app.use('/assets/*', async (c, next) => {
-  await next()
-  c.header('Cache-Control', 'public, max-age=31536000, immutable')
-})
-// The service worker must be re-checked each visit so new releases reach phones.
-app.use('/sw.js', async (c, next) => {
-  await next()
-  c.header('Cache-Control', 'no-cache')
-})
 if (discoveryEnabled) {
   app.get('/sitemap.xml', c => c.body(sitemap, 200, { 'Content-Type': 'application/xml; charset=utf-8' }))
   app.get('/llms.txt', c => c.text(guide))

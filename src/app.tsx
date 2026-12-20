@@ -30,7 +30,14 @@ function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
     const [View, setView] = useState<(() => preact.JSX.Element) | null>(null)
     const [err, setErr] = useState(false)
     useEffect(() => { load().then(m => setView(() => m.default)).catch(() => setErr(true)) }, [])
-    return View ? <View /> : <section class="band"><div class="wrap"><p>{err ? tr('This page needs a signal the first time. Try again when online.', 'Kailangan ng internet sa unang pagbukas ng pahinang ito. Subukan muli kapag may internet.') : tr('Loading…', 'Binubuksan…')}</p></div></section>
+    if (View) return <View />
+    const game = !classroom && location.pathname.startsWith('/games/')
+    return <section class="band"><div class="wrap">
+      <p role={err ? 'alert' : 'status'}>{!err ? tr('Loading…', 'Binubuksan…') : game
+        ? tr('This game couldn’t load. Check your connection and try again.', 'Hindi ma-load ang laro. Tingnan ang koneksyon at subukan muli.')
+        : tr('This page needs a signal the first time. Try again when online.', 'Kailangan ng internet sa unang pagbukas ng pahinang ito. Subukan muli kapag may internet.')}</p>
+      {err && game && <button type="button" class="btn" onClick={() => location.reload()}>{tr('Try again', 'Subukan muli')}</button>}
+    </div></section>
   }
 }
 const MangoPop = later(() => import('./games/mango-pop/MangoPop'))

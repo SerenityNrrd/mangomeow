@@ -3,24 +3,56 @@
 // - Pages: network first, falling back to the saved copy. Built files: saved copy first (their names change each release).
 // - Pack media (/packs/...) live in their own cache, which updates never clear.
 // - API calls are never cached: answers wait in the app's own queue instead.
-const SHELL_CACHE = 'mangomeow-shell-v20'
-const PACK_CACHE = 'mangomeow-packs'
+const BUILD = '__MM_BUILD__'
+const SHELL_PREFIX = 'mangomeow-shell-'
+const SHELL_CACHE = SHELL_PREFIX + BUILD
 const PAGES = [
   '/', '/games/mango-links', '/games/word-trails', '/games/mango-pairs', '/games/mango-pop', '/learn', '/teacher', '/assets/mango-ce12678e.svg', '/favicon.svg?v=3', '/manifest.webmanifest',
   '/type/baloo-800.woff2', '/type/caveat-700.woff2',
 ]
 
-/** Saves the pages plus every script, stylesheet and font they use. */
+// A successful status alone is insufficient. A proxy or an old worker may
+// have saved the HTML fallback under a JavaScript or stylesheet URL.
+function usable(path, response) {
+  if (response?.status !== 200) return false
+  const mime = response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()
+  if (path.endsWith('.js')) return /^(?:application|text)\/(?:javascript|ecmascript)$/.test(mime)
+  if (path.endsWith('.css')) return mime === 'text/css'
+  if (path.startsWith('/assets/') || path.includes('.')) return mime !== 'text/html'
+  return mime === 'text/html'
+}
+
+async function fetchAsset(request, path) {
+  const response = await fetch(request)
+  if (usable(path, response)) return response
+  // Bypass both the browser HTTP cache and a stale edge response once.
+  const url = new URL(request.url)
+  url.searchParams.set('mm-retry', BUILD)
+  const retry = await fetch(url, { cache: 'no-store' })
+  if (usable(path, retry)) return retry
+  return retry.ok ? Response.error() : retry
+}
+
 async function cacheShell() {
   const cache = await caches.open(SHELL_CACHE)
-  await cache.addAll(PAGES)
-  const html = await (await fetch('/', { cache: 'no-cache' })).text()
-  const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(m => m[1])
-  for (const css of assets.filter(a => a.endsWith('.css'))) {
-    const text = await (await fetch(css)).text()
-    for (const m of text.matchAll(/url\((\/assets\/[^)]+\.woff2)\)/g)) assets.push(m[1])
+  const pages = await Promise.all(PAGES.map(async path => {
+    const response = await fetch(path, { cache: 'no-store' })
+    if (!usable(path, response)) throw Error('Unavailable shell file ' + path)
+    const html = path.includes('.') ? '' : await response.clone().text()
+    if (!path.includes('.') && !html.includes('<meta name="mm-build" content="' + BUILD + '">')) throw Error('Build changed during install')
+    return { path, response, html }
+  }))
+  const assets = new Set([...pages[0].html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(m => m[1]))
+  for (const path of assets) {
+    const response = await fetchAsset(new Request(new URL(path, location.origin)), path)
+    if (!response.ok) throw Error('Unavailable shell asset ' + path)
+    if (path.endsWith('.css')) {
+      for (const match of (await response.clone().text()).matchAll(/url\((\/assets\/[^)]+\.woff2)\)/g)) assets.add(match[1])
+    }
+    await cache.put(path, response)
   }
-  await cache.addAll([...new Set(assets)])
+  // Only commit the pages once the matching entry script and styles are ready.
+  await Promise.all(pages.map(({ path, response }) => cache.put(path, response)))
 }
 
 self.addEventListener('install', e => {
@@ -28,11 +60,24 @@ self.addEventListener('install', e => {
 })
 
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== SHELL_CACHE && k !== PACK_CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim()),
-  )
+  e.waitUntil((async () => {
+    const current = await caches.open(SHELL_CACHE)
+    const chunks = new Set([/* __MM_CHUNKS__ */])
+    // A game may have finished loading while the new worker was installing.
+    // Keep only valid, still-current chunks. Leave packs and other caches alone.
+    for (const key of await caches.keys()) {
+      if (!key.startsWith(SHELL_PREFIX) || key === SHELL_CACHE) continue
+      const old = await caches.open(key)
+      for (const req of await old.keys()) {
+        const path = new URL(req.url).pathname
+        if (!chunks.has(path) || await current.match(req)) continue
+        const response = await old.match(req)
+        if (usable(path, response)) await current.put(req, response).catch(() => {})
+      }
+      await caches.delete(key)
+    }
+    await self.clients.claim()
+  })())
 })
 
 self.addEventListener('message', e => {
@@ -71,19 +116,34 @@ self.addEventListener('fetch', e => {
     return
   }
 
-  if (e.request.mode === 'navigate') {
-    e.respondWith(
-      fetch(e.request)
-        .then(res => { const copy = res.clone(); caches.open(SHELL_CACHE).then(c => c.put(e.request, copy)); return res })
-        .catch(() => caches.match(e.request).then(r => r || caches.match('/learn'))),
-    )
+  // Check the path before mode, even when a script URL is opened in a tab.
+  if (url.pathname.startsWith('/assets/')) {
+    e.respondWith((async () => {
+      const cache = await caches.open(SHELL_CACHE).catch(() => null)
+      const hit = await cache?.match(e.request).catch(() => undefined)
+      if (usable(url.pathname, hit)) return hit
+      if (hit) await cache.delete(e.request).catch(() => {})
+      const response = await fetchAsset(e.request, url.pathname)
+      if (response.ok && cache) await cache.put(e.request, response.clone()).catch(() => {})
+      return response
+    })())
     return
   }
 
-  e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-      if (res.ok && url.pathname.startsWith('/assets/')) { const copy = res.clone(); caches.open(SHELL_CACHE).then(c => c.put(e.request, copy)) }
-      return res
-    })),
-  )
+  if (e.request.mode === 'navigate') {
+    const page = fetch(e.request, { cache: 'no-cache' })
+    e.waitUntil(page.then(async response => {
+      if (!response.ok || !response.headers.get('Content-Type')?.startsWith('text/html')) return
+      const copy = response.clone()
+      if (!(await copy.clone().text()).includes('<meta name="mm-build" content="' + BUILD + '">')) return
+      await (await caches.open(SHELL_CACHE)).put(e.request, copy)
+    }).catch(() => {}))
+    e.respondWith(page.catch(async () => {
+      const cache = await caches.open(SHELL_CACHE)
+      return await cache.match(e.request) || await cache.match('/learn') || Response.error()
+    }))
+    return
+  }
+
+  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)))
 })

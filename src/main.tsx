@@ -28,7 +28,9 @@ if (!classroom && 'serviceWorker' in navigator && import.meta.env.PROD) {
         void saveDemoVoices().catch(() => {})
       }
     }
-    navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready)
+    const build = document.querySelector<HTMLMetaElement>('meta[name="mm-build"]')?.content
+    const url = build ? '/sw.js?v=' + build : '/sw.js'
+    navigator.serviceWorker.register(url, { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready)
       .then(preload).catch(() => {})
   })
 }

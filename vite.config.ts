@@ -37,8 +37,12 @@ export default defineConfig(({ mode }) => {
       generateBundle() {
         if (mobile) this.emitFile({ type: 'asset', fileName: 'catalog.json', source: JSON.stringify(signedCatalog(data)) })
       },
-      transformIndexHtml(html) {
-        if (!mobile) return html
+      transformIndexHtml(html, ctx) {
+        if (!mobile) {
+          if (!ctx.bundle) return html
+          const recovery = readFileSync('src/boot-recovery.js', 'utf8')
+          return html.replace('</title>', () => '</title>\n  <script>' + recovery + '</script>')
+        }
         const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1]
         if (!script) throw Error('Missing appearance settings script')
         const hash = createHash('sha256').update(script).digest('base64')
