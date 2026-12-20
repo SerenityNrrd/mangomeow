@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
+import { gradeCatalog } from './scripts/grades'
 import { mascotArt } from './src/lib/mascot'
 import { catalog, sizes, signedCatalog } from './scripts/catalog'
 
@@ -36,6 +37,12 @@ export default defineConfig(({ mode }) => {
       name: 'classroom',
       generateBundle() {
         if (mobile) this.emitFile({ type: 'asset', fileName: 'catalog.json', source: JSON.stringify(signedCatalog(data)) })
+        else {
+          const source = gradeCatalog(data, (name, bytes) => {
+            this.emitFile({ type: 'asset', fileName: 'downloads/grades/' + name, source: bytes })
+          })
+          this.emitFile({ type: 'asset', fileName: 'downloads/grades/catalog.json', source })
+        }
       },
       transformIndexHtml(html, ctx) {
         if (!mobile) {

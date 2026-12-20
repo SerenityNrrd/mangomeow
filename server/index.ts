@@ -71,6 +71,13 @@ app.get('/downloads/games/catalog.json', async (c, next) => {
   c.header('Cache-Control', 'no-store, no-transform')
 }, serveStatic({ root: './dist' }), c => c.notFound())
 
+// The grade index is small. Grade archives are fetched only on selection.
+app.get('/downloads/grades/*', async (c, next) => {
+  await next()
+  c.header('Cache-Control', c.res.ok && c.req.path.endsWith('.zip')
+    ? 'public, max-age=31536000, immutable, no-transform' : 'no-store, no-transform')
+}, serveStatic({ root: './dist' }), c => c.notFound())
+
 // Serve the actual package, including range requests from Android's download manager.
 // Never fall through to index.html if the package is missing.
 for (const name of [apkName, 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
