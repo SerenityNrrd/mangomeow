@@ -50,3 +50,17 @@
   .packet-options{align-items:flex-start;flex-direction:column}
   .packet-options label{flex-wrap:nowrap}
 }
+
+.year-downloads{padding:clamp(14px,3vw,26px);margin:24px 0;background:var(--card);border:2px solid var(--leaf);border-radius:18px}
+.year-downloads h3{font:800 1.65rem/1.2 var(--title);margin:0}
+.year-downloads p{margin:.65rem 0;max-width:none}
+.year-downloads .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.year-downloads .year-summary{margin-top:1.1rem}
+.year-downloads .note{color:var(--soft)}
+.year-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:16px}
+.year-actions .btn{white-space:normal;text-align:center}
+.year-downloads [role=status]:empty{display:none}
+.year-actions progress{width:100%;max-width:24rem;height:20px;accent-color:var(--leaf)}
+@container (max-width: 630px){
+  .year-downloads .filters{grid-template-columns:1fr}
+}

@@ -45,7 +45,7 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
             )}
       </p>
       {paper && <Link class="btn month-shortcut" href={grade ? '/curriculum?grade=' + encodeURIComponent(grade) + '#calendar' : '/curriculum#calendar'}>
-        <Icon n="print" />{tr('Download a month of worksheets', 'I-download ang isang buwang pagsasanay')}
+        <Icon n="print" />{tr('Download worksheets by month or school year', 'I-download ang pagsasanay para sa buwan o buong taon')}
       </Link>}
       {paper && !classroom && (
         <section class="worksheet-guide" aria-labelledby="guide-title">

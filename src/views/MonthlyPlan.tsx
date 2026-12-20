@@ -10,6 +10,7 @@ import { getLearner, learnerStage } from '../lib/store'
 import { dayChallenge, phaseLabels } from '../lib/plan-labels'
 import { readPacket } from '../lib/month-packet'
 import { MonthDownloads, type PrintOptions } from './MonthDownloads'
+import { YearDownload } from './YearDownload'
 import './monthly-plan.css'
 
 const civilDate = (day: number) => new Date(day * 86400000)
@@ -93,6 +94,7 @@ export function MonthlyPlan() {
   const heading = selected.toLocaleDateString(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' })
   const full = (date: number) => civilDate(date).toLocaleDateString(locale, { dateStyle: 'full', timeZone: 'UTC' })
   const labels = phaseLabels(tr)
+  const selection = { stage, month: iso(date).slice(0, 7), start, ...options }
   return (
     <section class="month-plan" id="calendar" aria-labelledby="calendar-title">
       <h2 id="calendar-title">{tr('Monthly lesson plan', 'Buwanang plano ng aralin')}</h2>
@@ -124,7 +126,8 @@ export function MonthlyPlan() {
         <button class="btn alt" onClick={() => select(today)}>{tr('Today', 'Ngayon')}</button>
         <button class="btn alt" disabled={year === 2199 && month === 11} onClick={() => select(days[days.length - 1].date + 1)}>{tr('Next month', 'Susunod na buwan')}</button>
       </div>
-      <MonthDownloads packet={{ stage, month: iso(date).slice(0, 7), start, ...options }} days={days} heading={heading} change={change} />
+      <MonthDownloads packet={selection} days={days} heading={heading} change={change} />
+      <YearDownload key={start} packet={selection} />
       <h3 aria-live="polite">{heading} · {weekdayCount} {tr('weekdays', 'araw ng pasok')}</h3>
       <div class="dates" role="group" aria-label={heading}>
         {tr(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ['Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab', 'Lin']).map(name => <b key={name} aria-hidden="true">{name}</b>)}

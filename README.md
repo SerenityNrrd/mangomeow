@@ -129,9 +129,11 @@ Each paper has a **set number**, which seeds the questions: the same set always 
 
 The worksheet directory includes a JPG overview and a linked PDF with every student page from practice and test set 5461. The files live in `downloads/` and only download on request. To refresh them after a worksheet or pack change, install Playwright with Chromium and PyMuPDF in the release tooling environment. Run `npm run build`, then `node scripts/render-worksheets.cjs /tmp/papers` and `python3 scripts/worksheet-guide.py /tmp/papers`. Inspect the previews, then rebuild to include the refreshed files.
 
-### Monthly printing
+### Monthly and school-year printing
 
-Choose a grade, month and course start at `/curriculum#calendar`. Each weekday uses the planner's practice or test set. Weekends and the extra daily practice set are optional. Print from the browser, download the A4 or Letter student and teacher PDFs individually, or download both as a ZIP. Keep the course start the same when reprinting a key. The set numbers and dates appear on both copies.
+Choose a grade, month and course start at `/curriculum#calendar`. Each weekday uses the planner's practice or test set. Weekends and the extra daily practice set are optional. Print from the browser, download the A4 or Letter plans, worksheets and keys individually, or download the monthly ZIP. Keep the course start the same when reprinting a key. The set numbers and dates appear on both copies.
+
+For a school year, choose the first and last months in the planner. The default covers 12 months starting with the month of the first teaching week. The browser collects the same three PDFs in a separate folder for each month. A failed download can resume on the same page with the same options. Changing the grade, course start, range, language or print settings clears the unfinished archive.
 
 The Docker image supplies Chromium for `/api/worksheets/month`. For local PDF downloads, run `npx playwright-core install chromium` once or set `CHROMIUM_PATH` to a compatible browser, then run `npm run build` and `npm start`. The server prints the built preview from local assets and receives only calendar and print options. Browser printing from the preview works independently of the PDF service.
 

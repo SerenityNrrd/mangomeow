@@ -142,7 +142,7 @@ function WeeklyPlan() {
         <div class="illustrated-heading"><Drawing name="lab" /></div>
         <h1 class="h2">{tr('Weekly lesson plans', 'Mga lingguhang plano ng aralin')}</h1>
         <p>{tr('One ready plan per unit in DepEd\'s ILAW format: Intentions, Learning experience, Assessment and Ways forward, across Day 1 to Day 5. Type in your name, section and what you know about your learners, then print.', 'Bawat aralin ay may plano sa pormat na ILAW ng DepEd para sa limang araw. Kasama ang mga layunin, karanasan sa pagkatuto, pagtataya at mga susunod na hakbang. Ilagay ang pangalan, seksiyon at alam mo tungkol sa mga mag-aaral, saka i-print.')}</p>
-        <p><Link class="btn" href="/curriculum#calendar">{tr('Download a month of lesson plans', 'I-download ang isang buwang plano ng aralin')}</Link></p>
+        <p><Link class="btn" href="/curriculum#calendar">{tr('Download lesson plans by month or school year', 'I-download ang mga plano para sa buwan o buong taon')}</Link></p>
         {STAGES.filter(st => SKILLS.some(s => s.stage === st.id && s.lesson)).map(st => (
           <div key={st.id}>
             <h2>{gradeName(st.id)} <span class="note">{ages(st.ages)}</span></h2>

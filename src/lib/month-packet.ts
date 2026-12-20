@@ -13,6 +13,12 @@ export type Copy = 'paper' | 'key'
 export type PacketFile = Copy | 'plans'
 export type Download = PacketFile | 'both' | 'all'
 
+export const packetLabels = {
+  plans: { en: 'Lesson plans', fil: 'Mga plano ng aralin' },
+  paper: { en: 'Student worksheets', fil: 'Mga pagsasanay' },
+  key: { en: 'Teacher answer keys', fil: 'Mga susi sa pagwawasto' },
+}
+
 export const packetRoute = (copy: PacketFile) => copy === 'plans' ? '/plan' : '/worksheet/month'
 
 export function packetQuery(p: Packet) {
@@ -73,4 +79,14 @@ export function packetFilename(p: Packet, lang: string, copy: Download) {
     both: 'worksheets-and-keys.zip', all: 'plans-worksheets-and-keys.zip',
   }[copy]
   return `MangoMeow-${grade}-${p.month}-${lang}-${p.size}${p.weekends ? '-weekends' : ''}${p.extra ? '-extra' : ''}-${kind}`
+}
+
+// Keep one course anchor across the whole archive, including the change of year.
+// The last supported month in the planner is December 2199.
+export function schoolMonths(first: string) {
+  if (!/^2[01]\d\d-(0[1-9]|1[0-2])$/.test(first)) return []
+  const [year, month] = first.split('-').map(Number)
+  return Array.from({ length: 12 }, (_, i) =>
+    new Date(Date.UTC(year, month - 1 + i, 1)).toISOString().slice(0, 7)
+  ).filter(month => month <= '2199-12')
 }
