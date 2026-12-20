@@ -1,7 +1,18 @@
 import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
 import { catalog, sizes, signedCatalog } from './scripts/catalog'
+
+// Keep the original filenames for downloads, but give changed files new cache keys.
+function characterArtUrls() {
+  const files = readdirSync('downloads/characters').filter(name => /\.(png|svg)$/.test(name))
+  const paths = ['MangoMeow-cats.zip', ...files.map(name => 'characters/' + name)]
+  return Object.fromEntries(paths.map(path => {
+    const revision = createHash('sha256').update(readFileSync('downloads/' + path)).digest('hex').slice(0, 12)
+    return [path, '/downloads/' + path + '?v=' + revision]
+  }))
+}
 
 export default defineConfig(({ mode }) => {
   const mobile = mode === 'classroom'
@@ -21,7 +32,10 @@ export default defineConfig(({ mode }) => {
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-${hash}'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; frame-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'">`)
       },
     }],
-    define: { __CLASSROOM_SIZES__: JSON.stringify(sizes(data)) },
+    define: {
+      __CLASSROOM_SIZES__: JSON.stringify(sizes(data)),
+      __CHARACTER_ART_URLS__: JSON.stringify(mobile ? {} : characterArtUrls()),
+    },
     build: { outDir: mobile ? 'mobile/www' : 'dist', target: 'es2019', cssCodeSplit: false },
     server: { proxy: { '/api': 'http://localhost:3000', '/packs': 'http://localhost:3000' } },
   }

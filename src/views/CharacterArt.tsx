@@ -2,6 +2,9 @@ import { useCopy } from '../Language'
 import { Icon } from '../Sketch'
 import { helpers } from '../lib/helpers'
 
+declare const __CHARACTER_ART_URLS__: Record<string, string>
+const artUrls = __CHARACTER_ART_URLS__
+
 // Shady is available for download but stays out of the lesson helper picker.
 const characters = [...helpers, { id: 'shady', name: 'Shady', en: 'Mascot', fil: 'Maskot' }] as const
 const descriptions: Record<typeof characters[number]['id'], [string, string]> = {
@@ -24,7 +27,7 @@ export function CharacterArt() {
         <p>{tr('Choose a 1200 × 1200 PNG or a scalable SVG. Both have transparent backgrounds.',
           'Pumili ng 1200 × 1200 na PNG o SVG na puwedeng lakihan. Parehong walang background.')}</p>
       </div>
-      <a class="btn" href="/downloads/MangoMeow-cats.zip" download="MangoMeow-cats.zip">
+      <a class="btn" href={artUrls['MangoMeow-cats.zip']} download="MangoMeow-cats.zip">
         <Icon n="download" />{tr('Download all (ZIP)', 'I-download lahat (ZIP)')}
       </a>
     </div>
@@ -32,7 +35,7 @@ export function CharacterArt() {
       {characters.map(cat => (
         <li key={cat.id}>
           <div class="kit-portrait">
-            <img src={'/downloads/characters/' + cat.name + '.svg'} width="160" height="160" alt={tr(...descriptions[cat.id])} />
+            <img src={artUrls['characters/' + cat.name + '.svg']} width="160" height="160" alt={tr(...descriptions[cat.id])} />
           </div>
           <h3>{cat.name}</h3>
           <p>{cat[lang]}</p>
@@ -40,7 +43,7 @@ export function CharacterArt() {
             {['png', 'svg'].map(format => {
               const file = cat.name + '.' + format
               const label = format.toUpperCase()
-              return <a key={format} href={'/downloads/characters/' + file} download={'MangoMeow-' + file}
+              return <a key={format} href={artUrls['characters/' + file]} download={'MangoMeow-' + file}
                 aria-label={tr('Download ' + cat.name + ' as ' + label, 'I-download si ' + cat.name + ' bilang ' + label)}>
                 <Icon n="download" />{label}
               </a>
