@@ -142,7 +142,7 @@ function Navigation({ path, change }: { path: string; change: () => void }) {
     <header class="mast noprint" lang={lang}><div class="page-row">
       <Brand />{nav(false)}
       <div class="settings">
-        <a class="youtube-link" href="https://www.youtube.com/@mangomeowph" aria-label="Visit MangoMeow on YouTube" title="YouTube"><Icon n="youtube" /></a>
+        <a class="youtube-link" href="https://www.youtube.com/@mangomeowph" aria-label="Visit MangoMeow on YouTube"><Icon n="youtube" /><span>YouTube</span></a>
         <button type="button" class="lang" lang="en" onClick={change} aria-label={tr('View in Filipino', 'View in English')}>
           <Icon n="globe" /><span lang={tr('fil', 'en')}>{tr('Filipino', 'English')}</span>
         </button>

@@ -39,7 +39,8 @@ body:has(dialog[open]){overflow:hidden}
 nav a[aria-current]{-webkit-text-stroke:.025em}
 nav a[aria-current]::after{content:"";position:absolute;height:8px;background:var(--sun);left:-7%;width:115%;bottom:3px;transform:rotate(-3deg);clip-path:polygon(2% 15%,88% 1%,98% 15%,94% 20%,99% 37%,94% 72%,9% 98%,13% 76%,0 78%,4% 55%,0 38%)}
 .settings,.lang,.menu,.drawer-head{display:flex;align-items:center}
-.youtube-link{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%}
+.youtube-link{display:flex;align-items:center;justify-content:center;gap:4px;flex:none;min-width:44px;height:44px;padding-inline:5px;border-radius:22px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.youtube-link .draw-icon{width:21px;height:21px}
 .youtube-link:hover{color:var(--leaf)}
 .lang{font-weight:550;font-size:.99rem;gap:9px;padding:0 12px;justify-content:center}
 .lang .draw-icon{width:1.38em;height:1.38em}
@@ -396,6 +397,8 @@ html[data-a11y-font] .wordmark{letter-spacing:-.06em}
  .mast .wordmark,.lang,.mast .settings{white-space:nowrap}
  .mast .page-row{gap:0}
  .settings{gap:0}
+ .youtube-link{gap:2px;padding-inline:3px;font-size:.78rem}
+ .youtube-link .draw-icon{width:19px;height:19px}
  .lang .draw-icon{display:none}
  .mast .wordmark .mascot{width:1.75em}
  html[data-a11y-text] .mast .wordmark{font-size:1.12rem}
