@@ -106,7 +106,7 @@ export default function MangoPop() {
       wasExpanded.current = false
       return
     }
-    const outside = [...document.querySelectorAll<HTMLElement>('.site-notice,.mast,.game-menu,.site-foot,.a11y-btn')]
+    const outside = [...document.querySelectorAll<HTMLElement>('.skip,.site-notice,.mast,.game-menu,.game-download,.site-foot,.a11y-btn')]
     const inertBefore = outside.map(node => node.inert)
     const overflowBefore = document.body.style.overflow
     outside.forEach(node => { node.inert = true })
