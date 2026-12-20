@@ -110,58 +110,6 @@ function Brand() {
   return <Link href="/" class="wordmark"><Cat full size={60} /><span>MangoMeow</span></Link>
 }
 
-function Appearance() {
-  const { tr } = useCopy()
-  const dialog = useRef<HTMLDialogElement>(null)
-  const options = [
-    ['light', 'sun', tr('Light', 'Maliwanag')],
-    ['dark', 'moon', tr('Dark', 'Madilim')],
-    ['auto', 'auto', tr('Auto', 'Awtomatiko')],
-  ] as const
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('mm.theme') } catch { return null }
-  })
-  const current = options.find(([id]) => id === theme) ?? options[2]
-  const title = tr('Appearance', 'Hitsura')
-  useLayoutEffect(() => {
-    const device = matchMedia('(prefers-color-scheme: dark)')
-    const apply = () => {
-      const mode = current[0] === 'auto' ? (device.matches ? 'dark' : 'light') : current[0]
-      document.documentElement.dataset.theme = mode
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#102323' : '#fffdf5')
-    }
-    apply()
-    device.addEventListener('change', apply)
-    return () => device.removeEventListener('change', apply)
-  }, [theme])
-  return <>
-    <button class="appearance" type="button" aria-haspopup="dialog" title={title}
-      aria-label={title + ', ' + current[2]} onClick={() => dialog.current?.showModal()}>
-      <Icon n={current[1]} /><span>{title}</span>
-    </button>
-    <dialog class="theme-dialog" ref={dialog} aria-labelledby="theme-title" onClick={e => {
-      if (e.target === dialog.current) dialog.current?.close()
-    }}>
-      <div>
-        <div class="drawer-head">
-          <h2 id="theme-title">{title}</h2>
-          <button type="button" aria-label={tr('Close', 'Isara')} onClick={() => dialog.current?.close()}><Icon n="close" /></button>
-        </div>
-        {options.map(([id, icon, label]) =>
-          <button key={id} type="button" aria-pressed={current[0] === id} onClick={() => {
-            setTheme(id)
-            try { localStorage.setItem('mm.theme', id) } catch { /* Keep this selection for the current visit. */ }
-            dialog.current?.close()
-          }}>
-            <Icon n={icon} />{label}{current[0] === id && <Icon n="check" />}
-          </button>
-        )}
-        <p>{tr('Auto follows your device settings.', 'Sa Awtomatiko, susundin ang setting ng device mo.')}</p>
-      </div>
-    </dialog>
-  </>
-}
-
 function Navigation({ path, change }: { path: string; change: () => void }) {
   const { lang, tr } = useCopy()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -194,7 +142,7 @@ function Navigation({ path, change }: { path: string; change: () => void }) {
     <header class="mast noprint" lang={lang}><div class="page-row">
       <Brand />{nav(false)}
       <div class="settings">
-        <Appearance />
+        <a class="youtube-link" href="https://www.youtube.com/@mangomeowph" aria-label="Visit MangoMeow on YouTube" title="YouTube"><Icon n="youtube" /></a>
         <button type="button" class="lang" lang="en" onClick={change} aria-label={tr('View in Filipino', 'View in English')}>
           <Icon n="globe" /><span lang={tr('fil', 'en')}>{tr('Filipino', 'English')}</span>
         </button>
@@ -221,6 +169,7 @@ function Footer() {
       <Link href="/curriculum">{tr('Curriculum map', 'Kurikulum')}</Link>
       </>}
       <Link href="/privacy">{tr('Privacy', 'Pagkapribado')}</Link>
+      <a href="https://www.youtube.com/@mangomeowph">YouTube</a>
     </nav>
   </div></footer>
 }

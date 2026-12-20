@@ -39,23 +39,8 @@ body:has(dialog[open]){overflow:hidden}
 nav a[aria-current]{-webkit-text-stroke:.025em}
 nav a[aria-current]::after{content:"";position:absolute;height:8px;background:var(--sun);left:-7%;width:115%;bottom:3px;transform:rotate(-3deg);clip-path:polygon(2% 15%,88% 1%,98% 15%,94% 20%,99% 37%,94% 72%,9% 98%,13% 76%,0 78%,4% 55%,0 38%)}
 .settings,.lang,.menu,.drawer-head{display:flex;align-items:center}
-.appearance,.theme-dialog .drawer-head button{display:grid;place-items:center;min-width:44px;padding:0}
-.appearance .draw-icon{width:24px;height:24px}
-.appearance span{display:none}
-@media(min-width:1370px){
-  html:not([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .appearance{display:flex;gap:.5em;margin-right:1em}
-  .appearance span{display:inline;font-weight:550}
-  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .appearance span{display:none}
-}
-.theme-dialog{width:min(21rem,92%);max-height:90dvh;background:var(--bg);color:var(--ink);border:2px solid;border-radius:16px;padding:0;box-shadow:3px 4px var(--ink)}
-.theme-dialog::backdrop{background:#061d1d88}
-.theme-dialog>div{padding:1.15em;white-space:normal}
-.theme-dialog .drawer-head{justify-content:space-between;margin-bottom:.5rem}
-.theme-dialog h2{margin:0;font:800 1.75rem var(--title)}
-.theme-dialog button[aria-pressed]{width:100%;display:flex;align-items:center;gap:.7em;border:1px solid var(--line2);border-radius:10px;margin:.6rem 0;padding:.7em}
-.theme-dialog button[aria-pressed=true]{background:var(--leaf);color:var(--on-leaf)}
-.theme-dialog button[aria-pressed=true] svg:last-child{margin-left:auto}
-.theme-dialog p{font-size:.9rem;margin:1rem 0 0}
+.youtube-link{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%}
+.youtube-link:hover{color:var(--leaf)}
 .lang{font-weight:550;font-size:.99rem;gap:9px;padding:0 12px;justify-content:center}
 .lang .draw-icon{width:1.38em;height:1.38em}
 .menu{display:none}

@@ -5,6 +5,8 @@ import { useCopy } from './Language'
 import { useEffect, useRef, useState } from 'preact/hooks'
 
 const KEY = 'mm.a11y'
+const THEME_KEY = 'mm.theme'
+type Theme = 'light' | 'dark' | 'auto'
 interface Settings { text: number; contrast: boolean; font: boolean; spacing: boolean; links: boolean; motion: boolean }
 type Toggle = Exclude<keyof Settings, 'text'>
 const DEFAULTS: Settings = { text: 0, contrast: false, font: false, spacing: false, links: false, motion: false }
@@ -18,6 +20,20 @@ function apply(s: Settings) {
   const set = (name: string, on: boolean, value = '') => (on ? el.setAttribute('data-a11y-' + name, value) : el.removeAttribute('data-a11y-' + name))
   set('text', s.text > 0, String(s.text))
   for (const key of Object.keys(DEFAULTS) as (keyof Settings)[]) if (key !== 'text') set(key, s[key])
+}
+
+function loadTheme(): Theme {
+  try {
+    const value = localStorage.getItem(THEME_KEY)
+    return value === 'light' || value === 'dark' ? value : 'auto'
+  } catch { return 'auto' }
+}
+
+function applyTheme(theme: Theme) {
+  const device = matchMedia('(prefers-color-scheme: dark)')
+  const mode = theme === 'auto' ? (device.matches ? 'dark' : 'light') : theme
+  document.documentElement.dataset.theme = mode
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#102323' : '#fffdf5')
 }
 
 /** Pauses every video and audio on the page, and keeps pausing new ones while "Stop motion" is on. */
@@ -44,6 +60,7 @@ export function A11y() {
   const SIZES = [tr('Default', 'Karaniwan'), tr('Large', 'Malaki'), tr('Larger', 'Mas malaki')]
   const [open, setOpen] = useState(false)
   const [s, setS] = useState(load)
+  const [theme, setTheme] = useState<Theme>(loadTheme)
   const btn = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
 
@@ -51,6 +68,15 @@ export function A11y() {
     apply(s)
     try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { /* storage full or blocked */ }
   }, [s])
+  useEffect(() => {
+    applyTheme(theme)
+    try { localStorage.setItem(THEME_KEY, theme) } catch { /* Keep this selection for the current visit. */ }
+    if (theme !== 'auto') return
+    const device = matchMedia('(prefers-color-scheme: dark)')
+    const update = () => applyTheme('auto')
+    device.addEventListener('change', update)
+    return () => device.removeEventListener('change', update)
+  }, [theme])
   usePauseMedia(s.motion)
 
   useEffect(() => {
@@ -67,7 +93,7 @@ export function A11y() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown) }
   }, [open])
 
-  const changed = JSON.stringify(s) !== JSON.stringify(DEFAULTS)
+  const changed = JSON.stringify(s) !== JSON.stringify(DEFAULTS) || theme !== 'auto'
   const close = () => { setOpen(false); btn.current?.focus() }
 
   return (
@@ -96,6 +122,18 @@ export function A11y() {
               ))}
             </div>
           </div>
+          <div role="group" aria-labelledby="a11y-appearance">
+            <p class="a11y-lab" id="a11y-appearance">{tr('Appearance', 'Hitsura')}</p>
+            <div class="a11y-seg">
+              {([
+                ['light', tr('Light', 'Maliwanag')],
+                ['dark', tr('Dark', 'Madilim')],
+                ['auto', tr('Auto', 'Awtomatiko')],
+              ] as const).map(([value, label]) => (
+                <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)}>{label}</button>
+              ))}
+            </div>
+          </div>
           <div class="a11y-grid">
             {TOGGLES.map(t => (
               <button key={t.key} type="button" class="a11y-opt" aria-pressed={s[t.key]} onClick={() => setS(v => ({ ...v, [t.key]: !v[t.key] }))}>
@@ -105,7 +143,7 @@ export function A11y() {
             ))}
           </div>
           <div class="a11y-foot">
-            <button class="btn alt" type="button" disabled={!changed} onClick={() => setS({ ...DEFAULTS })}>{tr('Reset everything', 'Ibalik ang lahat sa dati')}</button>
+            <button class="btn alt" type="button" disabled={!changed} onClick={() => { setS({ ...DEFAULTS }); setTheme('auto') }}>{tr('Reset everything', 'Ibalik ang lahat sa dati')}</button>
             <p>{tr('Saved on this phone only.', 'Sa teleponong ito lang nakatabi.')}</p>
           </div>
         </div>
