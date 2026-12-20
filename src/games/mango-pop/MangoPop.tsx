@@ -11,6 +11,7 @@ const names = [
 ]
 type Shot = NonNullable<ReturnType<typeof shoot>>
 type Effect = { shot: Shot; previous: number[]; id: number }
+type Impact = { n: number; x: number; y: number; id: number }
 
 function read(key: string) {
   try { return localStorage.getItem(key) } catch { return null }
@@ -57,6 +58,7 @@ export default function MangoPop() {
   const [effect, show] = useState<Effect>()
   const [message, say] = useState('')
   const [expanded, setExpanded] = useState(false)
+  const [impact, setImpact] = useState<Impact>()
   const shotFrame = useRef(0)
   const ball = useRef<SVGGElement>(null)
   const board = useRef<HTMLButtonElement>(null)
@@ -100,6 +102,11 @@ export default function MangoPop() {
     const timer = window.setTimeout(() => show(undefined), 1650)
     return () => window.clearTimeout(timer)
   }, [effect])
+  useEffect(() => {
+    if (!impact) return
+    const timer = window.setTimeout(() => setImpact(undefined), 520)
+    return () => window.clearTimeout(timer)
+  }, [impact?.id])
   useEffect(() => {
     if (!expanded) {
       if (wasExpanded.current) expandButton.current?.focus({ preventScroll: true })
@@ -173,13 +180,19 @@ export default function MangoPop() {
     if (!shot) return
     aim(direction)
     show(undefined)
+    setImpact(undefined)
     tone(210, 650)
-    if (still()) { land(shot); return }
+    if (still()) {
+      const endpoint = shot.path.points[shot.path.points.length - 1]
+      setImpact({ n: active, x: endpoint.x, y: endpoint.y, id: performance.now() })
+      land(shot)
+      return
+    }
     fly(true)
     const points = shot.path.points
     const start = performance.now()
     const frame = (now: number) => {
-      let remaining = (now - start) * .48
+      let remaining = (now - start) * .78
       for (let i = 1; i < points.length; i++) {
         const a = points[i-1], b = points[i]
         const distance = Math.hypot(b.x-a.x, b.y-a.y)
@@ -287,6 +300,7 @@ export default function MangoPop() {
             {!flying && playing && <Guide {...target} good={clears > 0}/>}
             <Cannon angle={angle}/>
             <g ref={ball}><Orb n={active} {...muzzle}/></g>
+            {impact && <g class="pop-impact"><Orb n={impact.n} x={impact.x} y={impact.y}/></g>}
             {effect && !still() && <Splash key={effect.id} effect={effect}/>}
           </svg>
           {effect && effect.shot.points > 0 && <span key={effect.id} aria-hidden="true" class="pop-points">+{effect.shot.points}</span>}
