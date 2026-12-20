@@ -1,7 +1,7 @@
 {
   "id": "pop",
   "title": "Mango Pop",
-  "en": "Bounce bubbles off the walls, pop clusters and drop whole chains. Charge a Burst shot and clear 12 island levels.",
-  "fil": "Magpatalbog ng mga bula, magpaputok ng mga kumpol at magpabagsak ng mga kadena. Gamitin ang Sabog para malampasan ang 12 antas.",
+  "en": "Bounce bubbles off the walls, pop clusters and drop whole chains. Charge a Burst shot and explore endless islands.",
+  "fil": "Magpatalbog ng mga bula, magpaputok ng mga kumpol at magpabagsak ng mga kadena. Gamitin ang Sabog para malampasan ang walang katapusang mga isla.",
   "entry": "MangoPop.tsx"
 }

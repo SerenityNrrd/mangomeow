@@ -1,7 +1,7 @@
 {
   "id": "pairs",
   "title": "Mango Pairs",
-  "en": "Flip cards and match each picture to its word. Listen in English or Filipino and collect a mango for every match.",
-  "fil": "Baligtarin ang mga kard at itugma ang larawan sa salita. Makinig sa Ingles o Filipino at mangolekta ng mangga.",
+  "en": "Flip cards and match each picture to its word. Fill basket after basket in English or Filipino, with up to 12 pairs per round.",
+  "fil": "Baligtarin ang mga kard at itugma ang larawan sa salita. Punuin ang mga basket sa Ingles o Filipino hanggang 12 pares bawat laro.",
   "entry": "Offline.tsx"
 }

@@ -3,7 +3,7 @@ import { Cat, Mango } from '../../Art'
 import { Icon } from '../../Sketch'
 import { useCopy } from '../../Language'
 import { words } from '../word-trails/words'
-import { advance, complete, deal, earned, restore, rounds, savedKey, turn, victory } from './game'
+import { advance, basket, complete, deal, earned, restore, size, savedKey, turn, victory } from './game'
 import css from './pairs.css?inline'
 
 type Media = {
@@ -42,7 +42,7 @@ function Table({ picture, voice }: Media) {
   const done = complete(game)
   const won = victory(game)
   const open = preview || study
-  const count = earned(round) + found.length
+  const count = basket(round) * words.length + earned(round) + found.length
   const word = (id: number) => words[id][lang === 'fil' ? 1 : 0]
 
   useLayoutEffect(() => {
@@ -108,7 +108,7 @@ function Table({ picture, voice }: Media) {
     else peek(!study)
   }
   function prompt() {
-    if (won) return tr('You collected all 36 mangoes!', 'Nakuha mo ang 36 na mangga!')
+    if (won) return tr('A full basket! 36 matches!', 'Punô na ang basket! 36 na pares!')
     if (done) return tr('Every pair matched!', 'Naitugma mo ang lahat!')
     if (miss) return tr('Try again. Pick another card.', 'Subukang muli. Pumili ng ibang kard.')
     if (open && !sound) return tr('Remember which cards go together.', 'Tandaan ang magkapares na kard.')
@@ -149,7 +149,7 @@ function Table({ picture, voice }: Media) {
       </div>
     </div>
   }
-  return <section class={'mp' + (rounds[round] === 6 ? ' mp-big' : '')} aria-labelledby="mp-title">
+  return <section class={'mp' + (size(round) >= 6 ? ' mp-big' : '')} aria-labelledby="mp-title">
     <audio ref={player} preload="none"/>
     <div class="mp-guide" ref={guide}>
       <div class="mp-heading">
@@ -160,7 +160,7 @@ function Table({ picture, voice }: Media) {
         <button type="button" class="mp-help" aria-label={tr('How to play','Paano maglaro')} aria-haspopup="dialog" onClick={() => help.current?.showModal()}>?</button>
       </div>
       <dl class="mp-score">
-        <div><dt>{tr('Round','Laro')}</dt><dd>{round + 1} / {rounds.length}</dd></div>
+        <div><dt>{tr('Round','Laro')}</dt><dd>{round + 1}</dd></div>
         <div><dt>{tr('Turns','Subok')}</dt><dd>{moves}</dd></div>
         <div><dt>{tr('Mangoes','Mangga')}</dt><dd><Mango size={25}/>{count}</dd></div>
       </dl>
@@ -179,10 +179,10 @@ function Table({ picture, voice }: Media) {
           <Icon n="speaker"/>{sound ? tr('Sound on','May tunog') : tr('Sound off','Walang tunog')}
         </button>
         <button type="button" class="mp-action" ref={primary} onClick={action}>
-          {won ? tr('Play again','Ulitin ang laro') : done ? tr('Next round','Susunod na laro') :
+          {done ? tr('Next round','Susunod na laro') :
             preview ? tr('Flip & play', 'Itago at maglaro') : study ? tr('Keep playing', 'Ipagpatuloy') :
             miss ? tr('Turn back over', 'Itaob muli') : tr('Peek', 'Silipin')}
-          <Icon n={won || miss ? 'replay' : done || open ? 'next' : 'picture'}/>
+          <Icon n={miss ? 'replay' : done || open ? 'next' : 'picture'}/>
         </button>
       </div>
       {failed && <p role="status">{tr('Audio unavailable. You can still match the cards.', 'Walang audio. Puwede pa ring itugma ang mga kard.')}</p>}
@@ -194,7 +194,7 @@ function Table({ picture, voice }: Media) {
         <li>{tr('Look at the cards. Tap to hear the words, then choose Flip & play.', 'Tingnan ang mga kard. I-tap para marinig ang salita. Piliin ang Itago at maglaro.')}</li>
         <li>{tr('Turn over one picture and one word. You can start with either. Use Tab and Enter or Space on a keyboard.', 'Buksan ang isang larawan at isang salita sa kahit anong ayos. Sa keyboard, gamitin ang Tab at Enter o Space.')}</li>
         <li>{tr('Each match earns a mango. If they don’t match, choose another card to try again. Peek whenever you need a reminder.', 'May mangga sa bawat tamang pares. Kapag mali, pumili ulit ng kard. Puwedeng sumilip anumang oras.')}</li>
-        <li>{tr('Collect 36 mangoes in eight rounds. Each language saves its own score.', 'Mangolekta ng 36 na mangga sa walong laro. Hiwalay ang puntos sa bawat wika.')}</li>
+        <li>{tr('Every 36 matches fills a basket. Later rounds start face down and grow to 12 pairs. Try to fill a basket in fewer turns!', 'Bawat 36 na pares ay pupuno ng basket. Sa susunod na mga laro, nakataob ang mga kard at dadami hanggang 12 pares.')}</li>
       </ol>
       <button type="button" class="btn" onClick={() => help.current?.close()}>{tr('Got it', 'Sige')}</button>
     </dialog>

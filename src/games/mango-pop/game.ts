@@ -1,3 +1,5 @@
+import { levelRandom } from '../random.js'
+
 // Staggered hex grid. A shot travels in board coordinates, independent of screen size.
 export const width = 360, height = 448, radius = 20, maxAngle = 68, capacity = 10
 export const muzzle = { x: width / 2, y: 406 }
@@ -38,14 +40,43 @@ export type Game = {
 }
 const random = (items: number[]) => items[Math.floor(Math.random() * items.length)]
 const colors = (board: number[]) => [...new Set(board.filter(Boolean))]
+// Grow new islands from the ceiling. Build in matching clusters, leaving
+// channels for bank shots. A retry always has the same starting formation.
+function island(level: number) {
+  const roll = levelRandom(level * 7919)
+  const age = level - levels.length
+  const plan: string[] = []
+  for (let r = 0; r < 8; r++) {
+    const length = cols - r % 2
+    let row = ''
+    while (row.length < length) {
+      const left = length - row.length
+      const run = left <= 3 ? left : left === 4 || roll(10) < Math.min(9, 3 + Math.floor(age / 3)) ? 2 : 3
+      let color = 1 + roll(5)
+      if (+row.slice(-1) === color) color = color % 5 + 1
+      row += String(color).repeat(run)
+    }
+    // Rows above a channel are solid, so every group has a ceiling anchor.
+    if (r >= 3 && r % 2 === 1) {
+      const gap = Math.max(1, 3 - Math.floor(age / 7)) + (r === 7 ? 1 : 0)
+      const start = roll(length - gap + 1)
+      row = row.slice(0, start) + '0'.repeat(gap) + row.slice(start + gap)
+    }
+    plan.push(row)
+  }
+  return plan
+}
+
 export function start(level = 0, best = 0, startScore = 0): Game {
   const board = Array<number>(rows * cols).fill(0)
-  levels[level].split(' ').forEach((row, r) => {
+  const plan = level < levels.length ? levels[level].split(' ') : island(level)
+  plan.forEach((row, r) => {
     for (let c = 0; c < row.length; c++) board[r * cols + c] = +row[c]
   })
   const palette = colors(board)
   const current = level === 0 ? 1 : random(palette)
-  return { level, board, shots: 22 + Math.min(5, level), current, next: random(palette.filter(c => c !== current)),
+  const shots = level < levels.length ? 22 + Math.min(5, level) : 27 - Math.min(4, Math.floor((level - levels.length) / 6))
+  return { level, board, shots, current, next: random(palette.filter(c => c !== current)),
     score: startScore, startScore, power: 0, combo: 0, best }
 }
 export function outcome(game: Game) {
@@ -55,7 +86,7 @@ export function outcome(game: Game) {
 }
 export function advance(game: Game) {
   if (outcome(game) === 'won') {
-    return game.level + 1 === levels.length ? start(0, game.best) : start(game.level + 1, game.best, game.score)
+    return start(game.level + 1, game.best, game.score)
   }
   return start(game.level, game.best, game.startScore)
 }
@@ -65,7 +96,7 @@ export function restore(raw: string | null): Game {
       const g: Game = JSON.parse(raw)
       const { board, current, next, shots, level, power, combo, score, best, startScore } = g
       if ([current, next, shots, level, power, combo, score, best, startScore].every(v => Number.isSafeInteger(v) && v >= 0)
-        && level < levels.length && shots <= 27 && power <= capacity && combo <= 5 && best >= score && score >= startScore
+        && shots <= 27 && power <= capacity && combo <= 5 && best >= score && score >= startScore
         && Array.isArray(board) && board.length === rows * cols && board.every((n, i) => n === 0 || (valid(i) && Number.isInteger(n) && n >= 1 && n <= 5))
         && current >= 1 && current <= 5 && next >= 1 && next <= 5
         && (!board.some(Boolean) || board.includes(current) && board.includes(next))) return g

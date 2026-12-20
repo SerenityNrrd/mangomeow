@@ -15,7 +15,7 @@
 .wt button:not(.wt-cell) { color:var(--ink); border-radius:16px; border:2px solid var(--ink); min-height:44px; padding:.6em 1em; font:600 1rem/1.2 var(--display); gap:.4em; background:var(--card); box-shadow:0 3px var(--ink); cursor:pointer }
 .wt button:not(.wt-cell):hover:enabled { text-decoration:underline }
 .wt button.wt-help { flex:none; width:44px; height:44px; padding:0; border-radius:50%; font-size:1.28rem; box-shadow:none }
-.wt .wt-count { padding:.55rem .2rem; justify-content:space-between; border-block:2px dashed var(--line2); font:600 1rem/1.25 var(--display) }
+.wt .wt-count { flex-wrap:wrap; gap:.25rem; padding:.55rem .2rem; justify-content:space-between; border-block:2px dashed var(--line2); font:600 1rem/1.25 var(--display) }
 .wt-count span { display:flex; align-items:center; gap:.35rem }
 .wt-track i { width:12px; height:12px; border:2px solid var(--ink); border-radius:50%; background:var(--card) }
 .wt-track .picked { background:var(--leaf); border-radius:3px }

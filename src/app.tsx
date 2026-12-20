@@ -44,7 +44,7 @@ function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
 }
 const MangoPop = later(() => import('./games/mango-pop/MangoPop'))
 const MangoPairs = later(() => import('./games/mango-pairs/Web'))
-const WordTrails = later(() => import('./games/word-trails/WordTrails'))
+const WordTrails = later(() => import('./games/word-trails/Web'))
 const Classroom = later(() => import('./views/Classroom'))
 const MonthlyWorksheets = later(() => import('./views/MonthlyWorksheets'))
 const Curriculum = later(() => import('./views/Curriculum'))

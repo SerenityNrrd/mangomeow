@@ -1,10 +1,11 @@
 import { useRef, useState } from 'preact/hooks'
 import type { JSX } from 'preact'
 import { useCopy } from '../../Language'
-import { COLS, ROWS, column, row, canLink } from './game'
+import { COLS, ROWS, column, row, canLink, tileText } from './game'
 
 interface Props {
   board: number[]
+  shift: number
   path: number[]
   suggested: number[]
   move?: { falls: number[]; destination: number; score: number }
@@ -23,11 +24,12 @@ interface Stroke {
   trail: number[]
 }
 
-export function TileValue({ value }: { value: number }) {
-  return value < 10000 ? <>{value}</> : <>2<sup>{Math.log2(value)}</sup></>
+export function TileValue({ value, shift = 0 }: { value: number; shift?: number }) {
+  const exponent = Math.log2(value) + shift
+  return exponent <= 13 ? <>{2 ** exponent}</> : <>2<sup>{exponent}</sup></>
 }
 
-export function Board({ board, path, suggested, move, select, commit, invalid }: Props) {
+export function Board({ board, shift, path, suggested, move, select, commit, invalid }: Props) {
   const { tr } = useCopy()
   const [cursor, setCursor] = useState(0)
   const stroke = useRef<Stroke>()
@@ -130,13 +132,13 @@ export function Board({ board, path, suggested, move, select, commit, invalid }:
         const drop = move?.falls[i] ?? 0
         return <button key={i} type="button" data-index={i} data-tone={(Math.log2(value) - 1) % 8}
           class={'ml-tile' + (marked ? ' ml-hint' : '') + (possible ? ' ml-option' : '')}
-          aria-label={value + ', ' + position + note} aria-pressed={step >= 0}
+          aria-label={tileText(value, shift) + ', ' + position + note} aria-pressed={step >= 0}
           tabIndex={cursor === i ? 0 : -1} onFocus={() => setCursor(i)}
           onPointerDown={e => down(e, i)} onKeyDown={e => key(e, i)}
           onClick={e => { if (e.detail === 0) tap(i, path) }}>
           <span key={move?.score ?? 0} class={'ml-key' + (landing ? ' ml-pop' : drop ? ' ml-fall' : '')}
             style={{ '--drop': -drop }} aria-hidden="true">
-            <span class="ml-digit" data-length={String(value).length}><TileValue value={value}/></span>
+            <span class="ml-digit" data-length={tileText(value, shift).length}><TileValue value={value} shift={shift}/></span>
             {step >= 0 && <span class="ml-step">{step + 1}</span>}
           </span>
         </button>

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { advance, complete, deal, earned, restore, rounds, savedKey, turn, victory } from '../src/games/mango-pairs/game.js'
+import { advance, basket, complete, deal, earned, restore, rounds, savedKey, turn, victory } from '../src/games/mango-pairs/game.js'
 import { words } from '../src/games/word-trails/words.js'
 
 test('Mango Pairs deals every picture with exactly one matching word across eight rounds', () => {
@@ -37,27 +37,33 @@ test('Study, invalid and repeated picks do not score. A miss costs a turn and pr
   assert.notEqual(savedKey('en'), savedKey('fil'))
 })
 
-test('A full game saves its best turn count, resumes after victory and deals fresh cards on replay', () => {
+test('endless rounds keep the best basket, all 36 clues and language saves as decks grow', () => {
   let game = deal()
-  for (const mistakes of [2, 0, 1]) {
-    for (const round of rounds.keys()) {
-      assert.equal(game.round, round)
-      assert.ok(game.preview)
-      game = { ...game, preview: false }
-      if (!round) for (let i = 0; i < mistakes; i++) game = turn(game, 0, 1)
-      for (const id of game.labels) game = turn(game, id, id)
-      assert.ok(complete(game))
-      assert.deepEqual(restore(JSON.stringify(game)), game)
-      if (round === rounds.length - 1) {
-        assert.ok(victory(game))
-        assert.equal(game.moves, words.length + mistakes)
-        assert.equal(game.best, words.length + (mistakes === 2 ? 2 : 0))
-      } else assert.ok(!victory(game))
-      game = advance(game)
+  const seen = new Set<number>()
+  for (let n = 0; n < 150; n++) {
+    assert.equal(game.round, n)
+    assert.equal(game.pictures.length, n < 4 ? 3 : n < 14 ? 6 : n < 22 ? 9 : 12)
+    if (n === 8) assert.ok(!game.preview)
+    assert.deepEqual(restore(JSON.stringify(game)), game)
+    game = { ...game, preview: false }
+    const mistakes = basket(n) === 0 ? 2 : basket(n) % 2 ? 0 : 1
+    if (!seen.size) for (let i = 0; i < mistakes; i++) game = turn(game, game.labels[0], game.labels[1])
+    for (const id of game.labels) {
+      assert.ok(!seen.has(id))
+      seen.add(id)
+      game = turn(game, id, id)
     }
-    assert.equal(game.moves, 0)
-    assert.equal(game.round, 0)
+    assert.ok(complete(game))
+    assert.deepEqual(restore(JSON.stringify(game)), game)
+    if (victory(game)) {
+      assert.equal(seen.size, words.length)
+      assert.equal(game.moves, words.length + mistakes)
+      assert.equal(game.best, words.length + (n === 7 ? 2 : 0))
+      seen.clear()
+    }
+    game = advance(game)
     assert.deepEqual(game.found, [])
+    if (!seen.size) assert.equal(game.moves, 0)
   }
 })
 

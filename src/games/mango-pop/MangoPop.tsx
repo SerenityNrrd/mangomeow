@@ -3,7 +3,7 @@ import { Cat } from '../../Art'
 import { Icon } from '../../Sketch'
 import { useCopy } from '../../Language'
 import { BubbleDefs, Cannon, Coast, Orb } from './Art'
-import { advance, capacity, cells, center, clamp, height, levels, muzzle, outcome, pop, restore, saveKey, shoot, step, trace, width } from './game'
+import { advance, capacity, cells, center, clamp, height, muzzle, outcome, pop, restore, saveKey, shoot, step, trace, width } from './game'
 import css from './pop.css?inline'
 
 const names = [
@@ -73,7 +73,6 @@ export default function MangoPop() {
   const mode = outcome(game)
   const playing = mode === 'playing'
   const won = mode === 'won'
-  const final = won && level === levels.length - 1
   const active = armed ? 6 : current
   const name = (index: number) => names[index - 1][lang === 'fil' ? 1 : 0]
   const target = trace(game.board, angle)
@@ -263,7 +262,7 @@ export default function MangoPop() {
         </div>
       </div>
       <dl class="pop-stats">
-        <div><dt>{tr('Level','Antas')}</dt><dd>{level + 1} / {levels.length}</dd></div>
+        <div><dt>{tr('Level','Antas')}</dt><dd>{level + 1}</dd></div>
         <div><dt>{tr('Score','Puntos')}</dt><dd>{score}</dd></div>
         <div><dt>{tr('Best','Rekord')}</dt><dd>{best}</dd></div>
         <div class={shots <= 4 ? 'pop-low' : ''}><dt>{tr('Shots','Tira')}</dt><dd>{shots}</dd></div>
@@ -306,11 +305,11 @@ export default function MangoPop() {
           {effect && effect.shot.points > 0 && <span key={effect.id} aria-hidden="true" class="pop-points">+{effect.shot.points}</span>}
         </button>
         {!playing && <div class="pop-end">
-          <h2>{final ? tr('All islands cleared!', 'Tapos na ang lahat ng isla!') : won ? tr('Island clear!', 'Tapos na ang isla!') :
+          <h2>{won ? tr('Island clear!', 'Tapos na ang isla!') :
             shots ? tr('Over the line!', 'Lampas sa linya!') : tr('Out of shots!', 'Wala nang tira!')}</h2>
           <p>{tr('Score','Puntos')} · {score}</p>
           <button type="button" class="pop-next" ref={proceed} onClick={restart}>
-            {final ? tr('Play again', 'Maglaro muli') : won ? tr('Next level', 'Susunod na antas') : tr('Try again', 'Subukan muli')}
+            {won ? tr('Next level', 'Susunod na antas') : tr('Try again', 'Subukan muli')}
           </button>
         </div>}
       </div>

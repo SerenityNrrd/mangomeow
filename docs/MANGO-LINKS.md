@@ -6,8 +6,8 @@ Open **Games** in MangoMeow or visit `/games/mango-links`. All four games work i
 
 1. Try the top row of the first board. Slide from the first 2 through 2, 4 and 8. Let go to make 16.
 2. Begin each link with two matching neighbors. You can move horizontally, vertically or diagonally. Each next number must equal or double the previous one. Slide back to shorten the link.
-3. The game adds the tiles and rounds up to a power of two. The result lands at the end of the chain and falls into any empty space below. Its value is also your score for the move.
-4. Earn a mango at 64 and at each higher power of two. Fill the basket with 15 mangoes at 1,048,576. After 8,192 the tiles show exponents. If no pair remains, the game reshuffles automatically without deducting points.
+3. The game adds the tiles and rounds up to a power of two. The result lands at the end of the chain and falls into any empty space below. Your move earns the tile’s value up to 2²⁰. Above that, each extra power adds 1,048,576 points to the move.
+4. Earn a mango at 64 and at each higher power of two. Each goal brings a victory dance with Zora. A longer chain can earn several mangoes at once. Use the speaker to mute the tune. Reduced motion or Stop motion keeps the reward still. After 8,192 the tiles show exponents. The mix of tiles gets trickier as goals climb. Goals keep doubling beyond 1,048,576, including on old saved boards. If no pair remains, the game reshuffles automatically without deducting points.
 
 You can also tap individual numbers and choose **Merge**. With a keyboard, Tab to the board, use the arrows to move and press Space or Enter to select. Select the last tile again to merge. Backspace removes one step and Escape clears the selection. **Hint** points out a pair. **Undo** reverses the last move while preserving your best score.
 
@@ -17,13 +17,13 @@ The board, best score and one previous move use local storage under `mm.mango-li
 
 Choose **Word Trails** under Games or visit `/games/word-trails`. The picture, spoken recording and optional **Show word** clue all refer to the same word. Swipe or tap touching letters once each, including diagonals. Arrow keys move between letters, Enter or Space selects, Backspace undoes and Escape clears. A star marks the next letter when you choose **Hint**.
 
-Six trails contain six pictures each. The first two use a 3×3 board. Later words use a 4×4 board. Every word earns one mango. Play again for different paths. English and Filipino have separate saves under `mm.word-trails.v1.en` and `mm.word-trails.v1.fil`.
+Each trail has six pictures. The board grows from 3×3 to 4×4, then to 5×5 on trail seven and 6×6 on trail thirteen. Every word earns one mango. Each trip through the 36 pictures brings a fresh order and new paths, with more misleading letters as you advance. English and Filipino have separate saves under `mm.word-trails.v1.en` and `mm.word-trails.v1.fil`.
 
 ## Mango Pairs
 
 Choose **Mango Pairs** under Games or visit `/games/mango-pairs`. Study the pictures and words, then choose **Flip & play**. Tap a card to hear it. Turn over one picture and one word in either order. With a keyboard, use Tab and Enter or Space. Matches stay face up and earn a mango. After a miss, choose another card to try again. **Peek** shows the whole board without costing a turn.
 
-The first four rounds have three pairs each and the last four have six. Collect 36 mangoes to finish. Replay to try for fewer turns. The game saves the deck, matches, turns and best result separately under `mm.mango-pairs.v1.en` and `mm.mango-pairs.v1.fil`.
+The first four rounds have three pairs each. Later rounds use six, nine and eventually twelve pairs. From round nine the cards start face down, with a chance to study each new board size. Every 36 matches fills a basket and starts a fresh turn count. Round numbers and mangoes keep climbing. The game saves the deck, matches, turns and best result separately under `mm.mango-pairs.v1.en` and `mm.mango-pairs.v1.fil`.
 
 ## Mango Pop
 
@@ -31,15 +31,17 @@ Choose **Mango Pop** under Games or visit `/games/mango-pop`. Tap to fire, or ho
 
 Connect at least three matching symbols. Each pop is worth 10 points and each disconnected bubble drops for 20. A scoring shot earns another 25 points per bounce. Consecutive scoring shots multiply these points up to 5×. Clear ten bubbles to charge a Burst that pops adjacent bubbles of any shape. Clear the board for 150 points and 25 per unused shot. Running out of shots or crossing the dashed line restarts the current level on retry.
 
-There are 12 levels. The board and score persist across language changes under `mm.mango-pop.v1`. Sound effects use the device's Web Audio API and can be muted. The Android download includes the artwork and works offline.
+After the twelve starter levels, the game generates a new island for each level. Gaps get narrower, groups get smaller and the shot allowance gradually drops to 23. Retrying preserves the layout and restores the starting score for the island. The board and score persist across language changes under `mm.mango-pop.v1`. Sound effects use the device's Web Audio API and can be muted. The Android download includes the artwork and works offline.
 
 ## Android
 
-On **Learn** or any game page, choose **Download Android APK**. The direct link is [MangoMeow 1.4 for testing](/downloads/MangoMeow-1.4-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
+On **Learn** or any game page, choose **Download Android APK**. The direct link is [MangoMeow 1.5 for testing](/downloads/MangoMeow-1.5-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
 
 The package ID is `net.nrrdy.meow.mangolinks`. It runs separately from the classroom app. Install it over the previous Games test build to keep its saves and installed games. **Learn** opens first. **Mango Links** works offline from the installer. The app uses the Internet permission for optional downloads. No account is required.
 
 Choose one or more grades from Pre-K1 through Grade 12. Each lists the available weeks, units and download size. Tap **Change grade** to switch, update or remove a download. The last selected grade opens offline on startup. Progress for this learner stays on this device when changing or removing a grade. The APK does not sync with website accounts. Links for grown-ups, including sign-in, teacher tools and worksheets, open in the phone's browser. The separate classroom app still handles teacher-to-phone transfers.
+
+**Game updates in 1.5.** Install the APK over 1.4 for endless Mango Links. In **All games**, tap **Update** on installed games or **Download & play** for new ones. This keeps existing progress and leaves optional downloads under your control.
 
 **Lesson updates in 1.4.** Learn checks the catalog at launch, when returning to the app, on reconnection and every five minutes while visible. The circular arrow on **Change grade** checks immediately. The dashboard shows the new or edited lesson names and the download size for changed files. Tap **Update** or enable automatic updates on unmetered Wi-Fi in the grade picker. This is off by default and applies to previously saved grades while Learn is open. A new grade always requires an explicit download.
 

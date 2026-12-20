@@ -85,9 +85,30 @@ test('Charged blasts, combos, misses, last-shot wins and retry scores', () => {
   assert.equal(advance(burst.result).level, 1)
   assert.equal(advance(burst.result).score, burst.result.score)
   const replay = advance({ ...burst.result, level: levels.length - 1 })
-  assert.equal(replay.level, 0)
-  assert.equal(replay.score, 0)
+  assert.equal(replay.level, levels.length)
+  assert.equal(replay.score, burst.result.score)
   assert.equal(replay.best, burst.result.score)
+})
+
+test('new islands are repeatable, stay connected, carry scores and offer reachable shots', () => {
+  const seen = new Set<string>()
+  for (let level = 12; level < 160; level++) {
+    const game = start(level, 1000, 800)
+    assert.equal(outcome(game), 'playing')
+    assert.deepEqual(restore(JSON.stringify(game)), game)
+    assert.deepEqual(advance({ ...game, shots: 0 }).board, game.board)
+    assert.equal(advance({ ...game, board: [...game.board].fill(0) }).level, level + 1)
+    const layout = game.board.join('')
+    assert.ok(!seen.has(layout))
+    seen.add(layout)
+    for (let angle = -maxAngle; angle <= maxAngle; angle += 4) {
+      const { slot } = trace(game.board, angle)
+      assert.ok(cells.includes(slot) && slot < 90 && !game.board[slot])
+      assert.equal(pop(game.board, 6, slot, false).fallen.length, 0)
+    }
+  }
+  assert.ok(start(50).shots < start(12).shots)
+  assert.ok(start(50).board.filter(Boolean).length > start(12).board.filter(Boolean).length)
 })
 
 test('Danger line and local save validation', () => {
@@ -96,7 +117,7 @@ test('Danger line and local save validation', () => {
   game.board[90] = 1
   assert.equal(outcome(game), 'lost')
   assert.equal(restore(JSON.stringify(game)).shots, game.shots)
-  for (const bad of [null, '{', 'null', ...[{shots: -1}, {level: 12}, {board: [1]}, {current: 7}, {power: 50}, {best: -1}]
+  for (const bad of [null, '{', 'null', ...[{shots: -1}, {level: -1}, {board: [1]}, {current: 7}, {power: 50}, {best: -1}]
     .map(values => JSON.stringify({ ...game, ...values }))]) {
     const reset = restore(bad)
     assert.equal(reset.score, 0)

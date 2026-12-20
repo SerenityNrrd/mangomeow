@@ -3,7 +3,8 @@ import { Drawing, Mango } from '../../Art'
 import { useCopy } from '../../Language'
 import { Icon } from '../../Sketch'
 import { Board, TileValue } from './Board'
-import { column, FINISH, goal, harvest, hint, merge, newGame, restore, reward, row, SAVE_KEY, total } from './game'
+import { Celebration, SoundButton, useFanfare } from './Celebration'
+import { column, goal, harvest, hint, merge, newGame, restore, reward, row, SAVE_KEY, tileText, total } from './game'
 import './mango-links.css'
 
 function loadGame() {
@@ -26,12 +27,17 @@ function Zora() {
   </div>
 }
 
-function Score({ score, best, target }: { score: number; best: number; target: number }) {
+function Score({ score, best, target, shift }: { score: number; best: number; target: number; shift: number }) {
   const { tr } = useCopy()
+  function points(n: number) {
+    const full = n.toLocaleString('en-US')
+    if (n < 1e6) return full
+    return <><span aria-hidden="true">{Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n)}</span><span class="ml-sr">{full}</span></>
+  }
   return <dl class="ml-scores">
-    <div><dt>{tr('Score', 'Puntos')}</dt><dd class={score > 99999 ? 'ml-long' : ''}>{score.toLocaleString('en-US')}</dd></div>
-    <div><dt>{tr('Best', 'Rekord')}</dt><dd class={best > 99999 ? 'ml-long' : ''}>{best.toLocaleString('en-US')}</dd></div>
-    <div><dt>{tr('Goal', 'Mithiin')}</dt><dd><Mango size={26}/><span aria-hidden="true"><TileValue value={target}/></span><span class="ml-sr">{target}</span></dd></div>
+    <div><dt>{tr('Score', 'Puntos')}</dt><dd class={score > 99999 ? 'ml-long' : ''}>{points(score)}</dd></div>
+    <div><dt>{tr('Best', 'Rekord')}</dt><dd class={best > 99999 ? 'ml-long' : ''}>{points(best)}</dd></div>
+    <div><dt>{tr('Goal', 'Mithiin')}</dt><dd><Mango size={26}/><span aria-hidden="true"><TileValue value={target} shift={shift}/></span><span class="ml-sr">{tileText(target, shift)}</span></dd></div>
   </dl>
 }
 
@@ -46,19 +52,17 @@ export default function MangoLinks() {
   const help = useRef<HTMLDialogElement>(null)
   const restart = useRef<HTMLDialogElement>(null)
   const stage = useRef<HTMLDivElement>(null)
-  const { board, score } = game.round
+  const music = useFanfare()
+  const [cleared, celebrate] = useState<number[]>([])
+  const { board, score, shift = 0 } = game.round
+  const label = (v: number) => tileText(v, shift)
   const value = reward(total(board, path))
-  const won = board.includes(FINISH)
   const ready = path.length > 1
-  const count = harvest(board)
+  const count = harvest(board, shift)
 
   useLayoutEffect(() => {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(game)) } catch { setStorageError(true) }
   }, [game])
-
-  useLayoutEffect(() => {
-    if (won) stage.current?.querySelector('button')?.focus()
-  }, [won])
 
   function select(chain: number[]) {
     setSuggested([])
@@ -79,6 +83,10 @@ export default function MangoLinks() {
     setGame(move.next)
     setNotice('merged')
     focusBoard(move.mixed ? 0 : move.destination)
+    if (move.cleared.length) {
+      music.play()
+      celebrate(move.cleared)
+    }
   }
 
   function undo() {
@@ -109,20 +117,19 @@ export default function MangoLinks() {
     suggested.map(i => (row(i) + 1) + ', ' + (column(i) + 1)).join(tr(' and ', ' at ')) : ''
   const tail = board[path[path.length - 1]]
   function tip() {
-    if (won) return tr('You earned all 15 mangoes!', 'Nakuha mo ang 15 mangga!')
     if (notice === 'undo') return tr('Last move undone.', 'Ibinalik ang dating ayos.')
-    if (notice === 'hint') return tr('Link the two outlined ', 'Pagdugtungin ang dalawang minarkahang ') + board[suggested[0]] + '.'
+    if (notice === 'hint') return tr('Link the two outlined ', 'Pagdugtungin ang dalawang minarkahang ') + label(board[suggested[0]]) + '.'
     if (notice === 'invalid') return ready
-      ? tr('Choose a neighbor worth ', 'Pumili ng katabing ') + tail + tr(' or ', ' o ') + tail * 2 + '.'
+      ? tr('Choose a neighbor worth ', 'Pumili ng katabing ') + label(tail) + tr(' or ', ' o ') + label(tail * 2) + '.'
       : tr('Choose a matching neighbor.', 'Pumili ng katabing kapareho.')
     if (notice === 'merged' && last && game.previous) {
-      const gain = count - harvest(game.previous.board)
-      const text = tr('Made ', 'Nakabuo ng ') + last.value + '!'
+      const gain = last.cleared.length
+      const text = tr('Made ', 'Nakabuo ng ') + tileText(last.value, game.previous.shift) + '!'
       if (last.mixed) return text + tr(' Shuffled for a new pair.', ' Hinalo para may bagong pares.')
       return text + (gain ? ' +' + gain + tr(gain === 1 ? ' mango!' : ' mangoes!', ' mangga!') : '')
     }
-    if (ready) return tr('Keep linking or merge for ', 'Ituloy o pagsamahin para sa ') + value + '.'
-    if (path.length) return tr('Find a neighboring ', 'Pumili ng katabing ') + tail + '.'
+    if (ready) return tr('Keep linking or merge for ', 'Ituloy o pagsamahin para sa ') + label(value) + '.'
+    if (path.length) return tr('Find a neighboring ', 'Pumili ng katabing ') + label(tail) + '.'
     return tr('Link two matching neighbors to start.', 'Magsimula sa dalawang magkatabing magkapareho.')
   }
 
@@ -137,41 +144,42 @@ export default function MangoLinks() {
           <span aria-hidden="true">?</span><span>{tr('How to play', 'Paano maglaro')}</span>
         </button>
       </div>
-      <Score score={score} best={game.best} target={goal(board)}/>
+      <Score score={score} best={game.best} target={goal(board)} shift={shift}/>
       <p role="status" aria-atomic="true" class="ml-tip">
         {tip()}
         <span class="ml-sr">{hintText}</span>
       </p>
     </div>
     <div ref={stage} class="ml-stage">
-      {won ? <div class="ml-win">
-        <Mango size={90}/><h2>{tr('A full basket!', 'Puno na ang basket!')}</h2>
-        <p>{tr('You made ', 'Nakabuo ka ng ')}{FINISH.toLocaleString('en-US')}!</p>
-        <button type="button" class="btn" onClick={fresh}>{tr('Play again', 'Maglaro muli')}</button>
-      </div> : <>
-        <Board board={board} path={path} suggested={suggested} select={select} commit={commit}
-          move={last && !last.mixed ? { ...last, score } : undefined}
-          invalid={() => setNotice('invalid')}/>
-        <div class="ml-tools">
-          {path.length ? <>
-            <button type="button" onClick={() => { select([]); focusBoard() }}><Icon n="close"/>{tr('Clear', 'Alisin')}</button>
-            <button type="button" disabled={!ready} class="ml-merge" onClick={() => commit(path)}>
-              <Icon n="check"/>{tr('Merge', 'Pagsamahin')}{ready && ' ' + value}
-            </button>
-          </> : <>
-            <button type="button" onClick={showHint}>
-              <svg class="draw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17C9 14 5 13 5 8.8a7 7 0 1 1 14 0C19 13 15 14 15 17ZM9 20H15M11 23H13"/></svg>
-              {tr('Hint', 'Pahiwatig')}
-            </button>
-            <button type="button" onClick={undo} disabled={!game.previous}>
-              <svg class="draw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 10L9 16M4 10H14Q21 10 21 15Q21 20 15 20H12"/></svg>
-              {tr('Undo', 'Ibalik')}
-            </button>
-            <button type="button" aria-haspopup="dialog" onClick={() => restart.current?.showModal()}><Icon n="replay"/>{tr('New game', 'Bagong laro')}</button>
-          </>}
-        </div>
-      </>}
-      <p class="ml-basket"><Mango size={23}/>{count} / 15 {tr('mangoes', 'mangga')}</p>
+      <Board board={board} shift={shift} path={path} suggested={suggested} select={select} commit={commit}
+        move={last && !last.mixed ? { ...last, score } : undefined}
+        invalid={() => setNotice('invalid')}/>
+      <div class="ml-tools">
+        {path.length ? <>
+          <button type="button" onClick={() => { select([]); focusBoard() }}><Icon n="close"/>{tr('Clear', 'Alisin')}</button>
+          <button type="button" disabled={!ready} class="ml-merge" onClick={() => commit(path)}>
+            <Icon n="check"/>{tr('Merge', 'Pagsamahin')}{ready && ' ' + label(value)}
+          </button>
+        </> : <>
+          <button type="button" onClick={showHint}>
+            <svg class="draw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17C9 14 5 13 5 8.8a7 7 0 1 1 14 0C19 13 15 14 15 17ZM9 20H15M11 23H13"/></svg>
+            {tr('Hint', 'Pahiwatig')}
+          </button>
+          <button type="button" onClick={undo} disabled={!game.previous}>
+            <svg class="draw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 10L9 16M4 10H14Q21 10 21 15Q21 20 15 20H12"/></svg>
+            {tr('Undo', 'Ibalik')}
+          </button>
+          <button type="button" aria-haspopup="dialog" onClick={() => restart.current?.showModal()}><Icon n="replay"/>{tr('New game', 'Bagong laro')}</button>
+        </>}
+      </div>
+      <div class="ml-basket">
+        {tr('Level ', 'Antas ')}{count + 1} · <Mango size={23}/>{count} {tr(count === 1 ? 'mango' : 'mangoes', 'mangga')}
+        <SoundButton {...music}/>
+      </div>
+      {!!cleared.length && <Celebration cleared={cleared} music={music} finish={() => {
+        celebrate([])
+        focusBoard()
+      }}/>}
       {storageError && <p role="alert">{tr('Storage is unavailable. This game only lasts until you close the page.', 'Hindi mai-save ang laro. Mawawala ito kapag isinara mo ang pahina.')}</p>}
     </div>
     <dialog class="ml-dialog" ref={help} aria-labelledby="ml-help-title">
@@ -185,7 +193,7 @@ export default function MangoLinks() {
         <li>{tr('Lift your finger to merge. Or tap numbers one by one, then tap Merge.', 'Iangat ang daliri para pagsamahin. Puwede ring pindutin ang mga bilang isa-isa, saka piliin ang Pagsamahin.')}</li>
       </ol>
       <p>{tr('Add the numbers. If the sum falls between two powers of 2, move up to the next one. For example, 12 becomes 16.', 'Pagsamahin ang mga bilang. Kung ang sagot ay nasa pagitan ng dalawang power ng 2, itaas sa susunod. Halimbawa, ang 12 ay magiging 16.')}</p>
-      <p>{tr('Earn a mango at 64 and each time the goal doubles. After 8,192, tiles use powers of 2. Fill the basket at 2²⁰.', 'Kumuha ng mangga sa 64 at tuwing dodoble ang mithiin. Pagkatapos ng 8,192, power ng 2 ang makikita. Mapupuno ang basket sa 2²⁰.')}</p>
+      <p>{tr('Earn a mango at 64 and each time the goal doubles. Bigger goals bring a trickier mix of tiles! After 8,192, tiles use powers of 2. Starting at 2²⁰, each extra power adds another 1,048,576 points.', 'Kumuha ng mangga sa 64 at tuwing dodoble ang mithiin. Pagkatapos ng 8,192, power ng 2 ang makikita. Mas humihirap ang laro habang tumataas ang mithiin! Mula 2²⁰, may dagdag na 1,048,576 puntos sa bawat mas mataas na power.')}</p>
       <p>{tr('Use arrow keys to move, Enter or Space to pick, Backspace to go back, and Escape to clear. Pick the last tile again to merge.', 'Gamitin ang mga arrow para lumipat, Enter o Space para pumili, Backspace para bumalik at Escape para alisin ang pinili. Piliin ulit ang huling bilang para pagsamahin.')}</p>
       <button class="btn" type="button" onClick={() => help.current?.close()}>{tr('Got it', 'Sige')}</button>
     </dialog>

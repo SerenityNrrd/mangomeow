@@ -147,7 +147,7 @@ final class GamePacks {
         HttpsURLConnection connection = (HttpsURLConnection) (network == null ? target.openConnection() : network.openConnection(target));
         connection.setConnectTimeout(size == 0 ? 5000 : 15000);
         connection.setReadTimeout(size == 0 ? 7000 : 25000);
-        connection.setRequestProperty("User-Agent", "MangoMeow/1.4 (Android)");
+        connection.setRequestProperty("User-Agent", "MangoMeow/1.5 (Android)");
         connection.setRequestProperty("Accept-Encoding", "identity");
         connection.setInstanceFollowRedirects(false);
         connection.setUseCaches(false);

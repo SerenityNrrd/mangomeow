@@ -1,3 +1,4 @@
+import { levelRandom, shuffled } from '../random.js'
 import { words } from './words.js'
 
 export const roundSize = 6
@@ -22,15 +23,16 @@ export function adjacent(a: number, b: number, size: number) {
     Math.abs(Math.floor(a / size) - Math.floor(b / size)) <= 1
 }
 
+export function wordIndex(index: number, tour: number) {
+  if (!tour) return index
+  return shuffled(words.map((_, i) => i), levelRandom(tour * 1987))[index]
+}
+
 // Recreate a board on reload. A new trip through the pictures uses different paths.
 export function puzzle(index: number, lang: 'en' | 'fil', tour: number): Puzzle {
   const answer = words[index][lang === 'en' ? 0 : 1].toUpperCase()
-  const size = index < 2 * roundSize ? 3 : 4
-  let seed = (index + 7 + tour * 127) * (lang === 'en' ? 47 : 83)
-  const roll = (n: number) => {
-    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
-    return Math.floor(seed * n / 4294967296)
-  }
+  const size = !tour ? (index < 2 * roundSize ? 3 : 4) : tour === 1 ? 5 : 6
+  const roll = levelRandom((index + 7 + tour * 127) * (lang === 'en' ? 47 : 83))
   const cells = Array.from({ length: size ** 2 }, (_, i) => i)
   function route(path: number[]): number[] | undefined {
     if (path.length === answer.length) return path
@@ -43,8 +45,14 @@ export function puzzle(index: number, lang: 'en' | 'fil', tour: number): Puzzle 
   }
   const path = !tour && !index ? [0, 1, 2, 5] : route([])!
   const pool = [...(lang === 'fil' ? 'ABDEGHIKLMNOPRSTUWY' : 'ABCDEFGHIJKLMNOPRSTUVWY')]
-    .filter(c => index >= 2 * roundSize || !answer.includes(c))
-  const letters = cells.map(() => pool.splice(roll(pool.length), 1)[0])
+    .filter(c => tour || index >= 2 * roundSize || !answer.includes(c))
+  // First boards avoid lookalikes. Later tours scatter more false starts and
+  // tempting repeated letters around the guaranteed route.
+  const letters = cells.map(() => {
+    if (!tour) return pool.splice(roll(pool.length), 1)[0]
+    if (roll(10) < Math.min(6, tour)) return answer[roll(answer.length)]
+    return pool[roll(pool.length)]
+  })
   for (let i = 0; i < answer.length; i++) letters[path[i]] = answer[i]
   return { size, letters, answer }
 }

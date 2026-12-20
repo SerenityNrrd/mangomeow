@@ -1,0 +1,101 @@
+body:has(.ml-party[open]) { overflow:hidden }
+.ml-party {
+  --edge:#102e34;
+  width:min(94vw, 440px, max(300px, 67dvh)); max-width:96vw; max-height:94dvh;
+  padding:0; margin:auto; text-align:center; color:var(--edge); background:#fff9e8;
+  border:3px solid var(--edge); border-radius:32px; box-shadow:0 6px 0 var(--edge), 0 18px 48px #041c2766;
+  overscroll-behavior:contain; overflow:auto; overflow-wrap:anywhere;
+}
+.ml-party::backdrop { background:#051e31bf }
+.ml-party-scene {
+  position:relative; isolation:isolate; overflow:hidden; padding:1.3rem .2rem .4rem;
+  background:radial-gradient(ellipse at 50% 72%, #fffce0, transparent 63%),
+    repeating-conic-gradient(from 2deg at 50% 70%, #ffe78d 0 12deg, #ffcf55 12deg 24deg);
+  border-bottom:3px solid var(--edge);
+}
+.ml-party h2 {
+  margin:0; color:#0c494b; font:800 clamp(2.6rem, min(15vw, 11vh), 4.8rem)/1.05 var(--title);
+  letter-spacing:-.045em; transform:rotate(-4deg); text-shadow:0 4px 0 #fffef6;
+  -webkit-text-stroke:6px #fffef6; paint-order:stroke fill; position:relative;
+}
+html[lang=fil] .ml-party h2 { font-size:clamp(2rem, min(11vw, 8vh), 3.7rem) }
+.ml-party #ml-award {
+  position:relative; display:inline-block; max-width:96%; background:#a62654; color:white;
+  font:800 clamp(1.15rem, 5vw, 1.6rem)/1.2 var(--title); padding:.26em 1.1em; margin:.2em 0 0;
+  border-radius:12px; border:2px solid var(--edge); box-shadow:0 3px var(--edge); transform:rotate(-2deg);
+}
+.ml-dance { display:block; width:100%; max-height:37dvh; margin:.55rem auto 0; overflow:visible }
+.ml-dance .helper-eyes { opacity:0 }
+.ml-dance .helper-smile { opacity:1 }
+#ml-prizes { display:flex; gap:.4em; justify-content:center; flex-wrap:wrap; padding:1rem .5rem .25rem }
+#ml-prizes strong {
+  display:flex; align-items:center; gap:.2em; font:800 1.8rem/1.1 var(--title);
+  padding:.1em .6em .1em .25em; background:#ffdc72; border-radius:3rem; border:2px solid var(--edge);
+  box-shadow:inset 0 4px #ffefac, 0 3px var(--edge);
+}
+.ml-party-actions { display:flex; align-items:center; gap:.7rem; margin:1rem 5% 1.4rem }
+.ml-continue, .ml-sound {
+  display:flex; gap:.4em; align-items:center; justify-content:center;
+  background:#10534b; color:#fff; padding:.6em .8em; min-height:48px; flex:1; flex-wrap:wrap;
+  font:700 1.15rem/1.2 var(--display); border:2px solid var(--edge,#102e34); border-radius:20px;
+  cursor:pointer; box-shadow:0 4px var(--edge,#102e34);
+}
+.ml-sound {
+  background:#fff9e8; color:#102e34; width:44px; min-height:44px; flex:none; padding:0; position:relative;
+  border-radius:50%; box-shadow:none;
+}
+.ml-sound[aria-pressed=false]::after {
+  content:""; position:absolute; inset:auto; width:70%; height:3px; background:currentColor;
+  transform:rotate(-46deg); box-shadow:0 -2px #fff9e8;
+}
+.ml-basket { flex-wrap:wrap }
+@media (max-width:525px) and (min-height:780px) {
+  .game-menu ~ .ml-game { width:min(94%, 418px, calc(80svh - 330px)) }
+  .ml-game .ml-basket { margin-top:.5rem }
+}
+@media (max-width:375px) {
+  .ml-continue .draw-icon { display:none }
+}
+.ml-basket .ml-sound { margin-left:.5rem }
+.ml-continue:hover { background:#07352f }
+.ml-continue:focus-visible, .ml-sound:focus-visible { outline:3px solid #79216d; outline-offset:4px }
+.ml-confetti { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1 }
+.ml-confetti i { position:absolute; top:-6%; width:2.5%; height:4.6%; border-radius:25%; background:#e14d72 }
+.ml-confetti i:nth-child(4n) { background:#148b7b; border-radius:100%; width:3% }
+.ml-confetti i:nth-child(4n+1) { background:#fff }
+.ml-confetti i:nth-child(4n+2) { background:#7752c5; width:1.6% }
+html[data-a11y-contrast] .ml-party, html[data-a11y-contrast] .ml-sound { color:black; background:white }
+html[data-a11y-contrast] .ml-party :is(.ml-continue,#ml-award) { color:white; background:black }
+html[data-a11y-contrast] .ml-party h2 { color:black }
+@media (max-height:650px), (max-width:360px) {
+  .ml-party-scene { padding:.8rem .15rem .15rem }
+  .ml-dance { max-height:32dvh }
+  .ml-party-actions { margin:.75rem 4% 1rem; gap:.5rem }
+  .ml-continue { padding:.47em; font-size:1rem }
+  #ml-prizes { padding:.75rem .25rem .2rem; gap:.3em }
+  #ml-prizes strong { font-size:1.35rem; padding:.15em .4em .15em .2em; gap:.05em }
+  #ml-prizes svg { width:31px; height:31px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-a11y-motion]) .ml-party {
+    animation:ml-arrive .38s ease-out both;
+    & h2 { animation:ml-shout .65s ease-out both }
+    & .ml-dancer { animation:ml-hop .48s ease-in-out 8 }
+    & .ml-shadow { animation:ml-shadow .48s ease-in-out 8; transform-origin:200px 257px }
+    & .ml-bop { animation:ml-sway .96s ease-in-out 4 }
+    & .ml-wave-left, & .ml-kick { animation:ml-wave .96s ease-in-out 4 }
+    & .ml-wave-right, & .ml-step-foot { animation:ml-wave .96s ease-in-out .48s 4 }
+    & .ml-tail { animation:ml-sway .48s ease-in-out 8 }
+    & .ml-sparks { animation:ml-twinkle .64s ease-in-out 6; transform-origin:80px 128px }
+    & .ml-confetti i { animation-name:ml-shower; animation-duration:2.85s; animation-timing-function:linear }
+    & #ml-prizes strong { animation-name:ml-arrive; animation-duration:.4s; animation-fill-mode:both }
+  }
+}
+@keyframes ml-arrive { from { opacity:0; transform:translateY(15px) scale(.76) } 72% { transform:scale(1.035) } }
+@keyframes ml-shout { from { transform:scale(.4) rotate(8deg) } 60% { transform:scale(1.08) rotate(-7deg) } }
+@keyframes ml-hop { 12% { transform:translateY(5px) } 52% { transform:translateY(-18px) } }
+@keyframes ml-shadow { 52% { transform:scaleX(.64); opacity:.55 } }
+@keyframes ml-sway { 25% { transform:rotate(-10deg) } 75% { transform:rotate(10deg) } }
+@keyframes ml-wave { 25% { transform:rotate(32deg) } 75% { transform:rotate(-10deg) } }
+@keyframes ml-twinkle { 50% { transform:scale(.86); opacity:.6 } }
+@keyframes ml-shower { to { transform:translate(var(--drift),2500%) rotate(530deg) } }

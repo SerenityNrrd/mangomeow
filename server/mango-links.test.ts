@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { canLink, FINISH, goal, harvest, hint, merge, newGame, restore, reward, total } from '../src/games/mango-links/game.js'
+import { canLink, tileText, goal, harvest, hint, merge, newGame, restore, reward, total } from '../src/games/mango-links/game.js'
 
 test('a chain starts with a pair, allows diagonals and doubles, and never reuses a tile', () => {
   const game = newGame()
@@ -37,17 +37,36 @@ test('gravity carries the result with its column and leaves the undo snapshot in
   assert.equal(vertical.next.round.board[12], 32)
 })
 
-test('a milestone advances the target, and the final tile ends the round', () => {
+test('each crossed goal earns a mango, including multiple levels from one chain', () => {
   const game = newGame()
-  game.round.board.splice(0, 2, 32, 32)
+  game.round.board.fill(32)
   assert.equal(goal(game.round.board), 64)
-  const first = merge(game, [0, 1])!.next
-  assert.equal(harvest(first.round.board), 1)
-  assert.equal(goal(first.round.board), 128)
-  game.round.board.splice(0, 2, FINISH / 2, FINISH / 2)
-  const last = merge(game, [0, 1])!.next
-  assert.ok(last.round.board.includes(FINISH))
-  assert.equal(merge(last, hint(last.round.board)), null)
+  const first = merge(game, [0, 1])!
+  assert.deepEqual(first.cleared, [1])
+  assert.equal(harvest(first.next.round.board), 1)
+  assert.equal(goal(first.next.round.board), 128)
+  assert.deepEqual(merge(game, [0, 1, 2, 3, 4])!.cleared, [1, 2, 3])
+  assert.deepEqual(merge(newGame(), [0, 1])!.cleared, [])
+})
+
+test('the original final tile is playable and enormous goals stay exact after reload and undo', () => {
+  let game = newGame()
+  game.round.board.fill(2 ** 20)
+  game = restore(JSON.stringify(game))
+  assert.equal(goal(game.round.board), 2 ** 21)
+  for (let power = 21; power <= 2048; power++) {
+    const board = game.round.board
+    board.fill(Math.max(...board))
+    const move = merge(game, [0, 1])!
+    assert.deepEqual(move.cleared, [power - 5])
+    assert.deepEqual(move.next.previous, game.round)
+    assert.ok(move.next.round.score > game.round.score)
+    game = restore(JSON.stringify(move.next))
+    const { board: tiles, shift } = game.round
+    assert.equal(harvest(tiles, shift), power - 5)
+    assert.equal(tileText(goal(tiles), shift), '2^' + (power + 1))
+    assert.ok(hint(tiles).length)
+  }
 })
 
 test('hints keep working in long games, including a forced reshuffle', () => {
@@ -68,7 +87,6 @@ test('hints keep working in long games, including a forced reshuffle', () => {
     assert.equal(move.next.round.board.length, 30)
     assert.deepEqual(restore(JSON.stringify(move.next)), move.next)
     game = move.next
-    if (game.round.board.includes(FINISH)) break
   }
 })
 

@@ -3,17 +3,18 @@ import { Cat, Mango } from '../../Art'
 import { Icon } from '../../Sketch'
 import { useCopy } from '../../Language'
 import { words } from './words'
-import { advance, hint, puzzle, restore, roundSize, spell, type Progress } from './puzzle'
-import { picture, recording } from './media'
+import { advance, hint, puzzle, restore, roundSize, spell, wordIndex, type Progress } from './puzzle'
 import { TrailBoard } from './TrailBoard'
 import styles from './word-trails.css?inline'
 
-export default function WordTrails() {
+type Media = typeof import('./offlineMedia').offlineMedia
+
+export default function WordTrails(media: Media) {
   const { lang } = useCopy()
-  return <><style>{styles}</style><Round key={lang}/></>
+  return <><style>{styles}</style><Round key={lang} {...media}/></>
 }
 
-function Round() {
+function Round({ picture, voice }: Media) {
   const { lang, tr } = useCopy()
   const key = 'mm.word-trails.v1.' + lang
   const [progress, setProgress] = useState(() => {
@@ -33,8 +34,9 @@ function Round() {
   const audio = useRef<HTMLAudioElement>(null)
   const started = useRef(false)
   const index = Math.min(progress.solved, words.length - 1)
-  const board = useMemo(() => puzzle(index, lang, progress.tour), [index, lang, progress.tour])
-  const [english, filipino] = words[index]
+  const id = wordIndex(index, progress.tour)
+  const board = useMemo(() => puzzle(id, lang, progress.tour), [id, lang, progress.tour])
+  const [english, filipino] = words[id]
   const word = tr(english, filipino)
   const complete = progress.solved === words.length
   const done = won || complete
@@ -42,7 +44,8 @@ function Round() {
   const wrong = !done && path.length === board.answer.length && letters !== board.answer
   const collected = progress.solved + Number(won)
   const end = collected === words.length
-  const number = Math.floor(index / roundSize) + 1
+  const total = progress.tour * words.length + collected
+  const number = Math.floor((progress.tour * words.length + index) / roundSize) + 1
 
   useLayoutEffect(() => {
     if (done) next.current?.focus({ preventScroll: true })
@@ -93,7 +96,7 @@ function Round() {
   }
   function message() {
     if (done) {
-      if (end) return tr('You finished all 6 trails!', 'Natapos mo ang 6 na landas!')
+      if (end) return tr('All 36 words! A new trail awaits!', '36 na salita! May bagong landas!')
       if (!(collected % roundSize)) return tr('Trail complete! Six mangoes!', 'Tapos na ang landas! Anim na mangga!')
       return tr('You got it! +1 mango', 'Tama! +1 mangga')
     }
@@ -112,16 +115,16 @@ function Round() {
           onClick={() => help.current?.showModal()}>?</button>
       </div>
       <div class="wt-count">
-        <span>{tr('Trail ', 'Landas ')}{number} / {words.length / roundSize}</span>
+        <span>{tr('Trail ', 'Landas ')}{number}</span>
         <span class="wt-track" aria-label={tr('Word ', 'Salita ')+(index % roundSize + 1)+' / '+roundSize} role="img">
           {Array.from({ length: roundSize }, (_, i) => <i class={i < index % roundSize + Number(done) ? 'picked' : i === index % roundSize ? 'here' : ''}/>)}
         </span>
-        <span><Mango size={26}/>{collected}<span class="ml-sr">{tr(' mangoes', ' mangga')}</span></span>
+        <span><Mango size={26}/>{total}<span class="ml-sr">{tr(' mangoes', ' mangga')}</span></span>
       </div>
       <div class="wt-clue">
         <div class="wt-stamp"><img src={picture(english)} alt={word} width={112} height={112}/></div>
         <div>
-          <audio key={word} ref={audio} src={recording(word, lang)} preload="none" onPlaying={() => setPlaying(true)}
+          <audio key={word} ref={audio} src={voice(word, lang)} preload="none" onPlaying={() => setPlaying(true)}
             onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); setSilent(true) }}/>
           <button type="button" class="wt-listen" onClick={listen}>
             <Icon n="speaker"/>{playing ? tr('Playing…', 'Tumutugtog…') : tr('Hear word', 'Pakinggan')}
@@ -143,12 +146,12 @@ function Round() {
         {message()}
         {suggested >= 0 && <span class="ml-sr">{' ' + board.letters[suggested] + tr(', row ', ', hanay ') + (Math.floor(suggested / board.size) + 1) + tr(', column ', ', kolum ') + (suggested % board.size + 1)}</span>}
       </p>
-      {complete ? <div class="wt-finish"><Cat full size={145}/><strong>{words.length} {tr('mangoes', 'mangga')}!</strong></div> :
+      {complete ? <div class="wt-finish"><Cat full size={145}/><strong>{total} {tr('mangoes', 'mangga')}!</strong></div> :
         <TrailBoard key={index + '-' + progress.tour} board={board} path={path} done={done} suggested={suggested}
           onPath={update} onInvalid={() => setInvalid(true)}/>}
       <div class="wt-tools">
         {done ? <button class="wt-next" type="button" ref={next} onClick={proceed}>
-          {end ? tr('Play again', 'Ulitin ang laro') : collected % roundSize ? tr('Next word', 'Susunod na salita') : tr('Next trail', 'Susunod na landas')}<Icon n="next"/>
+          {collected % roundSize ? tr('Next word', 'Susunod na salita') : tr('Next trail', 'Susunod na landas')}<Icon n="next"/>
         </button> : <>
           <button type="button" onClick={helpStep}><Icon n="sun"/>{tr('Hint', 'Pahiwatig')}</button>
           <button type="button" disabled={!path.length} onClick={() => update(path.slice(0,-1), true)}><Icon n="back"/>{tr('Undo', 'Ibalik')}</button>
@@ -164,7 +167,7 @@ function Round() {
         <li>{tr('Spell it by swiping or tapping letters that touch, even diagonally. Use each tile once.', 'Baybayin ito gamit ang magkakatabing titik, kahit pahilis. Isang beses lang gamitin ang bawat kahon.')}</li>
         <li>{tr('Slide back or tap Undo to change a letter. Hint marks the next letter with a star.', 'Bumalik o pindutin ang Ibalik para palitan ang titik. May bituin ang susunod na titik sa Pahiwatig.')}</li>
         <li>{tr('Use arrow keys and Space or Enter to choose letters. Backspace undoes a step. Escape clears the trail.', 'Gamitin ang mga arrow at Space o Enter para pumili. Backspace para bumalik. Escape para burahin ang lahat.')}</li>
-        <li>{tr('Earn a mango for every word. Switch languages to play a separate set.', 'May mangga sa bawat salita. Baguhin ang wika para sa isa pang laro.')}</li>
+        <li>{tr('Earn a mango for every word. Keep going for bigger boards and trickier paths. Switch languages to play a separate set.', 'May mangga sa bawat salita. Lumalaki ang palaisipan at humihirap ang landas. Baguhin ang wika para sa isa pang laro.')}</li>
       </ol>
       <button type="button" class="btn" onClick={() => help.current?.close()}>{tr('Got it', 'Sige')}</button>
     </dialog>

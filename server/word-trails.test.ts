@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { statSync } from 'node:fs'
 import { words } from '../src/games/word-trails/words.js'
-import { advance, extend, hint, puzzle, restore, roundSize, spell } from '../src/games/word-trails/puzzle.js'
+import { advance, extend, hint, puzzle, restore, roundSize, spell, wordIndex } from '../src/games/word-trails/puzzle.js'
 
 test('Every Word Trails clue has a picture, two recordings and a solvable board on replays', () => {
   assert.equal(words.length % roundSize, 0)
@@ -38,7 +38,17 @@ test('Tap, swipe and hints only follow touching unused letters, including repeat
   assert.deepEqual(extend(repeat, [2], 3), [2])
 })
 
-test('Trail progress survives reloads and starts a fresh tour only on replay', () => {
+test('new trails cover every picture, mix up the clues and grow without shrinking tap targets indefinitely', () => {
+  const order = words.map((_, i) => i)
+  for (const tour of [1, 2, 22, 1700]) {
+    const sequence = order.map(i => wordIndex(i, tour))
+    assert.notDeepEqual(order, sequence)
+    assert.deepEqual(new Set(sequence), new Set(order))
+    assert.equal(puzzle(sequence[0], 'en', tour).size, tour === 1 ? 5 : 6)
+  }
+})
+
+test('Trail progress survives reloads and continues past the old finish', () => {
   let state = restore(null)
   for (let i = 0; i < words.length; i++) state = restore(JSON.stringify(advance(state)))
   assert.deepEqual(state, { solved: words.length, tour: 0 })
