@@ -88,12 +88,15 @@ function Z() {
       <path stroke="#76d5cd" stroke-width="3" d="M97 199L116 212M143 215L165 208"/>
       {/* Up in the air, just like his favorite pose. */}
       <g class="helper-punch" transform-origin="69 116">
-        <path fill="#e5a162" d="M66 136Q31 120 29 75L53 68Q56 96 85 104Z"/>
-        <g transform="rotate(-18 40 68)">
-          <path fill="#fff5df" d="M30 84Q16 72 23 55L36 22C39 14 51 17 48 28L41 47L62 34C73 28 77 41 69 47L54 57Q65 65 56 77L51 85Z"/>
-          <path stroke-width="2.4" d="M25 62Q32 54 41 65Q44 70 39 73M38 61Q43 51 54 57M51 79L47 76"/>
+        <path fill="#e5a162" d="M66 136Q31 119 25 68L49 59Q54 95 85 104Z"/>
+        <g class="helper-peace" transform="translate(-26 4) scale(1.28)" stroke-width="2.05">
+          <path fill="#fff5df" d="M39 51Q35 47 37 40L39 35L31 25C26 18 34 12 39 19L49 32L47 17C46 10 55 7 57 15L58 32Q64 36 63 44Q62 51 54 56Q45 62 39 51Z"/>
+          <path fill="#ffad83" stroke="none" d="M43 49C39 47 43 43 46 45C47 41 52 43 51 47Q50 51 46 53Z"/>
+          <path fill="#fff5df" d="M36 39Q32 33 39 33L48 40C53 45 47 49 43 46L36 40C31 37 29 45 34 48L38 51C42 54 46 49 43 46"/>
+          <path fill="#fff5df" d="M59 33Q53 29 47 34L44 37C40 42 45 47 50 43L54 40"/>
+          <path d="M51 43Q54 46 53 49"/>
         </g>
-        <path stroke="#df8123" stroke-width="3.7" d="M15 35L9 31M19 22L15 15M46 20L51 12"/>
+        <path stroke="#df8123" stroke-width="3.7" d="M6 40L-1 38M9 22L3 15M27 14L26 6"/>
       </g>
       <path fill="#e5a162" d="M173 146Q187 183 225 171L219 146Q203 157 192 131Z"/>
       <path fill="#3568aa" d="M109 117L73 99L53 132Q64 145 84 150L91 146Q75 174 88 190Q130 220 177 191Q186 178 170 165L175 153L181 164L202 143Q190 115 161 115Z"/>
