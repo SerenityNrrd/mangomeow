@@ -20,8 +20,8 @@ export const helperVoices = {
   },
   typing: {
     voice: 'Leda',
-    en: { intro: "I'm Mia! Let's play and learn.", cheer: 'Great job, teammate!', encourage: "We've got this. Try again!" },
-    fil: { intro: 'Ako si Mia! Laro tayo habang natututo.', cheer: 'Ang galing mo, kakampi!', encourage: 'Kaya natin ’to. Subukan ulit!' },
+    en: { intro: "I'm Zora! Let's play and learn.", cheer: 'Great job, teammate!', encourage: "We've got this. Try again!" },
+    fil: { intro: 'Ako si Zora! Laro tayo habang natututo.', cheer: 'Ang galing mo, kakampi!', encourage: 'Kaya natin ’to. Subukan ulit!' },
   },
   badminton: {
     voice: 'Achird',
@@ -37,6 +37,11 @@ export const helperVoices = {
     voice: 'Charon',
     en: { intro: "Hi, I'm Myles. Let's explore!", cheer: 'Exactly right!', encourage: "Let's take another look together." },
     fil: { intro: 'Ako si Myles. Magtuklas tayo!', cheer: 'Tumpak!', encourage: 'Sabay nating tingnan ulit.' },
+  },
+  guide: {
+    voice: 'Aoede',
+    en: { intro: "Hi, I'm Yen, your tour guide! Let's explore!", cheer: 'You found it! Great job!', encourage: "Let's look again. You've got this!" },
+    fil: { intro: 'Ako si Yen, ang gabay mo. Tara, mamasyal tayo!', cheer: 'Nahanap mo! Ang galing!', encourage: 'Tingnan natin ulit. Kaya mo ’yan!' },
   },
 } satisfies Record<HelperId, Script & { voice: string }>
 

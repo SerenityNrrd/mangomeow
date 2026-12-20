@@ -3,7 +3,7 @@
 // - Pages: network first, falling back to the saved copy. Built files: saved copy first (their names change each release).
 // - Pack media (/packs/...) live in their own cache, which updates never clear.
 // - API calls are never cached: answers wait in the app's own queue instead.
-const SHELL_CACHE = 'mangomeow-shell-v12'
+const SHELL_CACHE = 'mangomeow-shell-v13'
 const PACK_CACHE = 'mangomeow-packs'
 const PAGES = [
   '/', '/learn', '/teacher', '/icon.svg?v=2e87c54f', '/favicon.svg?v=3', '/manifest.webmanifest',

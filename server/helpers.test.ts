@@ -5,23 +5,37 @@ import { test } from 'node:test'
 import { helperFor, helpers } from '../src/lib/helpers.js'
 import { helperClip, helperLines, helperVoices } from '../src/lib/helperVoice.js'
 
-test('the six helper choices use stable artwork IDs and exclude Shady', () => {
-  assert.deepEqual(helpers.map(cat => cat.id).sort(), ['badminton', 'lab', 'playful', 'round', 'tiny', 'typing'])
+test('the helper choices use stable artwork IDs and exclude Shady', () => {
+  assert.deepEqual(helpers.map(cat => cat.id).sort(), ['badminton', 'guide', 'lab', 'playful', 'round', 'tiny', 'typing'])
   for (const cat of helpers) assert.equal(helperFor(cat.id), cat)
   assert.equal(helperFor('round').name, 'Haley')
+  assert.equal(helperFor('round').en, 'Bug lover')
   assert.equal(helperFor('playful').name, 'Z')
+  assert.equal(helperFor('playful').en, 'Wild child')
+  assert.equal(helperFor('typing').name, 'Zora')
   assert.equal(helperFor('badminton').name, 'Teo')
+  assert.equal(helperFor('badminton').en, 'Badminton')
   assert.equal(helperFor('lab').name, 'Myles')
   assert.equal(helperFor('tiny').name, 'Pip')
   assert.equal(helperFor('tiny').en, 'Actor')
+  assert.equal(helperFor('guide').name, 'Yen')
+  assert.equal(helperFor('guide').en, 'Tour guide')
+  assert.equal(helperFor('guide').fil, 'Gabay sa biyahe')
   for (const invalid of ['tall', 'shady', 'bird', null, undefined, '']) {
     assert.equal(helperFor(invalid), helpers[0])
   }
 })
 
-test('only the six chosen helpers have bilingual introductions, cheers and encouragement', () => {
+test('the helpers share the original face outline from Shady’s icon', () => {
+  const icon = readFileSync('public/icon.svg', 'utf8')
+  const face = readFileSync('src/illustrations/HelperFace.tsx', 'utf8')
+  const outline = icon.match(/d="M63 66[^"]+"/)?.[0]
+  assert.ok(outline && face.includes(outline))
+})
+
+test('only the chosen helpers have bilingual introductions, cheers and encouragement', () => {
   assert.deepEqual(Object.keys(helperVoices).sort(), helpers.map(h => h.id).sort())
-  assert.deepEqual(helpers.map(h => helperVoices[h.id].voice), ['Zephyr', 'Puck', 'Leda', 'Achird', 'Laomedeia', 'Charon'])
+  assert.deepEqual(helpers.map(h => helperVoices[h.id].voice), ['Zephyr', 'Puck', 'Leda', 'Achird', 'Laomedeia', 'Charon', 'Aoede'])
   const unique = new Set<string>()
   for (const lang of ['en', 'fil'] as const) {
     const files = new Set<string>()
@@ -40,5 +54,5 @@ test('only the six chosen helpers have bilingual introductions, cheers and encou
     }
     assert.deepEqual(readdirSync('public/audio/helpers/' + lang).filter(f => f.endsWith('.mp3')).sort(), [...files].sort())
   }
-  assert.equal(unique.size, 36)
+  assert.equal(unique.size, helpers.length * helperLines.length * 2)
 })

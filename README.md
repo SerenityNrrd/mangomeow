@@ -100,7 +100,7 @@ Shady uses the Sulafat voice on fal (`google/gemini-3.8-flash-tts`) for both lan
 
 ### Helper voices
 
-The six cats each have a greeting, a cheer and a gentle invitation to try again in both languages. Select a cat to hear the greeting. The audio library’s **Helper voices** filter lists all 36 clips. For practice, the helper responds to the answer and Shady continues to read the learning material. A graded miss never asks the learner to retry a closed question.
+The seven cats each have a greeting, a cheer and a gentle invitation to try again in both languages. Select a cat to hear the greeting. The audio library’s **Helper voices** filter lists all 42 clips. For practice, the helper responds to the answer and Shady continues to read the learning material. A graded miss never asks the learner to retry a closed question.
 
 The [helper scripts and voice choices](src/lib/helperVoice.ts) supply the transcripts and filenames. Record each cat’s three lines together in one language for consistent delivery, then split them at the pauses. Store the MP3s under `public/audio/helpers/`. The classroom app bundles these small files. The website saves the chosen cat’s lines for offline use in the current language when voice downloads are enabled.
 

@@ -1,14 +1,21 @@
 .welcome .sketch { width: min(27%, 122px) }
-.helper-options { margin: 0; padding: 0; border: 0; color: var(--ink) }
+.helper-options { margin: 0; padding: 0; border: 0; color: var(--ink); container-type: inline-size }
 .setup .helper-options { margin-top: 1.25rem }
 .helper-options legend { font: 800 1.75rem/1.15 var(--title); padding: 0; margin-bottom: .8rem }
 .helper-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(100px, 26%)), 1fr));
-  gap: .8rem;
+  --columns: 2;
+  --gap: .7rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
 }
+@container (width < 13rem) { .helper-grid { --columns: 1 } }
+@container (min-width: 19rem) { .helper-grid { --columns: 3 } }
+@container (min-width: 27rem) { .helper-grid { --columns: 4 } }
 .helper-card {
   position: relative;
+  flex: 0 0 calc((100% + var(--gap)) / var(--columns) - var(--gap));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -30,12 +37,12 @@
 .helper-card b { font: 800 1.3rem/1.1 var(--title) }
 .helper-card .helper-check {
   position: absolute;
-  top: .3rem;
-  right: .3rem;
+  top: .12rem;
+  right: .12rem;
   display: grid;
   place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
   color: var(--on-leaf);
   border-radius: 50%;
   pointer-events: none;
@@ -128,9 +135,9 @@
 .helper-result .sketch, .m-practice .helper-result .sketch { width: 100% }
 .helper-speaker { display: inline-block; background: var(--leaf-soft); color: var(--leaf-deep); border-radius: .75rem .75rem .2rem .75rem; padding: .2em .55em; margin-right: .4em }
 @media (max-width: 370px) {
-  .helper-grid { gap: .65rem }
+  .helper-grid { --gap: .65rem }
   .helper-dialog form { padding: .85rem }
-  .helper-dialog .helper-card { padding-block: .5rem }
+  .helper-dialog .helper-card { padding-block: .8rem .5rem }
   .helper-dialog .helper-card .sketch { height: 64px }
   .helper-dialog .helper-card b { font-size: 1.15rem }
   .helper-dialog .helper-check { height: 1.2rem; width: 1.2rem }

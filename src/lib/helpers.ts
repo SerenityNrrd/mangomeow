@@ -1,12 +1,13 @@
 // These keys are the only drawings that can be a child's lesson helper.
 // The site mascot and lesson illustrations stay outside the picker.
 export const helpers = [
-  { id: 'round', name: 'Haley', en: 'Pink kitten', fil: 'Kuting na rosas' },
-  { id: 'playful', name: 'Z', en: 'Blue shirt', fil: 'Asul na damit' },
-  { id: 'typing', name: 'Mia', en: 'Gamer', fil: 'Gamer' },
+  { id: 'round', name: 'Haley', en: 'Bug lover', fil: 'Mahilig sa insekto' },
+  { id: 'playful', name: 'Z', en: 'Wild child', fil: 'Batang makulit' },
+  { id: 'typing', name: 'Zora', en: 'Gamer', fil: 'Gamer' },
   { id: 'badminton', name: 'Teo', en: 'Badminton', fil: 'Badminton' },
   { id: 'tiny', name: 'Pip', en: 'Actor', fil: 'Aktor' },
   { id: 'lab', name: 'Myles', en: 'Scientist', fil: 'Siyentista' },
+  { id: 'guide', name: 'Yen', en: 'Tour guide', fil: 'Gabay sa biyahe' },
 ] as const
 
 export type HelperId = typeof helpers[number]['id']

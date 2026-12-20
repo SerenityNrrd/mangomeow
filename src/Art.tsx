@@ -2,14 +2,9 @@ import { createContext } from 'preact'
 import { useContext } from 'preact/hooks'
 import type { HelperId } from './lib/helpers'
 import { shadyArt } from './lib/shady'
+import { HelperCat } from './illustrations/HelperCat'
 import { ReactionContext, ReactionMarks } from './HelperReactions'
 import bird from './illustrations/bird.svg?raw'
-import badminton from './illustrations/badminton.svg?raw'
-import lab from './illustrations/lab.svg?raw'
-import playful from './illustrations/playful.svg?raw'
-import round from './illustrations/round.svg?raw'
-import tiny from './illustrations/tiny.svg?raw'
-import typing from './illustrations/typing.svg?raw'
 
 /** The face and the full mascot share the drawing in the installed app icon. */
 export function Cat({ size = 54, title, full = false }: { size?: number; title?: string; full?: boolean }) {
@@ -28,18 +23,7 @@ export function Cat({ size = 54, title, full = false }: { size?: number; title?:
   )
 }
 
-// Bundle the cat illustrations with the offline app.
-const sketches = {
-  badminton: { width: 260, height: 260, art: badminton },
-  playful: { width: 260, height: 260, art: playful },
-  bird: { width: 176, height: 186, art: bird },
-  round: { width: 253, height: 193, art: round },
-  typing: { width: 315, height: 298, art: typing },
-  tiny: { width: 282, height: 236, art: tiny },
-  lab: { width: 291, height: 275, art: lab },
-}
-
-export type Sketch = keyof typeof sketches | 'tall'
+export type Sketch = HelperId | 'bird' | 'tall'
 
 // Only the coach and finish drawings in /try use this override. Outside a
 // preview, the home page, picker and wordmark keep their original artwork.
@@ -50,14 +34,14 @@ export function Drawing({ name }: { name: Sketch }) {
   const reaction = useContext(ReactionContext)
   if (preview !== undefined) name = preview ?? (name === 'tall' ? 'tiny' : name)
   if (name === 'tall') return <Cat full size={240} />
-  const sketch = sketches[name]
-  const { width, height } = sketch
+  const isBird = name === 'bird'
   return (
-    <svg class={'sketch sketch-' + name} viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true">
+    <svg class={'sketch sketch-' + name} viewBox={isBird ? '0 0 176 186' : '0 0 300 300'}
+      width={isBird ? 176 : 300} height={isBird ? 186 : 300} aria-hidden="true">
       <g key={reaction?.id ?? 0} data-reaction={reaction?.kind}>
-        {/* Only the bundled, locally authored SVGs above supply markup. Keep their joints addressable. */}
-        <g class="helper-pose" dangerouslySetInnerHTML={{ __html: sketch.art }} />
-        {reaction && <g transform={`scale(${width / 100} ${width / 100})`}><ReactionMarks kind={reaction.kind}/></g>}
+        {name === 'bird' ? <g class="helper-pose" dangerouslySetInnerHTML={{ __html: bird }} /> :
+          <g class="helper-pose"><HelperCat id={name}/></g>}
+        {reaction && <g transform={isBird ? 'scale(1.76)' : 'scale(3)'}><ReactionMarks kind={reaction.kind}/></g>}
       </g>
     </svg>
   )
