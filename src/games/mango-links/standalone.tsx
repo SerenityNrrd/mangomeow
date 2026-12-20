@@ -54,8 +54,8 @@ function Library() {
       const info = await request('trails', action)
       setPack(info)
       if (action === 'remove') {
-        // Release the imported module from this WebView too. Scores stay in localStorage.
-        location.reload()
+        // Unmount immediately. A WebView may ignore a scripted reload of a local URL.
+        setView(undefined)
       } else if (info.installed) {
         const module = await games.trails()
         setView(() => module.default)

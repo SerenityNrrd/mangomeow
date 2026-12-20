@@ -21,7 +21,7 @@ Six trails contain six pictures each. The first two use a 3×3 board. Later word
 
 ## Android
 
-On the website, choose **Download Android APK** below the board. The direct link is [MangoMeow Games 1.1 for testing](/downloads/MangoMeow-Games-1.1-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
+On the website, choose **Download Android APK** below the board. The direct link is [MangoMeow Games 1.1.1 for testing](/downloads/MangoMeow-Games-1.1.1-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
 
 The package ID is `net.nrrdy.meow.mangolinks`. It runs separately from the classroom app. Install it over the previous Mango Links test build to keep its saves. Mango Links opens first and works offline from the installer. The app uses the Internet permission for optional downloads. No account is required.
 

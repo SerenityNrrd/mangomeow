@@ -75,7 +75,9 @@ public final class MangoLinksActivity extends Activity {
         private final GamePacks games = new GamePacks(MangoLinksActivity.this);
 
         @Override public boolean shouldOverrideUrlLoading(WebView web, WebResourceRequest request) {
-            return true;
+            Uri url = request.getUrl();
+            return !("https".equals(url.getScheme()) && HOST.equals(url.getAuthority())
+                && "/index.html".equals(url.getPath()) && request.isForMainFrame());
         }
 
         @Override public WebResourceResponse shouldInterceptRequest(WebView web, WebResourceRequest request) {
