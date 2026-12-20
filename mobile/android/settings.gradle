@@ -1,3 +1,4 @@
 include ':app'
 
 apply from: 'capacitor.settings.gradle'
+include ':mango-links', ':mango-links-app'

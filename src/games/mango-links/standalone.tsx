@@ -1,0 +1,33 @@
+import { render } from 'preact'
+import { useLayoutEffect, useState } from 'preact/hooks'
+import '../../styles.css'
+import '../../sketchbook.css'
+import { A11y } from '../../A11y'
+import { Language } from '../../Language'
+import { Cat } from '../../Art'
+import { Icon } from '../../Sketch'
+import MangoLinks from './MangoLinks'
+
+function Standalone() {
+  const [fil, setFil] = useState(() => {
+    try { return localStorage.getItem('mm.language') === 'fil' } catch { return false }
+  })
+  const lang = fil ? 'fil' : 'en'
+  useLayoutEffect(() => {
+    document.documentElement.lang = lang
+    try { localStorage.setItem('mm.language', lang) } catch { /* Keep playing without storage. */ }
+  }, [lang])
+  return <Language.Provider value={lang}>
+    <a class="skip" href="#main">{fil ? 'Pumunta sa nilalaman' : 'Skip to content'}</a>
+    <header class="ml-brand">
+      <span class="wordmark"><Cat full/><span>MangoMeow</span></span>
+      <button class="lang" lang={fil ? 'en' : 'fil'} type="button" onClick={() => setFil(!fil)}>
+        <Icon n="globe"/>{fil ? 'English' : 'Filipino'}
+      </button>
+    </header>
+    <main tabIndex={-1} id="main"><MangoLinks standalone/></main>
+    <A11y/>
+  </Language.Provider>
+}
+
+render(<Standalone/>, document.getElementById('app')!)

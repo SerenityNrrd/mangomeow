@@ -1,0 +1,19 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace = 'net.nrrdy.mangolinks'
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig { minSdk = rootProject.ext.minSdkVersion }
+    sourceSets.main.assets.srcDir('build/generated/gameAssets')
+}
+
+// Keep APK and AAR in sync even when launched directly from Android Studio.
+def bundleGame = tasks.register('bundleMangoLinks', Exec) {
+    workingDir rootProject.file('../..')
+    commandLine 'node', 'node_modules/vite/bin/vite.js', 'build', '--config', 'mobile/mango-links.vite.ts'
+    inputs.files(fileTree(workingDir) {
+        include 'src/**', 'public/type/**', 'public/icon.svg', 'index.html', 'package-lock.json', 'mobile/mango-links.vite.ts'
+    })
+    outputs.dir layout.buildDirectory.dir('generated/gameAssets/mango-links')
+}
+tasks.named('preBuild').configure { dependsOn bundleGame }

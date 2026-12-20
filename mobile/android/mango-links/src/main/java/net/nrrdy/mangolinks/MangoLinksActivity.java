@@ -1,0 +1,96 @@
+package net.nrrdy.mangolinks;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.widget.FrameLayout;
+import java.io.IOException;
+import java.util.Collections;
+
+/** A self-contained, offline puzzle. Launch from a foreground activity with open(activity). */
+public final class MangoLinksActivity extends Activity {
+    private static final String HOST = "mango-links.invalid";
+    private WebView view;
+
+    public static void open(Activity activity) {
+        activity.startActivity(new Intent(activity, MangoLinksActivity.class));
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        view = new WebView(this);
+        WebSettings settings = view.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setBlockNetworkLoads(true);
+        settings.setSupportZoom(true);
+        settings.setBuiltInZoomControls(true);
+        settings.setDisplayZoomControls(false);
+        view.setWebViewClient(new LocalGame());
+        // WebView scrolls its own content. Keep the safe area on its parent.
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(0xff123f40);
+        frame.addView(view);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            frame.setOnApplyWindowInsetsListener((v, insets) -> {
+                android.graphics.Insets edges = insets.getInsets(
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                v.setPadding(edges.left, edges.top, edges.right, edges.bottom);
+                return WindowInsets.CONSUMED;
+            });
+        }
+        setContentView(frame);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().getInsetsController().setSystemBarsAppearance(0,
+                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS |
+                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+        }
+        view.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    @Override protected void onDestroy() {
+        if (view != null) {
+            ((android.view.ViewGroup) view.getParent()).removeView(view);
+            view.destroy();
+            view = null;
+        }
+        super.onDestroy();
+    }
+
+    private final class LocalGame extends WebViewClient {
+        @Override public boolean shouldOverrideUrlLoading(WebView web, WebResourceRequest request) {
+            return true;
+        }
+
+        @Override public WebResourceResponse shouldInterceptRequest(WebView web, WebResourceRequest request) {
+            Uri uri = request.getUrl();
+            String path = uri.getPath();
+            if ("https".equals(uri.getScheme()) && HOST.equals(uri.getAuthority()) && path != null &&
+                path.matches("/(index[.]html|icon[.]svg|(assets|type)/[A-Za-z0-9_-]+[.](js|css|woff2))")) {
+                String mime = path.endsWith(".js") ? "application/javascript" :
+                    path.endsWith(".css") ? "text/css" : path.endsWith(".woff2") ? "font/woff2" :
+                    path.endsWith(".svg") ? "image/svg+xml" : "text/html";
+                try {
+                    return new WebResourceResponse(mime, path.endsWith(".woff2") ? null : "UTF-8",
+                        200, "OK", Collections.singletonMap("Cache-Control", "no-store"),
+                        getAssets().open("mango-links" + path));
+                } catch (IOException ignored) { /* Fall through to a local 404. */ }
+            }
+            return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, null);
+        }
+    }
+}

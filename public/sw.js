@@ -3,7 +3,7 @@
 // - Pages: network first, falling back to the saved copy. Built files: saved copy first (their names change each release).
 // - Pack media (/packs/...) live in their own cache, which updates never clear.
 // - API calls are never cached: answers wait in the app's own queue instead.
-const SHELL_CACHE = 'mangomeow-shell-v14'
+const SHELL_CACHE = 'mangomeow-shell-v15'
 const PACK_CACHE = 'mangomeow-packs'
 const PAGES = [
   '/', '/games/mango-links', '/learn', '/teacher', '/icon.svg?v=2e87c54f', '/favicon.svg?v=3', '/manifest.webmanifest',
@@ -63,6 +63,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url)
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return
 
+  // An installer must never be cached as a page or replaced by the offline lesson shell.
+  if (url.pathname.endsWith('.apk')) return
   const range = e.request.headers.get('Range')
   if (range && (url.pathname.startsWith('/packs/media/') || url.pathname.startsWith('/audio/helpers/')) && url.pathname.endsWith('.mp3')) {
     e.respondWith(caches.match(e.request).then(hit => hit ? cachedAudio(hit, range) : fetch(e.request)))

@@ -1,0 +1,24 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = 'net.nrrdy.meow.mangolinks'
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId = 'net.nrrdy.meow.mangolinks'
+        minSdk = rootProject.ext.minSdkVersion
+        targetSdk = rootProject.ext.targetSdkVersion
+        versionCode = 1
+        versionName = '1.0'
+    }
+    buildTypes {
+        // Direct-download trial. Use the same local test identity as the
+        // development APK, with release settings and no WebView debugging.
+        preview {
+            initWith release
+            debuggable = false
+            signingConfig = signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+    }
+}
+dependencies { implementation project(':mango-links') }

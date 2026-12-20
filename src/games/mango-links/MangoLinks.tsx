@@ -4,6 +4,7 @@ import { useCopy } from '../../Language'
 import { Icon } from '../../Sketch'
 import { Board, TileValue } from './Board'
 import { column, FINISH, goal, harvest, hint, merge, newGame, restore, reward, row, SAVE_KEY, total } from './game'
+import { apkPath } from './download'
 import './mango-links.css'
 
 function loadGame() {
@@ -35,7 +36,7 @@ function Score({ score, best, target }: { score: number; best: number; target: n
   </dl>
 }
 
-export default function MangoLinks() {
+export default function MangoLinks({ standalone = false }: { standalone?: boolean } = {}) {
   const { tr } = useCopy()
   const [game, setGame] = useState(loadGame)
   const [path, setPath] = useState<number[]>([])
@@ -173,6 +174,14 @@ export default function MangoLinks() {
       </>}
       <p class="ml-basket"><Mango size={23}/>{count} / 15 {tr('mangoes', 'mangga')}</p>
       {storageError && <p role="alert">{tr('Storage is unavailable. This game only lasts until you close the page.', 'Hindi mai-save ang laro. Mawawala ito kapag isinara mo ang pahina.')}</p>}
+      {!standalone && import.meta.env.MODE !== 'classroom' && <div class="ml-download noprint">
+        <a class="btn" href={apkPath} download aria-describedby="ml-apk-note">
+          <Icon n="download"/>{tr('Download Android APK', 'I-download ang Android APK')}
+        </a>
+        <p id="ml-apk-note">{tr('Test version', 'Pansubok na bersyon')} · 830 KB<br/>
+          {tr('The app saves your game separately.', 'Hiwalay ang naka-save na laro sa app.')}
+        </p>
+      </div>}
     </div>
     <dialog class="ml-dialog" ref={help} aria-labelledby="ml-help-title">
       <h2 id="ml-help-title">{tr('How to play', 'Paano maglaro')}</h2>
