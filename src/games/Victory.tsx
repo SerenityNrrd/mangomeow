@@ -58,10 +58,10 @@ interface Props {
 export function Victory({ theme, victory, title, achievement, reward, children, action, next, dismiss, sound, toggle }: Props) {
   const { tr } = useCopy()
   const modal = useRef<HTMLDialogElement>(null)
+  const pressedHere = useRef(false)
   useLayoutEffect(() => {
     const dialog = modal.current!
-    // A trail can finish on pointerup. Let its synthesized tap land before
-    // putting a new button underneath the child's finger.
+    // Move focus after the board has processed the last pointer release.
     const frame = requestAnimationFrame(() => {
       dialog.showModal()
       dialog.querySelector('button')?.focus({ preventScroll: true })
@@ -83,7 +83,20 @@ export function Victory({ theme, victory, title, achievement, reward, children, 
       {children}
     </div>
     <p id="win-reward">{reward}</p>
-    <div class="win-actions">
+    <div class="win-actions"
+      // Android can send the board's delayed click to a newly opened dialog.
+      // Require a fresh press here for pointer clicks. Keyboard and assistive
+      // activations have no click count and can proceed immediately.
+      onPointerDown={() => { pressedHere.current = true }}
+      onPointerCancel={() => { pressedHere.current = false }}
+      onMouseDown={e => { if (!pressedHere.current) e.preventDefault() }}
+      onClickCapture={e => {
+        if (e.detail && !pressedHere.current) {
+          e.preventDefault()
+          e.stopPropagation()
+        }
+        pressedHere.current = false
+      }}>
       <button type="button" class="win-next" onClick={() => modal.current?.close('next')}>
         {action}<Icon n="next"/>
       </button>
