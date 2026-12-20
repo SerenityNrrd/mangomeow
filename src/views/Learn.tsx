@@ -50,6 +50,10 @@ export function Learn() {
 
   return (
     <section class="band learn"><div class="wrap">
+      <p class="learn-testing-note" role="note">
+        <strong>{tr('Testing notice:', 'Paunawa sa pagsubok:')}</strong>{' '}
+        {tr('This section is very much under construction and is here for testing only. Anything you start here will be erased.', 'Hindi pa tapos gawin ang bahaging ito at para lang ito sa pagsubok sa ngayon. Buburahin ang anumang sisimulan mo rito.')}
+      </p>
       <div class={'phone' + (!learner ? ' onboarding' : !lesson && !rest && !showData ? ' dashboard' : '')}>
         {learner && (rest || lesson || showData) && <h1 class="visually-hidden">{rest ? tr('Rest your eyes', 'Ipahinga ang mga mata') : showData ? tr('My data', 'Aking datos') : lesson === 'level' ? tr('Choose a level', 'Pumili ng antas') : lesson === 'review' ? tr('Review', 'Balik-aral') : lesson === 'voice' ? tr('Voice answers', 'Pasalitang sagot') : skillById(lesson ?? '') ? skillTitle(skillById(lesson!)!) : tr('Practice', 'Pagsasanay')}</h1>}
         {!learner ? <Setup onDone={l => { restedAt = Date.now(); setLearner(l) }} />

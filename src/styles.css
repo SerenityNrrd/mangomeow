@@ -60,6 +60,7 @@ label{font:600 14px var(--display);display:block;margin:12px 0 4px}
 .card .more{display:inline-block;margin-top:12px;font:600 14px var(--display)}
 /* learn */
 .learn{padding-top:24px}
+.learn-testing-note{max-width:670px;margin:0 auto 1rem;padding:.85rem 1rem;border-left:4px solid var(--leaf);border-radius:10px;background:var(--leaf-soft);color:var(--ink);font-size:.95rem;line-height:1.5}
 .phone{max-width:440px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
 .scr,.setup{background:var(--bg);min-height:680px;display:flex;flex-direction:column}
 .setup{padding:28px 22px;align-items:stretch;text-align:left}
@@ -323,7 +324,7 @@ td.c span{display:inline-block;min-width:3.6em;border-radius:8px;padding:3px 8px
 .mydata .signcard{margin:6px 0}
 @media print{.cards{grid-template-columns:repeat(3,1fr)}.noprint{display:none!important}body{background:#fff}.band{padding:0}.sheet{border:0;margin:0;padding:0;max-width:none;break-after:page}.sheet:last-child{break-after:auto}.sheet.plan{page:plan;min-width:0;font-size:9.5pt}.planscroll{overflow:visible}.ilaw th{font-size:9.5pt}.ilaw tr{break-inside:avoid}.ilaw thead{display:table-row-group}.fill{background:none;padding:0}.fill:empty::before{content:""}.reflect .fill{min-height:6em}}
 @media(max-width:760px){.forms,.signin{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.learn{padding:0}.phone{border:0;border-radius:0;box-shadow:none}.scr,.setup{min-height:calc(100svh - 66px)}.joinbox{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.learn{padding:0}.learn-testing-note{margin:.75rem 1rem}.phone{border:0;border-radius:0;box-shadow:none}.scr,.setup{min-height:calc(100svh - 66px)}.joinbox{grid-template-columns:minmax(0,1fr)}}
 /* Accessibility adjustments (src/A11y.tsx): lower-left button and its panel */
 .a11y-btn{position:fixed;left:14px;bottom:14px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--bg);background:var(--leaf);color:var(--on-leaf);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgb(70 45 10/.25)}
 .a11y-btn:hover{background:var(--leaf-deep)}
