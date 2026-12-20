@@ -86,7 +86,7 @@ html[data-a11y-contrast] .wt .wt-cell[aria-pressed=true]>span { background:#ffdb
   .wt-count span { gap:.29rem }
   .wt .wt-clue { gap:.8rem }
   .wt .wt-tools button { font-size:.82rem }
-  .wt-stage { margin-inline:max(0px,calc(50% + 55px - 50vw)) 0 }
+  .wt-stage { margin-inline:max(0px,calc(50% + 64px - 50vw)) 0 }
   .wt-stage .wt-tools { padding:0 }
   .wt-cell small { font-size:clamp(.65rem,3.9cqw,.95rem) }
   html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .wt { width:94% }

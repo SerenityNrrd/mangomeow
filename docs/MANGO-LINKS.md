@@ -21,13 +21,15 @@ Six trails contain six pictures each. The first two use a 3×3 board. Later word
 
 ## Android
 
-On the website, choose **Download Android APK** below the board. The direct link is [MangoMeow Games 1.1.1 for testing](/downloads/MangoMeow-Games-1.1.1-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
+On the website, choose **Download Android APK** below the board. The direct link is [MangoMeow Games 1.2 for testing](/downloads/MangoMeow-Games-1.2-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
 
 The package ID is `net.nrrdy.meow.mangolinks`. It runs separately from the classroom app. Install it over the previous Mango Links test build to keep its saves. Mango Links opens first and works offline from the installer. The app uses the Internet permission for optional downloads. No account is required.
 
-Choose **Word Trails** and then **Download & play**. Once installed it opens from local storage, including after a restart. **Remove Word Trails download** below its board clears the optional file and keeps progress.
+Open **All games** to see the library. The app reads its saved list immediately, then checks the website on startup, return to the foreground, reconnection and every five minutes while visible. The circular arrow checks manually. Games added after the original two show a **New** badge until first opened. Only the small signed list is checked automatically. Tap **Download & play** for a game, or **Update** to replace an older installed copy. Removing the download leaves its scores intact.
 
-The embedded catalog specifies the expected size and SHA-256 digest of a compressed web module with the game, pictures and both sets of audio. Android fetches it from the fixed MangoMeow HTTPS endpoint only on request. It checks the bytes before an atomic install into private storage and again before loading them in the offline WebView. A future build with a changed pack will offer a fresh download. Use an updated Android System WebView with support for modern CSS and HTML dialogs. The project sets a minimum of API 26 and targets API 37.
+The website publishes a signed list at `/downloads/games/catalog.json`. The app checks its signature with the public key in the APK, saves newer valid revisions locally, and keeps a built-in fallback. Only the selected pack is fetched from the configured HTTPS site. The app checks its length and SHA-256 digest before replacing a saved copy and again before serving its code to the offline WebView. Both earlier Word Trails copies are supported.
+
+Use an updated Android System WebView with support for modern CSS and HTML dialogs. The project sets a minimum of API 26 and targets API 37.
 
 **mango-links-release.aar** is the reusable Android library. Copy it into the host app's `app/libs` folder. Add this to the app module's Kotlin Gradle build file.
 
@@ -48,6 +50,32 @@ playButton.setOnClickListener { MangoLinksActivity.open(this) }
 
 The AAR includes the activity declaration, Java entry point, game, fonts, artwork and licenses. Android Back returns to the host app. The host needs no JavaScript bridge or external service.
 
+## Adding a game without an Android release
+
+Each Android game has a stable ID, an English and Filipino description, and a default Preact component export. Keep saved progress in a separate, versioned localStorage key for each game and language. Do not include remote requests. Package pictures, recordings and styles with the component. For example, import styles with `?inline` and render them using a style element. The shared runtime is `mobile/game-runtime.ts`. Use its existing exports from Preact and Preact hooks, or import its named helpers from `@mangomeow/game` in the mobile entry. Keep the runtime API backward compatible.
+
+Create a game.json alongside the Android entry. For example, a manifest would have this shape.
+
+```json
+{
+  "id": "example",
+  "title": "Example",
+  "en": "English description",
+  "fil": "Paglalarawan sa Filipino",
+  "entry": "./Game.tsx"
+}
+```
+
+Build the signed listing locally from the repository root with Node and the existing publisher key. The key defaults to `~/.config/mangomeow-games/catalog.pem` or use `MANGO_GAMES_KEY` to specify a private key file. Back it up securely outside the project. Keep it off the server and out of version control. Only the corresponding public key ships in the APK. Changing that key requires a new APK.
+
+```sh
+node scripts/game-library.mjs path/to/game.json
+npm test
+npm run build
+```
+
+The command prepares a compressed module and a new signed catalog in `downloads/games/`. Keep earlier packs and catalog entries to preserve offline installs. Test with the current APK before publishing. Include the game source, the new pack and updated catalog in the same website commit and deploy through the normal GitHub push. The website's own playable route is separate. Adding an ordinary web page alone does not add a downloadable game. New native features or new runtime exports require an app update.
+
 ## Rebuild from the repository
 
 Use Node 24+, JDK 21 and Android SDK 37. Point ANDROID_HOME at the SDK. Install root and mobile dependencies with npm ci in each directory. From the project root, run the following commands.
@@ -61,4 +89,4 @@ cd mobile/android
 
 Gradle calls Vite for the offline bundle. Find the library in `mobile/android/mango-links/build/outputs/aar/` and the test APK in `mobile/android/mango-links-app/build/outputs/apk/preview/`.
 
-For a new test build, increment the version in `mobile/android/mango-links-app/build.gradle` and rebuild. Verify the signature with `apksigner verify` and install it on a test device. Copy the APK to a new versioned filename in `downloads/`. Update the shared filename in `src/games/mango-links/download.ts` and preserve the old APK link in `server/index.ts`. Copy the matching file from `mobile/android/mango-links/build/generated/gameDownloads/` into `downloads/games/`. Keep prior versions available for older installations. Publish the APK and its matching pack together. Run npm test and the web build again and verify the downloaded bytes match the tested APK.
+For a new test build, increment the version in `mobile/android/mango-links-app/build.gradle` and rebuild. Verify the signature with `apksigner verify` and install it on a test device. Copy the APK to a new versioned filename in `downloads/`. Update the shared filename in `src/games/mango-links/download.ts` and preserve the old APK link in `server/index.ts`. Keep prior APKs and packs available for older installations. Run npm test and the web build again and verify the downloaded bytes match the tested APK.

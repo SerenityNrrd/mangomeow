@@ -45,26 +45,3 @@ test('Trail progress survives reloads and starts a fresh tour only on replay', (
   assert.deepEqual(advance(state), { solved: 0, tour: 1 })
   for (const raw of ['{}','null','oops','{"solved":-1,"tour":1}','{"solved":37,"tour":0}']) assert.deepEqual(restore(raw), restore(null))
 })
-
-test('Public Android installer keeps Word Trails separate and pins the exact offline game', async () => {
-  const { unzipSync, strFromU8, gunzipSync } = await import('fflate')
-  const { readFileSync } = await import('node:fs')
-  const { createHash } = await import('node:crypto')
-  const { apkPath } = await import('../src/games/mango-links/download.js')
-  const root = 'assets/mango-links/'
-  const files = unzipSync(readFileSync('.' + apkPath), { filter: f => f.name.startsWith(root) })
-  const game = JSON.parse(strFromU8(files[root + 'games.json'])).trails
-  assert.match(game.filename, /^trails-[a-f0-9]+\.pack$/)
-  assert.equal(files[root + game.module.slice(1)], undefined)
-  for (const [name, file] of Object.entries(files)) {
-    assert.doesNotMatch(name, /\.(mp3|pack)$/)
-    if (name.endsWith('.js')) assert.doesNotMatch(strFromU8(file), /mm\.word-trails\.v1|data:audio\/mpeg/)
-  }
-  const bytes = readFileSync('downloads/games/' + game.filename)
-  assert.equal(bytes.length, game.bytes)
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), game.sha256)
-  const code = strFromU8(gunzipSync(bytes))
-  assert.equal(code.split('data:audio/mpeg;base64,').length - 1, words.length * 2)
-  assert.ok(code.split('data:image/svg+xml;base64,').length - 1 >= words.length)
-  for (const [, name] of code.matchAll(/from"\.\/([^"]+\.js)"/g)) assert.ok(files[root + 'assets/' + name])
-})

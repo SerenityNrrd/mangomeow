@@ -86,7 +86,7 @@ public final class MangoLinksActivity extends Activity {
             if (!"https".equals(uri.getScheme()) || !HOST.equals(uri.getAuthority()) || path == null)
                 return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", null, null);
             if (path.startsWith("/games/")) return games.handle(path, request.getMethod());
-            if (path.matches("/(index[.]html|icon[.]svg|(assets|type)/[A-Za-z0-9_-]+[.](js|css|woff2))")) {
+            if (path.matches("/(index[.]html|icon[.]svg|(assets|type)/[A-Za-z0-9_-]+[.](js|css|woff2|svg))")) {
                 String mime = path.endsWith(".js") ? "application/javascript" :
                     path.endsWith(".css") ? "text/css" : path.endsWith(".woff2") ? "font/woff2" :
                     path.endsWith(".svg") ? "image/svg+xml" : "text/html";

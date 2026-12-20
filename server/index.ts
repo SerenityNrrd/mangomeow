@@ -62,9 +62,15 @@ if (!send) console.log('Email is off (set SMTP_URL and MAIL_FROM to turn on pare
 app.route('/api', monthlyDownloads())
 app.route('/api', createApi(db, loadPacks(packsDir), { send, publicUrl: process.env.PUBLIC_URL }))
 
+// An app can keep playing its last verified catalog while checking for new games.
+app.get('/downloads/games/catalog.json', async (c, next) => {
+  await next()
+  c.header('Cache-Control', 'no-store, no-transform')
+}, serveStatic({ root: './dist' }), c => c.notFound())
+
 // Serve the actual package, including range requests from Android's download manager.
 // Never fall through to index.html if the package is missing.
-for (const name of [apkName, 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
+for (const name of [apkName, 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
   app.get('/downloads/' + name, async (c, next) => {
     await next()
     if (!c.res.ok) return

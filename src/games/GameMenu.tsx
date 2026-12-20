@@ -25,6 +25,6 @@ export function AndroidDownload() {
       <Icon n="download"/>{tr('Download Android APK', 'I-download ang Android APK')}
     </a>
     <p id="games-apk">{tr('MangoMeow Games · Android test app', 'MangoMeow Games · Pansubok na app sa Android')}</p>
-    <p>{tr('Mango Links is included. Choose Word Trails in the app to download it for offline play. App scores are separate from web scores.', 'Kasama na ang Mango Links. Piliin ang Word Trails sa app para i-download at malaro kahit offline. Hiwalay ang puntos sa app at sa website.')}</p>
+    <p>{tr('Mango Links is included. Open All games to find new games and download the ones you want to play offline. App scores are separate from web scores.', 'Kasama na ang Mango Links. Buksan ang Lahat ng laro para makakita ng mga bagong laro at i-download ang gusto mong laruin offline. Hiwalay ang puntos sa app at sa website.')}</p>
   </div>
 }

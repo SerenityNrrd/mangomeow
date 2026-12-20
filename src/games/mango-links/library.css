@@ -1,0 +1,28 @@
+.library-nav.game-menu { gap:.25rem }
+.library-nav.game-menu button { flex:1 1 0; padding:.36rem .2rem; font-size:.87rem; flex-wrap:wrap; overflow-wrap:anywhere; gap:.2rem }
+.library-new { display:inline-block; font:750 .76rem/1.2 var(--display); text-transform:uppercase; letter-spacing:.04em; color:#143c35; background:#ffd154; border:1.5px solid; border-radius:8px; padding:.13em .46em }
+.library, .library-error { width:min(90%,32rem); margin:1.3rem auto; padding-bottom:5rem }
+.library-error { color:var(--clay); text-align:center }
+.library .library-error { padding:0 }
+.library-heading,.library-title,.library-actions,.library-actions span { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap }
+.library-heading { margin-bottom:.65rem }
+.library h1 { font:800 2.25rem/1.05 var(--title); margin:0; flex:1 }
+.library h2 { font:800 1.65rem/1.15 var(--title); margin:0; overflow-wrap:anywhere }
+.library-heading button { display:grid; place-items:center; width:44px; height:44px; background:var(--card); color:var(--leaf-deep); border-radius:50%; border:2px solid; font-size:1rem }
+.library p { color:var(--soft); font-size:.95rem; line-height:1.5 }
+.library ul { list-style:none; margin:1.3rem 0 0; padding:0 }
+.library li { border-top:2px dashed var(--line2); padding:1.25rem 0 1.45rem }
+.library-title { margin-bottom:.45rem }
+.library-actions { gap:.8rem; font:600 .85rem/1.2 var(--display); color:var(--leaf-deep) }
+.library-actions span { gap:.25rem }
+.library-actions .btn { max-width:100%; flex-wrap:wrap; font-size:.92rem; padding:.6rem 1rem }
+.library-actions .btn,.library-nav button,.library-heading button { scroll-margin:5rem 0 }
+.library .library-error { color:var(--clay) }
+@media(max-width:525px) {
+  .library-actions { padding-left:40px }
+  .library-actions .btn { font-size:.88rem; padding-inline:.65rem }
+  .library h1 { font-size:1.85rem }
+  .library-heading .mascot { width:21%; height:auto }
+  .library-nav.game-menu button { font-size:.8rem; min-height:42px }
+  .game-manage { padding-left:38px }
+}
