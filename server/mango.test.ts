@@ -15,7 +15,7 @@ const pack = JSON.parse(readFileSync('packs/k-read-week1.json', 'utf8'))
 test('the player, installed icon and offline shell use the current Mango artwork', () => {
   const svg = readFileSync('public/icon.svg', 'utf8')
   const revision = createHash('sha256').update(svg).digest('hex').slice(0, 8)
-  assert.equal(mascotArt, '/icon.svg?v=' + revision)
+  assert.equal(mascotArt, '/assets/mango-' + revision + '.svg')
   for (const id of ['portrait', 'mango', 'mango-body', 'mango-face', 'mango-eyes']) {
     assert.ok(svg.includes(`id="${id}"`), id)
   }

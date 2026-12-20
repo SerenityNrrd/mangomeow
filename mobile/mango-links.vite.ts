@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync } from 'node
 import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
+import { mascotArt } from '../src/lib/mascot'
 import { words } from '../src/games/word-trails/words'
 import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
@@ -59,7 +60,8 @@ export default defineConfig({
         .replace('<title>MangoMeow</title>', '<title>Mango Links · MangoMeow</title>'),
     },
     generateBundle() {
-      for (const fileName of ['icon.svg', 'type/baloo-800.woff2', 'type/caveat-700.woff2', 'type/baloo-LICENSE.txt', 'type/caveat-LICENSE.txt']) {
+      this.emitFile({ type: 'asset', fileName: mascotArt.slice(1), source: readFileSync('public/icon.svg') })
+      for (const fileName of ['type/baloo-800.woff2', 'type/caveat-700.woff2', 'type/baloo-LICENSE.txt', 'type/caveat-LICENSE.txt']) {
         this.emitFile({ type: 'asset', fileName, source: readFileSync('public/' + fileName) })
       }
       this.emitFile({ type: 'asset', fileName: 'type/lexend-LICENSE.txt', source: readFileSync('node_modules/@fontsource-variable/lexend/LICENSE') })

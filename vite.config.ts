@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
+import { mascotArt } from './src/lib/mascot'
 import { catalog, sizes, signedCatalog } from './scripts/catalog'
 
 // Keep the original filenames for downloads, but give changed files new cache keys.
@@ -19,6 +20,19 @@ export default defineConfig(({ mode }) => {
   const data = catalog()
   return {
     plugins: [preact(), {
+      // The animation targets individual SVG fragments. Cache its revision in
+      // the path so an old icon can't be served under a new query string.
+      name: 'mango-art',
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url === mascotArt) req.url = '/icon.svg'
+          next()
+        })
+      },
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: mascotArt.slice(1), source: readFileSync('public/icon.svg') })
+      },
+    }, {
       name: 'classroom',
       generateBundle() {
         if (mobile) this.emitFile({ type: 'asset', fileName: 'catalog.json', source: JSON.stringify(signedCatalog(data)) })
