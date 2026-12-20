@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Link } from '../app'
 import { useCopy } from '../Language'
 import { Icon } from '../Sketch'
-import { packetPapers, packetQuery, packetFilename, type Download, type Packet } from '../lib/month-packet'
+import { packetPapers, packetQuery, packetRoute, packetFilename, type Download, type Packet } from '../lib/month-packet'
 import type { CalendarDay } from '../lib/schedule'
 
 export type PrintOptions = Pick<Packet, 'size' | 'weekends' | 'extra'>
@@ -15,6 +15,12 @@ export function MonthDownloads({ packet, days, heading, change }: {
   const papers = packetPapers(days, packet)
   const tests = papers.filter(p => p.test).length
   const query = packetQuery(packet)
+  const lessons = days.filter(day => !day.optional).length
+  const files = [
+    ['paper', tr('Student worksheets', 'Pagsasanay ng mag-aaral'), tr('Preview and print worksheets', 'Tingnan at i-print ang mga pagsasanay')],
+    ['key', tr('Teacher answer keys', 'Mga susi sa pagwawasto'), tr('Preview and print keys', 'Tingnan at i-print ang mga susi')],
+    ['plans', tr('Lesson plans', 'Mga plano ng aralin'), tr('Preview and print plans', 'Tingnan at i-print ang mga plano')],
+  ] as const
   const [busy, setBusy] = useState<Download | null>(null)
   const [status, setStatus] = useState('')
   const request = useRef<AbortController | null>(null)
@@ -32,7 +38,7 @@ export function MonthDownloads({ packet, days, heading, change }: {
     setStatus(tr('Preparing your files…', 'Inihahanda ang mga file…'))
     try {
       const res = await fetch('/api/worksheets/month?' + query + '&lang=' + lang + '&view=' + copy, { signal: controller.signal })
-      const type = copy === 'both' ? 'application/zip' : 'application/pdf'
+      const type = copy === 'both' || copy === 'all' ? 'application/zip' : 'application/pdf'
       if (!res.ok || !res.headers.get('content-type')?.startsWith(type)) throw Error()
       const blob = await res.blob()
       if (controller.signal.aborted) return
@@ -52,10 +58,10 @@ export function MonthDownloads({ packet, days, heading, change }: {
   }
 
   return <section class="month-downloads" aria-labelledby="packet-title">
-    <h3 id="packet-title">{tr('Monthly worksheets', 'Buwanang pagsasanay')}</h3>
+    <h3 id="packet-title">{tr('Monthly worksheets and lesson plans', 'Buwanang pagsasanay at mga plano ng aralin')}</h3>
     <p><strong>{gradeName(packet.stage)} · {heading}</strong> · <span aria-live="polite">{tr(
-      `${papers.length - tests} practice sheets and ${tests} unit tests`,
-      `${papers.length - tests} pagsasanay at ${tests} pagsusulit`,
+      `${lessons} daily lessons, ${papers.length - tests} practice sheets and ${tests} unit tests`,
+      `${lessons} aralin, ${papers.length - tests} pagsasanay at ${tests} pagsusulit`,
     )}</span></p>
     <div class="packet-options">
       <label><input type="checkbox" checked={weekends} onChange={e => change({ weekends: e.currentTarget.checked, extra, size })} />
@@ -67,18 +73,23 @@ export function MonthDownloads({ packet, days, heading, change }: {
       </select></label>
     </div>
     <div class="packet-files">
-      {(['paper', 'key'] as const).map(copy => <div key={copy}>
+      {files.map(([copy, label, preview]) => <div key={copy}>
         <button class={'btn' + (copy === 'key' ? ' alt' : '')} aria-disabled={!!busy} onClick={() => download(copy)}>
-          <Icon n="download" /><span><span class="visually-hidden">{tr('Download', 'I-download')} </span>{copy === 'paper' ? tr('Student worksheets', 'Pagsasanay ng mag-aaral') : tr('Teacher answer keys', 'Mga susi sa pagwawasto')} · PDF</span>
+          <Icon n="download" /><span><span class="visually-hidden">{tr('Download', 'I-download')} </span>{label} · PDF</span>
         </button>
-        <Link class="link" href={'/worksheet/month?' + query + '&view=' + copy}>
-          <Icon n="print" />{copy === 'paper' ? tr('Preview and print worksheets', 'Tingnan at i-print ang mga pagsasanay') : tr('Preview and print keys', 'Tingnan at i-print ang mga susi')}
+        <Link class="link" href={packetRoute(copy) + '?' + query + '&view=' + copy}>
+          <Icon n="print" />{preview}
         </Link>
       </div>)}
     </div>
-    <button class="link packet-zip" aria-disabled={!!busy} onClick={() => download('both')}><Icon n="download" />
-      {tr('Download both PDFs in one ZIP', 'I-download ang dalawang PDF sa iisang ZIP')}
-    </button>
+    <div class="packet-bundles">
+      <button class="link packet-all" aria-disabled={!!busy} onClick={() => download('all')}><Icon n="download" />
+        {tr('Download all three PDFs in one ZIP', 'I-download ang tatlong PDF sa iisang ZIP')}
+      </button>
+      <button class="link packet-zip" aria-disabled={!!busy} onClick={() => download('both')}><Icon n="download" />
+        {tr('Worksheets and keys only · ZIP', 'Mga pagsasanay at susi lang · ZIP')}
+      </button>
+    </div>
     <p class="packet-status" role="status">{status}</p>
   </section>
 }

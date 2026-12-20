@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { unzipSync } from 'fflate'
 import { STAGES } from '../src/lib/skills.js'
-import { packetDays, packetFilename, packetPapers, packetQuery, readPacket, type Packet } from '../src/lib/month-packet.js'
+import { packetDays, packetFilename, packetPapers, packetQuery, packetWeeks, readPacket, type Packet } from '../src/lib/month-packet.js'
 import { monthlyDownloads } from './month-packet.js'
 
 const options: Packet = {
@@ -73,4 +73,47 @@ test('reject unknown grades, dates, sizes, languages and copies before starting 
     assert.equal(response.status, 400)
   }
   assert.equal(calls, 0)
+})
+
+test('weekly plans follow the printed sets across partial weeks, leap day and course restarts', () => {
+  for (const { id: stage } of STAGES) {
+    for (const month of ['2026-12', '2027-01', '2028-02', '2028-04']) {
+      for (const weekends of [false, true]) for (const extra of [false, true]) {
+        const packet = { ...options, stage, month, weekends, extra }
+        const weeks = packetWeeks(packet)
+        const days = packetDays(packet)
+        assert.deepEqual(weeks.flat().flatMap(s => s.papers), packetPapers(days, packet))
+        assert.deepEqual(weeks.flat().map(s => s.day), days.filter(d => !d.optional || weekends))
+        for (const week of weeks) {
+          assert.equal(new Set(week.map(s => s.day.unit.id)).size, 1)
+          assert.ok(week.every((s, i) => s.day.weekday === week[0].day.weekday + i))
+          assert.ok(week.every(s => s.papers.length === (extra ? 2 : 1)))
+        }
+      }
+    }
+  }
+  const friday = packetWeeks({ ...options, month: '2027-01' })[0]
+  assert.equal(friday.length, 1)
+  assert.equal(friday[0].day.weekday, 4)
+  assert.equal(friday[0].papers[0].test, true)
+  const weekend = packetWeeks({ ...options, month: '2028-04', weekends: true })[0]
+  assert.deepEqual(weekend.map(s => s.day.weekday), [5, 6])
+})
+
+test('lesson plans download on their own or with matching student and teacher PDFs', async () => {
+  const api = monthlyDownloads(async (packet, lang, view) =>
+    Buffer.from(JSON.stringify({ view, lang, packet })))
+  const packet = { ...options, size: 'Letter', weekends: true, extra: true } as const
+  const endpoint = '/worksheets/month?' + packetQuery(packet) + '&lang=en&view='
+  const bundle = await api.request(endpoint + 'all')
+  assert.equal(bundle.headers.get('content-type'), 'application/zip')
+  const files = unzipSync(new Uint8Array(await bundle.arrayBuffer()))
+  assert.equal(Object.keys(files).length, 3)
+  for (const copy of ['plans', 'key', 'paper'] as const) {
+    const filename = packetFilename(packet, 'en', copy)
+    const response = await api.request(endpoint + copy)
+    assert.equal(response.headers.get('content-type'), 'application/pdf')
+    assert.deepEqual(new Uint8Array(await response.arrayBuffer()), files[filename])
+    assert.deepEqual(JSON.parse(Buffer.from(files[filename]).toString()), { view: copy, lang: 'en', packet })
+  }
 })

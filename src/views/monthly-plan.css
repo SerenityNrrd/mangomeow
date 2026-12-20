@@ -33,15 +33,19 @@
 .packet-options label{cursor:pointer;min-height:44px;margin:0;font-size:1rem}
 .packet-options input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--leaf)}
 .packet-options select{background:var(--card);min-height:44px;width:auto;padding:.4rem;border:1px solid var(--ink);border-radius:10px}
-.packet-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.packet-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .packet-files>div{display:grid;align-content:start;gap:8px;text-align:center;background:var(--card);padding:16px 12px 6px;border-radius:14px}
-.packet-files :is(.btn,.link),.month-downloads .packet-zip{white-space:normal;justify-content:center;min-width:0;max-width:100%;font-size:1rem}
+.packet-files :is(.btn,.link),.packet-bundles .link{white-space:normal;justify-content:center;min-width:0;max-width:100%;font-size:1rem}
 .packet-files .btn{padding:10px 12px}
-.month-downloads .packet-zip{display:flex;margin:12px auto 0;cursor:pointer;font-weight:650}
+.packet-bundles{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-top:12px}
+.packet-bundles .link{cursor:pointer;font-weight:650}
+.packet-files>div{grid-template-rows:1fr auto}
+.packet-files .link{font-size:.94rem}
+.packet-files .btn{min-height:60px}
 .month-downloads [aria-disabled=true]{cursor:progress}
 .packet-status{text-align:center;font-weight:600}
 .packet-status:empty{margin:0}
-@container (max-width: 670px){
+@container (max-width: 810px){
   .packet-files{grid-template-columns:1fr}
   .packet-options{align-items:flex-start;flex-direction:column}
   .packet-options label{flex-wrap:nowrap}

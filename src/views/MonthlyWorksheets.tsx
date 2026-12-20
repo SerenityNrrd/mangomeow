@@ -4,26 +4,8 @@ import { useCopy } from '../Language'
 import { Icon } from '../Sketch'
 import { engineFor } from '../lessons/engines'
 import { packetDays, packetPapers, packetQuery, readPacket, type Copy, type Packet } from '../lib/month-packet'
-import { savedPacks, type Pack } from '../lib/packs'
+import { loadMonth } from '../lib/packet-content'
 import { Paper, PaperDate } from './Worksheet'
-
-// One fetch per pack, even if a unit appears on every day of several weeks.
-// Prefer the current edition used by the PDF server. Saved packs work offline.
-async function loadMonth(papers: ReturnType<typeof packetPapers>) {
-  const ids = [...new Set(papers.map(p => p.unit.pack!))]
-  const packs = await Promise.all(ids.map(async id => {
-    try {
-      const response = await fetch('/packs/' + id + '.json')
-      if (!response.ok) throw Error()
-      return await response.json() as Pack
-    } catch {
-      return savedPacks()[id]?.pack
-    }
-  }))
-  const contents = Object.assign({}, ...packs.map(pack => pack?.lessons))
-  if (papers.some(({ unit }) => !contents[unit.id] || !engineFor(unit))) throw Error('Incomplete month')
-  return contents
-}
 
 export default function MonthlyWorksheets() {
   const { tr } = useCopy()
@@ -52,6 +34,7 @@ function Preview({ packet, view }: { packet: Packet; view: Copy }) {
 
   useEffect(() => {
     let active = true
+    if (papers.some(({ unit }) => !engineFor(unit))) { setState('failed'); return }
     loadMonth(papers).then(data => { if (active) setContents(data) })
       .catch(() => { if (active) setState('failed') })
     return () => { active = false }

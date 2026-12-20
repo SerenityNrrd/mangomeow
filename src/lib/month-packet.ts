@@ -10,7 +10,10 @@ export interface Packet {
   size: 'A4' | 'Letter'
 }
 export type Copy = 'paper' | 'key'
-export type Download = Copy | 'both'
+export type PacketFile = Copy | 'plans'
+export type Download = PacketFile | 'both' | 'all'
+
+export const packetRoute = (copy: PacketFile) => copy === 'plans' ? '/plan' : '/worksheet/month'
 
 export function packetQuery(p: Packet) {
   return new URLSearchParams({
@@ -38,16 +41,36 @@ export function packetDays(p: Packet) {
 }
 
 /** Keep the planner's actual units, test dates and set numbers, even in partial weeks. */
-export function packetPapers(days: CalendarDay[], { weekends, extra }: Pick<Packet, 'weekends' | 'extra'>) {
-  return days.filter(day => weekends || !day.optional).flatMap(({ date, unit, set, test, review, extraSet }) => {
+type Selection = Pick<Packet, 'weekends' | 'extra'>
+function sessions(days: CalendarDay[], { weekends, extra }: Selection) {
+  return days.filter(day => weekends || !day.optional).map(day => {
+    const { date, unit, set, test, review, extraSet } = day
     const papers = [{ date, unit, set, test, extra: false }]
     if (extra) papers.push({ date, unit: review, set: extraSet, test: false, extra: true })
-    return papers
+    return { day, papers }
   })
+}
+
+export function packetPapers(days: CalendarDay[], options: Selection) {
+  return sessions(days, options).flatMap(session => session.papers)
+}
+
+// Use the actual weekday for the lesson index. A month may open on test day,
+// or with only optional weekend practice from the previous teaching week.
+export function packetWeeks(packet: Packet) {
+  const weeks: ReturnType<typeof sessions>[] = []
+  for (const session of sessions(packetDays(packet), packet)) {
+    if (!weeks.length || session.day.weekday === 0) weeks.push([])
+    weeks[weeks.length - 1].push(session)
+  }
+  return weeks
 }
 
 export function packetFilename(p: Packet, lang: string, copy: Download) {
   const grade = p.stage.replace(/^g/, 'grade-')
-  const kind = copy === 'key' ? 'teacher-keys.pdf' : copy === 'paper' ? 'student-worksheets.pdf' : 'worksheets-and-keys.zip'
+  const kind = {
+    key: 'teacher-keys.pdf', paper: 'student-worksheets.pdf', plans: 'lesson-plans.pdf',
+    both: 'worksheets-and-keys.zip', all: 'plans-worksheets-and-keys.zip',
+  }[copy]
   return `MangoMeow-${grade}-${p.month}-${lang}-${p.size}${p.weekends ? '-weekends' : ''}${p.extra ? '-extra' : ''}-${kind}`
 }

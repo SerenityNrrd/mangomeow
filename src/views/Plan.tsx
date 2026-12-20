@@ -9,19 +9,8 @@ import { unitContent } from '../lib/packs'
 import { planOf, filPlan } from '../lib/plan-maker'
 import type { Plan } from '../lib/plans'
 import { SKILLS, skillById, STAGES, type Subject } from '../lib/skills'
-
-const planLabels: Record<string, string> = {
-  Mathematics: 'Matematika', Science: 'Agham', English: 'Ingles',
-  'Language and early literacy (English)': 'Wika at panimulang pagbasa at pagsulat (Ingles)',
-  'Reading and Literacy (English)': 'Pagbasa at pagsulat (Ingles)',
-  'Reading and Literacy (Filipino)': 'Pagbasa at pagsulat (Filipino)',
-  'Literacy (Filipino)': 'Pagbasa at pagsulat (Filipino)', 'Literacy (English)': 'Pagbasa at pagsulat (Ingles)',
-  'Real things': 'Mga tunay na bagay', 'Write it': 'Isulat ito', 'Draw it': 'Iguhit ito',
-  'Show mastery': 'Ipakita ang natutuhan', 'Reteach and stretch': 'Balikan at palawakin',
-  'Show me': 'Ipakita mo', Explore: 'Tuklasin', 'See, say, spell': 'Tingnan, bigkasin, baybayin',
-  'Read in sentences': 'Basahin sa pangungusap', 'Write sentences': 'Sumulat ng mga pangungusap',
-  'Write and practise': 'Sumulat at magsanay', 'Write about your week': 'Sumulat tungkol sa linggo mo',
-}
+import { MonthlyPlans } from './MonthlyPlans'
+import { planLabels } from '../lib/plan-labels'
 
 const DAYS = [1, 2, 3, 4, 5]
 
@@ -127,6 +116,10 @@ function Sheet({ title, sub, id, plan, level }: { title: string; sub: string; id
 }
 
 export default function PlanPage() {
+  return new URLSearchParams(location.search).has('month') ? <MonthlyPlans /> : <WeeklyPlan />
+}
+
+function WeeklyPlan() {
   const { tr, message, skillTitle, skillSub, gradeName, ages } = useCopy()
   const SUBJECTS: [Subject, string][] = [['math', tr('Mathematics', 'Matematika')], ['read', tr('English', 'Ingles')], ['fil', 'Filipino'], ['sci', tr('Science', 'Agham')]]
   const id = new URLSearchParams(location.search).get('unit') ?? ''
@@ -149,7 +142,7 @@ export default function PlanPage() {
         <div class="illustrated-heading"><Drawing name="lab" /></div>
         <h1 class="h2">{tr('Weekly lesson plans', 'Mga lingguhang plano ng aralin')}</h1>
         <p>{tr('One ready plan per unit in DepEd\'s ILAW format: Intentions, Learning experience, Assessment and Ways forward, across Day 1 to Day 5. Type in your name, section and what you know about your learners, then print.', 'Bawat aralin ay may plano sa pormat na ILAW ng DepEd para sa limang araw. Kasama ang mga layunin, karanasan sa pagkatuto, pagtataya at mga susunod na hakbang. Ilagay ang pangalan, seksiyon at alam mo tungkol sa mga mag-aaral, saka i-print.')}</p>
-        <p><Link href="/curriculum#calendar">{tr('Plan every weekday by month', 'Planuhin ang mga araw ng pasok bawat buwan')}</Link></p>
+        <p><Link class="btn" href="/curriculum#calendar">{tr('Download a month of lesson plans', 'I-download ang isang buwang plano ng aralin')}</Link></p>
         {STAGES.filter(st => SKILLS.some(s => s.stage === st.id && s.lesson)).map(st => (
           <div key={st.id}>
             <h2>{gradeName(st.id)} <span class="note">{ages(st.ages)}</span></h2>
@@ -178,6 +171,7 @@ export default function PlanPage() {
         <div class="row-actions">
           <button class="btn" disabled={!plan} onClick={() => { try { print() } catch { /* printing blocked */ } }}>{tr('Print', 'I-print')}</button>
           <Link href={`/worksheet?unit=${skill.id}`} class="btn alt">{tr('Worksheet for this unit', 'Pagsasanay para sa araling ito')}</Link>
+          <Link href={'/curriculum?grade=' + skill.stage + '#calendar'} class="btn alt">{tr('Monthly lesson plans', 'Buwanang plano ng aralin')}</Link>
           <Link href="/plan" class="btn alt">{tr('All lesson plans', 'Lahat ng plano ng aralin')}</Link>
         </div>
         {err && <p class="err" role="alert">{message(err)}</p>}

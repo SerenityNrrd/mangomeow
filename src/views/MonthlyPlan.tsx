@@ -5,8 +5,9 @@ import { Link } from '../app'
 import { unitContent } from '../lib/packs'
 import type { Plan } from '../lib/plans'
 import { dayNumber, monthPlan, type CalendarDay } from '../lib/schedule'
-import { STAGES, isYoung, type Stage } from '../lib/skills'
+import { STAGES, type Stage } from '../lib/skills'
 import { getLearner, learnerStage } from '../lib/store'
+import { dayChallenge, phaseLabels } from '../lib/plan-labels'
 import { readPacket } from '../lib/month-packet'
 import { MonthDownloads, type PrintOptions } from './MonthDownloads'
 import './monthly-plan.css'
@@ -30,16 +31,6 @@ function Session({ day }: { day: CalendarDay }) {
     return () => { active = false }
   }, [unit.id, lang, optional])
   const session = plan?.days[weekday]
-  const challenges = isYoung(unit.stage) ? [
-    tr('Show one answer with toys. Ask a grown-up to copy what you did.', 'Ipakita ang isang sagot gamit ang laruan. Ipagaya ito sa nakatatanda.'),
-    tr('Draw an example. Point to each part and name it.', 'Gumuhit ng halimbawa. Ituro at pangalanan ang bawat bahagi.'),
-    tr('Let a puppet make one mistake. Show it how to fix it.', 'Hayaang magkamali ang papet. Ipakita kung paano ito itatama.'),
-  ] : [
-    tr('Choose one answer. Explain your reasoning and give a second example.', 'Pumili ng isang sagot. Ipaliwanag at magbigay ng isa pang halimbawa.'),
-    tr('Write a similar question. Give it to a partner and check their answer together.', 'Gumawa ng kahawig na tanong. Ipasagot sa kapareha at sabay na suriin ang sagot.'),
-    tr('Show a common mistake, then explain the clue or step that fixes it.', 'Magpakita ng karaniwang pagkakamali. Ipaliwanag kung paano ito itatama.'),
-    tr('Find a real example at home or in class. Draw or describe how it connects to the lesson.', 'Humanap ng halimbawa sa bahay o klase. Iguhit o ilarawan ang kaugnayan nito sa aralin.'),
-  ]
   return (
     <div class="session">
       <p><b>{skillTitle(unit)}</b> · {optional ? tr('Optional practice', 'Opsiyonal na pagsasanay') : tr(`Day ${weekday + 1}`, `Araw ${weekday + 1}`)}</p>
@@ -54,7 +45,7 @@ function Session({ day }: { day: CalendarDay }) {
             <p><b>{tr('Check learning', 'Pagtataya')}</b> · {session.check}</p>
           </details>
         </> : <p role="status">{plan === null ? tr('Lesson notes are unavailable. Try the weekly plan when online.', 'Hindi makuha ang tala. Buksan ang plano kapag may internet.') : tr('Loading lesson…', 'Kinukuha ang aralin…')}</p>}
-      <p><b>{tr('Extra challenge', 'Dagdag na hamon')}</b> · {challenges[Math.abs(day.cycle + weekday) % challenges.length]}</p>
+      <p><b>{tr('Extra challenge', 'Dagdag na hamon')}</b> · {dayChallenge(day, tr)}</p>
       <div class="row-actions">
         <Link class="btn" href={sheet(unit.id, set, test)}>{test ? tr('Unit test', 'Pagsusulit') : tr('Worksheet', 'Pagsasanay')} · {set}</Link>
         {!optional && <Link class="btn alt" href={'/plan?unit=' + unit.id}>{tr('Weekly plan', 'Lingguhang plano')}</Link>}
@@ -101,8 +92,7 @@ export function MonthlyPlan() {
   const locale = tr('en-PH', 'fil-PH')
   const heading = selected.toLocaleDateString(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' })
   const full = (date: number) => civilDate(date).toLocaleDateString(locale, { dateStyle: 'full', timeZone: 'UTC' })
-  const labels = tr(['Explore', 'Together', 'Practice', 'Test 1', 'Test 2', 'Optional', 'Optional'],
-    ['Tuklas', 'Sabay', 'Sanay', 'Pagsubok 1', 'Pagsubok 2', 'Opsiyonal', 'Opsiyonal'])
+  const labels = phaseLabels(tr)
   return (
     <section class="month-plan" id="calendar" aria-labelledby="calendar-title">
       <h2 id="calendar-title">{tr('Monthly lesson plan', 'Buwanang plano ng aralin')}</h2>
