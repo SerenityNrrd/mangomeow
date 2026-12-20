@@ -9,6 +9,7 @@ import { helperClip, helperLines, type HelperLine } from '../lib/helperVoice'
 import { alphabet, storyFor, type Story } from '../lib/mango'
 import { stopSpeaking } from '../lib/speak'
 import { clipUrl, recordingUrl, type Lang } from '../lib/voice'
+import { CharacterArt } from './CharacterArt'
 import './resources.css'
 
 const pageSize = 12
@@ -98,6 +99,12 @@ export default function Resources() {
   const lineLabel = { intro: tr('Introduction', 'Pagpapakilala'), cheer: tr('Correct answer', 'Tamang sagot'), encourage: tr('Try again', 'Subukan ulit') }
 
   useLayoutEffect(() => {
+    // A shared section link can arrive before this lazy page has rendered.
+    if (location.hash === '#audio' || location.hash === '#characters') {
+      const heading = document.getElementById(location.hash.slice(1))
+      heading?.focus({ preventScroll: true })
+      heading?.scrollIntoView()
+    }
     const player = audio.current!
     const hide = () => { if (document.hidden) player.pause() }
     document.addEventListener('visibilitychange', hide)
@@ -132,12 +139,14 @@ export default function Resources() {
   return <section class="recordings page-row">
     <header class="rec-intro">
       <div>
-        <h1>{tr('Shady’s audio', 'Mga rekording ni')}{' '}<span>{tr('library', 'Shady')}<Marker /></span></h1>
-        <p>{tr('Listen together or save an MP3 to use at home or in class.', 'Sabay na makinig o mag-save ng MP3 para sa bahay o klase.')}</p>
-        <div class="rec-links">
+        <h1>{tr('Resource', 'Mga')}{' '}<span>{tr('kit', 'kagamitan')}<Marker /></span></h1>
+        <p>{tr('Download pictures and recordings for home or class.', 'Mag-download ng mga larawan at rekording para sa bahay o klase.')}</p>
+        <nav class="rec-links" aria-label={tr('Resources', 'Mga kagamitan')}>
+          <a href="#characters"><Icon n="picture" />{tr('Character art', 'Mga larawan')}</a>
+          <a href="#audio"><Icon n="speaker" />{tr('Audio library', 'Mga rekording')}</a>
           <Link href="/worksheet"><Icon n="print" />{tr('Worksheets', 'Pagsasanay')}</Link>
           <Link href="/plan"><Icon n="book" />{tr('Lesson plans', 'Mga plano')}</Link>
-        </div>
+        </nav>
       </div>
       <div class="rec-sketch" aria-hidden="true">
         <svg viewBox="0 0 110 90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6">
@@ -147,7 +156,9 @@ export default function Resources() {
       </div>
     </header>
 
-    <div class="rec-tools" role="search" aria-label={tr('Audio library', 'Mga rekording')}>
+    <CharacterArt />
+    <h2 class="kit-heading" id="audio" tabIndex={-1}>{tr('Audio library', 'Mga rekording')}</h2>
+    <div class="rec-tools" role="search" aria-labelledby="audio">
       <label>{tr('Search recordings', 'Maghanap ng rekording')}
         <input type="search" value={query} placeholder={tr('Try “mango”', 'Gaya ng “pusa”')}
           onInput={e => { changePage(); setQuery(e.currentTarget.value) }} />
@@ -159,11 +170,11 @@ export default function Resources() {
           ...Object.fromEntries(Object.keys(types).map(key => [key, typeLabel(key as keyof typeof types)])) }} />
     </div>
     <div class="rec-summary">
-      <h2 ref={results} tabIndex={-1} aria-live="polite" aria-atomic="true">
+      <h3 ref={results} tabIndex={-1} aria-live="polite" aria-atomic="true">
         {matches.length ? (matches.length <= pageSize ? '' : count(start + 1) + '–' + count(end) + tr(' of ', ' sa ')) +
           count(matches.length) + tr(matches.length === 1 ? ' recording' : ' recordings', ' rekording')
           : tr('No recordings found', 'Walang nakitang rekording')}
-      </h2>
+      </h3>
       {(query || language || type) && <button type="button" onClick={() => {
         setQuery(''); setLanguage(''); setType(''); changePage(0, true)
       }}>{tr('Clear filters', 'Alisin ang mga filter')}</button>}

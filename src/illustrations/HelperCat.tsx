@@ -198,31 +198,36 @@ function Zora() {
 
 function Teo() {
   return (
-    <g transform="translate(10 5)">
-      <g class="helper-tail" transform-origin="156 204">
-        <path fill="#f6c580" d="M147 196Q183 205 198 181C211 158 174 128 188 103C197 86 219 91 218 103Q217 109 206 110C184 121 243 167 209 199Q196 215 150 212Z"/>
-        <path fill="#654135" d="M188 103C197 86 219 91 218 103Q217 109 206 110L201 115L199 107L194 112L192 105Z"/>
-        <path stroke="#b87544" stroke-width="4" d="M199 132L192 135M204 143L197 146"/>
+    <g transform="translate(6 0) scale(1.12)" stroke-width="2.65">
+      {/* A ringed tail, white sneakers and matching laces. */}
+      <g class="helper-tail" transform-origin="146 198">
+        <path fill="#f6c580" d="M136 186Q174 212 204 179C226 154 250 164 247 181C246 191 237 194 230 187Q225 181 216 193Q180 230 136 205Z"/>
+        <path fill="#654135" d="M209 174C231 155 250 165 247 181Q244 197 230 187Q225 182 219 189L220 182L214 183L216 178Z"/>
+        <path stroke="#b87544" stroke-width="4.5" d="M199 187L206 194M187 195L193 202"/>
       </g>
-      {/* One knee high, the back heel kicked up. */}
-      <path fill="#f6c580" d="M126 207Q107 187 75 204L53 244L75 257L95 226L126 236ZM143 216L198 258Q205 263 237 217L216 204L198 229L174 195Z"/>
-      <path fill="#fffdf6" d="M65 225L87 239L74 260L50 245ZM207 216L226 233L240 213L220 197Z"/>
-      <path stroke="#db3040" d="M65 232L81 242M214 215L227 226"/>
-      <path fill="#fffdf6" d="M54 239L80 254Q75 272 61 281L15 253Q20 237 37 242ZM220 201Q225 190 240 192Q262 208 265 242Q250 252 239 236L230 228Q236 216 220 201Z"/>
-      <path fill="#ec3340" d="M18 248L66 276L61 282L14 254ZM236 192Q256 211 260 244L267 242Q262 213 242 191Z"/>
-      <path stroke-width="2.2" d="M45 242L42 250M53 243L50 254M236 222L245 219M240 230L249 228"/>
-      <path fill="#253451" d="M100 175L76 199L98 234L122 229L149 248L186 212L165 172Z"/>
-      <path stroke="#fffdf6" stroke-width="3.5" d="M85 202L99 226M150 239L177 213"/>
-      <path fill="#f6c580" d="M68 128L47 155L32 135L12 146C29 198 64 183 85 147ZM161 130Q181 139 203 154L228 142L237 161Q197 197 155 158Z"/>
-      <path fill="#fffdf6" d="M15 154L37 142L44 154L24 168ZM210 149L219 168L233 164L224 142Z"/>
-      <path stroke="#db3040" d="M22 158L38 150M219 150L225 163"/>
-      <path fill="#ed293b" d="M70 124L97 105L146 98L194 138L174 164L156 151L179 190Q123 189 102 211L81 154L68 161L50 134Z"/>
-      <path stroke="#fff5dc" stroke-width="4" d="M57 134L69 153M175 155L186 140M86 118L115 138L136 110"/>
-      <path fill="#fff5dc" stroke="none" d="M100 151L129 143L131 149L124 182L115 185L122 152L102 158Z"/>
-      <path stroke-width="2" d="M81 154L78 142M156 151L149 140M104 202Q126 185 168 184"/>
+      <path fill="#f6c580" d="M75 194L67 232L92 237L106 199M120 196L135 237L159 228L148 186"/>
+      <path fill="#fffdf6" d="M67 213L95 219L90 237L62 234ZM130 217L157 211L163 229L134 236Z"/>
+      <path stroke="#db3040" stroke-width="3" d="M71 219L91 223M136 221L154 217"/>
+      <path fill="#fffdf6" d="M97 227Q85 231 75 224C61 219 39 227 39 243Q44 249 93 247Q99 240 97 227ZM131 228Q141 232 154 224C170 218 190 228 190 243Q182 249 136 247Q130 242 131 228Z"/>
+      <path fill="#ed3443" stroke-width="2.3" d="M95 238L82 237L71 226L61 226L78 242L96 242ZM133 238L146 237L157 226L167 226L150 242L134 242Z"/>
+      <path stroke-width="2.1" d="M40 241L95 242M56 226L61 231M50 229L54 234M134 242H189M173 226L168 231M179 229L175 234"/>
+      {/* Sports kit and striped wristbands. */}
+      <path fill="#263447" d="M75 176L60 202Q76 217 104 213L111 198L119 213Q143 213 164 201L147 173Z"/>
+      <path stroke="#fffdf6" stroke-width="2.8" d="M75 190L70 201M148 190L154 200"/>
+      <path fill="#f6c580" d="M52 130Q33 157 29 146L11 151Q16 201 68 158L175 155Q195 159 191 126L172 124Q173 144 163 123Z"/>
+      <path fill="#fffdf6" d="M13 159Q26 163 37 148L43 157Q37 171 21 171ZM169 142L166 126L189 125L192 141Z"/>
+      <path stroke="#db3040" stroke-width="3.4" d="M21 165Q32 165 37 156M172 133L187 132"/>
+      <path fill="#ed293b" d="M82 108Q52 110 39 141L62 159L72 149L65 183Q107 199 154 183L149 148L160 158L181 137Q167 110 137 109Z"/>
+      <path fill="#b41e34" stroke="none" d="M73 148L85 173L81 181L69 181ZM148 150L140 174L145 182L152 181Z"/>
+      <path stroke-width="2" d="M72 149L74 139M149 148L146 136M81 181Q113 189 143 179"/>
+      <path stroke="#fff5dc" stroke-width="4" d="M47 138L62 150M160 149L172 137M88 118L110 135L132 118"/>
+      <path fill="#fff5dc" stroke="none" d="M99 144H122V149L110 173H102L114 150H99Z"/>
+      <g class="helper-head" transform-origin="111 112">
+        <g transform="translate(11 -6) scale(.92)" stroke-width="2.65"><HelperFace id="badminton"/></g>
+      </g>
       {/* A single wrist pivot keeps the palm, racket and curled fingers together. */}
-      <g class="helper-racket" transform-origin="233 148">
-        <g transform="translate(241 147) rotate(8)">
+      <g class="helper-racket" transform-origin="177 141">
+        <g transform="translate(181 131) rotate(27)">
           <path fill="#fff7e5" d="M-5 16Q-15 16-17 7Q-23-3-15-12L5-9L12 9Q9 16-5 16Z"/>
           <path stroke-width="5" d="M0-50V24"/>
           <path stroke="#ffcc53" stroke-width="2" d="M0-47V-21"/>
@@ -241,24 +246,19 @@ function Teo() {
           <path fill="#fff7e5" d="M-17 7Q-23-3-15-12C-12-16-7-16-4-12L2-5C6 1 1 6-4 3L-10-1"/>
         </g>
       </g>
+      {/* Raised thumb. */}
+      <g class="helper-thumb" transform-origin="28 150">
+        <path fill="#fff7e5" d="M13 156Q3 144 15 132L22 126Q23 107 31 109Q42 110 37 128Q54 128 50 139Q54 148 47 152Q46 159 35 158Q23 164 13 156Z"/>
+        <path stroke-width="2.3" d="M50 139L38 138M47 152L36 149M37 128Q31 128 29 133"/>
+      </g>
       {/* A feather shuttle in flight. */}
-      <g class="helper-shuttle" transform-origin="198 52">
-        <g transform="translate(198 52) rotate(22)">
+      <g class="helper-shuttle" transform-origin="33 50">
+        <g transform="translate(32 53) rotate(-37)">
           <path fill="#fffdf6" stroke-width="2.4" d="M-7 1L-17 -23Q-16 -30 -9 -27Q-5 -33 0 -29Q5 -33 9 -27Q17 -30 17 -23L7 1Z"/>
           <path stroke-width="1.5" d="M-8 -26L-3 -3M8 -26L3 -3M0 -28V-3M-13 -15H13"/>
           <path fill="#ffd05a" stroke-width="2.3" d="M-8 -4H8V3C8 14 -8 14 -8 3Z"/>
           <path stroke-width="2.6" d="M-7 0H7"/>
         </g>
-      </g>
-      <g transform="translate(12 -11) scale(0.92)">
-        <g class="helper-head" transform-origin="107 135">
-          <g transform="rotate(-8 107 87)" stroke-width="2.45"><HelperFace id="badminton"/></g>
-        </g>
-      </g>
-      {/* Raised thumb. */}
-      <g class="helper-thumb" transform-origin="26 147">
-        <path fill="#fff7e5" d="M13 156Q3 144 15 132L22 126Q23 107 31 109Q42 110 37 128Q54 128 50 139Q54 148 47 152Q46 159 35 158Q23 164 13 156Z"/>
-        <path stroke-width="2.3" d="M50 139L38 138M47 152L36 149M37 128Q31 128 29 133"/>
       </g>
     </g>
   )

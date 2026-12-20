@@ -54,12 +54,12 @@
 }
 @keyframes helper-clap { 40%, 53% { transform: rotate(19deg) } }
 @keyframes helper-hit {
-  12% { transform: rotate(5deg) }
-  38% { transform: rotate(-16deg) }
+  12% { transform: rotate(7deg) }
+  38% { transform: rotate(-10deg) }
 }
 @keyframes helper-toss {
-  30% { transform: translate(6px, 4px) }
-  58% { transform: translate(-29px, -20px) rotate(-50deg) }
+  30% { transform: translate(3px, 4px) }
+  58% { transform: translate(5px, -13px) rotate(32deg) }
 }
 @keyframes helper-pulse { 50% { transform: scale(1.16) } }
 @keyframes helper-flap { 50% { transform: rotate(var(--turn)) } }

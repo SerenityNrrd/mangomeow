@@ -33,6 +33,24 @@ test('the helpers share the original face outline from Shady’s icon', () => {
   assert.ok(outline && face.includes(outline))
 })
 
+test('the resource kit includes standalone SVG and 1200px RGBA PNG files for Shady and every helper', () => {
+  const names = ['Shady', ...helpers.map(cat => cat.name)]
+  const directory = 'downloads/characters/'
+  const expected = names.flatMap(name => [name + '.png', name + '.svg'])
+  assert.deepEqual(readdirSync(directory).filter(file => !file.startsWith('.')).sort(), expected.sort())
+  for (const name of names) {
+    const svg = readFileSync(directory + name + '.svg', 'utf8')
+    assert.match(svg, /<svg [^>]*xmlns="http:\/\/www.w3.org\/2000\/svg"/)
+    assert.ok(svg.includes('<title>' + name))
+    assert.doesNotMatch(svg, /<script|<image|href="(?!#)/)
+    const png = readFileSync(directory + name + '.png')
+    assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a')
+    assert.equal(png.readUInt32BE(16), 1200)
+    assert.equal(png.readUInt32BE(20), 1200)
+    assert.equal(png[25], 6, name + ' needs an alpha channel')
+  }
+})
+
 test('only the chosen helpers have bilingual introductions, cheers and encouragement', () => {
   assert.deepEqual(Object.keys(helperVoices).sort(), helpers.map(h => h.id).sort())
   assert.deepEqual(helpers.map(h => helperVoices[h.id].voice), ['Zephyr', 'Puck', 'Leda', 'Achird', 'Laomedeia', 'Charon', 'Aoede'])

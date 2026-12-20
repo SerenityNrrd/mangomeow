@@ -1,0 +1,53 @@
+import { useCopy } from '../Language'
+import { Icon } from '../Sketch'
+import { helpers } from '../lib/helpers'
+
+// Shady is available for download but stays out of the lesson helper picker.
+const characters = [...helpers, { id: 'shady', name: 'Shady', en: 'Mascot', fil: 'Maskot' }] as const
+const descriptions: Record<typeof characters[number]['id'], [string, string]> = {
+  round: ['A braided gray cat holding a ladybug and a magnifying glass.', 'Abuhing pusang may tirintas, hawak ang isang kulisap at lente.'],
+  playful: ['A kitten jumping with a sandwich and flashing a peace sign.', 'Tumatalong kuting na may hawak na sandwich at nagpapakita ng peace sign.'],
+  typing: ['A white cat in headphones at a colorful keyboard.', 'Puting pusang naka-headphones sa harap ng makulay na keyboard.'],
+  badminton: ['A cat in a red jersey standing with a badminton racket and giving a thumbs-up.', 'Nakatayong pusang nakapulang uniporme, hawak ang raketa at nakataas ang hinlalaki.'],
+  tiny: ['A winking cat in a bow tie holding a film clapperboard.', 'Kumukindat na pusang may bow tie at hawak na klaketa.'],
+  lab: ['A kitten in glasses and an atom T-shirt drawing a cube.', 'Kuting na nakasalamin at may atom sa damit, gumuguhit ng hugis-kahon.'],
+  guide: ['A cat carrying a map and a yellow flag with a paw print.', 'Pusang may dalang mapa at dilaw na bandilang may bakas ng paa.'],
+  shady: ['A seated orange tabby with green eyes and black glasses.', 'Nakaupong pusang kulay kahel na may berdeng mata at itim na salamin.'],
+}
+
+export function CharacterArt() {
+  const { lang, tr } = useCopy()
+  return <section class="kit-art" aria-labelledby="characters">
+    <div class="kit-toolbar">
+      <div>
+        <h2 class="kit-heading" id="characters" tabIndex={-1}>{tr('Character art', 'Mga larawan ng tauhan')}</h2>
+        <p>{tr('Choose a 1200 × 1200 PNG or a scalable SVG. Both have transparent backgrounds.',
+          'Pumili ng 1200 × 1200 na PNG o SVG na puwedeng lakihan. Parehong walang background.')}</p>
+      </div>
+      <a class="btn" href="/downloads/MangoMeow-cats.zip" download="MangoMeow-cats.zip">
+        <Icon n="download" />{tr('Download all (ZIP)', 'I-download lahat (ZIP)')}
+      </a>
+    </div>
+    <ul class="kit-grid" role="list">
+      {characters.map(cat => (
+        <li key={cat.id}>
+          <div class="kit-portrait">
+            <img src={'/downloads/characters/' + cat.name + '.svg'} width="160" height="160" alt={tr(...descriptions[cat.id])} />
+          </div>
+          <h3>{cat.name}</h3>
+          <p>{cat[lang]}</p>
+          <div class="kit-files">
+            {['png', 'svg'].map(format => {
+              const file = cat.name + '.' + format
+              const label = format.toUpperCase()
+              return <a key={format} href={'/downloads/characters/' + file} download={'MangoMeow-' + file}
+                aria-label={tr('Download ' + cat.name + ' as ' + label, 'I-download si ' + cat.name + ' bilang ' + label)}>
+                <Icon n="download" />{label}
+              </a>
+            })}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+}

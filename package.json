@@ -11,7 +11,7 @@
     "dev": "vite",
     "dev:server": "npm run build:server && node dist-server/server/index.js",
     "build": "npm run build:web && npm run build:server",
-    "build:web": "tsc -p tsconfig.json --noEmit && vite build && node -e \"require('fs').cpSync('packs','dist/packs',{recursive:true})\"",
+    "build:web": "tsc -p tsconfig.json --noEmit && vite build && node -e \"for (const dir of ['packs','downloads']) require('fs').cpSync(dir,'dist/'+dir,{recursive:true})\"",
     "build:server": "tsc -p tsconfig.server.json",
     "start": "node dist-server/server/index.js",
     "voices": "npm run build:server && node dist-server/scripts/voices.js",

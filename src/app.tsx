@@ -55,7 +55,7 @@ export function Link({ href, class: cls, children, onFollow }: { href: string; c
 }
 
 const titles: Record<string, string> = {
-  '/resources': 'Shady’s audio library',
+  '/resources': 'Resource kit',
   '/classroom': 'Classroom sharing', '/': classroom ? 'Classroom sharing' : 'Home', '/learn': 'Learn', '/grades': 'Lessons by grade', '/curriculum': 'Curriculum map',
   '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/teacher': classroom ? 'Share lessons' : 'Teachers', '/families': 'For grown-ups',
   '/signin': 'Sign in', '/card': 'Sign-in card', '/confirm': 'Confirm email', '/privacy': 'Privacy',
@@ -63,7 +63,7 @@ const titles: Record<string, string> = {
 }
 
 const filTitles: typeof titles = {
-  '/resources': 'Mga rekording ni Shady',
+  '/resources': 'Mga kagamitan',
   '/classroom': 'Bahaginan sa klase', '/': classroom ? 'Bahaginan sa klase' : 'Simula', '/learn': 'Mag-aral', '/grades': 'Mga aralin sa bawat baitang', '/curriculum': 'Kurikulum',
   '/try': 'Maikling aralin', '/worksheet': 'Mga pagsasanay', '/teacher': classroom ? 'Magbahagi ng mga aralin' : 'Mga guro', '/families': 'Para sa mga magulang at guro',
   '/signin': 'Mag-sign in', '/card': 'Kard sa pag-sign in', '/confirm': 'Kumpirmahin ang email', '/privacy': 'Pagkapribado',
@@ -194,7 +194,7 @@ function Footer() {
     <nav aria-label={tr('More resources', 'Iba pang sanggunian')}>
       {classroom ? <Link href="/">{tr('Classroom sharing', 'Bahaginan sa klase')}</Link> : <>
       <Link href="/teacher">{tr('Teachers', 'Mga guro')}</Link>
-      <Link href="/resources">{tr('Audio library', 'Mga rekording')}</Link>
+      <Link href="/resources">{tr('Resource kit', 'Mga kagamitan')}</Link>
       <Link href="/plan">{tr('Lesson plans', 'Mga plano')}</Link>
       <Link href="/curriculum">{tr('Curriculum map', 'Kurikulum')}</Link>
       </>}
@@ -257,7 +257,7 @@ export function App() {
         <AudioPrompt />
         {path === '/try' && !classroom
           ? <Helpers preview learnerId={getLearner()?.id}><View key={url} /></Helpers>
-          : <View key={url} />}
+          : <View key={path === '/resources' ? path : url} />}
       </main>
       <Footer />
       <div class="noprint"><A11y /></div>

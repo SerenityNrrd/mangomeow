@@ -11,7 +11,7 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 | `/teacher` | Make a class, share its 6-letter code, see each learner's mastery per skill and who needs help. Delete the class. |
 | `/signin` | Sign in on a new phone: open the QR code on the sign-in card with the camera, or type the code. Lost card: parent email recovery. |
 | `/curriculum` | The Pre-K to Grade 12 curriculum map for parents and teachers (full version with sources: [docs/CURRICULUM.md](docs/CURRICULUM.md)). |
-| `/resources` | Search Shady’s English and Filipino recordings, read story transcripts, listen or save an MP3. |
+| `/resources` | Download the character art at `#characters`. Search recordings, read transcripts and save English and Filipino MP3s at `#audio`. |
 | `/worksheet?unit=<skill>` | Printable worksheet for a unit with an answer key on page 2. New questions each time. |
 | `/plan?unit=<skill>` | One-week teacher lesson plan for a unit in DepEd's ILAW format (Intentions, Learning experience, Assessment, Ways forward, Day 1 to Day 5). Prints in landscape. The teacher types their own details into the shaded fields; those stay on the device. |
 | `/privacy` | Plain-language privacy policy (draft, needs legal review). |
@@ -97,6 +97,12 @@ A round button in the lower-left corner opens a small panel (`src/A11y.tsx`): te
 [Letter stories with Shady and Mango](docs/ALPHABET-STORIES.md) use continuous fal narration and timed captions. Open `/try?activity=mango` for the first story or select a letter with `&letter=A`. The language switch chooses the alphabet. The optional Kindergarten week one voice download includes all 54 stories.
 
 Shady uses the Sulafat voice on fal (`google/gemini-3.8-flash-tts`) for both languages, including the demos. Mango the bird is silent. The app plays the saved MP3s directly. It never sends lesson text or learner information to fal. The homepage demos save about 400 KB of recordings after startup unless voice downloads are off.
+
+### Resource kit artwork
+
+The website offers full-body illustrations of the seven helpers and Shady. Each character has a standalone SVG and a transparent 1200 × 1200 PNG in `downloads/characters/`. The gallery uses the SVGs for previews. The web build copies `downloads/` separately so the classroom app and weekly packs stay small.
+
+When the artwork changes, replace both exports for that character and rebuild the full set from the project root with `zip -j -FS downloads/MangoMeow-cats.zip downloads/characters/*.svg downloads/characters/*.png`.
 
 ### Helper voices
 
