@@ -412,7 +412,8 @@ html[data-a11y-font] .wordmark{letter-spacing:-.06em}
  html:is([data-a11y-font],[data-a11y-text],[data-a11y-spacing]) .mast .wordmark .mascot{width:54px;height:46px}
 }
 @media(max-width:390px){
- .mast .wordmark{font-size:1.12rem}
+ .mast .wordmark{font-size:1rem;gap:.15em}
+ .mast .wordmark .mascot{width:1.5em}
  .mast .lang .draw-icon{display:block;width:23px;height:23px}
  .mast .lang{min-width:38px}
  .mast .lang span{display:none}
