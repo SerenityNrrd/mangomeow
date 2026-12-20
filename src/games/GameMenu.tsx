@@ -7,6 +7,7 @@ const games = [
   ['/games/mango-links', 'Mango Links'],
   ['/games/word-trails', 'Word Trails'],
   ['/games/mango-pairs', 'Mango Pairs'],
+  ['/games/mango-pop', 'Mango Pop'],
 ] as const
 
 export function GameMenu({ current }: { current: string }) {

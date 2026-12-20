@@ -42,7 +42,7 @@ test('The Android base ships the runtime and no optional games or publisher secr
   assert.ok(files[root + 'assets/games-v1.js'])
   for (const [name, file] of Object.entries(files)) {
     assert.doesNotMatch(name, /\.(mp3|pack|pem|key)$/)
-    if (name.endsWith('.js')) assert.doesNotMatch(strFromU8(file), /mm\.(?:word-trails|mango-pairs)\.v1|data:audio\/mpeg|PRIVATE KEY/)
+    if (name.endsWith('.js')) assert.doesNotMatch(strFromU8(file), /mm\.(?:word-trails|mango-pairs|mango-pop)\.v1|data:audio\/mpeg|PRIVATE KEY/)
   }
 })
 

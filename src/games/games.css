@@ -35,7 +35,10 @@
   html[data-a11y-text] .game-menu ~ .wt .wt-stage { margin-left:44px }
   html[data-a11y-text] .game-download { padding-inline:24px }
 }
-.web-games.game-menu a { flex:1 1 0; padding:.62em .28em; overflow-wrap:anywhere }
+.web-games.game-menu a { flex:1 1 0; padding:.62em .28em; overflow-wrap:anywhere; text-wrap:balance }
 @media(max-width:525px) {
   .web-games.game-menu a { font-size:.8rem; padding:.4rem .18rem; min-height:42px }
+}
+@media(max-width:525px) {
+  html[data-a11y-text] .web-games.game-menu a { flex-basis:calc(50% - .35rem); min-height:44px }
 }

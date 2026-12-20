@@ -1,6 +1,6 @@
 # MangoMeow Games
 
-Open **Games** in MangoMeow or visit `/games/mango-links`. All three games work in English and Filipino. The classroom build includes Mango Links. No account, lesson pack or timer is required.
+Open **Games** in MangoMeow or visit `/games/mango-links`. All four games work in English and Filipino. The classroom build includes Mango Links. No account, lesson pack or timer is required.
 
 ## Mango Links with Zora
 
@@ -24,6 +24,14 @@ Six trails contain six pictures each. The first two use a 3×3 board. Later word
 Choose **Mango Pairs** under Games or visit `/games/mango-pairs`. Study the pictures and words, then choose **Flip & play**. Tap a card to hear it. Turn over one picture and one word in either order. With a keyboard, use Tab and Enter or Space. Matches stay face up and earn a mango. After a miss, choose another card to try again. **Peek** shows the whole board without costing a turn.
 
 The first four rounds have three pairs each and the last four have six. Collect 36 mangoes to finish. Replay to try for fewer turns. The game saves the deck, matches, turns and best result separately under `mm.mango-pairs.v1.en` and `mm.mango-pairs.v1.fil`.
+
+## Mango Pop
+
+Choose **Mango Pop** under Games or visit `/games/mango-pop`. Tap to fire, or hold to aim and release on the board. Move outside the board before release to cancel. You can also use the arrow buttons and **Fire**. With the board focused, use Left and Right to aim, Enter or Space to fire, S to swap and B to toggle Burst. A check on the landing guide signals that the shot will pop a group.
+
+Connect at least three matching symbols. Each pop is worth 10 points and each disconnected bubble drops for 20. A scoring shot earns another 25 points per bounce. Consecutive scoring shots multiply these points up to 5×. Clear ten bubbles to charge a Burst that pops adjacent bubbles of any shape. Clear the board for 150 points and 25 per unused shot. Running out of shots or crossing the dashed line restarts the current level on retry.
+
+There are 12 levels. The board and score persist across language changes under `mm.mango-pop.v1`. Sound effects use the device's Web Audio API and can be muted. The Android download includes the artwork and works offline.
 
 ## Android
 
