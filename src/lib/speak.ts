@@ -1,6 +1,6 @@
 // Play Mango and the selected helper in sequence. Only bulk downloads of a week's
 // recordings depend on Wi-Fi detection. Saved clips also play offline.
-import { classroom, localMedia } from './classroom'
+import { classroom, family, localMedia } from './classroom'
 import type { HelperClip } from './helperVoice'
 import { offlineRecording, savedClips, voiceDownloads } from './packs'
 import { clipUrl, recordingUrl, type Lang } from './voice'
@@ -53,7 +53,7 @@ async function playNext() {
   const url = helper ? next.url : clipUrl(text, lang)
   const current = queue
   let source = recordingUrl(url)
-  if (classroom && !helper) {
+  if (classroom && (family || !helper)) {
     try { source = await localMedia(url) }
     catch {
       if (queue === current) { queue.unshift(next); setHelp('retry') }

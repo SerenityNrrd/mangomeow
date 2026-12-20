@@ -129,3 +129,8 @@ html[data-a11y-contrast] .mp .mp-matched { background:#fff0ac }
   .mp-big .mp-tools { padding-left:0 }
   .mp-big .mp-tools .draw-icon { display:none }
 }
+/* Leave the lower-left adjustments button clear on short game screens. */
+@media(max-width:525px) and (max-height:790px) {
+  .web-games ~ .mp .mp-board { padding-left:max(0px,calc(50% + 64px - 50vw)) }
+  .web-games ~ .mp .mp-tools { padding-left:0 }
+}

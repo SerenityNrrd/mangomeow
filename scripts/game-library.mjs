@@ -18,7 +18,7 @@ if (!verify('sha256', last, publicKey, Buffer.from(signed.signature, 'base64')))
 const catalog = JSON.parse(last)
 const manifest = resolve(process.argv[2] || 'game.json')
 const { id, title, en, fil, entry } = JSON.parse(readFileSync(manifest, 'utf8'))
-if (!/^[a-z][a-z0-9-]{0,31}$/.test(id) || ['links', 'all', 'catalog', 'refresh'].includes(id)) throw Error('Invalid game id')
+if (!/^[a-z][a-z0-9-]{0,31}$/.test(id) || ['links', 'all', 'learn', 'grades', 'catalog', 'refresh'].includes(id)) throw Error('Invalid game id')
 for (const [value, max] of [[title, 48], [en, 200], [fil, 200]]) {
   if (typeof value !== 'string' || !value.trim() || value.length > max) throw Error('Check the game title and descriptions')
 }

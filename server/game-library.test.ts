@@ -40,8 +40,13 @@ test('A website catalog can add games to the installed Android library without r
 
 test('The Android base ships the runtime and no optional games or publisher secrets', () => {
   assert.ok(files[root + 'assets/games-v1.js'])
+  const grades = JSON.parse(strFromU8(files[root + 'grades.json']))
+  assert.equal(grades.format, 1)
+  assert.deepEqual(new Set(grades.grades.map((g: { id: string }) => g.id)),
+    new Set(['prek1', 'prek2', 'k', ...Array.from({ length: 12 }, (_, i) => 'g' + (i + 1))]))
   for (const [name, file] of Object.entries(files)) {
-    assert.doesNotMatch(name, /\.(mp3|pack|pem|key)$/)
+    assert.doesNotMatch(name, /\.(mp3|pack|pem|key|zip)$/)
+    assert.ok(!name.includes('/packs/') && !name.endsWith('/lessons.json'))
     if (name.endsWith('.js')) assert.doesNotMatch(strFromU8(file), /mm\.(?:word-trails|mango-pairs|mango-pop)\.v1|data:audio\/mpeg|PRIVATE KEY/)
   }
 })
@@ -49,7 +54,7 @@ test('The Android base ships the runtime and no optional games or publisher secr
 test('Every signed version matches its file and uses modules available on the phone', () => {
   for (const game of online.games) {
     assert.match(game.id, /^[a-z][a-z0-9-]{0,31}$/)
-    assert.doesNotMatch(game.id, /^(links|all|catalog|refresh)$/)
+    assert.doesNotMatch(game.id, /^(links|all|learn|grades|catalog|refresh)$/)
     assert.ok(game.en.trim() && game.fil.trim() && game.title.trim())
     assert.ok(game.added > 0 && game.added <= online.revision && game.versions.length)
     for (const version of game.versions) {

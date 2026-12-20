@@ -3,7 +3,7 @@ import { useCopy } from '../Language'
 // happens to the sound, and a try-it button so they can see it work on this phone.
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { canHear, listen, numberIn, problemText, setVoicePrefs, voicePrefs, warm } from '../lib/listen'
-import { Link } from '../app'
+import { Link } from '../Link'
 import { Mic } from '../lessons/Answer'
 
 export function VoiceSetup({ onBack }: { onBack: () => void }) {

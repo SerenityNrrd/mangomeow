@@ -35,9 +35,13 @@ There are 12 levels. The board and score persist across language changes under `
 
 ## Android
 
-On the website, choose **Download Android APK** below the board. The direct link is [MangoMeow Games 1.2 for testing](/downloads/MangoMeow-Games-1.2-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
+On **Learn** or any game page, choose **Download Android APK**. The direct link is [MangoMeow 1.3 for testing](/downloads/MangoMeow-1.3-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
 
-The package ID is `net.nrrdy.meow.mangolinks`. It runs separately from the classroom app. Install it over the previous Mango Links test build to keep its saves. Mango Links opens first and works offline from the installer. The app uses the Internet permission for optional downloads. No account is required.
+The package ID is `net.nrrdy.meow.mangolinks`. It runs separately from the classroom app. Install it over the previous Games test build to keep its saves and installed games. **Learn** opens first. **Mango Links** works offline from the installer. The app uses the Internet permission for optional downloads. No account is required.
+
+Choose one or more grades from Pre-K1 through Grade 12. Each lists the available weeks, units and download size. Tap **Change grade** to switch, update or remove a download. The last selected grade opens offline on startup. Progress for this learner stays on this device when changing or removing a grade. The APK does not sync with website accounts. Links for grown-ups, including sign-in, teacher tools and worksheets, open in the phone's browser. The separate classroom app still handles teacher-to-phone transfers.
+
+The website build publishes an index at `/downloads/grades/catalog.json` and a data-only ZIP per grade. The APK includes lesson engines, a fallback index and game runtime. It fetches only the selected grade from the fixed HTTPS site and checks size, SHA-256, grade, lesson data and media before replacing the private copy. The app reads lesson data and media from the ZIP without extracting them. Content updates for existing units can use the same engines. New skills or engines require a new APK.
 
 Open **All games** to see the library. The app reads its saved list immediately, then checks the website on startup, return to the foreground, reconnection and every five minutes while visible. The circular arrow checks manually. Games added after the original two show a **New** badge until first opened. Only the small signed list is checked automatically. Tap **Download & play** for a game, or **Update** to replace an older installed copy. Removing the download leaves its scores intact.
 
@@ -62,7 +66,7 @@ import net.nrrdy.mangolinks.MangoLinksActivity
 playButton.setOnClickListener { MangoLinksActivity.open(this) }
 ```
 
-The AAR includes the activity declaration, Java entry point, game, fonts, artwork and licenses. Android Back returns to the host app. The host needs no JavaScript bridge or external service.
+The AAR includes the activity declaration, Java entry point, learner, game, fonts, artwork and licenses. Android Back dismisses dialogs and steps through app history before returning to the host app. The host needs no JavaScript bridge or external service.
 
 ## Adding a game without an Android release
 

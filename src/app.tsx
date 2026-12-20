@@ -12,7 +12,9 @@ import { MiniLesson } from './views/MiniLesson'
 import { MangoPreview } from './views/MangoPreview'
 import { Directory } from './views/Directory'
 import type { Lang } from './lib/voice'
-import { onAudioHelp, retryAudio, type AudioHelp } from './lib/speak'
+import { AudioPrompt } from './AudioPrompt'
+import { Link, go } from './Link'
+export { Link, go } from './Link'
 import { Home, Families } from './views/Home'
 import { Learn } from './views/Learn'
 import { Teacher } from './views/Teacher'
@@ -51,22 +53,6 @@ const Resources = later(() => import('./views/Resources'))
 
 const ROUTES: Record<string, () => preact.JSX.Element> = { '/games/mango-links': MangoLinks, '/games/word-trails': WordTrails, '/games/mango-pairs': MangoPairs, '/games/mango-pop': MangoPop, '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/worksheet/month': MonthlyWorksheets, '/plan': Plan, '/resources': Resources }
 
-/** Opens a page of the app. `replace` changes the address without adding a step to Back (for settings on the same page). */
-export function go(path: string, replace = false) {
-  if (replace) history.replaceState(null, '', path); else history.pushState(null, '', path)
-  dispatchEvent(new PopStateEvent('popstate'))
-  if (!location.hash) scrollTo(0, 0)
-}
-
-/** Plain links that switch pages without a reload (and without extra downloads). */
-export function Link({ href, class: cls, children, onFollow }: { href: string; class?: string; children: preact.ComponentChildren; onFollow?: () => void }) {
-  return (
-    <a href={href} class={cls} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onFollow?.(); go(href) }}>
-      {children}
-    </a>
-  )
-}
-
 const titles: Record<string, string> = {
   '/games/mango-links': 'Mango Links',
   '/games/word-trails': 'Word Trails with Mango',
@@ -89,21 +75,6 @@ const filTitles: typeof titles = {
   '/try': 'Maikling aralin', '/worksheet': 'Mga pagsasanay', '/worksheet/month': 'Buwanang pagsasanay', '/teacher': classroom ? 'Magbahagi ng mga aralin' : 'Mga guro', '/families': 'Para sa mga magulang at guro',
   '/signin': 'Mag-sign in', '/card': 'Kard sa pag-sign in', '/confirm': 'Kumpirmahin ang email', '/privacy': 'Pagkapribado',
   '/plan': 'Mga plano ng aralin', '/forms/cards': 'Mga kard ng klase', '/forms/consent': 'Mga pormularyo ng pahintulot', '/forms/school': 'Kasunduan sa paaralan',
-}
-
-function AudioPrompt() {
-  const { lang, tr } = useCopy()
-  const [help, setHelp] = useState<AudioHelp>(null)
-  useLayoutEffect(() => onAudioHelp(setHelp), [])
-  return (
-    <div class="audio-prompt noprint" role="status" lang={lang}>
-      {help && <button type="button" class="primary" onClick={retryAudio}>
-        <Icon n="speaker" />
-        {help === 'tap' ? tr('Tap to hear the lesson', 'Pindutin para marinig ang aralin')
-          : tr('Audio didn’t load. Try again', 'Hindi nag-play ang audio. Subukan muli')}
-      </button>}
-    </div>
-  )
 }
 
 function Brand() {
@@ -236,7 +207,7 @@ export function App() {
         {path === '/try' && !classroom
           ? <Helpers preview learnerId={getLearner()?.id}><View key={url} /></Helpers>
           : <View key={path === '/resources' ? path : url} />}
-        {game && <AndroidDownload/>}
+        {(game || (!classroom && path === '/learn')) && <AndroidDownload/>}
       </main>
       <Footer />
       <div class="noprint"><A11y /></div>

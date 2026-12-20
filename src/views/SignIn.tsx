@@ -3,7 +3,7 @@ import { useCopy } from '../Language'
 // Lost the card? The parent types their email and gets the links again.
 import { useEffect, useState } from 'preact/hooks'
 import { Cat } from '../Art'
-import { Link, go } from '../app'
+import { Link, go } from '../Link'
 import { QR } from '../QR'
 import { formatCode, getLearner, pendingCount, signIn, signInUrl } from '../lib/store'
 

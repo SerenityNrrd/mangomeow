@@ -3,6 +3,7 @@ package net.nrrdy.mangolinks;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -17,7 +18,7 @@ import android.widget.FrameLayout;
 import java.io.IOException;
 import java.util.Collections;
 
-/** Mango Links and optional offline games. Launch from a foreground activity with open(activity). */
+/** MangoMeow lessons and games. Launch from a foreground activity with open(activity). */
 public final class MangoLinksActivity extends Activity {
     private static final String HOST = "mango-links.invalid";
     private WebView view;
@@ -33,6 +34,7 @@ public final class MangoLinksActivity extends Activity {
         WebSettings settings = view.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setBlockNetworkLoads(true);
@@ -59,7 +61,21 @@ public final class MangoLinksActivity extends Activity {
                 WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS |
                 WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
         }
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
+        }
         view.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    @Override public void onBackPressed() { handleBack(); }
+
+    private void handleBack() {
+        if (view == null) return;
+        view.evaluateJavascript("window.dispatchEvent(new Event('mango-back',{cancelable:true}))", unhandled -> {
+            if (view == null || "false".equals(unhandled)) return;
+            if (view.canGoBack()) view.goBack(); else finish();
+        });
     }
 
     @Override protected void onDestroy() {
@@ -72,10 +88,20 @@ public final class MangoLinksActivity extends Activity {
     }
 
     private final class LocalGame extends WebViewClient {
+        private final GradePacks grades = new GradePacks(MangoLinksActivity.this);
         private final GamePacks games = new GamePacks(MangoLinksActivity.this);
 
         @Override public boolean shouldOverrideUrlLoading(WebView web, WebResourceRequest request) {
             Uri url = request.getUrl();
+            if (request.isForMainFrame() && request.hasGesture() && "https".equals(url.getScheme())
+                && "meow.nrrdy.net".equals(url.getAuthority()) && url.getPath() != null
+                && url.getPath().matches("/(?:privacy|grades|curriculum|teacher|resources|families|learn|classroom|signin|worksheet|plan)")) {
+                try { startActivity(new Intent(Intent.ACTION_VIEW, url)); }
+                catch (ActivityNotFoundException unavailable) {
+                    android.widget.Toast.makeText(MangoLinksActivity.this, "A web browser is needed.", android.widget.Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            }
             return !("https".equals(url.getScheme()) && HOST.equals(url.getAuthority())
                 && "/index.html".equals(url.getPath()) && request.isForMainFrame());
         }
@@ -85,6 +111,7 @@ public final class MangoLinksActivity extends Activity {
             String path = uri.getPath();
             if (!"https".equals(uri.getScheme()) || !HOST.equals(uri.getAuthority()) || path == null)
                 return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", null, null);
+            if (path.startsWith("/school/")) return grades.handle(path, request.getMethod());
             if (path.startsWith("/games/")) return games.handle(path, request.getMethod());
             if (path.matches("/(index[.]html|icon[.]svg|(assets|type)/[A-Za-z0-9_-]+[.](js|css|woff2|svg))")) {
                 String mime = path.endsWith(".js") ? "application/javascript" :

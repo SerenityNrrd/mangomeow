@@ -26,3 +26,24 @@
   .library-nav.game-menu button { font-size:.8rem; min-height:42px }
   .game-manage { padding-left:38px }
 }
+.school .learn { padding-block:1rem }
+.school .learn:has(.phone:not(.onboarding,.dashboard)) + .school-tools { display:none }
+.school li:focus-visible { outline:3px solid var(--leaf-deep); outline-offset:3px }
+.school .school-preview { font-weight:600; color:var(--ink); background:var(--sun-soft); border-radius:10px; padding:.5rem .75rem; font-size:.87rem }
+.school .library-title { margin:0 }
+.school .library-title span { color:var(--soft); font-size:.88rem }
+.school li { padding-block:1rem }
+.school li p { margin:.35em 0 .75em }
+.school .linkbtn { min-height:36px }
+.school .library-actions { min-height:46px }
+.school-tools { max-width:32rem; margin:1.6rem auto; border-top:2px dashed var(--line2); padding:1.3rem 0 4rem; font-size:.93rem }
+.school-tools h2 { font:800 1.65rem/1.15 var(--title) }
+.school-tools div { display:flex; gap:.35rem 1rem; flex-wrap:wrap }
+.school-tools a { display:inline-flex; align-items:center; min-height:36px; text-decoration:underline; font-weight:600; scroll-margin:5rem 0 }
+@media(max-width:525px) {
+  .school .learn { padding-top:0 }
+  .school-tools { padding-inline:10% 5% }
+  .school .library-actions { padding-left:0; justify-content:flex-end }
+  .school .library-actions .btn { min-width:calc(100% - 44px); max-width:calc(100% - 44px) }
+  .school.library h1 { font-size:1.65rem }
+}

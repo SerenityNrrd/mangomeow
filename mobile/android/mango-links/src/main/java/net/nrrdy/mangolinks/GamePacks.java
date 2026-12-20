@@ -45,18 +45,18 @@ final class GamePacks {
             Collections.singletonMap("Cache-Control", "no-store"), input);
     }
 
-    private static WebResourceResponse json(JSONObject data) {
+    static WebResourceResponse json(JSONObject data) {
         return response("application/json", new ByteArrayInputStream(data.toString().getBytes(StandardCharsets.UTF_8)));
     }
 
-    private static byte[] read(InputStream in, int size) throws IOException {
+    static byte[] read(InputStream in, int size) throws IOException {
         byte[] bytes = new byte[size];
         new DataInputStream(in).readFully(bytes);
         if (in.read() != -1) throw new IOException("Unexpected size");
         return bytes;
     }
 
-    private static byte[] bounded(InputStream input) throws IOException {
+    static byte[] bounded(InputStream input) throws IOException {
         try (InputStream in = input; ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[8192];
             for (int n; (n = in.read(buffer)) != -1;) {
@@ -92,7 +92,7 @@ final class GamePacks {
         for (int n = 0; n < games.length(); n++) {
             JSONObject game = games.getJSONObject(n);
             String id = game.getString("id");
-            if (!id.matches("[a-z][a-z0-9-]{0,31}") || id.matches("all|links|catalog|refresh") ||
+            if (!id.matches("[a-z][a-z0-9-]{0,31}") || id.matches("all|links|learn|grades|catalog|refresh") ||
                 !ids.add(id) || game.getInt("added") < 1 || game.getInt("added") > revision)
                 throw new IOException("Invalid game entry");
             for (String field : new String[]{"title", "en", "fil"}) {
@@ -134,14 +134,19 @@ final class GamePacks {
         }
     }
 
-    private static byte[] fetch(String name, int size) throws IOException {
-        HttpsURLConnection connection = (HttpsURLConnection) new URL(BASE + name).openConnection();
+    static HttpsURLConnection connection(String url, int size) throws IOException {
+        HttpsURLConnection connection = (HttpsURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(size == 0 ? 5000 : 15000);
         connection.setReadTimeout(size == 0 ? 7000 : 25000);
-        connection.setRequestProperty("User-Agent", "MangoMeowGames/1.2 (Android)");
+        connection.setRequestProperty("User-Agent", "MangoMeow/1.3 (Android)");
         connection.setRequestProperty("Accept-Encoding", "identity");
         connection.setInstanceFollowRedirects(false);
         connection.setUseCaches(false);
+        return connection;
+    }
+
+    private static byte[] fetch(String name, int size) throws IOException {
+        HttpsURLConnection connection = connection(BASE + name, size);
         try {
             if (connection.getResponseCode() != 200) throw new IOException("Download unavailable");
             try (InputStream in = connection.getInputStream()) {

@@ -411,7 +411,7 @@ html[data-a11y-font] .wordmark{letter-spacing:-.06em}
  html:is([data-a11y-font],[data-a11y-text]) .mast .page-row{display:grid;grid-template-columns:minmax(0,1fr) auto}
  html:is([data-a11y-font],[data-a11y-text]) .mast .lang{letter-spacing:0;font-size:.78rem;padding-inline:5px}
 }
-@media(max-width:420px){
+@media(max-width:510px){
  html:is([data-a11y-font],[data-a11y-text],[data-a11y-spacing]) .mast .wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  html:is([data-a11y-font],[data-a11y-text],[data-a11y-spacing]) .mast .wordmark .mascot{width:54px;height:46px}
 }
@@ -441,6 +441,12 @@ html[data-a11y-contrast] .sk.p .dot{color:var(--forest)}
   .try-note{max-width:82%}
   html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .mast .lang .draw-icon{display:block}
   html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .mast .lang span{display:none}
+}
+@media(max-width:820px){
+  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .mast .youtube-link span,
+  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .mast .lang span{display:none}
+  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .mast .lang .draw-icon{display:block}
+  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .mast .wordmark{font-size:1.15rem}
 }
 @media(min-width:1121px) and (max-width:1260px){
   .mast[lang=fil] nav{display:none}

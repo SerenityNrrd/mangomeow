@@ -1,6 +1,6 @@
 import { useCopy } from '../Language'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { classroom, installed } from '../lib/classroom'
+import { classroom, family, installed } from '../lib/classroom'
 import { Drawing } from '../Art'
 import { HelperButton, HelperChoices, HelperResult, Helpers } from '../Helpers'
 import { helperFor, readHelper, saveHelper, type HelperId } from '../lib/helpers'
@@ -8,7 +8,7 @@ import { isYoung, SKILLS, skillById, STAGES, type Stage, type Subject } from '..
 import { passOf, sizesFor, typedTests } from '../lib/mastery'
 import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, getTests, learnerStage, pendingCount, saveLearner, sendParentEmail, setStage, sync, type Learner } from '../lib/store'
 import { SignInCard } from './SignIn'
-import { Link } from '../app'
+import { Link } from '../Link'
 import { Review, Unit, weeklyDue, WeeklyTest } from '../lessons/Unit'
 import { ReadAloud } from '../lessons/ReadAloud'
 import { canHear, voiceOn } from '../lib/listen'
@@ -24,7 +24,9 @@ const REST_EVERY_MS = 20 * 60 * 1000
 const REST_SECONDS = 20
 let restedAt = Date.now()
 
-export function Learn() {
+type GradePicker = { grade?: Stage; onGrades?: () => void }
+
+export function Learn({ grade, onGrades }: GradePicker = {}) {
   const { tr, skillTitle } = useCopy()
   const [learner, setLearner] = useState<Learner | null>(getLearner())
   // A skill id, 'review' for the mixed spaced review, 'weekly:<subject>' for the weekly test, 'read:<skill id>' for read-aloud practice, 'voice' for the voice switch, or 'level' to change level.
@@ -45,18 +47,31 @@ export function Learn() {
   useEffect(() => { void sync().then(() => bump(n => n + 1)) }, [lesson])
   useEffect(() => stopSpeaking, [lesson])
   useEffect(() => { restedAt = Date.now() }, [])
+  useEffect(() => {
+    if (!onGrades) return
+    function back(event: Event) {
+      if (rest) setRest(false)
+      else if (lesson) setLesson(null)
+      else if (showData) setShowData(false)
+      else if (!learner) onGrades?.()
+      else return
+      event.preventDefault()
+    }
+    window.addEventListener('mango-back', back)
+    return () => window.removeEventListener('mango-back', back)
+  }, [onGrades, rest, lesson, showData, learner])
   // Only between lessons, never in the middle of a question.
   const closeLesson = () => { setLesson(null); if (Date.now() - restedAt > REST_EVERY_MS) setRest(true) }
 
   return (
     <section class="band learn"><div class="wrap">
-      <p class="learn-testing-note" role="note">
+      {!family && <p class="learn-testing-note" role="note">
         <strong>{tr('Testing notice:', 'Paunawa sa pagsubok:')}</strong>{' '}
         {tr('This section is very much under construction and is here for testing only. Anything you start here will be erased.', 'Hindi pa tapos gawin ang bahaging ito at para lang ito sa pagsubok sa ngayon. Buburahin ang anumang sisimulan mo rito.')}
-      </p>
+      </p>}
       <div class={'phone' + (!learner ? ' onboarding' : !lesson && !rest && !showData ? ' dashboard' : '')}>
         {learner && (rest || lesson || showData) && <h1 class="visually-hidden">{rest ? tr('Rest your eyes', 'Ipahinga ang mga mata') : showData ? tr('My data', 'Aking datos') : lesson === 'level' ? tr('Choose a level', 'Pumili ng antas') : lesson === 'review' ? tr('Review', 'Balik-aral') : lesson === 'voice' ? tr('Voice answers', 'Pasalitang sagot') : skillById(lesson ?? '') ? skillTitle(skillById(lesson!)!) : tr('Practice', 'Pagsasanay')}</h1>}
-        {!learner ? <Setup onDone={l => { restedAt = Date.now(); setLearner(l) }} />
+        {!learner ? <Setup grade={grade} onGrades={onGrades} onDone={l => { restedAt = Date.now(); setLearner(l) }} />
           : <Helpers key={learner.id} learnerId={learner.id}>
           {rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
           : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={closeLesson} /></div>
@@ -67,20 +82,21 @@ export function Learn() {
           : lesson?.startsWith('practice:') ? <LessonScreen id={lesson.slice(9)} practice onExit={closeLesson} />
           : lesson ? <LessonScreen id={lesson} onExit={closeLesson} />
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
-          : <Road moveUp={stage => { setStage(stage); setTab('math'); setLearner(getLearner()) }} picked={picked} setTab={setTab} learner={getLearner() ?? learner} onOpen={setLesson} onData={() => setShowData(true)} />}
+          : <Road moveUp={stage => { if (onGrades) return onGrades(); setStage(stage); setTab('math'); setLearner(getLearner()) }} picked={picked} setTab={setTab} learner={getLearner() ?? learner} onOpen={id => id === 'level' && onGrades ? onGrades() : setLesson(id)} onData={() => setShowData(true)} />}
           </Helpers>}
       </div>
     </div></section>
   )
 }
 
-function Setup({ onDone }: { onDone: (l: Learner) => void }) {
+function Setup({ onDone, grade, onGrades }: GradePicker & { onDone: (l: Learner) => void }) {
   const { tr, message, gradeName, ages } = useCopy()
   const [helper, pickHelper] = useState<HelperId>(() => helperFor(readHelper()).id)
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
   const [seat, setSeat] = useState('')
   const [stage, setStageChoice] = useState<Stage | null>(() => {
+    if (grade) return grade
     if (!classroom) return null
     const levels = new Set(Object.values(installed).flatMap(p => p.skills.map(id => skillById(id)?.stage)))
     return levels.size === 1 ? [...levels][0] ?? null : null
@@ -122,15 +138,16 @@ function Setup({ onDone }: { onDone: (l: Learner) => void }) {
           <p>{tr('Choose a nickname. Keep your full name private.', 'Pumili ng palayaw. Huwag ilagay ang buong pangalan mo.')}</p>
         </div>
       </div>
-      <p class="have"><Link href="/classroom?receive">{tr('Get lessons from a teacher', 'Kunin ang mga aralin mula sa guro')}</Link></p>
+      {grade && onGrades ? <p class="have">{gradeName(grade)} · <button type="button" class="linkbtn" onClick={onGrades}>{tr('Change grade', 'Palitan ang baitang')}</button></p> :
+      <p class="have"><Link href="/classroom?receive">{tr('Get lessons from a teacher', 'Kunin ang mga aralin mula sa guro')}</Link></p>}
       {!classroom && <p class="have"><Link href="/signin">{tr('Already have a sign-in card? Sign in', 'May kard ka na? Mag-sign in')}</Link></p>}
       <label for="nick">{tr('Nickname', 'Palayaw')}</label>
       <input id="nick" value={name} maxLength={30} autoComplete="nickname" onInput={e => setName(e.currentTarget.value)} />
-      <label for="lvl">{tr('Grade level (a grown-up picks)', 'Baitang (pipiliin ng nakatatanda)')}</label>
+      {!grade && <><label for="lvl">{tr('Grade level (a grown-up picks)', 'Baitang (pipiliin ng nakatatanda)')}</label>
       <select id="lvl" value={stage ?? ''} onChange={e => setStageChoice(e.currentTarget.value as Stage || null)}>
         <option value="">{tr('Choose a level', 'Pumili ng antas')}</option>
         {STAGES.map(s => <option key={s.id} value={s.id}>{gradeName(s.id)} · {ages(s.ages)}</option>)}
-      </select>
+      </select></>}
       {!classroom && <>
       <label for="code">{tr('Class code from your teacher (optional)', 'Code ng klase mula sa guro (opsyonal)')}</label>
       <input id="code" value={code} maxLength={8} autoComplete="off" autoCapitalize="characters" onInput={e => setCode(e.currentTarget.value)} />
@@ -186,14 +203,14 @@ function Road({ learner: first, onOpen, onData, picked, setTab, moveUp }: {
       <StatusBar />
       <div class="ah">
         <HelperButton dashboard />
-        <div><h1>{tr('Hi,', 'Kumusta,')} {learner.nickname}!</h1><p>Tara, mag-aral tayo.{learner.className ? tr(` ${learner.className}, seat ${learner.seat}`, ` ${learner.className}, upuan ${learner.seat}`) : ''}</p><p class="lvlline">{gradeName(stage)} · <button class="linkbtn" onClick={() => onOpen('level')}>{tr('Change level', 'Palitan ang antas')}</button></p></div>
+        <div><h1>{tr('Hi,', 'Kumusta,')} {learner.nickname}!</h1><p>Tara, mag-aral tayo.{learner.className ? tr(` ${learner.className}, seat ${learner.seat}`, ` ${learner.className}, upuan ${learner.seat}`) : ''}</p><p class="lvlline">{gradeName(stage)} · <button class="linkbtn" onClick={() => onOpen('level')}>{family ? tr('Change grade', 'Palitan ang baitang') : tr('Change level', 'Palitan ang antas')}</button></p></div>
       </div>
       <div class="chips" role="group" aria-label={tr('Subject', 'Asignatura')}>
         {subjects.map(([k, label]) => (
           <button key={k} aria-pressed={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
         ))}
       </div>
-      {classroom ? <div class="week ready">
+      {family ? null : classroom ? <div class="week ready">
         <b>{Object.values(installed).filter(p => p.skills.some(id => skillById(id)?.stage === stage)).length} {tr('packs saved for', 'pakete ng aralin ang naitabi para sa')} {gradeName(stage)}</b>
         <Link href="/classroom?receive">{tr('Get lessons from a teacher', 'Kunin ang mga aralin mula sa guro')}</Link>
       </div> : <><WeekCard stage={stage} /><p class="tiny"><Link href="/classroom?receive">{tr('Get lessons from a teacher', 'Kunin ang mga aralin mula sa guro')}</Link></p></>}
@@ -279,7 +296,7 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
         : learner.classCode
           ? <p>{tr('Your sign-in card appears here once your teacher has the signed form. Your teacher can also print it for you.', 'Lalabas dito ang kard mo sa pag-sign in kapag natanggap na ng guro ang pirmadong pahintulot. Puwede rin niya itong i-print para sa iyo.')}</p>
           : <ParentSave learner={learner} />}</>}
-      <p><Link href="/privacy">{tr('Read the privacy policy', 'Basahin ang patakaran sa pagkapribado')}</Link></p>
+      <p>{family ? <a href="https://meow.nrrdy.net/privacy">{tr('Privacy policy (online)', 'Patakaran sa pagkapribado (online)')}</a> : <Link href="/privacy">{tr('Read the privacy policy', 'Basahin ang patakaran sa pagkapribado')}</Link>}</p>
       {err && <p class="err" role="alert">{message(err)}</p>}
       {sure
         ? <button class="btn danger next" onClick={async () => { if (await deleteMyData()) onDeleted(); else setErr('Could not reach the server to delete shared data. Try again when online.') }}>{tr('Yes, delete everything', 'Oo, burahin ang lahat')}</button>
@@ -351,7 +368,7 @@ function LessonScreen({ id, read, practice, onExit }: { practice?: boolean; id: 
     <div class="scr">
       <StatusBar />
       {!content ? (
-        <div class="les"><div class="stage">{err ? <><h3>{classroom ? tr('Lesson not saved yet', 'Hindi pa naitatabi ang aralin') : tr('No signal', 'Walang signal')}</h3><p>{message(err)}</p>{classroom && <Link href="/classroom?receive">{tr('Get lessons', 'Kumuha ng mga aralin')}</Link>}<button class="btn next" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button></> : <h3>{tr('Getting your lesson…', 'Kinukuha ang aralin mo…')}</h3>}</div></div>
+        <div class="les"><div class="stage">{err ? <><h3>{classroom ? tr('Lesson not saved yet', 'Hindi pa naitatabi ang aralin') : tr('No signal', 'Walang signal')}</h3><p>{family ? tr('Choose this grade again to restore its lessons.', 'Piliin muli ang baitang para maibalik ang mga aralin.') : message(err)}</p>{classroom && !family && <Link href="/classroom?receive">{tr('Get lessons', 'Kumuha ng mga aralin')}</Link>}<button class="btn next" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button></> : <h3>{tr('Getting your lesson…', 'Kinukuha ang aralin mo…')}</h3>}</div></div>
       ) : read ? <ReadAloud skill={s} content={content} onExit={onExit} /> : <Unit practice={practice} skill={s} content={content} onExit={onExit} />}
     </div>
   )

@@ -1,7 +1,9 @@
-// Games are published independently. Only Mango Links, the shared runtime,
-// verification key and a fallback copy of the catalog travel in the APK.
+// The learner and Mango Links run locally. Only grade and game listings,
+// not their downloadable content, travel in the APK.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { gradeCatalog } from '../scripts/grades'
+import { catalog } from '../scripts/catalog'
 import { mascotArt } from '../src/lib/mascot'
 import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
@@ -13,10 +15,10 @@ export default defineConfig({
       order: 'pre',
       handler: html => html
         .replace('/src/main.tsx', '/src/games/mango-links/standalone.tsx')
-        .replace(/<link rel="(icon|manifest)"[^>]+>|<meta name="description"[^>]+>/g, '')
-        .replace('<title>MangoMeow</title>', '<title>Mango Links · MangoMeow</title>'),
+        .replace(/<link rel="(icon|manifest)"[^>]+>|<meta name="description"[^>]+>/g, ''),
     },
     generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'grades.json', source: gradeCatalog(catalog()) })
       this.emitFile({ type: 'asset', fileName: 'games.json', source: readFileSync('downloads/games/catalog.json') })
       this.emitFile({ type: 'asset', fileName: 'games-public.der', source: readFileSync('mobile/games-public.der') })
       // The two already-distributed Word Trails packs imported the old entry

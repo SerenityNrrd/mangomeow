@@ -106,3 +106,8 @@ html[data-a11y-contrast] .wt .wt-cell[aria-pressed=true]>span { background:#ffdb
   html:not([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .wt-stage { margin-left:0 }
   html:not([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .wt .wt-tools { padding-left:max(0px,calc(50% + 57px - 50vw)) }
 }
+/* Leave the lower-left adjustments button clear on short game screens. */
+@media(max-width:525px) {
+  .web-games ~ .wt .wt-stage { margin-left:max(0px,calc(50% + 64px - 50vw)) }
+  .web-games ~ .wt .wt-tools { padding-left:0 }
+}

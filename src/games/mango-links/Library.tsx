@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Cat, Mango } from '../../Art'
 import { Icon } from '../../Sketch'
 import { useCopy } from '../../Language'
+import { School } from './School'
 import MangoLinks from './MangoLinks'
 import '../games.css'
 import './library.css'
@@ -22,7 +23,7 @@ async function request<T>(action: string): Promise<T> {
 }
 
 const size = (bytes: number) => bytes < 1000000 ? Math.ceil(bytes/1000) + ' KB' : (bytes/1000000).toFixed(1) + ' MB'
-const current = () => location.hash.slice(1) || 'links'
+const current = () => location.hash.slice(1) || 'learn'
 const seenKey = 'mm.games.seen.v1'
 function seenGames(): string[] {
   try {
@@ -78,7 +79,8 @@ export function Library() {
   const refreshing = useRef(false)
   const changing = useRef(false)
   const game = catalog.games.find(g => g.id === selected)
-  const quick = game ?? catalog.games[0]
+  const learning = selected === 'learn' || selected === 'grades'
+  const learn = tr('Learn', 'Mag-aral')
   const fresh = (g: Game) => g.added > 1 && !g.installed && !seen.includes(g.id)
   const all = tr('All games', 'Lahat ng laro')
 
@@ -118,7 +120,9 @@ export function Library() {
     try { localStorage.setItem(seenKey, JSON.stringify(list)) } catch { /* Session only. */ }
   }, [game?.id])
   useLayoutEffect(() => {
-    document.title = (selected === 'links' ? 'Mango Links' : game?.title || all) + ' · MangoMeow'
+    document.title = (learning ? learn : selected === 'links' ? 'Mango Links' : game?.title || all) + ' · MangoMeow'
+  }, [selected, learn, game?.title])
+  useLayoutEffect(() => {
     if (!first.current) {
       main.current?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
@@ -147,17 +151,17 @@ export function Library() {
     tr('Couldn’t remove this game. Try again.', 'Hindi maalis ang laro. Subukang muli.') :
     tr('Couldn’t download this game. Check your connection and storage, then try again.', 'Hindi na-download ang laro. Suriin ang internet at espasyo, at subukang muli.')}</p>
   const tab = (id: string, label: string, badge: boolean) =>
-    <button type="button" aria-current={selected === id ? 'page' : undefined} onClick={() => { location.hash = id }}>
+    <button type="button" aria-current={selected === id || (learning && id === 'learn') ? 'page' : undefined} onClick={() => { location.hash = id }}>
       {label}{badge && <span class="library-new">{tr('New','Bago')}</span>}
     </button>
 
   return <main tabIndex={-1} id="main" ref={main}>
-    <nav class="game-menu library-nav" aria-label={tr('Choose a game', 'Pumili ng laro')}>
-      {tab('links', 'Mango Links', false)}
-      {quick && tab(quick.id, quick.title, false)}
+    <nav class="game-menu library-nav" aria-label={tr('Learn and play', 'Mag-aral at maglaro')}>
+      {tab('learn', learn, false)}
+      {tab(game?.id || 'links', game?.title || 'Mango Links', false)}
       {tab('all', all, catalog.games.some(fresh))}
     </nav>
-    {selected === 'links' ? <MangoLinks/> : game ? <>
+    {learning ? <School picking={selected === 'grades'}/> : selected === 'links' ? <MangoLinks/> : game ? <>
       {game.installed ? <Installed key={game.installed} game={game} remove={() => change(game, 'remove')} busy={!!busy}/> :
         <section class="game-install">
           <Cat full size={128}/>
