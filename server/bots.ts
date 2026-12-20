@@ -19,7 +19,7 @@ export function robotsText(discovery: boolean) {
   const group = (agents: string[], rules: string[]) =>
     [...agents.map(a => 'User-agent: ' + a), ...rules, ''].join('\n') + '\n'
   const publicRules = ['Disallow: /', 'Allow: /$', 'Allow: /?', 'Allow: /grades', 'Allow: /families',
-    'Allow: /worksheet$', 'Allow: /games/mango-links$', 'Allow: /games/word-trails$', 'Allow: /resources$', 'Allow: /curriculum$', 'Allow: /privacy$', 'Allow: /try?', 'Allow: /share/']
+    'Allow: /worksheet$', 'Allow: /games/mango-links$', 'Allow: /games/word-trails$', 'Allow: /games/mango-pairs$', 'Allow: /resources$', 'Allow: /curriculum$', 'Allow: /privacy$', 'Allow: /try?', 'Allow: /share/']
   return group(training, ['Disallow: /']) + group(previews, publicRules) + (discovery
     ? group(['*'], [...publicRules, 'Allow: /assets/', 'Allow: /type/', 'Allow: /icon.svg', 'Allow: /favicon.svg',
       'Allow: /sitemap.xml', 'Allow: /llms.txt']) + 'Sitemap: ' + site + '/sitemap.xml\n'

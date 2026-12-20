@@ -3,18 +3,18 @@ import { Icon } from '../Sketch'
 import { apkPath } from './mango-links/download'
 import './games.css'
 
-export const gamePaths = { links: '/games/mango-links', trails: '/games/word-trails' }
-export type Game = keyof typeof gamePaths
+const games = [
+  ['/games/mango-links', 'Mango Links'],
+  ['/games/word-trails', 'Word Trails'],
+  ['/games/mango-pairs', 'Mango Pairs'],
+] as const
 
-export function GameMenu({ current, select, download }: { current: Game; select?: (game: Game) => void; download?: boolean }) {
+export function GameMenu({ current }: { current: string }) {
   const { tr } = useCopy()
-  return <nav class="game-menu noprint" aria-label={tr('Choose a game', 'Pumili ng laro')}>
-    {(['links','trails'] as const).map(id => {
-      const label = <>{id === 'links' ? 'Mango Links' : 'Word Trails'}{download && id === 'trails' && <Icon n="download"/>}</>
-      const active = current === id ? 'page' : undefined
-      return select ? <button type="button" aria-current={active} onClick={() => select(id)}>{label}</button>
-        : <a href={gamePaths[id]} aria-current={active}>{label}</a>
-    })}
+  return <nav class="game-menu web-games noprint" aria-label={tr('Choose a game', 'Pumili ng laro')}>
+    {games.map(([href, name]) =>
+      <a key={href} href={href} aria-current={current === href ? 'page' : undefined}>{name}</a>
+    )}
   </nav>
 }
 

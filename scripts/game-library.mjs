@@ -32,6 +32,9 @@ const result = await build({
     write: false, target: 'es2019', minify: 'esbuild',
     lib: { entry: resolve(dirname(manifest), entry), formats: ['es'], fileName: () => 'game.js' },
     rollupOptions: {
+      // Preserve root-relative runtime URLs for imports such as ../../Art.
+      // Each downloaded module already runs under /assets/ on the device.
+      makeAbsoluteExternalsRelative: false,
       external: name => shared.has(name) || /^(\.\.\/)+(Language|Sketch|Art)$/.test(name),
       output: { paths: () => runtime, inlineDynamicImports: true },
     },

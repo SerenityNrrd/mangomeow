@@ -42,7 +42,7 @@ test('The Android base ships the runtime and no optional games or publisher secr
   assert.ok(files[root + 'assets/games-v1.js'])
   for (const [name, file] of Object.entries(files)) {
     assert.doesNotMatch(name, /\.(mp3|pack|pem|key)$/)
-    if (name.endsWith('.js')) assert.doesNotMatch(strFromU8(file), /mm\.word-trails\.v1|data:audio\/mpeg|PRIVATE KEY/)
+    if (name.endsWith('.js')) assert.doesNotMatch(strFromU8(file), /mm\.(?:word-trails|mango-pairs)\.v1|data:audio\/mpeg|PRIVATE KEY/)
   }
 })
 
@@ -63,9 +63,10 @@ test('Every signed version matches its file and uses modules available on the ph
       for (const [, path] of code.matchAll(/from\s*["'](\.\/[^"']+\.js|\/assets\/[^"']+\.js)["']/g)) {
         assert.ok(files[root + path.replace(/^\.\//,'assets/').replace(/^\//,'')], path)
       }
-      if (game.id === 'trails') {
+      if (game.id === 'trails' || game.id === 'pairs') {
         assert.equal(code.split('data:audio/mpeg;base64,').length - 1, words.length * 2)
-        assert.ok(code.split('data:image/svg+xml;base64,').length - 1 >= words.length)
+        // Vite inlines SVGs as URL-encoded XML or base64 depending on the source.
+        assert.ok(code.split(/data:image\/svg\+xml(?:;base64)?,/).length - 1 >= words.length)
       }
     }
   }

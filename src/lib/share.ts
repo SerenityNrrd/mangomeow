@@ -13,6 +13,7 @@ const pages = new Map([
   ['/families', ['How to use MangoMeow at home', 'Get started with a child, choose a grade and save lessons for offline practice in English or Filipino.']],
   ['/grades', ['Browse free lessons by grade', 'Choose a level from Pre-K to Grade 12. Find a subject, try a sample lesson or print a worksheet.']],
   ['/worksheet', ['Printable worksheets and unit tests', 'Find free practice sheets and tests by grade and subject. Print the questions and answer keys separately.']],
+  ['/games/mango-pairs', ['Mango Pairs', 'Listen to picture cards and match each one to its word in English or Filipino. Collect mangoes over eight untimed memory rounds.']],
   ['/games/word-trails', ['Word Trails with Mango', 'Listen to a word and link touching letters to spell it. Play six untimed trails in English and Filipino with picture clues and spoken words.']],
   ['/games/mango-links', ['Mango Links', 'Play a number puzzle with Zora. Link matching numbers, double them and collect mangoes at your own pace in English or Filipino.']],
   ['/resources', ['Resource kit', 'Download Mango, Jack and the seven MangoMeow helpers as transparent PNGs or SVGs. Find English and Filipino MP3s for stories, words and classroom activities.']],

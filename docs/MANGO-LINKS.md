@@ -1,6 +1,6 @@
 # MangoMeow Games
 
-Open **Games** in MangoMeow or visit `/games/mango-links`. The game works in English and Filipino. The classroom build includes the same game. No account, lesson pack or timer is required.
+Open **Games** in MangoMeow or visit `/games/mango-links`. All three games work in English and Filipino. The classroom build includes Mango Links. No account, lesson pack or timer is required.
 
 ## Mango Links with Zora
 
@@ -18,6 +18,12 @@ The board, best score and one previous move use local storage under `mm.mango-li
 Choose **Word Trails** under Games or visit `/games/word-trails`. The picture, spoken recording and optional **Show word** clue all refer to the same word. Swipe or tap touching letters once each, including diagonals. Arrow keys move between letters, Enter or Space selects, Backspace undoes and Escape clears. A star marks the next letter when you choose **Hint**.
 
 Six trails contain six pictures each. The first two use a 3×3 board. Later words use a 4×4 board. Every word earns one mango. Play again for different paths. English and Filipino have separate saves under `mm.word-trails.v1.en` and `mm.word-trails.v1.fil`.
+
+## Mango Pairs
+
+Choose **Mango Pairs** under Games or visit `/games/mango-pairs`. Study the pictures and words, then choose **Flip & play**. Tap a card to hear it. Turn over one picture and one word in either order. With a keyboard, use Tab and Enter or Space. Matches stay face up and earn a mango. After a miss, choose another card to try again. **Peek** shows the whole board without costing a turn.
+
+The first four rounds have three pairs each and the last four have six. Collect 36 mangoes to finish. Replay to try for fewer turns. The game saves the deck, matches, turns and best result separately under `mm.mango-pairs.v1.en` and `mm.mango-pairs.v1.fil`.
 
 ## Android
 
