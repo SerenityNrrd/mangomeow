@@ -66,6 +66,7 @@ export function MonthlyPlan() {
   const [date, select] = useState<number>(() => history.state?.calendar?.date ??
     (packet ? Date.parse(packet.month + '-01T00:00:00Z') / 86400000 : today))
   const [stage, choose] = useState<Stage>(() => history.state?.calendar?.stage ?? grade ?? learnerStage(getLearner()))
+  const [schoolBusy, lockOptions] = useState(false)
   const [options, change] = useState<PrintOptions>(() => history.state?.calendar?.options ?? {
     size: packet?.size ?? 'A4', weekends: packet?.weekends ?? false, extra: packet?.extra ?? false,
   })
@@ -112,7 +113,7 @@ export function MonthlyPlan() {
           }} />
         </label>
         <label>{tr('First week includes', 'Araw sa unang linggo')}
-          <input type="date" value={iso(start)} min="2000-01-01" max="2199-12-31" onChange={e => {
+          <input type="date" disabled={schoolBusy} value={iso(start)} min="2000-01-01" max="2199-12-31" onChange={e => {
             const field = e.currentTarget
             if (!field.value || !field.validity.valid) return
             const day = field.valueAsNumber / 86400000
@@ -126,8 +127,8 @@ export function MonthlyPlan() {
         <button class="btn alt" onClick={() => select(today)}>{tr('Today', 'Ngayon')}</button>
         <button class="btn alt" disabled={year === 2199 && month === 11} onClick={() => select(days[days.length - 1].date + 1)}>{tr('Next month', 'Susunod na buwan')}</button>
       </div>
-      <MonthDownloads packet={selection} days={days} heading={heading} change={change} />
-      <YearDownload key={start} packet={selection} />
+      <MonthDownloads packet={selection} days={days} heading={heading} change={change} locked={schoolBusy} />
+      <YearDownload packet={selection} lockOptions={lockOptions} />
       <h3 aria-live="polite">{heading} · {weekdayCount} {tr('weekdays', 'araw ng pasok')}</h3>
       <div class="dates" role="group" aria-label={heading}>
         {tr(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ['Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab', 'Lin']).map(name => <b key={name} aria-hidden="true">{name}</b>)}

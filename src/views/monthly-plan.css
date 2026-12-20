@@ -57,6 +57,10 @@
 .year-downloads .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
 .year-downloads .year-summary{margin-top:1.1rem}
 .year-downloads .note{color:var(--soft)}
+.year-downloads .year-school{display:flex;align-items:flex-start;gap:12px;cursor:pointer;margin:1rem 0;padding:14px;background:var(--leaf-soft);border:1px solid var(--leaf);border-radius:12px;font-size:1rem}
+.year-school input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--leaf)}
+.year-school .note{display:block;margin-top:4px;font-weight:450}
+.year-school:has(input:disabled){cursor:default}
 .year-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:16px}
 .year-actions .btn{white-space:normal;text-align:center}
 .year-downloads [role=status]:empty{display:none}

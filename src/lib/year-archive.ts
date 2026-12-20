@@ -1,7 +1,7 @@
 import { Zip, ZipPassThrough } from 'fflate'
 import { packetLabels, packetQuery, schoolMonths, type Packet, type PacketFile } from './month-packet.js'
 import { filGrade } from './skill-copy.js'
-import { stageOf } from './skills.js'
+import { STAGES, stageOf } from './skills.js'
 import type { Lang } from './voice.js'
 
 const copies: PacketFile[] = ['plans', 'paper', 'key']
@@ -20,20 +20,34 @@ function waitForRetry(signal: AbortSignal, seconds: number) {
   })
 }
 
-export function yearFiles(packet: Packet, length: number, lang: Lang) {
-  const months = schoolMonths(packet.month)
-  if (!Number.isInteger(length) || length < 1 || length > months.length) throw Error('Invalid school year')
-  const grade = lang === 'fil' ? filGrade(packet.stage) : stageOf(packet.stage).title
+export function yearFiles(packet: Packet, length: number, lang: Lang, allGrades = false) {
+  const choices = schoolMonths(packet.month)
+  if (!Number.isInteger(length) || length < 1 || length > choices.length) throw Error('Invalid school year')
   const format = new Intl.DateTimeFormat(lang === 'fil' ? 'fil-PH' : 'en-PH', { month: 'long', timeZone: 'UTC' })
-  return months.slice(0, length).flatMap(month => {
-    const folder = month + ' ' + format.format(new Date(month + '-01T00:00:00Z'))
-    const query = packetQuery({ ...packet, month })
-    return copies.map((view, index) => ({
-      month, view,
-      path: `${folder}/0${index + 1} ${packetLabels[view][lang]} - ${grade} - ${month}.pdf`,
-      url: '/api/worksheets/month?' + query + '&lang=' + lang + '&view=' + view,
-    }))
+  const months = choices.slice(0, length).map(month => ({
+    month, folder: month + ' ' + format.format(new Date(month + '-01T00:00:00Z')),
+  }))
+  const grades = allGrades ? STAGES : [stageOf(packet.stage)]
+  return grades.flatMap(({ id: stage, title }, order) => {
+    const grade = lang === 'fil' ? filGrade(stage) : title
+    const prefix = allGrades ? `${String(order + 1).padStart(2, '0')} - ${grade}/` : ''
+    return months.flatMap(({ month, folder }) => {
+      const query = packetQuery({ ...packet, stage, month })
+      return copies.map((view, index) => ({
+        grade, month, view,
+        path: `${prefix}${folder}/0${index + 1} ${packetLabels[view][lang]} - ${grade} - ${month}.pdf`,
+        url: '/api/worksheets/month?' + query + '&lang=' + lang + '&view=' + view,
+      }))
+    })
   })
+}
+
+export interface YearProgress {
+  done: number
+  grade: string
+  month: string
+  view: PacketFile
+  retrying: boolean
 }
 
 /** Append a complete PDF at a time. No year-long HTTP request, nested ZIPs or
@@ -47,20 +61,22 @@ export class YearArchive {
   private readonly files: ReturnType<typeof yearFiles>
   private next = 0
 
-  constructor(packet: Packet, length: number, lang: Lang) {
-    this.files = yearFiles(packet, length, lang)
+  constructor(packet: Packet, length: number, lang: Lang, allGrades = false) {
+    this.files = yearFiles(packet, length, lang, allGrades)
   }
 
-  async build(signal: AbortSignal, progress: (done: number, month: string, view: PacketFile, retrying: boolean) => void, request = fetch) {
+  async build(signal: AbortSignal, progress: (info: YearProgress) => void, request = fetch) {
     for (; this.next < this.files.length; this.next++) {
       signal.throwIfAborted()
-      const { month, view, path, url } = this.files[this.next]
-      progress(this.next, month, view, false)
+      const { grade, month, view, path, url } = this.files[this.next]
+      const info = { done: this.next, grade, month, view, retrying: false }
+      progress(info)
       let res = await request(url, { signal })
+      signal.throwIfAborted()
       if ([502, 503, 504].includes(res.status)) {
         const seconds = Number(res.headers.get('Retry-After') ?? 2)
         if (seconds >= 0 && seconds <= 30) {
-          progress(this.next, month, view, true)
+          progress({ ...info, retrying: true })
           await waitForRetry(signal, seconds)
           res = await request(url, { signal })
         }

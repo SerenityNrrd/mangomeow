@@ -135,6 +135,8 @@ Choose a grade, month and course start at `/curriculum#calendar`. Each weekday u
 
 For a school year, choose the first and last months in the planner. The default covers 12 months starting with the month of the first teaching week. The browser collects the same three PDFs in a separate folder for each month. A failed download can resume on the same page with the same options. Changing the grade, course start, range, language or print settings clears the unfinished archive.
 
+Choose **Include all grades** for a school ZIP. Each grade from Pre-K1 through Grade 12 gets a numbered folder containing its monthly folders. A 12-month school download has 15 grade folders, 180 monthly folders and 540 PDFs. It requests one file at a time. Keep the page open and use Pause and Resume if needed. To discard the unfinished ZIP and unlock the print settings, pause and select Cancel. Closing the page discards unfinished work.
+
 The Docker image supplies Chromium for `/api/worksheets/month`. For local PDF downloads, run `npx playwright-core install chromium` once or set `CHROMIUM_PATH` to a compatible browser, then run `npm run build` and `npm start`. The server prints the built preview from local assets and receives only calendar and print options. Browser printing from the preview works independently of the PDF service.
 
 ## Sharing lessons

@@ -1,22 +1,28 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { useCopy } from '../Language'
 import { Icon } from '../Sketch'
-import { packetLabels, packetQuery, schoolMonths, type Packet, type PacketFile } from '../lib/month-packet'
-import type { YearArchive } from '../lib/year-archive'
+import { packetLabels, packetQuery, schoolMonths, type Packet } from '../lib/month-packet'
+import { STAGES } from '../lib/skills'
+import type { YearArchive, YearProgress } from '../lib/year-archive'
 
-export function YearDownload({ packet }: { packet: Packet }) {
+export function YearDownload({ packet, lockOptions }: { packet: Packet; lockOptions: (locked: boolean) => void }) {
   const { tr, lang, gradeName } = useCopy()
-  const [first, setFirst] = useState(() => new Date(packet.start * 86400000).toISOString().slice(0, 7))
+  const [allGrades, setAllGrades] = useState(false)
+  const startMonth = new Date(packet.start * 86400000).toISOString().slice(0, 7)
+  const [first, setFirst] = useState(startMonth)
+  useLayoutEffect(() => { setFirst(startMonth) }, [packet.start])
   const [length, setLength] = useState(12)
   const choices = schoolMonths(first)
   const months = Math.min(choices.length, length)
   const locale = tr('en-PH', 'fil-PH')
   const label = (month: string) => new Date(month + '-01T00:00:00Z').toLocaleDateString(locale,
     { month: 'long', year: 'numeric', timeZone: 'UTC' })
-  const year = { ...packet, month: first }
-  const total = months * 3
-  const [state, setState] = useState<'idle' | 'running' | 'failed' | 'ready' | 'cancelled'>('idle')
-  const [progress, report] = useState<{ done: number; month: string; view: PacketFile; retrying: boolean }>()
+  // The calendar's current grade can change while the school ZIP is being prepared.
+  const year = { ...packet, month: first, stage: allGrades ? STAGES[0].id : packet.stage }
+  const folders = months * (allGrades ? STAGES.length : 1)
+  const total = folders * 3
+  const [state, setState] = useState<'idle' | 'running' | 'paused' | 'failed' | 'ready' | 'cancelled'>('idle')
+  const [progress, report] = useState<YearProgress>()
   const archive = useRef<YearArchive>()
   const controller = useRef<AbortController>()
   const action = useRef<HTMLButtonElement>(null)
@@ -24,8 +30,23 @@ export function YearDownload({ packet }: { packet: Packet }) {
   const download = useRef<HTMLAnchorElement>(null)
   const url = useRef('')
   const busy = state === 'running'
+  const resumable = state === 'paused' || state === 'failed'
+  const locked = allGrades && (busy || resumable)
   const last = choices[months - 1]
-  const filename = `MangoMeow-${year.stage.replace(/^g/, 'grade-')}-${first}-to-${last}-${lang}-${year.size}${year.weekends ? '-weekends' : ''}${year.extra ? '-extra' : ''}.zip`
+  const scope = allGrades ? 'all-grades' : year.stage.replace(/^g/, 'grade-')
+  const filename = `MangoMeow-${scope}-${first}-to-${last}-${lang}-${year.size}${year.weekends ? '-weekends' : ''}${year.extra ? '-extra' : ''}.zip`
+  const allLabel = tr(`All ${STAGES.length} grades`, `Lahat ng ${STAGES.length} baitang`)
+
+  useLayoutEffect(() => {
+    if (!locked) return
+    lockOptions(true)
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = true }
+    window.addEventListener('beforeunload', warn)
+    return () => {
+      lockOptions(false)
+      window.removeEventListener('beforeunload', warn)
+    }
+  }, [locked, lockOptions])
 
   // Browsing the calendar doesn't change the year. A different grade, course,
   // language or print setting must never reuse files from the previous selection.
@@ -39,7 +60,7 @@ export function YearDownload({ packet }: { packet: Packet }) {
       if (url.current) URL.revokeObjectURL(url.current)
       url.current = ''
     }
-  }, [packetQuery(year), months, lang])
+  }, [packetQuery(year), months, lang, allGrades])
 
   // Only move focus if the teacher stayed on the button while the files loaded.
   useLayoutEffect(() => {
@@ -48,9 +69,10 @@ export function YearDownload({ packet }: { packet: Packet }) {
     download.current.click()
   }, [state])
 
-  const cancel = () => {
+  const stop = (pause: boolean) => {
     controller.current?.abort()
     controller.current = undefined
+    if (pause) { setState('paused'); return }
     archive.current = undefined
     setState('cancelled')
     report(undefined)
@@ -64,8 +86,8 @@ export function YearDownload({ packet }: { packet: Packet }) {
     try {
       const { YearArchive } = await import('../lib/year-archive')
       if (active.signal.aborted) return
-      archive.current ??= new YearArchive(year, months, lang)
-      const blob = await archive.current.build(active.signal, (done, month, view, retrying) => report({ done, month, view, retrying }))
+      archive.current ??= new YearArchive(year, months, lang, allGrades)
+      const blob = await archive.current.build(active.signal, report)
       if (active.signal.aborted) return
       archive.current = undefined
       url.current = URL.createObjectURL(blob)
@@ -80,39 +102,52 @@ export function YearDownload({ packet }: { packet: Packet }) {
 
   return <section class="year-downloads" aria-labelledby="year-title">
     <h3 id="year-title">{tr('Whole school year', 'Buong taon ng pag-aaral')}</h3>
-    <p>{tr('Get one ZIP with a folder for each month. Each folder has separate PDFs for lesson plans, student worksheets and teacher answer keys.',
-      'I-download ang isang ZIP na may folder para sa bawat buwan. Hiwalay ang mga PDF ng plano ng aralin, pagsasanay at susi sa pagwawasto.')}</p>
+    <p>{tr('Each month has separate PDFs for lesson plans, student worksheets and teacher answer keys.',
+      'Bawat buwan ay may hiwalay na mga PDF para sa mga plano ng aralin, pagsasanay at susi sa pagwawasto.')}</p>
+    <label class="year-school">
+      <input type="checkbox" disabled={busy || locked} checked={allGrades} onChange={e => setAllGrades(e.currentTarget.checked)} />
+      <span><strong>{tr('Include all grades', 'Isama ang lahat ng baitang')}</strong> · {tr('Pre-K1 through Grade 12', 'Pre-K1 hanggang Baitang 12')}
+        <span class="note">{tr('One ZIP for the whole school, with a folder for each grade and monthly folders inside.',
+          'Isang ZIP para sa buong paaralan. Bawat baitang ay may sariling folder na may mga folder para sa bawat buwan.')}</span>
+      </span>
+    </label>
     <div class="filters">
       <label>{tr('First month', 'Unang buwan')}
-        <input type="month" min="2000-01" max="2199-12" placeholder="YYYY-MM" disabled={busy} value={first}
+        <input type="month" min="2000-01" max="2199-12" placeholder="YYYY-MM" disabled={busy || locked} value={first}
           aria-invalid={!months} aria-describedby={!months ? 'year-error' : undefined}
           onChange={e => setFirst(e.currentTarget.value)} />
       </label>
       <label>{tr('Last month', 'Huling buwan')}
-        <select disabled={busy || !months} value={months} onChange={e => setLength(Number(e.currentTarget.value))}>
+        <select disabled={busy || locked || !months} value={months} onChange={e => setLength(Number(e.currentTarget.value))}>
           {choices.map((month, i) => <option value={i + 1} key={month}>{label(month)}</option>)}
         </select>
       </label>
     </div>
     {!months ? <p role="alert" id="year-error">{tr('Choose a first month between January 2000 and December 2199.', 'Pumili ng unang buwan mula Enero 2000 hanggang Disyembre 2199.')}</p> :
-      <p class="year-summary" aria-live="polite"><strong>{gradeName(year.stage)} · {label(first)} – {label(last)}</strong> · {tr(
-        `${months} ${months === 1 ? 'folder' : 'folders'} · ${total} PDFs`, `${months} folder · ${total} PDF`)} · {packet.size}</p>}
-    <p class="note">{tr('Uses the first teaching week and print options above. Keep this page open while the files are prepared. This may take a few minutes.',
-      'Susundin ang unang linggo at mga opsiyon sa pag-print sa itaas. Panatilihing bukas ang pahinang ito habang inihahanda ang mga file. Maaaring tumagal ito nang ilang minuto.')}</p>
+      <p class="year-summary" aria-live="polite"><strong>{allGrades ? allLabel : gradeName(year.stage)} · {label(first)} – {label(last)}</strong> · {tr(
+        `${folders} ${allGrades ? 'monthly folders' : folders === 1 ? 'folder' : 'folders'} · ${total} PDFs`,
+        `${folders} folder · ${total} PDF`)} · {packet.size}</p>}
+    <p class="note">{tr('Uses the first teaching week and print options above. Keep this page open until the download finishes.',
+      'Susundin ang unang linggo at mga opsiyon sa pag-print sa itaas. Panatilihing bukas ang pahinang ito hanggang matapos ang pag-download.')}</p>
+    {allGrades && <p class="note">{tr('A full year can take 20 minutes or more. Allow about 700 MB for weekdays, or more than 1 GB with extra practice. You can pause and resume on this page.',
+      'Maaaring abutin ng 20 minuto o higit pa ang buong taon. Maglaan ng mga 700 MB para sa mga araw ng pasok o higit sa 1 GB kung may dagdag na pagsasanay. Puwedeng ihinto sandali at ituloy sa pahinang ito.')}</p>}
     <div class="year-actions">
       {state === 'ready' ? <a ref={download} href={url.current} class="btn" download={filename}>
         <Icon n="download" />{tr('Save ZIP again', 'I-save muli ang ZIP')}
-      </a> : <button ref={action} class={'btn' + (busy ? ' alt' : '')} disabled={!months} onClick={busy ? cancel : prepare}>
+      </a> : <button ref={action} class={'btn' + (busy ? ' alt' : '')} disabled={!months} onClick={busy ? () => stop(allGrades) : prepare}>
         {!busy && <Icon n="download" />}
-        {busy ? tr('Cancel', 'Kanselahin') : state === 'failed' ? tr('Resume download', 'Ituloy ang pag-download') :
+        {busy ? (allGrades ? tr('Pause download', 'Ihinto sandali') : tr('Cancel', 'Kanselahin')) :
+          resumable ? tr('Resume download', 'Ituloy ang pag-download') :
+          allGrades ? tr('Download all grades · ZIP', 'I-download ang lahat ng baitang · ZIP') :
           tr('Download school year · ZIP', 'I-download ang buong taon · ZIP')}
       </button>}
-      {state === 'failed' && <button class="btn alt" onClick={cancel}>{tr('Cancel', 'Kanselahin')}</button>}
-      {busy && <progress value={progress?.done ?? 0} max={total} aria-label={tr('PDFs prepared', 'Mga PDF na handa na')} />}
+      {resumable && <button class="btn alt" onClick={() => stop(false)}>{tr('Cancel', 'Kanselahin')}</button>}
+      {(busy || locked) && <progress value={progress?.done ?? 0} max={total} aria-label={tr('PDFs prepared', 'Mga PDF na handa na')} />}
     </div>
     <p role="status">
       {busy && progress?.retrying && tr('Retrying… ', 'Sinusubukang muli… ')}
-      {busy && (progress ? `${progress.done + 1} / ${total} · ${label(progress.month)} · ${packetLabels[progress.view][lang]}` : tr('Preparing the school year…', 'Inihahanda ang buong taon…'))}
+      {busy && (progress ? `${progress.done + 1} / ${total} · ${progress.grade} · ${label(progress.month)} · ${packetLabels[progress.view][lang]}` : tr('Preparing the school year…', 'Inihahanda ang buong taon…'))}
+      {state === 'paused' && tr(`Paused. ${progress?.done ?? 0} of ${total} PDFs are ready.`, `Nakahinto. Handa na ang ${progress?.done ?? 0} sa ${total} PDF.`)}
       {state === 'failed' && tr(`Download interrupted. ${progress?.done ?? 0} of ${total} PDFs are ready. Resume on this page to keep them.`,
         `Naputol ang pag-download. Handa na ang ${progress?.done ?? 0} sa ${total} PDF. Ituloy sa pahinang ito para magamit ang mga ito.`)}
       {state === 'cancelled' && tr('Download cancelled.', 'Kinansela ang pag-download.')}

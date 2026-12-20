@@ -7,8 +7,8 @@ import type { CalendarDay } from '../lib/schedule'
 
 export type PrintOptions = Pick<Packet, 'size' | 'weekends' | 'extra'>
 
-export function MonthDownloads({ packet, days, heading, change }: {
-  packet: Packet; days: CalendarDay[]; heading: string; change: (settings: PrintOptions) => void
+export function MonthDownloads({ packet, days, heading, change, locked }: {
+  packet: Packet; days: CalendarDay[]; heading: string; change: (settings: PrintOptions) => void; locked: boolean
 }) {
   const { lang, tr, gradeName } = useCopy()
   const { weekends, extra, size } = packet
@@ -64,14 +64,16 @@ export function MonthDownloads({ packet, days, heading, change }: {
       `${lessons} aralin, ${papers.length - tests} pagsasanay at ${tests} pagsusulit`,
     )}</span></p>
     <div class="packet-options">
-      <label><input type="checkbox" checked={weekends} onChange={e => change({ weekends: e.currentTarget.checked, extra, size })} />
+      <label><input type="checkbox" disabled={locked} checked={weekends} onChange={e => change({ weekends: e.currentTarget.checked, extra, size })} />
         {tr('Include weekends', 'Isama ang Sabado at Linggo')}</label>
-      <label><input type="checkbox" checked={extra} onChange={e => change({ weekends, extra: e.currentTarget.checked, size })} />
+      <label><input type="checkbox" disabled={locked} checked={extra} onChange={e => change({ weekends, extra: e.currentTarget.checked, size })} />
         {tr('Add daily extra practice', 'Idagdag ang araw-araw na pagsasanay')}</label>
-      <label>{tr('Paper', 'Papel')} <select value={size} onChange={e => change({ weekends, extra, size: e.currentTarget.value === 'Letter' ? 'Letter' : 'A4' })}>
+      <label>{tr('Paper', 'Papel')} <select disabled={locked} value={size} onChange={e => change({ weekends, extra, size: e.currentTarget.value === 'Letter' ? 'Letter' : 'A4' })}>
         <option>A4</option><option>Letter</option>
       </select></label>
     </div>
+    {locked && <p class="note">{tr('Finish or cancel the all-grades download below to change print settings.',
+      'Tapusin o kanselahin ang pag-download para sa lahat ng baitang sa ibaba upang baguhin ang mga opsiyon.')}</p>}
     <div class="packet-files">
       {files.map(([copy, label, preview]) => <div key={copy}>
         <button class={'btn' + (copy === 'key' ? ' alt' : '')} aria-disabled={!!busy} onClick={() => download(copy)}>

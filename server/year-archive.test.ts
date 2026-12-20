@@ -38,12 +38,58 @@ test('a school year keeps one course start and three distinct monthly PDFs for e
 const response = (body: string) => new Response(body, { headers: { 'Content-Type': 'application/pdf' } })
 const sample = (n: number) => `%PDF-1.7\nfixture ${n}\n%%EOF\n`
 
+test('one school archive contains the exact monthly downloads for every grade in curriculum order', () => {
+  const files = yearFiles(packet, 12, 'en', true)
+  assert.equal(files.length, STAGES.length * 36)
+  assert.equal(new Set(files.map(f => f.path)).size, files.length)
+  assert.equal(new Set(files.map(f => f.url)).size, files.length)
+  assert.equal(new Set(files.map(f => f.path.split('/').slice(0, 2).join('/'))).size, 180)
+  for (const [i, grade] of STAGES.entries()) {
+    const standalone = yearFiles({ ...packet, stage: grade.id }, 12, 'en')
+    const folder = String(i + 1).padStart(2, '0') + ' - ' + grade.title
+    const entries = files.slice(i * 36, (i + 1) * 36)
+    assert.deepEqual(entries, standalone.map(f => ({ ...f, path: folder + '/' + f.path })))
+    for (const entry of entries) {
+      const q = new URL(entry.url, 'https://example.invalid').searchParams
+      assert.deepEqual(readPacket(q), { ...packet, stage: grade.id, month: entry.month })
+    }
+  }
+  assert.deepEqual(yearFiles({ ...packet, stage: 'g12' }, 12, 'en', true), files)
+  const short = yearFiles(packet, 2, 'fil', true)
+  assert.equal(short.length, 90)
+  assert.match(short.at(-1)!.path, /^15 - Baitang 12\/2027-07 Hulyo\/03 Mga susi sa pagwawasto/)
+})
+
+test('a school download paused between grades resumes at the same PDF and writes one complete ZIP', async () => {
+  const job = new YearArchive(packet, 12, 'en', true)
+  const files = yearFiles(packet, 12, 'en', true)
+  const controller = new AbortController()
+  let index = 0
+  const request = async (url: string | URL | Request) => {
+    assert.equal(String(url), files[index].url)
+    if (index === 36 && !controller.signal.aborted) {
+      controller.abort()
+      return response(sample(index))
+    }
+    return response(sample(index++))
+  }
+  await assert.rejects(job.build(controller.signal, () => {}, request), { name: 'AbortError' })
+  assert.equal(index, 36)
+  const result = await job.build(new AbortController().signal, info => {
+    assert.equal(info.done, index)
+    assert.equal(info.grade, files[index].grade)
+  }, request)
+  const unzip = unzipSync(new Uint8Array(await result.arrayBuffer()))
+  assert.deepEqual(Object.keys(unzip), files.map(file => file.path))
+  files.forEach((file, i) => assert.equal(new TextDecoder().decode(unzip[file.path]), sample(i)))
+})
+
 test('a failed or truncated PDF resumes at the same file without duplicates or nested ZIPs', async () => {
   const job = new YearArchive(packet, 12, 'en')
   const signal = new AbortController().signal
   const recorded: number[] = []
   let index = -1
-  const progress = (done: number) => { recorded.push(done); index = done }
+  const progress = ({ done }: { done: number }) => { recorded.push(done); index = done }
   await assert.rejects(job.build(signal, progress, async () => index === 3 ?
     new Response('busy', { status: 503, headers: { 'Retry-After': '0' } }) : response(sample(index))))
   await assert.rejects(job.build(signal, progress, async () => response('%PDF-1.7\n')))
