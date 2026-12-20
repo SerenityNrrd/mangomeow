@@ -82,7 +82,7 @@ app.get('/downloads/grades/*', async (c, next) => {
 
 // Serve the actual package, including range requests from Android's download manager.
 // Never fall through to index.html if the package is missing.
-for (const name of [apkName, 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
+for (const name of [apkName, 'MangoMeow-1.3-test.apk', 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
   app.get('/downloads/' + name, async (c, next) => {
     await next()
     if (!c.res.ok) return

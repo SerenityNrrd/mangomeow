@@ -25,7 +25,7 @@ export function AndroidDownload() {
     <a class="btn" href={apkPath} download aria-describedby="games-apk">
       <Icon n="download"/>{tr('Download Android APK', 'I-download ang Android APK')}
     </a>
-    <p id="games-apk">{tr('MangoMeow 1.3 · Android test app', 'MangoMeow 1.3 · Pansubok na app sa Android')}</p>
-    <p>{tr('Choose a grade in Learn to save lessons offline. Mango Links is included. Pick more games in All games. Your progress stays in the app, separate from the website.', 'Sa Mag-aral, pumili ng baitang para ma-save ang mga aralin offline. Kasama na ang Mango Links. Pumili pa sa Lahat ng laro. Nasa app ang progreso mo, hiwalay sa website.')}</p>
+    <p id="games-apk">{tr('MangoMeow 1.4 · Android test app', 'MangoMeow 1.4 · Pansubok na app sa Android')}</p>
+    <p>{tr('Choose a grade in Learn. Updates download only new or changed lessons and media. Mango Links is included. Find more in All games. App progress is separate from the website.', 'Pumili ng baitang sa Mag-aral. Mga bago o binagong aralin, larawan at audio lang ang ida-download sa pag-update. Kasama na ang Mango Links. Pumili pa sa Lahat ng laro. Hiwalay sa website ang progreso sa app.')}</p>
   </div>
 }

@@ -67,9 +67,13 @@ final class GamePacks {
         }
     }
 
-    private static String digest(byte[] bytes) throws GeneralSecurityException {
+    static String digest(byte[] bytes) throws GeneralSecurityException {
+        return hex(MessageDigest.getInstance("SHA-256").digest(bytes));
+    }
+
+    static String hex(byte[] digest) {
         StringBuilder hex = new StringBuilder();
-        for (byte b : MessageDigest.getInstance("SHA-256").digest(bytes)) {
+        for (byte b : digest) {
             hex.append(Character.forDigit((b & 255) >>> 4, 16)).append(Character.forDigit(b & 15, 16));
         }
         return hex.toString();
@@ -135,10 +139,15 @@ final class GamePacks {
     }
 
     static HttpsURLConnection connection(String url, int size) throws IOException {
-        HttpsURLConnection connection = (HttpsURLConnection) new URL(url).openConnection();
+        return connection(url, size, null);
+    }
+
+    static HttpsURLConnection connection(String url, int size, android.net.Network network) throws IOException {
+        URL target = new URL(url);
+        HttpsURLConnection connection = (HttpsURLConnection) (network == null ? target.openConnection() : network.openConnection(target));
         connection.setConnectTimeout(size == 0 ? 5000 : 15000);
         connection.setReadTimeout(size == 0 ? 7000 : 25000);
-        connection.setRequestProperty("User-Agent", "MangoMeow/1.3 (Android)");
+        connection.setRequestProperty("User-Agent", "MangoMeow/1.4 (Android)");
         connection.setRequestProperty("Accept-Encoding", "identity");
         connection.setInstanceFollowRedirects(false);
         connection.setUseCaches(false);

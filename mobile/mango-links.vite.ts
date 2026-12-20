@@ -18,7 +18,7 @@ export default defineConfig({
         .replace(/<link rel="(icon|manifest)"[^>]+>|<meta name="description"[^>]+>/g, ''),
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'grades.json', source: gradeCatalog(catalog()) })
+      this.emitFile({ type: 'asset', fileName: 'grades.json', source: gradeCatalog(catalog()).lessons })
       this.emitFile({ type: 'asset', fileName: 'games.json', source: readFileSync('downloads/games/catalog.json') })
       this.emitFile({ type: 'asset', fileName: 'games-public.der', source: readFileSync('mobile/games-public.der') })
       // The two already-distributed Word Trails packs imported the old entry

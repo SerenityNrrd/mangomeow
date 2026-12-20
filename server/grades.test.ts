@@ -78,3 +78,22 @@ test('Published file numbers transfer only the changed unit and media even withi
   for (const indices of [[0, 0], [1, 0], [-1], [50], ['../secret'], [1.5], []]) assert.equal((await fetchFiles(indices)).status, 400)
   assert.equal((await fetchFiles([0], '0'.repeat(64))).status, 409)
 })
+
+test('A new unit from the grade index joins the lesson path and can earn test credit without a new APK', async () => {
+  const { activateGrade } = await import('../src/lib/grade-lessons.js')
+  const { skillById, SKILLS } = await import('../src/lib/skills.js')
+  const { mergeTests } = await import('../src/lib/progression.js')
+  const { filSkills } = await import('../src/lib/skill-copy.js')
+  const added = 'g1-extra-reading'
+  const pack = { id: 'new-week', skills: [added], lessons: { [added]: { words: ['cat'] } } }
+  assert.equal(skillById(added), undefined)
+  const newUnit = { id: added, pack: pack.id, lesson: 'listen', title: 'Listen', sub: 'Words', subject: 'read', stage: 'g1' } as const
+  const old = SKILLS.find(s => s.stage === 'g2')
+  activateGrade('g1', [pack], [{ ...newUnit, fil: ['Makinig', 'Mga salita'] }])
+  assert.equal(skillById(added)?.lesson, 'listen')
+  assert.equal(filSkills[added][0], 'Makinig')
+  assert.ok(old && SKILLS.includes(old))
+  assert.throws(() => activateGrade('g1', [], [newUnit]))
+  assert.equal(skillById(added)?.pack, pack.id)
+  assert.deepEqual(mergeTests({ [added]: ['12345678', '87654321'] })[added], ['12345678', '87654321'])
+})

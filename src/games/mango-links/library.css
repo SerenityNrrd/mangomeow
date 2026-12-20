@@ -47,3 +47,11 @@
   .school .library-actions .btn { min-width:calc(100% - 44px); max-width:calc(100% - 44px) }
   .school.library h1 { font-size:1.65rem }
 }
+.school-wifi { display:flex; align-items:center; gap:.65rem; color:var(--leaf-deep); font-size:.91rem; cursor:pointer; padding:.45rem 0 }
+.school-wifi input { appearance:auto; accent-color:var(--leaf-deep); width:24px; height:24px; min-height:24px; margin:0; padding:0; flex:none; scroll-margin:5rem }
+.school-changes { display:grid; gap:.25rem; font-size:.95rem; overflow-wrap:anywhere }
+.library .school-changes { margin:.6rem 0 .85rem; color:var(--leaf-deep) }
+.lesson-updates:not(:has([role=status]:empty:only-child)) { margin:0 18px 1rem; padding:1rem; background:var(--sun-soft); color:var(--ink); border:2px solid; border-radius:16px }
+.lesson-updates [role=status] > span { display:block; margin-top:.35em }
+.lesson-updates .btn { display:flex; margin:.7rem 0 0 auto; max-width:100%; white-space:normal; flex-wrap:wrap; scroll-margin:5rem }
+.lesson-updates a { text-decoration:underline }

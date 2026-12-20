@@ -35,13 +35,15 @@ There are 12 levels. The board and score persist across language changes under `
 
 ## Android
 
-On **Learn** or any game page, choose **Download Android APK**. The direct link is [MangoMeow 1.3 for testing](/downloads/MangoMeow-1.3-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
+On **Learn** or any game page, choose **Download Android APK**. The direct link is [MangoMeow 1.4 for testing](/downloads/MangoMeow-1.4-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
 
 The package ID is `net.nrrdy.meow.mangolinks`. It runs separately from the classroom app. Install it over the previous Games test build to keep its saves and installed games. **Learn** opens first. **Mango Links** works offline from the installer. The app uses the Internet permission for optional downloads. No account is required.
 
 Choose one or more grades from Pre-K1 through Grade 12. Each lists the available weeks, units and download size. Tap **Change grade** to switch, update or remove a download. The last selected grade opens offline on startup. Progress for this learner stays on this device when changing or removing a grade. The APK does not sync with website accounts. Links for grown-ups, including sign-in, teacher tools and worksheets, open in the phone's browser. The separate classroom app still handles teacher-to-phone transfers.
 
-The website build publishes an index at `/downloads/grades/catalog.json` and a data-only ZIP per grade. The APK includes lesson engines, a fallback index and game runtime. It fetches only the selected grade from the fixed HTTPS site and checks size, SHA-256, grade, lesson data and media before replacing the private copy. The app reads lesson data and media from the ZIP without extracting them. Content updates for existing units can use the same engines. New skills or engines require a new APK.
+**Lesson updates in 1.4.** Learn checks the catalog at launch, when returning to the app, on reconnection and every five minutes while visible. The circular arrow on **Change grade** checks immediately. The dashboard shows the new or edited lesson names and the download size for changed files. Tap **Update** or enable automatic updates on unmetered Wi-Fi in the grade picker. This is off by default and applies to previously saved grades while Learn is open. A new grade always requires an explicit download.
+
+The website publishes a compact index at `/downloads/grades/lessons.json`. Each revision identifies a grade manifest with the unit order, bilingual labels, pack information, lesson types, file lengths and SHA-256 hashes. Only saved grades with a new revision need their detailed manifest checked. The Android app requests missing or changed file numbers in a single POST to `/downloads/grades/changes/<grade>/<revision>`. No learner ID or progress is sent. The displayed transfer size counts the requested content and excludes metadata and network overhead. The app checks file lengths and digests, builds a replacement ZIP locally using the saved files, and swaps it in only after validation. Local storage needs room for both copies during an update. Older 1.3 installations keep their original download path and can upgrade in place.
 
 Open **All games** to see the library. The app reads its saved list immediately, then checks the website on startup, return to the foreground, reconnection and every five minutes while visible. The circular arrow checks manually. Games added after the original two show a **New** badge until first opened. Only the small signed list is checked automatically. Tap **Download & play** for a game, or **Update** to replace an older installed copy. Removing the download leaves its scores intact.
 
@@ -67,6 +69,14 @@ playButton.setOnClickListener { MangoLinksActivity.open(this) }
 ```
 
 The AAR includes the activity declaration, Java entry point, learner, game, fonts, artwork and licenses. Android Back dismisses dialogs and steps through app history before returning to the host app. The host needs no JavaScript bridge or external service.
+
+## Adding lessons without an Android release
+
+1. Give a new lesson a unique stable skill ID in the appropriate `src/lib/skills*.ts` list. Append it in teaching order, reuse a supported engine and use its existing data format. Preserve IDs for edits to keep learner progress.
+2. Add the Filipino title and subtitle in `src/lib/skill-copy.ts`. Include the unit in the corresponding weekly pack's skills and lessons, and list its required media in assets.
+3. Run `npm test` and `npm run build`. The normal website deployment publishes both grade formats. There is no manual list of update files to maintain.
+
+New lesson engines or incompatible changes to the activity format need an APK release. A grade using an unknown engine offers an app update while keeping the last compatible download available.
 
 ## Adding a game without an Android release
 

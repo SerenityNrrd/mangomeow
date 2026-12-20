@@ -1,4 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
+import { activateGrade, type DownloadedUnit } from './grade-lessons'
+import type { Stage } from './skills'
 import type { Pack } from './packs'
 
 // Both Android apps teach from locally installed packs. Only the classroom
@@ -29,11 +31,12 @@ export async function loadLessons() {
 }
 
 let activeGrade = ''
-export async function openGrade(id: string, signal: AbortSignal) {
+export async function openGrade(id: Stage, signal: AbortSignal) {
   const result = await fetch('/school/' + id + '/lessons', { signal, cache: 'no-store' })
   if (!result.ok) throw Error('Grade unavailable')
-  const { packs }: { packs: Pack[] } = await result.json()
+  const { packs, skills }: { packs: Pack[]; skills?: DownloadedUnit[] } = await result.json()
   if (signal.aborted || !packs.length) throw Error('No lessons')
+  activateGrade(id, packs, skills)
   installed = Object.fromEntries(packs.map(p => [p.id, p]))
   activeGrade = id
   recent.clear()

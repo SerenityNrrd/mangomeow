@@ -41,7 +41,11 @@ test('A website catalog can add games to the installed Android library without r
 test('The Android base ships the runtime and no optional games or publisher secrets', () => {
   assert.ok(files[root + 'assets/games-v1.js'])
   const grades = JSON.parse(strFromU8(files[root + 'grades.json']))
-  assert.equal(grades.format, 1)
+  assert.equal(grades.format, 2)
+  for (const entry of grades.grades) {
+    assert.match(entry.sha256, /^[a-f0-9]{64}$/)
+    assert.ok(entry.engines.length && entry.count && entry.bytes)
+  }
   assert.deepEqual(new Set(grades.grades.map((g: { id: string }) => g.id)),
     new Set(['prek1', 'prek2', 'k', ...Array.from({ length: 12 }, (_, i) => 'g' + (i + 1))]))
   for (const [name, file] of Object.entries(files)) {

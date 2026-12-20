@@ -25,8 +25,9 @@ const REST_SECONDS = 20
 let restedAt = Date.now()
 
 type GradePicker = { grade?: Stage; onGrades?: () => void }
+type LearnOptions = GradePicker & { updates?: preact.ComponentChildren; onDashboard?: (show: boolean) => void }
 
-export function Learn({ grade, onGrades }: GradePicker = {}) {
+export function Learn({ grade, onGrades, updates, onDashboard }: LearnOptions = {}) {
   const { tr, skillTitle } = useCopy()
   const [learner, setLearner] = useState<Learner | null>(getLearner())
   // A skill id, 'review' for the mixed spaced review, 'weekly:<subject>' for the weekly test, 'read:<skill id>' for read-aloud practice, 'voice' for the voice switch, or 'level' to change level.
@@ -35,6 +36,10 @@ export function Learn({ grade, onGrades }: GradePicker = {}) {
   const [showData, setShowData] = useState(false)
   const [rest, setRest] = useState(false)
   const [, bump] = useState(0)
+  useLayoutEffect(() => {
+    onDashboard?.(!!learner && !lesson && !showData && !rest)
+    return () => onDashboard?.(false)
+  }, [onDashboard, learner, lesson, showData, rest])
   // These screens share /learn. Don't carry the scroll position of a tapped lesson into its first question.
   const mounted = useRef(false)
   useLayoutEffect(() => {
@@ -82,7 +87,7 @@ export function Learn({ grade, onGrades }: GradePicker = {}) {
           : lesson?.startsWith('practice:') ? <LessonScreen id={lesson.slice(9)} practice onExit={closeLesson} />
           : lesson ? <LessonScreen id={lesson} onExit={closeLesson} />
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
-          : <Road moveUp={stage => { if (onGrades) return onGrades(); setStage(stage); setTab('math'); setLearner(getLearner()) }} picked={picked} setTab={setTab} learner={getLearner() ?? learner} onOpen={id => id === 'level' && onGrades ? onGrades() : setLesson(id)} onData={() => setShowData(true)} />}
+          : <Road updates={updates} moveUp={stage => { if (onGrades) return onGrades(); setStage(stage); setTab('math'); setLearner(getLearner()) }} picked={picked} setTab={setTab} learner={getLearner() ?? learner} onOpen={id => id === 'level' && onGrades ? onGrades() : setLesson(id)} onData={() => setShowData(true)} />}
           </Helpers>}
       </div>
     </div></section>
@@ -166,7 +171,8 @@ function Setup({ onDone, grade, onGrades }: GradePicker & { onDone: (l: Learner)
   )
 }
 
-function Road({ learner: first, onOpen, onData, picked, setTab, moveUp }: {
+function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp }: {
+  updates?: preact.ComponentChildren
   learner: Learner
   onOpen: (id: string) => void
   onData: () => void
@@ -205,6 +211,7 @@ function Road({ learner: first, onOpen, onData, picked, setTab, moveUp }: {
         <HelperButton dashboard />
         <div><h1>{tr('Hi,', 'Kumusta,')} {learner.nickname}!</h1><p>Tara, mag-aral tayo.{learner.className ? tr(` ${learner.className}, seat ${learner.seat}`, ` ${learner.className}, upuan ${learner.seat}`) : ''}</p><p class="lvlline">{gradeName(stage)} · <button class="linkbtn" onClick={() => onOpen('level')}>{family ? tr('Change grade', 'Palitan ang baitang') : tr('Change level', 'Palitan ang antas')}</button></p></div>
       </div>
+      {updates}
       <div class="chips" role="group" aria-label={tr('Subject', 'Asignatura')}>
         {subjects.map(([k, label]) => (
           <button key={k} aria-pressed={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
