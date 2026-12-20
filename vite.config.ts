@@ -41,7 +41,8 @@ export default defineConfig(({ mode }) => {
           const source = gradeCatalog(data, (name, bytes) => {
             this.emitFile({ type: 'asset', fileName: 'downloads/grades/' + name, source: bytes })
           })
-          this.emitFile({ type: 'asset', fileName: 'downloads/grades/catalog.json', source })
+          this.emitFile({ type: 'asset', fileName: 'downloads/grades/catalog.json', source: source.legacy })
+          this.emitFile({ type: 'asset', fileName: 'downloads/grades/lessons.json', source: source.lessons })
         }
       },
       transformIndexHtml(html, ctx) {

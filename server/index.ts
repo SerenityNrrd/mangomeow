@@ -4,6 +4,7 @@ import { secureHeaders } from 'hono/secure-headers'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { createHash } from 'node:crypto'
+import { lessonDownloads } from './lesson-downloads.js'
 import { installWebShell } from './web-shell.js'
 import { openDb } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
@@ -71,7 +72,8 @@ app.get('/downloads/games/catalog.json', async (c, next) => {
   c.header('Cache-Control', 'no-store, no-transform')
 }, serveStatic({ root: './dist' }), c => c.notFound())
 
-// The grade index is small. Grade archives are fetched only on selection.
+// Stream only the requested changed files. The small index is revalidated on every check.
+app.route('/downloads/grades', lessonDownloads('./dist'))
 app.get('/downloads/grades/*', async (c, next) => {
   await next()
   c.header('Cache-Control', c.res.ok && c.req.path.endsWith('.zip')
