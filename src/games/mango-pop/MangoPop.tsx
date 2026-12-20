@@ -34,7 +34,7 @@ function Guide({ points, slot, good }: { points: Shot['path']['points']; slot: n
 function Splash({ effect }: { effect: Effect }) {
   const { shot, previous } = effect
   return <>
-    {shot.fallen.map(i => <g key={i} class="pop-drop" style={{ animationDelay:(i % 4) * 32 + 'ms' }}>
+    {shot.fallen.map(i => <g key={i} class="pop-drop" style={{ animationDelay:(i % 5) * 70 + 'ms' }}>
       <Orb n={previous[i]} {...center(i)}/>
     </g>)}
     {shot.popped.map(i => <g key={i} transform={'translate('+center(i).x+' '+center(i).y+')'}>
@@ -56,11 +56,14 @@ export default function MangoPop() {
   const [flying, fly] = useState(false)
   const [effect, show] = useState<Effect>()
   const [message, say] = useState('')
+  const [expanded, setExpanded] = useState(false)
   const shotFrame = useRef(0)
   const ball = useRef<SVGGElement>(null)
   const board = useRef<HTMLButtonElement>(null)
   const proceed = useRef<HTMLButtonElement>(null)
   const help = useRef<HTMLDialogElement>(null)
+  const expandButton = useRef<HTMLButtonElement>(null)
+  const wasExpanded = useRef(false)
   const audio = useRef<AudioContext | null>(null)
   const contact = useRef<number>()
   const previousMode = useRef(outcome(game))
@@ -94,9 +97,32 @@ export default function MangoPop() {
   useEffect(() => { say('') }, [lang])
   useEffect(() => {
     if (!effect) return
-    const timer = window.setTimeout(() => show(undefined), 1000)
+    const timer = window.setTimeout(() => show(undefined), 1650)
     return () => window.clearTimeout(timer)
   }, [effect])
+  useEffect(() => {
+    if (!expanded) {
+      if (wasExpanded.current) expandButton.current?.focus({ preventScroll: true })
+      wasExpanded.current = false
+      return
+    }
+    const outside = [...document.querySelectorAll<HTMLElement>('.site-notice,.mast,.game-menu,.site-foot,.a11y-btn')]
+    const inertBefore = outside.map(node => node.inert)
+    const overflowBefore = document.body.style.overflow
+    outside.forEach(node => { node.inert = true })
+    document.body.style.overflow = 'hidden'
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !help.current?.open) setExpanded(false)
+    }
+    window.addEventListener('keydown', escape)
+    requestAnimationFrame(() => expandButton.current?.focus({ preventScroll: true }))
+    wasExpanded.current = true
+    return () => {
+      window.removeEventListener('keydown', escape)
+      outside.forEach((node, index) => { node.inert = inertBefore[index] })
+      document.body.style.overflow = overflowBefore
+    }
+  }, [expanded])
 
   function tone(freq: number, to: number, delay = 0, length = .12) {
     if (!sound || !window.AudioContext) return
@@ -153,7 +179,7 @@ export default function MangoPop() {
     const points = shot.path.points
     const start = performance.now()
     const frame = (now: number) => {
-      let remaining = (now - start) * 1.38
+      let remaining = (now - start) * .48
       for (let i = 1; i < points.length; i++) {
         const a = points[i-1], b = points[i]
         const distance = Math.hypot(b.x-a.x, b.y-a.y)
@@ -205,7 +231,7 @@ export default function MangoPop() {
     }
     e.preventDefault()
   }
-  return <section class="pop" aria-labelledby="pop-title" onKeyDown={hotkeys}>
+  return <section class={'pop' + (expanded ? ' pop-expanded' : '')} role={expanded ? 'dialog' : undefined} aria-modal={expanded ? true : undefined} aria-labelledby="pop-title" onKeyDown={hotkeys}>
     <style>{css}</style>
     <div class="pop-panel">
       <div class="pop-heading">
@@ -216,6 +242,11 @@ export default function MangoPop() {
             <Icon n="speaker"/>{!sound && <span aria-hidden="true"/>}
           </button>
           <button type="button" aria-label={tr('How to play', 'Paano maglaro')} aria-haspopup="dialog" class="pop-help" onClick={() => help.current?.showModal()}>?</button>
+          <button type="button" ref={expandButton} class="pop-expand" aria-pressed={expanded}
+            aria-label={expanded ? tr('Exit expanded game', 'Isara ang pinalawak na laro') : tr('Expand game', 'Palawakin ang laro')}
+            onClick={() => setExpanded(value => !value)}>
+            <Icon n={expanded ? 'contract' : 'expand'} />
+          </button>
         </div>
       </div>
       <dl class="pop-stats">

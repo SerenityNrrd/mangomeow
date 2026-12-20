@@ -19,6 +19,8 @@ const strokes = {
   down: 'M4 9L12 17 20 9',
   pen: 'M3 16L15 3Q17 1 19 3L21 5Q22 6 20 8L8 20L2 22ZM13 6L18 10M3 16L8 20M4 18L5 20',
   replay: 'M6 3L2 9L9 10M3 8Q6 2 14 3A9 9 0 1 1 4 17',
+  expand: 'M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15',
+  contract: 'M8 3V8H3M16 8V3H21M21 16H16V21M8 16V21H3',
 }
 export const Icon = ({ n }: { n: keyof typeof strokes }) => (
   <svg viewBox="0 0 24 24" class="draw-icon" aria-hidden="true">
