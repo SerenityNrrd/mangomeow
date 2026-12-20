@@ -1,0 +1,37 @@
+.game-menu { display:flex; justify-content:center; align-items:stretch; flex-wrap:wrap; margin:0 auto; width:min(94%,30rem); gap:.5rem; padding:.45rem 0 .2rem }
+.game-menu :is(a,button) { color:var(--leaf-deep); font:650 1rem/1.25 var(--display); display:flex; align-items:center; justify-content:center; text-align:center; gap:.35em; background:transparent; border:none; border-bottom:3px solid var(--line2); padding:.6em 1em; min-height:44px; text-decoration:none; cursor:pointer; border-radius:12px 12px 0 0; flex:1 1 9em }
+.game-menu [aria-current] { color:var(--ink); border-color:var(--ink); background:var(--sun-soft); font-weight:750 }
+.game-menu :is(a,button):hover { text-decoration:underline }
+.game-menu .draw-icon { width:1em; height:1em; flex:none }
+.game-menu ~ .ml-game { min-height:0 }
+.game-download { text-align:center; margin:.7rem auto 2.6rem; max-width:32rem; width:90%; padding:1.2rem 0 0; border-top:2px dashed var(--line2) }
+.game-download .btn { max-width:100%; padding:.65rem 1rem; font-size:1rem; line-height:1.3; scroll-margin-bottom:4rem }
+.game-download .btn:hover { text-decoration:underline }
+.game-download p { margin:.65rem auto 0; font-size:.9rem; line-height:1.5; color:var(--soft) }
+.game-download p:first-of-type { font-weight:650; color:var(--ink) }
+@media(max-width:525px) {
+  .game-menu { gap:.35rem; padding-top:.2rem }
+  .game-menu :is(a,button) { padding:.5em .35em; font-size:.9rem; min-height:39px }
+  .game-download { padding-inline:clamp(0px, calc(50% + 56px - 50vw), 44px) }
+  .game-download .btn { padding-inline:.65rem; font-size:.93rem }
+  .game-menu ~ .ml-game .ml-stage { margin-left:max(0px,calc(50% + 57px - 50vw)) }
+  .game-menu ~ .ml-game .ml-tools { padding-left:0 }
+}
+.game-menu a[aria-current]::after { content:none }
+@media (max-width:525px) and (min-height:780px) {
+  html:not([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .game-menu ~ .ml-game .ml-stage { margin-left:0 }
+  html:not([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .game-menu ~ .ml-game .ml-tools { padding-left:max(0px,calc(50% + 57px - 50vw)) }
+}
+.game-install, .game-manage { text-align:center; width:min(88%,26rem); margin:1rem auto 0; padding-bottom:5rem }
+.game-install h1 { font:800 2.5rem/1.1 var(--title); margin:.5rem auto }
+.game-install p { margin:1em auto }
+.game-install .btn,.game-manage .btn { line-height:1.3; max-width:100%; padding:.7em 1em; flex-wrap:wrap; scroll-margin-bottom:5rem }
+.game-manage .btn { font-size:.9rem }
+.game-remove button+button { margin-top:1rem }
+.game-install>.mascot, .wt-finish>.mascot { margin-inline:auto }
+/* The text-size control zooms main independently of the fixed adjustments button. */
+@media(max-width:525px) {
+  html[data-a11y-text] .game-menu ~ .ml-game .ml-stage,
+  html[data-a11y-text] .game-menu ~ .wt .wt-stage { margin-left:44px }
+  html[data-a11y-text] .game-download { padding-inline:24px }
+}

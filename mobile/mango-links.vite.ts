@@ -1,11 +1,56 @@
-// Android ships only the game, its offline fonts and the first-party accessibility controls.
-import { readFileSync } from 'node:fs'
+// The Android base contains Mango Links, shared fonts, controls and a local catalog.
+import { readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { createHash } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
+import { words } from '../src/games/word-trails/words'
 import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
+
+const generated = resolve('mobile/android/mango-links/build/generated')
+const optional = { trails: 'WordTrails' }
+
+function offlineMedia() {
+  const data = (path: string, mime: string) =>
+    'data:' + mime + ';base64,' + readFileSync('packs/media/' + path).toString('base64')
+  const media: Record<string,string> = {}
+  for (const [en, fil] of words) {
+    media[en] = data('pics/read/' + en + '.svg', 'image/svg+xml')
+    media['en/' + en] = data('en/' + en + '.mp3', 'audio/mpeg')
+    media['fil/' + fil] = data('fil/' + fil + '.mp3', 'audio/mpeg')
+  }
+  return `const media = ${JSON.stringify(media)};
+    export const picture = en => media[en];
+    export const recording = (word,lang) => media[lang+'/'+word]`
+}
 
 export default defineConfig({
   plugins: [preact(), {
     name: 'mango-links-offline',
+    load(id) {
+      if (id.endsWith('/games/word-trails/media.ts')) return offlineMedia()
+    },
+    // Extract only after Rollup has finalized every import and content hash.
+    // Each game is one lazy module with its own styles, pictures and recordings.
+    writeBundle(options, bundle) {
+      const output = options.dir!
+      const downloads = resolve(generated, 'gameDownloads')
+      rmSync(downloads, { recursive: true, force: true })
+      mkdirSync(downloads, { recursive: true })
+      const catalog: Record<string,unknown> = {}
+      for (const [id, name] of Object.entries(optional)) {
+        const chunk = Object.values(bundle).find(c => c.type === 'chunk' && c.name === name && c.isDynamicEntry)
+        if (!chunk || chunk.type !== 'chunk') throw Error('Missing optional game ' + name)
+        const path = resolve(output, chunk.fileName)
+        const bytes = gzipSync(readFileSync(path), { level: 9 })
+        const sha256 = createHash('sha256').update(bytes).digest('hex')
+        const filename = id + '-' + sha256.slice(0, 20) + '.pack'
+        writeFileSync(resolve(downloads, filename), bytes)
+        unlinkSync(path)
+        catalog[id] = { module: '/' + chunk.fileName, filename, sha256, bytes: bytes.length }
+      }
+      writeFileSync(resolve(output, 'games.json'), JSON.stringify(catalog))
+    },
     transformIndexHtml: {
       order: 'pre',
       handler: html => html

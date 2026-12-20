@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { openDb } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
-import { apkName, apkPath } from '../src/games/mango-links/download.js'
+import { apkName } from '../src/games/mango-links/download.js'
 import { monthlyDownloads } from './month-packet.js'
 import { createMailer } from './mail.js'
 import { lockdown } from './bots.js'
@@ -64,13 +64,15 @@ app.route('/api', createApi(db, loadPacks(packsDir), { send, publicUrl: process.
 
 // Serve the actual package, including range requests from Android's download manager.
 // Never fall through to index.html if the package is missing.
-app.get(apkPath, async (c, next) => {
-  await next()
-  if (!c.res.ok) return
-  c.header('Content-Type', 'application/vnd.android.package-archive')
-  c.header('Content-Disposition', 'attachment; filename="' + apkName + '"')
-  c.header('Cache-Control', 'no-store, no-transform')
-}, serveStatic({ root: './dist' }), c => c.notFound())
+for (const name of [apkName, 'Mango-Links-1.0-test.apk']) {
+  app.get('/downloads/' + name, async (c, next) => {
+    await next()
+    if (!c.res.ok) return
+    c.header('Content-Type', 'application/vnd.android.package-archive')
+    c.header('Content-Disposition', 'attachment; filename="' + name + '"')
+    c.header('Cache-Control', 'no-store, no-transform')
+  }, serveStatic({ root: './dist' }), c => c.notFound())
+}
 
 // Hashed build files never change, so phones keep them for a year and never re-download.
 app.use('/assets/*', async (c, next) => {

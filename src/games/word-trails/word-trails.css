@@ -1,0 +1,108 @@
+.wt {
+  width:min(92%, 950px); margin:0 auto; text-align:center; padding:2rem 0 1.5rem;
+  display:grid; grid-template-columns: minmax(0,1fr) min(46vw, 465px, max(360px,54svh)); align-items:center; gap:clamp(2rem,6vw,5rem);
+  --pine:#103f3a; --fruit:#ffce4d;
+}
+.wt p { margin:0 }
+.wt-guide { display:grid; gap:1.5rem }
+.wt-head, .wt-count, .wt-clue, .wt-tools, .wt-answer, .wt button:not(.wt-cell) {
+  display:flex; justify-content:center; gap:.65rem; align-items:center; flex-wrap:wrap;
+}
+.wt .wt-head { flex-wrap:nowrap; justify-content:space-between }
+.wt-head .mascot { flex:none; width:22%; height:auto; aspect-ratio:1 }
+.wt-head h1 { font:800 clamp(2.3rem,4vw,3.45rem)/1 var(--title); margin:0; color:var(--ink) }
+.wt-head span { display:inline-block; background:linear-gradient(176deg,transparent 49%,var(--sun-soft) 50% 88%,transparent 89%); font:700 1.7rem/1.12 var(--notes); color:var(--leaf-deep); padding:0 .4em }
+.wt button:not(.wt-cell) { color:var(--ink); border-radius:16px; border:2px solid var(--ink); min-height:44px; padding:.6em 1em; font:600 1rem/1.2 var(--display); gap:.4em; background:var(--card); box-shadow:0 3px var(--ink); cursor:pointer }
+.wt button:not(.wt-cell):hover:enabled { text-decoration:underline }
+.wt button.wt-help { flex:none; width:44px; height:44px; padding:0; border-radius:50%; font-size:1.28rem; box-shadow:none }
+.wt .wt-count { padding:.55rem .2rem; justify-content:space-between; border-block:2px dashed var(--line2); font:600 1rem/1.25 var(--display) }
+.wt-count span { display:flex; align-items:center; gap:.35rem }
+.wt-track i { width:12px; height:12px; border:2px solid var(--ink); border-radius:50%; background:var(--card) }
+.wt-track .picked { background:var(--leaf); border-radius:3px }
+.wt-track .here { background:var(--fruit); outline:2px solid var(--ink); outline-offset:2px }
+.wt .wt-clue { gap:clamp(.8rem,3vw,2rem); flex-wrap:nowrap }
+.wt-stamp { width:45%; aspect-ratio:1.1; position:relative; transform:rotate(-4deg); border:2px solid var(--pine); border-radius:10% 8% 11% 7%; background:#fff6d8; box-shadow:0 4px var(--pine), inset 0 0 0 6px #fffdf7; display:grid; place-items:center }
+.wt-stamp::before { content:''; position:absolute; width:42%; height:15%; background:#9ddfc6cc; top:-6%; transform:rotate(7deg); clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%) }
+.wt-stamp img { width:76%; height:auto; transform:rotate(4deg) }
+.wt-clue>div+div { display:grid; justify-items:center; gap:.4rem }
+.wt button.wt-listen, .wt button.wt-next, .wt .ml-dialog button { background:var(--fruit); color:var(--pine); border-color:var(--pine); box-shadow:0 3px var(--pine) }
+.wt button.wt-show { padding:.45em; background:transparent; border:0; box-shadow:none; color:var(--leaf-deep); font-size:.93rem; text-decoration:underline; text-underline-offset:.25em }
+.wt .wt-reveal { font:800 1.5rem/1.1 var(--title); letter-spacing:.16em }
+.wt-stage { scroll-margin-block:1rem 4.5rem }
+.wt .wt-answer { flex-wrap:nowrap; gap:2% }
+.wt-answer b { width:10%; height:1.2em; border-bottom:.105em solid var(--ink); font:800 clamp(1.6rem,4vw,2.4rem)/1.05 var(--title); color:var(--leaf-deep) }
+.wt-answer b.miss { color:var(--clay); border-bottom-style:dotted }
+.wt .wt-prompt { font:550 1rem/1.3 var(--display); margin:.65rem auto .8rem }
+.wt-frame { position:relative; background:var(--pine); border:3px solid #092e2c; border-radius:8%; padding:3%; box-shadow:inset 0 4px #ffffff35, 0 6px #082f2b }
+.wt-grid { position:relative; display:grid; grid-template-columns:repeat(var(--size),1fr); aspect-ratio:1; touch-action:pinch-zoom; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; container-type:inline-size }
+.wt .wt-cell { display:grid; place-items:center; padding:0; margin:0; border:0; box-shadow:none; border-radius:22%; background:transparent; cursor:grab; min-height:0; scroll-margin-block:1rem 4rem }
+.wt-cell>span {
+  position:relative; display:grid; place-items:center; background:#fff2cd; color:var(--pine);
+  width:88%; height:86%; border-radius:23%; box-shadow:inset 0 .6cqw #fffdfa, inset 0 -1.5cqw #e6bb79, 0 .7cqw #062821;
+  font:800 calc(51cqw / var(--size))/1 var(--title); padding-top:.07em;
+}
+.wt-cell:nth-child(3n+1)>span { border-radius:18% 23% 21% 24% }
+.wt .wt-cell[aria-pressed=true]>span { background:var(--fruit); box-shadow:inset 0 .6cqw #fff1b7, inset 0 -1.45cqw #e59924 }
+.wt-cell small { position:absolute; right:6%; top:5%; width:1.35em; height:1.35em; font:700 max(.7rem,3.6cqw)/1.35 var(--display); color:white; background:var(--pine); border-radius:50%; z-index:2 }
+.wt-cell.wt-hinted>span, .wt-won .wt-cell[aria-pressed=true]>span { background:#91ebbc; box-shadow:inset 0 -1.5cqw #56b999 }
+.wt .wt-cell:focus-visible { outline:3px solid white; outline-offset:-2px; z-index:3 }
+.wt-grid svg { position:absolute; inset:0; width:100%; pointer-events:none; fill:none; stroke:var(--fruit); stroke-width:11; stroke-linecap:round }
+.wt-won .wt-grid svg { stroke:#91ebbc }
+.wt-won .wt-cell { cursor:default }
+.wt .wt-tools { margin-top:1.45rem }
+.wt-tools button { flex:auto }
+.wt .wt-tools button:disabled { cursor:default; color:var(--soft); background:var(--pale); border-color:var(--line2); box-shadow:none }
+.wt button.wt-next { min-width:66% }
+.wt-finish { display:grid; place-items:center; font:800 2rem var(--title); padding:1rem }
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-a11y-motion]) .wt-won .wt-answer b { animation:wt-cheer .45s ease-out }
+  @keyframes wt-cheer { 50% { transform:translateY(-.15em) rotate(-5deg) } }
+}
+html[data-a11y-contrast] .wt-frame { background:#000; border-color:var(--ink) }
+html[data-a11y-contrast] .wt-cell>span { background:#fff; color:#000; box-shadow:none }
+html[data-a11y-contrast] .wt .wt-cell[aria-pressed=true]>span { background:#ffdb41; color:#000; box-shadow:none }
+@media(max-width:830px) {
+  .wt { display:block; width:min(93%,414px,max(275px,46svh)); padding:.75rem 0 1rem }
+  .wt-guide { gap:.65rem }
+  .wt-head .mascot { width:16%; max-width:64px }
+  .wt-head h1 { font-size:clamp(1.65rem,7.7vw,2.3rem) }
+  .wt-head span { font-size:1.25rem }
+  .wt .wt-count { font-size:.9rem; padding:.25rem 0 }
+  .wt .wt-clue { gap:1.6rem }
+  .wt-stamp { width:30%; max-width:100px }
+  .wt button.wt-listen,.wt button.wt-show { padding:.35em .75em; font-size:.9rem }
+  .wt-clue>div+div { gap:0 }
+  .wt-answer b { font-size:1.55rem }
+  .wt .wt-prompt { font-size:.91rem; margin:.45rem auto .6rem }
+  .wt .wt-tools { gap:.45rem; margin-top:1.15rem; padding-left:max(0px,calc(50% + 56px - 50vw)) }
+  .wt .wt-tools button { padding:.4em .48em; font-size:.9rem }
+  .wt-tools button:not(.wt-next) .draw-icon { display:none }
+}
+@media(max-width:525px) {
+  .wt { width:min(94%,max(245px,calc(85svh - 345px)),415px) }
+  .wt .wt-head { gap:.15rem }
+  .wt-head h1 { font-size:1.65rem }
+  .wt-track i { width:9px; height:9px }
+  .wt-count span { gap:.29rem }
+  .wt .wt-clue { gap:.8rem }
+  .wt .wt-tools button { font-size:.82rem }
+  .wt-stage { margin-inline:max(0px,calc(50% + 55px - 50vw)) 0 }
+  .wt-stage .wt-tools { padding:0 }
+  .wt-cell small { font-size:clamp(.65rem,3.9cqw,.95rem) }
+  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .wt { width:94% }
+  html:is([data-a11y-text],[data-a11y-font],[data-a11y-spacing]) .wt-head { flex-wrap:wrap; justify-content:center }
+}
+@media(max-height:735px) and (max-width:525px) {
+  .wt { padding-top:.35rem }
+  .wt-guide { gap:.3rem }
+  .wt-head span { font-size:1.05rem }
+  .wt .wt-count { font-size:.82rem }
+  .wt .wt-prompt { margin:.35rem auto; font-size:.85rem }
+  .wt-stamp { width:28% }
+  .wt button.wt-show { min-height:34px; padding:0 .2em }
+}
+@media(max-width:525px) and (min-height:780px) {
+  html:not([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .wt { width:min(92%,calc(85svh - 385px),390px) }
+  html:not([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .wt-stage { margin-left:0 }
+  html:not([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .wt .wt-tools { padding-left:max(0px,calc(50% + 57px - 50vw)) }
+}

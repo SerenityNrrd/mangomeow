@@ -12,8 +12,9 @@ def bundleGame = tasks.register('bundleMangoLinks', Exec) {
     workingDir rootProject.file('../..')
     commandLine 'node', 'node_modules/vite/bin/vite.js', 'build', '--config', 'mobile/mango-links.vite.ts'
     inputs.files(fileTree(workingDir) {
-        include 'src/**', 'public/type/**', 'public/icon.svg', 'index.html', 'package-lock.json', 'mobile/mango-links.vite.ts'
+        include 'src/**', 'packs/media/en/*.mp3', 'packs/media/fil/*.mp3', 'packs/media/pics/read/*.svg', 'public/type/**', 'public/icon.svg', 'index.html', 'package-lock.json', 'mobile/mango-links.vite.ts'
     })
     outputs.dir layout.buildDirectory.dir('generated/gameAssets/mango-links')
+    outputs.dir layout.buildDirectory.dir('generated/gameDownloads')
 }
 tasks.named('preBuild').configure { dependsOn bundleGame }

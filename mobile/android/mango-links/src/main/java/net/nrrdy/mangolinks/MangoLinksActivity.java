@@ -17,7 +17,7 @@ import android.widget.FrameLayout;
 import java.io.IOException;
 import java.util.Collections;
 
-/** A self-contained, offline puzzle. Launch from a foreground activity with open(activity). */
+/** Mango Links and optional offline games. Launch from a foreground activity with open(activity). */
 public final class MangoLinksActivity extends Activity {
     private static final String HOST = "mango-links.invalid";
     private WebView view;
@@ -72,6 +72,8 @@ public final class MangoLinksActivity extends Activity {
     }
 
     private final class LocalGame extends WebViewClient {
+        private final GamePacks games = new GamePacks(MangoLinksActivity.this);
+
         @Override public boolean shouldOverrideUrlLoading(WebView web, WebResourceRequest request) {
             return true;
         }
@@ -79,8 +81,10 @@ public final class MangoLinksActivity extends Activity {
         @Override public WebResourceResponse shouldInterceptRequest(WebView web, WebResourceRequest request) {
             Uri uri = request.getUrl();
             String path = uri.getPath();
-            if ("https".equals(uri.getScheme()) && HOST.equals(uri.getAuthority()) && path != null &&
-                path.matches("/(index[.]html|icon[.]svg|(assets|type)/[A-Za-z0-9_-]+[.](js|css|woff2))")) {
+            if (!"https".equals(uri.getScheme()) || !HOST.equals(uri.getAuthority()) || path == null)
+                return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", null, null);
+            if (path.startsWith("/games/")) return games.handle(path, request.getMethod());
+            if (path.matches("/(index[.]html|icon[.]svg|(assets|type)/[A-Za-z0-9_-]+[.](js|css|woff2))")) {
                 String mime = path.endsWith(".js") ? "application/javascript" :
                     path.endsWith(".css") ? "text/css" : path.endsWith(".woff2") ? "font/woff2" :
                     path.endsWith(".svg") ? "image/svg+xml" : "text/html";
@@ -88,7 +92,7 @@ public final class MangoLinksActivity extends Activity {
                     return new WebResourceResponse(mime, path.endsWith(".woff2") ? null : "UTF-8",
                         200, "OK", Collections.singletonMap("Cache-Control", "no-store"),
                         getAssets().open("mango-links" + path));
-                } catch (IOException ignored) { /* Fall through to a local 404. */ }
+                } catch (IOException ignored) { return games.handle(path, request.getMethod()); }
             }
             return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, null);
         }

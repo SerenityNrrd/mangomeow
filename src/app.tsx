@@ -19,6 +19,7 @@ import { Teacher } from './views/Teacher'
 import { Privacy } from './views/Privacy'
 import { ConsentForms, SchoolAgreement, ClassCards } from './views/Forms'
 import { CardPage, Confirm, SignIn } from './views/SignIn'
+import { AndroidDownload, GameMenu } from './games/GameMenu'
 import MangoLinks from './games/mango-links/MangoLinks'
 import { Worksheet } from './views/Worksheet'
 
@@ -32,13 +33,14 @@ function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
     return View ? <View /> : <section class="band"><div class="wrap"><p>{err ? tr('This page needs a signal the first time. Try again when online.', 'Kailangan ng internet sa unang pagbukas ng pahinang ito. Subukan muli kapag may internet.') : tr('Loading…', 'Binubuksan…')}</p></div></section>
   }
 }
+const WordTrails = later(() => import('./games/word-trails/WordTrails'))
 const Classroom = later(() => import('./views/Classroom'))
 const MonthlyWorksheets = later(() => import('./views/MonthlyWorksheets'))
 const Curriculum = later(() => import('./views/Curriculum'))
 const Plan = later(() => import('./views/Plan'))
 const Resources = later(() => import('./views/Resources'))
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/games/mango-links': MangoLinks, '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/worksheet/month': MonthlyWorksheets, '/plan': Plan, '/resources': Resources }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/games/mango-links': MangoLinks, '/games/word-trails': WordTrails, '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/worksheet/month': MonthlyWorksheets, '/plan': Plan, '/resources': Resources }
 
 /** Opens a page of the app. `replace` changes the address without adding a step to Back (for settings on the same page). */
 export function go(path: string, replace = false) {
@@ -58,6 +60,7 @@ export function Link({ href, class: cls, children, onFollow }: { href: string; c
 
 const titles: Record<string, string> = {
   '/games/mango-links': 'Mango Links',
+  '/games/word-trails': 'Word Trails with Mango',
   '/resources': 'Resource kit',
   '/classroom': 'Classroom sharing', '/': classroom ? 'Classroom sharing' : 'Home', '/learn': 'Learn', '/grades': 'Lessons by grade', '/curriculum': 'Curriculum map',
   '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/worksheet/month': 'Monthly worksheets', '/teacher': classroom ? 'Share lessons' : 'Teachers', '/families': 'For grown-ups',
@@ -67,6 +70,7 @@ const titles: Record<string, string> = {
 
 const filTitles: typeof titles = {
   '/games/mango-links': 'Mango Links',
+  '/games/word-trails': 'Word Trails with Mango',
   '/resources': 'Mga kagamitan',
   '/classroom': 'Bahaginan sa klase', '/': classroom ? 'Bahaginan sa klase' : 'Simula', '/learn': 'Mag-aral', '/grades': 'Mga aralin sa bawat baitang', '/curriculum': 'Kurikulum',
   '/try': 'Maikling aralin', '/worksheet': 'Mga pagsasanay', '/worksheet/month': 'Buwanang pagsasanay', '/teacher': classroom ? 'Magbahagi ng mga aralin' : 'Mga guro', '/families': 'Para sa mga magulang at guro',
@@ -252,6 +256,7 @@ export function App() {
     }
     previous.current = path
   }, [url])
+  const game = !classroom && (path === '/games/mango-links' || path === '/games/word-trails')
   const View = classroom && !['/learn', '/privacy', '/games/mango-links'].includes(path) ? Classroom
     : path === '/try' && new URLSearchParams(location.search).get('activity') === 'mango'
     ? MangoPreview : ROUTES[path] ?? Home
@@ -260,9 +265,11 @@ export function App() {
       <Navigation path={path} change={change} />
       <main id="main" tabIndex={-1}>
         <AudioPrompt />
+        {game && <GameMenu current={path === '/games/mango-links' ? 'links' : 'trails'}/>}
         {path === '/try' && !classroom
           ? <Helpers preview learnerId={getLearner()?.id}><View key={url} /></Helpers>
           : <View key={path === '/resources' ? path : url} />}
+        {game && <AndroidDownload/>}
       </main>
       <Footer />
       <div class="noprint"><A11y /></div>
