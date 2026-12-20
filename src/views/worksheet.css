@@ -242,3 +242,53 @@
   .packet-part .sheet.ws{page:inherit}
 }
 .directory .month-shortcut{white-space:normal;text-align:center;margin-bottom:10px}
+
+/* Keep the generator and printed sheets aligned. */
+.ws-tools,.ws-reprint{max-width:790px;margin:0 auto 24px;overflow-wrap:anywhere}
+.ws-links,.ws-settings,.ws-tools .row-actions,.ws-reprint{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ws-links{justify-content:space-between;margin-bottom:16px}
+.ws-links a{font-weight:600;padding-block:5px;text-decoration:underline;text-underline-offset:3px}
+.ws-tools h1{margin-bottom:6px}
+.ws-maker{padding:20px;background:var(--leaf-soft);border-radius:18px;margin:20px 0}
+.ws-settings,.ws-reprint{align-items:end}
+.ws-settings{margin-bottom:18px}
+.ws-settings label,.ws-reprint label{display:grid;gap:6px;flex:1 1 auto;min-width:0;font-weight:600;font-size:.95rem}
+.ws-settings select,.ws-reprint input{width:100%;min-width:0;min-height:46px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--soft);padding:9px;border-radius:10px}
+.ws-reprint input{font-family:monospace;font-weight:500;letter-spacing:.03em}
+.ws-reprint input::placeholder{color:var(--soft);opacity:1}
+.ws-reprint p{flex-basis:100%;margin:0}
+.directory .ws-reprint{margin:18px 0;max-width:580px}
+.ws-tools .ws-reprint{margin:20px 0 0;border-top:1px solid var(--line2);padding-top:14px}
+.ws-tools .chips{margin:0;flex-wrap:wrap}
+.ws-tools .chip[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.ws-tools .btn,.ws-reprint .btn{white-space:normal;text-align:center}
+.ws-output p[role=status]{font-weight:650;margin-block:10px}
+.ws-output .note{margin:12px 0}
+.ws-files span:empty{display:none}
+.ws-study,.ws-study>span{display:grid;gap:3px}
+.ws-study>span{grid-template-columns:8em 1fr 2em;align-items:center;gap:10px;font-size:14px}
+.ws-study i{height:10px;background:#376260;border:1px solid currentColor;print-color-adjust:exact}
+.ws-standalone .ws-set strong{font:600 13px/1.4 monospace;letter-spacing:.02em}
+@media screen and (max-width:640px){
+  .ws-maker{padding:14px}
+  .ws-settings label,.ws-reprint label{flex-basis:100%}
+  .ws-tools .row-actions>*,.ws-reprint .btn{flex:1 1 100%}
+  .ws-standalone .ws .ws-set{display:grid;gap:4px}
+  .ws-study>span{grid-template-columns:5.7em 1fr 1.6em;gap:4px}
+}
+@media print{
+  .ws-standalone:not([data-packet=ready]) .packet-part{display:none}
+}
+.ws-number-row{display:grid;grid-template-columns:11% 1fr;align-items:center;gap:2%;break-inside:avoid}
+.ws-number-row>svg:first-child{width:100%;border:1px solid #667a77;border-radius:5px;padding:3px}
+.ws .sp-test.ws-clues li{grid-template-columns:2.2em 7.5em minmax(0,1fr);align-items:center}
+.ws .ws-clues li>span{font:600 16px/1.35 monospace;letter-spacing:.025em}
+.ws .ws-clues li>b{padding-bottom:0}
+.ws-tools .chips .chip{flex:1 1 auto}
+.ws-standalone .wsgrid .em-circle:has(>:nth-child(2):last-child),
+.ws-standalone .wsgrid .er-letters:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+@media screen and (max-width:480px){
+  .ws .sp-test.ws-clues li{grid-template-columns:2.2em minmax(0,1fr)}
+  .ws .sp-test.ws-clues svg{grid-column:1/-1}
+}
+.ws .ws-situation{display:block;font:500 16px/1.35 var(--display)}

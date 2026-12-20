@@ -1,3 +1,4 @@
+import { Reprint } from './WorksheetTools'
 import { classroom } from '../lib/classroom'
 import { useState } from 'preact/hooks'
 import { Link } from '../app'
@@ -36,14 +37,15 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
       <p>
         {paper
           ? tr(
-              'Choose a unit for a practice sheet, unit test and answer key. Each set number gives you different questions.',
-              'Pumili ng aralin para sa pagsasanay, pagsusulit at susi sa pagwawasto. May iba’t ibang tanong sa bawat set.',
+              'Choose a lesson to make 1, 5 or 30 versions of a worksheet or test. Each has a matching answer key.',
+              'Pumili ng aralin para gumawa ng 1, 5 o 30 bersiyon ng pagsasanay o pagsusulit na may katugmang susi.',
             )
           : tr(
               'Open a subject and pick a lesson to see an example and try three questions. No sign-up needed. Practice here won’t change your progress.',
               'Pumili ng paksa at aralin para makakita ng halimbawa at sumagot ng tatlong tanong. Walang kailangang account at walang itatalang marka.',
             )}
       </p>
+      {paper && <Reprint />}
       {paper && <Link class="btn month-shortcut" href={grade ? '/curriculum?grade=' + encodeURIComponent(grade) + '#calendar' : '/curriculum#calendar'}>
         <Icon n="print" />{tr('Download worksheets by month or school year', 'I-download ang pagsasanay para sa buwan o buong taon')}
       </Link>}

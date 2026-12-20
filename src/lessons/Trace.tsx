@@ -318,12 +318,11 @@ const ROW = 900
  * One printed tracing row on writing lines: the letter with its stroke numbers and arrows, dotted copies to trace
  * (each with a dot where every stroke starts), then empty boxes to write it alone.
  */
-export function TraceRow({ text }: { text: string }) {
+export function TraceRow({ text, boxes = 2 }: { text: string; boxes?: number }) {
   const { lang, tr } = useCopy()
   const g = glyph(text)
   if (!g) return null
   const gw = g.maxX - g.minX
-  const boxes = 2
   // As many dotted copies as fit (2 to 5), then the slots stretch to fill the line.
   const copies = Math.max(2, Math.min(5, Math.floor((ROW - 24) / Math.max(gw + 38, 88)) - 1 - boxes))
   const slot = (ROW - 24) / (1 + copies + boxes)
