@@ -107,7 +107,7 @@ function AudioPrompt() {
 }
 
 function Brand() {
-  return <Link href="/" class="wordmark"><Cat full size={60} /><span>MangoMeow</span></Link>
+  return <Link href="/" class="wordmark"><Cat full size={60} /><span>MangoMeow PH</span></Link>
 }
 
 function Navigation({ path, change }: { path: string; change: () => void }) {
