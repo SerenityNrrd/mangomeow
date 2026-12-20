@@ -1,0 +1,78 @@
+body:has(.mm-win[open]) { overflow:hidden }
+/* The adjustments panel zooms main. Allow the enlarged controls to wrap
+   inside the viewport even though native dialogs live in the top layer. */
+html[data-a11y-text="1"] .mm-win { --win-zoom:1.12 }
+html[data-a11y-text="2"] .mm-win { --win-zoom:1.25 }
+dialog.mm-win {
+  --edge:#172f40; --paper:#fff9eb; --accent:#124942; --button-ink:white;
+  box-sizing:border-box; margin:auto; padding:0; text-align:center; background:var(--paper); color:var(--edge);
+  width:min(94vw,456px,max(308px,70dvh)); max-width:calc(94vw / var(--win-zoom,1)); max-height:calc(93dvh / var(--win-zoom,1)); border:3px solid var(--edge);
+  border-radius:32px; box-shadow:0 6px var(--edge),0 18px 48px #041c2766;
+  overflow:auto; overflow-wrap:anywhere; overscroll-behavior:contain; container-type:inline-size;
+}
+.mm-win::backdrop { background:#05192ed6 }
+.mm-win .win-stage { min-width:0; position:relative; isolation:isolate; overflow:hidden; padding-top:1.2rem }
+.mm-win #win-title {
+  margin:0 2%; position:relative; z-index:1; color:var(--edge); letter-spacing:-.035em;
+  font:800 min(4.25rem,13.6cqw)/1.1 var(--title); text-wrap:balance;
+  -webkit-text-stroke:5px white; paint-order:stroke fill; text-shadow:0 4px white;
+}
+.mm-win #win-level {
+  display:inline-block; position:relative; z-index:1; max-width:92%; padding:.24em .9em; margin:.4em auto 0;
+  background:var(--edge); color:white; font:800 min(1.52rem,5.9cqw)/1.2 var(--title); border-radius:12px;
+}
+.mm-win .win-art { display:block; position:relative; width:100%; margin:0 auto; line-height:1; user-select:none }
+.mm-win #win-reward {
+  margin:.68em 4% .4em; text-wrap:balance; color:var(--edge); font:800 1.45rem/1.2 var(--title);
+  font-variant-numeric:tabular-nums;
+}
+.win-actions { display:flex; align-items:center; justify-content:center; gap:.8rem; margin:.8rem 5% 1.35rem }
+dialog.mm-win .win-actions button {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.45em; flex:1;
+  cursor:pointer; min-height:50px; padding:.6em .8em; color:var(--button-ink); background:var(--accent);
+  border-radius:18px; border:2px solid var(--edge); font:700 1.1rem/1.15 var(--display); box-shadow:0 4px var(--edge);
+}
+dialog.mm-win .win-actions button.win-sound {
+  position:relative; flex:none; width:46px; min-height:46px; padding:0; color:var(--edge); background:var(--paper);
+  border-radius:50%; box-shadow:none;
+}
+.win-sound[aria-pressed=false]::after {
+  content:""; position:absolute; width:70%; height:3px; background:currentColor;
+  transform:rotate(-46deg); box-shadow:0 -2px var(--paper);
+}
+dialog.mm-win .win-actions button:focus-visible { outline:3px solid var(--edge); outline-offset:4px }
+dialog.mm-win .win-actions button:active { translate:0 2px }
+dialog.mm-win .win-actions button:hover { text-decoration:underline }
+@media (max-height:620px), (max-width:360px) {
+  .mm-win .win-stage { padding-top:.75rem }
+  .mm-win #win-reward { margin:.5em 3% .3em; font-size:1.22rem }
+  .win-actions { margin:.6rem 4% 1.05rem; gap:.6rem }
+  dialog.mm-win .win-actions button { font-size:1rem; padding:.5em }
+}
+@container (width < 275px) {
+  dialog.mm-win .win-actions button { font-size:.91rem; padding:.55em .3em }
+  .win-next .draw-icon { display:none }
+  .mm-win #win-reward { font-size:1.05rem }
+}
+@media (max-height:450px) and (min-width:530px) {
+  dialog.mm-win[open] { width:min(94vw,700px,154dvh); display:grid; grid-template-columns:54% 46%; align-items:center }
+  .mm-win .win-stage { grid-row:1/3; align-self:stretch; display:grid; align-content:center; padding-top:.45rem }
+  .mm-win #win-title { font-size:min(3rem,6.5cqw) }
+  .mm-win #win-level { font-size:1rem }
+  .mm-win #win-reward { align-self:end }
+  .win-actions { align-self:start; margin:1rem }
+  .win-next .draw-icon { display:none }
+}
+html[data-a11y-contrast] dialog.mm-win {
+  --edge:black; --paper:white; --accent:black; --button-ink:white;
+}
+html[data-a11y-contrast] .mm-win .win-stage #win-title,
+html[data-a11y-contrast] .mm-win .win-stage #win-level {
+  color:black; background:white; -webkit-text-stroke:0; text-shadow:none; box-shadow:none; border-radius:12px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-a11y-motion]) .mm-win[open] { animation:win-open .36s ease-out both }
+  html:not([data-a11y-motion]) .mm-win #win-title { animation:win-title .55s ease-out both }
+}
+@keyframes win-open { from { opacity:0; transform:translateY(22px) scale(.85) } 72% { transform:scale(1.025) } }
+@keyframes win-title { from { transform:rotate(-6deg) scale(.6) } 65% { transform:rotate(3deg) scale(1.04) } }

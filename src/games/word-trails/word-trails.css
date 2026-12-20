@@ -49,12 +49,21 @@
 .wt-grid svg { position:absolute; inset:0; width:100%; pointer-events:none; fill:none; stroke:var(--fruit); stroke-width:11; stroke-linecap:round }
 .wt-won .wt-grid svg { stroke:#91ebbc }
 .wt-won .wt-cell { cursor:default }
+.wt-won .wt-stamp::after {
+  content:""; position:absolute; width:38%; aspect-ratio:1; right:-10%; top:-14%;
+  background:#ffd43f; box-shadow:0 2px var(--pine); transform:rotate(15deg);
+  clip-path:polygon(50% 0,63% 33%,100% 37%,71% 61%,81% 100%,50% 79%,18% 100%,28% 61%,0 37%,37% 33%);
+}
+.wt .ml-dialog p:has([aria-pressed]) { margin:1rem 0 }
+.wt .ml-dialog [aria-pressed=false] { background:var(--card); color:var(--ink) }
 .wt .wt-tools { margin-top:1.45rem }
 .wt-tools button { flex:auto }
 .wt .wt-tools button:disabled { cursor:default; color:var(--soft); background:var(--pale); border-color:var(--line2); box-shadow:none }
 .wt button.wt-next { min-width:66% }
 .wt-finish { display:grid; place-items:center; font:800 2rem var(--title); padding:1rem }
 @media(prefers-reduced-motion:no-preference) {
+  html:not([data-a11y-motion]) .wt-won .wt-stamp::after { animation:wt-star .54s ease-out }
+  @keyframes wt-star { from { transform:scale(.1) rotate(-45deg) } 70% { transform:scale(1.15) rotate(22deg) } }
   html:not([data-a11y-motion]) .wt-won .wt-answer b { animation:wt-cheer .45s ease-out }
   @keyframes wt-cheer { 50% { transform:translateY(-.15em) rotate(-5deg) } }
 }

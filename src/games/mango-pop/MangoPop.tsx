@@ -4,6 +4,8 @@ import { Icon } from '../../Sketch'
 import { useCopy } from '../../Language'
 import { BubbleDefs, Cannon, Coast, Orb } from './Art'
 import { advance, capacity, cells, center, clamp, height, muzzle, outcome, pop, restore, saveKey, shoot, step, trace, width } from './game'
+import { useVictory, Victory } from '../Victory'
+import { Whale } from './Whale'
 import css from './pop.css?inline'
 
 const names = [
@@ -52,6 +54,10 @@ export default function MangoPop() {
   const [game, setGame] = useState(() => restore(read(saveKey)))
   const [sound, setSound] = useState(() => read('mm.pop.muted') !== '1')
   const [saved, setSaved] = useState(true)
+  const victory = useVictory([
+    [.24, 330, .22, 660], [.42, 440, .2, 880], [.6, 550, .2, 1100],
+    [.91, 494, .22, 988], [1.11, 659, .32, 1318], [1.38, 440, .6], [1.38, 880, .6],
+  ])
   const [angle, aim] = useState(0)
   const [armed, arm] = useState(false)
   const [flying, fly] = useState(false)
@@ -118,7 +124,7 @@ export default function MangoPop() {
     outside.forEach(node => { node.inert = true })
     document.body.style.overflow = 'hidden'
     const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !help.current?.open) setExpanded(false)
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) setExpanded(false)
     }
     window.addEventListener('keydown', escape)
     requestAnimationFrame(() => expandButton.current?.focus({ preventScroll: true }))
@@ -158,7 +164,7 @@ export default function MangoPop() {
       tone(pitch, pitch * 1.75)
       for (let i = 1; i < Math.min(4, popped.length); i++) tone(pitch + 65 * i, pitch * 2, .04 * i, .09)
       if (fallen.length) tone(960, 240, .13, .24)
-      if (celebration) [523, 659, 784, 1046].forEach((freq, i) => tone(freq, freq, .24 + .085 * i, .24))
+      if (celebration) victory.start(sound)
     } else tone(260, 125)
     const label = [
       path.banks && points ? tr('Bank shot', 'Talbog') : '',
@@ -333,6 +339,11 @@ export default function MangoPop() {
       <span class="ml-sr" id="pop-keys">{tr('Use arrows to aim and Space to shoot. S swaps. B toggles Burst.', 'Gamitin ang mga arrow para itutok at Space para tumira. S para magpalit. B para sa Sabog.')}</span>
       {!saved && <p role="alert">{tr('Progress will only last until you close the game.', 'Hindi mai-save ang laro kapag isinara mo ito.')}</p>}
     </div>
+    {victory.open && <Victory theme="island" victory={victory} title={tr('Whale done!', 'Ang galing!')}
+      achievement={tr('Island ' + (level + 1) + ' cleared!', 'Tapos ang Isla ' + (level + 1) + '!')}
+      reward={'+' + (score - game.startScore).toLocaleString('en-US') + tr(' points', ' puntos')}
+      action={tr('Next level', 'Susunod na antas')} next={restart} dismiss={() => proceed.current?.focus()}
+      sound={sound} toggle={toggleSound}><Whale/></Victory>}
     <dialog class="ml-dialog" ref={help} aria-labelledby="pop-rules">
       <h2 id="pop-rules">{tr('How to play','Paano maglaro')}</h2>
       <ol>

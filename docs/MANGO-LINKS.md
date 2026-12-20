@@ -17,13 +17,13 @@ The board, best score and one previous move use local storage under `mm.mango-li
 
 Choose **Word Trails** under Games or visit `/games/word-trails`. The picture, spoken recording and optional **Show word** clue all refer to the same word. Swipe or tap touching letters once each, including diagonals. Arrow keys move between letters, Enter or Space selects, Backspace undoes and Escape clears. A star marks the next letter when you choose **Hint**.
 
-Each trail has six pictures. The board grows from 3×3 to 4×4, then to 5×5 on trail seven and 6×6 on trail thirteen. Every word earns one mango. Each trip through the 36 pictures brings a fresh order and new paths, with more misleading letters as you advance. English and Filipino have separate saves under `mm.word-trails.v1.en` and `mm.word-trails.v1.fil`.
+Each word earns a star on its picture. After six words, Mango opens a pop-up book showing the six words in the current language. You can change the music in **How to play** or on the celebration screen. **Hear word** stays available either way. The board grows from 3×3 to 4×4, then to 5×5 on trail seven and 6×6 on trail thirteen. Every word earns one mango. Each trip through the 36 pictures brings a fresh order and new paths, with more misleading letters as you advance. English and Filipino have separate saves under `mm.word-trails.v1.en` and `mm.word-trails.v1.fil`.
 
 ## Mango Pairs
 
 Choose **Mango Pairs** under Games or visit `/games/mango-pairs`. Study the pictures and words, then choose **Flip & play**. Tap a card to hear it. Turn over one picture and one word in either order. With a keyboard, use Tab and Enter or Space. Matches stay face up and earn a mango. After a miss, choose another card to try again. **Peek** shows the whole board without costing a turn.
 
-The first four rounds have three pairs each. Later rounds use six, nine and eventually twelve pairs. From round nine the cards start face down, with a chance to study each new board size. Every 36 matches fills a basket and starts a fresh turn count. Round numbers and mangoes keep climbing. The game saves the deck, matches, turns and best result separately under `mm.mango-pairs.v1.en` and `mm.mango-pairs.v1.fil`.
+The last picture and word of every round come to life and high-five. The music follows the game’s sound setting. The first four rounds have three pairs each. Later rounds use six, nine and eventually twelve pairs. From round nine the cards start face down, with a chance to study each new board size. Every 36 matches fills a basket and starts a fresh turn count. Round numbers and mangoes keep climbing. The game saves the deck, matches, turns and best result separately under `mm.mango-pairs.v1.en` and `mm.mango-pairs.v1.fil`.
 
 ## Mango Pop
 
@@ -31,7 +31,7 @@ Choose **Mango Pop** under Games or visit `/games/mango-pop`. Tap to fire, or ho
 
 Connect at least three matching symbols. Each pop is worth 10 points and each disconnected bubble drops for 20. A scoring shot earns another 25 points per bounce. Consecutive scoring shots multiply these points up to 5×. Clear ten bubbles to charge a Burst that pops adjacent bubbles of any shape. Clear the board for 150 points and 25 per unused shot. Running out of shots or crossing the dashed line restarts the current level on retry.
 
-After the twelve starter levels, the game generates a new island for each level. Gaps get narrower, groups get smaller and the shot allowance gradually drops to 23. Retrying preserves the layout and restores the starting score for the island. The board and score persist across language changes under `mm.mango-pop.v1`. Sound effects use the device's Web Audio API and can be muted. The Android download includes the artwork and works offline.
+A whale celebrates each cleared island with a fountain of bubbles. The award shows the points earned on that island, including unused shots. After the twelve starter levels, the game generates a new island for each level. Gaps get narrower, groups get smaller and the shot allowance gradually drops to 23. Retrying preserves the layout and restores the starting score for the island. The board and score persist across language changes under `mm.mango-pop.v1`. Sound effects use the device's Web Audio API and can be muted. The Android download includes the artwork and works offline.
 
 ## Android
 
@@ -48,6 +48,8 @@ Choose one or more grades from Pre-K1 through Grade 12. Each lists the available
 The website publishes a compact index at `/downloads/grades/lessons.json`. Each revision identifies a grade manifest with the unit order, bilingual labels, pack information, lesson types, file lengths and SHA-256 hashes. Only saved grades with a new revision need their detailed manifest checked. The Android app requests missing or changed file numbers in a single POST to `/downloads/grades/changes/<grade>/<revision>`. No learner ID or progress is sent. The displayed transfer size counts the requested content and excludes metadata and network overhead. The app checks file lengths and digests, builds a replacement ZIP locally using the saved files, and swaps it in only after validation. Local storage needs room for both copies during an update. Older 1.3 installations keep their original download path and can upgrade in place.
 
 Open **All games** to see the library. The app reads its saved list immediately, then checks the website on startup, return to the foreground, reconnection and every five minutes while visible. The circular arrow checks manually. Games added after the original two show a **New** badge until first opened. Only the small signed list is checked automatically. Tap **Download & play** for a game, or **Update** to replace an older installed copy. Removing the download leaves its scores intact.
+
+**Celebrations for downloaded games.** Use **Update** in **All games** for the new celebrations in Mango Pop, Mango Pairs and Word Trails. They run offline in the existing 1.5 app. Choose the next game level when ready. Escape or Android Back returns to the cleared board. Stop motion and reduced motion show a still reward.
 
 The website publishes a signed list at `/downloads/games/catalog.json`. The app checks its signature with the public key in the APK, saves newer valid revisions locally, and keeps a built-in fallback. Only the selected pack is fetched from the configured HTTPS site. The app checks its length and SHA-256 digest before replacing a saved copy and again before serving its code to the offline WebView. Both earlier Word Trails copies are supported.
 

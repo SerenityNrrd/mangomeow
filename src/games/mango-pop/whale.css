@@ -1,0 +1,35 @@
+dialog.win-island { --edge:#102b45; --accent:#ffcf46; --button-ink:#102b45 }
+.win-island .win-stage { background:linear-gradient(#202b70 2%,#6647b6 42%,#ff8a9c 71%,#ffdd72 92%) }
+.win-island .win-stage #win-title { color:#ffeb85; -webkit-text-stroke-color:#102b45; text-shadow:0 5px #102b45 }
+.win-island .win-stage #win-level { background:#ffffff; color:#352061; border-radius:50px; box-shadow:0 3px #102b45 }
+.win-island .win-art { margin-top:.1rem; margin-bottom:-2px }
+.wp-burst { opacity:0 }
+.wp-whale { transform-origin:197px 244px }
+.wp-spout { transform-origin:193px 118px }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-a11y-motion]) .win-island {
+    & .wp-whale { animation:wp-leap 1.32s ease-in-out 3 }
+    & .wp-fin { animation:wp-wave .44s ease-in-out 9 }
+    & .wp-tail { animation:wp-flap .66s ease-in-out 6 }
+    & .wp-spout { animation:wp-spout 1.32s ease-in-out 3 }
+    & .wp-orb { animation-name:wp-pop; animation-duration:1.32s; animation-iteration-count:3; animation-fill-mode:backwards }
+    & .wp-burst { animation-name:wp-firework; animation-duration:1.32s; animation-iteration-count:3 }
+    & .wp-surf { animation:wp-swell 1.32s ease-in-out 3 }
+    & .wp-stars { animation:wp-shine 1s ease-in-out 4 }
+  }
+}
+@keyframes wp-leap { 12% { transform:translateY(9px) rotate(2deg) } 46% { transform:translateY(-12px) rotate(-4deg) } }
+@keyframes wp-wave { 50% { transform:rotate(-38deg) } }
+@keyframes wp-flap { 50% { transform:rotate(-12deg) } }
+@keyframes wp-spout { 0%,100% { transform:scale(.35,.2) } 42%,64% { transform:scale(1,1.06) } }
+@keyframes wp-pop {
+  0%,9% { transform:translate(var(--from),var(--rise)) scale(.1); opacity:0 }
+  16% { opacity:1 }
+  45% { transform:translateY(-4px) scale(1.12) }
+  56% { transform:none; opacity:1 }
+  63%,85% { transform:scale(.15); opacity:0 }
+  100% { transform:none; opacity:1 }
+}
+@keyframes wp-firework { 0%,4%,35%,100% { transform:scale(.5); opacity:0 } 12% { transform:scale(1); opacity:1 } 26% { transform:scale(1.35); opacity:0 } }
+@keyframes wp-swell { 50% { transform:translate(-17px,-5px) } }
+@keyframes wp-shine { 55% { opacity:.3 } }

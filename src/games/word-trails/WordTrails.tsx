@@ -5,7 +5,11 @@ import { useCopy } from '../../Language'
 import { words } from './words'
 import { advance, hint, puzzle, restore, roundSize, spell, wordIndex, type Progress } from './puzzle'
 import { TrailBoard } from './TrailBoard'
+import { useVictory, Victory } from '../Victory'
+import { Storybook } from './Storybook'
 import styles from './word-trails.css?inline'
+
+const muteKey = 'mm.trails.muted'
 
 type Media = typeof import('./offlineMedia').offlineMedia
 
@@ -27,6 +31,13 @@ function Round({ picture, voice }: Media) {
   const [saved, setSaved] = useState(true)
   const [won, win] = useState(false)
   const [silent, setSilent] = useState(false)
+  const [music, setMusic] = useState(() => {
+    try { return localStorage.getItem(muteKey) !== '1' } catch { return true }
+  })
+  const victory = useVictory([
+    [.1, 392, .52], [.42, 523, .5], [.6, 587, .49], [.78, 659, .54],
+    [.96, 784, .55], [1.14, 880, .58], [1.32, 1047, .82], [1.32, 523, .84],
+  ])
   const [playing, setPlaying] = useState(false)
   const help = useRef<HTMLDialogElement>(null)
   const next = useRef<HTMLButtonElement>(null)
@@ -47,9 +58,19 @@ function Round({ picture, voice }: Media) {
   const total = progress.tour * words.length + collected
   const number = Math.floor((progress.tour * words.length + index) / roundSize) + 1
 
+  const discoveries = victory.open ? Array.from({length: roundSize}, (_, i) => {
+    const pair = words[wordIndex(collected - roundSize + i, progress.tour)]
+    return tr(pair[0], pair[1])
+  }) : []
+
+  function toggleMusic() {
+    setMusic(!music)
+    try { localStorage.setItem(muteKey, music ? '1' : '0') } catch { /* Session only */ }
+  }
+
   useLayoutEffect(() => {
-    if (done) next.current?.focus({ preventScroll: true })
-    else if (started.current) {
+    if (done && !victory.open) next.current?.focus({ preventScroll: true })
+    else if (!done && started.current) {
       stage.current?.querySelector<HTMLButtonElement>('.wt-cell')?.focus({ preventScroll: true })
       stage.current?.scrollIntoView({ block: 'nearest' })
     }
@@ -66,6 +87,11 @@ function Round({ picture, voice }: Media) {
     if (final && spell(board, trail) === board.answer) {
       win(true)
       save(advance(progress))
+      if ((progress.solved + 1) % roundSize === 0) {
+        audio.current?.pause()
+        setPlaying(false)
+        victory.start(music)
+      }
     }
   }
   function proceed() {
@@ -160,6 +186,11 @@ function Round({ picture, voice }: Media) {
       </div>
       {!saved && <p role="alert">{tr('Couldn’t save on this device.', 'Hindi na-save sa device na ito.')}</p>}
     </div>
+    {victory.open && <Victory theme="book" victory={victory} title={tr('Trail star!', 'Ang husay!')}
+      achievement={tr('Trail ' + number + ' complete!', 'Tapos ang Landas ' + number + '!')}
+      reward={<>{tr('6 words · +6 mangoes', '6 na salita · +6 na mangga')}<span class="ml-sr">. {discoveries.join(', ')}</span></>}
+      action={tr('Next trail', 'Susunod na landas')} next={proceed} dismiss={() => next.current?.focus()}
+      sound={music} toggle={toggleMusic}><Storybook words={discoveries}/></Victory>}
     <dialog class="ml-dialog" ref={help} aria-labelledby="wt-help-title">
       <h2 id="wt-help-title">{tr('How to play', 'Paano maglaro')}</h2>
       <ol>
@@ -169,6 +200,10 @@ function Round({ picture, voice }: Media) {
         <li>{tr('Use arrow keys and Space or Enter to choose letters. Backspace undoes a step. Escape clears the trail.', 'Gamitin ang mga arrow at Space o Enter para pumili. Backspace para bumalik. Escape para burahin ang lahat.')}</li>
         <li>{tr('Earn a mango for every word. Keep going for bigger boards and trickier paths. Switch languages to play a separate set.', 'May mangga sa bawat salita. Lumalaki ang palaisipan at humihirap ang landas. Baguhin ang wika para sa isa pang laro.')}</li>
       </ol>
+      <p><button type="button" aria-pressed={music} onClick={toggleMusic}>
+        <Icon n="speaker"/>{tr('Celebration music', 'Musika sa pagdiriwang')}
+        <span aria-hidden="true"> · {music ? tr('On', 'May musika') : tr('Off', 'Walang musika')}</span>
+      </button></p>
       <button type="button" class="btn" onClick={() => help.current?.close()}>{tr('Got it', 'Sige')}</button>
     </dialog>
   </section>

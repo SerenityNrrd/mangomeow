@@ -1,0 +1,24 @@
+dialog.win-book { --edge:#113f38; --paper:#f4ffea; --accent:#0f6554 }
+.win-book .win-stage { background:linear-gradient(#9ee8ff 0%,#d1f7ef 53%,#f4ffea) }
+.win-book .win-stage #win-title { transform:rotate(-3deg) }
+.win-book .win-stage #win-level { background:#ffda63; color:#113f38; border:2px solid; box-shadow:0 3px #113f38 }
+.win-book .win-art { font-family:var(--title) }
+.wb-word { letter-spacing:normal }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-a11y-motion]) .win-book {
+    & .wb-cloud { animation:wb-float 2.1s ease-in-out 2 }
+    & .wb-rainbow path { stroke-dasharray:1; animation:wb-arc 1.15s ease-out both }
+    & .wb-hills { animation:wb-unfold .72s ease-out both }
+    & .wb-explorer { animation:wb-jump 1s ease-in-out 4 }
+    & .wb-flag { animation:wb-wave .94s ease-in-out 4 }
+    & .wb-spark { animation:wb-glow .92s ease-in-out 4 }
+    & .wb-word { animation-name:wb-word; animation-duration:.36s; animation-fill-mode:both; animation-timing-function:ease-out }
+  }
+}
+@keyframes wb-float { 50% { transform:translateX(-12px) } }
+@keyframes wb-arc { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes wb-unfold { from { transform:scaleY(.15) } 78% { transform:scaleY(1.08) } }
+@keyframes wb-jump { 38% { transform:translateY(-13px) rotate(-4deg) } 68% { transform:translateY(2px) } }
+@keyframes wb-wave { 52% { transform:rotate(12deg) } }
+@keyframes wb-glow { 55% { opacity:.24 } }
+@keyframes wb-word { from { transform:translateY(4px) } 58% { transform:translateY(-5px) } }

@@ -1,0 +1,31 @@
+dialog.win-cards { --edge:#49203f; --accent:#9e2153; --paper:#fff9eb }
+.win-cards .win-stage { background:repeating-linear-gradient(-16deg,#ffdee8 0 18px,#ffebeb 18px 36px) }
+.win-cards .win-stage #win-title { color:#a81d50; transform:rotate(-3deg) }
+.win-cards .win-stage #win-level { background:#9e2153; border:2px solid #49203f; box-shadow:0 3px #49203f; transform:rotate(1deg) }
+.win-cards .win-art { margin-top:.3rem; margin-bottom:-2px; font-family:var(--title) }
+.mc-left { --side:-1 }
+.mc-right { --side:1 }
+.mc-clap { transform-origin:210px 107px }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-a11y-motion]) .win-cards {
+    & :is(.mc-right,.mc-left) { animation:mc-hop 1.22s ease-in-out 3 }
+    & .mc-shoes { animation:mc-kick .61s ease-in-out 6 }
+    & .mc-arm { animation:mc-wave .61s ease-in-out 6 }
+    & .mc-five { animation:mc-five 1.22s ease-in-out 3 }
+    & .mc-love { animation:mc-heart 1.22s ease-in-out 3 }
+    & .mc-float { animation-name:mc-rise; animation-duration:1.22s; animation-iteration-count:3; animation-timing-function:ease-in-out }
+    & .mc-clap { animation:mc-clap 1.22s ease-out 3 }
+  }
+}
+@keyframes mc-hop {
+  14% { transform:translateY(4px) }
+  41% { transform:translate(calc(var(--side) * 13px),-15px) rotate(calc(var(--side) * 7deg)) }
+  64% { transform:none }
+  80% { transform:translateY(-6px) }
+}
+@keyframes mc-kick { 50% { transform:rotate(-12deg) } }
+@keyframes mc-wave { 55% { transform:rotate(34deg) } }
+@keyframes mc-five { 0%,64%,100% { transform:none } 34% { transform:rotate(23deg) } 49% { transform:rotate(13deg) } }
+@keyframes mc-heart { 18% { transform:scale(.82) } 62% { transform:scale(1.36) } 78% { transform:scale(.93) } }
+@keyframes mc-rise { 50% { transform:translateY(-46px) rotate(15deg) scale(1.28) } }
+@keyframes mc-clap { 0%,47%,94%,100% { opacity:0; transform:scale(.5) } 65% { opacity:1; transform:scale(1.16) } }

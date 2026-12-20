@@ -3,7 +3,9 @@ import { Cat, Mango } from '../../Art'
 import { Icon } from '../../Sketch'
 import { useCopy } from '../../Language'
 import { words } from '../word-trails/words'
-import { advance, basket, complete, deal, earned, restore, size, savedKey, turn, victory } from './game'
+import { advance, basket, complete, deal, earned, restore, size, savedKey, turn, victory as basketFull } from './game'
+import { useVictory, Victory } from '../Victory'
+import { CardDance } from './CardDance'
 import css from './pairs.css?inline'
 
 type Media = {
@@ -24,6 +26,11 @@ function Table({ picture, voice }: Media) {
     try { return restore(localStorage.getItem(key)) } catch { return deal() }
   })
   const [saved, setSaved] = useState(true)
+  // Leave room for the last card to say its name before the duet.
+  const victory = useVictory([
+    [.76, 523, .24], [.91, 659, .26], [1.09, 523, .25], [1.24, 659, .27],
+    [1.49, 784, .22], [1.65, 988, .28], [1.86, 659, .55], [1.86, 1047, .55],
+  ], 'triangle')
   const [pick, select] = useState<Pick>()
   const [miss, mismatch] = useState<Pick>()
   const [pair, matched] = useState<number>()
@@ -40,7 +47,7 @@ function Table({ picture, voice }: Media) {
   const moveFocus = useRef(false)
   const { round, found, moves, preview, best } = game
   const done = complete(game)
-  const won = victory(game)
+  const won = basketFull(game)
   const open = preview || study
   const count = basket(round) * words.length + earned(round) + found.length
   const word = (id: number) => words[id][lang === 'fil' ? 1 : 0]
@@ -94,7 +101,7 @@ function Table({ picture, voice }: Media) {
     else {
       clear()
       matched(next.id)
-      moveFocus.current = complete(result)
+      if (complete(result)) victory.start(sound)
     }
   }
   function action() {
@@ -188,6 +195,15 @@ function Table({ picture, voice }: Media) {
       {failed && <p role="status">{tr('Audio unavailable. You can still match the cards.', 'Walang audio. Puwede pa ring itugma ang mga kard.')}</p>}
       {!saved && <p role="alert">{tr('Progress is only available until you close the game.', 'Hindi mai-save ang laro kapag isinara mo ito.')}</p>}
     </div>
+    {victory.open && pair !== undefined && <Victory theme="cards" victory={victory}
+      title={tr('All paired up!', 'Magkapares!')}
+      achievement={tr('Round ' + (round + 1) + ' complete!', 'Tapos ang Laro ' + (round + 1) + '!')}
+      reward={won ? tr('Basket full! 36 mangoes!', 'Punô ang basket! 36 na mangga!') :
+        found.length + tr(' pairs · +', ' pares · +') + found.length + tr(' mangoes', ' mangga')}
+      action={tr('Next round', 'Susunod na laro')} next={action} dismiss={() => primary.current?.focus()}
+      sound={sound} toggle={toggle}>
+      <CardDance picture={picture(words[pair][0])} word={word(pair)}/>
+    </Victory>}
     <dialog ref={help} class="ml-dialog" aria-labelledby="mp-instructions">
       <h2 id="mp-instructions">{tr('How to play', 'Paano maglaro')}</h2>
       <ol>
