@@ -1,18 +1,21 @@
 import { memo } from 'preact/compat'
 import { useMemo } from 'preact/hooks'
+import { HelperCat } from '../../../../illustrations/HelperCat'
+import { airWriting } from '../../../../lib/airWriting'
 import bird from '../../../../illustrations/bird.svg?raw'
 import { StoryProp } from './StoryProp'
 import { Spark } from '../../../../Sketch'
 import type { Cue, Story } from '../../../../lib/mango'
-import { shadyArt } from '../../../../lib/shady'
+import { mascotArt } from '../../../../lib/mascot'
 import { along, glyph, pathD, strokeLength } from '../../../../lib/strokes'
 
-// Everything on the page uses the same clock, including Mango’s star.
+// Everything on the page uses the same clock, including Jack’s star.
 // A still frame shows the end of the current instruction.
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const ease = (v: number) => clamp(v) ** 2 * (3 - 2 * clamp(v))
 const pop = (v: number) => 1 + 2.4 * (clamp(v) - 1) ** 3 + 1.4 * (clamp(v) - 1) ** 2
 
+const HostDrawing = memo(HelperCat)
 const Grove = memo(function Grove() {
   return (
     <g stroke-linecap="round" stroke-linejoin="round">
@@ -102,62 +105,30 @@ function Pair({ upper, lower, t }: { upper: Shape; lower: Shape; t: number }) {
   </g>
 }
 
-// A value of 1.5 means stroke one is finished and stroke two is half drawn.
-// The long second stroke of M has its own three narrated movements.
-function progress(g: Shape, id: Cue['id'], t: number) {
-  if (id === 'try') return g.strokes.length
-  if (g.text !== 'M') return clamp((t - .04) / .9) * g.strokes.length
-  const slant = (1 - g.lengths[0] / g.lengths[1]) / 2
-  switch (id) {
-    case 'down': return ease((t - .32) / .55)
-    case 'lift': return 1
-    case 'slant': return 1 + slant * ease(t)
-    case 'up': return 1 + slant * (1 + ease(t))
-    case 'finish': return 1 + 2 * slant + (1 - 2 * slant) * ease(t)
-    default: return 0
-  }
-}
-
-function Writing({ g, id, t, still }: { g: Shape; id: Cue['id']; t: number; still: boolean }) {
-  const m = g.text === 'M'
-  const n = progress(g, id, t)
-  const i = id === 'lift' || id === 'down' ? 0 : Math.min(Math.floor(n), g.strokes.length - 1)
-  const drawn = m ? n - i : ease((n - i) / .86)
-  const [px, py] = along(g.strokes[i], drawn).at
-  const [nx, ny] = g.strokes[i + 1]?.[0] ?? [px, py]
-  const lift = m ? 0 : ease((n - i - .86) / .14)
-  const back = ease((t - .2) / .7)
-  const x = id === 'lift' ? px - 17 * Math.sin(back * Math.PI) : px + (nx - px) * lift
-  const y = id === 'lift' ? 100 * (1 - back) : py + (ny - py) * lift
-  const show = still || id === 'try'
-  // During the final question the star makes one more pass over the full M.
-  // Keep the guide visible so a child can take longer than the recording.
-  const echo = id === 'try' && m && !still && t > .08 && t < .98
-  const star = !echo ? [x, y] : t < .33 ? along(g.strokes[0], ease((t - .08) / .25)).at
-    : t < .46 ? along(g.strokes[0], 1 - ease((t - .33) / .13)).at
-    : along(g.strokes[1], clamp((t - .46) / .52)).at
-  return <g transform={`translate(450 192) scale(${236 / g.height}) ${g.offset}`} stroke-linecap="round" stroke-linejoin="round">
+function Writing({ g, t, still }: { g: Shape; t: number; still: boolean }) {
+  const { i, drawn, x, y } = airWriting(g, g.lengths, t)
+  const show = still || t >= .89
+  const scale = Math.min(236 / g.height, 254 / (g.maxX - g.minX + 20))
+  const thin = ['Ñ', 'ñ', 'i', 'j', 'Ng', 'ng'].includes(g.text)
+  const offset = Math.max(0, g.minY) * -.3
+  return <g data-trace={g.text} transform={`translate(450 192) scale(${scale}) translate(0 ${offset}) ${g.offset}`} stroke-linecap="round" stroke-linejoin="round">
     <g fill="none">
-      <path d={g.paths.join(' ')} stroke="#fffefa" stroke-width="20"/>
+      <path d={g.paths.join(' ')} stroke="#fffefa" stroke-width={thin ? 14 : 19}/>
       <path d={g.paths.join(' ')} stroke="#486e61" stroke-width="2.5" stroke-dasharray="1 5"/>
       {g.paths.map((d, j) => {
         const amount = j < i ? 1 : j === i ? drawn : 0
-        return amount > 0 && <path key={j} d={d} pathLength={1} stroke="#14584a" stroke-width="12"
+        return amount > 0 && <path key={j} d={d} pathLength={1} stroke="#14584a" stroke-width={thin ? 9 : 12}
           stroke-dasharray="1 1" stroke-dashoffset={1 - amount}/>
       })}
     </g>
     {show && g.strokes.map((s, j) => {
-      const fractions = m && j === 1 ? [.16, .46, .8] : [.43]
-      return <g key={j}>
-        {fractions.map(f => {
-          const { at, angle } = along(s, f)
-          return <path key={f} transform={`translate(${at.join(' ')}) rotate(${angle * 180 / Math.PI})`}
-            d="M-3 -3L1 0L-3 3" stroke={j < n ? '#fffefa' : '#14584a'} stroke-width="2" fill="none"/>
-        })}
-      </g>
+      if (g.lengths[j] < 24) return null
+      const { at, angle } = along(s, .43)
+      return <path key={j} transform={`translate(${at.join(' ')}) rotate(${angle * 180 / Math.PI})`}
+        d="M-3 -3L1 0L-3 3" stroke="#fffefa" stroke-width="2" fill="none"/>
     })}
     <circle cx={g.strokes[0][0][0]} cy={g.strokes[0][0][1]} r="4.3" fill="#ffca42" stroke="#163a32" stroke-width="1.5"/>
-    {(!show || echo) && <g transform={`translate(${star.join(' ')})`}>
+    {!show && <g transform={`translate(${x} ${y})`}>
       <circle r="12" fill="#ffcb50" opacity=".35"/>
       <path d="M0 -12L3 -4L12 0L3 3L0 12L-3 3L-12 0L-3 -4Z" fill="#ffcd49" stroke="#153e37" stroke-width="1.5"/>
       <circle r="2.5" fill="#fffbed"/>
@@ -174,15 +145,15 @@ function Word({ story, y }: { story: Story; y: number }) {
   </text>
 }
 
-function Shady({ tilt, blink, talk, hum }: { tilt: number; blink: number; talk: number; hum: boolean }) {
+function MangoCat({ tilt, blink, talk, hum }: { tilt: number; blink: number; talk: number; hum: boolean }) {
   return <g class="m-cat">
     <ellipse cx="198" cy="338" rx="93" ry="12" fill="#658e50" opacity=".48"/>
     <g transform="translate(193 337) scale(-1 1) translate(-107 -278)">
-      <use href={shadyArt + '#shady-body'}/>
+      <use href={mascotArt + '#mango-body'}/>
       <g transform={`rotate(${-tilt} 108 136)`}>
         {/* Keep every layer mounted. Changing an external SVG fragment mid-blink can blank the whole head. */}
-        <use href={shadyArt + '#shady-face'}/>
-        <use href={shadyArt + '#shady-eyes'} transform={`translate(0 89) scale(1 ${1 - blink}) translate(0 -89)`}/>
+        <use href={mascotArt + '#mango-face'}/>
+        <use href={mascotArt + '#mango-eyes'} transform={`translate(0 89) scale(1 ${1 - blink}) translate(0 -89)`}/>
         <path opacity={blink} d="M72 91Q81 79 94 88M122 88Q135 79 144 92" stroke="#201c19" stroke-width="3" stroke-linecap="round" fill="none"/>
         <ellipse cx="106" cy="115" rx="4" ry={talk} fill="#422e22"/>
       </g>
@@ -194,9 +165,9 @@ function Shady({ tilt, blink, talk, hum }: { tilt: number; blink: number; talk: 
   </g>
 }
 
-function MangoBird({ story, t, flap, blink, phase }: { story: Story; t: number; flap: number; blink: boolean; phase?: Cue['id'] }) {
+function JackBird({ story, t, flap, blink, phase }: { story: Story; t: number; flap: number; blink: boolean; phase?: Cue['id'] }) {
   const enter = phase === 'look' && story.letter === 'M' ? 1 - ease((t - .2) / .5) : 0
-  const act = phase === 'look' || phase === 'try'
+  const act = phase === 'look'
   const bounce = act && story.motion === 'bounce'
   const rise = bounce ? 78 * Math.abs(Math.sin(t * Math.PI * 2)) : 12 * Math.sin(2 * Math.PI * t)
   const wing = (bounce ? 34 : 21) * flap
@@ -221,32 +192,42 @@ export function MangoScene({ story, cue, fraction, seconds, still }: { story: St
   const id = cue?.id
   const t = still ? 1 : fraction
   const moving = !!cue && !still
-  const writing = id && ['write', 'down', 'lift', 'slant', 'up', 'finish', 'try'].includes(id)
-  const hum = id === 'hum' || id === 'listen'
+  const writing = id === 'upper' || id === 'lower'
+  const hum = id === 'sound' && letter === 'M'
   // Ease the head in and out of the story without snapping at caption boundaries.
   const settle = moving ? ease((story.duration - seconds) / .6) : 0
   const tilt = settle * (2.2 * Math.sin(seconds * 1.8) + .55 * Math.sin(seconds * 3))
   const blink = settle * ease(1 - Math.abs(seconds % 5.3 - 3.4) / .19)
   const sparkle = moving ? 1 + .18 * Math.sin(5 * seconds) : 1
-  const talk = moving && !hum ? 3.5 * Math.sin(8 * seconds) ** 2 * ease(t * 12) * ease((.8 - t) * 10) : 0
+  const talk = moving && !hum ? 3.5 * Math.sin(8 * seconds) ** 2 * ease(t * 12) * ease(((writing ? .44 : .87) - t) * 10) : 0
   return (
     <svg class={writing ? 'm-grove writing' : 'm-grove'} viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true" data-phase={id ?? 'cover'}>
+      aria-hidden="true" data-host={story.name} data-phase={id ?? 'cover'}>
       <Grove/>
-      <Shady tilt={tilt} blink={blink} talk={talk} hum={hum}/>
-      <MangoBird story={story} t={moving ? t : 1} phase={id} flap={moving ? .8 + Math.sin(seconds * 11) : .4}
-        blink={id === 'hum' || (moving && seconds % 3.3 > 3.12) || (id === 'look' && story.word === 'quiet')}/>
+      {story.host === 'mango' ? <MangoCat tilt={tilt} blink={blink} talk={talk} hum={hum}/> :
+        <g class="m-cat">
+          <ellipse cx="182" cy="339" rx="93" ry="12" fill="#658e50" opacity=".48"/>
+          <g transform="translate(44 69) scale(.93)" class={blink > .65 ? 'm-host blink' : 'm-host'}
+            style={{ '--tilt': tilt + 'deg', '--swing': tilt * 2.5 + 'deg' }}>
+            <HostDrawing id={story.host}/>
+          </g>
+        </g>}
+      <JackBird story={story} t={moving ? t : 1} phase={id} flap={moving ? .8 + Math.sin(seconds * 11) : .4}
+        blink={hum || (moving && seconds % 3.3 > 3.12) || (id === 'look' && story.word === 'quiet')}/>
       <g class="m-center">
-        {writing ? <Writing g={upper} id={id} t={t} still={still}/> : id === 'look' && letter !== 'M' ? <>
+        {writing ? <Writing g={id === 'upper' ? upper : lower} t={t} still={still}/> : id === 'look' && letter !== 'M' ? <>
           <StoryProp story={story} t={t}/>
           <Word story={story} y={306}/>
-        </> : id === 'word' || id === 'look' ? <>
-          <path d="M312 222Q447 241 572 219L554 208M572 219L558 236" fill="none" stroke="#236552" stroke-width="5" stroke-linecap="round"/>
+        </> : id === 'look' || (id === 'sound' && letter === 'M') ? <>
+          <path d="M572 222Q437 241 312 219L330 208M312 219L326 236" fill="none" stroke="#236552" stroke-width="5" stroke-linecap="round"/>
           <Word story={story} y={196}/>
         </> : <>
           <Spark x={458} y={46} size={.82 * sparkle} angle={14}/>
           <Spark x={487} y={65} size={.5 * sparkle} angle={-6} empty/>
-          <Pair upper={upper} lower={lower} t={id === 'letter' ? t : 1}/>
+          <g transform={id === 'sound' ? 'translate(90 -14) scale(.8)' : undefined}>
+            <Pair upper={upper} lower={lower} t={id === 'letter' ? t : 1}/>
+          </g>
+          {id === 'sound' && <Word story={story} y={319}/>}
         </>}
         <Spark x={304} y={68} size={.64 * sparkle} angle={-12}/>
         <Spark x={576} y={writing ? 257 : 80} size={.81 * sparkle} angle={12}/>

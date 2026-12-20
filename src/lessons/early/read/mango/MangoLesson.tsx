@@ -26,10 +26,10 @@ interface LessonProps {
   onStory?: (story: Story) => void
 }
 
-export function MangoLesson({ lang, onExit, initial = 'M', onStory }: LessonProps) {
+export function MangoLesson({ lang, onExit, initial = 'A', onStory }: LessonProps) {
   const letters = alphabet[lang]
-  const [selected, select] = useState(() => letters.find(l => l.toLowerCase() === initial.toLowerCase()) ?? 'M')
-  const letter = letters.includes(selected) ? selected : 'M'
+  const [selected, select] = useState(() => letters.find(l => l.toLowerCase() === initial.toLowerCase()) ?? 'A')
+  const letter = letters.includes(selected) ? selected : 'A'
   const region = useRef<HTMLDivElement>(null)
   const [silent, setSilent] = useState(false)
   const [chosen, setChosen] = useState(false)
@@ -140,7 +140,7 @@ function Player({ story, silent, onMute, focusOnOpen, embedded, next, onNext }: 
   const options = choices.slice(i % 3).concat(choices.slice(0, i % 3))
 
   return (
-    <div ref={region} class="m-player">
+    <div ref={region} class="m-player" role="group" aria-label={fil ? `Kasama sina ${story.name} at Jack` : `With ${story.name} and Jack`}>
       <audio ref={player.audio} muted={silent} preload="none"/>
       {step === 'watch' ? (
         <div class="m-book">
@@ -161,8 +161,8 @@ function Player({ story, silent, onMute, focusOnOpen, embedded, next, onNext }: 
             {sound}
             {/* Keep the focused button mounted when the last line ends. */}
             <button type="button" key="activity" class={finished ? 'm-tool' : 'm-tool m-try'}
-              onClick={() => finished ? practice() : player.start(cues[cues.length - 1].start)}>
-              {finished ? <><Icon n="pen"/>{trace}</> : <>{fil ? 'Ikaw naman' : 'Your turn'}<Icon n="next"/></>}
+              onClick={() => finished ? practice() : player.start(cues.find(c => c.id === 'upper')!.start)}>
+              {finished ? <><Icon n="pen"/>{trace}</> : <>{fil ? 'Sa hangin' : 'Air trace'}<Icon n="next"/></>}
             </button>
             {finished && nextButton}
           </div>

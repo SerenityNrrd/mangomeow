@@ -39,7 +39,7 @@ From Grade 7, a test question with a number answer has no choices: the learner t
 - **Every round is new:** questions are made at random from rules and pools (14 counting things, every colour and shape taught, about 15 to 25 picture words per reading skill), so a child who repeats a unit many times keeps getting new questions.
 - **Pictures** are small hand-drawn SVGs in `packs/media/pics/` (about 1 KB each) that download with the week's packs. Each lesson lists them in `pics`, and the phrases it speaks in `say`. Run `npm run voices` to check the recordings and list both in the pack’s `assets`.
 
-**Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. Shady’s saved recordings of words, syllables, letter sounds and numbers play offline in Philippine English and Filipino. A week downloads in two parts: the lessons (text and pictures, usually under 0.2 MB) and the voices (about 7.5 MB for the Kindergarten pack with all the letter stories). When online, the app plays individual recordings as needed, even on mobile data or when the browser cannot identify the connection. By default it saves a whole voice pack automatically only on Wi-Fi. The week card lets families choose whether to ask first, always download, or never download new voices (`mm.voicedl`). Saved recordings play offline. The device voice is a fallback for unavailable recordings and families who opt out. The homepage demos also save their small set of recordings for offline use, as described under Voices.
+**Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. Mango’s saved recordings of words, syllables, letter sounds and numbers play offline in Philippine English and Filipino. A week downloads in two parts: the lessons (text and pictures, usually under 0.2 MB) and the voices (about 8.9 MB for the Kindergarten pack with all the letter stories). When online, the app plays individual recordings as needed, even on mobile data or when the browser cannot identify the connection. By default it saves a whole voice pack automatically only on Wi-Fi. The week card lets families choose whether to ask first, always download, or never download new voices (`mm.voicedl`). Saved recordings play offline. The device voice is a fallback for unavailable recordings and families who opt out. The homepage demos also save their small set of recordings for offline use, as described under Voices.
 
 **Teacher sync:** only children who joined a class, with a parent, guardian or teacher's consent, send anything. Answers queue on the phone and go in one batch in a compact format of about 4 bytes per answer (`src/lib/wire.ts`), well under 1 KB a week.
 
@@ -94,19 +94,19 @@ A round button in the lower-left corner opens a small panel (`src/A11y.tsx`): te
 
 ## Voices
 
-[Letter stories with Shady and Mango](docs/ALPHABET-STORIES.md) use continuous fal narration and timed captions. Open `/try?activity=mango` for the first story or select a letter with `&letter=A`. The language switch chooses the alphabet. The optional Kindergarten week one voice download includes all 54 stories.
+[Letter stories with Mango and Jack](docs/ALPHABET-STORIES.md) use continuous fal narration and timed captions. Open `/try?activity=mango` to start with A or select a letter with `&letter=M`. Mango leads A and M. Seven helpers narrate the other letters in their own voices. Each story models a sound, then guides uppercase and lowercase air tracing. The language switch chooses the alphabet. The optional Kindergarten week one voice download includes all 54 stories.
 
-Shady uses the Sulafat voice on fal (`google/gemini-3.8-flash-tts`) for both languages, including the demos. Mango the bird is silent. The app plays the saved MP3s directly. It never sends lesson text or learner information to fal. The homepage demos save about 400 KB of recordings after startup unless voice downloads are off.
+Mango uses the Sulafat voice on fal (`google/gemini-3.8-flash-tts`) for both languages, including the demos. Jack the bird is silent. The app plays the saved MP3s directly. It never sends lesson text or learner information to fal. The homepage demos save about 400 KB of recordings after startup unless voice downloads are off.
 
 ### Resource kit artwork
 
-The website offers full-body illustrations of the seven helpers and Shady. Each character has a standalone SVG and a transparent 1200 × 1200 PNG in `downloads/characters/`. The gallery uses the SVGs for previews. The web build copies `downloads/` separately so the classroom app and weekly packs stay small.
+The website offers full-body illustrations of the seven helpers, Mango the cat and Jack the bird. Each character has a standalone SVG and a transparent 1200 × 1200 PNG in `downloads/characters/`. The gallery uses the SVGs for previews. The web build copies `downloads/` separately so the classroom app and weekly packs stay small.
 
 When the artwork changes, replace both exports for that character and rebuild the full set from the project root with `zip -j -FS downloads/MangoMeow-cats.zip downloads/characters/*.svg downloads/characters/*.png`.
 
 ### Helper voices
 
-The seven cats each have a greeting, a cheer and a gentle invitation to try again in both languages. Select a cat to hear the greeting. The audio library’s **Helper voices** filter lists all 42 clips. For practice, the helper responds to the answer and Shady continues to read the learning material. A graded miss never asks the learner to retry a closed question.
+The seven cats each have a greeting, a cheer and a gentle invitation to try again in both languages. Select a cat to hear the greeting. The audio library’s **Helper voices** filter lists all 42 clips. For practice, the helper responds to the answer and Mango continues to read the learning material. A graded miss never asks the learner to retry a closed question.
 
 The [helper scripts and voice choices](src/lib/helperVoice.ts) supply the transcripts and filenames. Record each cat’s three lines together in one language for consistent delivery, then split them at the pauses. Store the MP3s under `public/audio/helpers/`. The classroom app bundles these small files. The website saves the chosen cat’s lines for offline use in the current language when voice downloads are enabled.
 
@@ -137,7 +137,7 @@ The Docker image supplies Chromium for `/api/worksheets/month`. For local PDF do
 
 ## Sharing lessons
 
-Public pages and sample activities have an HTML title, description, canonical link, Open Graph and X cards, and structured data. The server includes a reading view for browsers without JavaScript. The player updates the address when a family picks a different letter or language. For example, [/try?activity=mango](https://meow.nrrdy.net/try?activity=mango) opens M and [/try?activity=mango&letter=Ng&lang=fil](https://meow.nrrdy.net/try?activity=mango&letter=Ng&lang=fil) opens Filipino Ng.
+Public pages and sample activities have an HTML title, description, canonical link, Open Graph and X cards, and structured data. The server includes a reading view for browsers without JavaScript. The player updates the address when a family picks a different letter or language. For example, [/try?activity=mango](https://meow.nrrdy.net/try?activity=mango) opens A and [/try?activity=mango&letter=Ng&lang=fil](https://meow.nrrdy.net/try?activity=mango&letter=Ng&lang=fil) opens Filipino Ng.
 
 `src/lib/share.ts` defines the public pages and the `discoveryEnabled` switch. With discovery off, sharing services can still fetch approved pages and card images. Turning it on also enables public search and AI search, `/sitemap.xml` and `/llms.txt`. The production server handles `/robots.txt` according to that setting. The static file denies indexing by default.
 
@@ -198,7 +198,7 @@ To back up, copy `/data/mangomeow.db` from the volume.
 
 - Lessons for the "coming soon" skills, then Kinder and Pre-K.
 - Listen to the letter-sound clips (`packs/media/en/sss.mp3` and friends): text-to-speech is weak at single sounds, so these may need a real person's recording.
-- Shady's folklore characters in place of the placeholder mango cat (`src/Art.tsx`).
+- Mango's folklore characters in place of the placeholder mango cat (`src/Art.tsx`).
 - Placement test per subject and the grade-band gate test (see docs/CURRICULUM.md), parent summary page.
 - DepEd competency codes on each skill, once pulled from the MATATAG guides.
 - Finish the launch privacy checklist in docs/PRIVACY-NOTES.md.

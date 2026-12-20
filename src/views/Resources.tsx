@@ -35,7 +35,7 @@ const entries: Entry[] = []
 for (const lang of ['en', 'fil'] as const) {
   for (const letter of alphabet[lang]) {
     const story = storyFor(lang, letter)
-    entries.push({ lang, title: story.title, type: 'story', url: story.url, story })
+    entries.push({ lang, title: story.title, type: 'story', url: story.url, helper: story.name, story })
   }
   for (const title of library[lang]) {
     const type = /^\d+$/.test(title) ? 'number' : title.includes(' ') ? 'phrase' : 'word'
@@ -198,7 +198,7 @@ export default function Resources() {
           </button>
           <div class="rec-copy">
             <strong lang={tongue}>{title}</strong>
-            <span>{name} · {typeLabel(type)}{line ? ' · ' + lineLabel[line] : ''}{story ? ' · ' + Math.ceil(story.duration) + ' s' : ''}</span>
+            <span>{name} · {typeLabel(type)}{line ? ' · ' + lineLabel[line] : ''}{story ? ' · ' + story.name + ' · ' + Math.ceil(story.duration) + ' s' : ''}</span>
             {story && <details><summary>{tr('Read along', 'Sabayang basahin')}</summary>
               <p lang={tongue}>{story.cues.map(c => c.text).join(' ')}</p>
             </details>}

@@ -1,6 +1,6 @@
 # MangoMeow Pre-K to Grade 12 Curriculum Map (v1)
 
-Dec 10, 2026 · Shady
+Dec 10, 2026 · Mango
 
 The parts the app uses are kept as data in [src/lib/curriculum.ts](../src/lib/curriculum.ts), and shown to parents and teachers at `/curriculum`. Change both together.
 

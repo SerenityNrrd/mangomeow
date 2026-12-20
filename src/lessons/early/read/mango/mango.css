@@ -104,3 +104,8 @@
 @container(max-width:240px){
  .m-grid,.m-grid:lang(fil){grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+.m-host .helper-head{transform:rotate(var(--tilt))}
+.m-host :is(.helper-tail,.helper-bug,.helper-racket,.helper-wave,.helper-flag,.helper-chalk,.helper-keys,.helper-punch){transform:rotate(var(--swing))}
+.m-host.blink .helper-eyes{opacity:0}
+.m-host.blink .helper-smile{opacity:1}

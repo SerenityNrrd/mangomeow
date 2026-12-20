@@ -6,7 +6,7 @@ import type { Lang } from './voice.js'
 export const site = 'https://meow.nrrdy.net'
 export const storyPath = '/try?activity=mango'
 export const storyLink = (letter: string, lang: Lang) => storyPath +
-  (letter === 'M' ? '' : '&letter=' + encodeURIComponent(letter)) + (lang === 'fil' ? '&lang=fil' : '')
+  (letter === 'A' ? '' : '&letter=' + encodeURIComponent(letter)) + (lang === 'fil' ? '&lang=fil' : '')
 
 const pages = new Map([
   ['/', ['Free lessons in English and Filipino for Pre-K to Grade 12', 'Learn at home with short lessons, printable worksheets and offline practice for Filipino families. No ads, fees or account required.']],
@@ -14,7 +14,7 @@ const pages = new Map([
   ['/grades', ['Browse free lessons by grade', 'Choose a level from Pre-K to Grade 12. Find a subject, try a sample lesson or print a worksheet.']],
   ['/worksheet', ['Printable worksheets and unit tests', 'Find free practice sheets and tests by grade and subject. Print the questions and answer keys separately.']],
   ['/games/mango-links', ['Mango Links', 'Play a number puzzle with Zora. Link matching numbers, double them and collect mangoes at your own pace in English or Filipino.']],
-  ['/resources', ['Resource kit', 'Download Shady and the seven MangoMeow helpers as transparent PNGs or SVGs. Find English and Filipino MP3s for stories, words and classroom activities.']],
+  ['/resources', ['Resource kit', 'Download Mango, Jack and the seven MangoMeow helpers as transparent PNGs or SVGs. Find English and Filipino MP3s for stories, words and classroom activities.']],
   ['/curriculum', ['Curriculum and lesson guide by grade', 'Explore the MangoMeow curriculum and find the topics children can practise at each level.']],
   ['/privacy', ['Privacy at MangoMeow', 'Learn how MangoMeow handles learner progress, information stored on a device and optional classroom features.']],
   ['/try?activity=count', ['Count mangoes with MangoMeow', 'Tap each mango once and count along in this free Pre-K maths activity.']],
@@ -31,11 +31,10 @@ export interface PublicPage {
 
 export function letterPage(lang: Lang, letter: string): PublicPage {
   const story = storyFor(lang, letter)
-  const title = lang === 'fil' ? story.title + ' Kasama sina Shady at Mango' : story.title + ' Learn with Shady and Mango'
-  const action = story.cues[story.cues.length - 1].text
+  const title = story.title + (lang === 'fil' ? ` Kasama sina ${story.name} at Jack` : ` Learn with ${story.name} and Jack`)
   const description = lang === 'fil'
-    ? 'Panoorin ang maikling kuwento at sundan ang bituin para matutong sumulat. ' + action
-    : 'Watch a short alphabet story, then follow the star to write the letter. ' + action
+    ? `Pakinggan ang tunog ng titik ${letter}. Sundan ang bituin at iguhit sa hangin ang malaking ${letter} at maliit na ${letter.toLowerCase()}.`
+    : `Hear the sound of ${letter} in “${story.word}”. Follow the star to trace big ${letter} and little ${letter.toLowerCase()} in the air.`
   return { path: storyLink(letter, lang), title, description, story }
 }
 
@@ -48,7 +47,7 @@ export function publicPage(url: URL): PublicPage | undefined {
   let path = pathname
   if (path === '/try') {
     if (q.get('activity') === 'mango' && allowed('activity', 'lang', 'letter')) {
-      const letter = q.get('letter') ?? 'M'
+      const letter = q.get('letter') ?? 'A'
       const lang = q.get('lang') ?? (/^(ñ|ng)$/i.test(letter) ? 'fil' : 'en')
       if (lang !== 'fil' && lang !== 'en') return
       const match = alphabet[lang].find(l => l.toLowerCase() === letter.toLowerCase())
@@ -76,11 +75,11 @@ export const mainPages = Array.from(pages.keys())
 export function preview(page: PublicPage) {
   const { story, path } = page
   const image = !story ? 'home' : story.letter === 'M' ? 'm' : 'letters'
-  const alt = story?.lang === 'fil' ? 'Si Shady na pusang kulay kahel at si Mango na ibon kasama ang ' + (image === 'm' ? 'titik M.' : 'mga titik A, B at C.')
-    : 'Shady the orange cat and Mango the yellow bird with ' + (image === 'm' ? 'uppercase and lowercase M.' : image === 'letters' ? 'the letters ABC.' : 'the MangoMeow name.')
+  const alt = story?.lang === 'fil' ? 'Si Mango na pusang kulay kahel at si Jack na ibon kasama ang ' + (image === 'm' ? 'titik M.' : 'mga titik A, B at C.')
+    : 'Mango the orange cat and Jack the yellow bird with ' + (image === 'm' ? 'uppercase and lowercase M.' : image === 'letters' ? 'the letters ABC.' : 'the MangoMeow name.')
   return {
     title: page.title.includes('MangoMeow') ? page.title : page.title + ' | MangoMeow',
-    description: page.description, url: site + path, image: site + '/share/card-' + image + '.jpg', alt,
+    description: page.description, url: site + path, image: site + '/share/card-' + image + '.jpg' + (image === 'letters' ? '?v=2' : ''), alt,
     lang: story?.lang ?? 'en',
   }
 }

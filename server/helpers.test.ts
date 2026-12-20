@@ -5,36 +5,37 @@ import { test } from 'node:test'
 import { helperFor, helpers } from '../src/lib/helpers.js'
 import { helperClip, helperLines, helperVoices } from '../src/lib/helperVoice.js'
 
-test('the helper choices use stable artwork IDs and exclude Shady', () => {
+test('the helper choices use stable artwork IDs and exclude Mango', () => {
   assert.deepEqual(helpers.map(cat => cat.id).sort(), ['badminton', 'guide', 'lab', 'playful', 'round', 'tiny', 'typing'])
   for (const cat of helpers) assert.equal(helperFor(cat.id), cat)
   assert.equal(helperFor('round').name, 'Haley')
   assert.equal(helperFor('round').en, 'Bug lover')
   assert.equal(helperFor('playful').name, 'Z')
-  assert.equal(helperFor('playful').en, 'Wild child')
+  assert.equal(helperFor('playful').en, 'Food lover')
   assert.equal(helperFor('typing').name, 'Zora')
   assert.equal(helperFor('badminton').name, 'Teo')
-  assert.equal(helperFor('badminton').en, 'Badminton')
+  assert.equal(helperFor('badminton').en, 'Athlete')
   assert.equal(helperFor('lab').name, 'Myles')
+  assert.equal(helperFor('lab').en, 'Science lover')
   assert.equal(helperFor('tiny').name, 'Pip')
   assert.equal(helperFor('tiny').en, 'Actor')
   assert.equal(helperFor('guide').name, 'Yen')
   assert.equal(helperFor('guide').en, 'Tour guide')
   assert.equal(helperFor('guide').fil, 'Gabay sa biyahe')
-  for (const invalid of ['tall', 'shady', 'bird', null, undefined, '']) {
+  for (const invalid of ['tall', 'mango', 'jack', 'bird', null, undefined, '']) {
     assert.equal(helperFor(invalid), helpers[0])
   }
 })
 
-test('the helpers share the original face outline from Shady’s icon', () => {
+test('the helpers share the original face outline from Mango’s icon', () => {
   const icon = readFileSync('public/icon.svg', 'utf8')
   const face = readFileSync('src/illustrations/HelperFace.tsx', 'utf8')
   const outline = icon.match(/d="M63 66[^"]+"/)?.[0]
   assert.ok(outline && face.includes(outline))
 })
 
-test('the resource kit includes standalone SVG and 1200px RGBA PNG files for Shady and every helper', () => {
-  const names = ['Shady', ...helpers.map(cat => cat.name)]
+test('the resource kit includes standalone SVG and 1200px RGBA PNG files for Mango, Jack and every helper', () => {
+  const names = ['Mango', 'Jack', ...helpers.map(cat => cat.name)]
   const directory = 'downloads/characters/'
   const expected = names.flatMap(name => [name + '.png', name + '.svg'])
   assert.deepEqual(readdirSync(directory).filter(file => !file.startsWith('.')).sort(), expected.sort())
@@ -42,6 +43,7 @@ test('the resource kit includes standalone SVG and 1200px RGBA PNG files for Sha
     const svg = readFileSync(directory + name + '.svg', 'utf8')
     assert.match(svg, /<svg [^>]*xmlns="http:\/\/www.w3.org\/2000\/svg"/)
     assert.ok(svg.includes('<title>' + name))
+    if (name === 'Jack') assert.equal(svg, readFileSync('src/illustrations/bird.svg', 'utf8'))
     assert.doesNotMatch(svg, /<script|<image|href="(?!#)/)
     const png = readFileSync(directory + name + '.png')
     assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a')

@@ -42,7 +42,7 @@ function Activities() {
         </div>
         <div class="story-link">
           <Link href="/try?activity=mango">
-            <Icon n="book"/>{tr('Watch letter stories with Shady and Mango', 'Panoorin ang mga kuwento ng titik nina Shady at Mango')}<Icon n="next"/>
+            <Icon n="book"/>{tr('Watch letter stories with Mango and Jack', 'Panoorin ang mga kuwento ng titik nina Mango at Jack')}<Icon n="next"/>
           </Link>
         </div>
       </div>

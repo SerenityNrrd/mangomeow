@@ -1,5 +1,5 @@
 import type { Story } from '../../../../lib/mango'
-import { shadyArt } from '../../../../lib/shady'
+import { mascotArt } from '../../../../lib/mascot'
 
 // Bundle just the small pictures used here. They also work on the first
 // classroom screen, before a teacher has transferred any picture packs.
@@ -19,7 +19,7 @@ function Prop({ word, t }: { word: string; t: number }) {
   const pic = pictures[`../../../../../packs/media/pics/read/${props[word] ?? word}.svg`]
   if (pic) return <image href={pic} width="100" height="100"/>
   switch (word) {
-    case 'cat': case 'pusa': return <use href={shadyArt + '#portrait'} transform="translate(-14 0) scale(.6)"/>
+    case 'cat': case 'pusa': return <use href={mascotArt + '#portrait'} transform="translate(-14 0) scale(.6)"/>
     case 'zigzag': return <path d="M6 45L26 21L49 76L72 21L94 52" stroke-width="10" stroke="#156859"/>
     case 'hug': case 'yakap': return <path fill="#ff8c6d" d="M50 34C19 -18 -26 42 50 88C126 42 81 -18 50 34Z"/>
     case 'ngiti': return <g><circle cx="50" cy="50" r="41" fill="#ffd463"/><path d="M27 40Q33 28 39 40M61 40Q67 28 73 40M24 57Q50 91 76 57" stroke-width="5"/></g>
@@ -31,8 +31,17 @@ function Prop({ word, t }: { word: string; t: number }) {
     case 'jump': return <path stroke-width="7" d="M11 85Q45 -45 87 84L62 68M87 84L92 60"/>
     case 'leaf': case 'dahon': return <g><path fill="#74c17b" d="M12 82Q5 12 87 9Q85 86 12 82Z"/><path d="M4 91L70 26M32 60L29 39M46 47L66 48"/></g>
     case 'fox': return <g><path fill="#ff8e49" d="M6 12L35 29L65 29L94 12L88 65L50 91L12 65Z"/><path fill="#fff5da" d="M12 65Q33 52 50 77Q67 52 88 65L50 91Z"/><path stroke-width="7" d="M32 49v3M68 49v3M46 80h8"/></g>
-    case 'owl': return <g><path fill="#ce8967" d="M12 9L38 26H64L88 9Q77 23 87 45C102 111 -4 111 14 45Q19 24 12 9Z"/>
-      {[33, 67].map(x => <g key={x}><circle cx={x} cy="44" r="17" fill="#fff5da"/><circle cx={x} cy="44" r="7" fill="#143f36"/></g>)}<path fill="#ffcb42" d="M43 59H57L50 70Z"/></g>
+    case 'octopus': return <g>
+      {['#153e37','#f79980'].map((color, layer) => <g key={color} stroke={color} stroke-width={layer ? 6 : 11}>
+        {Array.from({ length: 8 }, (_, i) => {
+          const x = 8 + 12 * i
+          return <path key={i} d={`M${28 + 6 * i} 51 Q${x} 65 ${x} ${74 + 9 * Math.sin(t * 10 + i)}`}/>
+        })}
+      </g>)}
+      <ellipse cx="50" cy="36" rx="33" ry="29" fill="#f79980"/>
+      <path d="M36 32v3M64 32v3" stroke-width="6"/>
+      <path d="M43 44Q50 51 57 44"/>
+    </g>
     case 'paws': return <g fill="#f69272"><path d="M16 72Q50 10 84 72Q89 93 50 85Q11 93 16 72Z"/>{[15, 37, 63, 85].map(x => <ellipse key={x} cx={x} cy={x < 30 || x > 70 ? 43 : 23} rx="9" ry="13"/>)}</g>
     case 'kite': return <g><path d="M50 69Q97 92 34 95"/><path fill="#ffcb42" d="M50 5L86 29L50 73L14 29Z"/><path fill="#fa9270" d="M14 29H86L50 73V5Z"/></g>
     case 'quiet': case 'yawn': return <text x="48" text-anchor="middle" y="70" fill="#245849" stroke="none" font-family="var(--notes)" font-size="53">Zzz</text>

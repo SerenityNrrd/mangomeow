@@ -130,7 +130,7 @@ function LetterLearn({ content: c, focus, onDone, kind, hasStory }: { content: L
   return (
     <div class="stage">
       {hasStory && <button type="button" class="btn m-open" ref={opener} onClick={() => { stopSpeaking(); setWatch(true) }}>
-        <Icon n="book"/>{fil ? 'Mga kuwento nina Shady at Mango' : 'Letter stories with Shady and Mango'}
+        <Icon n="book"/>{fil ? 'Mga kuwento nina Mango at Jack' : 'Letter stories with Mango and Jack'}
       </button>}
       <h3>{tr(learn, TXT[kind].learn.fil)}</h3>
       {ui === 'en' && <p class="note">{fil ? (kind === 'name' ? 'Tap each letter to hear its name.' : 'Tap each letter to hear its sound.') : kind === 'name' ? 'Pindutin ang bawat titik.' : 'Pindutin ang bawat titik para marinig ang tunog.'}</p>}

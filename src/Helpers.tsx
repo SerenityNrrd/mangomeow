@@ -16,7 +16,7 @@ import './helpers.css'
 type Choice = { selected: HelperId | null; open: () => void; preview: boolean; picking: boolean }
 const Helper = createContext<Choice | null>(null)
 
-// A preview keeps Shady narrating until a child actually chooses a cat.
+// A preview keeps Mango narrating until a child actually chooses a cat.
 // Registered learners see their saved cat, or the default shown in the picker.
 export function useHelperFeedback(language?: Lang) {
   const selected = useContext(Helper)?.selected
@@ -163,9 +163,9 @@ export function HelperResult() {
 
 export function HelperFeedback({ message, subject }: { message: string; subject?: Subject }) {
   const choice = useContext(Helper)
-  // Mango is the science preview guide. The learner's own cat always takes precedence.
+  // Jack is the science preview guide. The learner's own cat always takes precedence.
   const speaker = choice?.preview && !choice.selected
-    ? subject === 'sci' ? { id: 'bird' as const, name: 'Mango' } : null
+    ? subject === 'sci' ? { id: 'bird' as const, name: 'Jack' } : null
     : choice && helperFor(choice.selected)
   return (
     <p class="say" aria-live="polite" aria-atomic="true">

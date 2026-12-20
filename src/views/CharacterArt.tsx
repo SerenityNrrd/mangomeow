@@ -5,17 +5,22 @@ import { helpers } from '../lib/helpers'
 declare const __CHARACTER_ART_URLS__: Record<string, string>
 const artUrls = __CHARACTER_ART_URLS__
 
-// Shady is available for download but stays out of the lesson helper picker.
-const characters = [...helpers, { id: 'shady', name: 'Shady', en: 'Mascot', fil: 'Maskot' }] as const
+// The story pair also have downloads, without changing the seven helper choices.
+const characters = [
+  { id: 'mango', name: 'Mango', en: 'Mascot', fil: 'Maskot' },
+  { id: 'jack', name: 'Jack', en: 'Bird friend', fil: 'Kaibigang ibon' },
+  ...helpers,
+] as const
 const descriptions: Record<typeof characters[number]['id'], [string, string]> = {
   round: ['A braided gray cat holding a ladybug and a magnifying glass.', 'Abuhing pusang may tirintas, hawak ang isang kulisap at lente.'],
-  playful: ['A kitten jumping with a sandwich and flashing a peace sign.', 'Tumatalong kuting na may hawak na sandwich at nagpapakita ng peace sign.'],
+  playful: ['A kitten jumping with a burger and flashing a peace sign.', 'Tumatalong kuting na may hawak na burger at nagpapakita ng peace sign.'],
   typing: ['A white cat in headphones at a colorful keyboard.', 'Puting pusang naka-headphones sa harap ng makulay na keyboard.'],
   badminton: ['A cat in a red jersey standing with a badminton racket and giving a thumbs-up.', 'Nakatayong pusang nakapulang uniporme, hawak ang raketa at nakataas ang hinlalaki.'],
   tiny: ['A winking cat in a bow tie holding a film clapperboard.', 'Kumukindat na pusang may bow tie at hawak na klaketa.'],
   lab: ['A kitten in glasses and an atom T-shirt drawing a cube.', 'Kuting na nakasalamin at may atom sa damit, gumuguhit ng hugis-kahon.'],
   guide: ['A cat carrying a map and a yellow flag with a paw print.', 'Pusang may dalang mapa at dilaw na bandilang may bakas ng paa.'],
-  shady: ['A seated orange tabby with green eyes and black glasses.', 'Nakaupong pusang kulay kahel na may berdeng mata at itim na salamin.'],
+  jack: ['A little yellow bird with a tuft of feathers and a cream heart on the belly.', 'Maliit na dilaw na ibon na may palong at hugis-puso sa tiyan.'],
+  mango: ['A seated orange tabby with green eyes and black glasses.', 'Nakaupong pusang kulay kahel na may berdeng mata at itim na salamin.'],
 }
 
 export function CharacterArt() {

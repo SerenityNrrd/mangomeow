@@ -19,10 +19,10 @@ export const guide = [
   '> Free English and Filipino lessons for families, from Pre-K through Grade 12. Learners can practise online, save lessons for offline use or print worksheets.', '',
   '## Find a lesson', '',
   ...mainPages.map(path => '- [' + publicPage(new URL(path, site))!.title + '](' + site + path + ')'),
-  '', '## Alphabet stories with Shady and Mango', '',
+  '', '## Alphabet stories with Mango and Jack', '',
   'Choose a letter, watch the star trace its shape and try the activity. No materials are needed.', '',
   '- [English alphabet, 26 letters](' + site + storyPath + ')',
-  '- [Alpabetong Filipino, 28 titik](' + site + storyLink('M', 'fil') + ')',
+  '- [Alpabetong Filipino, 28 titik](' + site + storyLink('A', 'fil') + ')',
   '- [All public lesson links](' + site + '/sitemap.xml)', '',
 ].join('\n')
 
@@ -53,7 +53,7 @@ function summary(page: PublicPage) {
   }
   parts.push('<nav>' + [
     link('/', 'MangoMeow'), link('/grades', fil ? 'Mga aralin' : 'Browse lessons'),
-    link(storyPath, 'English alphabet'), link(storyLink('M', 'fil'), 'Alpabetong Filipino'),
+    link(storyPath, 'English alphabet'), link(storyLink('A', 'fil'), 'Alpabetong Filipino'),
     link('/worksheet', fil ? 'Mga pagsasanay' : 'Worksheets'),
   ].join(' · ') + '</nav></main>')
   return parts.join('\n')

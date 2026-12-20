@@ -2,11 +2,11 @@
 // The site mascot and lesson illustrations stay outside the picker.
 export const helpers = [
   { id: 'round', name: 'Haley', en: 'Bug lover', fil: 'Mahilig sa insekto' },
-  { id: 'playful', name: 'Z', en: 'Wild child', fil: 'Batang makulit' },
+  { id: 'playful', name: 'Z', en: 'Food lover', fil: 'Mahilig sa pagkain' },
   { id: 'typing', name: 'Zora', en: 'Gamer', fil: 'Gamer' },
-  { id: 'badminton', name: 'Teo', en: 'Badminton', fil: 'Badminton' },
+  { id: 'badminton', name: 'Teo', en: 'Athlete', fil: 'Atleta' },
   { id: 'tiny', name: 'Pip', en: 'Actor', fil: 'Aktor' },
-  { id: 'lab', name: 'Myles', en: 'Scientist', fil: 'Siyentista' },
+  { id: 'lab', name: 'Myles', en: 'Science lover', fil: 'Mahilig sa agham' },
   { id: 'guide', name: 'Yen', en: 'Tour guide', fil: 'Gabay sa biyahe' },
 ] as const
 

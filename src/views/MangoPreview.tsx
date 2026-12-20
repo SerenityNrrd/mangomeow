@@ -24,8 +24,8 @@ export function MangoPreview() {
         <Link href="/grades?grade=k"><Icon n="back"/>{tr('Kindergarten', 'Kinder')}</Link>
         <Link href={'/try?unit=' + tr('k-sounds1', 'k-titik1')}>{tr('Letter sounds', 'Tunog ng mga titik')}<Icon n="next"/></Link>
       </div>
-      <h1 class="visually-hidden">{tr('Letter stories with Shady and Mango', 'Mga kuwento nina Shady at Mango')}</h1>
-      <MangoLesson onStory={shareStory} lang={lang} initial={new URLSearchParams(location.search).get('letter') ?? 'M'}/>
+      <h1 class="visually-hidden">{tr('Letter stories with Mango and Jack', 'Mga kuwento nina Mango at Jack')}</h1>
+      <MangoLesson onStory={shareStory} lang={lang} initial={new URLSearchParams(location.search).get('letter') ?? 'A'}/>
     </section>
   )
 }

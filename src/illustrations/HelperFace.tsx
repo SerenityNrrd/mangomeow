@@ -1,6 +1,6 @@
 import type { HelperId } from '../lib/helpers'
 
-// Shady's original coordinate system and outlines in public/icon.svg. One
+// Mango's original coordinate system and outlines in public/icon.svg. One
 // face shape for the whole cast. Each pose positions its own neck pivot.
 type Cat = { id: HelperId }
 const coats = {

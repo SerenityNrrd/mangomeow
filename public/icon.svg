@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="12 -9 188 188">
-  <title>Shady, the MangoMeow cat</title>
-  <desc>Shady is a nonbinary mango-orange tabby. They have light green eyes and oversized black glasses.</desc>
+  <title>Mango, the MangoMeow cat</title>
+  <desc>Mango is a nonbinary mango-orange tabby. They have light green eyes and oversized black glasses.</desc>
   <rect x="12" y="-9" width="188" height="188" rx="42" fill="#ffde82"/>
   <defs>
-    <!-- The wordmark, app icon and lesson all share Shady's face. -->
-    <g id="shady-face" fill="none" stroke="#201c19" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The wordmark, app icon and lesson all share Mango's face. -->
+    <g id="mango-face" fill="none" stroke="#201c19" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
       <path fill="#ffae37" d="M63 66Q45 44 38 31Q51 32 76 41Q86 34 103 32L96 38Q107 31 126 30L111 40L126 39L118 44L130 45Q143 40 172 38L152 69Q169 77 161 100L182 114L163 109L172 117L162 116L165 124Q142 118 119 139Q107 151 96 137Q83 119 52 118L55 114L33 123L47 108L33 111L50 99L46 96L52 86L47 87L57 74Z"/>
       <path fill="#ff9573" stroke-width="1.6" d="M49 43Q61 45 74 49Q65 52 62 62ZM140 56L162 45L151 65Q148 57 140 56Z"/>
       <g fill="#e87b22" stroke="none">
@@ -23,8 +23,8 @@
       <path stroke-width="1.9" d="M106 108Q103 119 95 113M106 108Q109 119 117 113M103 119Q106 122 109 119"/>
     </g>
     <g id="portrait">
-      <use href="#shady-face"/>
-      <g id="shady-eyes" fill="none" stroke="#201c19" stroke-width="1.7" stroke-linecap="round">
+      <use href="#mango-face"/>
+      <g id="mango-eyes" fill="none" stroke="#201c19" stroke-width="1.7" stroke-linecap="round">
         <path fill="#a6ef91" d="M76 101C66 91 72 75 85 75C96 75 102 88 95 97Q86 97 76 101ZM119 97C112 88 118 75 129 75C142 75 148 91 138 101Q128 97 119 97Z"/>
         <g fill="#201c19" stroke="none">
           <circle cx="86" cy="88" r="8.6"/><circle cx="128" cy="88" r="8.6"/>
@@ -35,8 +35,8 @@
         </g>
       </g>
     </g>
-    <g id="shady-body" fill="none" stroke="#201c19" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-      <!-- The long curl sits behind Shady's haunches. -->
+    <g id="mango-body" fill="none" stroke="#201c19" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- The long curl sits behind Mango's haunches. -->
       <path fill="#ffae37" d="M139 244Q201 252 192 217C189 200 163 186 166 156Q170 124 208 108Q224 101 235 103L238 110L232 112L238 115L232 118Q211 103 190 125C171 143 174 160 181 173C196 197 220 222 192 240Q169 254 139 249Z"/>
       <path fill="#fff3d5" d="M235 103Q260 104 260 119Q259 135 232 118L238 115L232 112L238 110Z"/>
       <path fill="#e87b22" stroke="none" d="M220 105.3L224 104.4L227 113.8L223 112.1ZM212 107.6L215 106.5L217 110.6L213 110.7Z"/>
@@ -54,7 +54,7 @@
       <path stroke-width="1.7" d="M97 264Q95 271 101 277M107 264Q104 270 110 276M115 261L117 275M123 264Q129 271 124 277M134 264Q140 270 134 277"/>
     </g>
     <g id="mango">
-      <use href="#shady-body"/>
+      <use href="#mango-body"/>
       <use href="#portrait"/>
     </g>
   </defs>

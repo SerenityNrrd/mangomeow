@@ -1,4 +1,4 @@
-// Play Shady and the selected helper in sequence. Only bulk downloads of a week's
+// Play Mango and the selected helper in sequence. Only bulk downloads of a week's
 // recordings depend on Wi-Fi detection. Saved clips also play offline.
 import { classroom, localMedia } from './classroom'
 import type { HelperClip } from './helperVoice'

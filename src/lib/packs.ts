@@ -43,7 +43,12 @@ export async function offlineRecording(url: string) {
   if (!navigator.serviceWorker?.controller || !('caches' in window)) return
   const current = recordingUrl(url)
   if (await caches.match(current).catch(() => undefined)) return current
-  if (current !== url && await caches.match(url).catch(() => undefined)) return url
+  if (current !== url) {
+    // Older vocabulary downloads may use a previous revision. Stories use
+    // distinct filenames, so their captions can never pick up an older track.
+    const previous = await caches.open(PACK_CACHE).then(cache => cache.keys(url, { ignoreSearch: true })).catch(() => [])
+    return previous[previous.length - 1]?.url
+  }
 }
 
 /** When voice clips may download: ask first when not on Wi-Fi (the default), always, or never. */

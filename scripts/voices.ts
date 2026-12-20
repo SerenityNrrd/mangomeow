@@ -29,7 +29,7 @@ function style(text: string, lang: Lang) {
   const instruction = lang === 'en' && sounds.has(text)
     ? 'Demonstrate the phonics sound once, without saying the letter name.'
     : 'Read only the exact text once, even if it is a sentence fragment. Do not add numbers or finish the sentence.'
-  return 'You are Shady, a friendly cat teaching a kindergarten child in ' + language +
+  return 'You are Mango, a friendly cat teaching a kindergarten child in ' + language +
     '. Warm, bright, expressive, conversational, never shout. Speak slowly, gently and clearly, with a warm smile, at a steady teaching pace. ' +
     instruction + ' No music or sound effects.'
 }
@@ -91,5 +91,5 @@ if (process.argv.includes('--plan')) {
     else writeFileSync(path, contents)
   }
   if (problems.length) throw Error(problems.join('\n'))
-  console.log('Shady recordings checked in English and Filipino', library.en.length, library.fil.length)
+  console.log('Mango recordings checked in English and Filipino', library.en.length, library.fil.length)
 }

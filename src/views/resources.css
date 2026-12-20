@@ -16,7 +16,7 @@
 .kit-toolbar>div{flex:1 1 28rem}
 .kit-toolbar p,.kit-grid p{color:var(--soft);margin:0;font-size:1rem}
 .kit-toolbar a{font-size:1rem;max-width:100%;text-align:center}
-.kit-grid{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1rem}
+.kit-grid{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1rem}
 .kit-grid li{display:flex;flex-direction:column;text-align:center;align-items:center}
 .kit-portrait{position:relative;isolation:isolate;width:100%;max-width:10.5rem;overflow:clip}
 .kit-portrait::before{content:"";position:absolute;inset:12% 0 4%;z-index:-1;border-radius:59% 41% 52% 48% / 43% 57% 46% 54%;background:var(--leaf-soft);transform:rotate(-8deg)}
@@ -110,3 +110,6 @@
   .rec-copy{grid-area:1/1/2/-1}
   .rec-save{justify-self:end}
 }
+/* WebKit includes the native search field's internal width at high zoom.
+   The form padding leaves space for the full keyboard focus outline. */
+.rec-tools{overflow:clip}

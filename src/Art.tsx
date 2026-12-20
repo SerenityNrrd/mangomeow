@@ -1,7 +1,7 @@
 import { createContext } from 'preact'
 import { useContext } from 'preact/hooks'
 import type { HelperId } from './lib/helpers'
-import { shadyArt } from './lib/shady'
+import { mascotArt } from './lib/mascot'
 import { HelperCat } from './illustrations/HelperCat'
 import { ReactionContext, ReactionMarks } from './HelperReactions'
 import bird from './illustrations/bird.svg?raw'
@@ -18,7 +18,7 @@ export function Cat({ size = 54, title, full = false }: { size?: number; title?:
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
-      <use href={shadyArt + (full ? '#mango' : '#portrait')} />
+      <use href={mascotArt + (full ? '#mango' : '#portrait')} />
     </svg>
   )
 }
