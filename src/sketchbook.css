@@ -26,6 +26,7 @@ body:has(dialog[open]){overflow:hidden}
 .skip{position:fixed;top:10px;left:16px;z-index:10;padding:.75em 1em;background:var(--card);transform:translateY(-160%)}
 .skip:focus{transform:none}
 .page-row{width:min(85%,1160px);margin-inline:auto}
+.site-notice{background:#113f3e;color:#fff;padding:.5rem 1rem;text-align:center;font-size:.9rem;line-height:1.45}
 .draw-icon{width:1.28em;height:1.28em;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .mast{position:sticky;top:0;z-index:6;background:var(--bg);container-type:inline-size}
 .mast:after{content:"";display:block;height:4px;width:100%;background:#578d80;clip-path:polygon(0 10%,22% 45%,68% 20%,100% 40%,100% 55%,75% 53%,29% 72%,0 40%);opacity:.55}

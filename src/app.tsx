@@ -224,6 +224,11 @@ export function App() {
     ? MangoPreview : ROUTES[path] ?? Home
   return (
     <Language.Provider value={choice}>
+      <aside class="site-notice noprint" lang={choice}>
+        {choice === 'fil'
+          ? 'Patuloy pang ginagawa ang site na ito. Salamat sa pagtulong kung may mapansin kang mali.'
+          : 'This site is a work in progress. I’m grateful for any help spotting errors.'}
+      </aside>
       <Navigation path={path} change={change} />
       <main id="main" tabIndex={-1}>
         <AudioPrompt />
