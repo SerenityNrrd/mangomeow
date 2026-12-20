@@ -376,6 +376,10 @@ html[data-a11y-links] a{text-decoration:underline!important}
  .session{padding-bottom:6rem}
 }
 @media(max-width:380px){
+ .mast .page-row{display:grid;grid-template-columns:minmax(0,1fr) auto;flex-wrap:nowrap}
+ .mast .wordmark{font-size:.95rem;gap:.12em}
+ .mast .wordmark .mascot{width:1.45em}
+ .mast .youtube-link,.mast .lang,.mast .menu{min-width:36px}
  .lang .draw-icon{display:none}
  .benefits{font-size:.78rem;gap:.33em .6em}
  .actions a{font-size:.86rem;padding:.75em .54em}
