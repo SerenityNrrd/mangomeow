@@ -232,3 +232,13 @@
   .wsgrid.ws-m710-systems .workspace{min-height:92px!important}
   .wsgrid.ws-m710-systems .m710-fig{max-height:195px}
 }
+
+.monthly-print .row-actions{display:flex;gap:14px;flex-wrap:wrap}
+.monthly-print .btn{white-space:normal;text-align:center}
+.packet-part .sheet-head .ws-set span{font:650 14px/1.35 var(--display)}
+@media print{
+  .monthly-print:not([data-packet=ready]) .packet-part{display:none}
+  .packet-part+.packet-part{break-before:page}
+  .packet-part .sheet.ws{page:inherit}
+}
+.directory .month-shortcut{white-space:normal;text-align:center;margin-bottom:10px}

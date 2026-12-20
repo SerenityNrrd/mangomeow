@@ -44,6 +44,9 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
               'Pumili ng paksa at aralin para makakita ng halimbawa at sumagot ng tatlong tanong. Walang kailangang account at walang itatalang marka.',
             )}
       </p>
+      {paper && <Link class="btn month-shortcut" href={grade ? '/curriculum?grade=' + encodeURIComponent(grade) + '#calendar' : '/curriculum#calendar'}>
+        <Icon n="print" />{tr('Download a month of worksheets', 'I-download ang isang buwang pagsasanay')}
+      </Link>}
       {paper && !classroom && (
         <section class="worksheet-guide" aria-labelledby="guide-title">
           <img src="/downloads/MangoMeow-worksheets-preview.jpg" width="719" height="451" alt="" />
@@ -61,7 +64,6 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
       <Link class="link" href={paper ? '/plan' : '/curriculum'}>
         {paper ? tr('Weekly lesson plans', 'Mga lingguhang plano') : tr('Full curriculum map', 'Buong kurikulum')} <Icon n="next" />
       </Link>
-      {paper && <Link class="link" href="/curriculum#calendar">{tr('Monthly lesson plan', 'Buwanang plano ng aralin')} <Icon n="next" /></Link>}
       <div class="filters">
         <label>
           {tr('Grade level', 'Baitang')}

@@ -7,6 +7,10 @@ COPY . .
 RUN npm run build && npm prune --omit=dev
 
 FROM node:22-alpine
+# The monthly print service renders bundled worksheets with the system browser.
+RUN apk add --no-cache chromium font-dejavu && \
+    ln -s "$(command -v chromium-browser || command -v chromium)" /usr/local/bin/worksheet-chromium
+ENV CHROMIUM_PATH=/usr/local/bin/worksheet-chromium
 WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000 \

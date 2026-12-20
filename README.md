@@ -129,6 +129,12 @@ Each paper has a **set number**, which seeds the questions: the same set always 
 
 The worksheet directory includes a JPG overview and a linked PDF with every student page from practice and test set 5461. The files live in `downloads/` and only download on request. To refresh them after a worksheet or pack change, install Playwright with Chromium and PyMuPDF in the release tooling environment. Run `npm run build`, then `node scripts/render-worksheets.cjs /tmp/papers` and `python3 scripts/worksheet-guide.py /tmp/papers`. Inspect the previews, then rebuild to include the refreshed files.
 
+### Monthly printing
+
+Choose a grade, month and course start at `/curriculum#calendar`. Each weekday uses the planner's practice or test set. Weekends and the extra daily practice set are optional. Print from the browser, download the A4 or Letter student and teacher PDFs individually, or download both as a ZIP. Keep the course start the same when reprinting a key. The set numbers and dates appear on both copies.
+
+The Docker image supplies Chromium for `/api/worksheets/month`. For local PDF downloads, run `npx playwright-core install chromium` once or set `CHROMIUM_PATH` to a compatible browser, then run `npm run build` and `npm start`. The server prints the built preview from local assets and receives only calendar and print options. Browser printing from the preview works independently of the PDF service.
+
 ## Sharing lessons
 
 Public pages and sample activities have an HTML title, description, canonical link, Open Graph and X cards, and structured data. The server includes a reading view for browsers without JavaScript. The player updates the address when a family picks a different letter or language. For example, [/try?activity=mango](https://meow.nrrdy.net/try?activity=mango) opens M and [/try?activity=mango&letter=Ng&lang=fil](https://meow.nrrdy.net/try?activity=mango&letter=Ng&lang=fil) opens Filipino Ng.

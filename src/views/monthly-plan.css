@@ -1,4 +1,4 @@
-.month-plan{container-type:inline-size;scroll-margin-top:24px;overflow-wrap:anywhere}
+.month-plan{container-type:inline-size;scroll-margin-top:96px;overflow-wrap:anywhere}
 .month-plan .filters{padding-top:.5rem}
 .month-plan .filters input{width:100%}
 .month-plan .row-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
@@ -20,4 +20,29 @@
   .dates button{min-height:36px;border-radius:6px}
   .dates small{display:none}
   .month-plan .filters{grid-template-columns:1fr}
+}
+
+@container (min-width: 770px){
+  .month-plan .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.month-downloads{background:var(--leaf-soft);border:1px solid var(--line2);border-radius:18px;padding:clamp(14px,3vw,26px);margin:24px 0}
+.month-downloads h3{font:800 1.65rem/1.2 var(--title);margin:0}
+.month-downloads p{margin:.5rem 0}
+.packet-options,.packet-options label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.packet-options{gap:6px 24px;margin:12px 0 18px}
+.packet-options label{cursor:pointer;min-height:44px;margin:0;font-size:1rem}
+.packet-options input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--leaf)}
+.packet-options select{background:var(--card);min-height:44px;width:auto;padding:.4rem;border:1px solid var(--ink);border-radius:10px}
+.packet-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.packet-files>div{display:grid;align-content:start;gap:8px;text-align:center;background:var(--card);padding:16px 12px 6px;border-radius:14px}
+.packet-files :is(.btn,.link),.month-downloads .packet-zip{white-space:normal;justify-content:center;min-width:0;max-width:100%;font-size:1rem}
+.packet-files .btn{padding:10px 12px}
+.month-downloads .packet-zip{display:flex;margin:12px auto 0;cursor:pointer;font-weight:650}
+.month-downloads [aria-disabled=true]{cursor:progress}
+.packet-status{text-align:center;font-weight:600}
+.packet-status:empty{margin:0}
+@container (max-width: 670px){
+  .packet-files{grid-template-columns:1fr}
+  .packet-options{align-items:flex-start;flex-direction:column}
+  .packet-options label{flex-wrap:nowrap}
 }

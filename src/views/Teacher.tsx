@@ -58,6 +58,7 @@ export function Teacher() {
       <p><Link href="/classroom" class="btn">{tr('Share offline lessons', 'Magbahagi ng mga aralin para sa offline na paggamit')}</Link></p>
       <p>{tr('Make a class and you get a class code and numbered seats. Write each student\'s real name next to their seat number on your own list: MangoMeow never stores names. Send home a consent form for each seat, and mark it received when it comes back signed. Nothing is shared for a child until then.', 'Gumawa ng klase para makakuha ng code at mga upuang may numero. Sa sarili mong listahan, itapat ang tunay na pangalan ng bawat mag-aaral sa numero ng upuan. Hindi nagtatago ng mga pangalan ang MangoMeow. Magpauwi ng pormularyo ng pahintulot para sa bawat upuan at markahan kapag naibalik na may pirma. Saka pa lang maibabahagi ang datos ng bata.')}</p>
       <p>{tr('Just want the materials? Every unit has a', 'Materyales lang ba ang kailangan mo? Bawat aralin ay may')} <Link href="/plan">{tr('weekly lesson plan in the ILAW format', 'lingguhang plano sa pormat na ILAW')}</Link> {tr('and a', 'at')} <Link href="/worksheet">{tr('printable worksheet', 'pagsasanay na puwedeng i-print')}</Link>{tr(', no class needed.', ', kahit walang klase.')}</p>
+      <p><Link class="btn alt" href="/curriculum#calendar">{tr('Monthly worksheets and answer keys', 'Buwanang pagsasanay at mga susi sa pagwawasto')}</Link></p>
       <div class="forms">
         <NewClass onMade={c => { saveTeacherClass(c); setCls(c) }} />
         <OpenClass onOpen={c => { saveTeacherClass(c); setCls(c) }} />
@@ -83,6 +84,7 @@ export function Teacher() {
         <Link href="/forms/school" class="btn alt">{tr('Print school agreement', 'I-print ang kasunduan sa paaralan')}</Link>
         <Link href="/forms/cards" class="btn alt">{tr('Print sign-in cards', 'I-print ang mga kard sa pag-sign in')}</Link>
         <Link href="/plan" class="btn alt">{tr('Lesson plans', 'Mga plano ng aralin')}</Link>
+        <Link href={'/curriculum?grade=' + stageFor(cls.grade) + '#calendar'} class="btn alt">{tr('Monthly worksheets and answer keys', 'Buwanang pagsasanay at mga susi sa pagwawasto')}</Link>
         <Link href="/worksheet" class="btn alt">{tr('Print worksheets', 'I-print ang mga pagsasanay')}</Link>
         <Link href="/curriculum" class="btn alt">{tr('Curriculum map', 'Kurikulum')}</Link>
         <button class="btn alt" onClick={load}>{tr('Refresh', 'I-refresh')}</button>

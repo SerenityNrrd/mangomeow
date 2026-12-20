@@ -33,11 +33,12 @@ function later(load: () => Promise<{ default: () => preact.JSX.Element }>) {
   }
 }
 const Classroom = later(() => import('./views/Classroom'))
+const MonthlyWorksheets = later(() => import('./views/MonthlyWorksheets'))
 const Curriculum = later(() => import('./views/Curriculum'))
 const Plan = later(() => import('./views/Plan'))
 const Resources = later(() => import('./views/Resources'))
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/games/mango-links': MangoLinks, '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan, '/resources': Resources }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/games/mango-links': MangoLinks, '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/worksheet/month': MonthlyWorksheets, '/plan': Plan, '/resources': Resources }
 
 /** Opens a page of the app. `replace` changes the address without adding a step to Back (for settings on the same page). */
 export function go(path: string, replace = false) {
@@ -59,7 +60,7 @@ const titles: Record<string, string> = {
   '/games/mango-links': 'Mango Links',
   '/resources': 'Resource kit',
   '/classroom': 'Classroom sharing', '/': classroom ? 'Classroom sharing' : 'Home', '/learn': 'Learn', '/grades': 'Lessons by grade', '/curriculum': 'Curriculum map',
-  '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/teacher': classroom ? 'Share lessons' : 'Teachers', '/families': 'For grown-ups',
+  '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/worksheet/month': 'Monthly worksheets', '/teacher': classroom ? 'Share lessons' : 'Teachers', '/families': 'For grown-ups',
   '/signin': 'Sign in', '/card': 'Sign-in card', '/confirm': 'Confirm email', '/privacy': 'Privacy',
   '/plan': 'Lesson plans', '/forms/cards': 'Class cards', '/forms/consent': 'Consent forms', '/forms/school': 'School agreement',
 }
@@ -68,7 +69,7 @@ const filTitles: typeof titles = {
   '/games/mango-links': 'Mango Links',
   '/resources': 'Mga kagamitan',
   '/classroom': 'Bahaginan sa klase', '/': classroom ? 'Bahaginan sa klase' : 'Simula', '/learn': 'Mag-aral', '/grades': 'Mga aralin sa bawat baitang', '/curriculum': 'Kurikulum',
-  '/try': 'Maikling aralin', '/worksheet': 'Mga pagsasanay', '/teacher': classroom ? 'Magbahagi ng mga aralin' : 'Mga guro', '/families': 'Para sa mga magulang at guro',
+  '/try': 'Maikling aralin', '/worksheet': 'Mga pagsasanay', '/worksheet/month': 'Buwanang pagsasanay', '/teacher': classroom ? 'Magbahagi ng mga aralin' : 'Mga guro', '/families': 'Para sa mga magulang at guro',
   '/signin': 'Mag-sign in', '/card': 'Kard sa pag-sign in', '/confirm': 'Kumpirmahin ang email', '/privacy': 'Pagkapribado',
   '/plan': 'Mga plano ng aralin', '/forms/cards': 'Mga kard ng klase', '/forms/consent': 'Mga pormularyo ng pahintulot', '/forms/school': 'Kasunduan sa paaralan',
 }

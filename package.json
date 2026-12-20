@@ -24,9 +24,11 @@
     "@capacitor/core": "^9.2.0",
     "@fontsource-variable/lexend": "^5.3.1",
     "@hono/node-server": "^1.19.19",
+    "fflate": "^0.8.2",
     "hono": "^4.13.24",
     "jsqr": "^1.4.0",
     "nodemailer": "^6.10.1",
+    "playwright-core": "^1.58.2",
     "preact": "^10.29.8",
     "qrcode-generator": "^1.4.4"
   },

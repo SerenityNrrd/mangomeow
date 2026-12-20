@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { openDb } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
+import { monthlyDownloads } from './month-packet.js'
 import { createMailer } from './mail.js'
 import { lockdown } from './bots.js'
 import { guide, publicHtml, sitemap } from './discovery.js'
@@ -57,6 +58,7 @@ app.use('*', secureHeaders({
 const packsDir = './dist/packs'
 const send = createMailer()
 if (!send) console.log('Email is off (set SMTP_URL and MAIL_FROM to turn on parent email recovery).')
+app.route('/api', monthlyDownloads())
 app.route('/api', createApi(db, loadPacks(packsDir), { send, publicUrl: process.env.PUBLIC_URL }))
 
 // Hashed build files never change, so phones keep them for a year and never re-download.

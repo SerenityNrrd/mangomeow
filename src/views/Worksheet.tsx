@@ -5,7 +5,8 @@ import { useCopy } from '../Language'
 // at that grade). Each has an answer key, shown and printed on its own so learners never get it by mistake.
 // Every paper has a set number: the same set number always gives the same questions, so a key printed later
 // still matches. "New questions" picks a new set. Print, or "Save as PDF" in the print dialog.
-import { useEffect, useMemo, useState } from 'preact/hooks'
+import { useContext, useEffect, useMemo, useState } from 'preact/hooks'
+import { createContext } from 'preact'
 import { paperChoices, tracingPages } from '../lib/sheet-format'
 import { M, plain as mathText } from '../lessons/shs/kit'
 import { withUnit } from '../lessons/sci710/Sci'
@@ -21,9 +22,9 @@ import { isYoung, skillById, type Skill } from '../lib/skills'
 import { MASTERED, passOf, sizesFor } from '../lib/mastery'
 import { capital } from '../lib/strokes'
 import { formName, traceForms, type TraceContent } from '../lib/writing'
+import type { Copy as View } from '../lib/month-packet'
 
 type Kind = 'practice' | 'test'
-type View = 'paper' | 'key'
 /** 'sheet': questions first, then a separate answer sheet to write on. 'inline': a blank beside each question. */
 type Layout = 'sheet' | 'inline'
 
@@ -99,13 +100,16 @@ function traceFor(s: Skill, E: Engine, content: any, items: Item[]): string[] | 
   return null
 }
 
+export const PaperDate = createContext('')
+
 function PaperHeader({ skill, set, title, identify = true }: { skill: Skill; set: number; title: string; identify?: boolean }) {
   const { tr, gradeName, skillTitle } = useCopy()
+  const date = useContext(PaperDate)
   return (
     <>
       <header class="sheet-head">
         <div><span>{gradeName(skill.stage)} · {title}</span><b>{skillTitle(skill)}</b></div>
-        <div class="ws-set"><span>MangoMeow</span><strong>{tr('Set', 'Serye')} {set}</strong></div>
+        <div class="ws-set"><span>{date || 'MangoMeow'}</span><strong>{tr('Set', 'Serye')} {set}</strong></div>
       </header>
       {identify && <div class="ws-name"><span>{tr('Name', 'Pangalan')}</span><span>{tr('Date', 'Petsa')}</span></div>}
     </>
@@ -133,8 +137,9 @@ const SpellLine = () => (
   </svg>
 )
 
+type ChangePaper = (p: Partial<{ kind: Kind; view: View; set: number; layout: Layout }>) => void
+
 export function Worksheet() {
-  const { tr, lang, message, skillTitle, skillSub, gradeName } = useCopy()
   const q = new URLSearchParams(location.search)
   const id = q.get('unit') ?? ''
   const kind: Kind = q.get('kind') === 'test' ? 'test' : 'practice'
@@ -147,7 +152,7 @@ export function Worksheet() {
   const [loaded, setLoaded] = useState<{ id: string; c: any } | null>(null)
   const content = loaded?.id === id ? loaded.c : null
   const [err, setErr] = useState('')
-  const go = (p: Partial<{ kind: Kind; view: View; set: number; layout: Layout }>) => {
+  const go: ChangePaper = p => {
     const lay = p.layout ?? layoutParam
     open(`/worksheet?unit=${id}&kind=${p.kind ?? kind}&set=${p.set ?? set}${(p.view ?? view) === 'key' ? '&view=key' : ''}${lay ? `&layout=${lay}` : ''}`, true)
   }
@@ -158,9 +163,22 @@ export function Worksheet() {
     unitContent(skill.id).then(c => setLoaded({ id: skill.id, c })).catch(() => setErr('Could not get this unit. Check your signal and try again.'))
   }, [id])
 
-  const items = useMemo(() => (skill && E && content && set ? itemsFor(E, skill, content, sizeOf(skill, kind), set) : []), [content, id, kind, set])
-
   if (!skill || !E) return <Directory paper />
+  return (
+    <section class="band printable"><div class="wrap">
+      <Paper skill={skill} E={E} content={content} kind={kind} view={view} set={set} layoutParam={layoutParam} go={go} err={err} />
+    </div></section>
+  )
+}
+
+// The standalone paper and the monthly packet share the whole renderer, including
+// blank response pages, tracing rows, dictation and the matching teacher key.
+export function Paper({ skill, E, content, kind, view, set, layoutParam, go, err }: {
+  skill: Skill; E: Engine; content: any; kind: Kind; view: View; set: number
+  layoutParam?: string | null; go?: ChangePaper; err?: string
+}) {
+  const { tr, lang, message, skillTitle, skillSub, gradeName } = useCopy()
+  const items = useMemo(() => content && set ? itemsFor(E, skill, content, sizeOf(skill, kind), set) : [], [content, skill, kind, set])
   const lesson = skill.lesson!
   const n = items.length || sizeOf(skill, kind)
   const pass = passOf(n)
@@ -206,8 +224,8 @@ export function Worksheet() {
   const head = <PaperHeader skill={skill} set={set} title={view === 'key' ? tr('Answer key', 'Susi sa pagwawasto') + ' · ' + title : title} identify={view !== 'key'} />
   const rules = kind === 'test' && <p class="wsrules"><span>{tr('Work on your own.', 'Sagutan nang mag-isa.')}</span><span class="score">{tr('Score', 'Iskor')} ______ / {n}</span></p>
   return (
-    <section class="band printable"><div class="wrap">
-      <div class="noprint">
+    <>
+      {go && <div class="noprint">
         <h1 class="h2">{skillTitle(skill)}</h1>
         <p class="note">{gradeName(skill.stage)} · {skillSub(skill)}</p>
         <div class="chips" role="group" aria-label={tr('Which paper', 'Uri ng papel')}>
@@ -239,7 +257,7 @@ export function Worksheet() {
           <Link href="/worksheet" class="btn alt">{tr('All units', 'Lahat ng aralin')}</Link>
         </div>
         {err && <p class="err" role="alert">{message(err)}</p>}
-      </div>
+      </div>}
       {items.length > 0 && (view === 'paper' ? (traceOnly ? <TracePage forms={trace!} skill={skill} set={set} /> : spell ? (
         <article class="sheet ws">
           {head}
@@ -353,6 +371,6 @@ export function Worksheet() {
           ))}
         </article>
       ))}
-    </div></section>
+    </>
   )
 }

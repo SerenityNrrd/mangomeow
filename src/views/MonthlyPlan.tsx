@@ -7,6 +7,8 @@ import type { Plan } from '../lib/plans'
 import { dayNumber, monthPlan, type CalendarDay } from '../lib/schedule'
 import { STAGES, isYoung, type Stage } from '../lib/skills'
 import { getLearner, learnerStage } from '../lib/store'
+import { readPacket } from '../lib/month-packet'
+import { MonthDownloads, type PrintOptions } from './MonthDownloads'
 import './monthly-plan.css'
 
 const civilDate = (day: number) => new Date(day * 86400000)
@@ -65,19 +67,28 @@ function Session({ day }: { day: CalendarDay }) {
 export function MonthlyPlan() {
   const { tr, gradeName, skillTitle } = useCopy()
   const today = dayNumber(new Date())
-  // Back from a worksheet should return to the lesson a teacher was planning.
-  const [date, select] = useState<number>(() => history.state?.calendar?.date ?? today)
-  const [stage, choose] = useState<Stage>(() => history.state?.calendar?.stage ?? learnerStage(getLearner()))
-  useLayoutEffect(() => {
-    history.replaceState({ ...history.state, calendar: { date, stage } }, '')
-  }, [date, stage])
+  // A class link can preselect the grade. Back from preview restores the print choices.
+  const query = new URLSearchParams(location.search)
+  const packet = readPacket(query)
+  const grade = STAGES.find(s => s.id === query.get('grade'))?.id
+  const [date, select] = useState<number>(() => history.state?.calendar?.date ??
+    (packet ? Date.parse(packet.month + '-01T00:00:00Z') / 86400000 : today))
+  const [stage, choose] = useState<Stage>(() => history.state?.calendar?.stage ?? grade ?? learnerStage(getLearner()))
+  const [options, change] = useState<PrintOptions>(() => history.state?.calendar?.options ?? {
+    size: packet?.size ?? 'A4', weekends: packet?.weekends ?? false, extra: packet?.extra ?? false,
+  })
   const [start, begin] = useState(() => {
+    if (history.state?.calendar?.start) return history.state.calendar.start as number
+    if (packet) return packet.start
     try {
       const stored = localStorage.getItem('mm.courseStart')
       if (stored && /^\d{5}$/.test(stored)) return Number(stored)
     } catch { /* storage disabled */ }
     return Date.UTC(new Date().getFullYear(), 0, 1) / 86400000
   })
+  useLayoutEffect(() => {
+    history.replaceState({ ...history.state, calendar: { date, stage, start, options } }, '')
+  }, [date, stage, start, options])
   useEffect(() => {
     // Keep a course going when January arrives, even when no start was selected.
     try { localStorage.setItem('mm.courseStart', String(start)) } catch { /* session only */ }
@@ -102,6 +113,12 @@ export function MonthlyPlan() {
             {STAGES.map(s => <option key={s.id} value={s.id}>{gradeName(s.id)}</option>)}
           </select>
         </label>
+        <label>{tr('Month', 'Buwan')}
+          <input type="month" min="2000-01" max="2199-12" value={iso(date).slice(0, 7)} onChange={e => {
+            const field = e.currentTarget
+            if (field.validity.valid && /^2[01]\d\d-(0[1-9]|1[0-2])$/.test(field.value)) select(Date.parse(field.value + '-01T00:00:00Z') / 86400000)
+          }} />
+        </label>
         <label>{tr('First week includes', 'Araw sa unang linggo')}
           <input type="date" value={iso(start)} min="2000-01-01" max="2199-12-31" onChange={e => {
             const field = e.currentTarget
@@ -113,10 +130,11 @@ export function MonthlyPlan() {
         </label>
       </div>
       <div class="row-actions">
-        <button class="btn alt" onClick={() => select(days[0].date - 1)}>{tr('Previous month', 'Nakaraang buwan')}</button>
+        <button class="btn alt" disabled={year === 2000 && month === 0} onClick={() => select(days[0].date - 1)}>{tr('Previous month', 'Nakaraang buwan')}</button>
         <button class="btn alt" onClick={() => select(today)}>{tr('Today', 'Ngayon')}</button>
-        <button class="btn alt" onClick={() => select(days[days.length - 1].date + 1)}>{tr('Next month', 'Susunod na buwan')}</button>
+        <button class="btn alt" disabled={year === 2199 && month === 11} onClick={() => select(days[days.length - 1].date + 1)}>{tr('Next month', 'Susunod na buwan')}</button>
       </div>
+      <MonthDownloads packet={{ stage, month: iso(date).slice(0, 7), start, ...options }} days={days} heading={heading} change={change} />
       <h3 aria-live="polite">{heading} · {weekdayCount} {tr('weekdays', 'araw ng pasok')}</h3>
       <div class="dates" role="group" aria-label={heading}>
         {tr(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ['Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab', 'Lin']).map(name => <b key={name} aria-hidden="true">{name}</b>)}
