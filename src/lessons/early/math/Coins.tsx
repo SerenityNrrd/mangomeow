@@ -58,17 +58,17 @@ export const coinEngine: Engine = {
     if (q.kind === 'more') return `Which has more money: ${Object.values(q.piles!).map(p => p.join(' + ')).join(' or ')} piso?`
     return q.kind === 'find' ? `Find the ${q.coins[0]} piso coin.` : `${q.coins.join(' + ')} piso in all =`
   },
-  sheet: { how: 'How much in all? Write it. Magkano lahat? Isulat.', blank: true },
+  sheet: { how: 'Circle the coin or group when asked. Otherwise, write the total in pesos.', blank: true },
   input: item => ((item.data as Q).kind === 'total' ? { say: true, type: 'number' } : {}),
   option: (v, item) => {
     const q = item.data as Q
     if (q.kind === 'more') return <span class="em-coins pile">{q.piles![v as number].map((c, i) => <Coin key={i} v={c} size={c === 1 ? 34 : c === 5 ? 38 : 42} />)}</span>
     return q.kind === 'find' ? <Coin v={v as number} /> : <NumCard n={v as number} />
   },
-  print: item => {
+  print: (item, ui) => {
     const q = item.data as Q
-    if (q.kind === 'more') return <span class="em-print col"><i>Circle the pile with more money:</i>{(item.options as number[]).map(t => <span key={t} class="em-coins">{q.piles![t].map((c, i) => <Coin key={i} v={c} size={30} />)}</span>)}</span>
-    return <span class="em-print">{q.kind === 'find' ? <i>Circle the {q.coins[0]} piso coin:</i> : null}{(q.kind === 'find' ? item.options as number[] : q.coins).map((c, i) => <Coin key={i} v={c} size={34} />)}</span>
+    if (q.kind === 'more') return <span class="em-print col"><i>{ui === 'fil' ? 'Bilugan ang pangkat na mas malaki ang halaga.' : 'Circle the group worth more.'}</i>{(item.options as number[]).map(t => <span key={t} class="em-coins">{q.piles![t].map((c, i) => <Coin key={i} v={c} size={30} />)}</span>)}</span>
+    return <span class="em-print">{q.kind === 'find' ? <i>{ui === 'fil' ? 'Bilugan ang baryang' : 'Circle the coin worth'} ₱{q.coins[0]}.</i> : <i>{ui === 'fil' ? 'Magkano lahat?' : 'How much in all?'}</i>}{(q.kind === 'find' ? item.options as number[] : q.coins).map((c, i) => <Coin key={i} v={c} size={34} />)}</span>
   },
   Learn: CoinLearn,
 }

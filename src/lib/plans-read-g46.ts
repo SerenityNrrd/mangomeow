@@ -3,7 +3,7 @@
 // Days 4 and 5 (show mastery, reteach and stretch) are shared with every unit (lastDays in plans.ts).
 // Examples are taken from the unit's pack, so the plan matches what learners see in the app. Any content works,
 // even none: every lookup has a fallback, so the plan never throws.
-import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { QUICK_CHECK, sizesFor } from './mastery'
 import { lastDays, type Plan, type PlanDay } from './plans'
 import type { Skill } from './skills'
 
@@ -32,7 +32,7 @@ function plan(skill: Skill, p: Parts, fil: boolean): Plan {
   return {
     area: fil ? filipinoArea : englishArea,
     competency: p.competency,
-    objectives: [...p.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`, ...(p.goal ? [p.goal] : [])],
+    objectives: [...p.can, `Score 100% on two different unit tests of ${sizesFor(skill.stage).test} questions each.`, ...(p.goal ? [p.goal] : [])],
     days: [...p.days.map(day), ...lastDays(skill, { warm: p.warm, objects: p.objects, stretch: p.stretch })],
     integration: p.integration,
     extended: [

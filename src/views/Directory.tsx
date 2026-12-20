@@ -1,3 +1,4 @@
+import { classroom } from '../lib/classroom'
 import { useState } from 'preact/hooks'
 import { Link } from '../app'
 import { Drawing } from '../Art'
@@ -43,9 +44,24 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
               'Pumili ng paksa at aralin para makakita ng halimbawa at sumagot ng tatlong tanong. Walang kailangang account at walang itatalang marka.',
             )}
       </p>
+      {paper && !classroom && (
+        <section class="worksheet-guide" aria-labelledby="guide-title">
+          <img src="/downloads/MangoMeow-worksheets-preview.jpg" width="719" height="451" alt="" />
+          <div>
+            <h2 id="guide-title">{tr('All worksheets at a glance', 'Lahat ng pagsasanay sa isang tingin')}</h2>
+            <p>{tr(`Zoom in on all ${SKILLS.length} units by grade. The PDF shows every student page in set 5461. Choose any preview to open its printable set.`, `Tingnan ang ${SKILLS.length} aralin ayon sa baitang. Nasa PDF ang bawat pahina para sa mag-aaral sa set 5461. Pumili ng larawan para buksan ang set na maiimprenta.`)}</p>
+            <div class="row-actions">
+              <a class="btn" href="/downloads/MangoMeow-worksheets.jpg" download><Icon n="download" />{tr('Download poster', 'I-download ang poster')} · JPG</a>
+              <a class="btn alt" href="/downloads/MangoMeow-worksheets.pdf" download><Icon n="download" />{tr('Download guide', 'I-download ang buong gabay')} · PDF</a>
+            </div>
+            <small>{tr('Poster about 6 MB · PDF about 30 MB · Answer keys stay separate', 'Poster mga 6 MB · PDF mga 30 MB · Hiwalay ang mga susi sa pagwawasto')}</small>
+          </div>
+        </section>
+      )}
       <Link class="link" href={paper ? '/plan' : '/curriculum'}>
         {paper ? tr('Weekly lesson plans', 'Mga lingguhang plano') : tr('Full curriculum map', 'Buong kurikulum')} <Icon n="next" />
       </Link>
+      {paper && <Link class="link" href="/curriculum#calendar">{tr('Monthly lesson plan', 'Buwanang plano ng aralin')} <Icon n="next" /></Link>}
       <div class="filters">
         <label>
           {tr('Grade level', 'Baitang')}

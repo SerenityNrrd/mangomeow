@@ -95,7 +95,7 @@ export const passageEngine = build({
     const d = it.data as D
     return (
       <span class="shs-print">
-        {d.first && <span class="shs-pstory"><b>{d.title}. </b>{d.paras.join(' ')}</span>}
+        {d.first && <span class="shs-pstory"><b>{d.title}</b>{d.paras.map((p, i) => <span key={i}>{p}</span>)}</span>}
         <span>{d.q}</span>
         <span class="shs-popts">{it.options.map((o, i) => <span key={i}>{'abcd'[i]}) {o}</span>)}</span>
       </span>

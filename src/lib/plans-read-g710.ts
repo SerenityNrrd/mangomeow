@@ -4,7 +4,7 @@
 //   rule units (grammar, fallacies, research, essay, gramatika, panghihikayat): notice the rule, practice it, use it in writing
 // Days 4 and 5 (show mastery, reteach and stretch) are shared with every unit (lastDays in plans.ts).
 // Titles, topics and characters come from the unit's pack, so the plan matches what learners see in the app.
-import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { QUICK_CHECK, sizesFor } from './mastery'
 import { lastDays, type Plan, type PlanDay } from './plans'
 import type { Skill } from './skills'
 
@@ -162,7 +162,7 @@ function frame(skill: Skill, info: Info, fil: boolean, days: [Session, Session, 
   return {
     area: fil ? 'Filipino' : 'English',
     competency: info.competency,
-    objectives: [...info.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`],
+    objectives: [...info.can, `Score 100% on two different unit tests of ${sizesFor(skill.stage).test} questions each.`],
     days: [...days.map(day), ...lastDays(skill, { warm, objects, stretch: info.stretch, oral })],
     integration: info.integration,
     extended: [

@@ -1,10 +1,11 @@
+import { MonthlyPlan } from './MonthlyPlan'
 import { useCopy } from '../Language'
 // The curriculum map for parents and teachers. Loaded only when opened, to keep the home page light.
 import { useEffect, useState } from 'preact/hooks'
 import { Link } from '../app'
 import { Drawing, Grow } from '../Art'
 import { BANDS, PHONICS, FIL_BANDS, FIL_PHONICS } from '../lib/curriculum'
-import { MASTERED, PASS, QUICK_CHECK, REVIEW_DAYS, sizesFor, TEST_ITEMS } from '../lib/mastery'
+import { QUICK_CHECK, REVIEW_DAYS, sizesFor, TEST_ITEMS } from '../lib/mastery'
 import { SKILLS, type Subject } from '../lib/skills'
 
 /** The units in each band are listed under their subject, so a long band stays easy to scan. */
@@ -16,7 +17,7 @@ export default function Curriculum() {
     [tr('Quick check', 'Maikling pagsusulit'), tr(`${QUICK_CHECK} questions first. All right? Skip straight to the unit test.`, `Sagutin muna ang ${QUICK_CHECK} tanong. Tama lahat? Dumiretso sa pagsusulit sa aralin.`)],
     [tr('Learn', 'Mag-aral'), tr('Real objects first, then a drawing, then the numbers or letters.', 'Mga tunay na bagay muna, saka larawan, at pagkatapos ay mga numero o titik.')],
     [tr('Practice', 'Pagsasanay'), tr('Hints after a wrong answer, and as many tries as it takes.', 'May pahiwatig kapag mali ang sagot. Puwedeng sumubok muli hanggang matutuhan ito.')],
-    [tr('Unit test', 'Pagsusulit sa aralin'), tr(`New questions, no hints: ${TEST_ITEMS} up to Grade 3, ${sizesFor('g4').test} in Grades 4 to 6, ${sizesFor('g7').test} in Grades 7 to 10 and ${sizesFor('g11').test} in Grades 11 and 12. From Grade 7, number answers are typed, not picked. ${PASS}% passes and opens the next unit; ${MASTERED}% is mastered.`, `Mga bagong tanong na walang pahiwatig. May ${TEST_ITEMS} hanggang Baitang 3, ${sizesFor('g4').test} sa Baitang 4–6, ${sizesFor('g7').test} sa Baitang 7–10 at ${sizesFor('g11').test} sa Baitang 11–12. Mula Baitang 7, ita-type ang mga sagot na numero. Sa ${PASS}%, pumasa na at bukas na ang susunod na aralin. Sa ${MASTERED}%, bihasa na.`)],
+    [tr('Unit test', 'Pagsusulit sa aralin'), tr(`New questions, no hints: ${TEST_ITEMS} up to Grade 3, ${sizesFor('g4').test} in Grades 4 to 6, ${sizesFor('g7').test} in Grades 7 to 10 and ${sizesFor('g11').test} in Grades 11 and 12. From Grade 7, number answers are typed, not picked. Two different unit tests at 100% open the next unit. Only completed unit tests count.`, `Mga bagong tanong na walang pahiwatig. May ${TEST_ITEMS} hanggang Baitang 3, ${sizesFor('g4').test} sa Baitang 4–6, ${sizesFor('g7').test} sa Baitang 7–10 at ${sizesFor('g11').test} sa Baitang 11–12. Mula Baitang 7, ita-type ang mga sagot na numero. Kailangan ng 100% sa dalawang magkaibang pagsusulit para mabuksan ang susunod na aralin.`)],
     [tr('Not yet?', 'Hindi pa pumasa?'), tr('See the exact questions missed, learn them again, practice, then retry.', 'Balikan ang mga tanong na mali ang sagot, pag-aralang muli, magsanay at sumubok ulit.')],
     [tr('Week test', 'Lingguhang pagsusulit'), tr('From Grade 4: once a week\'s skills are passed, one mixed test of this week\'s and earlier skills, so nothing is quietly forgotten.', 'Mula Baitang 4, pagkaraang maipasa ang mga aralin sa isang linggo, may pagsusulit sa mga kasanayan sa kasalukuyan at nakaraang mga linggo upang matandaan ang mga ito.')],
     [tr('Review', 'Balik-aral'), tr(`Passed units come back after about ${REVIEW_DAYS.join(', ').replace(/, (\d+)$/, ' and $1')} days so they stick.`, `Babalikan ang mga naipasang aralin pagkalipas ng mga ${REVIEW_DAYS.join(', ').replace(/, (\d+)$/, ' at $1')} araw para matandaan ang mga ito.`)],
@@ -33,6 +34,7 @@ export default function Curriculum() {
         <p>{tr('MangoMeow follows the DepEd curriculum (MATATAG for Kindergarten to Grade 10, the new Senior High School for Grades 11 and 12), so a child who learns at home stays in step with school. On top of it we add Singapore-style math, step-by-step phonics in Filipino and English, and moving up as soon as a skill is mastered, not when the school year ends.', 'Sinusunod ng MangoMeow ang kurikulum ng DepEd (MATATAG para sa Kinder hanggang Baitang 10 at ang bagong Senior High School para sa Baitang 11 at 12) para makasabay sa paaralan ang batang nag-aaral sa bahay. May matematika sa paraang Singapore at sunod-sunod na pag-aaral ng mga tunog sa Filipino at Ingles. Puwedeng umusad kapag bihasa na sa kasanayan kahit hindi pa tapos ang taon.')}</p>
         <p class="note">{tr('Version 1 of the map, December 2026. Some details are still being checked against the official DepEd curriculum guides.', 'Unang bersiyon, Disyembre 2026. May mga detalyeng inihahambing pa sa mga opisyal na gabay ng DepEd.')}</p>
 
+        <MonthlyPlan />
         <h2>{tr('How every unit works', 'Paano isinasagawa ang bawat aralin')}</h2>
         <ol class="loop">{LOOP.map(([t, s]) => <li key={t}><b>{t}</b><span>{s}</span></li>)}</ol>
         <p>{tr('No phone? Every unit has a', 'Walang telepono? Bawat aralin ay may')} <Link href="/worksheet">{tr('printable worksheet', 'pagsasanay na puwedeng i-print')}</Link> {tr('with an answer key. Teachers get a', 'na may susi sa pagwawasto. May')} <Link href="/plan">{tr('weekly lesson plan', 'lingguhang plano ng aralin')}</Link> {tr('for each unit in DepEd\'s ILAW format.', 'din ang mga guro sa pormat na ILAW ng DepEd para sa bawat aralin.')}</p>
@@ -50,7 +52,7 @@ export default function Curriculum() {
               </header>
               <p class="note">{tr('Ages', 'Edad')} {b.ages} · {b.program}</p>
               <dl>{b.areas.map(([a, t]) => <div key={a}><dt>{a}</dt><dd>{t}</dd></div>)}</dl>
-              <p><b>{tr('To move up:', 'Para umusad')}</b> {b.check}</p>
+              <p><b>{tr('Learning goal', 'Layunin')}</b> {b.check}</p>
               {b.status === 'open' && (
                 <>
                   <p><b>{tr('In the app now:', 'Nasa app ngayon')}</b></p>
@@ -76,7 +78,7 @@ export default function Curriculum() {
         <p>{tr('Filipino spelling is regular, one letter, one sound, so it gives early wins. Children learn both languages side by side, with stories that only use the letters taught so far.', 'Dahil karaniwang iisa ang tunog ng bawat titik sa Filipino, mabilis makita ng bata ang unang tagumpay niya. Sabay na pinag-aaralan ang dalawang wika gamit ang mga kuwentong binubuo lang ng mga titik na naituro na.')}</p>
         <div class="scroll" role="region" aria-label={tr('Reading ladder', 'Mga hakbang sa pagbasa')} tabIndex={0}>
           <table class="ladder">
-            <thead><tr><th>{tr('Step', 'Hakbang')}</th><th>{tr('Age', 'Edad')}</th><th>{tr('English', 'Ingles')}</th><th>Filipino</th><th>{tr('To move up', 'Para umusad')}</th></tr></thead>
+            <thead><tr><th>{tr('Step', 'Hakbang')}</th><th>{tr('Age', 'Edad')}</th><th>{tr('English', 'Ingles')}</th><th>Filipino</th><th>{tr('Learning goal', 'Layunin')}</th></tr></thead>
             <tbody>{tr(PHONICS, FIL_PHONICS).map((p, i) => <tr key={p.step}><td><b>{i + 1}. {p.step}</b></td><td>{p.age}</td><td>{p.en}</td><td>{p.fil}</td><td>{p.check}</td></tr>)}</tbody>
           </table>
         </div>

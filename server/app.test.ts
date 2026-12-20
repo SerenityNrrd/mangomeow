@@ -116,3 +116,22 @@ test('older grades are scored over their longer tests', async () => {
   assert.equal(m['cvc-a'], 100)
   assert.equal(m['g7-linear-eq'], 50)
 })
+
+test('perfect test credits require consent, merge across syncs and restore by sign-in code', async () => {
+  const { consent, grid, api, made } = await setup()
+  const credit = (form: string) => api.request('/sync', req({
+    id: ID, n: 'Ana', c: made.code, s: 2, a: '', tests: { add10: [form], other: ['00000001'] },
+  }))
+  assert.equal((await credit('00000001')).status, 403)
+  await consent(2, true)
+  await credit('00000002')
+  await credit('00000002')
+  assert.deepEqual((await grid()).seats[1].perfect, { add10: 1 })
+  const { code, tests } = await (await credit('00000003')).json()
+  assert.deepEqual(tests, { add10: ['00000002', '00000003'] })
+  assert.deepEqual((await grid()).seats[1].perfect, { add10: 2 })
+  assert.deepEqual((await (await api.request('/signin', req({ code }))).json()).tests, tests)
+  await consent(2, false)
+  assert.deepEqual((await grid()).seats[1].perfect, {})
+  assert.equal((await api.request('/learners/' + ID)).status, 404)
+})

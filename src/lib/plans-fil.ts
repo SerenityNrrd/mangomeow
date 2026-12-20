@@ -19,7 +19,7 @@ const stretch: Record<string, string> = {
 
 // Use the same test sizes, thresholds and lesson-specific activities as the English plan.
 export function filLastDays(skill: Skill, o: { warm: string; objects: string; stretch: string; oral?: string },
-  n: number, pass: number, master: number, typed: boolean, week: boolean, next?: Skill): [PlanDay, PlanDay] {
+  n: number, typed: boolean, week: boolean, next?: Skill): [PlanDay, PlanDay] {
   const objects = o.objects === 'counters and drawings' ? 'mga pambilang at guhit' : o.objects
   const start = next && filSkills[next.id]?.[0]
   const materials = /^g[1-3]$|^prek|^k$/.test(skill.stage) ? 'mga tunay na bagay' : 'mga halimbawang may solusyon'
@@ -34,20 +34,20 @@ export function filLastDays(skill: Skill, o: { warm: string; objects: string; st
         'Bago magtapos, ipasabi sa kapareha ang isang bagay na naging madali at isang naging mahirap.',
       ],
       resources: ['Pagsusulit sa MangoMeow na magagamit kahit walang signal kapag na-save na ang mga aralin sa linggong ito', 'Nakalimbag na pagsusulit at sagutang papel para sa bawat walang telepono. Ihanda ang susi sa pagwawasto na kapareho ng numero ng set.', 'Mga lapis'],
-      check: `Pumapasa at makasusunod sa bagong aralin ang may ${pass} tamang sagot sa ${n}. Ang ${master} sa ${n} ay tanda ng kahusayan. Itala ang mga nakakuha ng mas mababa sa ${pass} at ang mga tanong na hindi nila nasagot nang tama. Makikita ito sa pahina ng klase para sa mga gumamit ng app.`,
+      check: `Itala ang ${n} sa ${n} bilang isang perpektong pagsusulit. Kailangan ng dalawang magkaibang perpektong pagsusulit para makapagpatuloy. Itala nang hiwalay ang marka sa papel.`,
     },
     {
       title: 'Balikan at palawakin',
       pre: 'Ibalik nang isa-isa ang mga resulta. Purihin ang pagsisikap ng bawat mag-aaral at tukuyin kung ano na ang kaya niyang gawin.',
       flow: [
-        `Para sa nakakuha ng mas mababa sa ${pass}, balikan ang ${objects}. Gamitin ang mga tanong na hindi nila nasagot nang tama sa muling pagtuturo.`,
-        'Pagsanayin ang pangkat na ito nang magkapares. Ipasagot muli ang pagsusulit.',
-        `Para sa mga pumasa, ibigay ang gawaing ito. ${stretch[skill.id] ?? o.stretch}${start ? ` Maaaring simulan ng nakakuha ng ${master} o higit pa ang “${start}”.` : ''}`,
+        `Para sa nakakuha ng mas mababa sa ${n}, balikan ang ${objects}. Gamitin ang mga tanong na hindi nila nasagot nang tama sa muling pagtuturo.`,
+        'Pagsanayin ang pangkat na ito nang magkapares. Ipasagot ang ibang set sa lahat ng handa na, pati sa may isang perpektong pagsusulit.',
+        `Para sa mga pumasa, ibigay ang gawaing ito. ${stretch[skill.id] ?? o.stretch}${start ? ` Maaaring simulan ng may dalawang perpektong pagsusulit ang “${start}”.` : ''}`,
         ...(week ? [`Kapag naipasa na ang lahat ng aralin sa linggong ito, bubukas sa app ang lingguhang pagsusulit na may ${n} tanong mula sa kasalukuyan at mga naunang aralin. Maaari ring gumawa ng pagsusulit sa papel mula sa mga pagsasanay ngayong linggo at noong nakaraang linggo.`] : []),
         'Bago magtapos, ipasabi sa bawat isa ang isang kaya na niyang gawin ngayon na hindi niya kaya noong unang araw.',
       ],
       resources: ['Mga tanong na hindi nasagot nang tama sa ikaapat na araw', objects, 'Bagong pagsasanay o pagsusulit mula sa “Mga bagong tanong”'],
-      check: `Muling suriin ang pangkat na nagbalik-aral. Itala kung sino na ang pumasa.${week ? ` Para sa nakakuha ng mas mababa sa ${pass} sa ${n} sa lingguhang pagsusulit, isama sa panimulang gawain sa susunod na linggo ang araling pinakamahirap sa kanila ayon sa app.` : ''} Ang hindi pa nakaabot sa ${pass} ay patuloy na magsasanay gamit ang ${materials} sa susunod na linggo bago lumipat ng aralin.`,
+      check: `Muling suriin ang pangkat na nagbalik-aral. Itala kung sino na ang pumasa.${week ? ` Para sa nakakuha ng mas mababa sa ${passOf(n)} sa ${n} sa lingguhang pagsusulit, isama sa panimulang gawain sa susunod na linggo ang araling pinakamahirap sa kanila ayon sa app.` : ''} Ang wala pang dalawang perpektong pagsusulit ay patuloy na magsasanay gamit ang ${materials} sa susunod na linggo bago lumipat ng aralin.`,
     },
   ]
 }
@@ -126,7 +126,7 @@ export function filPlan(skill: Skill, content: any, original: Plan): Plan {
   return {
     area: 'Matematika',
     competency: m.competency,
-    objectives: [...m.objectives, `Makakuha ng hindi bababa sa ${passOf(TEST_ITEMS)} tamang sagot sa ${TEST_ITEMS} tanong sa pagsusulit.`],
+    objectives: [...m.objectives, `Makakuha ng 100% sa dalawang magkaibang pagsusulit na may tig-${TEST_ITEMS} tanong.`],
     days: [
       {
         title: 'Mga tunay na bagay',

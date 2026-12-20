@@ -2,6 +2,7 @@ import { saveHelper } from './helpers'
 // Everything a child does is kept on the phone first, then sent in small batches when online.
 import { skillById, type Stage } from './skills'
 import { masteryBySkill, sizesFor, type Answer } from './mastery'
+import { mergeTests, type PerfectTests } from './progression'
 import { encodeAnswers } from './wire'
 
 export interface Learner {
@@ -48,12 +49,25 @@ export function saveLearner(nickname: string, classCode: string | null, seat?: n
 /** Deletes the child's data from the server (if any was shared) and from this phone. */
 export async function deleteMyData(): Promise<boolean> {
   const l = getLearner()
-  if (l?.classCode) {
-    try { const r = await fetch(`/api/learners/${l.id}`, { method: 'DELETE' }); if (!r.ok) return false } catch { return false }
+  if (l?.classCode || l?.signInCode || l?.emailSent) {
+    try { const r = await fetch(`/api/learners/${l.id}`, { method: 'DELETE' }); if (!r.ok && r.status !== 404) return false } catch { return false }
   }
   saveHelper(null, l?.id)
-  for (const k of ['mm.learner', 'mm.answers', 'mm.queue', 'mm.review']) try { localStorage.removeItem(k) } catch { /* ignore */ }
+  for (const k of ['mm.learner', 'mm.answers', 'mm.queue', 'mm.review', 'mm.weekly', 'mm.tests', 'mm.pendingTests']) try { localStorage.removeItem(k) } catch { /* ignore */ }
   return true
+}
+
+export const getTests = () => mergeTests(read<PerfectTests>('mm.tests', {}))
+
+export function savePerfect(id: string, form: string) {
+  const current = getTests()
+  const tests = mergeTests(current, { [id]: [form] })
+  if (tests[id]?.length !== current[id]?.length) {
+    write('mm.tests', tests)
+    // The last answer may already have synced before the child tapped Finish.
+    write('mm.pendingTests', mergeTests(read('mm.pendingTests', {}), { [id]: [form] }))
+  }
+  return tests
 }
 
 export const getAnswers = () => read<Answer[]>('mm.answers', [])
@@ -82,18 +96,29 @@ export async function sync(): Promise<boolean> {
   if (!learner) return false
   if (!learner.classCode && !learner.signInCode && !learner.emailSent) { write('mm.queue', queue.slice(-500)); return false }
   // Send even an empty batch while there's no sign-in code yet, so the card appears as soon as consent is in.
-  if (syncing || !navigator.onLine || (!queue.length && learner.signInCode)) return false
+  const tests = mergeTests(read('mm.pendingTests', {}))
+  if (syncing || !navigator.onLine || (!queue.length && !Object.keys(tests).length && learner.signInCode)) return false
   syncing = true
   try {
     // About 4 bytes per answer (see wire.ts). A week of practice is well under 1 KB.
     const res = await fetch('/api/sync', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ id: learner.id, n: learner.nickname, c: learner.classCode ?? undefined, s: learner.seat, a: encodeAnswers(queue) }),
+      body: JSON.stringify({ id: learner.id, n: learner.nickname, c: learner.classCode ?? undefined, s: learner.seat, a: encodeAnswers(queue), tests }),
     })
+    if (getLearner()?.id !== learner.id) return false
     // 403 = the teacher doesn't have the signed consent form yet. Keep the answers here until they do.
-    if (res.status === 403) { if (!learner.waiting) write('mm.learner', { ...learner, waiting: true }); return false }
+    if (res.status === 403) { if (!learner.waiting) write('mm.learner', { ...getLearner(), waiting: true }); return false }
     if (!res.ok) return false
-    const { code } = await res.json()
+    const { code, tests: confirmed } = await res.json()
+    if (getLearner()?.id !== learner.id) return false
+    if (confirmed) {
+      write('mm.tests', mergeTests(confirmed, getTests()))
+      const pending = mergeTests(read('mm.pendingTests', {}))
+      for (const [id, forms] of Object.entries(tests)) {
+        pending[id] = pending[id]?.filter(f => !forms.includes(f)) ?? []
+      }
+      write('mm.pendingTests', mergeTests(pending))
+    }
     write('mm.learner', { ...getLearner(), waiting: false, signInCode: code })
     const sent = new Set(queue.map(a => a.at + a.skill))
     write('mm.queue', read<Answer[]>('mm.queue', []).filter(a => !sent.has(a.at + a.skill)))
@@ -126,8 +151,10 @@ export async function signIn(code: string): Promise<Learner> {
   // The phone now belongs to this learner: their saved answers replace whatever was here.
   write('mm.answers', (body.answers as Answer[]).sort((a, b) => a.at - b.at))
   write('mm.queue', [])
+  write('mm.tests', mergeTests(body.tests))
+  write('mm.pendingTests', {})
   // Review dates are rebuilt from these answers (see review.ts).
-  try { localStorage.removeItem('mm.review') } catch { /* ignore */ }
+  try { localStorage.removeItem('mm.review'); localStorage.removeItem('mm.weekly') } catch { /* ignore */ }
   return l
 }
 

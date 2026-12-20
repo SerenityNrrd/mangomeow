@@ -97,10 +97,11 @@ export const labelEngine: Engine = {
   option: (v, it) => { const O = optFor(it.options); return <O v={v} /> },
   speakOption: () => null,
   print: it => (
-    <span class="r46-print">
-      <span>{labelEngine.text(it)}</span>
+    <div class="r46-print">
+      {it.data.q !== 'which' && <Marked s={it.data.s} at={it.data.at} cls="ws-sentence" />}
+      <span>{it.data.ask}</span>
       <PrintOpts opts={it.options} />
-    </span>
+    </div>
   ),
   Learn: LabelLearn,
 }

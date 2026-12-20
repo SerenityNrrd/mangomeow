@@ -263,7 +263,9 @@ export function makeEngine(gens: Record<string, Gen>, how: string): Engine {
       const x = item.data as D
       return (
         <span class="m710-print">
-          <span>{stem(item, ui)}</span>
+          <span><Mx s={ui === 'fil' ? x.fil?.q ?? filMath(x.q) : x.q} /></span>
+          {x.table && <Table rows={x.table} />}
+          {x.show && <span><Mx s={x.show} /></span>}
           {x.fig && x.figAll && <Figure f={x.fig} small />}
           {/* On paper, choices go one per line with a letter to circle. */}
           {!x.typed && !x.lines && <span class="m710-printopts letters">{item.options.map((o, i) => <span key={i}>{'abcd'[i]}) {show(o)}</span>)}</span>}

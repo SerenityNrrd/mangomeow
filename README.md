@@ -10,26 +10,26 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 | `/learn` | Kid app. Nickname only, optional class code. A grown-up picks the level: Pre-K1 (age 3), Pre-K2 (age 4), Kindergarten (age 5), or Grade 1 to 12. |
 | `/teacher` | Make a class, share its 6-letter code, see each learner's mastery per skill and who needs help. Delete the class. |
 | `/signin` | Sign in on a new phone: open the QR code on the sign-in card with the camera, or type the code. Lost card: parent email recovery. |
-| `/curriculum` | The Pre-K to Grade 12 curriculum map for parents and teachers (full version with sources: [docs/CURRICULUM.md](docs/CURRICULUM.md)). |
+| `/curriculum` | Year-round monthly planner at `#calendar` and Pre-K to Grade 12 curriculum map for parents and teachers (full version with sources: [docs/CURRICULUM.md](docs/CURRICULUM.md)). |
 | `/resources` | Download the character art at `#characters`. Search recordings, read transcripts and save English and Filipino MP3s at `#audio`. |
-| `/worksheet?unit=<skill>` | Printable worksheet for a unit with an answer key on page 2. New questions each time. |
+| `/worksheet?unit=<skill>` | Printable practice, unit tests and separate matching answer keys. |
 | `/plan?unit=<skill>` | One-week teacher lesson plan for a unit in DepEd's ILAW format (Intentions, Learning experience, Assessment, Ways forward, Day 1 to Day 5). Prints in landscape. The teacher types their own details into the shaded fields; those stay on the device. |
 | `/privacy` | Plain-language privacy policy (draft, needs legal review). |
 
-**Mastery rule** (`src/lib/mastery.ts`, shared by the app and the server): a skill's score is the share right among its last answers, as many as its unit test has. 80% passes and unlocks the next skill, 90% is mastered.
+**Unit progression** uses two different completed unit tests at 100% per unit. Recent accuracy is a separate rolling score over the last test-length window of answers. Earlier scores have no attempt boundaries, so they cannot certify a perfect test. A saved learner's perfect test IDs sync with consent. Paper tests are tracked by the teacher.
 
 **Tests grow with the grade** (`sizesFor` in `src/lib/mastery.ts`):
 
-| Level | Practice | Unit test | Pass / master | Review per skill |
+| Level | Practice | Unit test | Required twice | Review per skill |
 |---|---|---|---|---|
-| Pre-K to Grade 3 | 5 | 10 | 8 / 9 | 3 |
-| Grades 4 to 6 | 6 | 15 | 12 / 14 | 5 |
-| Grades 7 to 10 | 8 | 20 | 16 / 18 | 5 |
-| Grades 11 and 12 | 8 | 25 | 20 / 23 | 5 |
+| Pre-K to Grade 3 | 5 | 10 | 10 / 10 | 3 |
+| Grades 4 to 6 | 6 | 15 | 15 / 15 | 5 |
+| Grades 7 to 10 | 8 | 20 | 20 / 20 | 5 |
+| Grades 11 and 12 | 8 | 25 | 25 / 25 | 5 |
 
 From Grade 7, a test question with a number answer has no choices: the learner types (or says) it, so it can't be guessed. From Grade 4, a **week test** opens once every skill of a week is passed: the unit-test length, half on this week's skills and half on the four before, with a score for each skill. It counts towards each skill's score like any test, and its result is kept on the phone (`mm.weekly`).
 
-**Unit loop** (`src/lessons/Unit.tsx`, from the curriculum map's mastery model): quick check (5 questions; all right skips to the test), learn (concrete then pictorial), practice (hints, not scored), unit test (10 new questions). Below 80% shows the missed questions and reteaches with one of them. Only check, test and review answers are recorded, so the last 10 answers are the latest unit test. Passed units stay open and come back in mixed review after about 1, 7 and 30 days (`src/lib/review.ts`, kept on the phone). A new skill only needs an engine in `src/lessons/engines.ts`: question maker, question view, hint, plain-text form for worksheets, and a learn step.
+**Unit loop** (`src/lessons/Unit.tsx`, from the curriculum map's mastery model): quick check (5 questions; all right skips to the test), learn (concrete then pictorial), practice (hints, not scored), two perfect unit tests. Misses lead to targeted review and optional extra rounds. Completed units stay open and come back in mixed review after about 1, 7 and 30 days (`src/lib/review.ts`, kept on the phone). A new skill only needs an engine in `src/lessons/engines.ts`: question maker, question view, hint, plain-text form for worksheets, and a learn step.
 
 **Levels** (`src/lib/skills.ts`, `STAGES`): every skill belongs to one level, and the road, the week's packs, reviews and the teacher grid show only the child's level. A grown-up picks it at setup and can change it from the road ("Change level"); progress on every level is kept.
 
@@ -126,6 +126,8 @@ For learners with no phone, every unit has two papers at `/worksheet?unit=<id>` 
 - **Unit test:** as long as the in-app test at that grade (10, 15, 20 or 25), with a score box.
 
 Each paper has a **set number**, which seeds the questions: the same set always prints the same questions, so an answer key printed later still matches (`&set=4821`). The **answer key** is a separate view, printed on its own and kept away from learners. From Grade 4, learners write on a separate **answer sheet** that follows the questions: a numbered box per question, letters to circle for choices, and ruled working space for calculations (more room in higher grades). Pre-K to Grade 3 write beside each question instead; either layout can be chosen (`&layout=sheet|inline`). A multiple-choice question whose printed form leaves out its choices gets them added as lettered lines. Paper is always printed in light colours, even in dark mode.
+
+The worksheet directory includes a JPG overview and a linked PDF with every student page from practice and test set 5461. The files live in `downloads/` and only download on request. To refresh them after a worksheet or pack change, install Playwright with Chromium and PyMuPDF in the release tooling environment. Run `npm run build`, then `node scripts/render-worksheets.cjs /tmp/papers` and `python3 scripts/worksheet-guide.py /tmp/papers`. Inspect the previews, then rebuild to include the refreshed files.
 
 ## Sharing lessons
 

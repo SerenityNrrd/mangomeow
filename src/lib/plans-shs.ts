@@ -2,7 +2,7 @@
 // Older learners work from worked examples instead of objects: Day 1 the ideas and a worked example, Day 2 guided
 // practice, Day 3 applying it to a real task, Day 4 the unit test, Day 5 reteach and stretch.
 // Competencies are in plain words; the teacher writes the official code from the curriculum guide beside them.
-import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { QUICK_CHECK, sizesFor } from './mastery'
 import { lastDays, type Plan } from './plans'
 import type { Skill } from './skills'
 
@@ -34,7 +34,7 @@ function plan(skill: Skill, p: Parts): Plan {
   return {
     area: p.area,
     competency: p.competency,
-    objectives: [...p.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`],
+    objectives: [...p.can, `Score 100% on two different unit tests of ${sizesFor(skill.stage).test} questions each.`],
     days: [
       {
         title: 'Key ideas',

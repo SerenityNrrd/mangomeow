@@ -7,7 +7,13 @@ import type { Hono } from 'hono'
 import { createHash, randomBytes } from 'node:crypto'
 import type { DB } from './db.js'
 import type { SendMail } from './mail.js'
+import { mergeTests } from '../src/lib/progression.js'
 import { decodeAnswers } from '../src/lib/wire.js'
+
+export function savedTests(db: DB, id: string) {
+  const row = db.prepare('SELECT perfect_tests FROM learners WHERE id = ?').get(id) as { perfect_tests: string | null } | undefined
+  return mergeTests(row?.perfect_tests ? JSON.parse(row.perfect_tests) : {})
+}
 
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 export const CODE_LEN = 10
@@ -104,7 +110,7 @@ export function addAccountRoutes(api: Hono, db: DB, opts: AccountOptions) {
       LEFT JOIN classes c ON c.code = l.class_code WHERE l.sign_in_code = ?`).get(code) as { id: string; nickname: string; class_code: string | null; seat: number | null; class_name: string | null } | undefined : undefined
     if (!l || !isSaved(db, l.id)) return c.json({ error: 'That code was not found. Check each letter and number.' }, 404)
     const answers = (db.prepare('SELECT answers FROM syncs WHERE learner_id = ?').all(l.id) as { answers: string }[]).flatMap(r => decodeAnswers(r.answers) ?? [])
-    return c.json({ id: l.id, nickname: l.nickname, classCode: l.class_code, seat: l.seat, className: l.class_name, code, answers })
+    return c.json({ id: l.id, nickname: l.nickname, classCode: l.class_code, seat: l.seat, className: l.class_name, code, answers, tests: savedTests(db, l.id) })
   })
 
   /** Lost card: the parent types their email and gets the sign-in links. Same answer whether or not it matches. */

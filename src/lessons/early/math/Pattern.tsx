@@ -66,7 +66,7 @@ export const patternEngine: Engine = {
   },
   hint: item => { const q = item.data as Q; return `Say it aloud: ${q.seq.map(u => u.fil).join(', ')}, … What do you say next?` },
   text: item => { const q = item.data as Q; return `${q.seq.map(u => u.id).join(', ')}, … what comes next?` },
-  sheet: { how: 'What comes next? Circle it. Ano ang susunod? Bilugan.', blank: false },
+  sheet: { how: 'Print in color. Circle what comes next. Bilugan ang susunod.', blank: false },
   option: (v, item) => <UnitView u={(item.data as Q).units[v as string]} size={50} />,
   print: item => {
     const q = item.data as Q

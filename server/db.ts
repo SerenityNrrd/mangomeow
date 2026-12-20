@@ -54,6 +54,7 @@ export function openDb(file: string): DB {
   // Older databases: add columns that came later.
   for (const sql of [
     'ALTER TABLE learners ADD COLUMN consent_at INTEGER',
+    'ALTER TABLE learners ADD COLUMN perfect_tests TEXT',
     'ALTER TABLE learners ADD COLUMN seat INTEGER',
     'ALTER TABLE classes ADD COLUMN grade TEXT',
     // Short code printed on the child's sign-in card (and in its QR code).

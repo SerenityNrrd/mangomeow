@@ -6,20 +6,9 @@ import { Drawing } from '../Art'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Link } from '../app'
 import { unitContent } from '../lib/packs'
-import { planFor, type Plan } from '../lib/plans'
-import { filPlan } from '../lib/plans-fil'
-import { earlyMathPlan } from '../lib/plans-math-early'
-import { earlyReadPlan } from '../lib/plans-read-early'
-import { g23MathPlan } from '../lib/plans-math-g23'
-import { g23ReadPlan } from '../lib/plans-read-g23'
-import { g46MathPlan } from '../lib/plans-math-g46'
-import { g46ReadPlan } from '../lib/plans-read-g46'
-import { g710MathPlan } from '../lib/plans-math-g710'
-import { g710ReadPlan } from '../lib/plans-read-g710'
-import { g36SciPlan } from '../lib/plans-sci-g36'
-import { g710SciPlan } from '../lib/plans-sci-g710'
-import { shsPlan } from '../lib/plans-shs'
-import { SKILLS, skillById, STAGES, type Skill, type Subject } from '../lib/skills'
+import { planOf, filPlan } from '../lib/plan-maker'
+import type { Plan } from '../lib/plans'
+import { SKILLS, skillById, STAGES, type Subject } from '../lib/skills'
 
 const planLabels: Record<string, string> = {
   Mathematics: 'Matematika', Science: 'Agham', English: 'Ingles',
@@ -35,16 +24,6 @@ const planLabels: Record<string, string> = {
 }
 
 const DAYS = [1, 2, 3, 4, 5]
-
-/** The plan for a unit, from its level's plan maker: Pre-K and Kinder, Grades 2 and 3, or Grade 1 (plans.ts). */
-// Each band's plan maker answers only for its own skills (null for the rest); the first answer wins.
-const MAKERS = [earlyMathPlan, earlyReadPlan, g23MathPlan, g23ReadPlan, g46MathPlan, g46ReadPlan, g710MathPlan, g710ReadPlan, g36SciPlan, g710SciPlan, shsPlan]
-const planOf = (skill: Skill, content: any) => {
-  // Grade 1's first units are in plans.ts; its spelling units share the Grade 2 and 3 spelling plan.
-  if (skill.stage === 'g1') { const p = planFor(skill, content); if (p) return p }
-  for (const make of MAKERS) { try { const p = make(skill, content); if (p) return p } catch { /* another band's maker */ } }
-  return null
-}
 
 // The teacher's own details, kept on this device so they are typed once, not on every plan.
 const KEY = 'mm.plan'
@@ -170,6 +149,7 @@ export default function PlanPage() {
         <div class="illustrated-heading"><Drawing name="lab" /></div>
         <h1 class="h2">{tr('Weekly lesson plans', 'Mga lingguhang plano ng aralin')}</h1>
         <p>{tr('One ready plan per unit in DepEd\'s ILAW format: Intentions, Learning experience, Assessment and Ways forward, across Day 1 to Day 5. Type in your name, section and what you know about your learners, then print.', 'Bawat aralin ay may plano sa pormat na ILAW ng DepEd para sa limang araw. Kasama ang mga layunin, karanasan sa pagkatuto, pagtataya at mga susunod na hakbang. Ilagay ang pangalan, seksiyon at alam mo tungkol sa mga mag-aaral, saka i-print.')}</p>
+        <p><Link href="/curriculum#calendar">{tr('Plan every weekday by month', 'Planuhin ang mga araw ng pasok bawat buwan')}</Link></p>
         {STAGES.filter(st => SKILLS.some(s => s.stage === st.id && s.lesson)).map(st => (
           <div key={st.id}>
             <h2>{gradeName(st.id)} <span class="note">{ages(st.ages)}</span></h2>

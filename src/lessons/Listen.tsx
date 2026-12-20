@@ -27,6 +27,7 @@ export const listenEngine: Engine = {
   hint: item => item.data.lang === 'fil' ? `Pakinggan muli: ${pantig(item.data.word).join(' · ')}` : 'Listen again. Look at the first letter.',
   text: item => item.options.join('   ·   '),
   sheet: { how: 'A grown-up reads one word from the answer key. Circle it. Babasahin ng nakatatanda ang isang salita; bilugan ito.', blank: false },
+  print: it => <span class="ws-listen">{it.options.map(o => <span key={o}>{o}</span>)}</span>,
   Learn: ListenLearn,
 }
 

@@ -1,0 +1,23 @@
+.month-plan{container-type:inline-size;scroll-margin-top:24px;overflow-wrap:anywhere}
+.month-plan .filters{padding-top:.5rem}
+.month-plan .filters input{width:100%}
+.month-plan .row-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.month-plan .row-actions .btn{white-space:normal;text-align:center}
+.month-plan .dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin:16px 0}
+.dates .week-title{grid-column:1/-1;text-align:left;font-size:.94rem;font-weight:650;padding-top:.6rem}
+.dates button{color:var(--ink);font:600 1rem/1.35 var(--display);background:var(--card);border:1px solid var(--line2);border-radius:10px;min-height:48px;padding:8px 1px;cursor:pointer}
+.dates small{display:block;font-size:.8rem;font-weight:450}
+.dates .optional{background:var(--leaf-soft);border-style:dashed}
+.dates [aria-current=date]{text-decoration:underline;text-underline-offset:3px}
+.dates [aria-pressed=true]{color:var(--on-leaf);background:var(--leaf);border:2px solid currentColor;box-shadow:0 0 0 2px var(--leaf)}
+.dates button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;z-index:1}
+.day-plan{border:1px solid var(--line2);background:var(--card);padding:clamp(14px,3vw,28px);border-radius:16px}
+.day-plan summary{cursor:pointer;font-weight:650;color:var(--leaf);text-decoration:underline;padding:6px 0}
+.day-plan .session p:last-child{margin-bottom:0}
+@container (max-width: 630px) {
+  .month-plan .dates{gap:4px}
+  .dates b{font-size:.78rem}
+  .dates button{min-height:36px;border-radius:6px}
+  .dates small{display:none}
+  .month-plan .filters{grid-template-columns:1fr}
+}

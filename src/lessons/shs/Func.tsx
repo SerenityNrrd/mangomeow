@@ -195,6 +195,7 @@ export const funcEngine = build({
   steps: it => (it.data as D).steps,
   hint: it => (it.data as D).tip,
   text: it => plain(textOf(it.data as D)),
+  print: it => <M s={textOf(it.data as D)} />,
   sheet: { how: 'Work it out on paper, then write the answer.', blank: true },
   input: it => (typeof it.answer === 'number' ? { type: 'number' } : {}),
   show: (v, it) => (typeof v === 'number' ? ((it.data as D).kind === 'rate' ? '₱' + v.toLocaleString('en-US') : num(v)) : v),

@@ -126,8 +126,8 @@ export const clockEngine: Engine = {
   speakOption: () => null,
   print(item, ui) {
     const x = item.data as D
-    if (x.kind === 'read') return <span class="m23-print">{ui === 'fil' ? 'Anong oras na?' : 'What time is it?'} <ClockFace t={x.t} size={70} /></span>
-    if (x.kind === 'pick') return <span class="m23-print">{ui === 'fil' ? 'Aling orasan ang nagpapakita ng' : 'Which clock shows'} {show(x.t)}? {x.clocks!.map((t, i) => <span key={i}>{LETTERS[i]} <ClockFace t={t} size={64} /></span>)}</span>
+    if (x.kind === 'read') return <span class="m23-print">{ui === 'fil' ? 'Anong oras na?' : 'What time is it?'} <ClockFace t={x.t} size={96} /></span>
+    if (x.kind === 'pick') return <span class="m23-print">{ui === 'fil' ? 'Aling orasan ang nagpapakita ng' : 'Which clock shows'} {show(x.t)}? <span class="m23-dials">{x.clocks!.map((t, i) => <span key={i}><ClockFace t={t} size={76} />{LETTERS[i]}</span>)}</span></span>
     return <>{ui === 'fil' ? x.q.fil : clockEngine.text(item)}</>
   },
   Learn: ClockLearn,

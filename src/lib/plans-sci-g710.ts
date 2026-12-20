@@ -3,7 +3,7 @@
 // (with the lab-at-home or a class demonstration), the unit test, then reteach and stretch. Competencies are in
 // plain words; the teacher writes the official MATATAG code beside them. Every lab uses kitchen materials only:
 // no flames, no wall sockets, and a grown-up present.
-import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { QUICK_CHECK, sizesFor } from './mastery'
 import { lastDays, type Plan } from './plans'
 import type { Skill } from './skills'
 
@@ -165,7 +165,7 @@ function plan(skill: Skill, p: Parts): Plan {
   return {
     area: 'Science',
     competency: p.competency,
-    objectives: [...p.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`],
+    objectives: [...p.can, `Score 100% on two different unit tests of ${sizesFor(skill.stage).test} questions each.`],
     days: [
       {
         title: 'Explore',

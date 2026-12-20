@@ -52,7 +52,7 @@ export const colorEngine: Engine = {
   option: (v, item) => <Swatch form={(item.data as Q).form} hex={(item.data as Q).hex[v as string]} label={String(v)} />,
   print: item => {
     const q = item.data as Q
-    return <span class="em-print"><Pic name={q.thing.pic} alt={q.thing.alt} size={44} />{item.options.map(o => <Ball key={o} hex={q.hex[o as string]} label={String(o)} size={26} />)}</span>
+    return <span class="em-print"><Pic name={q.thing.pic} alt={q.thing.alt} size={44} />{item.options.map(o => <Ball key={o} hex={q.hex[o as string]} label={String(o)} size={38} />)}</span>
   },
   Learn: ColorLearn,
 }

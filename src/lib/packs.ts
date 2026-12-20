@@ -5,8 +5,8 @@
 // Whole voice packs come with the lessons on Wi-Fi by default. Individual prompts play on demand (speak.ts).
 import { classroom, installed } from './classroom'
 import { SKILLS, skillById, type Stage } from './skills'
-import { getMastery, sync } from './store'
-import { PASS } from './mastery'
+import { getTests, sync } from './store'
+import { complete } from './progression'
 import { demoClips } from './demo'
 import type { HelperId } from './helpers'
 import { helperClip, helperLines } from './helperVoice'
@@ -104,9 +104,9 @@ export async function listPacks(): Promise<PackInfo[]> {
 export function weekPacks(all: PackInfo[], stage: Stage): PackInfo[] {
   const mine = all.filter(p => p.skills.some(id => skillById(id)?.stage === stage))
   if (!mine.length) return []
-  const m = getMastery()
+  const tests = getTests()
   const weeks = [...new Set(mine.map(p => p.week))].sort((a, b) => a - b)
-  const open = weeks.find(w => mine.some(p => p.week === w && p.skills.some(s => (m[s] ?? 0) < PASS)))
+  const open = weeks.find(w => mine.some(p => p.week === w && p.skills.some(s => !complete(tests, s))))
   const at = open === undefined ? weeks.length - 1 : weeks.indexOf(open)
   const pick = weeks.slice(at, at + 2)
   return mine.filter(p => pick.includes(p.week))

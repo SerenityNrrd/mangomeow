@@ -118,7 +118,7 @@ export const frac1Engine: Engine = {
   },
   print(item) {
     const x = item.data as D
-    if (x.kind === 'pick') return <span class="m23-print">Which shows 1/{x.d}? {x.picts!.map((p, i) => <span key={i}>{LETTERS[i]} <FracShape p={p} size={56} /></span>)}</span>
+    if (x.kind === 'pick') return <span class="m23-print">Which shows 1/{x.d}? <span class="m23-dials">{x.picts!.map((p, i) => <span key={i}><FracShape p={p} size={64} />{LETTERS[i]}</span>)}</span></span>
     if (x.kind === 'name') return <span class="m23-print">What fraction is shaded? <FracShape p={x.pict!} size={56} /></span>
     return <>{frac1Engine.text(item)}</>
   },

@@ -2,7 +2,7 @@
 // Five days: explore with real things or a real situation, picture it (number line, graph, figure),
 // write and practise the algebra step by step, the unit test, then reteach and stretch.
 // Competencies are in plain words; the teacher writes the official MATATAG code beside them.
-import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { QUICK_CHECK, sizesFor } from './mastery'
 import { lastDays, type Plan } from './plans'
 import type { Skill } from './skills'
 
@@ -31,7 +31,7 @@ function plan(skill: Skill, p: Parts): Plan {
   return {
     area: 'Mathematics',
     competency: p.competency,
-    objectives: [...p.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test, without a calculator.`],
+    objectives: [...p.can, `Score 100% on two different unit tests of ${sizesFor(skill.stage).test} questions each, without a calculator.`],
     days: [
       {
         title: 'Explore',

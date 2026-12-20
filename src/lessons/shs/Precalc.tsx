@@ -176,6 +176,7 @@ export const precalcEngine = build({
   steps: it => (it.data as D).steps,
   hint: it => (it.data as D).tip,
   text: it => plain((it.data as D).ask),
+  print: it => <M s={(it.data as D).ask} />,
   sheet: { how: 'Exact answers, no calculator. Show your solution.', blank: true },
   input: it => (typeof it.answer === 'number' ? { type: 'number' } : {}),
   show: (v, it) => (typeof v === 'number' ? ((it.data as D).kind === 'rad' ? `${num(v)}°` : num(v)) : v),

@@ -3,7 +3,7 @@
 // real things, pictures, play and practice (numerals where they apply), "show me", then reteach and stretch.
 // Sessions are short (10 to 15 minutes for Pre-K, 20 to 30 for Kinder) and always with a grown-up beside the child.
 import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS } from './mastery'
-import { masterMark, passMark, type Plan, type PlanDay } from './plans'
+import { type Plan, type PlanDay } from './plans'
 import { SKILLS, type Skill } from './skills'
 
 interface Parts {
@@ -80,25 +80,25 @@ function plan(skill: Skill, p: Parts): Plan {
         'Close: celebrate the effort, whatever the score.',
       ],
       resources: ['MangoMeow "Show me" round', 'Or the printed worksheet and answer key', 'A sticker or a clap for finishing'],
-      check: `${passMark} of ${TEST_ITEMS} right opens the next unit; ${masterMark} of ${TEST_ITEMS} is mastered.${p.goal ? ` ${p.goal}` : ''} Note which questions were missed: they come back in Learn tomorrow.`,
+      check: `Record a perfect round only for ${TEST_ITEMS} of ${TEST_ITEMS}. Note missed questions. Two different perfect rounds open the next unit.`,
     },
     {
       title: 'Reteach and stretch',
       pre: 'Start with something the child got right yesterday, so they begin with a win.',
       flow: [
-        `I do, if below ${passMark}: go back to ${p.objects}. Use the very questions that were missed (the app's "Learn it again" starts with one of them).`,
-        `We do: play the missed kind of question together with real things, then try the "Show me" round again another day. A ${who} still below ${passMark} stays on this unit next week: there is no rush.`,
-        `You do, if passed: ${p.stretch}${next ? ` At ${masterMark} or more, start "${next}".` : ''}`,
+        `I do, if below ${TEST_ITEMS}: go back to ${p.objects}. Use the very questions that were missed (the app's "Review mistakes" starts with one of them).`,
+        `We do: play the missed kind of question together with real things, then try the "Show me" round again another day. A ${who} still below ${TEST_ITEMS} stays on this unit next week: there is no rush.`,
+        `You do, after two perfect rounds: ${p.stretch}${next ? ` Then try "${next}".` : ''}`,
         'Close: "What can you do now that you could not do on Monday?"',
       ],
       resources: ['The missed questions from Day 4', p.objects.charAt(0).toUpperCase() + p.objects.slice(1), 'A fresh worksheet'],
-      check: `Record who has now passed. The app brings this unit back for a short review in a few days, so it sticks.`,
+      check: `Give another set when ready. Record who has two perfect rounds. The app brings this unit back for a short review in a few days, so it sticks.`,
     },
   ]
   return {
     area: young(skill) ? 'Early Math (Mathematics domain, early childhood)' : 'Mathematics (Kindergarten numeracy)',
     competency: p.competency,
-    objectives: [...p.can, `Get ${passMark} of ${TEST_ITEMS} or more right in the "Show me" round.${p.goal ? ` ${p.goal}` : ''}`],
+    objectives: [...p.can, `Get every answer right in two different "Show me" rounds.${p.goal ? ` ${p.goal}` : ''}`],
     days,
     integration: p.integration,
     extended: [p.home, 'With a phone at home: the lesson, Play and review rounds work with no mobile data once the weekly pack is saved.', 'Keep sessions short and stop while the child is still enjoying it.'],

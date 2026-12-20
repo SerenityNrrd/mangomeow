@@ -67,7 +67,7 @@ export const clapEngine: Engine = {
   option: (v, it) => (it.data.find ? <OptPic name={it.data.pics[v]} alt={String(v)} /> : <Dots n={Number(v)} />),
   speakOption: (v, it) => (it.data.find ? [String(v), 'fil'] : [COUNT[Number(v) - 1], 'fil']),
   print: it => (it.data.find
-    ? <PicRow lead={`${it.data.find} ●`} pics={it.options.map(o => [it.data.pics[o], String(o)] as [string, string])} />
+    ? <PicRow lead={'● '.repeat(it.data.find).trim()} pics={it.options.map(o => [it.data.pics[o], String(o)] as [string, string])} />
     : (
       <span class="er-print">
         <Pic name={it.data.pic} alt={it.data.w} size={56} /><span>{it.data.w}</span>

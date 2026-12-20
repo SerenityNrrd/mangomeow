@@ -5,12 +5,13 @@ import { useCopy } from '../Language'
 import { useEffect, useState } from 'preact/hooks'
 import { HelperFeedback, HelperResult, useHelperFeedback } from '../Helpers'
 import { useHelperAnswer } from '../HelperReactions'
-import { level, masterOf, MASTERED, passOf, PASS, percent, REVIEW_DAYS, sizesFor, typedTests, weeklyTest } from '../lib/mastery'
+import { MASTERED, passOf, PASS, percent, sizesFor, typedTests, weeklyTest } from '../lib/mastery'
+import { complete, formId, perfectForm } from '../lib/progression'
 import { lessonContent } from '../lib/packs'
 import { dueReviews, everPassed, markPassed, reviewDone } from '../lib/review'
 import { isYoung, SKILLS, skillById, type Skill } from '../lib/skills'
 import { speak, speakAll, stopSpeaking } from '../lib/speak'
-import { recordAnswer, getLearner, learnerStage } from '../lib/store'
+import { getTests, savePerfect, recordAnswer, getLearner, learnerStage } from '../lib/store'
 import { engineFor } from './engines'
 import { AnswerTools } from './Answer'
 import { Choices, LessonBar, shown, shuffle, type Engine, type Item, type Mode } from './parts'
@@ -18,11 +19,13 @@ import { Choices, LessonBar, shown, shuffle, type Engine, type Item, type Mode }
 interface Result { item: Item; ok: boolean }
 type Phase = 'check' | 'checked' | 'learn' | 'practice' | 'ready' | 'test' | 'result'
 
-export function Unit({ skill, content, onExit }: { skill: Skill; content: any; onExit: () => void }) {
-  const { tr, lang, skillTitle } = useCopy()
+export function Unit({ skill, content, practice, onExit }: { practice?: boolean; skill: Skill; content: any; onExit: () => void }) {
+  const { tr, lang } = useCopy()
   const E = engineFor(skill)!
-  // A unit already passed skips the quick check and goes straight to learning and practice.
-  const [phase, setPhase] = useState<Phase>(() => (everPassed(skill.id) ? 'learn' : 'check'))
+  const [tests, setTests] = useState(getTests)
+  const earned = tests[skill.id]?.length ?? 0
+  const done = complete(tests, skill.id)
+  const [phase, setPhase] = useState<Phase>(() => practice ? 'practice' : done ? 'learn' : earned ? 'ready' : 'check')
   const [n, setN] = useState(0)
   const [results, setResults] = useState<Result[]>([])
   const [focus, setFocus] = useState<Item>()
@@ -33,19 +36,31 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
 
   if (phase === 'check' || phase === 'practice' || phase === 'test') {
     const count = phase === 'check' ? size.check : phase === 'practice' ? size.practice : size.test
+    let items = E.items(skill, content, count)
+    if (phase === 'test' && earned === 1) {
+      for (let i = 0; i < 12 && tests[skill.id].includes(formId(skill.id, items)); i++) {
+        items = E.items(skill, content, count)
+      }
+    }
     // Young learners and the grown-up beside them see friendlier names for the same steps.
     const young = isYoung(skill.stage)
     const label = phase === 'check' ? (young ? tr('Warm-up', 'Panimula') : tr('Quick check', 'Maikling pagsusulit')) : phase === 'practice' ? (young ? tr('Play', 'Maglaro') : tr('Practice', 'Pagsasanay')) : (young ? tr('Show me', 'Ipakita sa akin') : tr('Unit test', 'Pagsusulit sa aralin'))
     return (
-      <Round key={n} engine={E} items={E.items(skill, content, count)} mode={phase} label={label} young={young} typed={phase === 'test' && typedTests(skill.stage)} onExit={onExit}
+      <Round key={n} engine={E} items={items} mode={phase} label={label} young={young} typed={phase === 'test' && typedTests(skill.stage)} onExit={onExit}
         onDone={rs => {
           setResults(rs)
-          if (phase === 'test' && percent(rs.filter(r => r.ok).length, rs.length) >= PASS) markPassed(skill.id)
+          const form = perfectForm(skill.id, phase, rs)
+          if (form && !done) {
+            const updated = savePerfect(skill.id, form)
+            setTests(updated)
+            if (complete(updated, skill.id)) markPassed(skill.id)
+          }
           go(phase === 'check' ? 'checked' : phase === 'practice' ? 'ready' : 'result')
         }} />
     )
   }
 
+  const progress = <p>{tr(`Perfect tests: ${earned} of 2. Get ${size.test} of ${size.test} on two different unit tests to finish this unit.`, `Perpektong pagsusulit: ${earned} sa 2. Kumuha ng ${size.test} sa ${size.test} sa dalawang magkaibang pagsusulit para matapos ang aralin.`)}</p>
   let body
   if (phase === 'learn') {
     body = <E.Learn key={n} skill={skill} content={content} focus={focus} onDone={() => go('practice')} />
@@ -68,8 +83,8 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
       <div class="stage done">
         <HelperResult />
         <h3>{tr('Ready for the unit test?', 'Handa ka na ba sa pagsusulit?')}</h3>
-        <p>{right} {tr('of', 'sa')} {results.length} {tr('right on the first try in practice.', 'ang tama sa unang subok sa pagsasanay.')}</p>
-        <p>{size.test} {tr('new questions. Get', 'bagong tanong. Kailangan ng')} {passOf(size.test)} {tr('right to pass and open the next skill.', 'tamang sagot para pumasa at mabuksan ang susunod na aralin.')}</p>
+        {results.length > 0 && <p>{right} {tr('of', 'sa')} {results.length} {tr('right on the first try in practice.', 'ang tama sa unang subok sa pagsasanay.')}</p>}
+        {done ? <p>{tr('This unit is complete. Practice or take another test anytime.', 'Tapos na ang aralin. Puwede ka pa ring magsanay o kumuha ng pagsusulit.')}</p> : progress}
         {typedTests(skill.stage) && <p class="note">{tr('Questions with a number answer have no choices on the test: type or say your answer.', 'Kung numero ang sagot, walang pagpipilian. I-type o sabihin ang sagot mo.')}</p>}
         <div class="btns next">
           <button class="btn" onClick={() => go('test')}>{tr('Start the test', 'Simulan ang pagsusulit')}</button>
@@ -78,32 +93,25 @@ export function Unit({ skill, content, onExit }: { skill: Skill; content: any; o
       </div>
     )
   } else {
-    const lv = level(pct)
     const missed = results.filter(r => !r.ok)
-    const list = SKILLS.filter(s => s.subject === skill.subject)
-    const after = list[list.indexOf(skill) + 1]
+    const perfect = !!perfectForm(skill.id, 'test', results)
     body = (
       <div class="stage done">
         <HelperResult />
-        <h3>{lv === 'mastered' ? tr('Mastered! Magaling!', 'Bihasa ka na! Magaling!') : lv === 'passed' ? tr('Passed! Kaya mo!', 'Pumasa ka! Kaya mo!') : tr('Not yet. Kaya mo yan!', 'Hindi pa. Kaya mo ’yan!')}</h3>
+        <h3>{perfect ? done ? tr('Unit complete! Magaling!', 'Tapos na ang aralin! Magaling!') : tr('Perfect score!', 'Perpektong marka!') : tr('Let’s try again!', 'Subukan natin muli!')}</h3>
         <div class="eq">{right} / {results.length}</div>
-        <p>
-          {lv === 'mastered' ? tr(`${skill.title} is mastered.${after ? ` Try the next level up: ${after.title}.` : ''}`, `Bihasa ka na sa ${skillTitle(skill)}.${after ? ` Subukan ang susunod na aralin, ${skillTitle(after)}.` : ''}`)
-            : lv === 'passed' ? tr(`${skill.title} is passed, so the next skill is open. Get ${masterOf(size.test)} right next time to master it.`, `Naipasa mo ang ${skillTitle(skill)} kaya bukas na ang susunod na aralin. Sikaping makakuha ng ${masterOf(size.test)} tamang sagot para maging bihasa.`)
-              : tr(`You need ${passOf(size.test)} right to pass. Let’s look again at the ones you missed.`, `Kailangan mo ng ${passOf(size.test)} tamang sagot para pumasa. Balikan natin ang mga tanong na mali ang sagot.`)}
-        </p>
-        {lv !== 'learning' && <p class="note">{tr('It comes back for a short review in about', 'Babalikan natin ito pagkalipas ng mga')} {REVIEW_DAYS[0]} {tr('day, so it sticks.', 'araw para matandaan mo.')}</p>}
+        {done ? <p>{tr('Two perfect tests! You can move on or keep practicing.', 'Dalawang perpektong pagsusulit! Puwede kang magpatuloy o magsanay pa.')}</p> : progress}
+        {done && <p class="note">{tr('Watch for a short review on your road.', 'Abangan ang maikling balik-aral sa mga aralin mo.')}</p>}
         {missed.length > 0 && (
           <ul class="missed" aria-label={tr('Questions to look at again', 'Mga tanong na babalikan')}>
             {missed.map((r, i) => <li key={i}><span>{E.text(r.item)}</span> <b>{shown(r.item.answer, r.item, lang)}</b></li>)}
           </ul>
         )}
         <div class="btns next">
-          {lv === 'learning'
-            ? <button class="btn" onClick={() => { setFocus(missed[0]?.item); go('learn') }}>{tr('Learn it again', 'Pag-aralan muli')}</button>
-            : <button class="btn" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button>}
-          {lv === 'learning' ? <button class="btn alt" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button>
-            : lv === 'passed' && <button class="btn alt" onClick={() => go('practice')}>{tr('Practice more', 'Magsanay pa')}</button>}
+          {missed.length > 0 && <button class="btn" onClick={() => { setFocus(missed[0].item); go('learn') }}>{tr('Review mistakes', 'Balikan ang mga mali')}</button>}
+          {!done && <button class={'btn' + (perfect ? '' : ' alt')} onClick={() => go('test')}>{tr('Take another test', 'Kumuha ng panibagong pagsusulit')}</button>}
+          <button class={'btn' + (done ? '' : ' alt')} onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button>
+          <button class="btn alt" onClick={() => go('practice')}>{tr('Practice more', 'Magsanay pa')}</button>
         </div>
       </div>
     )

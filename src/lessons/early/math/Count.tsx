@@ -33,7 +33,7 @@ export const countEngine: Engine = {
   option: (v, item) => <NumCard n={v as number} dots={(item.data as Q).dots} />,
   print: item => {
     const q = item.data as Q
-    return <span class="em-print"><Things thing={q.thing} n={q.n} size={22} /><span class="em-circle">{item.options.join('     ')}</span></span>
+    return <span class="em-print"><Things thing={q.thing} n={q.n} size={22} /><span class="em-circle">{item.options.map(o => <b key={o}>{o}</b>)}</span></span>
   },
   Learn: CountLearn,
 }

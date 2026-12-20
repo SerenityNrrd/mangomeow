@@ -1,7 +1,7 @@
 // Weekly teacher lesson plans for the Grade 2 and 3 math units, in the same ILAW layout as plans.ts.
 // The five days follow the unit loop: real things, a drawing, the numbers (with practice), the unit test, then
 // reteach and stretch. Competencies are in plain words; the teacher writes the official code beside them.
-import { passOf, QUICK_CHECK, sizesFor } from './mastery'
+import { QUICK_CHECK, sizesFor } from './mastery'
 import { lastDays, type Plan } from './plans'
 import type { Skill } from './skills'
 
@@ -33,7 +33,7 @@ function plan(skill: Skill, p: Parts): Plan {
   return {
     area: 'Mathematics',
     competency: p.competency,
-    objectives: [...p.can, `Score ${passOf(sizesFor(skill.stage).test)} of ${sizesFor(skill.stage).test} or better on the unit test.`],
+    objectives: [...p.can, `Score 100% on two different unit tests of ${sizesFor(skill.stage).test} questions each.`],
     days: [
       {
         title: 'Real things',

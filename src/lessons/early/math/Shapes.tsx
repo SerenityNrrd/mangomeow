@@ -44,7 +44,7 @@ export const shapeEngine: Engine = {
     return (
       <span class="em-print">
         {q.kind === 'match' ? <Pic name={q.thing.pic} alt={q.thing.alt} size={44} /> : <i>Say: “{q.s.name.fil}, {q.s.id}”</i>}
-        {item.options.map(o => <Shape key={o} id={o as ShapeId} hex="#fff" size={34} label={String(o)} />)}
+        {item.options.map(o => <Shape key={o} id={o as ShapeId} hex="#fff" size={48} label={String(o)} />)}
       </span>
     )
   },

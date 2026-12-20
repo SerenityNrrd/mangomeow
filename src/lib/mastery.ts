@@ -1,6 +1,6 @@
 // Mastery rule shared by the app and the server, so kids and teachers see the same number.
 // A skill's score is the share of correct answers among its last answers (as many as its unit test has),
-// counting missing answers as not yet correct. 80% = pass, 90% = mastered.
+// counting missing answers as not yet correct. The 80% and 90% accuracy bands do not unlock units (see progression.ts).
 // Older learners get longer tests, so one lucky run of guesses can't pass a big skill.
 export const WINDOW = 10
 export const PASS = 80
@@ -33,7 +33,7 @@ export const level = (pct: number | undefined): Level =>
   !pct ? 'none' : pct >= MASTERED ? 'mastered' : pct >= PASS ? 'passed' : 'learning'
 
 // The unit loop (docs/CURRICULUM.md, "Mastery model"): quick check, learn, practice, unit test.
-// Only quick-check, unit-test and review answers are recorded, so the last WINDOW answers are the latest unit test.
+// Accuracy includes quick checks, unit tests, mixed tests and reviews.
 export const QUICK_CHECK = 5
 export const PRACTICE_ITEMS = 5
 export const TEST_ITEMS = WINDOW

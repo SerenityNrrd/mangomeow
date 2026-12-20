@@ -1,12 +1,12 @@
 import { useCopy } from '../Language'
 import { useEffect, useState } from 'preact/hooks'
 import { SKILLS, type Stage } from '../lib/skills'
-import { level } from '../lib/mastery'
+import { PASS } from '../lib/mastery'
 import { getTeacherClass, saveTeacherClass, type TeacherClass } from '../lib/store'
 import { Drawing } from '../Art'
 import { Link } from '../app'
 
-interface Seat { seat: number; consentAt: number | null; nickname: string | null; signInCode?: string | null; mastery: Record<string, number> }
+interface Seat { seat: number; consentAt: number | null; nickname: string | null; signInCode?: string | null; mastery: Record<string, number>; perfect?: Record<string, number> }
 
 // Shown before a teacher has a class, so they can see what the page will look like.
 const SAMPLE: Seat[] = [
@@ -14,6 +14,7 @@ const SAMPLE: Seat[] = [
   [4, 'Dang', [100, 100, 0, 0, 100, 90, 0]], [5, null, [0, 0, 0, 0, 0, 0, 0]], [6, 'Fe', [90, 70, 0, 0, 90, 80, 0]],
 ].map(([seat, n, s]) => ({
   seat: seat as number, consentAt: seat === 5 ? null : 1, nickname: n as string | null,
+  perfect: (seat === 1 ? { add10: 2, sub10: 1 } : seat === 4 ? { add10: 2, sub10: 2 } : {}) as Record<string, number>,
   mastery: Object.fromEntries(SKILLS.map((k, i) => [k.id, (s as number[])[i]]).filter(([, p]) => p)),
 }))
 
@@ -92,7 +93,7 @@ export function Teacher() {
           <div class="stats">
             <div class="stat"><small>{tr('Signed forms', 'Mga pirmadong pormularyo')}</small><b>{signed}</b> <span>{tr('of', 'sa')} {seats.length} {tr('received', 'ang natanggap')}</span></div>
             <div class="stat"><small>{tr('Learners joined', 'Mga mag-aaral na sumali')}</small><b>{seats.filter(s => s.nickname).length}</b> <span>{tr('of', 'sa')} {seats.length} {tr('seats', 'upuan')}</span></div>
-            <div class="stat"><small>{tr('Need help this week', 'Kailangan ng tulong ngayong linggo')}</small><b>{seats.filter(s => skillsFor(cls.grade).some(k => level(s.mastery[k.id]) === 'learning')).length}</b> <span>{tr('below 80% on a skill', 'mas mababa sa 80% sa isang kasanayan')}</span></div>
+            <div class="stat"><small>{tr('Need help this week', 'Kailangan ng tulong ngayong linggo')}</small><b>{seats.filter(s => skillsFor(cls.grade).some(k => s.mastery[k.id] < PASS)).length}</b> <span>{tr('below 80% on a skill', 'mas mababa sa 80% sa isang kasanayan')}</span></div>
           </div>
           <p>{tr('When a form comes back signed, tap "Mark received" for that seat. To withdraw consent, tap it again: that seat\'s data is deleted at once.', 'Kapag naibalik na ang pirmadong pormularyo, pindutin ang “Natanggap na” sa upuang iyon. Pindutin itong muli para bawiin ang pahintulot. Mabubura kaagad ang datos para sa upuang iyon.')}</p>
           <Grid seats={seats} onConsent={setConsent} grade={cls.grade} />
@@ -160,11 +161,12 @@ function Grid({ seats, onConsent, grade }: { seats: Seat[]; onConsent?: (seat: n
   const { tr, skillTitle } = useCopy()
   const [confirm, setConfirm] = useState<number | null>(null)
   const SKILLS = skillsFor(grade)
-  const needHelp = seats.map(s => ({ s, weak: SKILLS.filter(k => level(s.mastery[k.id]) === 'learning') })).filter(x => x.weak.length)
+  const needHelp = seats.map(s => ({ s, weak: SKILLS.filter(k => s.mastery[k.id] < PASS) })).filter(x => x.weak.length)
   return (
     <>
+      <p>{tr('Each cell shows recent accuracy and perfect unit tests. Two different tests at 100% open the next unit.', 'Makikita ang porsiyento ng tamang sagot at bilang ng perpektong pagsusulit. Dalawang magkaibang pagsusulit na may 100% ang kailangan sa susunod na aralin.')}</p>
       <div class="key">
-        <span><i class="m" />{tr('Mastered, 9 of last 10', 'Bihasa na, 9 sa huling 10')}</span><span><i class="p" />{tr('Passed, 8 of last 10', 'Pumasa, 8 sa huling 10')}</span>
+        <span><i class="m" />{tr('Two perfect tests', 'Dalawang perpektong pagsusulit')}</span><span><i class="p" />{tr('Recent accuracy of 80% or higher', '80% o higit na tamang sagot kamakailan')}</span>
         <span><i class="w" />{tr('Still learning', 'Nag-aaral pa')}</span><span>{tr('Dash means not started', 'Ang gitling ay tanda na hindi pa nagsisimula')}</span>
       </div>
       <div class="scroll" tabIndex={0} role="region" aria-label={tr('Class progress by skill', 'Pag-unlad ng klase sa bawat kasanayan')}>
@@ -183,8 +185,8 @@ function Grid({ seats, onConsent, grade }: { seats: Seat[]; onConsent?: (seat: n
                 </td>
                 <td>{r.nickname ?? <span class="c n">{tr('not joined', 'hindi pa sumasali')}</span>}</td>
                 {SKILLS.map(s => {
-                  const p = r.mastery[s.id]; const lv = level(p)
-                  return <td key={s.id} class={'c ' + (lv === 'mastered' ? 'm' : lv === 'passed' ? 'p' : lv === 'learning' ? 'w' : 'n')}><span>{p ? p + '%' : '–'}</span></td>
+                  const p = r.mastery[s.id]; const count = r.perfect?.[s.id] ?? 0
+                  return <td key={s.id} class={'c ' + (count === 2 ? 'm' : p >= PASS ? 'p' : p != null ? 'w' : 'n')}><span>{p != null ? p + '%' : '–'}</span>{(p != null || count > 0) && <div>{count}/2</div>}</td>
                 })}
               </tr>
             ))}

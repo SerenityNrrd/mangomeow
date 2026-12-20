@@ -61,9 +61,14 @@ export const numberEngine: Engine = {
     const q = item.data as Q
     return q.kind === 'after' ? `After ${q.n} comes` : q.kind === 'before' ? `Before ${q.n} comes` : 'Find the number the grown-up says:'
   },
-  sheet: { how: 'Write the number that comes next, or before. Isulat ang kasunod o ang nauunang bilang.', blank: true },
+  sheet: { how: 'Write the number before or after. For listening questions, a grown-up reads the number from the key.', blank: true },
   input: () => ({ say: true, type: 'number' }),
   option: v => <NumCard n={v as number} />,
+  print: (it, ui) => {
+    const { kind, n } = it.data as Q
+    if (kind === 'which') return <>{ui === 'fil' ? 'Isulat ang bilang na narinig.' : 'Write the number you hear.'}</>
+    return <>{ui === 'fil' ? (kind === 'before' ? 'Bago ang ' : 'Kasunod ng ') + n : numberEngine.text(it)}</>
+  },
   Learn: NumberLearn,
 }
 

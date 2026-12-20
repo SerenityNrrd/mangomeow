@@ -156,8 +156,11 @@ export const grammarEngine: Engine = {
   speakOption: () => null,
   print: it => {
     const d = it.data
-    if (!d.long) return <span>{grammarEngine.text(it)}</span>
-    return <span class="r46-print"><span>{d.ask}</span><PrintOpts opts={it.options} /></span>
+    return <div class="r46-print">
+      {d.sentence && <Marked s={d.sentence} at={d.at} cls="ws-sentence" />}
+      <span>{d.ask}</span>
+      <PrintOpts opts={it.options} />
+    </div>
   },
   Learn: GrammarLearn,
 }

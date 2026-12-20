@@ -1,0 +1,234 @@
+/* Same page geometry in the preview and on paper. Keep these rules local to worksheets:
+   other forms, lesson plans and interactive answers use different layouts. */
+.sheet.ws{
+  color-scheme:light;--ink:#172d2b;--soft:#354e4b;--line2:#647877;--card:white;
+  width:100%;max-width:790px;padding:32px 40px;font:400 15px/1.45 var(--display);
+  color:#171e1d;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+.ws p,.ws h2{max-width:none;text-wrap:pretty}
+.ws .sheet-head{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:2px solid var(--ink);margin:0 0 12px;gap:12px}
+.ws .sheet-head b{display:block;font:700 23px/1.23 var(--display);letter-spacing:-.02em;margin-top:3px}
+.ws .sheet-head span,.ws .ws-range{display:block;font-size:12px;line-height:1.4;font-weight:650;text-transform:uppercase;letter-spacing:.065em;color:var(--soft)}
+.ws .ws-set{text-align:right;line-height:1.3}
+.ws .ws-set span{text-transform:none;letter-spacing:0;font:800 18px/1.15 var(--title);color:var(--ink)}
+.ws .ws-set strong{display:block;font-size:14px;margin-top:2px}
+.ws-name{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin:18px 0 14px;font-size:14px;font-weight:550}
+.ws-name span{display:flex;align-items:end;gap:8px}
+.ws-name span:after{content:"";flex:1;border-bottom:1px solid #444;min-height:1.6em}
+.ws h2{font-size:16px;line-height:1.4;letter-spacing:0;margin:12px 0 6px;break-after:avoid}
+.ws .note,.ws .ws-instruction{font-size:14px;line-height:1.4;color:#293a38;margin:4px 0 10px;break-after:avoid}
+.wsrules{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-size:14px}
+.wsrules .score{font-weight:650}
+.wsbar{max-width:390px;margin:10px auto}
+.wsbar .whole{text-align:center;border-color:#333;color:#111}
+.wsbar .row{height:40px}
+.ws .wsline{font-size:20px;font-weight:600;text-align:center;word-spacing:.45em;margin-bottom:20px}
+
+/* A number owns its gutter. Never let a two-digit marker reach into a neighbouring cell. */
+.wsgrid,.ansgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;column-gap:24px}
+.wsgrid.one{grid-template-columns:minmax(0,1fr)}
+.ws .wsgrid{margin:12px 0 0;font-size:17px;font-weight:500;line-height:1.4}
+.ws .wsgrid+.wsgrid{margin-top:0;break-inside:avoid}
+.ws .wsgrid.older{font-size:15px;font-weight:450}
+.ws .wsgrid.first,.ws .wsgrid.young{font-size:21px}
+.ws .wsgrid>li,.ws .ansgrid>li{
+  display:grid;grid-template-columns:2.1em minmax(0,1fr);align-content:start;align-items:start;
+  margin:0;border-top:1px solid #b1bcb9;padding:11px 0;break-inside:avoid;page-break-inside:avoid
+}
+.ws-num{font-weight:700;line-height:inherit;color:var(--ink)}
+.ws-body{align-self:start}
+.ws-prompt{display:inline}
+.wsgrid:is(.first,.young) .ws-body{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;align-self:center}
+.wsgrid:not(.first,.young) .blank{margin-left:.5em}
+.wsgrid .ws-prompt:has([class$="-print"],.printopts){display:block}
+.wsgrid .ws-prompt:has([class$="-print"])+.blank{margin-left:0}
+.wsgrid .blank{display:inline-block;min-width:4.8em;height:1.5em;border-bottom:1.5px solid #222}
+.wsgrid :is(.m23-print,.m46-print,.m710-print){display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-items:start;gap:8px}
+.wsgrid :is(svg,img,table){max-width:100%}
+.wsgrid svg{height:auto}
+.wsgrid :is(.m23-print,.m46-print,.m710-print)>svg{justify-self:center}
+.wsgrid .m23-print .m23-graph,.wsgrid .m46-print .m46-graph,.wsgrid .m710-print .m710-fig{width:100%;max-width:290px}
+.wsgrid :is(.m46-fig,.m710-fig,.s710-fig){max-height:240px}
+.wsgrid .m710-print>span{white-space:pre-line}
+.wsgrid .m710-printopts:not(.letters){display:grid;width:100%;grid-template-columns:1fr;gap:10px}
+.wsgrid .m710-printopts:not(.letters)>span{display:grid;grid-template-columns:1.5em 1fr;align-items:center}
+.wsgrid .m710-printopts:not(.letters) svg{width:100%}
+.wsgrid .m23-dials{justify-self:center;display:flex;flex-wrap:wrap;gap:12px}
+.wsgrid .m23-dials>span{display:grid;text-align:center;gap:2px;justify-items:center}
+.wsgrid .m23-dials svg{display:block}
+.wsgrid table{display:table;width:100%;table-layout:fixed;margin:4px 0;border-collapse:collapse}
+.wsgrid :is(th,td){min-width:0;position:static;text-align:center;border:1px solid #62726e;padding:4px 6px;white-space:normal}
+.wsgrid .shs-table,.wsgrid .m710-table{font-size:14px}
+.wsgrid .m710-table :is(th,td){padding:4px 2px}
+.wsgrid .shs-table{table-layout:auto}
+.wsgrid .shs-table caption{caption-side:top}
+.wsgrid .shs-frac{vertical-align:middle}
+.wsgrid .shs-m{white-space:normal}
+.wsgrid .workspace,.ansgrid .workspace{display:block;flex-basis:100%;border:1px dashed #88928f;border-radius:3px;margin-top:4px}
+.wsgrid.apart>li{min-height:4.3em}
+.wsgrid .ws-num{align-self:start}
+.wsgrid:is(.young,.first) .ws-num{align-self:center}
+.wsgrid:is(.first,.young)>li{align-items:center;align-content:center;min-height:68px}
+.wsgrid:is(.ws-bar-add,.ws-bar-sub,.ws-bond,.ws-make-ten,.ws-phonics,.ws-em-number,.ws-em-bond,.ws-em-addsub)>li{min-height:86px}
+.wsgrid:is(.first,.young):not(.ws-listen) .blank{flex:1;min-width:3.3em;max-width:8em}
+.wsgrid:is(.first,.young) .ws-prompt:has(.em-print){flex:1}
+.wsgrid.ws-listen .ws-prompt{width:100%}
+.wsgrid .ws-listen{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:12px;text-align:center}
+.wsgrid.ws-listen>li{min-height:48px;padding-block:7px}
+.ws-reading{break-inside:avoid;margin-top:14px;padding-top:2px;border-top:2px solid #3a4946}
+.wswords{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:6px 10px;margin:12px 0;font-size:17px;font-weight:550}
+.wswords span{display:flex;gap:7px;align-items:center}
+.wswords span::before{content:"";flex:none;width:.65em;height:.65em;border:1px solid #677572}
+
+/* Passages read across the page. Choices have a hanging indent and a consistent
+   row-major order, switching to individual lines for long answers. */
+.wsgrid .ws-range{grid-column:1/-1;margin:0 0 7px}
+.wsgrid li.passage{border-top:2px solid #405754}
+.wsgrid :is(.r23-pstory,.r46-pstory,.r710-pstory,.shs-pstory,.s36-pstory){
+  display:block;font-size:1em;font-weight:400;line-height:1.5;border-left:3px solid #536460;
+  margin:0 0 5px;padding:0 0 0 12px
+}
+.wsgrid :is(.r46-pstory>span,.r710-ppara,.shs-pstory>span){display:block;margin-top:5px}
+.wsgrid .ws-sentence{margin:0;line-height:1.6}
+.wsgrid :is(.r23-print,.r46-print,.r710-print,.shs-print,.s36-print,.s710-print){gap:5px;font-weight:550}
+.wsgrid :is(.printopts,.m710-printopts.letters,[class$="-popts"]){
+  display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;
+  font-weight:400;margin-top:3px;align-items:baseline
+}
+.wsgrid :is(.printopts,.m710-printopts.letters,[class$="-popts"])>span:not(.shs-figopt){padding-left:1.5em;text-indent:-1.5em}
+.wsgrid :is(.printopts,.m710-printopts.letters,[class$="-popts"])>span>*{text-indent:0}
+.wsgrid .short :is(.printopts,[class$="-popts"]){grid-template-columns:repeat(auto-fit,minmax(6em,1fr));gap:5px 12px}
+.wsgrid .long :is(.printopts,.m710-printopts.letters,[class$="-popts"]){grid-template-columns:minmax(0,1fr)}
+.wsgrid .shs-popts:has(.shs-figopt){align-items:center}
+.wsgrid .s710-print .s710-fig{max-width:320px;justify-self:center}
+.wsgrid .s710-print .s710-sm{max-width:120px}
+.wsgrid .s710-print .s710-table{font-size:14px;width:100%;max-width:560px;justify-self:center}
+.wsgrid .s36-fig.small{justify-content:center}
+.wsgrid .s36-fig.small .s36-svg{max-width:230px;max-height:210px}
+
+/* Room to point, count and circle. Keep each set of choices on a common axis. */
+.wsgrid.young>li{min-height:76px;padding-block:7px}
+.wsgrid.ws-em-number>li{min-height:74px}
+.wsgrid.young .ws-prompt{width:100%}
+.wsgrid .er-print,.wsgrid .em-print{display:flex;width:100%;max-width:100%;align-items:center;justify-content:space-evenly;gap:10px 18px}
+.wsgrid .em-print i{font:500 16px/1.35 var(--display)}
+.wsgrid .er-print .pic,.wsgrid .em-print :is(.pic,.em-shape){margin:0}
+.wsgrid .em-print .em-t{padding:0}
+.wsgrid .em-print .em-things{gap:3px;justify-content:flex-start}
+.wsgrid .em-print .em-t.x::after{content:"×";inset:0;background:none;display:grid;place-content:center;color:black;font:600 26px/1 var(--display)}
+.wsgrid .er-letters,.wsgrid .em-circle{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;align-items:center;gap:10px;width:48%;margin:0}
+.wsgrid .er-letters b,.wsgrid .em-circle b{font:600 26px/1.2 var(--display)}
+.wsgrid .er-print .er-print{width:65%}
+.wsgrid .em-print.col{flex-direction:row;justify-content:space-between}
+.wsgrid .em-print.col>*{flex:1}
+.wsgrid .em-coins{gap:5px}
+.wsgrid .em-coin{flex:none;border-width:2px;box-shadow:none}
+.wsgrid .em-coin b{font-size:16px}
+.wsgrid.ws-em-count .em-print{justify-content:space-between}
+.wsgrid.ws-em-count .em-things{max-width:300px!important}
+.wsgrid.ws-em-count .em-t img{width:26px;height:26px}
+.wsgrid.ws-em-pattern .em-circle{width:34%;border-left:2px solid #666;padding:6px 0 6px 12px}
+.wsgrid.ws-em-pattern .em-print{gap:7px}
+.wsgrid .em-ball{box-shadow:none;border-width:2px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.wsgrid.ws-em-addsub .em-print{gap:9px}
+.wsgrid.ws-em-addsub .em-print>span:last-child{white-space:nowrap}
+.wsgrid:is(.ws-em-addsub,.ws-em-bond) .em-print .em-things{max-width:none!important}
+.wsgrid.ws-em-bond .em-bondp{flex:none}
+.wsgrid.ws-trace .tr-box{width:182px}
+.ws .tr-rows{gap:6px;justify-items:center;margin:10px 0}
+.ws .tr-row{margin:0;max-height:120px}
+.ws .sp-test{gap:9px;margin-top:14px}
+.ws .sp-test li{margin:0}
+.ws .sp-test svg{height:48px}
+.ws .sp-test .tr-lines line{stroke-width:1;vector-effect:non-scaling-stroke;stroke:#666}
+.ws .sp-test .tr-lines .base{stroke:#212121;stroke-width:1.5}
+.ws .wsgrid.ws-trace>li{padding-block:6px}
+.ws .ansgrid{gap:10px 18px;margin:14px 0}
+.ws .ansgrid>li{padding:9px 12px;border:1px solid #677572;border-radius:5px;align-items:center;align-content:center;min-height:55px}
+.ws .ansgrid.compact>li{min-height:46px;padding-block:6px}
+.ansgrid .ansline{height:24px;border-bottom:1.5px solid #222}
+.ansgrid .bubbles{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:8px}
+.ansgrid .bubble{display:grid;place-items:center;width:29px;height:29px;border:1.5px solid #222;border-radius:50%;font-weight:550}
+.ansgrid .workspace{grid-column:1/-1;margin-top:8px}
+.ws .keygrid,.ws .sp-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 46px;font-size:16px;line-height:1.45;padding-left:2em;margin:18px 0 22px}
+.wskey li{margin:0;padding:7px 0 7px 6px;border-bottom:1px solid #b1bcb9;break-inside:avoid}
+.wskey li::marker{font-weight:600}
+.wskey p{break-inside:avoid}
+
+@media screen and (max-width:760px){
+  .sheet.ws{padding:18px}
+  .ws .wsgrid,.ws .ansgrid,.ws .keygrid,.ws .sp-key{grid-template-columns:minmax(0,1fr)}
+  .ws .wsgrid.apart>li{min-height:auto}
+  .ws .sheet-head{grid-template-columns:1fr}
+  .ws .ws-set{display:flex;justify-content:space-between;align-items:center;text-align:left}
+  .ws .ws-name{grid-template-columns:1fr;gap:10px}
+  .ws .wsgrid:is(.first,.young){font-size:18px}
+  .wsgrid .em-print.col{flex-direction:column;align-items:center}
+  .wsgrid .em-print.col>*{flex:auto}
+  .wsgrid .er-print,.wsgrid .em-print{gap:10px}
+  .wsgrid .er-letters,.wsgrid .em-circle,.wsgrid .er-print .er-print,.wsgrid.ws-em-pattern .em-circle{width:100%;border:0;padding:0}
+  .wsgrid .em-print .em-things{justify-content:center}
+  .wsgrid:is(.first,.young) .ws-body>.ws-prompt:has(.em-print){flex-basis:100%}
+  .wsgrid .blank{margin-inline:auto}
+  .wsgrid .ws-prompt :is(.printopts,.m710-printopts,[class$="-popts"]){grid-template-columns:1fr}
+  .wsgrid .ws-prompt .shs-popts:has(.shs-figopt){grid-template-columns:1fr 1fr}
+  .wsgrid .shs-table{display:table;width:100%;table-layout:fixed;font-size:12px}
+  .wsgrid :is(td,th){padding:4px 2px}
+  .wsgrid .wsgrid .ws-listen{font-size:16px;gap:6px}
+  .ws .wsline{font-size:16px;word-spacing:0}
+}
+@page worksheet{
+  margin:12mm 12mm 15mm;
+  @bottom-left{content:"MangoMeow";font:600 9pt sans-serif;color:#314644}
+  @bottom-right{content:counter(page) " / " counter(pages);font:9pt sans-serif;color:#314644}
+}
+@media print{
+  .sheet.ws{page:worksheet;padding:0;max-width:none;margin:0}
+  .wsgrid:is(.ws-m23-groups,.ws-m23-perim,.ws-m23-divrem,.ws-m23-share,.ws-m23-addsub,.ws-m23-times)>li{padding-block:7px}
+  .wsgrid.ws-m23-bar>li{padding-block:7px}
+  .wsgrid.ws-m23-bar .workspace{min-height:70px!important}
+  .wsgrid:is(.ws-r23-grammar,.ws-r23-parts)>li{padding-block:8px}
+  .ws .wsgrid>li,.ws .ansgrid>li,.ws .sp-test>li{break-inside:avoid-page}
+  .wsgrid.ws-shs-num.apart>li{min-height:3.4em;padding-block:6px}
+  .wsgrid.ws-listen.first>li{min-height:46px;padding-block:6px}
+  .wsgrid.ws-listen.young>li{min-height:67px}
+  .wsgrid.ws-r23-grammar>li{padding-block:6px}
+  .wsgrid .em-print,.wsgrid svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+.worksheet-guide{clear:both;display:grid;grid-template-columns:28% 1fr;align-items:center;gap:22px;background:var(--leaf-soft);border-radius:20px;padding:22px;margin:24px 0}
+.worksheet-guide img{width:100%;height:auto;border:1px solid var(--line2);border-radius:10px;box-shadow:var(--shadow)}
+.worksheet-guide h2{font-size:1.5rem;margin:0}
+.directory .worksheet-guide p{font-size:1rem;line-height:1.5;margin:.65em 0}
+.worksheet-guide .row-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.worksheet-guide .btn{white-space:normal;text-align:center}
+.worksheet-guide small{display:block;color:var(--soft)}
+.directory>.link+.link{margin-left:1em}
+@media (max-width:760px){
+  .worksheet-guide{grid-template-columns:1fr;padding:16px;gap:14px}
+  .worksheet-guide img{max-width:320px;justify-self:center}
+  .directory>.link+.link{margin-left:0}
+  .directory>.link{display:flex;width:fit-content}
+}
+
+/* Ten large picture or handwriting prompts must fit the shorter Letter page too. */
+@media print and (max-height:11.2in) {
+  .sheet.ws .wsgrid.young>li{min-height:67px;padding-block:4px}
+  .wsgrid.ws-trace .tr-box{width:165px}
+  .wsgrid .em-bondp .bond{width:80px}
+  .ws .ws-name{margin:10px 0}
+  .ws .wsgrid{margin-block-start:8px}
+  .ws .wsgrid+.wsgrid{margin-block-start:0}
+}
+
+@media print{
+  /* With separate answer sheets, these single-line prompts need no writing gap. */
+  .wsgrid.apart:is(.ws-m23-bar,.ws-r23-grammar,.ws-r23-parts)>li{min-height:3.2em;padding-block:5px}
+  /* Two rows with diagrams and inline working boxes can fill a page by themselves. */
+  .wsgrid:is(.ws-m46-prob,.ws-m710-trig,.ws-m710-systems):not(.apart)+.wsgrid:has(svg){break-inside:auto}
+  .wsgrid.ws-m710-systems.apart .m710-print{gap:4px}
+  .wsgrid.ws-m710-systems.apart>li{padding-block:7px}
+  .wsgrid.ws-m710-systems:not(.apart)>li{padding-block:6px}
+  .wsgrid.ws-m710-systems .workspace{min-height:92px!important}
+  .wsgrid.ws-m710-systems .m710-fig{max-height:195px}
+}

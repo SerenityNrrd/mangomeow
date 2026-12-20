@@ -6,7 +6,9 @@ import { useCopy } from '../Language'
 // Every paper has a set number: the same set number always gives the same questions, so a key printed later
 // still matches. "New questions" picks a new set. Print, or "Save as PDF" in the print dialog.
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import type { JSX } from 'preact'
+import { paperChoices, tracingPages } from '../lib/sheet-format'
+import { M, plain as mathText } from '../lessons/shs/kit'
+import { withUnit } from '../lessons/sci710/Sci'
 import { Link, go as open } from '../app'
 import { Directory } from './Directory'
 import { Bar } from '../lessons/BarLesson'
@@ -28,17 +30,16 @@ type Layout = 'sheet' | 'inline'
 /** Practice sheets stay short and on one skill: 8 big questions for the youngest, 12 from Grade 1. */
 const practiceSize = (s: Skill) => (isYoung(s.stage) ? 8 : 12)
 const sizeOf = (s: Skill, kind: Kind) => (kind === 'test' ? sizesFor(s.stage).test : practiceSize(s))
-/**
- * Room under a question to work it out, in pixels (0 = none). Every math question from Grade 4, and every
- * question with a number answer (science and senior-high calculations too) from Grade 2. More room in higher
- * grades, where problems take more steps. Reading questions get none: the answer is a letter or a word.
- */
+/** Keep calculation space with the response, including on separate answer sheets. */
 function workSpace(s: Skill, it: Item): number {
-  const g = Number(/^g(\d+)$/.exec(s.stage)?.[1] ?? 0)
-  if (g < 2) return 0
-  const needs = typeof it.answer === 'number' ? s.subject === 'math' || s.subject === 'sci' || g >= 11 : s.subject === 'math' && g >= 4
-  if (!needs) return 0
-  return g <= 3 ? 56 : g <= 6 ? 96 : g <= 10 ? 140 : 160
+  const g = Number(s.stage.slice(1))
+  if (!g || g < 2) return 0
+  if (s.subject === 'math') {
+    if (s.lesson === 'm23-bar') return 90
+    if (g <= 3) return typeof it.answer === 'number' || s.lesson === 'm23-divrem' ? 52 : 0
+    return g <= 6 ? 80 : g <= 10 ? 110 : 130
+  }
+  return typeof it.answer === 'number' && (s.subject === 'sci' || g >= 11) ? 76 : 0
 }
 
 /** A small seeded random generator, so a set number always makes the same questions. */
@@ -52,40 +53,29 @@ function itemsFor(E: Engine, skill: Skill, content: any, n: number, set: number)
   Math.random = seeded(set * 7919 + n)
   try { return E.items(skill, content, n) } finally { Math.random = real }
 }
-const newSet = () => 1000 + Math.floor(Math.random() * 9000)
+const newSet = (current = 0) => {
+  const next = 1000 + Math.floor(Math.random() * 9000)
+  return next === current ? (next === 9999 ? 1000 : next + 1) : next
+}
 
-/** The printed form of a question as plain text, to tell whether its choices carry letters (a, b, c). */
-const plain = (v: any): string => v == null || typeof v === 'boolean' ? '' : typeof v !== 'object' ? String(v) : Array.isArray(v) ? v.map(plain).join(' ') : typeof v.type === 'function' ? plain(v.type(v.props)) : plain(v.props?.children)
-/** The question as printed, in plain text. */
-const printed = (E: Engine, it: Item) => { try { return E.print ? plain(E.print(it)) : E.text(it) } catch { return E.text(it) } }
-const norm = (t: string) => t.replace(/\s+/g, '').toLowerCase()
-/**
- * A multiple-choice question whose printed form leaves its word choices out (the app shows them as buttons).
- * The worksheet adds them as lettered lines, so a paper question can always be answered. Not for Pre-K and
- * Kindergarten, whose choices are pictures a grown-up talks through.
- */
-function missingChoices(s: Skill, E: Engine, it: Item): boolean {
-  if (isYoung(s.stage) || typeof it.answer === 'number' || it.options.length < 2) return false
-  const t = norm(printed(E, it))
-  return !it.options.every(o => t.includes(norm(String(o)).slice(0, 14)))
-}
-/** The letters a printed question gives its choices ('abcd' or 'ABCD'), or null when it has none to circle. */
-function lettersOf(s: Skill, E: Engine, it: Item): string | null {
-  if (it.options.length < 2) return null
-  if (missingChoices(s, E, it)) return 'abcdefgh'.slice(0, it.options.length)
-  if (!E.print) return null
-  try {
-    const t = plain(E.print(it))
-    if (/\ba\s*\)\s/.test(t)) return 'abcdefgh'.slice(0, it.options.length)
-    if (/\bA\s*\.\s/.test(t)) return 'ABCDEFGH'.slice(0, it.options.length)
-  } catch { /* drawn choices */ }
-  return null
-}
-function keyAnswer(s: Skill, E: Engine, it: Item, lang: Lang): JSX.Element | string {
-  const at = it.options.indexOf(it.answer)
-  const letters = at >= 0 ? lettersOf(s, E, it) : null
-  if (letters) return <><b>{letters[at]}{letters === letters.toLowerCase() ? ')' : '.'}</b> {typeof it.answer === 'string' && it.answer.length > 40 ? '' : shown(it.answer, it, lang)}</>
-  return <b>{shown(it.answer, it, lang)}</b>
+function keyAnswer(lesson: string, it: Item, lang: Lang) {
+  const { letters } = paperChoices(lesson, it)
+  const label = letters[it.options.indexOf(it.answer)]
+  let answer = shown(it.answer, it, lang)
+  if (lesson === 's710-sci') answer = withUnit(it.answer, it.data.unit)
+  if (lesson.startsWith('shs-')) answer = mathText(answer)
+  if (lesson.startsWith('m46-') && typeof it.answer === 'number') {
+    answer = it.data.money ? '₱' + it.answer.toFixed(2) : answer + (it.data.suf || (it.data.unit ? ' ' + it.data.unit : ''))
+  }
+  if (lesson === 'listen' || (lesson === 'em-number' && it.data.kind === 'which') ||
+      (lesson === 'r23-sounds' && it.data.kind === 'find')) {
+    return <>{lang === 'fil' ? 'Basahin' : 'Say'} “{answer}”</>
+  }
+  if (lesson === 'er-letter-sound') return <>{it.data.start?.w ?? it.data.w} → <b>{answer}</b></>
+  if (lesson === 'er-rhyme') return <>{it.data.w} → <b>{answer}</b></>
+  if (lesson === 'em-coins' && it.data.kind === 'more') return <>{it.data.piles[it.answer].join(' + ')} = ₱{answer}</>
+  if (label && label !== answer) return <><b>{label})</b> {answer.length > 48 ? '' : answer}</>
+  return <b>{answer}</b>
 }
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i))
@@ -103,30 +93,37 @@ function traceFor(s: Skill, E: Engine, content: any, items: Item[]): string[] | 
     const picked = new Set([...new Set(items.map(it => String(it.answer).toLowerCase()))].slice(0, 6))
     return traceForms({ ...c, glyphs: c.glyphs.filter(g => picked.has(g)) })
   }
-  if (Array.isArray(content?.letters)) return content.letters.flatMap((x: { l: string }) => [capital(x.l), x.l])
+  if (s.lesson === 'er-letter-name' || s.lesson === 'er-letter-sound') return content.letters.flatMap((x: { l: string }) => [capital(x.l), x.l])
   if (s.lesson === 'em-count' && typeof content?.max === 'number') return content.max <= 10 ? range(1, content.max) : range(11, content.max)
   if (s.lesson === 'em-number') return range(0, 9)
   return null
 }
 
-/** The tracing page: how to read it, then one row on the writing lines for each letter or numeral. */
-function TracePage({ forms, skill, set }: { forms: string[]; skill: Skill; set: number }) {
-  const { tr, skillTitle, gradeName } = useCopy()
+function PaperHeader({ skill, set, title, identify = true }: { skill: Skill; set: number; title: string; identify?: boolean }) {
+  const { tr, gradeName, skillTitle } = useCopy()
   return (
-    <article class="sheet ws tr-page">
-      <header class="sheet-head"><b>{tr('Tracing page', 'Pahina sa pagbakat')}</b><span>{gradeName(skill.stage)} · {skillTitle(skill)} {tr('· Set', '· Serye')} {set}</span></header>
-      <div class="sigs">{[tr('Name', 'Pangalan'), tr('Date', 'Petsa')].map(l => <div class="sig" key={l}><span /><small>{l}</small></div>)}</div>
-      <h2>{tr('Trace, then write it on your own. Bakasin, saka isulat nang mag-isa.', 'Bakasin, saka isulat nang mag-isa.')}</h2>
-      <p class="tr-how">
-        <span><i>1</i> {tr('Start at stroke 1, then 2. Unahin ang 1, saka 2.', 'Unahin ang guhit 1, saka ang 2.')}</span>
-        <span><i class="dot" /> {tr('Put your pencil on the dot. Ilagay ang lapis sa tuldok.', 'Ilagay ang lapis sa tuldok.')}</span>
-        <span>{tr('Follow the arrows, then write it alone in the empty boxes. Sundan ang palaso, saka isulat sa kahong walang laman.', 'Sundan ang mga palaso, saka isulat nang mag-isa sa mga kahong walang laman.')}</span>
-      </p>
-      <div class="tr-rows">{forms.map(g => <TraceRow key={g} text={g} />)}</div>
-      <p class="note">{tr('Grown-up: sit beside the child for the first row and watch where they start. Say the name as they write ("capital M, small m"). Short daily practice is better than a long page at once.', 'Sa nakatatanda, samahan ang bata sa unang hanay at tingnan kung saan siya nagsisimula. Sabihin ang pangalan habang nagsusulat siya (“malaking M, maliit na m”). Mas mabuti ang maikling pagsasanay araw-araw kaysa isang mahabang gawain.')}</p>
-      <p class="sheet-foot">{tr('MangoMeow · Tracing page · Set', 'MangoMeow · Pahina sa pagbakat · Serye')} {set} {tr('· free learning for Filipino children ·', '· libreng pag-aaral para sa mga batang Pilipino ·')} {location.host}/learn</p>
-    </article>
+    <>
+      <header class="sheet-head">
+        <div><span>{gradeName(skill.stage)} · {title}</span><b>{skillTitle(skill)}</b></div>
+        <div class="ws-set"><span>MangoMeow</span><strong>{tr('Set', 'Serye')} {set}</strong></div>
+      </header>
+      {identify && <div class="ws-name"><span>{tr('Name', 'Pangalan')}</span><span>{tr('Date', 'Petsa')}</span></div>}
+    </>
   )
+}
+
+function TracePage({ forms, skill, set }: { forms: string[]; skill: Skill; set: number }) {
+  const { tr } = useCopy()
+  const pages = tracingPages(forms)
+  return <>{pages.map((rows, i) => (
+    <article key={i} class="sheet ws tr-page">
+      <PaperHeader skill={skill} set={set} title={tr('Tracing', 'Pagbakat') + (pages.length > 1 ? ' · ' + (i + 1) + '/' + pages.length : '')} />
+      <h2>{tr('Trace, then write on your own. Bakasin, saka isulat nang mag-isa.', 'Bakasin, saka isulat nang mag-isa.')}</h2>
+      <p class="note">{tr('Start at each dot. Follow the numbered arrows, trace the dotted shapes and fill the two empty boxes.', 'Magsimula sa bawat tuldok. Sundan ang mga palaso ayon sa bilang, bakasin at isulat sa dalawang kahon.')}</p>
+      <div class="tr-rows">{rows.map(g => <TraceRow key={g} text={g} />)}</div>
+      <p class="note">{tr('Grown-ups, say each letter or number together. Let the child circle their best try in each row.', 'Sabihin nang sabay ang titik o bilang. Ipabilog sa bata ang pinakamahusay niyang sulat sa bawat hanay.')}</p>
+    </article>
+  ))}</>
 }
 
 /** Writing lines for one answer on the spelling test: top, dashed middle, base. */
@@ -164,8 +161,8 @@ export function Worksheet() {
   const items = useMemo(() => (skill && E && content && set ? itemsFor(E, skill, content, sizeOf(skill, kind), set) : []), [content, id, kind, set])
 
   if (!skill || !E) return <Directory paper />
-  const directions = tr(E.sheet.how, filDirections[skill.lesson!] ?? E.sheet.how)
-  const n = sizeOf(skill, kind)
+  const lesson = skill.lesson!
+  const n = items.length || sizeOf(skill, kind)
   const pass = passOf(n)
   const title = kind === 'test' ? tr('Unit test', 'Pagsusulit sa aralin') : tr('Practice sheet', 'Pagsasanay')
   // Only the bar model lessons have a word problem to draw; it goes on the practice sheet.
@@ -180,9 +177,34 @@ export function Worksheet() {
   const traceOnly = !!trace && E.sheet.form === 'trace'
   const spell = E.sheet.form === 'spell'
   const apart = layout === 'sheet'
-  const work = !apart && items.some(it => workSpace(skill, it) > 0)
-  const grid = 'wsgrid' + ((E.sheet.blank || apart) && !work ? '' : ' one') + (older ? ' older' : '') + (work ? ' work' : '')
-  const head = <header class="sheet-head"><b>{view === 'key' ? tr('Answer key', 'Susi sa pagwawasto') : title}</b><span>{gradeName(skill.stage)} · {skillTitle(skill)} {tr('· Set', '· Serye')} {set}</span></header>
+  const choices = items.map(it => paperChoices(lesson, it))
+  const allChoices = choices.length > 0 && choices.every(c => c.letters)
+  const someChoices = choices.some(c => c.letters)
+  const young = isYoung(skill.stage)
+  const isReading = skill.subject === 'read' || skill.subject === 'fil'
+  const single = young && !['trace', 'phonics'].includes(lesson) || lesson === 'listen' ||
+    isReading && /^(r23-(grammar|parts|passage)|r46-|r710-|shs-)/.test(lesson) ||
+    skill.subject === 'sci' || ['m23-bar', 'shs-abstract', 'shs-logic', 'shs-bank', 'shs-stats'].includes(lesson)
+  const grid = ['wsgrid', 'ws-' + lesson, single ? 'one' : '', young ? 'young' : older ? 'older' : '',
+    skill.stage === 'g1' ? 'first' : '', apart ? 'apart' : ''].join(' ')
+  // Group the final two rows to keep one question from spilling onto a page alone.
+  const tail = single ? 2 : (n % 2 ? 3 : 4)
+  const split = Math.max(0, n - tail)
+  const directions = allChoices && (isReading || lesson === 'shs-logic' || lesson === 'shs-abstract' || lesson === 'shs-bank')
+    ? tr(lesson.includes('passage') ? 'Read each passage and choose the best answer.' : 'Choose the best answer for each question.',
+      lesson.includes('passage') ? 'Basahin ang bawat teksto at piliin ang pinakaangkop na sagot.' : 'Piliin ang pinakaangkop na sagot sa bawat tanong.')
+    : tr(E.sheet.how, filDirections[lesson] ?? E.sheet.how)
+  const answerHow = young || lesson === 'listen'
+    ? tr('Grown-ups, record each response on the answer sheet.', 'Sa nakatatanda, itala ang bawat sagot sa sagutang papel.')
+    : allChoices ? tr('Circle one letter per question on the answer sheet.', 'Bilugan ang isang titik bawat tanong sa sagutang papel.')
+    : someChoices ? tr('On the answer sheet, circle a letter or write your answer on the line.', 'Sa sagutang papel, bilugan ang titik o isulat ang sagot sa guhit.')
+    : tr('Write your answers on the separate answer sheet.', 'Isulat ang mga sagot sa hiwalay na sagutang papel.')
+  // Split long sets into balanced, identified sheets rather than stranding a row on its own.
+  const hasWork = items.some(it => workSpace(skill, it))
+  const answerPages = Math.ceil(n / (hasWork ? 12 : 26))
+  const perPage = 2 * Math.ceil(n / (2 * answerPages))
+  const head = <PaperHeader skill={skill} set={set} title={view === 'key' ? tr('Answer key', 'Susi sa pagwawasto') + ' · ' + title : title} identify={view !== 'key'} />
+  const rules = kind === 'test' && <p class="wsrules"><span>{tr('Work on your own.', 'Sagutan nang mag-isa.')}</span><span class="score">{tr('Score', 'Iskor')} ______ / {n}</span></p>
   return (
     <section class="band printable"><div class="wrap">
       <div class="noprint">
@@ -207,12 +229,12 @@ export function Worksheet() {
         )}
         <p>{view === 'key'
           ? tr(`The answers to ${title.toLowerCase()} set ${set}. Print it for yourself, apart from the learners' copies.`, `Mga sagot sa ${title.toLowerCase()}, serye ${set}. I-print nang hiwalay sa mga kopya ng mga mag-aaral.`)
-          : traceOnly ? tr(`Set ${set}. A page of letters to trace on writing lines, with stroke numbers and arrows.`, `Serye ${set}. Mga titik na babakasin sa mga guhit, na may bilang at palaso.`)
+          : traceOnly ? tr(`Set ${set}. Follow the numbered arrows to trace each row.`, `Serye ${set}. Sundan ang mga palaso upang bakasin ang bawat hanay.`)
             : spell ? tr(`Set ${set}. The answer key lists the words for the grown-up to read aloud. Keep the set number to print a matching key later.`, `Serye ${set}. Nasa susi sa pagwawasto ang mga salitang babasahin ng nakatatanda. Tandaan ang numero ng serye para ma-print ang katugmang susi.`)
-              : tr(`Set ${set}. The answer key is printed on its own: tap "Answer key" above. Keep the set number to print a matching key later.`, `Serye ${set}. Pindutin ang “Susi sa pagwawasto” para i-print ito nang hiwalay. Tandaan ang numero ng serye para ma-print ang katugmang susi.`)}{view === 'paper' && trace && !traceOnly && tr(' A tracing page for the same letters or numbers comes after the questions.', ' Kasunod ng mga tanong ang pahina sa pagbakat ng parehong titik o numero.')}</p>
+              : tr(`Set ${set}. The answer key is printed on its own: tap "Answer key" above. Keep the set number to print a matching key later.`, `Serye ${set}. Pindutin ang “Susi sa pagwawasto” para i-print ito nang hiwalay. Tandaan ang numero ng serye para ma-print ang katugmang susi.`)}{view === 'paper' && trace && !traceOnly && tr(' Tracing practice follows the questions.', ' Kasunod ng mga tanong ang pagsasanay sa pagbakat.')}</p>
         <div class="row-actions">
           <button class="btn" disabled={!items.length} onClick={() => { try { print() } catch { /* printing blocked */ } }}>{view === 'key' ? tr('Print answer key', 'I-print ang susi sa pagwawasto') : tr(`Print ${title.toLowerCase()}${apart ? ' and answer sheet' : ''}`, `I-print ang ${title.toLowerCase()}${apart ? ' at sagutang papel' : ''}`)}</button>
-          <button class="btn alt" onClick={() => go({ set: newSet(), view: 'paper' })}>{tr('New questions', 'Mga bagong tanong')}</button>
+          <button class="btn alt" onClick={() => go({ set: newSet(set), view: 'paper' })}>{tr('New questions', 'Mga bagong tanong')}</button>
           <Link href={`/plan?unit=${skill.id}`} class="btn alt">{tr('Lesson plan', 'Plano ng aralin')}</Link>
           <Link href="/worksheet" class="btn alt">{tr('All units', 'Lahat ng aralin')}</Link>
         </div>
@@ -221,70 +243,98 @@ export function Worksheet() {
       {items.length > 0 && (view === 'paper' ? (traceOnly ? <TracePage forms={trace!} skill={skill} set={set} /> : spell ? (
         <article class="sheet ws">
           {head}
-          <div class="sigs">{[tr('Name', 'Pangalan'), tr('Date', 'Petsa')].map(l => <div class="sig" key={l}><span /><small>{l}</small></div>)}</div>
-          {kind === 'test' && <p class="wsrules"><span>{tr('No hints. Work on your own.', 'Walang pahiwatig. Sagutan nang mag-isa.')}</span><span class="score">{tr('Score: ______ /', 'Iskor ______ /')} {n}</span></p>}
+          {rules}
           <h2>{directions}</h2>
           <p class="note">{tr('The grown-up reads each word from the answer key: the word, a short sentence with it, then the word again.', 'Babasahin ng nakatatanda ang bawat salita mula sa susi sa pagwawasto, isang maikling pangungusap na gamit ito, saka muli ang salita.')}</p>
           <ol class="sp-test">{items.map((_, i) => <li key={i}><b>{i + 1}.</b><SpellLine /></li>)}</ol>
-          <p class="sheet-foot">MangoMeow · {title} {tr('· Set', '· Serye')} {set} {tr('· free learning for Filipino children ·', '· libreng pag-aaral para sa mga batang Pilipino ·')} {location.host}/learn</p>
         </article>
       ) : (
         <>
         <article class="sheet ws">
           {head}
-          <div class="sigs">{[tr('Name', 'Pangalan'), tr('Date', 'Petsa')].map(l => <div class="sig" key={l}><span /><small>{l}</small></div>)}</div>
-          {kind === 'test' && <p class="wsrules"><span>{tr('No hints. Work on your own.', 'Walang pahiwatig. Sagutan nang mag-isa.')}{work ? tr(' Show your working.', ' Ipakita ang solusyon.') : ''}</span><span class="score">{tr('Score: ______ /', 'Iskor ______ /')} {n}</span></p>}
+          {!apart && rules}
           {story && (
             <>
-              <h2>{tr('1. Draw it. Iguhit.', '1. Iguhit.')}</h2>
+              <h2>{tr('Use the bar model. Gamitin ang modelong bar.', 'Gamitin ang modelong bar.')}</h2>
               <p>{tr(`${story.en} ${story.fil}`, skill.lesson === 'bar-add'
                 ? `May ${story.a} mangga si Ana. Binigyan siya ni Lola ng ${story.b} pa. Ilan lahat?`
                 : `May ${story.a} mangga. Kumain si Kuya ng ${story.b}. Ilan ang natira?`)}</p>
               <p>{tr('Look at the bar model. Write the number sentence and the answer.', 'Tingnan ang modelong bar. Isulat ang pangungusap na pamilang at ang sagot.')}</p>
-              <div class="wsbar"><Bar a={story.a} b={story.b} add={skill.lesson === 'bar-add'} whole="?" /></div>
+              <div class="wsbar"><Bar a={story.a} b={story.b} add={skill.lesson === 'bar-add'} whole={lesson === 'bar-add' ? '?' : String(story.a)} /></div>
               <p class="wsline">_____ {skill.lesson === 'bar-add' ? '+' : '−'} _____ = _____</p>
             </>
           )}
-          <h2>{story ? 2 : 1}. {directions}</h2>
-          {apart && <p class="wsrules apart">{tr('Write your answers on the answer sheet, the page after the questions. Isulat ang sagot sa answer sheet.', 'Isulat ang mga sagot sa sagutang papel na kasunod ng mga tanong.')}</p>}
-          <ol class={grid}>{items.map((it, i) => <li key={i}>{E.print ? E.print(it, lang) : E.text(it)}{missingChoices(skill, E, it) && <span class="printopts">{it.options.map((o, j) => <span key={j}>{'abcdefgh'[j]}) {shown(o, it, lang)}</span>)}</span>} {!apart && E.sheet.blank && <span class="blank" />}{!apart && workSpace(skill, it) > 0 && <span class="workspace" aria-hidden="true" style={{ height: workSpace(skill, it) + 'px' }}><small>{tr('Work it out here', 'Dito gawin ang solusyon')}</small></span>}</li>)}</ol>
-          {words && (
-            <>
-              <h2>{story ? 3 : 2}{tr('. Read these words to a grown-up. Basahin sa isang nakatatanda.', '. Basahin ang mga salitang ito sa isang nakatatanda.')}</h2>
-              <p class="wswords">{words.join('   ')}</p>
-              <p class="note">{tr('Grown-up: tick each word read correctly.', 'Sa nakatatanda, lagyan ng tsek ang bawat salitang nabasa nang tama.')} {Math.ceil((words.length * MASTERED) / 100)} {tr('of', 'sa')} {words.length} {tr('is the goal for this step.', 'ang layunin sa hakbang na ito.')}</p>
-            </>
-          )}
-          <p class="sheet-foot">MangoMeow · {title} {tr('· Set', '· Serye')} {set} {tr('· free learning for Filipino children ·', '· libreng pag-aaral para sa mga batang Pilipino ·')} {location.host}/learn</p>
-        </article>
-        {apart && (
-          <article class="sheet ws answers">
-            <header class="sheet-head"><b>{tr('Answer sheet', 'Sagutang papel')}</b><span>{gradeName(skill.stage)} · {skillTitle(skill)} · {title} {tr('· Set', '· Serye')} {set}</span></header>
-            <div class="sigs">{[tr('Name', 'Pangalan'), tr('Date', 'Petsa')].map(l => <div class="sig" key={l}><span /><small>{l}</small></div>)}</div>
-            {kind === 'test' && <p class="wsrules"><span>{tr('Circle the letter, or write the answer in the box.', 'Bilugan ang titik o isulat ang sagot sa kahon.')}</span><span class="score">{tr('Score: ______ /', 'Iskor ______ /')} {n}</span></p>}
-            <ol class="ansgrid">{items.map((it, i) => {
-              const letters = lettersOf(skill, E, it), room = workSpace(skill, it)
+          <h2>{directions}</h2>
+          {apart ? <p class="ws-instruction">{answerHow}</p> : someChoices &&
+            <p class="ws-instruction">{tr('For questions with choices, circle the correct letter.', 'Kung may pagpipilian, bilugan ang tamang titik.')}</p>}
+          {[0, split].map(start => (
+            <ol key={start} start={start + 1} class={grid} role="list">{items.slice(start, start ? n : split).map((it, index) => {
+              const i = start + index
+              const { letters, append } = choices[i]
+              const room = apart ? 0 : workSpace(skill, it)
+              const blank = !apart && E.sheet.blank && !letters && !(lesson === 'em-coins' && it.data.kind !== 'total')
+              const longest = Math.max(...it.options.map(o => shown(o, it, lang).length))
+              const options = longest > (single ? 38 : 17) ? 'long' : longest <= (single ? 14 : 7) ? 'short' : ''
+              const first = it.data.first && (lesson.includes('passage') || it.data.lines)
+              const next = first ? items.findIndex((next, j) => j > i && next.data.first) : -1
+              const last = next < 0 ? n : next
               return (
-                <li key={i} class={room ? 'big' : ''}>
-                  <b class="num">{i + 1}</b>
-                  {letters
-                    ? <span class="bubbles">{[...letters].map(l => <span key={l} class="bubble">{l}</span>)}</span>
-                    : <span class="ansline" />}
-                  {room > 0 && <span class="workspace" aria-hidden="true" style={{ height: room + 'px' }}><small>{tr('Work it out here', 'Dito gawin ang solusyon')}</small></span>}
+                <li key={i} class={options + (first ? ' passage' : '')}>
+                  {first && <small class="ws-range">{last === i + 1 ? tr('Question', 'Tanong') : tr('Questions', 'Mga tanong')} {i + 1}{last > i + 1 && '–' + last}</small>}
+                  <b class="ws-num">{i + 1}.</b>
+                  <div class="ws-body">
+                    <div class="ws-prompt">
+                      {E.print ? E.print(it, lang) : E.text(it)}
+                      {append && <span class="printopts">{it.options.map((o, j) => (
+                        <span key={j}>{letters[j]}) {lesson.startsWith('shs-') ? <M s={shown(o, it, lang)} /> : shown(o, it, lang)}</span>
+                      ))}</span>}
+                    </div>
+                    {blank && <span class="blank" />}
+                    {room > 0 && <span class="workspace" aria-hidden="true" style={{ minHeight: room + 'px' }} />}
+                  </div>
                 </li>
               )
             })}</ol>
-            <p class="sheet-foot">{tr('MangoMeow · Answer sheet ·', 'MangoMeow · Sagutang papel ·')} {title} {tr('· Set', '· Serye')} {set}</p>
+          ))}
+          {words && (
+            <div class="ws-reading">
+              <h2>{tr('Read these words to a grown-up. Basahin sa isang nakatatanda.', 'Basahin ang mga salitang ito sa isang nakatatanda.')}</h2>
+              <div class="wswords">{words.map((word, i) => <span key={i}>{word}</span>)}</div>
+              <p class="note">{tr('Grown-ups, tick each word read correctly.', 'Sa nakatatanda, lagyan ng tsek ang bawat salitang nabasa nang tama.')} {tr('Goal', 'Layunin')} {Math.ceil((words.length * MASTERED) / 100)} / {words.length}</p>
+            </div>
+          )}
+        </article>
+        {apart && Array.from({ length: answerPages }, (_, page) => (
+          <article class="sheet ws ws-answers" key={page}>
+            <PaperHeader skill={skill} set={set} title={tr('Answer sheet', 'Sagutang papel') + ' · ' + title + (answerPages > 1 ? ' · ' + (page + 1) + '/' + answerPages : '')} />
+            {page === 0 && rules}
+            <p class="ws-instruction">{answerHow}</p>
+            <ol class={'ansgrid' + (n > 20 && !hasWork ? ' compact' : '')} role="list" start={page * perPage + 1}>
+              {items.slice(page * perPage, (page + 1) * perPage).map((it, offset) => {
+                const i = page * perPage + offset
+                const { letters } = choices[i]
+                const room = Math.min(workSpace(skill, it), perPage > 10 ? 64 : perPage > 8 ? 92 : 120)
+                return (
+                  <li key={i}>
+                    <b class="ws-num">{i + 1}.</b>
+                    {letters
+                      ? <span class="bubbles">{[...letters].map(l => <span key={l} class="bubble">{l}</span>)}</span>
+                      : <span class="ansline" />}
+                    {room > 0 && <span class="workspace" aria-hidden="true" style={{ minHeight: room + 'px' }} />}
+                  </li>
+                )
+              })}
+            </ol>
           </article>
-        )}
+        ))}
         {trace && <TracePage forms={trace} skill={skill} set={set} />}
         </>
       )) : (
         <article class="sheet ws wskey">
           {head}
-          {story && <p><b>1.</b> {skill.lesson === 'bar-add' ? `${story.a} + ${story.b} = ${story.a + story.b}` : `${story.a} − ${story.b} = ${story.a - story.b}`}</p>}
+          {story && <p><b>{tr('Bar model', 'Modelong bar')}</b> · {skill.lesson === 'bar-add' ? `${story.a} + ${story.b} = ${story.a + story.b}` : `${story.a} − ${story.b} = ${story.a - story.b}`}</p>}
           {traceOnly ? (
-            <p>{tr('No answers to mark on a tracing page. Look at each row with the child: did each stroke start at its dot, and go the way of its arrow? Does the letter sit on the base line? Circle the best one in each row together.', 'Walang sagot na mamarkahan sa pahina sa pagbakat. Tingnan ang bawat hanay kasama ng bata. Nagsimula ba sa tuldok at sumunod sa palaso ang bawat guhit? Nasa guhit sa ibaba ba ang titik? Bilugan ang pinakamahusay sa bawat hanay.')}</p>
+            <p>{tr('No answers to mark on a tracing page. Look at each row with the child: did each stroke start at its dot, and go the way of its arrow? Does the letter or number sit on the baseline? Circle the best one in each row together.', 'Walang sagot na mamarkahan sa pahina sa pagbakat. Tingnan ang bawat hanay kasama ng bata. Nagsimula ba sa tuldok at sumunod sa palaso ang bawat guhit? Nasa guhit sa ibaba ba ang titik o bilang? Bilugan ang pinakamahusay sa bawat hanay.')}</p>
           ) : spell ? (
             <>
               <p>{tr('Read each word aloud, say it in a short sentence of your own, then say it once more. Give time to write before the next word. A word is right only if every letter is right.', 'Basahin ang bawat salita nang malakas, gamitin ito sa maikling pangungusap, saka ulitin ang salita. Hintaying matapos ang pagsulat bago magpatuloy. Dapat tama ang lahat ng titik.')}</p>
@@ -293,14 +343,14 @@ export function Worksheet() {
           ) : E.sheet.form === 'trace' ? (
             <ol class="keygrid">{items.map((it, i) => <li key={i}>{tr('Say:', 'Sabihin')} <b>{formName(String(it.answer), lang)}</b></li>)}</ol>
           ) : (
-            <ol class="keygrid">{items.map((it, i) => <li key={i}>{E.sheet.blank || E.print ? keyAnswer(skill, E, it, lang) : <>{tr('Read aloud:', 'Basahin nang malakas')} {keyAnswer(skill, E, it, lang)}</>}</li>)}</ol>
+            <ol class="keygrid">{items.map((it, i) => <li key={i}>{keyAnswer(lesson, it, lang)}</li>)}</ol>
           )}
           {trace && !traceOnly && <p>{tr('The tracing page has no answers to mark: check that each stroke starts at its dot and follows its arrow.', 'Walang sagot na mamarkahan sa pahina sa pagbakat. Tingnan kung nagsisimula sa tuldok at sumusunod sa palaso ang bawat guhit.')}</p>}
-          {!traceOnly && <><p><b>{pass} {tr('or more of', 'o higit pa sa')} {n} {tr('right:', 'ang tama,')}</b> {kind === 'test' ? tr('passed, ready for the next unit.', 'pumasa na at handa sa susunod na aralin.') : tr('ready for the unit test.', 'handa sa pagsusulit sa aralin.')} {kind === 'test' && <>{Math.ceil((n * MASTERED) / 100)} {tr('or more is mastered.', 'o higit pa, bihasa na.')}</>}</p>
-          <p>{spell ? tr(`Fewer than ${pass}: go over the missed words with "look, say, cover, write, check", then ${kind === 'test' ? 'take a new set of the test' : 'try a new practice sheet'}.`, `Kung kulang sa ${pass}, balikan ang mga salitang mali ang baybay. Tingnan, bigkasin, takpan, isulat at suriin. Pagkatapos, ${kind === 'test' ? 'kumuha ng bagong pagsusulit' : 'sumubok ng bagong pagsasanay'}.`) : kind === 'test'
-            ? tr(`Fewer than ${pass}: go over the missed questions${isYoung(skill.stage) || /^g[1-3]$/.test(skill.stage) ? ' with real objects (bottle caps, sticks, mangoes) first' : ' with a worked example'}, practice, then take a new set of the test.`, `Kung kulang sa ${pass}, balikan ang mga maling sagot ${isYoung(skill.stage) || /^g[1-3]$/.test(skill.stage) ? 'gamit muna ang mga bagay (takip ng bote, patpat, mangga)' : 'gamit ang halimbawang may solusyon'}. Magsanay at kumuha ng bagong pagsusulit.`)
-            : tr(`Fewer than ${pass}: go over the missed ones${isYoung(skill.stage) || /^g[1-3]$/.test(skill.stage) ? ' with real objects first' : ' together'}, then try a new practice sheet.`, `Kung kulang sa ${pass}, balikan ang mga maling sagot ${isYoung(skill.stage) || /^g[1-3]$/.test(skill.stage) ? 'gamit muna ang mga bagay' : 'nang magkasama'} at kumuha ng bagong pagsasanay.`)}</p></>}
-          <p class="sheet-foot">{tr('MangoMeow · Answer key ·', 'MangoMeow · Susi sa pagwawasto ·')} {title} {tr('· Set', '· Serye')} {set} {tr('· for the teacher or grown-up', '· para sa guro o nakatatanda')}</p>
+          {!traceOnly && (kind === 'test' ? (
+            <p><b>{tr('Moving on', 'Pag-usad')}</b> · {tr(`Record the set number. The learner needs ${n} out of ${n} on two different unit tests. Review missed questions and try a new set. Paper scores stay on paper.`, `Itala ang numero ng serye. Kailangang tama ang lahat ng ${n} sagot sa dalawang magkaibang pagsusulit. Balikan ang mga mali at subukan ang bagong serye. Sa papel lang itatala ang iskor.`)}</p>
+          ) : (
+            <p>{tr(`With ${pass} or more of ${n} correct, try the unit test. Otherwise, review missed ${spell ? 'words' : 'questions'} together and try a new set.`, `Kapag tama ang ${pass} o higit pa sa ${n}, subukan ang pagsusulit. Kung kulang, balikan ang mga mali at subukan ang bagong serye.`)}</p>
+          ))}
         </article>
       ))}
     </div></section>

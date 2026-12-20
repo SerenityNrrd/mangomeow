@@ -298,6 +298,6 @@ export const statsEngine = build({
   show: (v, it) => (typeof v === 'number' ? ((it.data as D).pct ? `${num(v)}%` : num(v)) : v),
   print: it => {
     const d = it.data as D
-    return <span class="shs-print">{d.graph ? <><Table cap={d.graph.title} head={d.graph.cats} rows={[d.graph.vals]} /><span>{d.ctx} {d.ask}</span></> : <span>{dataText(d)} <M s={d.ask} /></span>}</span>
+    return <span class="shs-print">{d.graph ? <><b>{d.graph.title}</b><Table head={d.graph.cats} rows={[d.graph.vals]} /><span>{d.ctx} {d.ask}</span></> : <span>{dataText(d)} <M s={d.ask} /></span>}</span>
   },
 })

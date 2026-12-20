@@ -13,7 +13,7 @@ The map runs from age 3 (Pre-K1) through Grade 12. Each stage lists its learning
 Key decisions in this version:
 
 - **DepEd alignment first.** Competencies follow MATATAG (K to 10) and the Strengthened Senior High School curriculum (Grades 11 to 12), so teachers like Ant can use the materials in class without translation.
-- **Mastery, not seat time.** A unit is passed at 80% and mastered at 90%. A placement test lets a learner skip ahead. (Thresholds are a proposal, to be tuned with teachers.)
+- **Mastery, not seat time.** Two different perfect tests complete a unit. The quick check can skip instruction. (Thresholds are a proposal, to be tuned with teachers.)
 - **Original content, open sources.** We write our own lessons and adapt openly licensed material (CC BY) with attribution. We do not copy Singapore Math textbooks or Hooked on Phonics, which are proprietary; we use their published methods, which anyone may use.
 - **Bilingual.** Filipino and English are the languages of instruction from Kindergarten, matching current law, with regional-language glossaries as a later add-on.
 
@@ -56,23 +56,17 @@ Every subject is a ladder of small units, and a learner climbs it at their own p
 1. **Quick check** (pre-test, 5 items). Score 90% or more and the learner may skip straight to the unit test.
 2. **Learn.** Short animated lesson with a MangoMeow character, Concrete → Pictorial → Abstract for math.
 3. **Practice.** Auto-graded items, instant feedback, hints that show the picture or model again.
-4. **Unit test** (10 to 15 items, fresh items each attempt). 80% = passed and the next unit unlocks. 90% = mastered.
-5. **Below 80%.** The system points to the exact items missed, assigns a short reteach lesson, and allows a retry after practice.
+4. **Unit tests** have 10, 15, 20 or 25 items by grade. Two different complete tests with all first answers correct open the next unit in that subject.
+5. **Any miss** leads to a review of the missed items. The learner can retry and keeps earlier perfect tests.
 6. **Spaced review.** Mastered skills come back in mixed review at about 1, 7 and 30 days so they stick.
 
 **Placement.** A new learner takes an adaptive placement test per subject (about 20 minutes). It starts at their age's grade level and moves down or up until it finds the first unit they have not mastered. *(Not built yet.)*
 
 **Grade-level gate.** At the end of each grade band, a cumulative test (30 to 40 items, mixed units) confirms readiness for the next band. This is also the report a parent or teacher can show the school. *(Not built yet.)*
 
-**What we track per learner:** units passed and mastered, scores per attempt, time on task, last active date, and skills overdue for review. Teachers see a class view: who is stuck, on which unit, and for how long.
+**Progress reporting** shows recent accuracy and the count of distinct perfect unit tests, up to two. Only a complete in-app unit test counts towards unlocking. Paper assessments are tracked separately. Warm-ups, extra practice, weekly tests and reviews cannot open or relock a unit.
 
-| Level | Score on unit test | What happens |
-| --- | --- | --- |
-| Not yet | under 80% | Reteach + practice, then retry |
-| Passed | 80% to 89% | Next unit unlocks; skill goes into spaced review |
-| Mastered | 90% to 100% | Next unit unlocks; suggest "try the next level up" |
-
-The 80% and 90% thresholds follow common mastery-learning practice; set them with Ant and other teachers after a pilot.
+**Year-round pacing** uses Monday through Friday for five linked sessions. Saturday and Sunday are optional. Each week focuses on one unit and rotates through the subjects in grade order. When all units have appeared, they return with different sets and extension tasks. The calendar is a planning aid. A learner who needs more time continues with the current unit, and can take extra rounds at any time.
 
 ## How we teach math and reading
 
