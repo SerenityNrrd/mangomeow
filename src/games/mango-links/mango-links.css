@@ -1,0 +1,193 @@
+/* Keep the extra Games link clear of the wordmark and the language switcher. */
+.mast nav:has(a[href="/games/mango-links"]) { gap: clamp(.8rem, 1.65vw, 1.7rem); margin-right: 0 }
+@media (max-width: 1210px) {
+  .mast nav:has(a[href="/games/mango-links"]) { display: none }
+  .mast:has(a[href="/games/mango-links"]) .menu { display:grid; place-items:center; min-width:44px }
+}
+
+.ml-game {
+  --case:#123f40;
+  --rim:#092d31;
+  --digit:#132f32;
+  --board-size:clamp(340px, 57svh, 450px);
+  width:min(90%, calc(var(--board-size) + 465px));
+  min-height:calc(100svh - 85px);
+  margin-inline:auto;
+  padding:1.6rem 0 2rem;
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) var(--board-size);
+  gap:clamp(1.5rem, 5vw, 5rem);
+  align-items:center;
+  text-align:center;
+}
+.ml-guide { display:grid; justify-items:center; gap:1.4rem }
+.ml-heading { display:flex; flex-direction:column; align-items:center }
+.ml-heading h1 { font:800 clamp(2.8rem, 5vw, 4.3rem)/.98 var(--title); letter-spacing:-.04em; margin:0 }
+.ml-byline { font:700 1.8rem/1 var(--notes); color:var(--leaf); margin:.25rem 0 .45rem; transform:rotate(-4deg) }
+.ml-zora { position:relative; width:90%; max-width:320px; aspect-ratio:340/210; color:var(--leaf); margin-bottom:.6rem }
+.ml-zora > svg:first-child { width:100%; display:block }
+.ml-zora .sketch { position:absolute; width:66%; bottom:0; left:17% }
+.ml-zora .mango { position:absolute; width:17%; height:auto; left:5%; top:3%; rotate:-20deg }
+.ml-help { display:inline-flex; align-items:center; gap:.5em; min-height:44px; border:0; background:none; color:var(--leaf-deep); font:600 1rem var(--display) }
+.ml-help span:first-child { display:grid; place-items:center; width:1.5em; height:1.5em; border:2px solid; border-radius:50%; line-height:1 }
+.ml-help:hover span:last-child { text-decoration:underline; text-underline-offset:4px }
+.ml-scores { display:grid; grid-template-columns:repeat(3,1fr); width:100%; margin:0; padding:.75rem .25rem; background:var(--pale); border-block:2px dashed var(--line2) }
+.ml-scores div+div { border-left:1px solid var(--line2) }
+.ml-scores dt { color:var(--soft); font-size:.93rem; font-weight:550 }
+.ml-scores dd { display:flex; align-items:center; justify-content:center; margin:0; gap:.1em; font:800 1.9rem/1.25 var(--title); letter-spacing:-.015em; font-variant-numeric:tabular-nums }
+.ml-scores dd:has(.mango) { color:var(--amber) }
+.ml-tip { margin:0; min-height:3em; font:550 1.12rem/1.5 var(--display); max-width:30ch; text-wrap:balance }
+.ml-frame { padding:2%; background:var(--case); border-radius:6%; border:2px solid var(--rim); box-shadow:0 5px var(--rim), inset 0 3px #ffffff40; overflow:hidden }
+.ml-grid { position:relative; display:grid; grid-template-columns:repeat(5, 1fr); grid-template-rows:repeat(6, 1fr); aspect-ratio:5/6; container-type:inline-size; touch-action:pinch-zoom; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent }
+.ml-tile { display:grid; position:relative; place-items:center; color:var(--digit); border:0; background:none; padding:0; min-height:0; aspect-ratio:1; cursor:grab; border-radius:20%; scroll-margin-block:1rem }
+.ml-tile:active { cursor:grabbing }
+.ml-tile:focus-visible { outline:3px solid white; outline-offset:-1px; z-index:3 }
+.ml-tile:focus-visible .ml-key { outline:3px solid #091c26; outline-offset:-4px }
+.ml-game [data-tone="0"] { --tile:#ffda63 }
+.ml-game [data-tone="1"] { --tile:#89e1c3 }
+.ml-game [data-tone="2"] { --tile:#ff9b83 }
+.ml-game [data-tone="3"] { --tile:#a9ccff }
+.ml-game [data-tone="4"] { --tile:#dcafff }
+.ml-game [data-tone="5"] { --tile:#bcdf73 }
+.ml-game [data-tone="6"] { --tile:#ffb8d8 }
+.ml-game [data-tone="7"] { --tile:#ffb561 }
+.ml-key, .ml-example b {
+  display:grid; place-items:center; width:90%; height:90%; position:relative; border-radius:22%;
+  background:var(--tile); box-shadow:inset 0 -.95cqw #0d222633,inset 0 .6cqw #ffffff5c;
+  font:800 8.5cqw/1 var(--title); letter-spacing:-.035em; padding-bottom:.3cqw;
+  pointer-events:none; transition:transform .1s;
+}
+.ml-key::before { content:""; position:absolute; width:13%; height:5%; background:#ffffffa1; top:10%; left:12%; border-radius:50%; rotate:-16deg }
+.ml-digit[data-length="2"] { font-size:.89em }
+.ml-digit[data-length="3"] { font-size:.75em }
+.ml-digit[data-length="4"] { font-size:.6em }
+.ml-digit sup, .ml-scores sup { font-size:.55em }
+.ml-grid .ml-option .ml-key { outline:2px dashed var(--digit); outline-offset:-6px }
+.ml-step, .ml-option .ml-key::after {
+  position:absolute; top:3%; right:3%; width:28%; aspect-ratio:1; display:grid; place-items:center;
+  background:var(--digit); color:white; border-radius:50%; font:700 2.5cqw/1 var(--display);
+}
+.ml-option .ml-key::after { content:"+" }
+.ml-grid .ml-tile[aria-pressed=true] .ml-key { background:#fffced; transform:scale(.95); box-shadow:inset 0 0 0 1cqw #ffbc16 }
+.ml-hint .ml-key { outline:3px dashed var(--digit); outline-offset:-6px }
+.ml-line { position:absolute; inset:0; width:100%; pointer-events:none; stroke:#ffbc16; stroke-width:11; stroke-linecap:round; z-index:2 }
+.ml-fall { animation:ml-drop .22s cubic-bezier(.33,.05,.68,1) }
+.ml-pop { animation:ml-pop .32s ease-out }
+@keyframes ml-drop { from { transform:translateY(calc(var(--drop)*111%)) } }
+@keyframes ml-pop { from { transform:translateY(calc(var(--drop)*111%)) scale(.7) } 70% { transform:scale(1.09) } }
+@media (hover:hover) {
+  .ml-tile:hover .ml-key { transform:scale(1.045) }
+  .ml-tools button:not(:disabled):hover { background:var(--sun-soft) }
+}
+.ml-tools { display:flex; flex-wrap:wrap; align-items:stretch; gap:.6rem; margin-top:1.3rem }
+.ml-tools button {
+  flex:1 1 auto; overflow-wrap:normal; max-width:100%; display:flex; justify-content:center; align-items:center; gap:.42em;
+  padding:.55em .65em; min-height:46px; border-radius:14px; border:2px solid var(--ink);
+  background:var(--card); box-shadow:0 3px var(--ink); color:var(--ink); font:600 .98rem/1.25 var(--display);
+}
+.ml-tools button:disabled { color:var(--soft); border-color:var(--line2); box-shadow:none; background:var(--pale) }
+.ml-tools button:active:not(:disabled) { transform:translateY(2px); box-shadow:none }
+.ml-tools button.ml-merge:not(:disabled) { color:var(--digit); background:var(--sun); flex-grow:3 }
+.ml-basket { display:flex; justify-content:center; align-items:center; gap:.35em; font-size:.88rem; color:var(--soft); margin:1rem 0 0 }
+.ml-dialog { width:min(92%, 440px); max-height:85dvh; background:var(--bg); color:var(--ink); padding:1.4em; text-align:left; border:2px solid; border-radius:20px; box-shadow:3px 4px var(--ink); overscroll-behavior:contain }
+.ml-dialog::backdrop { background:#071e21aa }
+.ml-dialog ol { padding-left:1.4em }
+.ml-dialog li+li { margin-top:.5em }
+.ml-dialog h2 { font:800 2rem/1.1 var(--title) }
+.ml-dialog .btn { width:100% }
+.ml-example { display:flex; align-items:center; gap:3%; justify-content:center; padding-top:.5rem }
+.ml-example b { width:15%; aspect-ratio:1; color:var(--digit); font-size:1.6rem; box-shadow:inset 0 -4px #0d222633 }
+.ml-win { display:grid; justify-items:center; row-gap:.5rem; padding:3rem .5rem; background:var(--pale); border-radius:20px }
+.ml-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+html[data-a11y-font] .ml-key { font-size:7cqw }
+html[data-a11y-contrast] .ml-key { --tile:white; color:black; box-shadow:none }
+html[data-a11y-contrast] .ml-frame { background:#000; border-color:var(--ink) }
+html[data-a11y-contrast] .ml-tile[aria-pressed=true] .ml-key { background:#ffe252; box-shadow:inset 0 0 0 .8cqw black }
+@media(max-width:800px) {
+  .ml-game { display:block; min-height:0; width:min(94%, 418px, max(285px, calc(78svh - 180px))); padding:.8rem 0 1.4rem }
+  .ml-guide { gap:.6rem }
+  .ml-heading { flex-direction:row; justify-content:space-between; gap:.5rem; width:100% }
+  .ml-heading h1 { font-size:clamp(1.65rem, min(8vw, 4.5svh), 2.3rem) }
+  .ml-zora { width:18%; margin:0; aspect-ratio:1 }
+  .ml-zora svg:first-child,.ml-zora .mango,.ml-byline { display:none }
+  .ml-zora .sketch { width:100%; left:0 }
+  .ml-help { padding:0; width:44px; justify-content:center; font-size:1.25rem }
+  .ml-help span:last-child { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .ml-scores { padding:.25rem 0 }
+  .ml-scores dt { font-size:.82rem }
+  .ml-scores dd { font-size:clamp(1.1rem, 5.7vw, 1.42rem) }
+  .ml-tip { min-height:2.65em; font-size:.96rem; line-height:1.3; max-width:100%; display:grid; align-content:center }
+  .ml-stage { margin-top:.5rem }
+  .ml-tools { gap:.4rem; margin-top:1rem }
+  .ml-tools button { font-size:.9rem; padding:.45em .5em; gap:.3em }
+  .ml-tools button .draw-icon { width:1.15em; height:1.15em }
+  .ml-basket { margin-top:.7rem }
+}
+@media(max-width:380px), (max-width:500px) and (max-height:710px) {
+  .ml-game { padding-top:.3rem }
+  .ml-guide { gap:.25rem }
+  .ml-zora { width:44px }
+  .ml-help { height:44px }
+  .ml-tools button { font-size:.85rem }
+  .ml-tools button .draw-icon { display:none }
+}
+@media(max-width:500px) {
+  html[data-a11y-text] .ml-heading h1, html[data-a11y-font] .ml-heading h1 { font-size:1.35rem }
+  html[data-a11y-text] .ml-tools .draw-icon { display:none }
+  html[data-a11y-text] .ml-scores dd { font-size:1.1rem }
+}
+/* Keep the controls above the adjustments button, or beside it on short phones. */
+@media (max-width:525px) and (min-height:826px) {
+  .ml-game { width:min(94%, 418px, calc(80svh - 310px)) }
+}
+@media (max-width:525px) and (max-height:825px) {
+  .ml-game { width:min(94%, max(245px, calc(82svh - 255px))); padding-top:.3rem }
+  .ml-heading { min-height:44px }
+  .ml-zora { width:44px }
+  .ml-guide { gap:.25rem }
+  .ml-stage .ml-tools { margin-top:.8rem; padding-left:max(0px, calc(50% + 58px - 50vw)) }
+  .ml-stage .ml-tools button { padding:.4em .32em; font-size:.84rem }
+  .ml-stage .ml-tools .draw-icon { display:none }
+}
+@media (max-width:525px) and (max-height:650px) {
+  .ml-game { width:min(94%, max(232px, calc(83svh - 235px))) }
+  .ml-heading h1 { font-size:1.45rem }
+  .ml-heading { gap:.2rem }
+  .ml-tip { font-size:.86rem }
+  .ml-scores dd { line-height:1.05; font-size:1.15rem }
+  .ml-scores dt { line-height:1.3 }
+  .ml-scores .mango { width:19px; height:19px }
+  .ml-stage { margin-top:.25rem }
+}
+@media (max-width:525px) {
+  .ml-scores dd.ml-long { font-size:1rem }
+}
+.ml-brand { display:flex; flex-wrap:wrap; gap:.2rem; justify-content:space-between; align-items:center; padding:.25rem 4%; border-bottom:1px solid var(--line) }
+.ml-brand .wordmark { font-size:1.25rem }
+.ml-brand .lang { min-height:44px; background:none; color:var(--leaf-deep); border:0; font:550 .93rem var(--display) }
+
+@media(max-width:525px) {
+  .ml-tools button { flex-wrap:wrap }
+  html[lang=fil] .ml-stage .ml-tools .draw-icon { display:none }
+  html[lang=fil] .ml-tools button { font-size:.8rem; padding-inline:.25em }
+  html[lang=fil] .ml-stage .ml-tools { gap:.25rem }
+  html:is([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .ml-game { width:94% }
+  html:is([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .ml-stage { margin-left:44px }
+  html:is([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .ml-stage .ml-tools { padding-left:0; flex-wrap:wrap }
+  html:is([data-a11y-text],[data-a11y-spacing],[data-a11y-font]) .ml-tools button { flex-basis:42% }
+  html[data-a11y-spacing] .ml-tip { min-height:3.9em }
+}
+
+/* Wrap whole controls as text grows. Keep long scores readable in a narrow column. */
+.ml-stage, .ml-guide { container-type:inline-size }
+@container (width < 19rem) {
+  .ml-tools button .draw-icon { display:none }
+  .ml-tools button { padding-inline:.4em; flex-wrap:wrap }
+  .ml-scores dd.ml-long { font-size:1rem }
+}
+@container (width < 14rem) {
+  .ml-tools button { flex-basis:100% }
+  .ml-scores { grid-template-columns:1fr }
+  .ml-scores div { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; justify-content:center }
+  .ml-scores div+div { border-left:none }
+}

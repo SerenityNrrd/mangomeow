@@ -19,6 +19,7 @@ import { Teacher } from './views/Teacher'
 import { Privacy } from './views/Privacy'
 import { ConsentForms, SchoolAgreement, ClassCards } from './views/Forms'
 import { CardPage, Confirm, SignIn } from './views/SignIn'
+import MangoLinks from './games/mango-links/MangoLinks'
 import { Worksheet } from './views/Worksheet'
 
 /** A page that is downloaded only when someone opens it. */
@@ -36,7 +37,7 @@ const Curriculum = later(() => import('./views/Curriculum'))
 const Plan = later(() => import('./views/Plan'))
 const Resources = later(() => import('./views/Resources'))
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan, '/resources': Resources }
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/games/mango-links': MangoLinks, '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/plan': Plan, '/resources': Resources }
 
 /** Opens a page of the app. `replace` changes the address without adding a step to Back (for settings on the same page). */
 export function go(path: string, replace = false) {
@@ -55,6 +56,7 @@ export function Link({ href, class: cls, children, onFollow }: { href: string; c
 }
 
 const titles: Record<string, string> = {
+  '/games/mango-links': 'Mango Links',
   '/resources': 'Resource kit',
   '/classroom': 'Classroom sharing', '/': classroom ? 'Classroom sharing' : 'Home', '/learn': 'Learn', '/grades': 'Lessons by grade', '/curriculum': 'Curriculum map',
   '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/teacher': classroom ? 'Share lessons' : 'Teachers', '/families': 'For grown-ups',
@@ -63,6 +65,7 @@ const titles: Record<string, string> = {
 }
 
 const filTitles: typeof titles = {
+  '/games/mango-links': 'Mango Links',
   '/resources': 'Mga kagamitan',
   '/classroom': 'Bahaginan sa klase', '/': classroom ? 'Bahaginan sa klase' : 'Simula', '/learn': 'Mag-aral', '/grades': 'Mga aralin sa bawat baitang', '/curriculum': 'Kurikulum',
   '/try': 'Maikling aralin', '/worksheet': 'Mga pagsasanay', '/teacher': classroom ? 'Magbahagi ng mga aralin' : 'Mga guro', '/families': 'Para sa mga magulang at guro',
@@ -150,6 +153,7 @@ function Navigation({ path, change }: { path: string; change: () => void }) {
     ['/grades', tr('By grade', 'Mga baitang')], ['/worksheet', tr('Worksheets', 'Pagsasanay')],
     ['/families', tr('For grown-ups', 'Sa matatanda')],
   ]
+  links.push(['/games/mango-links', tr('Games', 'Mga laro')])
   const nav = (mobile: boolean) => (
     <nav aria-label={tr('Main', 'Pangunahin')}>
       {links.map(([href, label]) => (
@@ -247,7 +251,7 @@ export function App() {
     }
     previous.current = path
   }, [url])
-  const View = classroom && !['/learn', '/privacy'].includes(path) ? Classroom
+  const View = classroom && !['/learn', '/privacy', '/games/mango-links'].includes(path) ? Classroom
     : path === '/try' && new URLSearchParams(location.search).get('activity') === 'mango'
     ? MangoPreview : ROUTES[path] ?? Home
   return (

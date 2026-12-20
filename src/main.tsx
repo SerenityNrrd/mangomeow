@@ -18,7 +18,16 @@ if (classroom) {
 }
 if (!classroom && 'serviceWorker' in navigator && import.meta.env.PROD) {
   addEventListener('load', () => {
+    // A game-only visit doesn't need the lesson audio. Resume the normal preload
+    // when the player navigates to a different page without reloading the app.
+    const preload = () => {
+      if (location.pathname === '/games/mango-links') {
+        addEventListener('popstate', preload, { once: true })
+      } else {
+        void saveDemoVoices().catch(() => {})
+      }
+    }
     navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready)
-      .then(saveDemoVoices).catch(() => {})
+      .then(preload).catch(() => {})
   })
 }
