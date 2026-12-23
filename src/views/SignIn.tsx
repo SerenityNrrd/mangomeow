@@ -4,12 +4,14 @@ import { useCopy } from '../Language'
 import { useEffect, useState } from 'preact/hooks'
 import { Cat } from '../Art'
 import { Link, go } from '../Link'
+import { Recover } from './ParentEmail'
+import { progressRequest } from '../lib/progress-api'
 import { CardForm } from './ProgressSync'
 import { QR } from '../QR'
-import { formatCode, getLearner, signInUrl } from '../lib/store'
+import { formatCode, getLearner, signInUrl, sync } from '../lib/store'
 
 export function SignIn() {
-  const { tr, message } = useCopy()
+  const { tr } = useCopy()
   const fromLink = location.hash.slice(1)
   return (
     <section class="band"><div class="wrap signin">
@@ -24,49 +26,57 @@ export function SignIn() {
   )
 }
 
-function Recover() {
-  const { tr, message } = useCopy()
-  const [email, setEmail] = useState('')
-  const [msg, setMsg] = useState('')
-  const [err, setErr] = useState('')
-  return (
-    <form class="card form" onSubmit={async e => {
-      e.preventDefault(); setErr(''); setMsg('')
-      try {
-        const res = await fetch('/api/recover', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) })
-        const body = await res.json().catch(() => ({}))
-        if (!res.ok) throw new Error(body.error)
-        setMsg('If that email saved a child on MangoMeow, the sign-in links are on their way. Check the inbox and spam folder.')
-      } catch (x) { setErr(x instanceof Error && x.message ? x.message : 'Could not send. Check your signal.') }
-    }}>
-      <h2>{tr('Lost the card?', 'Nawala ang kard?')}</h2>
-      <p>{tr('If a parent saved progress with their email, type it here and we\'ll send the sign-in links. If your class has a teacher, they can also print a new card.', 'Kung itinabi ng magulang ang tala ng pag-unlad gamit ang email, ilagay ito rito at ipapadala namin ang mga link sa pag-sign in. Puwede ring mag-print ng bagong kard ang guro.')}</p>
-      <label for="remail">{tr('Parent\'s email', 'Email ng magulang')}</label>
-      <input id="remail" type="email" value={email} autoComplete="email" onInput={e => setEmail(e.currentTarget.value)} />
-      {msg && <p class="ok" role="status">{message(msg)}</p>}
-      {err && <p class="err" role="alert">{message(err)}</p>}
-      <button class="btn alt">{tr('Send sign-in links', 'Ipadala ang mga link sa pag-sign in')}</button>
-    </form>
-  )
-}
-
-/** The parent opens this from the confirmation email (often on their own phone). */
+/** A mail preview must never grant consent. */
 export function Confirm() {
   const { tr, message } = useCopy()
-  const [state, setState] = useState<{ ok?: string; err?: string }>({})
+  const [token] = useState(() => location.hash.slice(1))
+  const [state, setState] = useState<{ nickname?: string; code?: string; err?: string }>({})
+  const [busy, setBusy] = useState(false)
+  async function request(preview: boolean) {
+    try {
+      const res = await progressRequest('/api/confirm', preview ? { token, preview: true } : { token, consent: true })
+      if (res.status === 404) return {err: 'This link has expired. Ask for a new one in the app.'}
+      const body = await res.json()
+      if (!res.ok || !body.nickname || (!preview && !body.code)) throw Error()
+      return { nickname: body.nickname, code: body.code }
+    } catch {
+      return { err: 'No signal. Open the link again when you are online.' }
+    }
+  }
   useEffect(() => {
-    fetch('/api/confirm', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: location.hash.slice(1) }) })
-      .then(async r => { const b = await r.json(); r.ok ? setState({ ok: b.nickname }) : setState({ err: b.error }) })
-      .catch(() => setState({ err: 'No signal. Open the link again when you are online.' }))
-  }, [])
+    let active = true
+    void request(true).then(result => { if (active) setState(result) })
+    return () => { active = false }
+  }, [token])
+  const approve = async () => {
+    if (busy) return
+    setBusy(true)
+    const result = await request(false)
+    setBusy(false)
+    if (location.pathname !== '/confirm' || location.hash.slice(1) !== token) return
+    setState(result)
+    if (result.code) {
+      history.replaceState(null, '', location.pathname)
+      void sync()
+    }
+  }
   return (
-    <section class="band"><div class="wrap signin"><div class="card form">
-      <Cat size={90} />
-      {state.ok ? <>
-        <h1 class="h2">{tr('Thank you!', 'Salamat! Naitabi na ang tala ng pag-unlad ni')} {state.ok}{tr('\'s progress is saved.', '.')}</h1>
-        <p>{tr('Next time', 'Sa susunod na may internet ang telepono ni')} {state.ok}{tr('\'s phone is online, their sign-in card appears under "My data". With it,', ', lalabas ang kard niya sa “Aking datos”. Magagamit ito ni')} {state.ok} {tr('can sign in on any phone. If the card is ever lost, type this email on the sign-in page to get the link again.', 'para mag-sign in sa ibang telepono. Kung mawala ang kard, ilagay ang email na ito sa pahina ng pag-sign in para makuha muli ang link.')}</p>
-      </> : state.err ? <><h1 class="h2">{tr('That link didn\'t work', 'Hindi gumana ang link')}</h1><p>{message(state.err)}</p></> : <h1 class="h2">{tr('Confirming…', 'Kinukumpirma…')}</h1>}
-      <Link href="/learn" class="btn">{tr('Go to MangoMeow', 'Pumunta sa MangoMeow')}</Link>
+    <section class="band"><div class="wrap signin confirm"><div class="card form">
+      <Cat size={80} />
+      <h1 class="h2">{state.code ? tr('Sync approved', 'Pinayagan ang pag-sync') : tr('Confirm home learning', 'Kumpirmahin ang pag-aaral sa bahay')}</h1>
+      {state.code ? <div role="status">
+        <p>{tr(`Keep ${state.nickname}’s sign-in code private. Anyone with it can see this learner’s progress.`, `Ingatan ang code ni ${state.nickname}. Makikita ng may hawak nito ang pag-unlad ng bata.`)}</p>
+        <p class="sc-code">{formatCode(state.code)}</p>
+        <p>{tr('Reopen the original lesson device online to upload its work. On another device, enter the code on the website’s sign-in page or in the Android app under “Sign in with a card”.', 'Buksan muli ang aralin sa unang device kapag may internet para ma-sync ang mga sagot. Sa ibang device, ilagay ang code sa pahina ng pag-sign in sa website o sa “Mag-sign in gamit ang kard” sa Android app.')}</p>
+        <Link href="/signin" class="btn alt">{tr('Go to sign in', 'Pumunta sa pag-sign in')}</Link>
+      </div> : state.err ? <p class="err" role="alert">{message(state.err)}</p>
+        : state.nickname ? <>
+          <p>{tr('Learner nickname', 'Palayaw ng bata')} <strong>{state.nickname}</strong></p>
+          <p>{tr('If you’re this child’s parent or guardian, you can allow MangoMeow to save their nickname, grade, lesson results and review schedule online and sync them between devices. We keep a one-way code for your email for sign-in recovery.', 'Bilang magulang o tagapag-alaga, maaari mong payagang i-save online at i-sync ang palayaw, baitang, mga resulta at iskedyul ng pagbalik-aral ng bata sa mga device. Itinatabi namin ang code mula sa email mo para maibalik ang kard.')}</p>
+          <p>{tr('To decline, close this page. The request expires in 7 days.', 'Kung ayaw mo, isara ang pahina. Mawawalan ng bisa ang kahilingan pagkalipas ng 7 araw.')} <Link href="/privacy">{tr('Privacy policy', 'Patakaran sa pagkapribado')}</Link></p>
+          <button class="btn" disabled={busy} onClick={approve}>{busy ? tr('Confirming…', 'Kinukumpirma…') : tr('Confirm and sync', 'Kumpirmahin at i-sync')}</button>
+        </> : <p role="status">{tr('Checking link…', 'Sinusuri ang link…')}</p>}
+      <Link href="/learn" class="btn alt">{tr('Go to MangoMeow', 'Pumunta sa MangoMeow')}</Link>
     </div></div></section>
   )
 }

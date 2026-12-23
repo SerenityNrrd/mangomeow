@@ -58,7 +58,7 @@ function OnlineTools() {
   return <section class="school-tools">
     <h2>{tr('For grown-ups', 'Para sa matatanda')}</h2>
     <p>{tr('These links open in your browser. Use the same sign-in card here and on the website to sync lessons.', 'Sa browser bubukas ang mga link. Gamitin ang parehong kard dito at sa website para mag-sync.')}</p>
-    <div>{links.map(([path, label]) => <a key={path} href={'https://meow.nrrdy.net/' + path}>{label}</a>)}</div>
+    <div>{links.map(([path, label]) => <a key={path} href={'https://mangomeowph.com/' + path}>{label}</a>)}</div>
   </section>
 }
 
@@ -198,7 +198,7 @@ export function School({ picking }: { picking: boolean }) {
   const activeItem = list.find(g => g.id === reading)
   const ready = tr('Lessons updated. Your progress is saved.', 'Na-update ang mga aralin. Naka-save ang progreso mo.')
   const failed = tr('Couldn’t finish. Check your connection and storage, then try again.', 'Hindi natapos. Suriin ang internet at espasyo, at subukang muli.')
-  const appLink = <a href="https://meow.nrrdy.net/learn">{tr('Get the latest app for these lessons', 'Kunin ang bagong app para sa mga araling ito')}</a>
+  const appLink = <a href="https://mangomeowph.com/games/mango-links">{tr('Get the latest app for these lessons', 'Kunin ang bagong app para sa mga araling ito')}</a>
   const wifiWait = tr('Waiting for unmetered Wi-Fi.', 'Naghihintay ng Wi-Fi na walang limitasyon sa data.')
   const update = (item: Grade) => {
     const label = tr('Update', 'I-update')

@@ -24,7 +24,7 @@ final class ProgressApi {
     @JavascriptInterface public void request(String nonce, String path, String method, String body) {
         if (nonce == null || !nonce.matches("[a-f0-9]{24}") || path == null || body == null ||
             body.length() > 524288 || worker.isShutdown()) return;
-        if (!("POST".equals(method) && path.matches("/api/(signin|sync|learners/[a-f0-9]{24}/email)"))
+        if (!("POST".equals(method) && path.matches("/api/(signin|sync|recover|email/status|learners/[a-f0-9]{24}/email)"))
             && !("DELETE".equals(method) && path.matches("/api/learners/[a-f0-9]{24}"))) return;
         worker.execute(() -> {
             HttpsURLConnection connection = null;
@@ -37,7 +37,7 @@ final class ProgressApi {
                 connection.setReadTimeout(12000);
                 connection.setUseCaches(false);
                 connection.setRequestMethod(method);
-                connection.setRequestProperty("User-Agent", "MangoMeow/1.6 (Android)");
+                connection.setRequestProperty("User-Agent", "MangoMeow/1.7 (Android)");
                 connection.setRequestProperty("Accept", "application/json");
                 if ("POST".equals(method)) {
                     connection.setDoOutput(true);

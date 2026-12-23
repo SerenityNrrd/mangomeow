@@ -45,7 +45,7 @@ From Grade 7, a test question with a number answer has no choices: the learner t
 
 **Sign in anywhere:** every saved child gets a sign-in card with a QR code and a 10-character code. Any phone's camera opens the QR and brings the progress back. Teachers can reprint cards for their class; parents of home learners can get the links again by email.
 
-**Privacy:** no accounts, emails, photos, location, cookies, ads or analytics. Kids give a nickname. Without a class, nothing leaves the phone. Parents can see and delete a child's data from "My data"; data is deleted automatically 13 months after the last lesson. See [docs/PRIVACY-NOTES.md](docs/PRIVACY-NOTES.md) for what is done and what to finish before launch (PH Data Privacy Act, US COPPA, EU GDPR).
+**Privacy:** Kids give a nickname. Home progress stays local until a parent confirms. Requesting confirmation sends the nickname, learner ID and parent address. Only a keyed hash of the email is retained. Parents can see and delete a child's data from "My data"; data is deleted automatically 13 months after the last lesson. See [docs/PRIVACY-NOTES.md](docs/PRIVACY-NOTES.md) for what is done and what to finish before launch (PH Data Privacy Act, US COPPA, EU GDPR).
 
 ## Stack
 
@@ -182,10 +182,10 @@ Environment variables for the server
 | `PORT` | `3000` |
 | `DATABASE_URL` | Required at runtime for Docker. Private PostgreSQL connection. |
 | `DATABASE_PATH` | Local SQLite path for development without PostgreSQL. |
-| `PUBLIC_URL` | taken from the request; set it to your domain, e.g. `https://mangomeow.ph`, so email links are right |
+| `PUBLIC_URL` | `https://mangomeowph.com`. Set the public origin explicitly for other environments. |
 | `SMTP_URL` | none. Set it to turn on parent email (e.g. `smtps://user:pass@smtp.example.com:465`) |
-| `MAIL_FROM` | `MangoMeow <no-reply@localhost>` |
-| `MAIL_DEV` | set to `1` to print emails in the log instead of sending them (local testing) |
+| `MAIL_FROM` | none. A verified sender address is required along with `SMTP_URL`. |
+| `MAIL_DEV` | local only. With SMTP unset, `1` captures development messages in the console. Disabled in production. |
 
 Schedule PostgreSQL backups and test a restore to an isolated database.
 
@@ -201,8 +201,9 @@ Schedule PostgreSQL backups and test a restore to an isolated database.
 | `DELETE /api/classes/:code` + header `x-teacher-key` | Delete a class and all its learners' data. |
 | `POST /api/sync` | Exchange attempts, perfect test IDs, grade, review dates and weekly scores. See [progress storage](docs/PROGRESS.md). |
 | `POST /api/signin` `{code}` | Sign in with a card code; returns the learner and saved answers. |
-| `POST /api/learners/:id/email` `{email, n, consent}` | Email a parent a confirmation link (home learners). |
-| `POST /api/confirm` `{token}` | The parent's click: saves the learner. |
+| `POST /api/email/status` `{}` | Check whether the sender is configured. |
+| `POST /api/learners/:id/email` `{email, n, consent, lang}` | Email a parent a confirmation link (home learners). |
+| `POST /api/confirm` | `{token, preview:true}` shows the nickname. `{token, consent:true}` approves sync and returns the sign-in card code. |
 | `POST /api/recover` `{email}` | Email the parent their children's sign-in links. |
 | `GET /api/learners/:id` | Everything stored about one learner. |
 | `DELETE /api/learners/:id` | Delete one learner's data. |

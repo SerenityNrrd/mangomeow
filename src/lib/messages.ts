@@ -46,6 +46,8 @@ const messages: Record<string, string> = {
   "Sharing ended. Start again for a new code.": "Tapos na ang pagbabahagi. Magsimula muli para sa bagong code.",
   "Check your Wi-Fi and try again.": "Suriin ang Wi-Fi at subukan muli.",
   "Use the temporary sharing code shown in your teacher’s app.": "Gamitin ang pansamantalang code na makikita sa app ng guro.",
+  "This learner already has a sign-in card.": "May kard na sa pag-sign in ang mag-aaral na ito.",
+  "Email delivery failed. Try again later.": "Hindi naipadala ang email. Subukang muli mamaya.",
   "Email is not set up on this server yet": "Hindi pa nakahanda ang email sa server na ito.",
   "Too many tries. Wait 10 minutes.": "Napakaraming pagsubok. Maghintay ng 10 minuto.",
   "Check the email address and tick the box": "Suriin ang email at lagyan ng tsek ang kahon.",

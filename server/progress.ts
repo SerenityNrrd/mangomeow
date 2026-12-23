@@ -53,6 +53,8 @@ export function addSync(api: Hono<ApiEnv>) {
     const code = typeof body.c === 'string' ? body.c.trim().toUpperCase() : ''
     const seat = Number(body.s)
     const now = Date.now()
+    const checking = body.checkConsent === true && events.length === 0 && !body.study && !body.tests
+    const waiting = (error: string) => checking ? c.json({pending:true}) : c.json({error, pending:true},403)
     const conflict = () => c.json({ error: 'Use the sign-in card for this learner.' },409)
     // Serialize first enrollment with consent withdrawal. Never attach a second
     // device to an existing learner using the public class code and seat alone.
@@ -60,7 +62,7 @@ export function addSync(api: Hono<ApiEnv>) {
       const s = Number.isInteger(seat) && seat > 0 && seat <= 60
         ? await db.get('SELECT consent_at FROM seats WHERE class_code=? AND seat=?' + db.lock,code,seat) : null
       if (!s) return c.json({ error: 'Class or seat not found' },400)
-      if (!s.consent_at) return c.json({ error: 'Waiting for the signed consent form', pending: true },403)
+      if (!s.consent_at) return waiting('Waiting for the signed consent form')
     }
     const find = () => db.get<Row>('SELECT * FROM learners WHERE id=?' + db.lock,id)
     let row = await find()
@@ -70,9 +72,10 @@ export function addSync(api: Hono<ApiEnv>) {
       await db.run('INSERT INTO learners (id,nickname,class_code,seat,updated_at) VALUES (?,?,?,?,?)',id,name,code,seat,now)
       row = await find()
     }
-    if (!row || (!code && !row.email_confirmed_at)) return c.json({ error: 'Waiting for a parent to confirm by email', pending: true },403)
+    if (!row || (!code && !row.email_confirmed_at)) return waiting('Waiting for a parent to confirm by email')
     if (row.class_code !== (code || null) || (code && row.seat !== seat) || (body.card && body.card !== row.sign_in_code)) return conflict()
     const card = row.sign_in_code ?? await ensureCode(db,id)
+    if (checking) return c.json({ code:card, revision:row.revision })
     let inserted = 0
     if (events.length) {
       inserted = await db.run(`INSERT INTO attempts (learner_id,event_id,skill,ok,at) VALUES

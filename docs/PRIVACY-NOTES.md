@@ -12,7 +12,7 @@ Not legal advice. This is what the code already does, and what still needs a per
 | Tiny transfers | Answers travel in a compact text format, about 4 bytes each (`src/lib/wire.ts`). |
 | See and delete | "My data" in the app shows what is kept and deletes it from the phone and server. `GET/DELETE /api/learners/:id`. Teachers can delete a class. |
 | Sign in anywhere | Saved learners get a 10-character sign-in code and QR card (`server/accounts.ts`). Guessing is limited to 10 tries per 10 minutes per network address (kept in memory only). |
-| Parent email, hashed | Home learners are saved only after a parent opens an emailed link (this is the consent). The email is stored as a peppered SHA-256 hash; recovery matches a typed email against it. Unconfirmed requests are deleted after 7 days. |
+| Parent email, hashed | Home learners send a nickname and learner ID when requesting the link. Lesson results stay local until the parent chooses **Confirm and sync** on the page. Recovery matches the typed address to a peppered SHA-256 hash. Unconfirmed requests are deleted after 7 days. |
 | Automatic deletion | 13 months after the last lesson (`RETENTION_MS`, `cleanup` in `server/app.ts`, runs daily). |
 | No third parties | Fonts are self-hosted, no analytics, no ads, no cookies. The Content Security Policy blocks any outside script, font or frame. |
 | No IP logs in the app | The Node server does not log requests. Check the proxy too (see below). |

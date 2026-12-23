@@ -86,7 +86,11 @@ export function createApi(database: Database, packs: PackInfo[] = [], accounts: 
       if (c.error) throw c.error
     })
     // Commit before sending mail or waiting for a remote mail server.
-    await c.get('notify')?.()
+    try { await c.get('notify')?.() } catch {
+      // SMTP diagnostics can contain the recipient. Never surface them or disclose a recovery match.
+      console.error('MangoMeow account email delivery failed')
+      if (!c.req.path.endsWith('/recover')) c.res = c.json({error: 'Email delivery failed. Try again later.'},503)
+    }
   })
   api.get('/health', async c => {
     await c.get('db').get('SELECT 1 FROM learners LIMIT 1')

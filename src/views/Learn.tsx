@@ -1,3 +1,4 @@
+import { ParentSave } from './ParentEmail'
 import { AppSignIn, SyncStatus, useProgressUpdates } from './ProgressSync'
 import { useStudyTime, TimeNote } from './LearningBreak'
 import { useCopy } from '../Language'
@@ -8,7 +9,7 @@ import { HelperButton, HelperChoices, HelperResult, Helpers } from '../Helpers'
 import { helperFor, readHelper, saveHelper, type HelperId } from '../lib/helpers'
 import { isYoung, SKILLS, skillById, STAGES, type Stage, type Subject } from '../lib/skills'
 import { passOf, sizesFor, typedTests } from '../lib/mastery'
-import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, getTests, learnerStage, formatCode, saveLearner, sendParentEmail, setStage, sync, type Learner } from '../lib/store'
+import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, getTests, learnerStage, formatCode, saveLearner, setStage, sync, type Learner } from '../lib/store'
 import { SignInCard } from './SignIn'
 import { Link, go } from '../Link'
 import { CourseNav, CourseAccount, FocusSwitch, ProgressPage, currentPage, courseUrl, type CoursePage } from './CoursePages'
@@ -412,7 +413,7 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
   const [sure, setSure] = useState(false)
   const [err, setErr] = useState('')
   const count = getAnswers().length
-  const Title = classroom ? 'h3' : 'h1'
+  const Title = classroom ? 'h2' : 'h1'
   const Sub = classroom ? 'h3' : 'h2'
   return (
     <div class="scr"><div class="les mydata">
@@ -423,6 +424,7 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
         <Sub>{tr('Lesson sync','Pag-sync ng aralin')}</Sub>
         <SyncStatus manual />
         {learner.signInCode && <p>{tr('Your private sign-in code','Pribadong code mo')} <b>{formatCode(learner.signInCode)}</b></p>}
+        {!learner.classCode && !learner.signInCode && <ParentSave learner={learner} />}
         <AppSignIn/>
         <TimeNote stage={learnerStage(learner)} />
       </>}
@@ -441,8 +443,8 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
         ? <><SignInCard nickname={learner.nickname} code={learner.signInCode} sub={learner.className ? tr(`${learner.className}, seat ${learner.seat}`, `${learner.className}, upuan ${learner.seat}`) : undefined} /><Link href="/card" class="btn alt">{tr('Print this card', 'I-print ang kard na ito')}</Link></>
         : learner.classCode
           ? <p>{tr('Your sign-in card appears here once your teacher has the signed form. Your teacher can also print it for you.', 'Lalabas dito ang kard mo sa pag-sign in kapag natanggap na ng guro ang pirmadong pahintulot. Puwede rin niya itong i-print para sa iyo.')}</p>
-          : <ParentSave learner={learner} />}</>}
-      <p>{family ? <a href="https://meow.nrrdy.net/privacy">{tr('Privacy policy (online)', 'Patakaran sa pagkapribado (online)')}</a> : <Link href="/privacy">{tr('Read the privacy policy', 'Basahin ang patakaran sa pagkapribado')}</Link>}</p>
+          : <><ParentSave learner={learner} />{learner.emailSent && <SyncStatus manual />}</>}</>}
+      <p>{family ? <a href="https://mangomeowph.com/privacy">{tr('Privacy policy (online)', 'Patakaran sa pagkapribado (online)')}</a> : <Link href="/privacy">{tr('Read the privacy policy', 'Basahin ang patakaran sa pagkapribado')}</Link>}</p>
       {err && <p class="err" role="alert">{message(err)}</p>}
       {sure && learner.signInCode && <p class="warn" role="alert">{tr('This also deletes the shared record and disables this card on other devices.', 'Mabubura rin ang nakabahaging tala at hindi na magagamit ang kard sa ibang device.')}</p>}
       {sure
@@ -599,29 +601,5 @@ function WeekCard({ stage }: { stage: Stage }) {
         </details>
       )}
     </div>
-  )
-}
-
-/** Home learners: a parent saves progress with their email. The click in the email is their consent. */
-function ParentSave({ learner }: { learner: Learner }) {
-  const { tr, message } = useCopy()
-  const [email, setEmail] = useState('')
-  const [agree, setAgree] = useState(false)
-  const [sent, setSent] = useState(!!learner.emailSent)
-  const [err, setErr] = useState('')
-  if (sent) return <p>{tr('We emailed the parent a link. When they open it,', 'Nag-email kami ng link sa magulang. Kapag binuksan niya ito, lalabas ang kard sa pag-sign in ni')} {learner.nickname}{tr('\'s sign-in card appears here next time this phone is online.', ' dito sa susunod na may internet ang teleponong ito.')} <button class="linkbtn" onClick={() => setSent(false)}>{tr('Use a different email', 'Gumamit ng ibang email')}</button></p>
-  return (
-    <form onSubmit={async e => {
-      e.preventDefault(); setErr('')
-      if (!agree) return setErr('The parent or guardian needs to tick the box.')
-      try { await sendParentEmail(email); setSent(true) } catch (x) { setErr(x instanceof Error ? x.message : 'Could not send.') }
-    }}>
-      <p>{tr('To keep', 'Para mapanatili ang tala ng pag-unlad ni')} {learner.nickname}{tr('\'s progress if this phone is lost, a parent or guardian can save it with their email. You then get a sign-in card to use on any phone.', ' kahit mawala ang telepono, puwede itong itabi ng magulang o tagapag-alaga gamit ang email. Makakakuha kayo ng kard para makapag-sign in sa ibang telepono.')}</p>
-      <label for="pemail">{tr('Parent\'s email', 'Email ng magulang')}</label>
-      <input id="pemail" type="email" value={email} autoComplete="email" onInput={e => setEmail(e.currentTarget.value)} />
-      <label class="consent"><input type="checkbox" checked={agree} onChange={e => setAgree(e.currentTarget.checked)} /><span>{tr('I am', 'Ako ang magulang o tagapag-alaga ni')} {learner.nickname}{tr('\'s parent or guardian. Save their nickname and lesson results so they can sign in on other phones.', '. Itabi ang palayaw at mga resulta ng aralin para makapag-sign in ang bata sa ibang telepono.')} <Link href="/privacy">{tr('Privacy policy', 'Patakaran sa pagkapribado')}</Link></span></label>
-      {err && <p class="err" role="alert">{message(err)}</p>}
-      <button class="btn">{tr('Email me the link', 'Ipadala sa email ko ang link')}</button>
-    </form>
   )
 }

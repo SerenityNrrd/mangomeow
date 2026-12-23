@@ -106,14 +106,18 @@ export function bytesThisVisit(): number {
 }
 export const formatBytes = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`)
 
-/** Asks the server to email the parent a confirmation link. Clicking it saves the child's progress. */
-export async function sendParentEmail(email: string): Promise<void> {
+/** Asks the server to email the parent a confirmation link. The parent must still confirm on the website. */
+export async function sendParentEmail(email: string, lang: string): Promise<void> {
   const l = getLearner()
   if (!l) throw new Error('No learner on this phone')
-  const res = await progressRequest(`/api/learners/${l.id}/email`, { email, n: l.nickname, consent: true })
+  const res = await progressRequest(`/api/learners/${l.id}/email`, { email, n: l.nickname, consent: true, lang })
   const body = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(body.error ?? 'Could not send. Check your signal.')
-  if (getLearner()?.id === l.id) { write('mm.learner', { ...l, emailSent: true }); scheduleSync() }
+  if (!res.ok || !body.sent) throw new Error(body.error ?? 'Could not send. Check your signal.')
+  const current = getLearner()
+  if (current?.id !== l.id || current.signInCode) return
+  if (!write('mm.learner', { ...current, emailSent: true, waiting: true })) throw Error('Free some space on this device, then try again.')
+  window.dispatchEvent(new Event(SYNC_EVENT))
+  scheduleSync()
 }
 
 export const formatCode = (c: string) => `${c.slice(0, 4)}-${c.slice(4, 8)}-${c.slice(8)}`
@@ -156,19 +160,33 @@ async function exchange() {
   while (again) {
     const learner = getLearner()
     if (!learner || localOnly(learner) || !navigator.onLine) return false
-    const events = queued().slice(0,BATCH_SIZE)
     if (learner.conflict) return false
+    // Ask for the card first. Until consent, no answers, tests or study history leave this device.
+    const checking = !learner.signInCode
+    const events = checking ? [] : queued().slice(0,BATCH_SIZE)
     const study = localStudy(), tests = getTests()
-    const res = await progressRequest('/api/sync', {
+    const res = await progressRequest('/api/sync', checking ? {
+      id: learner.id, checkConsent: true, events, ...(learner.classCode ? {n:learner.nickname, c:learner.classCode, s:learner.seat} : {}),
+    } : {
       id: learner.id, n: learner.nickname, c: learner.classCode, s: learner.seat, card: learner.signInCode,
       revision: learner.revision, events, tests: learner.revision === undefined || Object.keys(read('mm.pendingTests', {})).length ? tests : undefined, study: dirtyStudy() ? study : undefined,
     })
-    const data: Snapshot & { ok: number; base: number } = await res.json()
+    const data: Snapshot & { ok: number; base: number; pending?: boolean } = await res.json()
     const current = getLearner()
     if (!current || current.id !== learner.id) return false
+    if (checking && data.pending) {
+      if (!current.signInCode && !current.waiting) write('mm.learner', { ...current, waiting:true })
+      return false
+    }
     if (!res.ok) {
       if (res.status === 403 || res.status === 409) write('mm.learner', { ...current, waiting: res.status === 403, conflict: res.status === 409 })
       return false
+    }
+    if (checking) {
+      if (!data.code || !Number.isInteger(data.revision)) return false
+      // Keep the queue intact for the first authenticated exchange, including work done while waiting.
+      if (!current.signInCode && !write('mm.learner', { ...current, signInCode:data.code, waiting:false, revision:undefined })) return false
+      continue
     }
     // A previous server or an interrupted response cannot acknowledge this batch.
     if (!Number.isInteger(data.revision) || !data.code || data.ok !== events.length ||

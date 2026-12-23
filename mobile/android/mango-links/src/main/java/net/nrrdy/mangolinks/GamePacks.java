@@ -29,7 +29,7 @@ import javax.net.ssl.HttpsURLConnection;
 /** The WebView stays offline. Only signed listings from the publisher can
  * authorize additional game modules. Neither a URL nor a key comes from a game. */
 final class GamePacks {
-    private static final String BASE = "https://meow.nrrdy.net/downloads/games/";
+    private static final String BASE = "https://mangomeowph.com/downloads/games/";
     private static final int MAX_CATALOG = 256 * 1024;
     private final Context context;
     private final File cached;
@@ -147,7 +147,7 @@ final class GamePacks {
         HttpsURLConnection connection = (HttpsURLConnection) (network == null ? target.openConnection() : network.openConnection(target));
         connection.setConnectTimeout(size == 0 ? 5000 : 15000);
         connection.setReadTimeout(size == 0 ? 7000 : 25000);
-        connection.setRequestProperty("User-Agent", "MangoMeow/1.5 (Android)");
+        connection.setRequestProperty("User-Agent", "MangoMeow/1.7 (Android)");
         connection.setRequestProperty("Accept-Encoding", "identity");
         connection.setInstanceFollowRedirects(false);
         connection.setUseCaches(false);

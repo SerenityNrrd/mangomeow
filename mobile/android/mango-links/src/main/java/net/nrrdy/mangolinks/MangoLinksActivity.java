@@ -101,8 +101,8 @@ public final class MangoLinksActivity extends Activity {
             if (request.isForMainFrame() && request.hasGesture() && "https".equals(url.getScheme())
                 && (("www.youtube.com".equals(url.getAuthority()) && "/@mangomeowph".equals(url.getPath())
                     && url.getQuery() == null && url.getFragment() == null)
-                || ("meow.nrrdy.net".equals(url.getAuthority()) && url.getPath() != null
-                && url.getPath().matches("/(?:privacy|grades|curriculum|teacher|resources|families|learn|classroom|signin|worksheet|plan)")))) {
+                || ("mangomeowph.com".equals(url.getAuthority()) && url.getPath() != null
+                && url.getPath().matches("/(?:privacy|grades|curriculum|teacher|resources|families|learn|games/mango-links|classroom|signin|worksheet|plan)")))) {
                 try { startActivity(new Intent(Intent.ACTION_VIEW, url)); }
                 catch (ActivityNotFoundException unavailable) {
                     android.widget.Toast.makeText(MangoLinksActivity.this, "A web browser is needed.", android.widget.Toast.LENGTH_SHORT).show();

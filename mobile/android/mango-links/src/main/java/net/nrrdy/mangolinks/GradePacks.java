@@ -29,7 +29,7 @@ import javax.net.ssl.HttpsURLConnection;
 /** Refresh metadata independently from the signed game catalog. Only selected
  * grades and explicitly enabled updates can request lesson bodies. */
 final class GradePacks {
-    private static final String BASE = "https://meow.nrrdy.net/downloads/grades/";
+    private static final String BASE = "https://mangomeowph.com/downloads/grades/";
     private static final String STAGE = "(?:prek[12]|k|g[1-9]|g1[0-2])";
     private final Context context;
     private final Object changes = new Object();

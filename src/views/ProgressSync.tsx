@@ -1,3 +1,4 @@
+import { Recover } from './ParentEmail'
 import { useEffect, useState } from 'preact/hooks'
 import { useCopy } from '../Language'
 import { getLearner, localOnly, signIn, storageProblem, sync, syncFailed, unsent, SYNC_EVENT, type Learner } from '../lib/store'
@@ -83,6 +84,7 @@ export function AppSignIn() {
       <p>{tr('Use the same card as the website. Your lessons will still work offline.', 'Gamitin ang kard sa website. Puwede pa ring mag-aral offline.')}</p>
       <p>{tr('Find your code on the website under My account → My data and sign-in card.', 'Makikita ang code sa website sa Aking account → Aking datos at kard sa pag-sign in.')}</p>
       <CardForm onDone={() => { location.hash = 'learn'; location.reload() }}/>
+      <Recover />
     </>}
   </div>
 }

@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { createMailer } from './mail.js'
 import { openDb } from './db.js'
 import { createApi } from './app.js'
 import { encodeAnswers } from '../src/lib/wire.js'
@@ -52,6 +53,7 @@ test('a new card restores its class grade before the first scored answer', async
 
 test('home learner: parent confirms by email, then can sync, sign in and recover by email', async () => {
   const { api, mail, db } = setup()
+  assert.deepEqual(await (await api.request('/email/status', post({}))).json(), { enabled: true })
   // Before the parent confirms, nothing is accepted.
   assert.equal((await api.request('/sync', post({ id: ID, n: 'Biboy', a: answers }))).status, 403)
   assert.equal((await api.request(`/learners/${ID}/email`, post({ email: 'mama@example.com', n: 'Biboy' }))).status, 400) // no consent tick
@@ -60,7 +62,15 @@ test('home learner: parent confirms by email, then can sync, sign in and recover
   assert.equal(mail[0].to, 'Mama@Example.com')
   assert.equal((await api.request('/sync', post({ id: ID, n: 'Biboy', a: answers }))).status, 403)
 
-  assert.deepEqual(await (await api.request('/confirm', post({ token }))).json(), { nickname: 'Biboy' })
+  assert.deepEqual(await (await api.request('/confirm', post({ token, preview: true }))).json(), { nickname: 'Biboy' })
+  assert.equal((await api.request('/confirm', post({ token }))).status, 400)
+  assert.equal((await api.request('/sync', post({ id: ID, events: [] }))).status, 403)
+  assert.deepEqual(await (await api.request('/sync',post({id:ID,events:[],checkConsent:true}))).json(), {pending:true})
+  const confirmed = await (await api.request('/confirm', post({ token, consent: true }))).json()
+  assert.equal(confirmed.nickname, 'Biboy')
+  assert.equal((await (await api.request('/sync',post({id:ID,events:[],checkConsent:true}))).json()).code, confirmed.code)
+  assert.match(confirmed.code, /^[A-Z2-9]{10}$/)
+  assert.equal((await api.request('/learners/'+ID+'/email', post({email:'other@example.com', consent:true}))).status,409)
   const synced = await (await api.request('/sync', post({ id: ID, n: 'Biboy', a: answers }))).json()
   assert.equal(synced.ok, 2)
 
@@ -75,6 +85,7 @@ test('home learner: parent confirms by email, then can sync, sign in and recover
   assert.equal(mail.length, 2)
   const code = /signin#([A-Z2-9]{10})/.exec(mail[1].text)![1]
   assert.equal(code, synced.code)
+  assert.equal(code, confirmed.code)
   assert.equal((await (await api.request('/signin', post({ code }))).json()).nickname, 'Biboy')
 
   // Used links can't be reused.
@@ -90,5 +101,44 @@ test('sign-in guessing is limited', async () => {
 
 test('without email set up, email features say so', async () => {
   const api = createApi(openDb(':memory:'))
+  assert.deepEqual(await (await api.request('/email/status',post({}))).json(), {enabled:false})
   assert.equal((await api.request('/recover', post({ email: 'a@b.co' }))).status, 503)
+  assert.equal((await api.request('/learners/'+ID+'/email',post({email:'a@b.co',consent:true}))).status,503)
+  assert.equal(createMailer({NODE_ENV:'production', MAIL_DEV:'1'}),null)
+  assert.equal(createMailer({SMTP_URL:'smtps://smtp.example.com'}),null)
+})
+
+test('resending replaces the old link and only the newest unexpired request can be confirmed', async () => {
+  const {api,mail,db} = setup()
+  const send = (email:string) => api.request('/learners/'+ID+'/email',post({email,consent:true,lang:'fil'}))
+  for (const invalid of ['a@b.co,b@b.co','a@b.co\r\nBcc: x@b.co','Someone <a@b.co>']) {
+    assert.equal((await send(invalid)).status,400)
+  }
+  assert.equal(mail.length,0)
+  await send('a@b.co')
+  await send('b@b.co')
+  const [first,last] = mail.map(x => /confirm#(\S+)/.exec(x.text)![1])
+  assert.match(mail[1].text,/7 araw/)
+  assert.equal((await api.request('/confirm',post({token:first,consent:true}))).status,404)
+  assert.equal((await api.request('/confirm',post({token:last,preview:true}))).status,200)
+  db.prepare('UPDATE email_tokens SET created_at=0').run()
+  assert.equal((await api.request('/confirm',post({token:last,consent:true}))).status,404)
+  assert.equal((await api.request('/sync',post({id:ID,events:[]}))).status,403)
+})
+
+test('a private link uses the configured site, and delivery errors are safe to display',async () => {
+  let text = ''
+  const api = createApi(openDb(':memory:'),[],{send:async (_to,_subject,body) => {
+    text = body
+    throw Error('recipient@example.com')
+  }})
+  const req = post({email:'a@b.co',consent:true})
+  const res = await api.request('/learners/'+ID+'/email',{...req,headers:{...req.headers,host:'bad.example'}})
+  assert.match(text,/https:\/\/mangomeowph\.com\/confirm#/)
+  assert.equal(res.status,503)
+  assert.deepEqual(await res.json(),{error:'Email delivery failed. Try again later.'})
+  const token = /confirm#(\S+)/.exec(text)![1]
+  await api.request('/confirm',post({token,consent:true}))
+  const recover = await api.request('/recover',post({email:'a@b.co'}))
+  assert.deepEqual(await recover.json(),{sent:true})
 })

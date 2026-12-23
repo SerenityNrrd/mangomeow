@@ -2,11 +2,17 @@
 
 ## Switching devices
 
-Use the same sign-in card on both devices. A teacher issues the card after recording the signed form. Parent confirmation for home learners requires a configured email service. A class code and seat cannot retrieve a child's existing records. Open **My account → My data and sign-in card** on the website and **My account & sync** in Android 1.6. Only combine local work when both records belong to the same learner.
+Use the same sign-in card on both devices. A teacher issues the card after recording the signed form. Parent confirmation for home learners requires a configured email service. A class code and seat cannot retrieve a child's existing records. Open **My account → My data and sign-in card** on the website and **My account & sync** in Android 1.7. Only combine local work when both records belong to the same learner.
 
 Install the Android update over the existing preview APK. Uninstalling or clearing browser storage removes unsent work. Download lessons before going offline. When connected, keep the app or website open until the sync time updates. Sync resumes at startup, on reconnection, when returning to the foreground, after scoring and every 30 seconds while visible. **Sync now** requests an immediate check.
 
 Only scored lesson work travels between devices. Attempts, up to two different perfect test forms per unit, weekly results, review dates and grade choices follow the learner. The Android player uses its locally installed grade. Choose the same grade on a second phone if it has different downloads. An unfinished question, timer, game board, device settings and downloaded files stay local. Break reminders count visible lesson time and reset after five minutes away.
+
+## Parent approval and recovery
+
+The web and Android 1.7 forms check `POST /api/email/status` when opened. Both stay unavailable until the server has a verified `MAIL_FROM` and a private `SMTP_URL` using implicit TLS (smtps on 465) or required STARTTLS (smtp on 587). Set `PUBLIC_URL` to the public HTTPS origin. Keep credentials out of the APK, disable email link tracking and use only synthetic data with development mail capture.
+
+Request approval on the device with the original lessons. Open the newest link within seven days, review the nickname and choose **Confirm and sync**. Opening or previewing a link never grants approval. Return to the original device online and check its sync time. Enter the same private card code on the other device. **Lost the card?** sends sign-in links to a confirmed parent. School cards come from the teacher.
 
 ## Database switch
 
