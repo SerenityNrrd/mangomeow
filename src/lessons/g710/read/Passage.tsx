@@ -1,3 +1,4 @@
+import { useLessonSession } from '../../session'
 import { useCopy } from '../../../Language'
 // Junior High reading: a passage (an original text, or our own summary of a public-domain classic), then mixed questions:
 // main idea, inference, tone, mood, point of view, author's purpose, vocabulary in context, fact or opinion, character,
@@ -196,14 +197,23 @@ function PassageAsk({ item }: { item: Item }) {
 /** A stopwatch for reading stamina: start, read, stop, and see words per minute. */
 function Stopwatch({ words, lang }: { words: number; lang: Lang }) {
   const { lessonLang } = useCopy()
+  const paused = useLessonSession()?.paused
   const [start, setStart] = useState<number | null>(null)
   const [now, setNow] = useState(0)
   const [done, setDone] = useState<number | null>(null)
   useEffect(() => {
     if (start === null || done !== null) return
+    if (paused) {
+      const pausedAt = Date.now()
+      return () => {
+        const resumeAt = Date.now()
+        setStart(start + (resumeAt - pausedAt))
+        setNow(resumeAt)
+      }
+    }
     const t = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(t)
-  }, [start, done])
+  }, [start, done, paused])
   const secs = start === null ? 0 : Math.max(1, Math.round(((done ?? now) - start) / 1000))
   const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`
   const wpm = Math.round((words / secs) * 60)

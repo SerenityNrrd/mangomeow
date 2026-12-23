@@ -99,6 +99,9 @@ export function speak(text: string | string[], lang: Lang = 'en') {
 
 /** Says phrases in a row, each in its own language: speakAll([['Ilan ang mangga?', 'fil'], ['How many mangoes?', 'en']]). */
 export function speakAll(parts: Part[]) {
+  // Delayed prompts from a paused lesson must not interrupt the menu.
+  // Helper previews in Account use their own explicit recording URL.
+  if (typeof document !== 'undefined' && document.querySelector('.course-activity[hidden]') && !parts.some(p => 'url' in p)) return
   setHelp(null)
   try { speechSynthesis.cancel() } catch { /* none */ }
   if (!parts.length) return

@@ -58,7 +58,7 @@ function make(skillId: string, c: PassageContent, kind?: string): Item {
 
 function Text({ d }: { d: D }) {
   return (
-    <article class="shs-text" lang={d.lang === 'fil' ? 'fil' : undefined}>
+    <article class="shs-text" tabIndex={0} aria-label={d.title} lang={d.lang}>
       {d.src && <small class="shs-src">{d.src}</small>}
       <h4>{d.title}</h4>
       {d.paras.map((p, i) => <p key={i}>{p}</p>)}

@@ -1,3 +1,4 @@
+import { useLessonSession } from '../../../session'
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { HelperResult, useHelperFeedback, usePickingHelper } from '../../../../Helpers'
 import { useHelperAnswer } from '../../../../HelperReactions'
@@ -88,6 +89,7 @@ function Player({ story, silent, onMute, focusOnOpen, embedded, next, onNext }: 
   const still = useStill()
   const player = useStory(story, still, silent)
   const { cue, playing, finished } = player
+  const focusMode = useLessonSession()?.focus
   const feedback = useHelperFeedback(lang)
   const choosing = usePickingHelper()
   const praise = feedback?.cheer.text ?? (fil ? 'Magaling!' : 'Good job!')
@@ -98,6 +100,7 @@ function Player({ story, silent, onMute, focusOnOpen, embedded, next, onNext }: 
   useLayoutEffect(() => stopSpeaking, [silent])
 
   function respond(right: boolean) {
+    if (focusMode) return
     reactToAnswer(right)
     if (silent) return
     if (feedback) speakAll([right ? feedback.cheer : feedback.encourage])

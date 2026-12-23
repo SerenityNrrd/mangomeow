@@ -1,3 +1,4 @@
+import { useLessonSession } from '../session'
 import { useCopy } from '../../Language'
 // Shared pieces for the Senior High School (Grades 11 and 12) engines.
 // Learners this age read well, so nothing is spoken: questions, passages and choices are on screen only.
@@ -96,7 +97,12 @@ export function Q({ tag, children, lang }: { tag?: string; children: ComponentCh
 export function Pace({ target, lang }: { target: number; lang?: string }) {
   const { lang: ui } = useCopy()
   const [s, setS] = useState(0)
-  useEffect(() => { const t = setInterval(() => setS(x => x + 1), 1000); return () => clearInterval(t) }, [])
+  const paused = useLessonSession()?.paused
+  useEffect(() => {
+    if (paused) return
+    const t = setInterval(() => setS(x => x + 1), 1000)
+    return () => clearInterval(t)
+  }, [paused])
   const mmss = (v: number) => `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`
   const over = s > target
   return (

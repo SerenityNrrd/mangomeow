@@ -1,3 +1,4 @@
+import { useLessonSession } from './session'
 import { useCopy } from '../Language'
 // Tracing letters and numerals ('trace'): watch how it is written, then trace it with a finger, stylus or mouse
 // over a faint guide on writing lines. The check (lib/trace.ts) is rough and kind: near the guide, all of it,
@@ -87,6 +88,7 @@ function Guide({ f, next, demo }: { f: Frame; next?: number; demo?: number }) {
 export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip, silent }: { item: Item; mode: Mode; done: boolean; onAnswer: (v: string | number) => void; onSkip: () => void; sayTip?: (text: string, lang: Lang) => void; silent?: boolean }) {
   const { lang, tr } = useCopy()
   const feedback = useHelperFeedback()
+  const session = useLessonSession()
   const g: string = item.data.g
   const tl: Lang = tr(item.data.tip, 'fil')
   const tips = TRACE_TIPS[tl]
@@ -96,6 +98,7 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip, silent }:
   const live = useRef<number | null>(null)
   const stale = useRef(false)
   const timer = useRef<number>()
+  useLayoutEffect(() => { if (session?.paused) clearTimeout(timer.current) }, [session?.paused])
   const [strokes, setStrokes] = useState(0)
   const [tries, setTries] = useState(0)
   const reactToAnswer = useContext(AnswerSignal)
@@ -151,13 +154,14 @@ export function TraceAct({ item, mode, done, onAnswer, onSkip, sayTip, silent }:
     stale.current = true
     paint()
     if (graded && n >= 3) { setMsg(''); onAnswer(''); return }
-    reactToAnswer(false)
+    if (!session?.focus) reactToAnswer(false)
     const reason = res.verdict === 'order' ? 'start' : res.verdict === 'short' ? 'more' : 'stay'
     const tip = tips[reason]
     setMsg(reason)
     if (!silent) {
       if (feedback) speakAll([feedback.encourage, [tip, tl]])
       else if (sayTip) sayTip(tip, tl)
+      else if (session?.focus) speak(tip, tl)
       else speakAll([[tr('Try again.', 'Subukan ulit.'), lang], [tip, tl]])
     }
     // Show the strokes again after a wrong start, so the order can be seen.

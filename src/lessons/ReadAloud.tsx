@@ -1,3 +1,4 @@
+import { useLessonSession } from './session'
 import { useCopy } from '../Language'
 // Read aloud: the child sees a word, reads it, and the phone listens. Practice only: nothing here changes a score,
 // because phones mishear young voices and accents, and a wrong "wrong" would be unfair.
@@ -32,12 +33,16 @@ function Reader({ skill, content, onExit, onAgain }: { skill: Skill; content: an
   const [i, setI] = useState(0)
   const reactToAnswer = useHelperAnswer(i)
   const feedback = useHelperFeedback()
+  const session = useLessonSession()
   const [step, setStep] = useState<Step>('read')
   const [tries, setTries] = useState(0)
   const [helped, setHelped] = useState(false)
   const [msg, setMsg] = useState('')
   const [done, setDone] = useState<How[]>([])
   const stop = useRef<() => void>()
+  useEffect(() => {
+    if (session?.paused && step === 'listening') { stop.current?.(); setStep('read') }
+  }, [session?.paused, step])
   useEffect(() => { warm(lang); return () => stop.current?.() }, [])
   const word = words[i]
   const skipsLeft = SKIPS - done.filter(d => d === 'skipped').length
@@ -55,7 +60,7 @@ function Reader({ skill, content, onExit, onAgain }: { skill: Skill; content: an
     stop.current = listen(lang, h => {
       if (!h.said.length) { setStep('read'); return setMsg(problemText(h.problem ?? 'silence', lang, tr('For now, read the word to a grown-up.', 'Sa ngayon, basahin ang salita sa nakatatanda.'))) }
       const m = matchWord(h.said, word, all)
-      reactToAnswer(m.kind === 'right')
+      if (!session?.focus) reactToAnswer(m.kind === 'right')
       if (feedback && (m.kind === 'right' || tries === 0)) speakAll([m.kind === 'right' ? feedback.cheer : feedback.encourage])
       if (m.kind === 'right') { setStep('right'); return setMsg('') }
       const heard = m.kind === 'other' ? tr(`I heard "${m.value}".`, `Narinig ko ang “${m.value}”.`) : m.heard ? tr(`I heard "${m.heard}".`, `Narinig ko ang “${m.heard}”.`) : ''

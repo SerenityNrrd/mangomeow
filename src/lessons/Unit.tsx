@@ -1,3 +1,4 @@
+import { useLessonSession } from './session'
 import { useCopy } from '../Language'
 // The unit loop from the curriculum map (docs/CURRICULUM.md, "Mastery model"):
 // quick check → learn → practice → unit test → passed, or reteach the missed items and try again.
@@ -132,6 +133,7 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
   const { tr, lang } = useCopy()
   const [list] = useState(items)
   const [i, setI] = useState(0)
+  const focusMode = useLessonSession()?.focus
   const reactToAnswer = useHelperAnswer(i)
   const feedback = useHelperFeedback()
   useEffect(() => stopSpeaking, [i])
@@ -152,6 +154,7 @@ export function Round({ engine: E, items, mode, label, young, typed, onDone, onE
     }
     setPicked([...picked, v])
     const right = v === it.answer
+    if (focusMode) { stopSpeaking(); return }
     reactToAnswer(right)
     // A graded miss ends the question, so don't invite the child to try it again.
     const reply = right ? feedback?.cheer : !graded ? feedback?.encourage : null

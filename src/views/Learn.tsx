@@ -8,7 +8,12 @@ import { isYoung, SKILLS, skillById, STAGES, type Stage, type Subject } from '..
 import { passOf, sizesFor, typedTests } from '../lib/mastery'
 import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, getTests, learnerStage, pendingCount, saveLearner, sendParentEmail, setStage, sync, type Learner } from '../lib/store'
 import { SignInCard } from './SignIn'
-import { Link } from '../Link'
+import { Link, go } from '../Link'
+import { CourseNav, CourseAccount, FocusSwitch, ProgressPage, currentPage, courseUrl, type CoursePage } from './CoursePages'
+import { LessonSession } from '../lessons/session'
+import { recentAccuracy } from '../lib/course-progress'
+import { Icon } from '../Sketch'
+import './course.css'
 import { Review, Unit, weeklyDue, WeeklyTest } from '../lessons/Unit'
 import { ReadAloud } from '../lessons/ReadAloud'
 import { canHear, voiceOn } from '../lib/listen'
@@ -49,7 +54,7 @@ export function Learn({ grade, onGrades, updates, onDashboard }: LearnOptions = 
     }
     mounted.current = true
   }, [learner?.id, lesson, showData, rest])
-  useEffect(() => { void sync().then(() => bump(n => n + 1)) }, [lesson])
+  useEffect(() => { if (classroom) void sync().then(() => bump(n => n + 1)) }, [lesson])
   useEffect(() => stopSpeaking, [lesson])
   useEffect(() => { restedAt = Date.now() }, [])
   useEffect(() => {
@@ -68,24 +73,18 @@ export function Learn({ grade, onGrades, updates, onDashboard }: LearnOptions = 
   // Only between lessons, never in the middle of a question.
   const closeLesson = () => { setLesson(null); if (Date.now() - restedAt > REST_EVERY_MS) setRest(true) }
 
+  if (!classroom && learner) return <WebCourse key={learner.id} learner={learner} onDeleted={() => setLearner(null)} />
   return (
     <section class="band learn"><div class="wrap">
-      {!family && <p class="learn-testing-note" role="note">
-        <strong>{tr('Testing notice:', 'Paunawa sa pagsubok:')}</strong>{' '}
-        {tr('This section is very much under construction and is here for testing only. Anything you start here will be erased.', 'Hindi pa tapos gawin ang bahaging ito at para lang ito sa pagsubok sa ngayon. Buburahin ang anumang sisimulan mo rito.')}
-      </p>}
+      {!family && <CourseNotice />}
       <div class={'phone' + (!learner ? ' onboarding' : !lesson && !rest && !showData ? ' dashboard' : '')}>
         {learner && (rest || lesson || showData) && <h1 class="visually-hidden">{rest ? tr('Rest your eyes', 'Ipahinga ang mga mata') : showData ? tr('My data', 'Aking datos') : lesson === 'level' ? tr('Choose a level', 'Pumili ng antas') : lesson === 'review' ? tr('Review', 'Balik-aral') : lesson === 'voice' ? tr('Voice answers', 'Pasalitang sagot') : skillById(lesson ?? '') ? skillTitle(skillById(lesson!)!) : tr('Practice', 'Pagsasanay')}</h1>}
         {!learner ? <Setup grade={grade} onGrades={onGrades} onDone={l => { restedAt = Date.now(); setLearner(l) }} />
           : <Helpers key={learner.id} learnerId={learner.id}>
           {rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
-          : lesson === 'review' ? <div class="scr"><StatusBar /><Review onExit={closeLesson} /></div>
-          : lesson?.startsWith('weekly:') ? <div class="scr"><StatusBar /><WeeklyTest stage={learnerStage(getLearner())} subject={lesson.slice(7) as Subject} onExit={closeLesson} /></div>
           : lesson === 'voice' ? <VoiceSetup onBack={() => setLesson(null)} />
           : lesson === 'level' ? <LevelPick current={learnerStage(getLearner())} onDone={() => setLesson(null)} />
-          : lesson?.startsWith('read:') ? <LessonScreen id={lesson.slice(5)} read onExit={closeLesson} />
-          : lesson?.startsWith('practice:') ? <LessonScreen id={lesson.slice(9)} practice onExit={closeLesson} />
-          : lesson ? <LessonScreen id={lesson} onExit={closeLesson} />
+          : lesson ? <LessonPlayer lesson={lesson} onExit={closeLesson} />
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
           : <Road updates={updates} moveUp={stage => { if (onGrades) return onGrades(); setStage(stage); setTab('math'); setLearner(getLearner()) }} picked={picked} setTab={setTab} learner={getLearner() ?? learner} onOpen={id => id === 'level' && onGrades ? onGrades() : setLesson(id)} onData={() => setShowData(true)} />}
           </Helpers>}
@@ -93,6 +92,124 @@ export function Learn({ grade, onGrades, updates, onDashboard }: LearnOptions = 
     </div></section>
   )
 }
+
+function CourseNotice() {
+  const { tr } = useCopy()
+  return <p class="learn-testing-note" role="note">
+    <strong>{tr('Testing notice', 'Paunawa sa pagsubok')}</strong>{' · '}
+    {tr('This course is still being tested. Progress will be erased when testing ends.', 'Sinusubukan pa ang kursong ito. Buburahin ang pag-unlad pagkatapos ng pagsubok.')}
+  </p>
+}
+
+function LessonPlayer({ lesson, onExit }: { lesson: string; onExit: () => void }) {
+  if (lesson === 'review') return <div class="scr">{classroom && <StatusBar />}<Review onExit={onExit} /></div>
+  if (lesson.startsWith('weekly:')) return <div class="scr">{classroom && <StatusBar />}<WeeklyTest stage={learnerStage(getLearner())} subject={lesson.slice(7) as Subject} onExit={onExit} /></div>
+  const read = lesson.startsWith('read:')
+  const practice = lesson.startsWith('practice:')
+  return <LessonScreen id={read || practice ? lesson.split(':')[1] : lesson} read={read} practice={practice} onExit={onExit} />
+}
+
+// A URL can select a menu page but cannot unlock a lesson. The currently
+// running activity stays mounted when opening the menu in this tab.
+function WebCourse({ learner: initial, onDeleted }: { learner: Learner; onDeleted: () => void }) {
+  const { tr, skillTitle, gradeName, lang } = useCopy()
+  const learner = getLearner() ?? initial
+  const [lesson, setLesson] = useState<string | null>(null)
+  const [subject, pick] = useState<Subject>('math')
+  const [rest, setRest] = useState(false)
+  const [focus, setFocus] = useState(() => {
+    try { return localStorage.getItem('mm.focus') !== 'off' } catch { return true }
+  })
+  const [, refresh] = useState(0)
+  const stage = learnerStage(learner)
+  const requested = currentPage()
+  const page = requested === 'activity' && !lesson ? 'lessons' : requested
+  const active = page === 'activity'
+  const skill = lesson && skillById(lesson.split(':').pop()!)
+  const title = skill ? skillTitle(skill) : lesson === 'review' ? tr('Review', 'Balik-aral') : tr('Weekly test', 'Lingguhang pagsusulit')
+  const heading = rest ? tr('Rest your eyes', 'Ipahinga ang mga mata') : {
+    lessons: tr('Lessons', 'Mga aralin'), activity: title, progress: tr('My progress', 'Aking pag-unlad'),
+    account: tr('My account', 'Aking account'), voice: tr('Voice answers', 'Pasalitang sagot'),
+    data: tr('My data', 'Aking datos'), level: tr('Change grade', 'Palitan ang baitang'),
+    downloads: tr('Offline lessons and audio', 'Mga aralin at audio offline'),
+  }[page]
+  const toggle = () => {
+    setFocus(!focus)
+    try { localStorage.setItem('mm.focus', focus ? 'off' : 'on') } catch { /* valid for this session */ }
+  }
+  const visit = (to: CoursePage, replace = false) => go(courseUrl(to), replace)
+  const start = (id: string) => {
+    if (id === 'voice' || id === 'level') { visit(id); return }
+    setLesson(id)
+    visit('activity')
+  }
+  const exit = () => {
+    setLesson(null)
+    if (Date.now() - restedAt > REST_EVERY_MS) setRest(true)
+    visit('lessons', true)
+  }
+  const changeLevel = (level: Stage) => {
+    if (stage !== level) {
+      setLesson(null)
+      pick('math')
+      setStage(level)
+      refresh(n => n + 1)
+    }
+    visit('lessons', true)
+  }
+  useLayoutEffect(() => {
+    document.getElementById('main')?.focus({ preventScroll: true })
+    scrollTo(0, 0)
+    return stopSpeaking
+  }, [page, rest, lesson])
+  useEffect(() => { document.title = heading + ' · MangoMeow PH' }, [heading, page, lang])
+  useEffect(() => {
+    if (active) return
+    let mounted = true
+    void sync().then(() => { if (mounted) refresh(n => n + 1) })
+    return () => { mounted = false }
+  }, [active, page])
+  const account = () => visit('account', true)
+  return <section class={'band learn course' + (active ? ' in-lesson' : '') + (active && focus ? ' course-focus' : '')}>
+    <div class="wrap">
+      <Helpers learnerId={learner.id}>
+        {!active && !rest && <>
+          <CourseNav page={page === 'progress' || page === 'lessons' ? page : 'account'} />
+          {lesson && <div class="course-resume">
+            <div><b>{title}</b><span>{tr('Paused in this tab', 'Nakahinto sa tab na ito')}</span></div>
+            <button class="btn" onClick={() => start(lesson)}>{tr('Resume lesson', 'Ituloy ang aralin')}</button>
+          </div>}
+          {page === 'lessons' && <CourseNotice />}
+        </>}
+        {lesson && <div class="course-activity" hidden={!active} key={lesson}>
+          <div class="course-bar">
+            <button class="course-back" onClick={() => visit('lessons', true)}><Icon n="back" />{tr('Main menu', 'Menu')}</button>
+            <h1>{title}</h1>
+            <FocusSwitch focus={focus} toggle={toggle} />
+          </div>
+          <LessonSession.Provider value={{ focus, paused: !active }}>
+            <LessonPlayer lesson={lesson} onExit={exit} />
+          </LessonSession.Provider>
+        </div>}
+        {!active && <div class="phone dashboard course-panel">
+          {rest ? <><h1 class="visually-hidden">{heading}</h1><RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} /></>
+            : page === 'progress' ? <ProgressPage stage={stage} picked={subject} onStart={(id, tab) => { pick(tab); start(id) }} />
+            : page === 'account' ? <CourseAccount learner={learner} focus={focus} toggle={toggle} />
+            : page === 'downloads' ? <div class="course-detail">
+                <h1>{heading}</h1><p>{gradeName(stage)}</p><StatusBar /><WeekCard stage={stage} />
+                <Link class="course-action" href="/classroom?receive">{tr('Get lessons from a teacher', 'Kunin ang mga aralin mula sa guro')}<Icon n="next"/></Link>
+                <Link class="course-action" href={courseUrl('account')}>{tr('Back to account', 'Balik sa account')}<Icon n="back"/></Link>
+              </div>
+            : page === 'voice' ? <VoiceSetup onBack={account} />
+            : page === 'level' ? <LevelPick current={stage} onDone={account} onChange={changeLevel} />
+            : page === 'data' ? <MyData learner={learner} onBack={account} onDeleted={() => { onDeleted(); visit('lessons', true) }} />
+            : <Road moveUp={changeLevel} picked={subject} setTab={pick} learner={learner} onOpen={start} onData={() => visit('data')} />}
+        </div>}
+      </Helpers>
+    </div>
+  </section>
+}
+
 
 function Setup({ onDone, grade, onGrades }: GradePicker & { onDone: (l: Learner) => void }) {
   const { tr, message, gradeName, ages } = useCopy()
@@ -187,7 +304,7 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
   // Only the subjects this level has lessons in.
   const subjects = ([['math', tr('Math', 'Matematika')], ['fil', 'Filipino'], ['read', tr('English', 'Ingles')], ['sci', tr('Science', 'Agham')]] as const).filter(([k]) => SKILLS.some(s => s.stage === stage && s.subject === k))
   const tab = subjects.some(([k]) => k === picked) ? picked : subjects[0]?.[0] ?? 'math'
-  const mastery = getMastery()
+  const mastery = classroom ? getMastery() : recentAccuracy(getAnswers())
   const tests = getTests()
   const list = SKILLS.filter(s => s.subject === tab && s.stage === stage)
   // A unit opens once the one before it is passed. Passed units stay open even if a later review slips.
@@ -206,7 +323,7 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
   const words = next?.lesson === 'phonics' || next?.lesson === 'listen' || next?.lesson === 'r23-sounds'
   return (
     <div class="scr">
-      <StatusBar />
+      {classroom && <StatusBar />}
       <div class="ah">
         <HelperButton dashboard />
         <div><h1>{tr('Hi,', 'Kumusta,')} {learner.nickname}!</h1><p>Tara, mag-aral tayo.{learner.className ? tr(` ${learner.className}, seat ${learner.seat}`, ` ${learner.className}, upuan ${learner.seat}`) : ''}</p><p class="lvlline">{gradeName(stage)} · <button class="linkbtn" onClick={() => onOpen('level')}>{family ? tr('Change grade', 'Palitan ang baitang') : tr('Change level', 'Palitan ang antas')}</button></p></div>
@@ -217,10 +334,10 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
           <button key={k} aria-pressed={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
         ))}
       </div>
-      {family ? null : classroom ? <div class="week ready">
+      {!family && classroom && <div class="week ready">
         <b>{Object.values(installed).filter(p => p.skills.some(id => skillById(id)?.stage === stage)).length} {tr('packs saved for', 'pakete ng aralin ang naitabi para sa')} {gradeName(stage)}</b>
         <Link href="/classroom?receive">{tr('Get lessons from a teacher', 'Kunin ang mga aralin mula sa guro')}</Link>
-      </div> : <><WeekCard stage={stage} /><p class="tiny"><Link href="/classroom?receive">{tr('Get lessons from a teacher', 'Kunin ang mga aralin mula sa guro')}</Link></p></>}
+      </div>}
       {due.length > 0 && (
         <div class="cont review">
           <small>{tr('Review time', 'Oras na para magbalik-aral')}</small>
@@ -267,14 +384,15 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
               <button class={`sk ${L || soon ? 'l' : done ? 'm' : pct ? 'p' : ''}`} disabled={L || soon} onClick={() => onOpen(s.id)}>
                 <span class="dot">{done ? '✓' : i + 1}</span>
                 <span><b>{skillTitle(s)}</b><small>{skillSub(s)}</small>{!L && !soon && <small>{tr('Perfect tests', 'Perpektong pagsusulit')} · {tests[s.id]?.length ?? 0}/2</small>}</span>
-                <span class="pct">{!soon && !L && <span class="visually-hidden">{tr('Recent accuracy', 'Mga tamang sagot kamakailan')} </span>}{soon ? tr('Coming soon', 'Malapit na') : L ? tr('Locked', 'Naka-lock') : pct + '%'}</span>
+                <span class="pct">{!soon && !L && <span class="visually-hidden">{tr('Recent accuracy', 'Mga tamang sagot kamakailan')} </span>}{soon ? tr('Coming soon', 'Malapit na') : L ? tr('Locked', 'Naka-lock') : !classroom && mastery[s.id] === undefined ? '—' : pct + '%'}</span>
               </button>
             </li>
           )
         })}
       </ul>
       </>}
-      <p class="tiny">{!learner.classCode && !learner.signInCode ? (learner.emailSent ? tr('Waiting for the parent to click the email link.', 'Hinihintay na buksan ng magulang ang link sa email.') : tr('Progress stays on this phone.', 'Nasa teleponong ito lang ang tala ng pag-unlad mo.')) : learner.waiting ? tr(`Waiting for your signed consent form. ${pending} answers are saved on this phone.`, `Hinihintay pa ang pirmadong pahintulot. May ${pending} sagot na nakatabi sa teleponong ito.`) : !learner.classCode ? (pending ? tr(`${pending} answers will be saved when you're online.`, `Itatala ang ${pending} sagot kapag may internet ka na.`) : tr('Progress saved. You can sign in on any phone.', 'Naitala na ang pag-unlad mo. Puwede ka nang mag-sign in sa ibang telepono.')) : pending ? tr(`${pending} answers will go to your teacher when you're online.`, `Ipapadala sa guro mo ang ${pending} sagot kapag may internet ka na.`) : tr('All progress shared with your teacher.', 'Naibahagi na sa guro mo ang lahat ng tala ng pag-unlad mo.')} <button class="linkbtn" onClick={onData}>{tr('My data', 'Aking datos')}</button>{canHear() && <> · <button class="linkbtn" onClick={() => onOpen('voice')}>{tr('Voice answers', 'Pasalitang sagot')}</button></>}</p>
+      {!classroom && <p class="tiny"><Link href={courseUrl('downloads')}>{tr('Offline lessons and audio', 'Mga aralin at audio offline')}</Link></p>}
+      <p class="tiny">{!learner.classCode && !learner.signInCode ? (learner.emailSent ? tr('Waiting for the parent to click the email link.', 'Hinihintay na buksan ng magulang ang link sa email.') : !classroom ? tr('Progress stays in this browser.', 'Nasa browser na ito lang ang iyong pag-unlad.') : tr('Progress stays on this phone.', 'Nasa teleponong ito lang ang tala ng pag-unlad mo.')) : learner.waiting ? tr(`Waiting for your signed consent form. ${pending} answers are saved on this phone.`, `Hinihintay pa ang pirmadong pahintulot. May ${pending} sagot na nakatabi sa teleponong ito.`) : !learner.classCode ? (pending ? tr(`${pending} answers will be saved when you're online.`, `Itatala ang ${pending} sagot kapag may internet ka na.`) : tr('Progress saved. You can sign in on any phone.', 'Naitala na ang pag-unlad mo. Puwede ka nang mag-sign in sa ibang telepono.')) : pending ? tr(`${pending} answers will go to your teacher when you're online.`, `Ipapadala sa guro mo ang ${pending} sagot kapag may internet ka na.`) : tr('All progress shared with your teacher.', 'Naibahagi na sa guro mo ang lahat ng tala ng pag-unlad mo.')} <button class="linkbtn" onClick={onData}>{tr('My data', 'Aking datos')}</button>{canHear() && <> · <button class="linkbtn" onClick={() => onOpen('voice')}>{tr('Voice answers', 'Pasalitang sagot')}</button></>}</p>
     </div>
   )
 }
@@ -285,19 +403,24 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
   const [sure, setSure] = useState(false)
   const [err, setErr] = useState('')
   const count = getAnswers().length
+  const Title = classroom ? 'h3' : 'h1'
+  const Sub = classroom ? 'h3' : 'h2'
   return (
     <div class="scr"><div class="les mydata">
-      <div class="lbar"><button aria-label={tr('Back', 'Bumalik')} onClick={onBack}>‹</button><h3>{tr(`${learner.nickname}'s data`, `Datos ni ${learner.nickname}`)}</h3></div>
-      <h3>{tr('On this phone', 'Sa teleponong ito')}</h3>
+      <div class="lbar"><button aria-label={tr('Back', 'Bumalik')} onClick={onBack}>‹</button><Title>{tr(`${learner.nickname}'s data`, `Datos ni ${learner.nickname}`)}</Title></div>
+      <Sub>{classroom ? tr('On this phone', 'Sa teleponong ito') : tr('In this browser', 'Sa browser na ito')}</Sub>
       <p>{tr(`Nickname "${learner.nickname}", helper cat, ${count} recent answers, perfect unit tests and any downloaded lesson packs.`, `Palayaw na “${learner.nickname}”, kasamang pusa, ${count} pinakahuling sagot, perpektong pagsusulit at mga na-download na aralin.`)}</p>
-      <h3>{tr('Shared', 'Naibahagi')}</h3>
+      <Sub>{tr('Shared', 'Naibahagi')}</Sub>
       {learner.classCode
         ? learner.waiting
           ? <p>{tr('Nothing yet.', 'Wala pa.')} {learner.className ?? tr('The class', 'Ang klase')}{tr(', seat', ', upuan')} {learner.seat}{tr(': the teacher has not received the signed consent form, so answers stay on this phone.', '. Hindi pa natatanggap ng guro ang pirmadong pahintulot kaya nasa telepono pa rin ang mga sagot.')}</p>
           : <p>{tr('With the teacher of', 'Ibinahagi sa guro ng')} {learner.className ?? tr('class ', 'klase ') + learner.classCode}{tr(', seat', ', upuan')} {learner.seat}{tr(': the nickname, perfect test counts, and for each answer the skill, right or wrong, and the time. Deleted automatically after 13 months with no lessons. Only the teacher\'s own list says who sits in seat', '. Kasama rito ang palayaw, bilang ng perpektong pagsusulit, kasanayan sa bawat tanong, kung tama o mali ang sagot, at ang oras. Awtomatikong binubura ito kapag 13 buwan nang walang aralin. Sa listahan lang ng guro nakatala kung sino ang nasa upuang bilang')} {learner.seat}.</p>
+        : learner.signInCode ? <p>{tr('Your nickname and results are saved with your website account. Use your sign-in card to open them in another browser.', 'Naka-save ang palayaw at mga resulta sa iyong website account. Gamitin ang kard sa pag-sign in sa ibang browser.')}</p>
+        : learner.emailSent ? <p>{tr('We sent a confirmation link to your parent. Answers stay here until they confirm.', 'Nagpadala kami ng link sa magulang mo. Dito lang ang mga sagot hanggang sa kumpirmahin niya.')}</p>
+        : !classroom ? <p>{tr('Your lesson results stay in this browser.', 'Nasa browser na ito lang ang mga resulta mo.')}</p>
         : <p>{tr('Nothing. No class was joined, so nothing has left this phone.', 'Wala. Walang sinalihang klase kaya walang naipadalang datos mula sa teleponong ito.')}</p>}
       <p>{tr('Never collected: real name, phone number, photos, location, contacts or ads tracking. A parent\'s email, if given, is kept only in scrambled form.', 'Hindi kinokolekta ang tunay na pangalan, numero ng telepono, larawan, lokasyon, mga kontak o datos para sa pagsubaybay ng mga ad. Kung ibinigay ang email ng magulang, nakaimbak lang ito bilang code na hindi mababasa.')}</p>
-      {!classroom && <><h3>{tr('Sign in on another phone', 'Mag-sign in sa ibang telepono')}</h3>
+      {!classroom && <><Sub>{tr('Sign in on another browser', 'Mag-sign in sa ibang browser')}</Sub>
       {learner.signInCode
         ? <><SignInCard nickname={learner.nickname} code={learner.signInCode} sub={learner.className ? tr(`${learner.className}, seat ${learner.seat}`, `${learner.className}, upuan ${learner.seat}`) : undefined} /><Link href="/card" class="btn alt">{tr('Print this card', 'I-print ang kard na ito')}</Link></>
         : learner.classCode
@@ -330,15 +453,16 @@ function RestEyes({ onDone }: { onDone: () => void }) {
 }
 
 /** A grown-up changes the child's level. Progress on every level is kept. */
-function LevelPick({ current, onDone }: { current: Stage; onDone: () => void }) {
+function LevelPick({ current, onDone, onChange }: { current: Stage; onDone: () => void; onChange?: (level: Stage) => void }) {
   const { tr, gradeName, ages } = useCopy()
+  const Title = classroom ? 'h3' : 'h1'
   return (
     <div class="scr"><div class="les mydata">
-      <div class="lbar"><button aria-label={tr('Back', 'Bumalik')} onClick={onDone}>‹</button><h3>{tr('Choose a level', 'Pumili ng antas')}</h3></div>
+      <div class="lbar"><button aria-label={tr('Back', 'Bumalik')} onClick={onDone}>‹</button><Title>{tr('Choose a level', 'Pumili ng antas')}</Title></div>
       <p><b>{tr('For a grown-up.', 'Para sa nakatatanda.')}</b> {tr('Pick the level that fits your child now. Progress on every level is kept, so you can switch back any time.', 'Piliin ang angkop na antas para sa bata. Nakatala ang pag-unlad sa bawat antas kaya puwede kayong bumalik kahit kailan.')}</p>
       <div class="levels col">
         {STAGES.map(s => (
-          <button key={s.id} class={'lvl' + (current === s.id ? ' on' : '')} aria-pressed={current === s.id} onClick={() => { setStage(s.id); onDone() }}>
+          <button key={s.id} class={'lvl' + (current === s.id ? ' on' : '')} aria-pressed={current === s.id} onClick={() => { if (onChange) return onChange(s.id); setStage(s.id); onDone() }}>
             <b>{gradeName(s.id)}</b><small>{ages(s.ages)}{SKILLS.some(k => k.stage === s.id && k.lesson) ? '' : tr(' · coming soon', ' · malapit na')}</small>
           </button>
         ))}
@@ -373,7 +497,7 @@ function LessonScreen({ id, read, practice, onExit }: { practice?: boolean; id: 
   if (!s || !s.lesson) return <div class="scr"><p>{tr('That lesson is not ready yet.', 'Hindi pa handa ang araling iyan.')}</p><button class="btn" onClick={onExit}>{tr('Back', 'Bumalik')}</button></div>
   return (
     <div class="scr">
-      <StatusBar />
+      {classroom && <StatusBar />}
       {!content ? (
         <div class="les"><div class="stage">{err ? <><h3>{classroom ? tr('Lesson not saved yet', 'Hindi pa naitatabi ang aralin') : tr('No signal', 'Walang signal')}</h3><p>{family ? tr('Choose this grade again to restore its lessons.', 'Piliin muli ang baitang para maibalik ang mga aralin.') : message(err)}</p>{classroom && !family && <Link href="/classroom?receive">{tr('Get lessons', 'Kumuha ng mga aralin')}</Link>}<button class="btn next" onClick={onExit}>{tr('Back to my road', 'Bumalik sa mga aralin ko')}</button></> : <h3>{tr('Getting your lesson…', 'Kinukuha ang aralin mo…')}</h3>}</div></div>
       ) : read ? <ReadAloud skill={s} content={content} onExit={onExit} /> : <Unit practice={practice} skill={s} content={content} onExit={onExit} />}
@@ -393,7 +517,7 @@ function WeekCard({ stage }: { stage: Stage }) {
   const [pref, setPref] = useState<VoiceDownloads>(voiceDownloads())
   const [, bump] = useState(0)
   useEffect(() => { void listPacks().then(all => setPacks(weekPacks(all, stage))) }, [stage])
-  if (!packs.length) return null
+  if (!packs.length) return <p class="note">{tr('Connect to the internet to check for lesson packs.', 'Kumonekta sa internet para makita ang mga pakete ng aralin.')}</p>
   const saved = savedPacks()
   const missing = packs.filter(p => !isSaved(p.id))
   const oldest = Math.min(...packs.filter(p => saved[p.id]).map(p => saved[p.id].savedAt))

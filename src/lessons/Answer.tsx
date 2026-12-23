@@ -1,3 +1,4 @@
+import { useLessonSession } from './session'
 import { useCopy } from '../Language'
 // Two more ways to answer besides tapping a choice: say it, or type it.
 // Saying is only offered when a grown-up has turned voice on (see lib/listen.ts) and the answer is something
@@ -30,6 +31,10 @@ export function AnswerTools({ item, input, open, onAnswer }: { item: Item; input
   const [msg, setMsg] = useState('')
   const stop = useRef<() => void>()
   const box = useRef<HTMLInputElement>(null)
+  const paused = useLessonSession()?.paused
+  useEffect(() => {
+    if (paused && listening) { stop.current?.(); setListening(false) }
+  }, [paused, listening])
   useEffect(() => { if (say) warm(lang); return () => stop.current?.() }, [])
   // The autofocus attribute only works on page load: a box that opens with the question takes the focus itself.
   useEffect(() => { if (typing) box.current?.focus() }, [typing])

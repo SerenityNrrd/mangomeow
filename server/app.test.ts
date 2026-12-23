@@ -50,6 +50,15 @@ test('nothing is stored for a seat until the teacher has the signed form', async
   assert.equal(g.seats[0].nickname, null)
 })
 
+test('the teacher sees the same recent accuracy as the student during a partial warm-up', async () => {
+  const { sync, consent, grid } = await setup()
+  await consent(2, true)
+  await sync(2, encodeAnswers([{ skill: 'add10', ok: true, at: 1_765_400_000_000 }]))
+  const { seats } = await grid()
+  assert.deepEqual(seats[1].mastery, { add10: 100 })
+  assert.deepEqual(seats[1].perfect, {})
+})
+
 test('withdrawing consent deletes the seat\'s data', async () => {
   const { sync, consent, grid, api } = await setup()
   await consent(2, true); await sync()

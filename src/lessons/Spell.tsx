@@ -1,3 +1,4 @@
+import { useLessonSession } from './session'
 import { useCopy } from '../Language'
 // Hear it, spell it ('spell'), Grades 1 to 3 in English and Filipino. The word is said aloud (recorded voice, or the
 // phone's own voice), and the child types it in the answer box: no choices, since picking a spelling is a different
@@ -49,6 +50,7 @@ function SpellAsk({ item, mode }: { item: Item; mode: Mode }) {
 /** Look at the word, say it, cover it, write it, check it: three words, the missed one first. */
 function SpellLearn({ content: c, focus, onDone }: { content: SpellContent; focus?: Item; onDone: () => void }) {
   const { lang: ui } = useCopy()
+  const focusMode = useLessonSession()?.focus
   const [words] = useState(() => {
     const first: string | undefined = focus?.data.word
     return [...(first ? [first] : []), ...shuffle(c.words.filter(w => w !== first))].slice(0, 3)
@@ -73,7 +75,7 @@ function SpellLearn({ content: c, focus, onDone }: { content: SpellContent; focu
       </div>
       <HearBtn say={() => [[word, c.lang]]} lang={c.lang} label={t.hear} />
       {!covered && <button class="btn" onClick={() => { setCovered(true); setOk(null) }}>{t.cover}</button>}
-      {covered && ok === null && <AnswerTools key={item.key} item={item} input={{ type: 'word' }} open onAnswer={v => { const right = v === word; setOk(right); if (right) speakAll([['Tama!', 'fil']]) }} />}
+      {covered && ok === null && <AnswerTools key={item.key} item={item} input={{ type: 'word' }} open onAnswer={v => { const right = v === word; setOk(right); if (right && !focusMode) speakAll([['Tama!', 'fil']]) }} />}
       {ok === true && <p class="say">{t.right}</p>}
       {ok === false && (
         <>

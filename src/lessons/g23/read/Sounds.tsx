@@ -201,7 +201,8 @@ function SoundsAsk({ item }: { item: Item }) {
     return (
       <>
         <h3>{tr(lessonLang(lang), 'Which letters are missing?', 'Anong mga titik ang kulang?')}</h3>
-        <p class="r23-word" aria-label={segs.map(s => s ?? (lang === 'fil' ? 'patlang' : 'blank')).join(', ')}>
+        <p class="r23-word">
+          <span class="visually-hidden">{segs.map(s => s ?? (lang === 'fil' ? 'patlang' : 'blank')).join(', ')}</span>
           {segs.map((s, i) => (s === null ? <span key={i} class="r23-gap" aria-hidden="true">?</span> : <span key={i} aria-hidden="true">{s}</span>))}
         </p>
         <HearBtn say={say} lang={lang} />

@@ -1,6 +1,7 @@
+import { useLessonSession } from './session'
 import { filScience } from './sci36/fil'
 import { useCopy } from '../Language'
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import { classroom, localMedia } from '../lib/classroom'
 import { HelperButton } from '../Helpers'
 import type { JSX } from 'preact'
@@ -58,12 +59,23 @@ export interface Engine {
 
 export function LessonBar({ step, of, onExit, label, exitLabel }: { step: number; of: number; onExit: () => void; label?: string; exitLabel?: string }) {
   const { tr } = useCopy()
+  const session = useLessonSession()
+  const phase = useRef<HTMLHeadingElement>(null)
+  const previous = useRef(label)
+  useEffect(() => {
+    if (session && !session.paused && label !== previous.current) {
+      phase.current?.focus({ preventScroll: true })
+      if (phase.current && phase.current.getBoundingClientRect().top < 0) scrollTo(0, 0)
+    }
+    previous.current = label
+  }, [label, session?.paused])
   return (
     <div class="lbar">
-      <button aria-label={exitLabel ?? tr('Back to my road', 'Bumalik sa mga aralin ko')} onClick={onExit}>‹</button>
+      {!session && <button aria-label={exitLabel ?? tr('Back to my road', 'Bumalik sa mga aralin ko')} onClick={onExit}>‹</button>}
       <div class="prog" role="progressbar" aria-label={label ?? tr('Lesson progress', 'Pag-unlad sa aralin')} aria-valuemin={0} aria-valuemax={of} aria-valuenow={step}><i style={{ width: (step / of) * 100 + '%' }} /></div>
-      {label && <h2 class="phase">{label}</h2>}
-      {label && <HelperButton/>}
+      {label && <h2 class="phase" ref={phase} tabIndex={session ? -1 : undefined}>{label}</h2>}
+      {session && !label && <h2 class="visually-hidden">{tr('Lesson progress', 'Pag-unlad sa aralin')}</h2>}
+      {label && !session?.focus && <HelperButton/>}
     </div>
   )
 }

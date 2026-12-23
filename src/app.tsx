@@ -206,8 +206,8 @@ export function App() {
         {game && <GameMenu current={path}/>}
         {path === '/try' && !classroom
           ? <Helpers preview learnerId={getLearner()?.id}><View key={url} /></Helpers>
-          : <View key={path === '/resources' ? path : url} />}
-        {(game || (!classroom && path === '/learn')) && <AndroidDownload/>}
+          : <View key={path === '/resources' || path === '/learn' ? path : url} />}
+        {game && <AndroidDownload/>}
       </main>
       <Footer />
       <div class="noprint"><A11y /></div>

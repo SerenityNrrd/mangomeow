@@ -1,3 +1,4 @@
+import { useLessonSession } from './lessons/session'
 import { createContext, type ComponentChildren } from 'preact'
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Drawing, PreviewGuide } from './Art'
@@ -21,12 +22,17 @@ const Helper = createContext<Choice | null>(null)
 export function useHelperFeedback(language?: Lang) {
   const selected = useContext(Helper)?.selected
   const { lang } = useCopy()
-  return selected ? {
+  const focus = useLessonSession()?.focus
+  return selected && !focus ? {
     cheer: helperClip(selected, language ?? lang, 'cheer'),
     encourage: helperClip(selected, language ?? lang, 'encourage'),
   } : null
 }
-export const usePickingHelper = () => useContext(Helper)?.picking ?? false
+export function usePickingHelper() {
+  const choosing = useContext(Helper)?.picking
+  const paused = useLessonSession()?.paused
+  return !!(choosing || paused)
+}
 
 export function HelperChoices({ value, onPick }: { value: HelperId; onPick: (id: HelperId) => void }) {
   const { lang, tr } = useCopy()
@@ -157,6 +163,7 @@ export function HelperButton({ dashboard = false }: { dashboard?: boolean }) {
 
 export function HelperResult() {
   const choice = useContext(Helper)
+  if (useLessonSession()?.focus) return null
   const fallback = choice && !choice.preview ? helpers[0].id : 'tiny'
   return <span class="helper-result"><Drawing name={choice?.selected ?? fallback}/></span>
 }
@@ -164,7 +171,7 @@ export function HelperResult() {
 export function HelperFeedback({ message, subject }: { message: string; subject?: Subject }) {
   const choice = useContext(Helper)
   // Jack is the science preview guide. The learner's own cat always takes precedence.
-  const speaker = choice?.preview && !choice.selected
+  const speaker = useLessonSession()?.focus ? null : choice?.preview && !choice.selected
     ? subject === 'sci' ? { id: 'bird' as const, name: 'Jack' } : null
     : choice && helperFor(choice.selected)
   return (

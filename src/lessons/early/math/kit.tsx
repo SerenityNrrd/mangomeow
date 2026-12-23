@@ -1,3 +1,4 @@
+import { useLessonSession } from '../../session'
 import { useCopy } from '../../../Language'
 // Shared pieces for the early math engines (Pre-K1, Pre-K2, Kindergarten).
 // Pre-readers hear every instruction: the words live in the lesson pack (so each has a recorded clip),
@@ -27,20 +28,25 @@ export function sayBoth(p: Say, n?: number) {
 /** The spoken instruction: said when it appears, again on the big button. The words are shown too, for the grown-up. */
 export function Hear({ say, n, secret }: { say: Say; n?: number; secret?: boolean }) {
   const { lang, tr } = useCopy()
+  const session = useLessonSession()
   const play = () => {
     if (lang === 'en') return sayBoth(say, n)
     const parts: [string, Lang][] = [[say.fil, 'fil']]
     if (n !== undefined) parts.push([String(n), 'en'])
     speakAll(parts)
   }
-  useEffect(() => { const t = setTimeout(play, 350); return () => clearTimeout(t) }, [say.fil, n, lang])
+  useEffect(() => {
+    if (session?.paused) return
+    const t = setTimeout(play, 350)
+    return () => clearTimeout(t)
+  }, [say.fil, n, lang, session?.paused])
   // `secret`: the number is the answer to find, so it is heard but not shown.
   const tail = n === undefined || secret ? '' : ` ${n}`
   return (
     <div class="em-hear">
       <h3 lang="fil">{say.fil}{tail}</h3>
       {lang === 'en' && <p class="note">{say.en}{tail}</p>}
-      <button class="btn alt em-again" onClick={play}><Ear /> {tr('Hear it again · Pakinggan muli', 'Pakinggan muli')}</button>
+      <button class="btn alt em-again" onClick={play}><Ear /> {tr(session?.focus ? 'Hear it again' : 'Hear it again · Pakinggan muli', 'Pakinggan muli')}</button>
     </div>
   )
 }
@@ -144,6 +150,7 @@ export function NextBtn({ ok, last, onClick }: { ok: boolean; last?: boolean; on
 
 /** "Find all the red ones": a sorting game. Touch every one that fits; a wrong touch just wiggles. */
 export function FindAll({ say, items, onDone }: { say: Say; items: { key: string; el: JSX.Element; ok: boolean }[]; onDone: () => void }) {
+  const focusMode = useLessonSession()?.focus
   const [found, setFound] = useState<string[]>([])
   const [wrong, setWrong] = useState('')
   const need = items.filter(i => i.ok).length
@@ -156,8 +163,8 @@ export function FindAll({ say, items, onDone }: { say: Say; items: { key: string
           <button key={it.key + wrong} class={'em-pick' + (found.includes(it.key) ? ' on' : '') + (wrong === it.key ? ' wig' : '')} aria-pressed={found.includes(it.key)}
             onClick={() => {
               if (found.includes(it.key) || done) return
-              if (it.ok) { const f = [...found, it.key]; setFound(f); setWrong(''); speakAll([[f.length === need ? 'Magaling!' : 'Tama!', 'fil']]) }
-              else { setWrong(it.key); speakAll([['Subukan ulit.', 'fil']]) }
+              if (it.ok) { const f = [...found, it.key]; setFound(f); setWrong(''); if (!focusMode) speakAll([[f.length === need ? 'Magaling!' : 'Tama!', 'fil']]) }
+              else { setWrong(it.key); if (!focusMode) speakAll([['Subukan ulit.', 'fil']]) }
             }}>{it.el}</button>
         ))}
       </div>

@@ -4,8 +4,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DB } from './db.js'
 import { mergeTests } from '../src/lib/progression.js'
-import { masteryBySkill, sizesFor } from '../src/lib/mastery.js'
-import { skillById, SKILL_IDS } from '../src/lib/skills.js'
+import { recentAccuracy } from '../src/lib/course-progress.js'
+import { SKILL_IDS } from '../src/lib/skills.js'
 import { decodeAnswers } from '../src/lib/wire.js'
 import { addAccountRoutes, ensureCode, isSaved, savedTests, type AccountOptions } from './accounts.js'
 
@@ -116,7 +116,7 @@ export function createApi(db: DB, packs: PackInfo[] = [], accounts: AccountOptio
         const latest = here.at(-1)
         const tests = latest && s.consent_at ? savedTests(db, latest.id) : {}
         const perfect = Object.fromEntries(Object.entries(tests).map(([id, forms]) => [id, forms.length]))
-        return { seat: s.seat, perfect, consentAt: s.consent_at, nickname: here.at(-1)?.nickname ?? null, signInCode: s.consent_at ? here.at(-1)?.sign_in_code ?? null : null, mastery: masteryBySkill(answers, id => sizesFor(skillById(id)?.stage).test) }
+        return { seat: s.seat, perfect, consentAt: s.consent_at, nickname: here.at(-1)?.nickname ?? null, signInCode: s.consent_at ? here.at(-1)?.sign_in_code ?? null : null, mastery: recentAccuracy(answers) }
       }),
     })
   })
