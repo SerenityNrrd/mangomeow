@@ -26,7 +26,7 @@ export function sayBoth(p: Say, n?: number) {
 }
 
 /** The spoken instruction: said when it appears, again on the big button. The words are shown too, for the grown-up. */
-export function Hear({ say, n, secret }: { say: Say; n?: number; secret?: boolean }) {
+export function Hear({ say, n, secret, instruction }: { say: Say; n?: number; secret?: boolean; instruction?: Say }) {
   const { lang, tr } = useCopy()
   const session = useLessonSession()
   const play = () => {
@@ -44,8 +44,12 @@ export function Hear({ say, n, secret }: { say: Say; n?: number; secret?: boolea
   const tail = n === undefined || secret ? '' : ` ${n}`
   return (
     <div class="em-hear">
-      <h3 lang="fil">{say.fil}{tail}</h3>
-      {lang === 'en' && <p class="note">{say.en}{tail}</p>}
+      {instruction
+        ? <h3>{tr(instruction.en, instruction.fil)}</h3>
+        : <>
+            <h3 lang="fil">{say.fil}{tail}</h3>
+            {lang === 'en' && <p class="note">{say.en}{tail}</p>}
+          </>}
       <button class="btn alt em-again" onClick={play}><Ear /> {tr(session?.focus ? 'Hear it again' : 'Hear it again · Pakinggan muli', 'Pakinggan muli')}</button>
     </div>
   )

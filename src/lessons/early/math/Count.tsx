@@ -1,4 +1,5 @@
 import { useCopy } from '../../../Language'
+import { countInstruction } from '../../../lib/count-instruction'
 // Counting objects one by one (Pre-K1 to 5 and to 10, Pre-K2 to 20): touch each picture once, hear its number,
 // and the last number said is how many. Answers are numerals with dots under them, so a pre-reader can match by counting.
 import { useState } from 'preact/hooks'
@@ -42,9 +43,11 @@ function CountAsk({ item, mode }: { item: Item; mode: string }) {
   const { tr: copy } = useCopy()
   const q = item.data as Q
   const { marks, count, tap, reset } = useCount(q.n)
+  const tip = countInstruction(q.thing, q.n, count)
   return (
     <>
       <Hear say={q.thing.ask} />
+      <p class="count-tip" role="status">{copy(tip.en, tip.fil)}</p>
       <Things thing={q.thing} n={q.n} size={sizeFor(q.n)} marks={marks} numbers={mode === 'practice'} onTap={tap} />
       {count > 0 && <button class="linkbtn" onClick={reset}>{copy('Count again · Ulitin', 'Bilangin muli')}</button>}
     </>
@@ -74,7 +77,7 @@ function LearnRound({ n, thing, dots, learn, last, onNext }: { n: number; thing:
   const [told, setTold] = useState(false)
   return (
     <div class="stage">
-      <Hear say={learn.intro} />
+      <Hear say={learn.intro} instruction={countInstruction(thing, n, count)} />
       <Things thing={thing} n={n} size={sizeFor(n)} marks={marks} numbers onTap={i => {
         tap(i)
         // After the last one: the big idea, then the number again.

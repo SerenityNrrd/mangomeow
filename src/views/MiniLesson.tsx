@@ -10,6 +10,7 @@ import { TraceAct } from '../lessons/Trace'
 import { useCount } from '../lessons/early/math/kit'
 import { playing, speak, speakAll, stopSpeaking } from '../lib/speak'
 import { countQuestion, letters, spellingWords, tracePrompt } from '../lib/demo'
+import { countInstruction } from '../lib/count-instruction'
 import { LessonPreview } from './LessonPreview'
 
 export function useActivities() {
@@ -53,9 +54,10 @@ export function MiniLesson() {
 function Mangoes({ amount, onCount }: { amount: number; onCount: () => void }) {
   const { tr } = useCopy()
   const { marks, count, tap } = useCount(amount)
+  const tip = countInstruction({ alt: 'mango', many: 'mangoes', ask: countQuestion }, amount, count)
   return (
     <>
-      <p class="count-tip" id="count-tip">{tr('Tap each mango to count.', 'Pindutin ang bawat mangga para magbilang.')}</p>
+      <p class="count-tip" id="count-tip">{tr(tip.en, tip.fil)}</p>
       <div class="bunch" role="group" aria-labelledby="count-tip">
         {marks.map((number, i) => (
           <button
