@@ -6,6 +6,7 @@ import { serveStatic } from '@hono/node-server/serve-static'
 import { createHash } from 'node:crypto'
 import { lessonDownloads } from './lesson-downloads.js'
 import { installWebShell } from './web-shell.js'
+import { publishContent } from './content.js'
 import { openDb, openPostgres } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
 import { apkName } from '../src/games/mango-links/download.js'
@@ -20,6 +21,7 @@ const dbFile = process.env.DATABASE_PATH ?? './data/mangomeow.db'
 if (process.env.REQUIRE_POSTGRES === '1' && !process.env.DATABASE_URL) throw Error('Missing runtime DATABASE_URL')
 const db = process.env.DATABASE_URL ? await openPostgres(process.env.DATABASE_URL, process.env.REQUIRE_POSTGRES !== '1') : openDb(dbFile)
 const app = new Hono()
+if (process.env.MM_CONTENT_ROOT) publishContent('./bundle', './dist', process.env.MM_CONTENT_ROOT)
 
 // Delete data past its retention period now and once a day.
 await cleanup(db)

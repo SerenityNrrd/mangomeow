@@ -15,14 +15,14 @@ WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000 \
     REQUIRE_POSTGRES=1 \
+    MM_CONTENT_ROOT=/mnt/mangomeow \
     NODE_NO_WARNINGS=1
 COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
+COPY --from=build /app/dist ./bundle
 COPY --from=build /app/dist-server ./dist-server
-RUN mkdir -p /data && chown node:node /data
+RUN mkdir -p /app/dist /mnt/mangomeow && chown node:node /app/dist /mnt/mangomeow
 USER node
-VOLUME ["/data"]
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:3000/api/health || exit 1
 CMD ["node", "dist-server/server/index.js"]

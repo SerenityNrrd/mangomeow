@@ -27,3 +27,22 @@ For local development, `npm start` uses SQLite when no URL is set. For a fresh e
 ## Retry behavior
 
 Each device writes an attempt ID before transmission. The server locks the learner, checks consent, inserts up to 200 attempts with a unique key per learner and event, merges test forms and applies the most recent review and weekly records. A revision change from another device triggers a download of the latest 30 attempts per skill. The server retains the full history until erasure or inactivity cleanup. A lost receipt leaves the queue intact. Only acknowledged IDs leave it. Older browsers can still submit the previous compact format. After switching, roll back only to a PostgreSQL-compatible build or plan a separate data conversion.
+
+## Persistent content and backups
+
+The production image keeps a pristine copy of the web build in `/app/bundle`. Set up four Coolify directory mounts on the **website**. The container runs as UID 1000 and needs write access to each directory.
+
+| Container directory | Contents under `current/` |
+| --- | --- |
+| `/mnt/mangomeow/lessons` | Web lesson packs and Android grade downloads |
+| `/mnt/mangomeow/media` | Voices, pictures, helper audio, characters and share images |
+| `/mnt/mangomeow/worksheets` | Printable guide, poster and preview |
+| `/mnt/mangomeow/downloads` | Android installers, games and other downloads |
+
+Each section has a `releases/` directory. Startup publishes a changed section atomically and updates its relative `current` link. Each running container stays pinned to its version through a rolling update. Only paths present in the web build become public. Extra files in the host folders are private to the server and container. Keep credentials and backups outside these mounts.
+
+Use the repository for permanent changes so the website, grade manifests and signed downloads agree. An edit to an existing file inside a release affects readers of that version and does not carry forward to a new content hash. Avoid editing active releases. Review unused versions for cleanup once rollback is no longer needed. The release archive copies beside `worksheets/current` are separate from the web build. Refresh those copies and verify their checksums when publishing a new school year. Prepared downloads still use GitHub Releases. On-demand worksheets are generated per request and are not kept on disk.
+
+PostgreSQL uses its own named volume. Coolify manages a daily single-database custom-format dump at 02:15 UTC, keeping seven local copies. The host backup folder is a read-only bind mount of the database-specific Coolify backup directory. Verify the mount after moving the database or renaming the team. This is one local copy per dump. A separate off-host backup is still recommended.
+
+For a restore drill, use an isolated PostgreSQL 18 server with no network access. Create a clean database and the application role `mango_progress` with NOLOGIN before running `pg_restore --exit-on-error --single-transaction`. Single-database dumps do not contain cluster roles or passwords. Verify all six application tables, the migration marker, and role grants before discarding the test instance.
