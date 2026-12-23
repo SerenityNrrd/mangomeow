@@ -144,9 +144,9 @@ export async function signIn(code: string): Promise<Learner> {
   const res = await fetch('/api/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) })
   const body = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(body.error ?? 'Could not sign in. Check your signal.')
-  // The level isn't stored on the server: take it from the last skill they practiced.
+  // A new sign-in card may have a class grade but no scored answers yet.
   const last = (body.answers as Answer[]).reduce<Answer | null>((a, b) => (!a || b.at > a.at ? b : a), null)
-  const l: Learner = { id: body.id, nickname: body.nickname, classCode: body.classCode, seat: body.seat ?? undefined, className: body.className ?? undefined, signInCode: body.code, waiting: false, stage: last ? skillById(last.skill)?.stage : undefined }
+  const l: Learner = { id: body.id, nickname: body.nickname, classCode: body.classCode, seat: body.seat ?? undefined, className: body.className ?? undefined, signInCode: body.code, waiting: false, stage: (last && skillById(last.skill)?.stage) ?? body.classStage }
   write('mm.learner', l)
   // The phone now belongs to this learner: their saved answers replace whatever was here.
   write('mm.answers', (body.answers as Answer[]).sort((a, b) => a.at - b.at))

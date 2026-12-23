@@ -38,6 +38,18 @@ test('class learner gets a sign-in code and can sign in on a new phone', async (
   assert.equal((await api.request('/signin', post({ code: 'AAAA-BBBB-CC' }))).status, 404)
 })
 
+test('a new card restores its class grade before the first scored answer', async () => {
+  for (const [grade, stage] of [['Pre-K1', 'prek1'], ['Kinder', 'k'], ['Grade 12', 'g12']]) {
+    const { api } = setup()
+    const made = await (await api.request('/classes', post({ name: 'Test class', grade, seats: 1 }))).json()
+    await api.request(`/classes/${made.code}/seats/1`, post({ consent: true }, made.teacherKey, 'PATCH'))
+    const { code } = await (await api.request('/sync', post({ id: ID, n: 'Test', c: made.code, s: 1, a: '' }))).json()
+    const learner = await (await api.request('/signin', post({ code }))).json()
+    assert.deepEqual(learner.answers, [])
+    assert.equal(learner.classStage, stage)
+  }
+})
+
 test('home learner: parent confirms by email, then can sync, sign in and recover by email', async () => {
   const { api, mail, db } = setup()
   // Before the parent confirms, nothing is accepted.

@@ -7,6 +7,7 @@ import type { Hono } from 'hono'
 import { createHash, randomBytes } from 'node:crypto'
 import type { DB } from './db.js'
 import type { SendMail } from './mail.js'
+import { STAGES } from '../src/lib/skills.js'
 import { mergeTests } from '../src/lib/progression.js'
 import { decodeAnswers } from '../src/lib/wire.js'
 
@@ -106,11 +107,12 @@ export function addAccountRoutes(api: Hono, db: DB, opts: AccountOptions) {
     if (!guard(ip(c))) return c.json({ error: 'Too many tries. Wait 10 minutes.' }, 429)
     const body = await c.req.json().catch(() => ({}))
     const code = normalizeCode(body.code)
-    const l = code.length === CODE_LEN ? db.prepare(`SELECT l.id, l.nickname, l.class_code, l.seat, c.name AS class_name FROM learners l
-      LEFT JOIN classes c ON c.code = l.class_code WHERE l.sign_in_code = ?`).get(code) as { id: string; nickname: string; class_code: string | null; seat: number | null; class_name: string | null } | undefined : undefined
+    const l = code.length === CODE_LEN ? db.prepare(`SELECT l.id, l.nickname, l.class_code, l.seat, c.name AS class_name, c.grade AS class_grade FROM learners l
+      LEFT JOIN classes c ON c.code = l.class_code WHERE l.sign_in_code = ?`).get(code) as { id: string; nickname: string; class_code: string | null; seat: number | null; class_name: string | null; class_grade: string | null } | undefined : undefined
     if (!l || !isSaved(db, l.id)) return c.json({ error: 'That code was not found. Check each letter and number.' }, 404)
     const answers = (db.prepare('SELECT answers FROM syncs WHERE learner_id = ?').all(l.id) as { answers: string }[]).flatMap(r => decodeAnswers(r.answers) ?? [])
-    return c.json({ id: l.id, nickname: l.nickname, classCode: l.class_code, seat: l.seat, className: l.class_name, code, answers, tests: savedTests(db, l.id) })
+    const classStage = STAGES.find(s => s.title === (l.class_grade === 'Kinder' ? 'Kindergarten' : l.class_grade))?.id
+    return c.json({ id: l.id, nickname: l.nickname, classStage, classCode: l.class_code, seat: l.seat, className: l.class_name, code, answers, tests: savedTests(db, l.id) })
   })
 
   /** Lost card: the parent types their email and gets the sign-in links. Same answer whether or not it matches. */
