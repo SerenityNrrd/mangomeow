@@ -4,6 +4,8 @@ dist-server
 data
 *.db
 .env
+.env.local
+.env.*.local
 
 # Local credentials
 *.pem

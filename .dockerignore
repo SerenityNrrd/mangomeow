@@ -3,6 +3,9 @@ dist
 dist-server
 data
 .git
+.env
+.env.local
+.env.*.local
 *.db
 
 mobile
