@@ -6,7 +6,7 @@ import { serveStatic } from '@hono/node-server/serve-static'
 import { createHash } from 'node:crypto'
 import { lessonDownloads } from './lesson-downloads.js'
 import { installWebShell } from './web-shell.js'
-import { openDb } from './db.js'
+import { openDb, openPostgres } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
 import { apkName } from '../src/games/mango-links/download.js'
 import { monthlyDownloads } from './month-packet.js'
@@ -17,12 +17,13 @@ import { discoveryEnabled, indexRobots, previewRobots, publicPage } from '../src
 
 const port = Number(process.env.PORT ?? 3000)
 const dbFile = process.env.DATABASE_PATH ?? './data/mangomeow.db'
-const db = openDb(dbFile)
+if (process.env.REQUIRE_POSTGRES === '1' && !process.env.DATABASE_URL) throw Error('Missing runtime DATABASE_URL')
+const db = process.env.DATABASE_URL ? await openPostgres(process.env.DATABASE_URL, process.env.REQUIRE_POSTGRES !== '1') : openDb(dbFile)
 const app = new Hono()
 
 // Delete data past its retention period now and once a day.
-cleanup(db)
-setInterval(() => cleanup(db), 24 * 3600 * 1000).unref()
+await cleanup(db)
+setInterval(() => void cleanup(db).catch(() => console.error("Retention cleanup failed")), 24 * 3600 * 1000).unref()
 
 // Keep the HTML exactly as served, including at / and /index.html. Cloudflare
 // otherwise injects an analytics script that our privacy policy and CSP exclude.
@@ -82,7 +83,7 @@ app.get('/downloads/grades/*', async (c, next) => {
 
 // Serve the actual package, including range requests from Android's download manager.
 // Never fall through to index.html if the package is missing.
-for (const name of [apkName, 'MangoMeow-1.4-test.apk', 'MangoMeow-1.3-test.apk', 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
+for (const name of [apkName, 'MangoMeow-1.5-test.apk', 'MangoMeow-1.4-test.apk', 'MangoMeow-1.3-test.apk', 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
   app.get('/downloads/' + name, async (c, next) => {
     await next()
     if (!c.res.ok) return
@@ -110,4 +111,4 @@ app.use('/*', serveStatic({ root: './dist' }))
 // Every other path is a page of the single-page app.
 app.get('*', c => c.html(indexHtml))
 
-serve({ fetch: app.fetch, port }, info => console.log(`MangoMeow on http://localhost:${info.port} (db: ${dbFile})`))
+serve({ fetch: app.fetch, port }, info => console.log(`MangoMeow on http://localhost:${info.port} (db: ${process.env.DATABASE_URL ? 'PostgreSQL' : dbFile})`))

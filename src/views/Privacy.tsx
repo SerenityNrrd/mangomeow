@@ -8,7 +8,7 @@ export function Privacy() {
       <p class="draft"><b>{tr('Draft, not yet reviewed by a lawyer.', 'Burador pa lang ito at hindi pa nasusuri ng abogado.')}</b> {tr('The operator\'s legal name, address and privacy contact will be added here before launch.', 'Ilalagay rito bago ang paglulunsad ang legal na pangalan, tirahan at detalye sa pakikipag-ugnayan sa nagpapatakbo ng app tungkol sa pagkapribado.')}</p>
       <p>{tr('MangoMeow is a free learning app for children. We collect as little as possible, we never sell data, we show no ads, and we use no trackers or analytics. This policy is written to meet the Philippine Data Privacy Act of 2012, the US Children\'s Online Privacy Protection Act (COPPA), and the EU General Data Protection Regulation (GDPR).', 'Ang MangoMeow ay isang libreng app para sa pag-aaral ng mga bata. Pinakakaunting datos lang ang kinokolekta namin. Hindi kami nagbebenta ng datos, nagpapakita ng ad, o gumagamit ng mga tagasubaybay o analytics. Isinulat ang patakarang ito upang matugunan ang Philippine Data Privacy Act of 2012, ang Children’s Online Privacy Protection Act (COPPA) ng US at ang General Data Protection Regulation (GDPR) ng EU.')}</p>
 
-      <h2>{tr('What stays on the phone only', 'Sa telepono lang nakatabi')}</h2>
+      <h2>{tr('What this device saves', 'Mga naka-save sa device')}</h2>
       <p>{tr('A child\'s nickname, recent answers, perfect test IDs and downloaded lesson packs are stored on the phone itself. Progress stays here unless a parent confirms saving or the school records consent.', 'Nasa telepono ang palayaw ng bata, mga kamakailang sagot, ID ng mga perpektong pagsusulit at mga na-download na aralin. Mananatili rito ang tala maliban kung pumayag ang magulang o itinala ng paaralan ang pahintulot.')}</p>
 
       <h2>{tr('Offline classroom sharing', 'Pagbabahagi sa klase kahit walang internet')}</h2>
@@ -52,6 +52,9 @@ export function Privacy() {
       <p>{tr('You can also complain to a regulator: in the Philippines the National Privacy Commission (privacy.gov.ph), in the US the Federal Trade Commission (ftc.gov), and in the EU your country\'s data protection authority.', 'Maaari rin kayong magreklamo sa National Privacy Commission (privacy.gov.ph) sa Pilipinas, sa Federal Trade Commission (ftc.gov) sa US, o sa awtoridad sa proteksiyon ng datos ng inyong bansa sa EU.')}</p>
 
       <h2>{tr('Cookies and storage', 'Cookies at imbakan')}</h2>
+      <h2>{tr('Learning on more than one device','Pag-aaral sa iba’t ibang device')}</h2>
+      <p>{tr('Use one sign-in card on the website and Android app. With consent, the grade, answer results, perfect test IDs, weekly scores and review dates sync when you reconnect. On a shared phone, only combine work that belongs to the same child. Break timers and game scores stay on this device.',
+        'Gumamit ng iisang kard sa website at Android app. Kapag may pahintulot at internet, magsi-sync ang baitang, mga sagot, ID ng perpektong pagsusulit, lingguhang marka at iskedyul ng balik-aral. Pagsamahin lang ang tala ng iisang bata. Dito lang naka-save ang oras ng pahinga at marka sa laro.')}</p>
       <p>{tr('We use no cookies. The app uses the phone\'s local storage only to work: to remember the nickname, progress and lesson packs.', 'Hindi kami gumagamit ng cookies. Ginagamit lamang ng app ang imbakan ng telepono para matandaan ang palayaw, pag-unlad at mga aralin.')}</p>
 
       <h2>{tr('Security', 'Seguridad')}</h2>

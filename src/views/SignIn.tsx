@@ -4,37 +4,20 @@ import { useCopy } from '../Language'
 import { useEffect, useState } from 'preact/hooks'
 import { Cat } from '../Art'
 import { Link, go } from '../Link'
+import { CardForm } from './ProgressSync'
 import { QR } from '../QR'
-import { formatCode, getLearner, pendingCount, signIn, signInUrl } from '../lib/store'
+import { formatCode, getLearner, signInUrl } from '../lib/store'
 
 export function SignIn() {
   const { tr, message } = useCopy()
   const fromLink = location.hash.slice(1)
-  const [code, setCode] = useState(fromLink)
-  const [err, setErr] = useState('')
-  const [busy, setBusy] = useState(false)
-  const current = getLearner()
-  // Signing in replaces whoever is on this phone; ask first if that would lose unsent answers.
-  const clash = current && current.signInCode !== code.toUpperCase().replace(/[^A-Z0-9]/g, '') && (pendingCount() > 0 || !current.signInCode)
-  async function submit(e?: Event) {
-    e?.preventDefault()
-    setErr(''); setBusy(true)
-    try { await signIn(code); go('/learn') } catch (x) { setErr(x instanceof Error ? x.message : 'Could not sign in.') } finally { setBusy(false) }
-  }
-  useEffect(() => { if (fromLink && !clash) void submit() }, [])
   return (
     <section class="band"><div class="wrap signin">
       <div class="card form">
         <Cat size={90} />
         <h1 class="h2">{tr('Sign in on this phone', 'Mag-sign in sa teleponong ito')}</h1>
         <p>{tr('Point the phone\'s camera at the QR code on your sign-in card, or type the code from the card.', 'Itutok ang kamera sa QR code ng kard mo, o i-type ang code na nasa kard.')}</p>
-        <form onSubmit={submit}>
-          <label for="scode">{tr('Sign-in code', 'Code sa pag-sign in')}</label>
-          <input id="scode" value={code} autoCapitalize="characters" autoComplete="off" placeholder="7KQ3-PX9R-2M" onInput={e => setCode(e.currentTarget.value)} />
-          {clash && <p class="warn">{tr('This phone has', 'Nasa teleponong ito ang tala ng pag-unlad ni')} {current!.nickname}{tr('\'s progress', '')}{current!.signInCode ? tr(' with answers not sent yet', ' at may mga sagot pang hindi naipapadala') : tr(', which is not saved anywhere else', ', at dito lang ito nakatabi')}{tr('. Signing in replaces it.', '. Mapapalitan ito kapag nag-sign in ka.')}</p>}
-          {err && <p class="err" role="alert">{message(err)}</p>}
-          <button class="btn" disabled={busy || code.replace(/[^A-Za-z0-9]/g, '').length < 10}>{busy ? tr('Signing in…', 'Nagsa-sign in…') : tr('Sign in', 'Mag-sign in')}</button>
-        </form>
+        <CardForm initial={fromLink} onDone={() => go('/learn')}/>
       </div>
       <Recover />
     </div></section>

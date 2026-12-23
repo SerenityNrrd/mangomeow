@@ -1,3 +1,5 @@
+import { AppSignIn, SyncStatus, useProgressUpdates } from './ProgressSync'
+import { useStudyTime, TimeNote } from './LearningBreak'
 import { useCopy } from '../Language'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { classroom, family, installed } from '../lib/classroom'
@@ -6,7 +8,7 @@ import { HelperButton, HelperChoices, HelperResult, Helpers } from '../Helpers'
 import { helperFor, readHelper, saveHelper, type HelperId } from '../lib/helpers'
 import { isYoung, SKILLS, skillById, STAGES, type Stage, type Subject } from '../lib/skills'
 import { passOf, sizesFor, typedTests } from '../lib/mastery'
-import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, getTests, learnerStage, pendingCount, saveLearner, sendParentEmail, setStage, sync, type Learner } from '../lib/store'
+import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, getTests, learnerStage, formatCode, saveLearner, sendParentEmail, setStage, sync, type Learner } from '../lib/store'
 import { SignInCard } from './SignIn'
 import { Link, go } from '../Link'
 import { CourseNav, CourseAccount, FocusSwitch, ProgressPage, currentPage, courseUrl, type CoursePage } from './CoursePages'
@@ -25,9 +27,8 @@ import { dueReviews } from '../lib/review'
 import { connectionType, daysAgo, downloadPacks, downloadVoices, isSaved, lessonBytes, lessonContent, listPacks, missingVoices, savedPacks, setVoiceDownloads, voiceDownloads, voicesWithoutAsking, WEEK_MS, weekPacks, type PackInfo, type VoiceDownloads } from '../lib/packs'
 
 // Eye rest: after 20 minutes of lessons, pause for 20 seconds and look far away (the 20-20-20 rule).
-const REST_EVERY_MS = 20 * 60 * 1000
 const REST_SECONDS = 20
-let restedAt = Date.now()
+
 
 type GradePicker = { grade?: Stage; onGrades?: () => void }
 type LearnOptions = GradePicker & { updates?: preact.ComponentChildren; onDashboard?: (show: boolean) => void }
@@ -40,7 +41,8 @@ export function Learn({ grade, onGrades, updates, onDashboard }: LearnOptions = 
   const [lesson, setLesson] = useState<string | null>(null)
   const [showData, setShowData] = useState(false)
   const [rest, setRest] = useState(false)
-  const [, bump] = useState(0)
+  useProgressUpdates()
+  const timer = useStudyTime(classroom && !!lesson && lesson !== 'voice' && lesson !== 'level')
   useLayoutEffect(() => {
     onDashboard?.(!!learner && !lesson && !showData && !rest)
     return () => onDashboard?.(false)
@@ -54,9 +56,9 @@ export function Learn({ grade, onGrades, updates, onDashboard }: LearnOptions = 
     }
     mounted.current = true
   }, [learner?.id, lesson, showData, rest])
-  useEffect(() => { if (classroom) void sync().then(() => bump(n => n + 1)) }, [lesson])
+  useEffect(() => { if (classroom) void sync() }, [lesson])
   useEffect(() => stopSpeaking, [lesson])
-  useEffect(() => { restedAt = Date.now() }, [])
+
   useEffect(() => {
     if (!onGrades) return
     function back(event: Event) {
@@ -71,20 +73,21 @@ export function Learn({ grade, onGrades, updates, onDashboard }: LearnOptions = 
     return () => window.removeEventListener('mango-back', back)
   }, [onGrades, rest, lesson, showData, learner])
   // Only between lessons, never in the middle of a question.
-  const closeLesson = () => { setLesson(null); if (Date.now() - restedAt > REST_EVERY_MS) setRest(true) }
+  const closeLesson = () => { setLesson(null); if (timer.eyesDue()) setRest(true) }
 
   if (!classroom && learner) return <WebCourse key={learner.id} learner={learner} onDeleted={() => setLearner(null)} />
   return (
     <section class="band learn"><div class="wrap">
+      {timer.prompt}
       {!family && <CourseNotice />}
       <div class={'phone' + (!learner ? ' onboarding' : !lesson && !rest && !showData ? ' dashboard' : '')}>
         {learner && (rest || lesson || showData) && <h1 class="visually-hidden">{rest ? tr('Rest your eyes', 'Ipahinga ang mga mata') : showData ? tr('My data', 'Aking datos') : lesson === 'level' ? tr('Choose a level', 'Pumili ng antas') : lesson === 'review' ? tr('Review', 'Balik-aral') : lesson === 'voice' ? tr('Voice answers', 'Pasalitang sagot') : skillById(lesson ?? '') ? skillTitle(skillById(lesson!)!) : tr('Practice', 'Pagsasanay')}</h1>}
-        {!learner ? <Setup grade={grade} onGrades={onGrades} onDone={l => { restedAt = Date.now(); setLearner(l) }} />
+        {!learner ? <Setup grade={grade} onGrades={onGrades} onDone={l => { setLearner(l) }} />
           : <Helpers key={learner.id} learnerId={learner.id}>
-          {rest ? <RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} />
+          {rest ? <RestEyes onDone={() => { setRest(false) }} />
           : lesson === 'voice' ? <VoiceSetup onBack={() => setLesson(null)} />
           : lesson === 'level' ? <LevelPick current={learnerStage(getLearner())} onDone={() => setLesson(null)} />
-          : lesson ? <LessonPlayer lesson={lesson} onExit={closeLesson} />
+          : lesson ? <LessonSession.Provider value={{focus:false, paused:timer.due}}><LessonPlayer lesson={lesson} onExit={closeLesson} /></LessonSession.Provider>
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
           : <Road updates={updates} moveUp={stage => { if (onGrades) return onGrades(); setStage(stage); setTab('math'); setLearner(getLearner()) }} picked={picked} setTab={setTab} learner={getLearner() ?? learner} onOpen={id => id === 'level' && onGrades ? onGrades() : setLesson(id)} onData={() => setShowData(true)} />}
           </Helpers>}
@@ -125,6 +128,7 @@ function WebCourse({ learner: initial, onDeleted }: { learner: Learner; onDelete
   const requested = currentPage()
   const page = requested === 'activity' && !lesson ? 'lessons' : requested
   const active = page === 'activity'
+  const timer = useStudyTime(active)
   const skill = lesson && skillById(lesson.split(':').pop()!)
   const title = skill ? skillTitle(skill) : lesson === 'review' ? tr('Review', 'Balik-aral') : tr('Weekly test', 'Lingguhang pagsusulit')
   const heading = rest ? tr('Rest your eyes', 'Ipahinga ang mga mata') : {
@@ -145,7 +149,7 @@ function WebCourse({ learner: initial, onDeleted }: { learner: Learner; onDelete
   }
   const exit = () => {
     setLesson(null)
-    if (Date.now() - restedAt > REST_EVERY_MS) setRest(true)
+    if (timer.eyesDue()) setRest(true)
     visit('lessons', true)
   }
   const changeLevel = (level: Stage) => {
@@ -187,12 +191,13 @@ function WebCourse({ learner: initial, onDeleted }: { learner: Learner; onDelete
             <h1>{title}</h1>
             <FocusSwitch focus={focus} toggle={toggle} />
           </div>
-          <LessonSession.Provider value={{ focus, paused: !active }}>
+          {timer.prompt}
+          <LessonSession.Provider value={{ focus, paused: !active || timer.due }}>
             <LessonPlayer lesson={lesson} onExit={exit} />
           </LessonSession.Provider>
         </div>}
         {!active && <div class="phone dashboard course-panel">
-          {rest ? <><h1 class="visually-hidden">{heading}</h1><RestEyes onDone={() => { restedAt = Date.now(); setRest(false) }} /></>
+          {rest ? <><h1 class="visually-hidden">{heading}</h1><RestEyes onDone={() => { setRest(false) }} /></>
             : page === 'progress' ? <ProgressPage stage={stage} picked={subject} onStart={(id, tab) => { pick(tab); start(id) }} />
             : page === 'account' ? <CourseAccount learner={learner} focus={focus} toggle={toggle} />
             : page === 'downloads' ? <div class="course-detail">
@@ -252,6 +257,8 @@ function Setup({ onDone, grade, onGrades }: GradePicker & { onDone: (l: Learner)
     onDone(learner)
   }
   return (
+    <>
+    {family && <AppSignIn/>}
     <form class="setup" onSubmit={submit}>
       <div class="welcome">
         <Drawing name={helper} />
@@ -285,6 +292,7 @@ function Setup({ onDone, grade, onGrades }: GradePicker & { onDone: (l: Learner)
       <button class="btn" disabled={busy}>{busy ? tr('Checking…', 'Sinusuri…') : tr('Let\'s start', 'Magsimula na tayo')}</button>
       {!classroom && <p class="try-first"><Link href="/#activities">{tr('Try a mini lesson first', 'Subukan muna ang isang maikling aralin')}</Link></p>}
     </form>
+    </>
   )
 }
 
@@ -316,7 +324,6 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
   // Only this level's skills come back for review, so a Pre-K child never meets Grade 1 work here.
   const due = dueReviews().filter(id => skillById(id)?.stage === stage && isSaved(skillById(id)?.pack ?? ''))
   const next = list[finished ? dayNumber(new Date()) % list.length : current]
-  const pending = pendingCount()
   const size = sizesFor(stage)
   const weekly = weeklyDue(stage, tab)
   // Reading units have words to read aloud; math does not.
@@ -328,6 +335,7 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
         <HelperButton dashboard />
         <div><h1>{tr('Hi,', 'Kumusta,')} {learner.nickname}!</h1><p>Tara, mag-aral tayo.{learner.className ? tr(` ${learner.className}, seat ${learner.seat}`, ` ${learner.className}, upuan ${learner.seat}`) : ''}</p><p class="lvlline">{gradeName(stage)} · <button class="linkbtn" onClick={() => onOpen('level')}>{family ? tr('Change grade', 'Palitan ang baitang') : tr('Change level', 'Palitan ang antas')}</button></p></div>
       </div>
+      {family && <div class="app-account"><button class="linkbtn" onClick={onData}>{tr('My account & sync','Account at sync')}</button><SyncStatus/></div>}
       {updates}
       <div class="chips" role="group" aria-label={tr('Subject', 'Asignatura')}>
         {subjects.map(([k, label]) => (
@@ -392,7 +400,8 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
       </ul>
       </>}
       {!classroom && <p class="tiny"><Link href={courseUrl('downloads')}>{tr('Offline lessons and audio', 'Mga aralin at audio offline')}</Link></p>}
-      <p class="tiny">{!learner.classCode && !learner.signInCode ? (learner.emailSent ? tr('Waiting for the parent to click the email link.', 'Hinihintay na buksan ng magulang ang link sa email.') : !classroom ? tr('Progress stays in this browser.', 'Nasa browser na ito lang ang iyong pag-unlad.') : tr('Progress stays on this phone.', 'Nasa teleponong ito lang ang tala ng pag-unlad mo.')) : learner.waiting ? tr(`Waiting for your signed consent form. ${pending} answers are saved on this phone.`, `Hinihintay pa ang pirmadong pahintulot. May ${pending} sagot na nakatabi sa teleponong ito.`) : !learner.classCode ? (pending ? tr(`${pending} answers will be saved when you're online.`, `Itatala ang ${pending} sagot kapag may internet ka na.`) : tr('Progress saved. You can sign in on any phone.', 'Naitala na ang pag-unlad mo. Puwede ka nang mag-sign in sa ibang telepono.')) : pending ? tr(`${pending} answers will go to your teacher when you're online.`, `Ipapadala sa guro mo ang ${pending} sagot kapag may internet ka na.`) : tr('All progress shared with your teacher.', 'Naibahagi na sa guro mo ang lahat ng tala ng pag-unlad mo.')} <button class="linkbtn" onClick={onData}>{tr('My data', 'Aking datos')}</button>{canHear() && <> · <button class="linkbtn" onClick={() => onOpen('voice')}>{tr('Voice answers', 'Pasalitang sagot')}</button></>}</p>
+      {!classroom && <SyncStatus/>}
+      <p class="tiny"><button class="linkbtn" onClick={onData}>{tr('My data', 'Aking datos')}</button>{canHear() && <> · <button class="linkbtn" onClick={() => onOpen('voice')}>{tr('Voice answers', 'Pasalitang sagot')}</button></>}</p>
     </div>
   )
 }
@@ -410,17 +419,24 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
       <div class="lbar"><button aria-label={tr('Back', 'Bumalik')} onClick={onBack}>‹</button><Title>{tr(`${learner.nickname}'s data`, `Datos ni ${learner.nickname}`)}</Title></div>
       <Sub>{classroom ? tr('On this phone', 'Sa teleponong ito') : tr('In this browser', 'Sa browser na ito')}</Sub>
       <p>{tr(`Nickname "${learner.nickname}", helper cat, ${count} recent answers, perfect unit tests and any downloaded lesson packs.`, `Palayaw na “${learner.nickname}”, kasamang pusa, ${count} pinakahuling sagot, perpektong pagsusulit at mga na-download na aralin.`)}</p>
+      {family && <>
+        <Sub>{tr('Lesson sync','Pag-sync ng aralin')}</Sub>
+        <SyncStatus manual />
+        {learner.signInCode && <p>{tr('Your private sign-in code','Pribadong code mo')} <b>{formatCode(learner.signInCode)}</b></p>}
+        <AppSignIn/>
+        <TimeNote stage={learnerStage(learner)} />
+      </>}
       <Sub>{tr('Shared', 'Naibahagi')}</Sub>
       {learner.classCode
         ? learner.waiting
           ? <p>{tr('Nothing yet.', 'Wala pa.')} {learner.className ?? tr('The class', 'Ang klase')}{tr(', seat', ', upuan')} {learner.seat}{tr(': the teacher has not received the signed consent form, so answers stay on this phone.', '. Hindi pa natatanggap ng guro ang pirmadong pahintulot kaya nasa telepono pa rin ang mga sagot.')}</p>
           : <p>{tr('With the teacher of', 'Ibinahagi sa guro ng')} {learner.className ?? tr('class ', 'klase ') + learner.classCode}{tr(', seat', ', upuan')} {learner.seat}{tr(': the nickname, perfect test counts, and for each answer the skill, right or wrong, and the time. Deleted automatically after 13 months with no lessons. Only the teacher\'s own list says who sits in seat', '. Kasama rito ang palayaw, bilang ng perpektong pagsusulit, kasanayan sa bawat tanong, kung tama o mali ang sagot, at ang oras. Awtomatikong binubura ito kapag 13 buwan nang walang aralin. Sa listahan lang ng guro nakatala kung sino ang nasa upuang bilang')} {learner.seat}.</p>
-        : learner.signInCode ? <p>{tr('Your nickname and results are saved with your website account. Use your sign-in card to open them in another browser.', 'Naka-save ang palayaw at mga resulta sa iyong website account. Gamitin ang kard sa pag-sign in sa ibang browser.')}</p>
+        : learner.signInCode ? <p>{tr('Use your sign-in card on the website and in the Android app to sync progress.', 'Gamitin ang iyong kard sa website at Android app para i-sync ang pag-unlad.')}</p>
         : learner.emailSent ? <p>{tr('We sent a confirmation link to your parent. Answers stay here until they confirm.', 'Nagpadala kami ng link sa magulang mo. Dito lang ang mga sagot hanggang sa kumpirmahin niya.')}</p>
         : !classroom ? <p>{tr('Your lesson results stay in this browser.', 'Nasa browser na ito lang ang mga resulta mo.')}</p>
-        : <p>{tr('Nothing. No class was joined, so nothing has left this phone.', 'Wala. Walang sinalihang klase kaya walang naipadalang datos mula sa teleponong ito.')}</p>}
+        : <p>{tr('Your results are only on this device.', 'Nasa device na ito lang ang mga resulta mo.')}</p>}
       <p>{tr('Never collected: real name, phone number, photos, location, contacts or ads tracking. A parent\'s email, if given, is kept only in scrambled form.', 'Hindi kinokolekta ang tunay na pangalan, numero ng telepono, larawan, lokasyon, mga kontak o datos para sa pagsubaybay ng mga ad. Kung ibinigay ang email ng magulang, nakaimbak lang ito bilang code na hindi mababasa.')}</p>
-      {!classroom && <><Sub>{tr('Sign in on another browser', 'Mag-sign in sa ibang browser')}</Sub>
+      {!classroom && <><Sub>{tr('Sign in on another device', 'Mag-sign in sa ibang device')}</Sub>
       {learner.signInCode
         ? <><SignInCard nickname={learner.nickname} code={learner.signInCode} sub={learner.className ? tr(`${learner.className}, seat ${learner.seat}`, `${learner.className}, upuan ${learner.seat}`) : undefined} /><Link href="/card" class="btn alt">{tr('Print this card', 'I-print ang kard na ito')}</Link></>
         : learner.classCode
@@ -428,6 +444,7 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
           : <ParentSave learner={learner} />}</>}
       <p>{family ? <a href="https://meow.nrrdy.net/privacy">{tr('Privacy policy (online)', 'Patakaran sa pagkapribado (online)')}</a> : <Link href="/privacy">{tr('Read the privacy policy', 'Basahin ang patakaran sa pagkapribado')}</Link>}</p>
       {err && <p class="err" role="alert">{message(err)}</p>}
+      {sure && learner.signInCode && <p class="warn" role="alert">{tr('This also deletes the shared record and disables this card on other devices.', 'Mabubura rin ang nakabahaging tala at hindi na magagamit ang kard sa ibang device.')}</p>}
       {sure
         ? <button class="btn danger next" onClick={async () => { if (await deleteMyData()) onDeleted(); else setErr('Could not reach the server to delete shared data. Try again when online.') }}>{tr('Yes, delete everything', 'Oo, burahin ang lahat')}</button>
         : <button class="btn alt next" onClick={() => setSure(true)}>{tr(`Delete all of ${learner.nickname}'s data`, `Burahin ang lahat ng datos ni ${learner.nickname}`)}</button>}

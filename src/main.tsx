@@ -4,7 +4,7 @@ import './styles.css'
 import './sketchbook.css'
 import './views/worksheet.css'
 import { App } from './app'
-import { sync } from './lib/store'
+import { startSync } from './lib/store'
 import { saveDemoVoices } from './lib/packs'
 
 const start = () => render(<App />, document.getElementById('app')!)
@@ -15,7 +15,7 @@ if (classroom) {
   void loadLessons().then(start, start)
 } else {
   start()
-  addEventListener('online', () => void sync())
+  startSync()
 }
 if (!classroom && 'serviceWorker' in navigator && import.meta.env.PROD) {
   addEventListener('load', () => {

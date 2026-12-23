@@ -41,7 +41,7 @@ From Grade 7, a test question with a number answer has no choices: the learner t
 
 **Weekly Wi-Fi packs:** lesson content lives in weekly packs (`packs/`). Once a week the family taps "Get this week's lessons" anywhere with Wi-Fi; this week's and next week's packs are saved on the phone, and the whole week then runs with no mobile data. The service worker (`public/sw.js`) keeps the app itself on the phone. Mango’s saved recordings of words, syllables, letter sounds and numbers play offline in Philippine English and Filipino. A week downloads in two parts: the lessons (text and pictures, usually under 0.2 MB) and the voices (about 8.9 MB for the Kindergarten pack with all the letter stories). When online, the app plays individual recordings as needed, even on mobile data or when the browser cannot identify the connection. By default it saves a whole voice pack automatically only on Wi-Fi. The week card lets families choose whether to ask first, always download, or never download new voices (`mm.voicedl`). Saved recordings play offline. The device voice is a fallback for unavailable recordings and families who opt out. The homepage demos also save their small set of recordings for offline use, as described under Voices.
 
-**Teacher sync:** only children who joined a class, with a parent, guardian or teacher's consent, send anything. Answers queue on the phone and go in one batch in a compact format of about 4 bytes per answer (`src/lib/wire.ts`), well under 1 KB a week.
+**Progress sync** uses the same learner card on the Android test app and website. Scored answers queue locally and upload in batches when connected. A teacher must confirm a signed form or a parent must confirm by email before the server stores results.
 
 **Sign in anywhere:** every saved child gets a sign-in card with a QR code and a 10-character code. Any phone's camera opens the QR and brings the progress back. Teachers can reprint cards for their class; parents of home learners can get the links again by email.
 
@@ -51,7 +51,7 @@ From Grade 7, a test question with a number answer has no choices: the learner t
 
 - Front end: Preact + TypeScript, built with Vite.
 - Server: Hono on Node 22, which serves the built site and a small API.
-- Database: SQLite through Node's built-in `node:sqlite`, one file at `DATABASE_PATH`. Answers are stored as one row per sync batch.
+- Database: PostgreSQL in production and optional SQLite for local development. See [progress storage](docs/PROGRESS.md).
 
 ## Saying and typing answers
 
@@ -171,22 +171,23 @@ For front-end work with hot reload, run `npm run dev:server` in one terminal and
 1. In Coolify: **New Resource → Application**, pick this GitHub repo (with the GitHub App, or as a private repo with a deploy key), branch `main`.
 2. **Build pack:** Dockerfile (it is at the repo root).
 3. **Ports exposed:** `3000`.
-4. **Persistent storage:** add a volume mounted at `/data`. Without it, class and progress data is lost on every redeploy.
+4. Provision a private PostgreSQL database with persistent storage. Follow [the migration procedure](docs/PROGRESS.md) before switching the website.
 5. **Health check path:** `/api/health`.
 6. Add your domain and turn on HTTPS. The service worker only works over HTTPS.
 
-Environment variables (optional, these are the defaults):
+Environment variables for the server
 
 | Name | Default |
 | --- | --- |
 | `PORT` | `3000` |
-| `DATABASE_PATH` | `/data/mangomeow.db` |
+| `DATABASE_URL` | Required at runtime for Docker. Private PostgreSQL connection. |
+| `DATABASE_PATH` | Local SQLite path for development without PostgreSQL. |
 | `PUBLIC_URL` | taken from the request; set it to your domain, e.g. `https://mangomeow.ph`, so email links are right |
 | `SMTP_URL` | none. Set it to turn on parent email (e.g. `smtps://user:pass@smtp.example.com:465`) |
 | `MAIL_FROM` | `MangoMeow <no-reply@localhost>` |
 | `MAIL_DEV` | set to `1` to print emails in the log instead of sending them (local testing) |
 
-To back up, copy `/data/mangomeow.db` from the volume.
+Schedule PostgreSQL backups and test a restore to an isolated database.
 
 ## API
 
@@ -198,7 +199,7 @@ To back up, copy `/data/mangomeow.db` from the volume.
 | `GET /api/classes/:code` + header `x-teacher-key` | Class grid: nickname and mastery per skill. |
 | `GET /api/packs` | Weekly packs with sizes (`bytes` in all, `voiceBytes` of that in voice clips). |
 | `DELETE /api/classes/:code` + header `x-teacher-key` | Delete a class and all its learners' data. |
-| `POST /api/sync` `{id, n, c, k, a}` | Send queued answers (class members with consent only; `a` is the compact format). |
+| `POST /api/sync` | Exchange attempts, perfect test IDs, grade, review dates and weekly scores. See [progress storage](docs/PROGRESS.md). |
 | `POST /api/signin` `{code}` | Sign in with a card code; returns the learner and saved answers. |
 | `POST /api/learners/:id/email` `{email, n, consent}` | Email a parent a confirmation link (home learners). |
 | `POST /api/confirm` `{token}` | The parent's click: saves the learner. |

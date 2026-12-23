@@ -1,3 +1,4 @@
+import { AppSignIn } from '../../views/ProgressSync'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Cat } from '../../Art'
 import { AudioPrompt } from '../../AudioPrompt'
@@ -56,7 +57,7 @@ function OnlineTools() {
   ]
   return <section class="school-tools">
     <h2>{tr('For grown-ups', 'Para sa matatanda')}</h2>
-    <p>{tr('These links open in your browser. App progress stays on this device, separate from the website.', 'Sa browser bubukas ang mga link. Nasa device na ito ang progreso sa app, hiwalay sa website.')}</p>
+    <p>{tr('These links open in your browser. Use the same sign-in card here and on the website to sync lessons.', 'Sa browser bubukas ang mga link. Gamitin ang parehong kard dito at sa website para mag-sync.')}</p>
     <div>{links.map(([path, label]) => <a key={path} href={'https://meow.nrrdy.net/' + path}>{label}</a>)}</div>
   </section>
 }
@@ -234,6 +235,7 @@ export function School({ picking }: { picking: boolean }) {
       <button type="button" aria-label={tr('Check for new lessons', 'Maghanap ng bagong aralin')}
         disabled={!!busy || sync === 'checking'} onClick={refresh}><Icon n="replay"/></button>
     </div>
+    <AppSignIn />
     <p>{tr('Download a grade once, then learn offline. You can change grades anytime.', 'I-download ang baitang para makapag-aral offline. Puwede kang magpalit anumang oras.')}</p>
     <label class="school-wifi">
       <input type="checkbox" checked={wifi} onChange={e => {

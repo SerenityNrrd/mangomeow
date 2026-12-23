@@ -14,7 +14,7 @@ ENV CHROMIUM_PATH=/usr/local/bin/worksheet-chromium
 WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000 \
-    DATABASE_PATH=/data/mangomeow.db \
+    REQUIRE_POSTGRES=1 \
     NODE_NO_WARNINGS=1
 COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules

@@ -6,8 +6,8 @@ Not legal advice. This is what the code already does, and what still needs a per
 
 | Principle | How |
 | --- | --- |
-| Collect the minimum | Nickname, random learner number, class code, seat number, and per answer: skill, right/wrong, time. No real names: the teacher's own list maps seats to students. |
-| Nothing shared by default | Without a class code, nothing leaves the phone (`src/lib/store.ts`, `sync`). |
+| Collect the minimum | Nickname, random learner number, class code, seat number, grade, review dates, weekly scores, perfect test IDs, and for each answer a random ID, skill, right/wrong and time. No real names: the teacher's own list maps seats to students. |
+| Nothing shared by default | Guests keep work locally. Sync requires a consented seat or parent confirmation. |
 | Consent first | Each seat has a printable parent consent form (`/forms/consent`). The school keeps the signed paper. The teacher marks the seat "Received"; until then the server refuses that seat's data (403) and answers wait on the phone. Withdrawing deletes the seat's data. One school agreement per school (`/forms/school`). |
 | Tiny transfers | Answers travel in a compact text format, about 4 bytes each (`src/lib/wire.ts`). |
 | See and delete | "My data" in the app shows what is kept and deletes it from the phone and server. `GET/DELETE /api/learners/:id`. Teachers can delete a class. |

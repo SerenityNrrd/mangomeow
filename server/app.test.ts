@@ -92,9 +92,9 @@ test('teacher can add seats, delete a class; parent can see and delete data', as
 test('inactive data is deleted after the retention period', async () => {
   const { db, api, sync, consent } = await setup()
   await consent(2, true); await sync()
-  cleanup(db, Date.now() + RETENTION_MS - 60_000)
+  await cleanup(db, Date.now() + RETENTION_MS - 60_000)
   assert.equal((await api.request(`/learners/${ID}`)).status, 200)
-  cleanup(db, Date.now() + RETENTION_MS + 60_000)
+  await cleanup(db, Date.now() + RETENTION_MS + 60_000)
   assert.equal((await api.request(`/learners/${ID}`)).status, 404)
 })
 

@@ -7,8 +7,8 @@ android {
         applicationId = 'net.nrrdy.meow.mangolinks'
         minSdk = rootProject.ext.minSdkVersion
         targetSdk = rootProject.ext.targetSdkVersion
-        versionCode = 7
-        versionName = '1.5'
+        versionCode = 8
+        versionName = '1.6'
     }
     buildTypes {
         // Direct-download trial. Use the same local test identity as the

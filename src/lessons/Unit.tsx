@@ -12,7 +12,7 @@ import { lessonContent } from '../lib/packs'
 import { dueReviews, everPassed, markPassed, reviewDone } from '../lib/review'
 import { isYoung, SKILLS, skillById, type Skill } from '../lib/skills'
 import { speak, speakAll, stopSpeaking } from '../lib/speak'
-import { getTests, savePerfect, recordAnswer, getLearner, learnerStage } from '../lib/store'
+import { getTests, savePerfect, scheduleSync, recordAnswer, getLearner, learnerStage } from '../lib/store'
 import { engineFor } from './engines'
 import { AnswerTools } from './Answer'
 import { Choices, LessonBar, shown, shuffle, type Engine, type Item, type Mode } from './parts'
@@ -293,7 +293,7 @@ export function WeeklyTest({ stage, subject, onExit }: { stage: Skill['stage']; 
   if (!results) {
     return <Round engine={mixed(items)} items={items} mode="test" label={tr(`Week ${due.week} test`, `Pagsusulit sa linggo ${due.week}`)} typed={typedTests(stage)} onExit={onExit} onDone={rs => {
       const right = rs.filter(r => r.ok).length
-      try { localStorage.setItem(WEEKLY_KEY, JSON.stringify({ ...weeklyResults(), [due.pack]: { at: Date.now(), right, of: rs.length } })) } catch { /* full */ }
+      try { localStorage.setItem(WEEKLY_KEY, JSON.stringify({ ...weeklyResults(), [due.pack]: { at: Date.now(), right, of: rs.length } })); scheduleSync() } catch { /* full */ }
       setResults(rs)
     }} />
   }

@@ -1,16 +1,16 @@
 // Spaced review: a passed skill comes back in mixed review after about 1, 7 and 30 days, so it sticks.
-// Kept on the phone only. After a sign-in on a new phone it is rebuilt from the saved answers.
+// Preserve each review date across devices. Older records can be rebuilt from answers.
 import { REVIEW_DAYS } from './mastery'
 import { complete } from './progression'
 import { SKILLS } from './skills'
-import { getAnswers, getTests } from './store'
+import { getAnswers, getTests, scheduleSync } from './store'
 
 interface Rec { /** When the current wait began. */ at: number; /** Index into REVIEW_DAYS; done when it reaches the end. */ step: number }
 
 const KEY = 'mm.review'
 const DAY = 24 * 3600 * 1000
 const read = (): Record<string, Rec> => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') } catch { return {} } }
-const write = (v: Record<string, Rec>) => { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch { /* full */ } }
+const write = (v: Record<string, Rec>) => { try { localStorage.setItem(KEY, JSON.stringify(v)); scheduleSync() } catch { /* full */ } }
 
 /** Every skill the child has ever passed, with its review schedule. */
 function records(): Record<string, Rec> {

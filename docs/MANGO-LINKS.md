@@ -35,11 +35,11 @@ A whale celebrates each cleared island with a fountain of bubbles. The award sho
 
 ## Android
 
-On **Learn** or any game page, choose **Download Android APK**. The direct link is [MangoMeow 1.5 for testing](/downloads/MangoMeow-1.5-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
+On any game page, choose **Download Android APK**. The direct link is [MangoMeow 1.6 for testing](/downloads/MangoMeow-1.6-test.apk). The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
 
-The package ID is `net.nrrdy.meow.mangolinks`. It runs separately from the classroom app. Install it over the previous Games test build to keep its saves and installed games. **Learn** opens first. **Mango Links** works offline from the installer. The app uses the Internet permission for optional downloads. No account is required.
+The package ID is `net.nrrdy.meow.mangolinks`. It runs separately from the classroom app. Install it over the previous Games test build to keep its saves and installed games. **Learn** opens first. **Mango Links** works offline from the installer. The app uses the Internet permission for optional downloads and consented progress sync. No account is required.
 
-Choose one or more grades from Pre-K1 through Grade 12. Each lists the available weeks, units and download size. Tap **Change grade** to switch, update or remove a download. The last selected grade opens offline on startup. Progress for this learner stays on this device when changing or removing a grade. The APK does not sync with website accounts. Links for grown-ups, including sign-in, teacher tools and worksheets, open in the phone's browser. The separate classroom app still handles teacher-to-phone transfers.
+Choose one or more grades from Pre-K1 through Grade 12. Each lists the available weeks, units and download size. Tap **Change grade** to switch, update or remove a download. The last selected grade opens offline on startup. Progress for this learner stays on this device when changing or removing a grade. Under **My account & sync**, sign in with the same card as the website. Choose **Same child** to add local results to that card. Sign in before switching devices and check the last sync time. Work saved offline uploads when connected with the app open. Games, downloads and study timers stay local. The links under **For grown-ups** open in the phone’s browser. The separate classroom app still handles teacher-to-phone transfers.
 
 **Game updates in 1.5.** Install the APK over 1.4 for endless Mango Links. In **All games**, tap **Update** on installed games or **Download & play** for new ones. This keeps existing progress and leaves optional downloads under your control.
 

@@ -6,6 +6,7 @@ import { A11y } from '../../A11y'
 import { Language } from '../../Language'
 import { Cat } from '../../Art'
 import { Icon } from '../../Sketch'
+import { startSync } from '../../lib/store'
 import { Library } from './Library'
 
 // Android Back closes the current overlay before navigating a screen.
@@ -41,4 +42,5 @@ function Standalone() {
   </Language.Provider>
 }
 
+startSync()
 render(<Standalone/>, document.getElementById('app')!)

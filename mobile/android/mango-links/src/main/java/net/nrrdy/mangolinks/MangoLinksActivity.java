@@ -22,6 +22,7 @@ import java.util.Collections;
 public final class MangoLinksActivity extends Activity {
     private static final String HOST = "mango-links.invalid";
     private WebView view;
+    private ProgressApi progress;
 
     public static void open(Activity activity) {
         activity.startActivity(new Intent(activity, MangoLinksActivity.class));
@@ -41,6 +42,8 @@ public final class MangoLinksActivity extends Activity {
         settings.setSupportZoom(true);
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
+        progress = new ProgressApi(view);
+        view.addJavascriptInterface(progress, "MangoProgress");
         view.setWebViewClient(new LocalGame());
         // WebView scrolls its own content. Keep the safe area on its parent.
         FrameLayout frame = new FrameLayout(this);
@@ -81,6 +84,8 @@ public final class MangoLinksActivity extends Activity {
     @Override protected void onDestroy() {
         if (view != null) {
             ((android.view.ViewGroup) view.getParent()).removeView(view);
+            progress.close();
+            view.removeJavascriptInterface("MangoProgress");
             view.destroy();
             view = null;
         }
@@ -94,8 +99,10 @@ public final class MangoLinksActivity extends Activity {
         @Override public boolean shouldOverrideUrlLoading(WebView web, WebResourceRequest request) {
             Uri url = request.getUrl();
             if (request.isForMainFrame() && request.hasGesture() && "https".equals(url.getScheme())
-                && "meow.nrrdy.net".equals(url.getAuthority()) && url.getPath() != null
-                && url.getPath().matches("/(?:privacy|grades|curriculum|teacher|resources|families|learn|classroom|signin|worksheet|plan)")) {
+                && (("www.youtube.com".equals(url.getAuthority()) && "/@mangomeowph".equals(url.getPath())
+                    && url.getQuery() == null && url.getFragment() == null)
+                || ("meow.nrrdy.net".equals(url.getAuthority()) && url.getPath() != null
+                && url.getPath().matches("/(?:privacy|grades|curriculum|teacher|resources|families|learn|classroom|signin|worksheet|plan)")))) {
                 try { startActivity(new Intent(Intent.ACTION_VIEW, url)); }
                 catch (ActivityNotFoundException unavailable) {
                     android.widget.Toast.makeText(MangoLinksActivity.this, "A web browser is needed.", android.widget.Toast.LENGTH_SHORT).show();

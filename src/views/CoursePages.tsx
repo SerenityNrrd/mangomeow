@@ -1,3 +1,5 @@
+import { SyncStatus } from './ProgressSync'
+import { TimeNote } from './LearningBreak'
 import { useState } from 'preact/hooks'
 import { useCopy } from '../Language'
 import { Link } from '../Link'
@@ -48,7 +50,10 @@ export function FocusSwitch({ focus, toggle }: FocusOptions) {
 
 export function DeviceNote() {
   const { tr } = useCopy()
-  return <p class="device-note">{tr('These results are for the website. The Android app keeps its own progress.', 'Para sa website ang mga resultang ito. Hiwalay ang tala ng pag-unlad sa Android app.')}</p>
+  return <div class="device-note"><SyncStatus manual/>
+    <p>{tr('Use the same sign-in card here and in the Android app. Offline work syncs when you reconnect.',
+      'Gamitin ang parehong kard dito at sa Android app. Magsi-sync ang mga sagot kapag may internet na.')}</p>
+  </div>
 }
 
 export function CourseAccount({ learner, focus, toggle }: FocusOptions & { learner: Learner }) {
@@ -67,6 +72,7 @@ export function CourseAccount({ learner, focus, toggle }: FocusOptions & { learn
     </div>
     <DeviceNote />
     <h2>{tr('Lesson settings', 'Mga setting ng aralin')}</h2>
+    <TimeNote stage={stage}/>
     <div class="course-setting">
       <FocusSwitch focus={focus} toggle={toggle} />
       <p>{tr('Hide the site menu, helper cat and extra sounds while answering. You can still hear the questions.', 'Itago ang menu ng site, kasamang pusa at dagdag na tunog habang sumasagot. Mapapakinggan pa rin ang mga tanong.')}</p>

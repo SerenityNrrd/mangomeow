@@ -1,0 +1,23 @@
+# Lesson progress
+
+## Switching devices
+
+Use the same sign-in card on both devices. A teacher issues the card after recording the signed form. Parent confirmation for home learners requires a configured email service. A class code and seat cannot retrieve a child's existing records. Open **My account → My data and sign-in card** on the website and **My account & sync** in Android 1.6. Only combine local work when both records belong to the same learner.
+
+Install the Android update over the existing preview APK. Uninstalling or clearing browser storage removes unsent work. Download lessons before going offline. When connected, keep the app or website open until the sync time updates. Sync resumes at startup, on reconnection, when returning to the foreground, after scoring and every 30 seconds while visible. **Sync now** requests an immediate check.
+
+Only scored lesson work travels between devices. Attempts, up to two different perfect test forms per unit, weekly results, review dates and grade choices follow the learner. The Android player uses its locally installed grade. Choose the same grade on a second phone if it has different downloads. An unfinished question, timer, game board, device settings and downloaded files stay local. Break reminders count visible lesson time and reset after five minutes away.
+
+## Database switch
+
+1. Back up the live SQLite file using SQLite's online backup API, including committed work in the WAL. Check for earlier deployment volumes. Check row counts, consent and the scope of recovery. Keep backups private. Reconcile writes during the switch before retiring the old volume.
+2. Prepare an empty private PostgreSQL database with persistent storage and a dedicated role. Use a protected connection environment outside source control. Build with `npm ci` and `npm run build:server`.
+3. Run `node dist-server/server/migrate.js /path/to/backup.db` with `DATABASE_URL` set. The importer works on a temporary copy. It expands legacy answer batches, verifies the source integrity, compares every imported field and commits a marker in the same transaction. It refuses a nonempty destination. Never import an old backup into a live system that has since accepted deletions.
+4. Give the runtime role access to the six application tables. The Docker image requires `DATABASE_URL` and the verified import marker. Supply the URL as a runtime secret only. Keep previews isolated. Deploy via the main branch webhook and check `/api/health`. An unavailable database must fail startup rather than create an empty replacement.
+5. Compare the migrated counts, test a known fictional sign-in and offline retry, take a PostgreSQL dump and verify a restore to a separate temporary database. Monitor scheduled backups. Keep an off-host copy under the operator's backup policy. Never restore over the running database without reconciling newer writes and deletions.
+
+For local development, `npm start` uses SQLite when no URL is set. For a fresh empty production installation, create a clean SQLite file with `openDb` before the one-time import. To exercise the PostgreSQL tests, set `TEST_DATABASE_URL` to a development database where the test role may create and remove a temporary schema.
+
+## Retry behavior
+
+Each device writes an attempt ID before transmission. The server locks the learner, checks consent, inserts up to 200 attempts with a unique key per learner and event, merges test forms and applies the most recent review and weekly records. A revision change from another device triggers a download of the latest 30 attempts per skill. The server retains the full history until erasure or inactivity cleanup. A lost receipt leaves the queue intact. Only acknowledged IDs leave it. Older browsers can still submit the previous compact format. After switching, roll back only to a PostgreSQL-compatible build or plan a separate data conversion.
