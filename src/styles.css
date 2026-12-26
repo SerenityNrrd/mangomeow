@@ -385,6 +385,6 @@ html[data-a11y-motion] *,html[data-a11y-motion] *::before,html[data-a11y-motion]
   header.mast .page-row { flex-wrap: wrap; justify-content: center; gap: 0 }
   header.mast .settings { gap: 0 }
 }
-@media (max-width: 380px) {
+@media (max-width: 770px) {
   header.mast .page-row { flex-wrap: wrap }
 }

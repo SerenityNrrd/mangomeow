@@ -9,7 +9,7 @@ import { installWebShell } from './web-shell.js'
 import { publishContent } from './content.js'
 import { openDb, openPostgres } from './db.js'
 import { cleanup, createApi, loadPacks } from './app.js'
-import { apkName } from '../src/games/mango-links/download.js'
+import { apkName, previewApkName } from '../src/games/mango-links/download.js'
 import { monthlyDownloads } from './month-packet.js'
 import { createMailer } from './mail.js'
 import { lockdown } from './bots.js'
@@ -85,7 +85,7 @@ app.get('/downloads/grades/*', async (c, next) => {
 
 // Serve the actual package, including range requests from Android's download manager.
 // Never fall through to index.html if the package is missing.
-for (const name of [apkName, 'MangoMeow-1.6-test.apk', 'MangoMeow-1.5-test.apk', 'MangoMeow-1.4-test.apk', 'MangoMeow-1.3-test.apk', 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
+for (const name of [apkName, previewApkName, 'MangoMeow-1.6-test.apk', 'MangoMeow-1.5-test.apk', 'MangoMeow-1.4-test.apk', 'MangoMeow-1.3-test.apk', 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
   app.get('/downloads/' + name, async (c, next) => {
     await next()
     if (!c.res.ok) return
