@@ -10250,5 +10250,493 @@
   "Humus comes from rotting plants and animals. It gives the soil food (nutrients) for plants.": [
     "Ang humus ay mula sa nabubulok na halaman at hayop. Nagdaragdag ito sa lupa ng mga sustansiyang kailangan ng halaman.",
     "Ang humus gikan sa nadunot nga mga tanom ug hayop. Makadugang kini sa yuta ug mga sustansiyang gikinahanglan sa mga tanom."
+  ],
+  "Responsible decisions weigh evidence on benefits and risks and include the people affected.": [
+    "Sa responsableng pagpapasiya, tinitimbang ang ebidensiya tungkol sa mga pakinabang at panganib at isinasali sa pasiya ang mga maaapektuhan.",
+    "Sa responsableng pagdesisyon, timbangon ang ebidensiya bahin sa mga benepisyo ug risgo ug apilon sa pagdesisyon ang mga maapektuhan."
+  ],
+  "Items in a list should have the same form (parallel structure): reading, swimming, cooking.": [
+    "Dapat magkakapareho ang anyo ng mga salita sa listahan, gaya ng “reading, swimming, cooking”. Ito ang tinatawag na paralel na estruktura.",
+    "Ang mga pulong sa listahan angay managsama ug porma, sama sa “reading, swimming, cooking”. Gitawag kini ug paralel nga estruktura."
+  ],
+  "Extraordinary claims need strong evidence. Popularity and being “natural” are not evidence.": [
+    "Kailangan ng matibay na ebidensiya para sa di-pangkaraniwang pahayag. Hindi patunay ang pagiging sikat o “natural” ng isang bagay.",
+    "Ang talagsaong pangangkon nagkinahanglan ug lig-ong ebidensiya. Dili ebidensiya ang pagkapopular o pagka-“natural” sa usa ka butang."
+  ],
+  "Mosquito eggs, larvae and pupae all live in still water. No still water, no new mosquitoes.": [
+    "Sa tubig na hindi umaagos nabubuhay ang mga itlog, kiti-kiti at pupa ng lamok. Kapag inalis ang naipong tubig, walang bagong lamok na tutubo roon.",
+    "Sa tubig nga wala mag-agos mabuhi ang mga itlog, ulod ug pupa sa lamok. Kon tangtangon ang natigom nga tubig, walay bag-ong lamok nga motubo didto."
+  ],
+  "Metamorphic rocks form when existing rocks are changed by heat and pressure without melting.": [
+    "Nabubuo ang batong metamorpiko kapag nabago ng init at presyon ang dati nang bato nang hindi ito natutunaw.",
+    "Maporma ang batong metamorpiko kon mausab sa kainit ug presyon ang usa ka bato nga dili kini matunaw."
+  ],
+  "Muscles can only pull. They work in pairs: one pulls the arm up, another pulls it back down.": [
+    "Paghila lang ang kayang gawin ng mga kalamnan kaya nagtutulungan ang mga ito nang pares. Hinihila ng isa ang braso pataas at ng isa naman pababa.",
+    "Makabira ra ang mga kaunoran, busa magtinabangay kini nga tinagpares. Ang usa mobira sa bukton pataas ug ang lain mobira niini paubos."
+  ],
+  "They are mostly limestone, a sedimentary rock from old sea life, shaped by rain and erosion.": [
+    "Karamihan sa mga ito ay batong-apog, isang batong sedimentaryo mula sa mga labi ng sinaunang buhay-dagat. Ulan at erosyon ang humubog sa mga ito.",
+    "Kasagaran niini batong apog, usa ka batong sedimentaryo gikan sa mga salin sa karaang mga organismo sa dagat. Ang ulan ug erosyon maoy naghulma niini."
+  ],
+  "A thermometer measures temperature; a ruler measures length (instrument : what it measures).": [
+    "Temperatura ang sinusukat ng termometro at haba ang sinusukat ng ruler. Magkapares ang instrumento at ang sinusukat nito.",
+    "Temperatura ang sukdon sa termometro ug gitas-on ang sukdon sa ruler. Gipares ang himan ug ang gisukod niini."
+  ],
+  "Light colors bounce back much of the sunlight. Dark colors absorb more of it and get warmer.": [
+    "Maraming liwanag ng araw ang naibabalik ng mapupusyaw na kulay. Mas maraming liwanag ang sinisipsip ng madidilim na kulay kaya mas umiinit ang mga ito.",
+    "Ang hayag nga mga kolor mopabanaag sa dakong bahin sa kahayag sa adlaw. Mas daghang kahayag ang masuyop sa ngitngit nga mga kolor busa mas moinit kini."
+  ],
+  "An archipelago is a group of islands; a constellation is a group of stars (group : members).": [
+    "Ang kapuluan ay pangkat ng mga pulo at ang konstelasyon ay pangkat ng mga bituin. Magkapares ang pangkat at ang mga kasapi nito.",
+    "Ang kapuloan pundok sa mga pulo ug ang konstelasyon pundok sa mga bituon. Gipares ang pundok ug ang mga sakop niini."
+  ],
+  "Paragraph 2 rejects the critics' view and describes code-switching as patterned and skilled.": [
+    "Tinututulan sa talata 2 ang pananaw ng mga kritiko. Ipinaliliwanag dito na may sinusunod na padron at nangangailangan ng kasanayan ang pagpapalit-palit ng wika.",
+    "Gisupak sa parapo 2 ang panglantaw sa mga kritiko. Gipasabot dinhi nga ang pagpuli-puli ug pinulongan adunay gisunod nga sumbanan ug nagkinahanglan ug kahanas."
+  ],
+  "Hot mantle rock slowly rises and cooler rock sinks; sinking plates also pull the rest along.": [
+    "Dahan-dahang umaangat ang mainit na bato sa manto at lumulubog ang mas malamig na bato. Hinihila rin ng lumulubog na bahagi ng plato ang natitirang bahagi nito.",
+    "Hinayng mosaka ang init nga bato sa manto ug mounlod ang mas bugnaw nga bato. Ang nag-unlod nga bahin sa plaka mobira usab sa nahibiling bahin niini."
+  ],
+  "Without a seatbelt, the body keeps moving forward (first law) until something hard stops it.": [
+    "Kung walang sinturong pangkaligtasan, tuloy ang pag-usad ng katawan hanggang sa mapahinto ito ng matigas na bagay. Iyan ang unang batas ng paggalaw.",
+    "Kon walay bakos pangkaluwasan, magpadayon sa pag-abante ang lawas hangtod mapahunong kini sa gahi nga butang. Mao kini ang unang balaod sa paglihok."
+  ],
+  "Wind, water and ice break rock into small pieces (weathering) and carry them away (erosion).": [
+    "Dinudurog ng hangin, tubig at yelo ang bato sa maliliit na piraso (weathering) at inililipat ang mga ito sa ibang lugar (erosyon).",
+    "Ang hangin, tubig ug yelo mobungkag sa bato ngadto sa gagmayng tipik (weathering) ug modala niini sa laing dapit (erosyon)."
+  ],
+  "If everyone understood them differently, they could be read in more than one way: ambiguous.": [
+    "Kung iba-iba ang pagkaunawa ng mga tao, mahigit sa isa ang posibleng kahulugan. Ito ang ibig sabihin ng “ambiguous”.",
+    "Kon nagkalainlain ang pagsabot sa mga tawo, labaw sa usa ang posibleng kahulogan. Mao kini ang buot ipasabot sa “ambiguous”."
+  ],
+  "Paragraph 1 supports the goal; paragraph 4 recommends longer timelines and help for drivers.": [
+    "Sinusuportahan ng talata 1 ang layunin. Iminumungkahi sa talata 4 na bigyan ng mas mahabang panahon at tulong ang mga drayber.",
+    "Gisuportahan sa parapo 1 ang tumong. Gisugyot sa parapo 4 nga hatagan ug mas taas nga panahon ug tabang ang mga drayber."
+  ],
+  "Typhoons form over warm ocean water. Many in the western Pacific move toward the Philippines.": [
+    "Nabubuo ang mga bagyo sa ibabaw ng mainit na tubig ng karagatan. Maraming bagyo sa kanlurang Pasipiko ang kumikilos patungo sa Pilipinas.",
+    "Maporma ang mga bagyo ibabaw sa init nga tubig sa kadagatan. Daghang bagyo sa kasadpang Pasipiko ang mopaingon sa Pilipinas."
+  ],
+  "The Moon goes around the Earth about once a month. That is where the word “month” comes from.": [
+    "Halos isang beses sa isang buwan ang pag-ikot ng Buwan sa Daigdig. Dito nagmula ang salitang Ingles na “month”.",
+    "Mga kausa sa usa ka bulan molibot ang Bulan sa Yuta. Dinhi gikan ang Iningles nga pulong nga “month”."
+  ],
+  "Rocks bend under stress until they break or slip; the stored energy travels as seismic waves.": [
+    "Nababaluktot ang mga bato sa puwersang kumikilos sa mga ito hanggang sa mabiyak o dumulas. Kumakalat ang naimbak na enerhiya bilang mga alon ng lindol.",
+    "Moliko ang mga bato tungod sa puwersa nga naglihok niini hangtod nga maliki o modailos kini. Ang natipig nga enerhiya mokaylap isip mga balod sa linog."
+  ],
+  "A toy robot can move and make sounds, but it cannot grow, eat or have young. It is non-living.": [
+    "Nakakagalaw at nakagagawa ng tunog ang laruang robot pero hindi ito lumalaki, kumakain o nagkakaanak. Wala itong buhay.",
+    "Ang dulaan nga robot makalihok ug makatingog apan dili kini motubo, mokaon o manganak. Dili kini buhi."
+  ],
+  "A seed grows into a tree; an idea can grow into an invention (origin : what develops from it).": [
+    "Ang buto ay tumutubo at nagiging puno. Ang ideya naman ay maaaring maging imbensiyon. Magkapares ang pinagmulan at ang nabuo mula rito.",
+    "Ang liso motubo ug mahimong kahoy. Ang ideya mahimong mosangpot sa usa ka imbensiyon. Gipares ang gigikanan ug ang naugmad gikan niini."
+  ],
+  "A cloud moves and changes shape, but it does not eat, breathe or have young. It is non-living.": [
+    "Gumagalaw at nagbabago ng hugis ang ulap pero hindi ito kumakain, humihinga o nagkakaanak. Wala itong buhay.",
+    "Ang panganod molihok ug mausab ang porma apan dili kini mokaon, moginhawa o manganak. Dili kini buhi."
+  ],
+  "Rock forms at the ridge and records the Earth’s magnetic field as it moves away on both sides.": [
+    "Nabubuo ang bato sa gulod sa ilalim ng dagat. Naitatala sa bato ang direksiyon ng magnetikong larangan ng Daigdig habang lumalayo ang mga bato sa magkabilang panig ng gulod.",
+    "Maporma ang bato sa tagaytay ilalom sa dagat. Mabilin sa bato ang timaan sa direksiyon sa magnetikong natad sa Yuta samtang magkalayo ang mga bato sa duha ka kilid sa tagaytay."
+  ],
+  "Paragraph 2 says a bleached coral is not yet dead and the algae can return if the water cools.": [
+    "Ayon sa talata 2, buhay pa ang namuting korales at maaaring bumalik ang lumot kapag lumamig ang tubig.",
+    "Sumala sa parapo 2, buhi pa ang korales nga namuti ug mahimong mobalik ang lumot kon mobugnaw ang tubig."
+  ],
+  "Mean, median and mode describe the center. Standard deviation (and range) describe the spread.": [
+    "Inilalarawan ng mean, median at mode ang gitna ng datos. Inilalarawan naman ng standard deviation at range ang pagkalat ng mga halaga.",
+    "Ang mean, median ug mode naghulagway sa sentro sa datos. Ang standard deviation ug range naghulagway kon unsa kalapad ang pagkakatag sa mga bili."
+  ],
+  "He greets her properly, uses “May I request”, thanks her and closes with “Respectfully yours”.": [
+    "Binabati niya nang maayos ang kausap, gumagamit ng “May I request”, nagpapasalamat at nagtatapos sa “Respectfully yours”.",
+    "Gitimbaya niya sa hustong paagi ang iyang gisulatan, gigamit ang “May I request”, nagpasalamat ug gitapos ang sulat sa “Respectfully yours”."
+  ],
+  "From broadest to most specific: domain, kingdom, phylum, class, order, family, genus, species.": [
+    "Mula sa pinakamalawak hanggang sa pinakatiyak, ang pagkakasunod ay domain, kingdom, phylum, class, order, family, genus at species.",
+    "Gikan sa pinakalapad hangtod sa labing espesipiko, ang han-ay mao ang domain, kingdom, phylum, class, order, family, genus ug species."
+  ],
+  "The paragraph is about solar panels on remote islands. A personal favorite color does not fit.": [
+    "Tungkol sa mga solar panel sa malalayong pulo ang talata. Walang kaugnayan dito ang paboritong kulay ng isang tao.",
+    "Ang parapo bahin sa mga solar panel sa lagyong mga pulo. Walay kalabotan niini ang paboritong kolor sa usa ka tawo."
+  ],
+  "Water vapor cools into tiny drops that make clouds. When the drops get big, they fall as rain.": [
+    "Kapag lumamig ang singaw ng tubig, nagiging maliliit itong patak na bumubuo ng mga ulap. Kapag lumaki ang mga patak, bumabagsak ang mga ito bilang ulan.",
+    "Kon mobugnaw ang alisngaw sa tubig, mahimo kining gagmayng tulo nga moporma ug mga panganod. Kon modagko ang mga tulo, mahulog kini isip ulan."
+  ],
+  "At noon the Sun is high overhead, so shadows are short. Morning and afternoon shadows are long.": [
+    "Sa tanghali, mataas ang araw sa langit kaya maikli ang mga anino. Mahahaba ang mga anino sa umaga at hapon.",
+    "Sa udto, taas ang adlaw sa langit busa mubo ang mga landong. Tag-as ang mga landong sa buntag ug hapon."
+  ],
+  "Mangrove roots slow waves and trap sediment, and they are nurseries for fish, crabs and shrimp.": [
+    "Pinahihina ng mga ugat ng bakawan ang hampas ng alon at sinasalo ang mga latak. Dito rin lumalaki ang mga isda, alimango at hipon.",
+    "Ang mga gamot sa bakhaw makapahinay sa balod ug makasalo sa mga lapok ug balas nga gidala sa tubig. Dinhi usab motubo ang mga isda, alimango ug pasayan."
+  ],
+  "Maturity value F = P + I: what is paid back, or what is in the account, at the end of the term.": [
+    "Ang halagang matatanggap sa takdang petsa ay F = P + I. Ito ang halagang babayaran pabalik o ang halagang nasa account sa katapusan ng takdang panahon.",
+    "Ang kantidad sa pagtapos sa gitakdang panahon mao ang F = P + I. Mao kini ang kantidad nga ibayad balik o ang kantidad nga anaa sa kuwenta nianang panahona."
+  ],
+  "A siesta is taken in the afternoon; breakfast is eaten in the morning (activity : time of day).": [
+    "Sa hapon nagsisiyesta at sa umaga nag-aalmusal. Magkapares ang gawain at ang oras ng araw kung kailan ito ginagawa.",
+    "Sa hapon matulog ug kadiyot ug sa buntag mamahaw. Gipares ang buluhaton ug ang panahon sa adlaw nga gihimo kini."
+  ],
+  "Paragraph 3 covers the exchange of plants, people and words, and the hardships of forced labor.": [
+    "Tinatalakay sa talata 3 ang palitan ng mga halaman at salita, ang paglipat ng mga tao at ang hirap ng sapilitang paggawa.",
+    "Gihisgotan sa parapo 3 ang pagbayloay sa mga tanom ug pulong, ang pagbalhin sa mga tawo ug ang kalisod sa pinugos nga pagtrabaho."
+  ],
+  "For families with irregular incomes, credit at the store helps them get by until money arrives.": [
+    "Sa mga pamilyang walang regular na kita, nakatutulong ang pag-utang sa tindahan para maitawid ang pangangailangan hanggang sa may dumating na pera.",
+    "Sa mga pamilya nga walay regular nga kita, ang pagpangutang sa tindahan makatabang sa pagsustento sa ilang mga panginahanglan hangtod nga makadawat sila ug kuwarta."
+  ],
+  "The Philippine Sea, part of the Pacific Ocean, is to the east. The Celebes Sea is to the south.": [
+    "Nasa silangan ang Dagat Pilipinas na bahagi ng Karagatang Pasipiko. Nasa timog ang Dagat Celebes.",
+    "Sa sidlakan nahimutang ang Dagat Pilipinas nga bahin sa Kadagatang Pasipiko. Sa habagatan nahimutang ang Dagat Celebes."
+  ],
+  "Plants use sunlight, water and air to make food. Every other living thing depends on that food.": [
+    "Ginagamit ng mga halaman ang sikat ng araw, tubig at hangin para gumawa ng pagkain. Umaasa sa pagkaing ito ang iba pang may buhay.",
+    "Ang mga tanom mogamit ug silaw sa adlaw, tubig ug hangin sa paghimo ug pagkaon. Ang ubang buhing butang nagsalig sa maong pagkaon."
+  ],
+  "“No fish can fly” is false as soon as one fish can fly, so its negation is “some fish can fly”.": [
+    "Kung may kahit isang isdang nakalilipad, mali ang “Walang isdang nakalilipad”. Kaya ang pagtanggi dito ay “May isdang nakalilipad”.",
+    "Kon bisan usa ka isda makalupad, sayop ang “Walay isda nga makalupad”. Busa ang pagsupak niini mao ang “Adunay isda nga makalupad”."
+  ],
+  "The passage says the system works because the owner knows the customers and reputation matters.": [
+    "Ayon sa binasa, gumagana ang sistema dahil kilala ng may-ari ang mga suki at mahalaga ang mabuting pangalan.",
+    "Sumala sa gibasa, molampos ang sistema kay kaila ang tag-iya sa mga suki ug importante ang maayong dungog."
+  ],
+  "Most particles went straight through the foil, but a few bounced back from a tiny dense center.": [
+    "Karamihan sa mga partikulo ay dumiretso sa pagtagos sa manipis na metal, pero may ilang tumalbog pabalik mula sa napakaliit at siksik na gitna.",
+    "Kadaghanan sa mga partikulo milahos diretso sa nipis nga metal apan pipila ang miuntol balik gikan sa gamay kaayo ug dasok nga sentro."
+  ],
+  "Oxygen passes into the blood in the capillaries around each air sac; carbon dioxide passes out.": [
+    "Pumapasok ang oksiheno sa dugo sa maliliit na ugat sa paligid ng bawat supot ng hangin sa baga. Lumalabas naman sa dugo ang carbon dioxide.",
+    "Ang oksiheno mosulod sa dugo sa gagmayng ugat palibot sa matag puntil sa hangin sa baga. Ang carbon dioxide mogawas gikan sa dugo."
+  ],
+  "In a mixture, the parts are only mixed. Each keeps its own properties, so they can be separated.": [
+    "Sa isang halo, magkahalo lang ang mga sangkap. Nananatili ang sariling katangian ng bawat isa kaya mapaghihiwalay ang mga ito.",
+    "Sa usa ka sagol, gisagol lang ang mga sangkap. Magpabilin ang kaugalingong mga kinaiya sa matag sangkap busa mabulag pa kini."
+  ],
+  "Heavy rain mixes with loose ash on the slopes and makes lahar, which rushes down river channels.": [
+    "Kapag humalo ang malakas na ulan sa maluwag na abo sa mga dalisdis, nabubuo ang lahar na rumaragasa pababa sa mga daluyan ng ilog.",
+    "Kon masagol ang kusog nga ulan sa luag nga abo sa mga bakilid, maporma ang lahar nga moagos ug kusog paubos sa mga agianan sa suba."
+  ],
+  "\"Almost\" limits \"all\", so it goes right before \"all\". \"Almost sold\" would mean nothing was sold.": [
+    "Nililinaw ng “almost” na hindi lubos ang “all”, kaya ilagay ito kaagad bago ang “all”. Ang “almost sold” ay nangangahulugang muntik nang maibenta pero walang nabenta.",
+    "Ang “almost” naglimite sa kahulogan sa “all”, busa ibutang kini diha dayon sa unahan sa “all”. Ang “almost sold” nagpasabot nga hapit nang mahalin apan walay nahalin."
+  ],
+  "“Although… seemed convincing” signals a contrast, so the evidence turned out to be weak: flawed.": [
+    "Nagpapahiwatig ng pagsalungat ang “Although… seemed convincing”. Kahit mukhang kapani-paniwala ang ebidensiya, may depekto pala ito. Iyon ang ibig sabihin ng “flawed”.",
+    "Ang “Although… seemed convincing” nagtimaan sa pagsukwahi. Bisan ug daw makapatuo ang ebidensiya, aduna diay kiniy depekto. Mao kana ang kahulogan sa “flawed”."
+  ],
+  "The sentences that follow list weaknesses of the study: incomplete records and only one typhoon.": [
+    "Inililista ng mga sumunod na pangungusap ang mga kahinaan ng pag-aaral. Kulang ang mga tala at iisang bagyo lang ang pinag-aralan.",
+    "Ang misunod nga mga pahayag naglista sa mga kahuyangan sa pagtuon. Kulang ang mga rekord ug usa ra ka bagyo ang gitun-an."
+  ],
+  "Each grain of salt is a tiny solid. You can pour the grains, but each grain keeps its own shape.": [
+    "Maliit na solido ang bawat butil ng asin. Maibubuhos mo ang asin pero nananatili ang hugis ng bawat butil.",
+    "Ang matag lugas sa asin usa ka gamayng solido. Mahimo nimong ibubo ang asin apan magpabilin ang porma sa matag lugas."
+  ],
+  "An antidote works against poison; a vaccine works against infection (remedy : what it counters).": [
+    "Ang panlunas sa lason ay antidote at ang panlaban sa impeksiyon ay bakuna. Magkapares ang panlaban at ang nilalabanan nito.",
+    "Ang antidote maoy tambal batok sa hilo ug ang bakuna panalipod batok sa impeksiyon. Gipares ang paagi sa pagsumpo ug ang gisumpo niini."
+  ],
+  "Peer review lets other scientists check a study's methods and conclusions before it is published.": [
+    "Sa peer review, sinusuri ng ibang siyentista ang mga paraan at konklusyon ng pag-aaral bago ito ilathala.",
+    "Sa peer review, susihon sa ubang siyentista ang mga pamaagi ug konklusyon sa pagtuon sa dili pa kini imantala."
+  ],
+  "The last paragraph says borrowing is not a weakness but a record of the people speakers have met.": [
+    "Ayon sa huling talata, ang panghihiram ng salita ay hindi kahinaan. Bakas ito ng pakikipag-ugnayan sa ibang mga tao ng mga nagsasalita ng wika.",
+    "Sumala sa kataposang parapo, ang pagpanghulam ug pulong dili kahuyangan. Timaan kini sa mga tawo nga nahimamat sa mga nagsulti sa maong pinulongan."
+  ],
+  "An arguable thesis is one that reasonable people could disagree with. The others are simply true.": [
+    "Maaaring magkaiba ang pananaw ng mga taong may matuwid na pangangatwiran tungkol sa isang tesis na mapagtatalunan. Mga katotohanan lamang ang iba.",
+    "Ang mga tawo nga makataronganon mahimong dili magkauyon sa usa ka tesis nga malalis. Ang uban mga kamatuoran lang."
+  ],
+  "“p.m.” already means afternoon, and “at this point in time” adds nothing. Cut the repeated words.": [
+    "Ipinahihiwatig na ng “p.m.” na lampas na sa tanghali at walang idinaragdag na kahulugan ang “at this point in time”. Alisin ang mga salitang paulit-ulit.",
+    "Ang “p.m.” nagpasabot na nga human sa udto ug walay gidugang nga kahulogan ang “at this point in time”. Tangtanga ang mga pulong nga nagbalikbalik."
+  ],
+  "Government-supported research turned this local plant into a registered herbal medicine for cough.": [
+    "Dahil sa pananaliksik na sinuportahan ng pamahalaan, naging rehistradong halamang gamot sa ubo ang lokal na halamang ito.",
+    "Tungod sa panukiduki nga gisuportahan sa gobyerno, nahimong rehistradong tambal nga herbal para sa ubo kining lokal nga tanom."
+  ],
+  "Low intensities are felt but cause little or no damage. Damage grows at the high end of the scale.": [
+    "Sa mababang antas ng pagyanig, maaari itong maramdaman pero kaunti o walang pinsala. Sa matataas na antas, mas malaki ang pinsala.",
+    "Sa ubos nga ang-ang sa pag-uyog, mabati kini apan gamay ra o walay kadaot. Mas dako ang kadaot sa taas nga mga ang-ang."
+  ],
+  "The three main groups are Luzon in the north, the Visayas in the middle and Mindanao in the south.": [
+    "Ang tatlong pangunahing pangkat ng mga pulo ay Luzon sa hilaga, Visayas sa gitna at Mindanao sa timog.",
+    "Ang tulo ka nag-unang pundok sa mga pulo mao ang Luzon sa amihanan, Kabisay-an sa tunga ug Mindanao sa habagatan."
+  ],
+  "Ordinary annuity: payments at the end of each period. An annuity due has payments at the beginning.": [
+    "Sa ordinary annuity, nagbabayad sa katapusan ng bawat yugto. Sa annuity due, nagbabayad sa simula ng bawat yugto.",
+    "Sa ordinary annuity, mobayad sa kataposan sa matag yugto. Sa annuity due, mobayad sa sinugdanan sa matag yugto."
+  ],
+  "The vaccine lets the immune system meet a harmless version of the germ before the real one arrives.": [
+    "Sa tulong ng bakuna, natututuhan ng panlaban ng katawan na kilalanin ang mikrobyo sa ligtas na paraan bago pa ito makaharap.",
+    "Pinaagi sa bakuna, ang depensa sa lawas makakat-on sa pag-ila sa mikrobyo sa luwas nga paagi sa dili pa kini makasugat sa tinuod nga mikrobyo."
+  ],
+  "“Until more data are collected” means they are not yet sure, so they are careful about conclusions.": [
+    "Ipinakikita ng “Until more data are collected” na hindi pa sila sigurado kaya maingat sila sa pagbuo ng konklusyon.",
+    "Ang “Until more data are collected” nagpakita nga dili pa sila sigurado, busa mag-amping sila sa paghimo ug konklusyon."
+  ],
+  "Dissolved salt is spread out in tiny bits that go through the filter. Evaporation leaves it behind.": [
+    "Napakaliit ng mga partikulo ng natunaw na asin kaya nakalulusot sa pansala. Kapag sumingaw ang tubig, naiiwan ang asin.",
+    "Ang natunaw nga asin mikatag sa gagmay kaayong partikulo nga makalusot sa salaan. Kon moalisngaw ang tubig, mahibilin ang asin."
+  ],
+  "Qualitative observations describe qualities (color, smell, texture). Quantitative ones use numbers.": [
+    "Inilalarawan ng kwalitatibong obserbasyon ang mga katangian gaya ng kulay, amoy at tekstura. Gumagamit ng bilang ang kuwantitatibong obserbasyon.",
+    "Ang kwalitatibong obserbasyon naghulagway sa mga kinaiya sama sa kolor, baho ug tekstura. Ang kwantitatibong obserbasyon naggamit ug mga numero."
+  ],
+  "Her mass does not change. Her weight drops to about one-sixth because the Moon’s gravity is weaker.": [
+    "Hindi nagbabago ang masa niya. Dahil mas mahina ang grabidad sa Buwan, ang bigat niya roon ay halos ikaanim na bahagi ng bigat niya sa Daigdig.",
+    "Dili mausab ang iyang masa. Tungod kay mas huyang ang grabidad sa Bulan, ang iyang gibug-aton didto mga usa sa unom ka managsamang bahin sa iyang gibug-aton sa Yuta."
+  ],
+  "Endemic species live naturally in only one place. Losing their habitat there can make them extinct.": [
+    "Sa iisang lugar lang likas na nabubuhay ang isang endemikong uri. Kapag nawala ang tirahan nito roon, maaari itong tuluyang maubos.",
+    "Sa usa ra ka dapit natural nga mabuhi ang usa ka endemikong espisye. Kon mawala ang puy-anan niini didto, posible kining mapuo."
+  ],
+  "Deep ocean trenches form at subduction zones, where an oceanic plate goes down under another plate.": [
+    "Nabubuo ang malalalim na kanal sa karagatan sa mga pook na lumulubog ang isang platong pandagat sa ilalim ng isa pang plato. Tinatawag ang mga ito na subduction zone.",
+    "Maporma ang lawom nga mga kanal sa kadagatan sa mga dapit diin ang plaka sa salog sa dagat mounlod ilalom sa laing plaka. Gitawag kining mga dapita ug subduction zone."
+  ],
+  "Chewing breaks food into small pieces, so the stomach and intestines can break it down more easily.": [
+    "Nagiging maliliit na piraso ang pagkain kapag nginunguya kaya mas madali itong tunawin sa sikmura at bituka.",
+    "Ang pag-usap mobahin sa pagkaon ngadto sa gagmayng tipik aron mas sayon kining hilison sa tiyan ug mga tinai."
+  ],
+  "Living things break down food in respiration and breathe out carbon dioxide. Burning fuel does too.": [
+    "Sa respirasyon, binabaklas ng mga organismo ang pagkain at naglalabas ng carbon dioxide. Naglalabas din nito ang pagsunog ng panggatong.",
+    "Sa respirasyon, bungkagon sa mga organismo ang pagkaon ug mopagawas sila ug carbon dioxide. Ang pagsunog sa sugnod makapagawas usab niini."
+  ],
+  "Distillation boils the water off and cools the steam back into pure water, leaving the salt behind.": [
+    "Sa distilasyon, pinakukuluan ang tubig para sumingaw. Pinalalamig ang singaw para muling maging purong tubig. Naiiwan ang asin.",
+    "Sa distilasyon, pabukalon ang tubig aron moalisngaw. Pabugnawon ang alisngaw aron mahimong putling tubig pag-usab. Mahibilin ang asin."
+  ],
+  "The Ring of Fire circles the Pacific where plates meet; most volcanoes and earthquakes happen there.": [
+    "Nakapalibot ang Ring of Fire sa Pasipiko kung saan nagtatagpo ang mga plato. Dito matatagpuan ang karamihan ng mga bulkan at dito nagaganap ang karamihan ng mga lindol.",
+    "Ang Ring of Fire naglibot sa Pasipiko diin magtagbo ang mga plaka. Dinhi nahimutang ang kadaghanan sa mga bulkan ug dinhi mahitabo ang kadaghanan sa mga linog."
+  ],
+  "Storm surges can flood coastal areas within minutes and are among the deadliest effects of typhoons.": [
+    "Maaaring bahain ng daluyong ng bagyo ang mga baybayin sa loob lang ng ilang minuto. Isa ito sa mga pinakanakamamatay na epekto ng bagyo.",
+    "Ang pagdasmag sa tubig sa dagat panahon sa bagyo makapabaha sa baybayon sulod lang sa pipila ka minuto. Usa kini sa labing makamatay nga epekto sa bagyo."
+  ],
+  "A community is all the living things in an area. Add the non-living parts and you have an ecosystem.": [
+    "Ang lahat ng may buhay sa isang lugar ay bumubuo ng komunidad. Kasama ang mga bahaging walang buhay, bumubuo ito ng ekosistema.",
+    "Ang tanang buhing butang sa usa ka dapit naglangkob sa komunidad. Kon iapil ang mga bahin nga walay kinabuhi, mahimong ekosistema kini."
+  ],
+  "Only this applicant is old enough, a student, comfortable with a computer and patient with children.": [
+    "Ang aplikanteng ito lang ang nasa tamang edad, nag-aaral, sanay gumamit ng kompyuter at matiyaga sa mga bata.",
+    "Kini ra nga aplikante ang igo na ug edad, usa ka tinun-an, anad mogamit ug kompyuter ug mapailobon sa mga bata."
+  ],
+  "Use strong verbs (decided, postpone) instead of noun phrases (made a decision, make a postponement).": [
+    "Gumamit ng tuwirang pandiwa gaya ng “decided” at “postpone” sa halip na mahahabang pariralang “made a decision” at “make a postponement”.",
+    "Gamita ang direktang mga berbo sama sa “decided” ug “postpone” inay ang tag-as nga mga pulong nga “made a decision” ug “make a postponement”."
+  ],
+  "In halo-halo you can still see and taste the beans, fruits, ice and milk. Each keeps its properties.": [
+    "Sa halo-halo, makikita at malalasahan mo pa rin ang beans, prutas, yelo at gatas. Nananatili ang katangian ng bawat sangkap.",
+    "Sa halo-halo, makita ug matilawan pa nimo ang mga liso sa balatong, prutas, yelo ug gatas. Magpabilin ang kinaiya sa matag sangkap."
+  ],
+  "Strong attraction between ions gives high melting points; dissolved ions can move and carry current.": [
+    "Dahil sa malakas na paghihilahan ng mga ion, mataas ang temperaturang kailangan para matunaw ang solido. Sa solusyon, malayang nakagagalaw ang mga ion at nakapagdadala ng kuryente.",
+    "Tungod sa kusog nga pagbinirahay sa mga iyon, taas ang temperatura nga gikinahanglan aron matunaw ang solido. Sa solusyon, makalihok ang mga iyon ug makadala sa koryente."
+  ],
+  "A storm surge is pushed by typhoon winds. A tsunami is caused by a sudden movement of the sea floor.": [
+    "Itinutulak ng hangin ng bagyo ang tubig na nagdudulot ng daluyong. Ang tsunami naman ay maaaring idulot ng biglang paggalaw ng sahig ng dagat.",
+    "Ang hangin sa bagyo moduso sa tubig sa dagat ug makapahinabo ug daluyong. Ang tsunami mahimong ipahinabo sa kalit nga paglihok sa salog sa dagat."
+  ],
+  "The right ventricle only pumps to the nearby lungs. The left must push blood through the whole body.": [
+    "Hanggang sa malalapit na baga lang ibinobomba ng kanang bentrikulo ang dugo. Kailangang ibomba ng kaliwang bentrikulo ang dugo sa buong katawan.",
+    "Ang tuong bentrikulo mobomba lang sa dugo paingon sa duol nga mga baga. Ang wala nga bentrikulo kinahanglang mobomba sa dugo ngadto sa tibuok lawas."
+  ],
+  "Grasshoppers have no pupa stage. The nymph looks like a small adult and grows its wings as it grows.": [
+    "Hindi dumaraan sa pagiging pupa ang tipaklong. Ang nimpa ay kamukha ng ganap na tipaklong pero mas maliit. Tinutubuan ito ng pakpak habang lumalaki.",
+    "Ang apan-apan dili moagi sa yugto sa pupa. Ang nimpa morag gamay nga hingkod nga apan-apan. Motubo ang mga pako niini samtang magkadako kini."
+  ],
+  "A clock’s hands move, but a battery makes them move. A clock does not grow or eat. It is non-living.": [
+    "Gumagalaw ang mga kamay ng orasan dahil sa baterya. Hindi lumalaki o kumakain ang orasan. Wala itong buhay.",
+    "Ang baterya maoy nagpalihok sa mga kamot sa orasan. Ang orasan dili motubo o mokaon. Wala kiniy kinabuhi."
+  ],
+  "It moves from Chinese trade to Spanish rule to the twentieth century, naming the words each brought.": [
+    "Mula sa pakikipagkalakalan sa mga Tsino, tumatalakay ito sa panahon ng mga Espanyol at pagkatapos ay sa ikadalawampung siglo. Binabanggit ang mga salitang dala ng bawat panahon.",
+    "Gikan sa patigayon sa mga Intsik, misunod ang pagmando sa mga Espanyol ug dayon ang ikakawhaan nga siglo. Ginganlan ang mga pulong nga dala sa matag panahon."
+  ],
+  "Formal register uses complete sentences, polite expressions and no slang or abbreviations like ASAP.": [
+    "Sa pormal na pananalita, buo ang mga pangungusap at magalang ang mga pahayag. Iniiwasan ang balbal na salita at mga daglat gaya ng ASAP.",
+    "Sa pormal nga pagsulti, kompleto ang mga pahayag ug matinahuron ang mga pulong. Likayan ang mga pulong nga balbal ug mga minubo sama sa ASAP."
+  ],
+  "Every other sentence is about handwashing. The basketball sentence breaks the unity of the paragraph.": [
+    "Tungkol sa paghuhugas ng kamay ang lahat ng iba pang pangungusap. Sinisira ng pangungusap tungkol sa basketbol ang pagkakaisa ng talata.",
+    "Ang tanang ubang pahayag bahin sa paghugas sa kamot. Ang pahayag bahin sa basketbol nakaguba sa panaghiusa sa parapo."
+  ],
+  "Academic writing is objective and careful: “The results suggest…” instead of personal, casual claims.": [
+    "Maingat at walang kinikilingan ang akademikong pagsulat. Ginagamit ang “The results suggest…” sa halip na magbigay ng personal at di-pormal na opinyon.",
+    "Ang akademikong pagsulat mabinantayon ug walay gidapigan. Gigamit ang “The results suggest…” inay ang personal ug dili pormal nga mga opinyon."
+  ],
+  "El Niño often brings below-normal rainfall to the Philippines, which can hurt rice and corn harvests.": [
+    "Madalas na mas kaunti kaysa karaniwan ang ulan sa Pilipinas kapag may El Niño. Maaari nitong bawasan ang ani ng palay at mais.",
+    "Kasagarang mas gamay kay sa naandan ang ulan sa Pilipinas panahon sa El Niño. Mahimong mokunhod tungod niini ang ani sa humay ug mais."
+  ],
+  "Paragraph 2 lists technical terms, quoting, closeness and formality. Hiding meaning is not mentioned.": [
+    "Nakalista sa talata 2 ang mga teknikal na termino, pagsipi, pagiging malapit sa kausap at pagiging pormal. Hindi nabanggit ang pagtatago ng kahulugan.",
+    "Gilista sa parapo 2 ang teknikal nga mga termino, pagkutlo, pagkasuod ug pagkapormal. Wala hisgoti ang pagtago sa kahulogan."
+  ],
+  "Air has water vapor in it. When it touches the cold glass, it cools and turns back into liquid drops.": [
+    "May singaw ng tubig sa hangin. Kapag dumampi ito sa malamig na baso, lumalamig ito at nagiging mga patak muli ng likidong tubig.",
+    "Adunay alisngaw sa tubig diha sa hangin. Inigdapat niini sa bugnaw nga baso, mobugnaw kini ug mahimong mga tulo sa tubig pag-usab."
+  ],
+  "Motion is a change of position compared with something that is not moving, like a post or a building.": [
+    "Ang paggalaw ay pagbabago ng posisyon kung ihahambing sa isang bagay na hindi gumagalaw, gaya ng poste o gusali.",
+    "Ang paglihok mao ang pag-usab sa posisyon kon itandi sa butang nga wala maglihok, sama sa poste o bilding."
+  ],
+  "“Grabe” and “super hard” are casual expressions suited to talking with friends, not to formal writing.": [
+    "Ang “grabe” at “super hard” ay mga impormal na pahayag na bagay sa kuwentuhan ng magkakaibigan. Hindi angkop ang mga ito sa pormal na pagsulat.",
+    "Ang “grabe” ug “super hard” mga pulong nga angay sa kaswal nga panag-istorya sa mga higala. Dili kini angay sa pormal nga pagsulat."
+  ],
+  "The Sun is a star, a huge ball of hot gas that gives off light and heat. It is the closest star to us.": [
+    "Ang Araw ay isang bituin, isang napakalaking bola ng mainit na gas na nagbibigay ng liwanag at init. Ito ang pinakamalapit na bituin sa atin.",
+    "Ang Adlaw usa ka bituon, usa ka dako kaayong bola sa init nga gas nga naghatag ug kahayag ug kainit. Mao kini ang labing duol nga bituon kanato."
+  ],
+  "A caterpillar develops into a butterfly; a tadpole develops into a frog (earlier stage : later stage).": [
+    "Ang uod ay nagiging paru-paro at ang butete ay nagiging palaka. Magkapares ang naunang yugto at ang mas huling yugto ng paglaki.",
+    "Ang ulod mahimong alibangbang ug ang butete mahimong baki. Gipares ang mas sayo ug mas ulahi nga yugto sa pagtubo."
+  ],
+  "Sedimentary rock forms in layers from sediments, which can bury and keep the remains of living things.": [
+    "Patong-patong ang mga latak na bumubuo sa batong sedimentaryo. Maaaring matabunan at mapreserba sa mga ito ang mga labi ng mga organismo.",
+    "Ang batong sedimentaryo maporma gikan sa nagsapawsapaw nga latak. Mahimong matabonan ug mapreserba sa latak ang mga salin sa mga organismo."
+  ],
+  "The opening phrase must describe the subject that follows. A rainbow was not walking to school; I was.": [
+    "Dapat ilarawan ng pambungad na parirala ang simunong kasunod nito. Ako ang naglalakad papunta sa paaralan, hindi ang bahaghari.",
+    "Ang pasiuna nga hugpong sa mga pulong angay maghulagway sa simuno nga nagsunod niini. Ako ang naglakaw paingon sa eskuylahan, dili ang balangaw."
+  ],
+  "An observation is what you directly see or measure. The others are possible explanations (inferences).": [
+    "Ang obserbasyon ay ang tuwiran mong nakikita o nasusukat. Ang iba ay mga hinuha o posibleng paliwanag.",
+    "Ang obserbasyon mao ang direkta nimong makita o masukod. Ang uban mga pangagpas o posibleng pagpasabot."
+  ],
+  "Seabirds spot dark crabs more easily on white sand, so more pale crabs survive and pass on their color.": [
+    "Mas madaling makita ng mga ibong-dagat ang maitim na alimango sa puting buhangin. Kaya mas maraming mapusyaw na alimango ang nabubuhay at naipamamana ang kanilang kulay.",
+    "Mas sayong makit-an sa mga langgam sa dagat ang itom nga mga alimango sa puti nga balas. Busa mas daghang luspad nga alimango ang mabuhi ug makapanunod ang ilang mga anak sa ilang kolor."
+  ],
+  "A link (correlation) does not prove cause. Families that serve breakfast may also differ in other ways.": [
+    "Hindi patunay ng sanhi ang pagkakaugnay ng dalawang bagay. Maaaring may iba pang pagkakaiba ang mga pamilyang naghahain ng almusal.",
+    "Ang kalambigitan sa duha ka butang dili pamatuod nga ang usa maoy hinungdan sa lain. Ang mga pamilyang mag-andam ug pamahaw basin lahi usab sa ubang paagi."
+  ],
+  "Breathing brings in oxygen; circulation delivers it and carries carbon dioxide back to be breathed out.": [
+    "Sa paghinga pumapasok ang oksiheno. Inihahatid ito ng dumadaloy na dugo at ibinabalik ang carbon dioxide sa baga upang mailabas sa paghinga.",
+    "Ang pagginhawa magpasulod ug oksiheno. Ang nag-agos nga dugo magdala niini sa lawas ug magbalik sa carbon dioxide sa baga aron ipagawas sa pagginhawa."
+  ],
+  "Each amortization payment pays the interest due and reduces the principal, until the loan is fully paid.": [
+    "Sa bawat hulog, nababayaran ang interes na dapat bayaran at nababawasan ang halagang hiniram hanggang sa mabayaran nang buo ang utang.",
+    "Ang matag hulog mobayad sa interes nga angay nang bayran ug mopakunhod sa kantidad nga gihulam hangtod mabayran ang tibuok utang."
+  ],
+  "Matching keeps other causes of damage similar, so a difference in damage can be linked to the mangroves.": [
+    "Sa pagpapares ng mga lugar na magkatulad ang ibang sanhi ng pinsala, maiuugnay ang pagkakaiba ng pinsala sa mga bakawan.",
+    "Ang pagpares sa mga dapit nga susama ang ubang hinungdan sa kadaot makatabang sa paglangkit sa kalainan sa kadaot ngadto sa mga bakhaw."
+  ],
+  "It presents the supporters' argument (“delays only prolong pollution”), grants it is fair, then replies.": [
+    "Inilahad muna ang argumento ng mga tagasuporta na “delays only prolong pollution”. Kinilalang may katuwiran ito bago sinagot.",
+    "Gipahayag una ang argumento sa mga nagsuporta nga “delays only prolong pollution”. Giila nga makataronganon kini una gihatagan ug tubag."
+  ],
+  "The battery’s stored energy becomes electricity, and the bulb changes it into light (and a little heat).": [
+    "Nagiging kuryente ang enerhiyang nakaimbak sa baterya. Ginagawa itong liwanag at kaunting init ng bombilya.",
+    "Ang enerhiya nga gitipigan sa baterya mahimong koryente. Ang bombilya mag-usab niini ngadto sa kahayag ug gamayng kainit."
+  ],
+  "A conditional is false only when the hypothesis is true and the conclusion is false: ~(p → q) is p ∧ ~q.": [
+    "Mali lamang ang kondisyunal na pahayag kapag totoo ang palagay at mali ang konklusyon. Ang ~(p → q) ay katumbas ng p ∧ ~q.",
+    "Sayop lang ang kondisyonal nga pahayag kon tinuod ang pangagpas ug sayop ang konklusyon. Ang ~(p → q) katumbas sa p ∧ ~q."
+  ],
+  "Most energy at each level is used for life processes or lost as heat, so less is left for the next level.": [
+    "Sa bawat antas, karamihan ng enerhiya ay nagagamit sa mga proseso ng buhay o nawawala bilang init. Kaya mas kaunti ang naiiwan para sa susunod na antas.",
+    "Sa matag ang-ang, kadaghanan sa enerhiya magamit sa mga proseso sa kinabuhi o mawala isip kainit. Busa gamay na lang ang mahibilin para sa sunod nga ang-ang."
+  ],
+  "Defects under normal home use are covered. Dropping, flooding and coating wear are listed as not covered.": [
+    "Saklaw ang mga depektong lumitaw sa normal na paggamit sa bahay. Hindi saklaw ang pagkahulog, pagbaha at pagkupas o pagkapudpod ng patong.",
+    "Apil ang mga depekto nga motungha sa naandang paggamit sa balay. Dili apil ang pagkahulog, pagbaha ug pagkakupas o pagkahilis sa sapaw."
+  ],
+  "A good closing sentence ties back to the main idea (sleep and learning). The others introduce new topics.": [
+    "Iniuugnay ng mahusay na pangwakas na pangungusap ang talata sa pangunahing ideya tungkol sa pagtulog at pagkatuto. Nagpapasok ng bagong paksa ang iba.",
+    "Ang maayong panapos nga pahayag mobalik sa pangunang ideya bahin sa pagkatulog ug pagkat-on. Ang uban nagpaila ug bag-ong mga hilisgotan."
+  ],
+  "Oxygen pulls the shared electrons closer, so it is slightly negative and the hydrogens slightly positive.": [
+    "Mas malakas ang paghila ng oksiheno sa mga pinagsasaluhang elektron kaya bahagyang negatibo ang karga nito at bahagyang positibo naman ang sa mga atomo ng hidroheno.",
+    "Mas duol nga gibira sa oksiheno ang mga elektron nga giambitan, busa medyo negatibo ang karga niini ug medyo positibo ang karga sa mga atomo sa hidroheno."
+  ],
+  "Random assignment to groups makes other factors even out, so a difference can be traced to the treatment.": [
+    "Nakatutulong ang sapalarang pagtatalaga sa mga pangkat para maging balanse ang ibang salik. Kaya mas madaling matukoy kung ang paggamot ang dahilan ng pagkakaiba.",
+    "Ang pagbahin sa mga partisipante ngadto sa mga grupo pinaagi sa pagpili nga sulagma makatabang sa pagbalanse sa ubang hinungdan. Mas sayon dayong masuta kon ang pagtambal maoy hinungdan sa kalainan."
+  ],
+  "A baker bakes bread in an oven; a potter fires clay in a kiln (worker : the heating place they work with).": [
+    "Sa hurno nagluluto ng tinapay ang panadero. Sa pugon naman pinatitigas ng magpapalayok ang luwad. Magkapares ang manggagawa at ang gamit niyang painitan.",
+    "Sa hurnohan magluto ug pan ang panadero. Sa hudno patig-ahon sa magkokolon ang yutang kulonon. Gipares ang trabahante ug ang iyang gigamit sa pagpainit."
+  ],
+  "Colloid particles are big enough to scatter light (the Tyndall effect). Dissolved particles are too small.": [
+    "Sapat ang laki ng mga partikulo ng koloyd para ikalat ang liwanag. Tinatawag itong epektong Tyndall. Napakaliit ng mga partikulo sa tunay na solusyon para rito.",
+    "Igo ang gidak-on sa mga partikulo sa koloyd aron makapatibulaag sa kahayag. Gitawag kini nga epekto ni Tyndall. Gagmay ra kaayo ang mga partikulo nga natunaw sa solusyon aron mahimo kini."
+  ],
+  "It names what will be changed (sunlight) and what will be measured (height), so an experiment can test it.": [
+    "Tinukoy ang babaguhin, ang sikat ng araw, at ang susukatin, ang taas. Kaya masusubok ito sa eksperimento.",
+    "Gitino nga ang usbon mao ang kadaghanon sa silaw sa adlaw ug ang sukdon mao ang gitas-on. Busa masulayan kini pinaagi sa eksperimento."
+  ],
+  "A small freshwater reptile could not have swum across an ocean; the continents must once have been joined.": [
+    "Hindi kayang languyin ng maliit na reptilyang nabubuhay sa tubig-tabang ang buong karagatan. Ipinahihiwatig nito na dating magkadugtong ang mga kontinente.",
+    "Ang gamayng reptilya nga nagpuyo sa tab-ang nga tubig dili makalabang sa kadagatan pinaagi sa paglangoy. Nagpasabot kini nga kaniadto nagdugtong ang mga kontinente."
+  ],
+  "Get water, food, a flashlight and a radio ready. Go to the evacuation center if the barangay tells you to.": [
+    "Maghanda ng tubig, pagkain, flashlight at radyo. Pumunta sa sentro ng paglikas kapag iniutos ng barangay.",
+    "Pag-andam ug tubig, pagkaon, plaslayt ug radyo. Adto sa sentro sa pagbakwit kon mosugo ang barangay."
+  ],
+  "A topic sentence states what the whole paragraph is about. “Take shorter showers” is one supporting detail.": [
+    "Isinasaad ng paksang pangungusap ang paksa ng buong talata. Ang “Take shorter showers” ay isa lamang detalyeng sumusuporta rito.",
+    "Ang pangunang pahayag nagsulti kon unsay hilisgotan sa tibuok parapo. Ang “Take shorter showers” usa lang ka detalye nga nagsuporta niini."
+  ],
+  "Horses and donkeys can breed, but mules are usually infertile, so horses and donkeys are different species.": [
+    "Maaaring magkaanak ang kabayo at asno pero karaniwang hindi nagkakaanak ang supling nilang tinatawag na mula. Magkaibang uri ang kabayo at asno.",
+    "Ang kabayo ug asno mahimong makaanak apan ang ilang anak nga mula kasagarang dili makasanay. Busa lahi nga mga espisye ang kabayo ug asno."
+  ],
+  "Monthly rent, insurance premiums and loan installments are all annuities: equal amounts at equal intervals.": [
+    "Ang buwanang upa, hulog sa seguro at hulog sa utang ay mga halimbawa ng annuity kung pare-pareho ang halaga at pagitan ng mga bayad.",
+    "Ang binulang abang, hulog sa seguro ug hulog sa utang mga pananglitan sa annuity kon pareho ang kantidad ug gilay-on sa panahon tali sa mga bayad."
+  ],
+  "A mushroom is living. It grows from tiny spores and needs water and food from the soil or wood it grows on.": [
+    "May buhay ang kabute. Tumutubo ito mula sa maliliit na espora at nangangailangan ng tubig at pagkaing mula sa lupa o kahoy na tinutubuan nito.",
+    "Buhi ang uhong. Motubo kini gikan sa gagmayng espora ug nagkinahanglan ug tubig ug pagkaon gikan sa yuta o kahoy nga gitub-an niini."
+  ],
+  "A sudden drop in sea level is a warning: move to high ground at once, without waiting for an official alert.": [
+    "Babala ang biglang pag-urong ng dagat. Pumunta agad sa mataas na lugar. Huwag nang hintayin ang opisyal na babala.",
+    "Ang kalit nga paghunas sa dagat usa ka pasidaan. Adto dayon sa taas nga dapit. Ayaw na paghulat sa opisyal nga pasidaan."
+  ],
+  "Predators see brown grasshoppers more easily against green plants, so more green ones survive and reproduce.": [
+    "Mas madaling makita ng mga hayop na kumakain ng tipaklong ang mga kayumangging tipaklong sa berdeng halaman. Kaya mas maraming berdeng tipaklong ang nabubuhay at nagpaparami.",
+    "Mas sayong makit-an sa mga mananap nga mokaon ug apan-apan ang kolor kape nga apan-apan sa lunhaw nga mga tanom. Busa mas daghang lunhaw nga apan-apan ang mabuhi ug mosanay."
+  ],
+  "The first paragraph explains why borrowing happens, and the last one says what it shows: a record of contact.": [
+    "Ipinaliliwanag ng unang talata kung bakit nanghihiram ng mga salita. Ipinakikita ng huling talata na bakas ito ng pakikipag-ugnayan sa iba.",
+    "Ang unang parapo nagpasabot kon nganong manghulam ug mga pulong. Ang kataposang parapo nagpakita nga timaan kini sa pakigkontak sa uban."
+  ],
+  "Rain comes from the atmosphere, water is the hydrosphere, soil is the geosphere, and trees are the biosphere.": [
+    "Sa atmospera nagmumula ang ulan. Bahagi ng hidrospera ang tubig, ng heospera ang lupa at ng biospera ang mga puno.",
+    "Gikan sa atmospera ang ulan. Ang tubig bahin sa hidrospera, ang yuta bahin sa heyospera ug ang mga kahoy bahin sa biospera."
+  ],
+  "Volcanic areas like Albay, Laguna and Leyte have underground heat that is used to make steam for electricity.": [
+    "Sa mga lugar na may bulkan gaya ng Albay, Laguna at Leyte, ginagamit ang init sa ilalim ng lupa para lumikha ng singaw na ginagamit sa pagbuo ng kuryente.",
+    "Sa mga dapit nga adunay bulkan sama sa Albay, Laguna ug Leyte, gigamit ang kainit sa ilalom sa yuta sa paghimo ug alisngaw nga magamit sa pagmugna ug koryente."
+  ],
+  "This is why many studies are blind: participants do not know whether they got the real treatment or a placebo.": [
+    "Ito ang dahilan kung bakit sa maraming pag-aaral ay hindi ipinapaalam sa mga kalahok kung tunay na paggamot o placebo ang natanggap nila. Tinatawag itong blinding.",
+    "Mao kini ang hinungdan nga sa daghang pagtuon wala pahibaloi ang mga partisipante kon tinuod nga pagtambal o placebo ang ilang nadawat. Gitawag kini ug blinding."
+  ],
+  "Results that do not support a hypothesis are still useful. Scientists report them honestly and test new ideas.": [
+    "Kapaki-pakinabang pa rin ang mga resultang hindi sumusuporta sa haypotesis. Tapat na iniuulat ng mga siyentista ang mga ito at sumusubok sila ng mga bagong ideya.",
+    "Mapuslanon gihapon ang mga resulta nga wala mosuporta sa pangagpas. Matinud-anong itaho kini sa mga siyentista ug sulayan nila ang bag-ong mga ideya."
+  ],
+  "Only this statement compares damage with and without mangroves. The others describe the setting or the method.": [
+    "Ang pahayag na ito lang ang naghahambing ng pinsala sa mga lugar na may bakawan at sa mga lugar na wala nito. Inilalarawan ng iba ang lugar o ang pamamaraang ginamit.",
+    "Kini ra nga pahayag ang nagtandi sa kadaot sa mga dapit nga may bakhaw ug sa mga dapit nga wala niini. Ang uban naghulagway sa dapit o sa pamaagi nga gigamit."
+  ],
+  "Cigarette smoke harms the lungs and can cause serious diseases, even for people who only breathe it in nearby.": [
+    "Nakapipinsala sa baga ang usok ng sigarilyo at maaari itong magdulot ng malubhang sakit kahit sa mga taong nasa malapit na nakalalanghap lang nito.",
+    "Ang aso sa sigarilyo makadaot sa baga ug mahimong hinungdan sa grabeng sakit bisan sa mga tawo sa duol nga nakahanggap lang niini."
   ]
 }
