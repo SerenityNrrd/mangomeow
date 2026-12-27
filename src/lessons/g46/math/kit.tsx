@@ -1,3 +1,4 @@
+import { usePair } from '../../Guide'
 import { useCopy } from '../../../Language'
 // Shared pieces for the Grade 4 to 6 math engines: number and fraction helpers, the question card,
 // answer choices drawn as fractions, money or signed numbers, and one Learn shape for every unit:
@@ -118,10 +119,11 @@ export interface D46 {
 /** The question card: words, an optional Filipino cue, the big sum, then whatever the engine draws. */
 export function Q46({ d, children }: { d: Pick<D46, 'q' | 'fil' | 'big'>; children?: ComponentChildren }) {
   const { lang, tr } = useCopy()
+  const pair = usePair()
   return (
     <div class="m46-q">
       <p class="m46-ask"><Rich t={tr(d.q, d.fil || d.q)} /></p>
-      {lang === 'en' && d.fil && <p class="m46-fil" lang="fil">{d.fil}</p>}
+      {(pair === 'default' || pair === 'fil') && lang === 'en' && d.fil && <p class="m46-fil" lang="fil">{d.fil}</p>}
       {d.big && <div class="eq m46-big"><Rich t={d.big} /></div>}
       {children}
     </div>

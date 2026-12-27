@@ -34,20 +34,20 @@ export function filLastDays(skill: Skill, o: { warm: string; objects: string; st
         'Bago magtapos, ipasabi sa kapareha ang isang bagay na naging madali at isang naging mahirap.',
       ],
       resources: ['Pagsusulit sa MangoMeow na magagamit kahit walang signal kapag na-save na ang mga aralin sa linggong ito', 'Nakalimbag na pagsusulit at sagutang papel para sa bawat walang telepono. Ihanda ang susi sa pagwawasto na kapareho ng numero ng set.', 'Mga lapis'],
-      check: `Itala ang ${n} sa ${n} bilang isang perpektong pagsusulit. Kailangan ng dalawang magkaibang perpektong pagsusulit para makapagpatuloy. Itala nang hiwalay ang marka sa papel.`,
+      check: `Pumasa ang nakakuha ng ${passOf(n)} sa ${n} o higit pa sa isang pagsusulit. Itala nang hiwalay ang marka sa papel.`,
     },
     {
       title: 'Balikan at palawakin',
       pre: 'Ibalik nang isa-isa ang mga resulta. Purihin ang pagsisikap ng bawat mag-aaral at tukuyin kung ano na ang kaya niyang gawin.',
       flow: [
-        `Para sa nakakuha ng mas mababa sa ${n}, balikan ang ${objects}. Gamitin ang mga tanong na hindi nila nasagot nang tama sa muling pagtuturo.`,
-        'Pagsanayin ang pangkat na ito nang magkapares. Ipasagot ang ibang set sa lahat ng handa na, pati sa may isang perpektong pagsusulit.',
-        `Para sa mga pumasa, ibigay ang gawaing ito. ${stretch[skill.id] ?? o.stretch}${start ? ` Maaaring simulan ng may dalawang perpektong pagsusulit ang “${start}”.` : ''}`,
+        `Para sa nakakuha ng mas mababa sa ${passOf(n)}, balikan ang ${objects}. Gamitin ang mga tanong na hindi nila nasagot nang tama sa muling pagtuturo.`,
+        'Pagsanayin ang pangkat na ito nang magkapares. Ipasagot ang ibang set sa mga kailangang sumubok muli.',
+        `Para sa mga pumasa, ibigay ang gawaing ito. ${stretch[skill.id] ?? o.stretch}${start ? ` Kapag handa na, maaaring simulan ang “${start}”.` : ''}`,
         ...(week ? [`Kapag naipasa na ang lahat ng aralin sa linggong ito, bubukas sa app ang lingguhang pagsusulit na may ${n} tanong mula sa kasalukuyan at mga naunang aralin. Maaari ring gumawa ng pagsusulit sa papel mula sa mga pagsasanay ngayong linggo at noong nakaraang linggo.`] : []),
         'Bago magtapos, ipasabi sa bawat isa ang isang kaya na niyang gawin ngayon na hindi niya kaya noong unang araw.',
       ],
       resources: ['Mga tanong na hindi nasagot nang tama sa ikaapat na araw', objects, 'Bagong pagsasanay o pagsusulit mula sa “Mga bagong tanong”'],
-      check: `Muling suriin ang pangkat na nagbalik-aral. Itala kung sino na ang pumasa.${week ? ` Para sa nakakuha ng mas mababa sa ${passOf(n)} sa ${n} sa lingguhang pagsusulit, isama sa panimulang gawain sa susunod na linggo ang araling pinakamahirap sa kanila ayon sa app.` : ''} Ang wala pang dalawang perpektong pagsusulit ay patuloy na magsasanay gamit ang ${materials} sa susunod na linggo bago lumipat ng aralin.`,
+      check: `Muling suriin ang pangkat na nagbalik-aral. Itala kung sino na ang pumasa.${week ? ` Para sa nakakuha ng mas mababa sa ${passOf(n)} sa ${n} sa lingguhang pagsusulit, isama sa panimulang gawain sa susunod na linggo ang araling pinakamahirap sa kanila ayon sa app.` : ''} Ang hindi pa pumasa ay patuloy na magsasanay gamit ang ${materials} sa susunod na linggo.`,
     },
   ]
 }
@@ -126,11 +126,11 @@ export function filPlan(skill: Skill, content: any, original: Plan): Plan {
   return {
     area: 'Matematika',
     competency: m.competency,
-    objectives: [...m.objectives, `Makakuha ng 100% sa dalawang magkaibang pagsusulit na may tig-${TEST_ITEMS} tanong.`],
+    objectives: [...m.objectives, `Makakuha ng 80% o higit pa sa isang pagsusulit na may ${TEST_ITEMS} tanong.`],
     days: [
       {
         title: 'Mga tunay na bagay',
-        pre: `Magbilang nang malakas bilang isang klase. Magbigay ng ${QUICK_CHECK} tanong sa telepono o pasalita. Maaaring dumiretso sa karagdagang gawain ang nakasagot nang tama sa lahat ng ${QUICK_CHECK} tanong.`,
+        pre: `Magbilang nang malakas bilang isang klase. Magbigay ng ${QUICK_CHECK} tanong nang pasalita. Maaaring dumiretso sa karagdagang gawain ang nakasagot nang tama sa lahat ng ${QUICK_CHECK} tanong.`,
         flow: [
           `Ipakita ang kuwento gamit ang mga bagay. ${m.story}`, m.pairs,
           'Ipabuo sa bawat pares ang sariling kuwento gamit ang mga pambilang at ipasalaysay ito sa ibang pares.',

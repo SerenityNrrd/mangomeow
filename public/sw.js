@@ -111,6 +111,20 @@ self.addEventListener('fetch', e => {
   // An installer must never be cached as a page or replaced by the offline lesson shell.
   if (url.pathname.endsWith('.apk')) return
   const range = e.request.headers.get('Range')
+  // Save the full preview clip even when the player probes just two bytes.
+  if (/^\/assets\/ceb-[a-f0-9]{20}\.mp3$/.test(url.pathname)) {
+    e.respondWith((async () => {
+      const cache = await caches.open(SHELL_CACHE).catch(() => null)
+      let clip = await cache?.match(url.href).catch(() => undefined)
+      if (!clip) {
+        clip = await fetch(url.href)
+        if (clip.status !== 200 || !clip.headers.get('Content-Type')?.startsWith('audio/')) return Response.error()
+        await cache?.put(url.href, clip.clone()).catch(() => {})
+      }
+      return range ? cachedAudio(clip, range) : clip
+    })())
+    return
+  }
   if (range && (url.pathname.startsWith('/packs/media/') || url.pathname.startsWith('/audio/helpers/')) && url.pathname.endsWith('.mp3')) {
     e.respondWith(caches.match(e.request).then(hit => hit ? cachedAudio(hit, range) : fetch(e.request)))
     return

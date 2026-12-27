@@ -12,6 +12,7 @@ export interface Made {
   gen: string
   key: string
   q: string
+  guide?: { source:string; term:string }
   a: string | number
   o: (string | number)[]
   why: string
@@ -57,9 +58,9 @@ const sort: Gen = c => {
   if (Math.random() < 0.5 || cats.length < 3) {
     // One example from each other group first, so no wrong choice also fits.
     const wrong = [...others.map(k => pick(s.cats[k])), ...shuffle(others.flatMap(k => s.cats[k]))]
-    return { gen: 'sort', key: `so:${s.name}:${x}:f`, q: fill(s.ask), a: x, o: wrong, why, hint: s.why[cat] ?? s.tip }
+    return { gen: 'sort', key: `so:${s.name}:${x}:f`, q: fill(s.ask), guide: {source:s.ask,term:cat}, a: x, o: wrong, why, hint: s.why[cat] ?? s.tip }
   }
-  return { gen: 'sort', key: `so:${s.name}:${x}:b`, q: fill(s.back), a: cat, o: others, why, hint: s.tip ?? s.why[cat] }
+  return { gen: 'sort', key: `so:${s.name}:${x}:b`, q: fill(s.back), guide: {source:s.back,term:x}, a: cat, o: others, why, hint: s.tip ?? s.why[cat] }
 }
 
 /** An order of things: what comes next, what comes before, which is at one end. */

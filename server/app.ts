@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { transaction, type DB, type Database } from './db.js'
 import { bodyLimit } from 'hono/body-limit'
-import { mergeTests } from '../src/lib/progression.js'
+import { lessonProgress, mergeLessons, mergeTests } from '../src/lib/progression.js'
 import { recentAccuracy } from '../src/lib/course-progress.js'
 import { addAccountRoutes, type AccountOptions } from './accounts.js'
 import { type ApiEnv, addSync, answersFor, testsFor, studyFor } from './progress.js'
@@ -123,8 +123,8 @@ export function createApi(database: Database, packs: PackInfo[] = [], accounts: 
     const cls = await teacherClass(db,c.req.param('code'),c.req.header('x-teacher-key'))
     if (!cls) return c.json({ error:'Class not found or wrong teacher key' },404)
     const seats = await db.all<{seat:number;consent_at:number|null}>('SELECT seat,consent_at FROM seats WHERE class_code=? ORDER BY seat',cls.code)
-    const learners = await db.all<{id:string;nickname:string;seat:number;sign_in_code:string|null;perfect_tests:string|null}>(
-      'SELECT id,nickname,seat,sign_in_code,perfect_tests FROM learners WHERE class_code=? ORDER BY updated_at',cls.code)
+    const learners = await db.all<{id:string;nickname:string;seat:number;sign_in_code:string|null;perfect_tests:string|null;study_state:string|null}>(
+      'SELECT id,nickname,seat,sign_in_code,perfect_tests,study_state FROM learners WHERE class_code=? ORDER BY updated_at',cls.code)
     const rows = await db.all<{seat:number;skill:string;ok:number;at:number}>(`SELECT * FROM (
       SELECT l.seat,a.skill,a.ok,a.at,a.event_id,ROW_NUMBER() OVER (PARTITION BY l.seat,a.skill ORDER BY a.at DESC,a.event_id DESC) AS pos
       FROM attempts a JOIN learners l ON a.learner_id=l.id WHERE l.class_code=?) r WHERE pos<=30 ORDER BY at,event_id`,cls.code)
@@ -133,8 +133,10 @@ export function createApi(database: Database, packs: PackInfo[] = [], accounts: 
       const latest = here.at(-1)
       const answers = here.length ? rows.filter(a => a.seat === s.seat).map(a => ({skill:a.skill,at:Number(a.at),ok:!!a.ok})) : []
       const tests = mergeTests(...here.map(testsFor))
+      const steps = lessonProgress(tests, mergeLessons(...here.map(l => studyFor(l).lessons)))
+      const completed = Object.keys(steps).filter(id => steps[id] === 'passed')
       const perfect = Object.fromEntries(Object.entries(tests).map(([id,forms]) => [id,forms.length]))
-      return {seat:s.seat,perfect,consentAt:s.consent_at ? Number(s.consent_at) : null,nickname:latest?.nickname ?? null,
+      return {seat:s.seat,perfect,completed,consentAt:s.consent_at ? Number(s.consent_at) : null,nickname:latest?.nickname ?? null,
         signInCode:latest?.sign_in_code ?? null,mastery:recentAccuracy(answers)}
     })})
   })

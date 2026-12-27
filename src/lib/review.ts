@@ -1,9 +1,8 @@
 // Spaced review: a passed skill comes back in mixed review after about 1, 7 and 30 days, so it sticks.
 // Preserve each review date across devices. Older records can be rebuilt from answers.
 import { REVIEW_DAYS } from './mastery'
-import { complete } from './progression'
 import { SKILLS } from './skills'
-import { getAnswers, getTests, scheduleSync } from './store'
+import { getAnswers, getLessonSteps, scheduleSync } from './store'
 
 interface Rec { /** When the current wait began. */ at: number; /** Index into REVIEW_DAYS; done when it reaches the end. */ step: number }
 
@@ -15,14 +14,14 @@ const write = (v: Record<string, Rec>) => { try { localStorage.setItem(KEY, JSON
 /** Every skill the child has ever passed, with its review schedule. */
 function records(): Record<string, Rec> {
   const recs = read()
-  const tests = getTests()
+  const lessons = getLessonSteps()
   let changed = false
   // Earlier versions inferred passes from a rolling score, including reviews.
   for (const id of Object.keys(recs)) {
-    if (!complete(tests, id)) { delete recs[id]; changed = true }
+    if (lessons[id] !== 'passed') { delete recs[id]; changed = true }
   }
   for (const s of SKILLS) {
-    if (recs[s.id] || !complete(tests, s.id)) continue
+    if (recs[s.id] || lessons[s.id] !== 'passed') continue
     // Passed before reviews existed, or on another phone: start the schedule from the last answer.
     const last = Math.max(0, ...getAnswers().filter(a => a.skill === s.id).map(a => a.at))
     recs[s.id] = { at: last || Date.now(), step: 0 }
@@ -31,9 +30,6 @@ function records(): Record<string, Rec> {
   if (changed) write(recs)
   return recs
 }
-
-/** A passed unit stays unlocked, even if a later review dips in accuracy. */
-export const everPassed = (skill: string) => complete(getTests(), skill)
 
 /** Called when a unit test is passed: the first review comes in about a day. */
 export function markPassed(skill: string, now = Date.now()) {

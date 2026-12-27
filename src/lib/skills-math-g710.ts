@@ -1,6 +1,6 @@
 import type { Skill } from './skills.js'
 
-// Grade 7 to 10 mathematics (Junior High School). Data only. Order inside a grade is the unlock order.
+// Grade 7 to 10 mathematics (Junior High School). Data only. Order inside a grade is the suggested order.
 // Lessons: src/lessons/g710/math (engines 'm710-…'); content: packs/grade7-math-week*.json to grade10-math-week*.json.
 export const G710_MATH: Skill[] = [
   { id: 'g7-integers', subject: 'math', stage: 'g7', title: 'Integers and rational numbers', sub: 'Grade 7, operations and order', lesson: 'm710-integers', pack: 'grade7-math-week1' },

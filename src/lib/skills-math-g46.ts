@@ -1,5 +1,5 @@
 // Grade 4, 5 and 6 math skills. Data only (the server reads it too).
-// Order within a grade is the unlock order. Engines are in src/lessons/g46/math, content in packs/grade4-math-week*.json,
+// Order within a grade is the suggested order. Engines are in src/lessons/g46/math, content in packs/grade4-math-week*.json,
 // packs/grade5-math-week*.json and packs/grade6-math-week*.json.
 import type { Skill } from './skills.js'
 

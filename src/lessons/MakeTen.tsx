@@ -1,3 +1,4 @@
+import { GuidePhrase } from './Guide'
 import { useCopy } from '../Language'
 // Adding within 20 with the make-10 strategy: fill one ten frame first, then add what is left.
 // Concrete (move counters into the first frame), pictorial (two ten frames), abstract (8 + 5 = 10 + 3 = 13).
@@ -41,6 +42,7 @@ function TenLearn({ content, focus, onDone }: { content: TenContent; focus?: Ite
     const done = moved === k
     return (
       <div class="stage">
+        <GuidePhrase en={en} fil={f ? `Balikan natin ang ${a} + ${b}.` : `May ${a} mangga si Ana. Binigyan siya ni Kuya ng ${b} pa.`} />
         <h3>{tr(en, f ? `Balikan natin ang ${a} + ${b}.` : `May ${a} mangga si Ana. Binigyan siya ni Kuya ng ${b} pa.`)}</h3>
         <p>{done ? fil : tr('Tap the green counters to fill the first frame. Ilipat ang berde.', 'Pindutin ang mga berdeng pananda para mapuno ang unang kahon.')}</p>
         <Frames first={[a, moved]} second={b - moved} onTap={done ? undefined : () => { setMoved(moved + 1); speak(String(a + moved + 1)) }} />

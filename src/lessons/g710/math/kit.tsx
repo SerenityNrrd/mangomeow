@@ -1,3 +1,4 @@
+import { ReadingLine } from '../../Guide'
 import { filMath } from './fil'
 import { useCopy } from '../../../Language'
 // Shared pieces for the Grade 7 to 10 math engines: number formatting, maths written with <sup> and stacked
@@ -308,7 +309,7 @@ function Learn({ content, focus, onDone, gens, skill }: { skill: Skill; content:
       <div class="stage m710-learn">
         <small class="m710-tag">{at + 1} {tr('of', 'sa')} {pages.length + 1}</small>
         <h3>{tr(pg.head, filMath(pg.head))}</h3>
-        {pg.body.map((b, i) => <p key={i} class="m710-body"><Mx s={b} /></p>)}
+        {pg.body.map((b, i) => <p key={i} class="m710-body"><ReadingLine source={b} format={s => <Mx s={s} />} /></p>)}
         {pg.ex && (
           <div class="m710-ex">
             <small class="m710-tag">{pg.again ? tr('Your question', 'Tanong mo') : tr('Example', 'Halimbawa')}</small>

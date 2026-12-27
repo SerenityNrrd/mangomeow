@@ -1,7 +1,7 @@
 // Grade 2 and Grade 3 reading skills in English and Filipino. Data only (the server reads it too).
 // Follows docs/CURRICULUM.md: phonics steps 4 to 6 (digraphs and blends, long vowels, r-controlled vowels and word parts;
 // kambal-katinig, panlapi, pag-uulit and borrowed letters), sentences, and the check to move up: a grade-level passage
-// with comprehension questions. Order inside a level and subject is the unlock order.
+// with comprehension questions. Order inside a level and subject is the suggested order.
 import type { Skill } from './skills.js'
 
 export const G23_READ: Skill[] = [

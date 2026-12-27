@@ -1,6 +1,6 @@
+import { useSay } from './kit'
 // Big and small (Pre-K1): the same thing at two sizes; hear "malaki" or "maliit" and touch it. Learn ends with sorting.
 import { useState } from 'preact/hooks'
-import { speakAll } from '../../../lib/speak'
 import { fresh, Pic, rand, shuffle, type Engine, type Item } from '../../parts'
 import { FindAll, Hear, NextBtn, pick, type Say, type Thing } from './kit'
 
@@ -32,6 +32,7 @@ export const sizeEngine: Engine = {
 
 /** Touch the big one and the small one of two things, hearing each word, then find all the big (or small) ones. */
 function SizeLearn({ content: k, focus, onDone }: { content: SizeContent; focus?: Item; onDone: () => void }) {
+  const speakPair = useSay()
   const f = focus?.data as Q | undefined
   const [pairs] = useState(() => (f ? [f.thing, ...shuffle(k.things.filter(t => t.pic !== f.thing.pic)).slice(0, 1)] : shuffle(k.things).slice(0, 2)))
   const [heard, setHeard] = useState<string[]>([])
@@ -51,7 +52,7 @@ function SizeLearn({ content: k, focus, onDone }: { content: SizeContent; focus?
         <div class="em-pair" key={t.pic}>
           {(['big', 'small'] as Size[]).map(s => (
             <button key={s} class={'em-pick' + (heard.includes(t.pic + s) ? ' on' : '')} onClick={() => {
-              speakAll([[k.name[s].fil, 'fil'], [k.name[s].en, 'en']])
+              speakPair(k.name[s])
               if (!heard.includes(t.pic + s)) setHeard([...heard, t.pic + s])
             }}><Pic name={t.pic} alt={`${s} ${t.alt}`} size={s === 'big' ? 72 : 30} /></button>
           ))}

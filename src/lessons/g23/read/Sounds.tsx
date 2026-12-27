@@ -1,3 +1,4 @@
+import { GuidePhrase } from '../../Guide'
 import { useCopy } from '../../../Language'
 // Phonics steps 4 to 6, letter patterns inside words: English digraphs (sh ch th ck), blends (st bl),
 // long vowels (silent e; ai ee oa) and r-controlled vowels (ar or er), and Filipino kambal-katinig (pr bl ts) and ng.
@@ -249,6 +250,7 @@ function SoundsLearn({ content: c, focus, onDone }: { content: SoundsContent; fo
           }}>{g.label}</button>
         ))}
       </div>
+      <GuidePhrase en={e.g.tip.en} fil={tip === e.g.tip.fil ? undefined : e.g.tip.fil} />
       <p class="r23-tip">{tip}</p>
       <div class="letters syl r23-build">
         {e.parts.map((p, i) => (

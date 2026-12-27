@@ -6,7 +6,7 @@ Use the same sign-in card on both devices. A teacher issues the card after recor
 
 Install the Android update over the existing preview APK. Uninstalling or clearing browser storage removes unsent work. Download lessons before going offline. When connected, keep the app or website open until the sync time updates. Sync resumes at startup, on reconnection, when returning to the foreground, after scoring and every 30 seconds while visible. **Sync now** requests an immediate check.
 
-Only scored lesson work travels between devices. Attempts, up to two different perfect test forms per unit, weekly results, review dates and grade choices follow the learner. The Android player uses its locally installed grade. Choose the same grade on a second phone if it has different downloads. An unfinished question, timer, game board, device settings and downloaded files stay local. Break reminders count visible lesson time and reset after five minutes away.
+Attempts, lesson steps, up to two different perfect test forms per unit, weekly results, review dates and grade choices follow the learner. The Android player uses its locally installed grade. Choose the same grade on a second phone if it has different downloads. An unfinished question, timer, game board, device settings and downloaded files stay local. Break reminders count visible lesson time and reset after five minutes away.
 
 ## Parent approval and recovery
 
@@ -26,7 +26,7 @@ For local development, `npm start` uses SQLite when no URL is set. For a fresh e
 
 ## Retry behavior
 
-Each device writes an attempt ID before transmission. The server locks the learner, checks consent, inserts up to 200 attempts with a unique key per learner and event, merges test forms and applies the most recent review and weekly records. A revision change from another device triggers a download of the latest 30 attempts per skill. The server retains the full history until erasure or inactivity cleanup. A lost receipt leaves the queue intact. Only acknowledged IDs leave it. Older browsers can still submit the previous compact format. After switching, roll back only to a PostgreSQL-compatible build or plan a separate data conversion.
+Each device writes an attempt ID before transmission. The server locks the learner, checks consent, inserts up to 200 attempts with a unique key per learner and event, merges test forms and lesson steps (`learn` → `ready` → `passed`, keeping the furthest step per lesson in `study_state`), and applies the most recent review and weekly records. A revision change from another device triggers a download of the latest 30 attempts per skill. The server retains the full history until erasure or inactivity cleanup. A lost receipt leaves the queue intact. Only acknowledged IDs leave it. Older browsers can still submit the previous compact format. After switching, roll back only to a PostgreSQL-compatible build or plan a separate data conversion.
 
 ## Persistent content and backups
 

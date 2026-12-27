@@ -108,6 +108,7 @@ export function Directory({ paper = false }: { paper?: boolean } = {}) {
                         <div lang={s.subject === 'fil' ? 'fil' : lang}>
                           <Link href={(paper ? '/worksheet' : '/try') + '?unit=' + s.id}>{skillTitle(s)}</Link>
                           <span>{skillSub(s)}</span>
+                          {s.id === 'g4-sci-cycles' && <Link href="/read/life-cycles">{tr('Science read-along · 30 min', 'Pagbasa sa Agham · 30 minuto')}</Link>}
                         </div>
                         {!paper && <Link href={'/worksheet?unit=' + s.id}>{tr('Worksheet', 'Pagsasanay')}</Link>}
                         <Link href={'/plan?unit=' + s.id}>{tr('Lesson plan', 'Plano')}</Link>

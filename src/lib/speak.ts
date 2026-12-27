@@ -9,7 +9,8 @@ import { clipUrl, recordingUrl, type Lang } from './voice'
 // let it play again later without a tap, e.g. when a question reads itself out.
 let player: HTMLAudioElement | null = null
 type Part = readonly [text: string, lang: Lang] | HelperClip
-let queue: Part[] = []
+type RecordedGuide = { url: string; text: string; lang: 'ceb'; guide: true }
+let queue: (Part | RecordedGuide)[] = []
 export type AudioHelp = 'tap' | 'retry' | null
 let help: AudioHelp = null
 let notify: ((state: AudioHelp) => void) | undefined
@@ -48,6 +49,17 @@ function robot(text: string, lang: Lang) {
 async function playNext() {
   const next = queue.shift()
   if (!next || !player) return
+  if ('guide' in next) {
+    const current = queue
+    player.src = next.url
+    player.dataset.clip = 'ceb'
+    player.play().catch((e: unknown) => {
+      if (queue !== current) return
+      queue.unshift(next)
+      setHelp(e instanceof DOMException && e.name === 'NotAllowedError' ? 'tap' : 'retry')
+    })
+    return
+  }
   const helper = 'url' in next
   const [text, lang] = helper ? [next.text, next.lang] : next
   const url = helper ? next.url : clipUrl(text, lang)
@@ -98,10 +110,10 @@ export function speak(text: string | string[], lang: Lang = 'en') {
 }
 
 /** Says phrases in a row, each in its own language: speakAll([['Ilan ang mangga?', 'fil'], ['How many mangoes?', 'en']]). */
-export function speakAll(parts: Part[]) {
+export function speakAll(parts: (Part | RecordedGuide)[]) {
   // Delayed prompts from a paused lesson must not interrupt the menu.
   // Helper previews in Account use their own explicit recording URL.
-  if (typeof document !== 'undefined' && document.querySelector('.course-activity[hidden]') && !parts.some(p => 'url' in p)) return
+  if (typeof document !== 'undefined' && document.querySelector('.course-activity[hidden]') && !parts.some(p => 'url' in p && !('guide' in p))) return
   setHelp(null)
   try { speechSynthesis.cancel() } catch { /* none */ }
   if (!parts.length) return

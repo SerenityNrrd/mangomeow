@@ -3,7 +3,7 @@
 // (Grade 8), reading critically and research (Grade 9), and long texts and the formal essay (Grade 10). Filipino reads the
 // four traditional anchors (Ibong Adarna, Florante at Laura, Noli Me Tangere, El Filibusterismo) in our own summaries,
 // with gramatika, panghihikayat and critical reading beside them. From Grade 9, timed passages and entrance-test style items.
-// Order inside a level and subject is the unlock order.
+// Order inside a level and subject is the suggested order.
 import type { Skill } from './skills.js'
 
 export const G710_READ: Skill[] = [

@@ -143,3 +143,16 @@ body:has(.learn-break[open]){overflow:hidden}
 .signin.confirm{grid-template-columns:minmax(0,1fr);max-width:38rem;overflow-wrap:anywhere}
 .confirm .sc-code{font-size:clamp(1.2rem,5vw,2rem);letter-spacing:.04em}
 .confirm .card,.signin .card{min-width:0}
+
+.grade-progress,.grade-placement{margin:0 18px 1rem;font-size:.95rem;line-height:1.5}
+.grade-progress b{display:block}
+.grade-placement label{display:flex;align-items:flex-start;gap:.7rem;cursor:pointer;font-weight:600}
+.grade-placement input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--leaf)}
+.lvl:disabled{color:var(--soft);cursor:default;box-shadow:none;border-style:dashed}
+.learn .chips .chip{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.learn .path .sk,.learn .tracker-list li,.grade-placement{overflow-wrap:anywhere}
+@media(max-width:400px){
+  .learn .path .sk{grid-template-columns:44px minmax(0,1fr);gap:.25rem .65rem}
+  .learn .path .sk .pct{grid-column:2;white-space:normal}
+  .learn .path .sk .pct:empty{display:none}
+}

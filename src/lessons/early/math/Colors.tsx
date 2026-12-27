@@ -1,6 +1,6 @@
+import { useSay } from './kit'
 // Colors (Pre-K1): hear a color and find it, or match a thing to a ball of the same color; Learn ends with sorting.
 import { useState } from 'preact/hooks'
-import { speakAll } from '../../../lib/speak'
 import { fresh, Pic, shuffle, type Engine, type Item } from '../../parts'
 import { Ball, FindAll, Hear, NextBtn, pick, Shape, type Say, type ShapeId } from './kit'
 
@@ -59,6 +59,7 @@ export const colorEngine: Engine = {
 
 /** Touch each color to hear its name and see a thing of that color, then find all of one color. */
 function ColorLearn({ content: k, focus, onDone }: { content: ColorContent; focus?: Item; onDone: () => void }) {
+  const speakPair = useSay()
   const f = (focus?.data as Q | undefined)?.c
   const [heard, setHeard] = useState<string[]>([])
   const [shown, setShown] = useState<{ c: ColorDef; t: { pic: string; alt: string } }>()
@@ -82,7 +83,7 @@ function ColorLearn({ content: k, focus, onDone }: { content: ColorContent; focu
       <div class="em-row3">
         {order.map(c => (
           <button key={c.id} class={'em-pick' + (heard.includes(c.id) ? ' on' : '')} onClick={() => {
-            speakAll([[c.name.fil, 'fil'], [c.name.en, 'en']])
+            speakPair(c.name)
             setShown({ c, t: pick(c.things) })
             if (!heard.includes(c.id)) setHeard([...heard, c.id])
           }}><Ball hex={c.hex} label={`${c.id}, ${c.name.fil}`} size={58} /></button>

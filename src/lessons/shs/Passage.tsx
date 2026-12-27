@@ -1,3 +1,4 @@
+import { ReadingQuestion, BisayaReading, ReadingLine } from '../Guide'
 // Reading comprehension for Grades 11 and 12: academic and functional texts, the six Filipino text types,
 // and timed entrance-test style passages in English and Filipino. All passages are original and in the pack.
 // A round takes 2 or 3 questions from a passage, then moves to another, so a test covers several passages.
@@ -59,9 +60,10 @@ function make(skillId: string, c: PassageContent, kind?: string): Item {
 function Text({ d }: { d: D }) {
   return (
     <article class="shs-text" tabIndex={0} aria-label={d.title} lang={d.lang}>
+      <BisayaReading lines={d.paras} />
       {d.src && <small class="shs-src">{d.src}</small>}
-      <h4>{d.title}</h4>
-      {d.paras.map((p, i) => <p key={i}>{p}</p>)}
+      <h4><ReadingLine source={d.title} language={d.lang} /></h4>
+      {d.paras.map((p, i) => <p key={i}><ReadingLine source={p} language={d.lang} /></p>)}
     </article>
   )
 }
@@ -75,7 +77,7 @@ export const passageEngine = build({
       <Q tag={(d.lang === 'fil' ? TYPE_FIL : TYPE_EN)[d.kind] ?? undefined} lang={d.lang}>
         <Text d={d} />
         {d.pace ? <Pace target={d.pace} lang={d.lang} /> : null}
-        <p class="shs-stem">{d.q}</p>
+        <p class="shs-stem"><ReadingQuestion source={d.q} language={d.lang} /></p>
       </Q>
     )
   },

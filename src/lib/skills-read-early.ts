@@ -1,6 +1,6 @@
 // Early reading skills in English and Filipino: Pre-K1, Pre-K2 and Kindergarten. Data only (the server reads it too).
 // Follows the phonics ladder in docs/CURRICULUM.md: naming and listening at 3, sound play (step 1) at 4,
-// first letters and blending (steps 2 to 3) at 5. Order inside a level and subject is the unlock order.
+// first letters and blending (steps 2 to 3) at 5. Order inside a level and subject is the suggested order.
 import type { Skill } from './skills.js'
 
 export const EARLY_READ: Skill[] = [

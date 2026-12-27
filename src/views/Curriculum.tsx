@@ -5,7 +5,7 @@ import { useEffect, useState } from 'preact/hooks'
 import { Link } from '../app'
 import { Drawing, Grow } from '../Art'
 import { BANDS, PHONICS, FIL_BANDS, FIL_PHONICS } from '../lib/curriculum'
-import { QUICK_CHECK, REVIEW_DAYS, sizesFor, TEST_ITEMS } from '../lib/mastery'
+import { REVIEW_DAYS, sizesFor, TEST_ITEMS } from '../lib/mastery'
 import { SKILLS, type Subject } from '../lib/skills'
 
 /** The units in each band are listed under their subject, so a long band stays easy to scan. */
@@ -14,10 +14,11 @@ export default function Curriculum() {
   const SUBJECTS: [Subject, string][] = [['math', tr('Mathematics', 'Matematika')], ['read', tr('English', 'Ingles')], ['fil', 'Filipino'], ['sci', tr('Science', 'Agham')]]
 
   const LOOP: [string, string][] = [
-    [tr('Quick check', 'Maikling pagsusulit'), tr(`${QUICK_CHECK} questions first. All right? Skip straight to the unit test.`, `Sagutin muna ang ${QUICK_CHECK} tanong. Tama lahat? Dumiretso sa pagsusulit sa aralin.`)],
+    [tr('Choose a lesson', 'Pumili ng aralin'), tr('Choose any open lesson. If it needs another skill first, you’ll see which one. Finish all lessons in every subject to move up.', 'Pumili ng bukas na aralin. Makikita kung aling aralin ang kailangan munang tapusin. Tapusin ang lahat ng aralin sa bawat asignatura para umakyat ng baitang.')],
+    [tr('Try the quiz first', 'Subukan muna ang pagsusulit'), tr('Already know the skill? Pass the quiz to finish the lesson immediately. Otherwise, learn and practice before trying again.', 'Alam mo na ito? Ipasa ang pagsusulit para matapos agad ang aralin. Kung hindi pa pumasa, mag-aral at magsanay bago ulitin ito.')],
     [tr('Learn', 'Mag-aral'), tr('Real objects first, then a drawing, then the numbers or letters.', 'Mga tunay na bagay muna, saka larawan, at pagkatapos ay mga numero o titik.')],
     [tr('Practice', 'Pagsasanay'), tr('Hints after a wrong answer, and as many tries as it takes.', 'May pahiwatig kapag mali ang sagot. Puwedeng sumubok muli hanggang matutuhan ito.')],
-    [tr('Unit test', 'Pagsusulit sa aralin'), tr(`New questions, no hints: ${TEST_ITEMS} up to Grade 3, ${sizesFor('g4').test} in Grades 4 to 6, ${sizesFor('g7').test} in Grades 7 to 10 and ${sizesFor('g11').test} in Grades 11 and 12. From Grade 7, number answers are typed, not picked. Two different unit tests at 100% open the next unit. Only completed unit tests count.`, `Mga bagong tanong na walang pahiwatig. May ${TEST_ITEMS} hanggang Baitang 3, ${sizesFor('g4').test} sa Baitang 4–6, ${sizesFor('g7').test} sa Baitang 7–10 at ${sizesFor('g11').test} sa Baitang 11–12. Mula Baitang 7, ita-type ang mga sagot na numero. Kailangan ng 100% sa dalawang magkaibang pagsusulit para mabuksan ang susunod na aralin.`)],
+    [tr('Lesson quiz', 'Pagsusulit sa aralin'), tr(`New questions, no hints: ${TEST_ITEMS} up to Grade 3, ${sizesFor('g4').test} in Grades 4 to 6, ${sizesFor('g7').test} in Grades 7 to 10 and ${sizesFor('g11').test} in Grades 11 and 12. From Grade 7, number answers are typed, not picked. One full quiz with at least 80% completes the lesson.`, `Mga bagong tanong na walang pahiwatig. May ${TEST_ITEMS} hanggang Baitang 3, ${sizesFor('g4').test} sa Baitang 4–6, ${sizesFor('g7').test} sa Baitang 7–10 at ${sizesFor('g11').test} sa Baitang 11–12. Mula Baitang 7, ita-type ang mga sagot na numero. Kailangan ng 80% o higit pa sa isang buong pagsusulit para matapos ang aralin.`)],
     [tr('Not yet?', 'Hindi pa pumasa?'), tr('See the exact questions missed, learn them again, practice, then retry.', 'Balikan ang mga tanong na mali ang sagot, pag-aralang muli, magsanay at sumubok ulit.')],
     [tr('Week test', 'Lingguhang pagsusulit'), tr('From Grade 4: once a week\'s skills are passed, one mixed test of this week\'s and earlier skills, so nothing is quietly forgotten.', 'Mula Baitang 4, pagkaraang maipasa ang mga aralin sa isang linggo, may pagsusulit sa mga kasanayan sa kasalukuyan at nakaraang mga linggo upang matandaan ang mga ito.')],
     [tr('Review', 'Balik-aral'), tr(`Passed units come back after about ${REVIEW_DAYS.join(', ').replace(/, (\d+)$/, ' and $1')} days so they stick.`, `Babalikan ang mga naipasang aralin pagkalipas ng mga ${REVIEW_DAYS.join(', ').replace(/, (\d+)$/, ' at $1')} araw para matandaan ang mga ito.`)],

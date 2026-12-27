@@ -8,7 +8,7 @@ import { QUICK_CHECK, sizesFor } from './mastery'
 import { lastDays, type Plan, type PlanDay } from './plans'
 import type { Skill } from './skills'
 
-const quick = `Then the quick check: ${QUICK_CHECK} questions, on phones or read aloud. A learner with all ${QUICK_CHECK} right already knows this unit and can go to the stretch work.`
+const quick = `Ask ${QUICK_CHECK} warm-up questions aloud. Learners who know the skill can try the lesson quiz first.`
 const arr = <T,>(x: unknown): T[] => (Array.isArray(x) ? (x as T[]) : [])
 const str = (x: unknown, d = ''): string => (typeof x === 'string' ? x : d)
 
@@ -162,7 +162,7 @@ function frame(skill: Skill, info: Info, fil: boolean, days: [Session, Session, 
   return {
     area: fil ? 'Filipino' : 'English',
     competency: info.competency,
-    objectives: [...info.can, `Score 100% on two different unit tests of ${sizesFor(skill.stage).test} questions each.`],
+    objectives: [...info.can, `Score at least 80% on one ${sizesFor(skill.stage).test}-question lesson quiz.`],
     days: [...days.map(day), ...lastDays(skill, { warm, objects, stretch: info.stretch, oral })],
     integration: info.integration,
     extended: [

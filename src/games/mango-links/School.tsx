@@ -1,3 +1,4 @@
+import { usePlacement } from '../../views/Placement'
 import { AppSignIn } from '../../views/ProgressSync'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Cat } from '../../Art'
@@ -87,7 +88,8 @@ export function School({ picking }: { picking: boolean }) {
   const changing = useRef(false)
   const reading = !picking && active
   const learner = getLearner()
-  const current = learner && learnerStage(learner)
+  const current = learner ? learnerStage(learner) : undefined
+  const placement = usePlacement(current)
 
   async function refresh() {
     if (refreshing.current || changing.current || signal.aborted) return
@@ -133,6 +135,8 @@ export function School({ picking }: { picking: boolean }) {
           return
         }
       }
+      // Downloading or refreshing a pack never overrides placement.
+      if (!placement.allowed(item.id)) { setUpdated(item.id); return }
       setPending(undefined)
       await openGrade(item.id, signal)
       if (signal.aborted || n !== operation.current) return
@@ -236,7 +240,8 @@ export function School({ picking }: { picking: boolean }) {
         disabled={!!busy || sync === 'checking'} onClick={refresh}><Icon n="replay"/></button>
     </div>
     <AppSignIn />
-    <p>{tr('Download a grade once, then learn offline. You can change grades anytime.', 'I-download ang baitang para makapag-aral offline. Puwede kang magpalit anumang oras.')}</p>
+    <p>{tr('Download a grade once, then learn offline.', 'I-download ang baitang para makapag-aral offline.')}</p>
+    {placement.control}
     <label class="school-wifi">
       <input type="checkbox" checked={wifi} onChange={e => {
         const on = e.currentTarget.checked
@@ -267,7 +272,7 @@ export function School({ picking }: { picking: boolean }) {
           {item.checkFailed && <p>{tr('Couldn’t check for updates.', 'Hindi nasuri ang mga update.')}</p>}
           <div class="library-actions">
             {waiting ? <span role="status">{tr('Preparing ' + name + '…', 'Inihahanda ang ' + name + '…')}</span> : <>
-              {saved && <button class="btn" type="button" disabled={!!busy} aria-label={start + ' · ' + name} onClick={() => choose(item, 'open')}>{start}<Icon n="next"/></button>}
+              {saved && <button class="btn" type="button" disabled={!!busy || !placement.allowed(id)} aria-label={start + ' · ' + name} onClick={() => choose(item, 'open')}>{start}<Icon n="next"/></button>}
               {saved && !item.needsApp && (item.update || error === id) && update(item)}
               {!saved && !item.needsApp && <button class="btn" type="button" disabled={!!busy}
                 aria-label={download + ' ' + name + ' · ' + size} onClick={() => choose(item, 'install')}><Icon n="download"/>{download} · {size}</button>}

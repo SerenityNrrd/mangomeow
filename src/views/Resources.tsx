@@ -142,6 +142,8 @@ export default function Resources() {
         <h1>{tr('Resource', 'Mga')}{' '}<span>{tr('kit', 'kagamitan')}<Marker /></span></h1>
         <p>{tr('Download pictures and recordings for home or class.', 'Mag-download ng mga larawan at rekording para sa bahay o klase.')}</p>
         <nav class="rec-links" aria-label={tr('Resources', 'Mga kagamitan')}>
+          <Link href="/read/life-cycles"><Icon n="speaker" />{tr('Science read-along', 'Pagbasa sa Agham')}</Link>
+          <Link href="/deped"><Icon n="book" />{tr('DepEd books', 'Mga aklat ng DepEd')}</Link>
           <a href="#characters"><Icon n="picture" />{tr('Character art', 'Mga larawan')}</a>
           <a href="#audio"><Icon n="speaker" />{tr('Audio library', 'Mga rekording')}</a>
           <Link href="/worksheet"><Icon n="print" />{tr('Worksheets', 'Pagsasanay')}</Link>

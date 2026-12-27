@@ -1,3 +1,4 @@
+import { GuidePhrase } from './Guide'
 import { useCopy } from '../Language'
 // Singapore-style math: concrete (tap mangoes), pictorial (bar model), abstract (number sentence).
 import { useState } from 'preact/hooks'
@@ -66,6 +67,7 @@ function MathLearn({ skill, content, focus, onDone }: { skill: Skill; content: B
     const done = add ? tapped === count : tapped === sb
     return (
       <div class="stage">
+        <GuidePhrase en={en} fil={add ? `May ${sa} mangga si Ana. Binigyan siya ni Lola ng ${sb} pa.` : `May ${sa} mangga. Kumain si Kuya ng ${sb}.`} />
         <h3>{tr(en, add ? `May ${sa} mangga si Ana. Binigyan siya ni Lola ng ${sb} pa.` : `May ${sa} mangga. Kumain si Kuya ng ${sb}.`)}</h3>
         <p>{add ? tr('Tap each mango to count them all.', 'Pindutin ang bawat mangga para mabilang lahat.') : tr(`Tap ${sb} mangoes to take them away.`, `Pindutin ang ${sb} mangga para alisin ang mga ito.`)}</p>
         <div class="mangos">

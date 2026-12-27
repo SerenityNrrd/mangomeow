@@ -54,7 +54,7 @@ const inlineScripts = [...indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].m
 app.use('*', secureHeaders({
   contentSecurityPolicy: {
     defaultSrc: ["'self'"], scriptSrc: ["'self'", ...inlineScripts], imgSrc: ["'self'", 'data:'], styleSrc: ["'self'", "'unsafe-inline'"],
-    fontSrc: ["'self'"], connectSrc: ["'self'"], frameAncestors: ["'none'"], objectSrc: ["'none'"], baseUri: ["'self'"],
+    mediaSrc: ["'self'", 'data:'], fontSrc: ["'self'"], connectSrc: ["'self'"], frameAncestors: ["'none'"], objectSrc: ["'none'"], baseUri: ["'self'"],
   },
   referrerPolicy: 'no-referrer',
   // The microphone is for this site only, and only for voice answers a grown-up has turned on (src/lib/listen.ts).
@@ -85,7 +85,7 @@ app.get('/downloads/grades/*', async (c, next) => {
 
 // Serve the actual package, including range requests from Android's download manager.
 // Never fall through to index.html if the package is missing.
-for (const name of [apkName, previewApkName, 'MangoMeow-1.6-test.apk', 'MangoMeow-1.5-test.apk', 'MangoMeow-1.4-test.apk', 'MangoMeow-1.3-test.apk', 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
+for (const name of [apkName, previewApkName, 'MangoMeow-1.11-preview.apk', 'MangoMeow-1.7-test.apk', 'MangoMeow-1.6-test.apk', 'MangoMeow-1.5-test.apk', 'MangoMeow-1.4-test.apk', 'MangoMeow-1.3-test.apk', 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
   app.get('/downloads/' + name, async (c, next) => {
     await next()
     if (!c.res.ok) return

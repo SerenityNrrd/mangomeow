@@ -2,7 +2,7 @@
 // Follows docs/CURRICULUM.md, Grades 4 to 6: comprehension is the core (main idea and details, text structures,
 // inference, author's purpose, drawing conclusions), with grammar, vocabulary from context, fact and opinion,
 // building a paragraph, Philippine folk stories, figures of speech and the parts of an essay.
-// Order inside a grade and subject is the unlock order.
+// Order inside a grade and subject is the suggested order.
 import type { Skill } from './skills.js'
 
 export const G46_READ: Skill[] = [

@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { helperFor, helpers } from '../src/lib/helpers.js'
 import { helperClip, helperLines, helperVoices } from '../src/lib/helperVoice.js'
 
-test('the helper choices use stable artwork IDs and exclude Mango', () => {
+test('the helper choices use stable artwork IDs and exclude the mascot and teacher', () => {
   assert.deepEqual(helpers.map(cat => cat.id).sort(), ['badminton', 'guide', 'lab', 'playful', 'round', 'tiny', 'typing'])
   for (const cat of helpers) assert.equal(helperFor(cat.id), cat)
   assert.equal(helperFor('round').name, 'Haley')
@@ -22,7 +22,7 @@ test('the helper choices use stable artwork IDs and exclude Mango', () => {
   assert.equal(helperFor('guide').name, 'Yen')
   assert.equal(helperFor('guide').en, 'Tour guide')
   assert.equal(helperFor('guide').fil, 'Gabay sa biyahe')
-  for (const invalid of ['tall', 'mango', 'jack', 'bird', null, undefined, '']) {
+  for (const invalid of ['tall', 'mango', 'jack', 'bird', 'ishtar', null, undefined, '']) {
     assert.equal(helperFor(invalid), helpers[0])
   }
 })
@@ -34,8 +34,8 @@ test('the helpers share the original face outline from Mango’s icon', () => {
   assert.ok(outline && face.includes(outline))
 })
 
-test('the resource kit includes standalone SVG and 1200px RGBA PNG files for Mango, Jack and every helper', () => {
-  const names = ['Mango', 'Jack', ...helpers.map(cat => cat.name)]
+test('the resource kit includes standalone SVG and 1200px RGBA PNG files for the full cast', () => {
+  const names = ['Mango', 'Jack', 'D. R. Ishtar', ...helpers.map(cat => cat.name)]
   const directory = 'downloads/characters/'
   const expected = names.flatMap(name => [name + '.png', name + '.svg'])
   assert.deepEqual(readdirSync(directory).filter(file => !file.startsWith('.')).sort(), expected.sort())

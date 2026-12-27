@@ -16,20 +16,20 @@ Free home learning for Filipino children, Pre-K to Grade 12. This first release 
 | `/plan?unit=<skill>` | One-week teacher lesson plan for a unit in DepEd's ILAW format (Intentions, Learning experience, Assessment, Ways forward, Day 1 to Day 5). Prints in landscape. The teacher types their own details into the shaded fields; those stay on the device. |
 | `/privacy` | Plain-language privacy policy (draft, needs legal review). |
 
-**Unit progression** uses two different completed unit tests at 100% per unit. Recent accuracy is a separate rolling score over the last test-length window of answers. Earlier scores have no attempt boundaries, so they cannot certify a perfect test. A saved learner's perfect test IDs sync with consent. Paper tests are tracked by the teacher.
+**Unit progression** allows any lesson except those with unfinished prerequisites in `src/lib/course-progress.ts`. Pass each lesson quiz once at 80% or better to advance a grade. A saved perfect test counts. Rolling accuracy cannot prove a full quiz was passed. Paper scores stay separate.
 
 **Tests grow with the grade** (`sizesFor` in `src/lib/mastery.ts`):
 
-| Level | Practice | Unit test | Required twice | Review per skill |
+| Level | Practice | Unit test | Pass once | Review per skill |
 |---|---|---|---|---|
-| Pre-K to Grade 3 | 5 | 10 | 10 / 10 | 3 |
-| Grades 4 to 6 | 6 | 15 | 15 / 15 | 5 |
-| Grades 7 to 10 | 8 | 20 | 20 / 20 | 5 |
-| Grades 11 and 12 | 8 | 25 | 25 / 25 | 5 |
+| Pre-K to Grade 3 | 5 | 10 | 8 / 10 | 3 |
+| Grades 4 to 6 | 6 | 15 | 12 / 15 | 5 |
+| Grades 7 to 10 | 8 | 20 | 16 / 20 | 5 |
+| Grades 11 and 12 | 8 | 25 | 20 / 25 | 5 |
 
 From Grade 7, a test question with a number answer has no choices: the learner types (or says) it, so it can't be guessed. From Grade 4, a **week test** opens once every skill of a week is passed: the unit-test length, half on this week's skills and half on the four before, with a score for each skill. It counts towards each skill's score like any test, and its result is kept on the phone (`mm.weekly`).
 
-**Unit loop** (`src/lessons/Unit.tsx`, from the curriculum map's mastery model): quick check (5 questions; all right skips to the test), learn (concrete then pictorial), practice (hints, not scored), two perfect unit tests. Misses lead to targeted review and optional extra rounds. Completed units stay open and come back in mixed review after about 1, 7 and 30 days (`src/lib/review.ts`, kept on the phone). A new skill only needs an engine in `src/lessons/engines.ts`: question maker, question view, hint, plain-text form for worksheets, and a learn step.
+**Unit loop** (`src/lessons/Unit.tsx`) offers the quiz immediately or after instruction and guided practice. A missed first attempt requires instruction and practice before retrying. A learner who already finished that work can revisit mistakes or retry the quiz directly.
 
 **Levels** (`src/lib/skills.ts`, `STAGES`): every skill belongs to one level, and the road, the week's packs, reviews and the teacher grid show only the child's level. A grown-up picks it at setup and can change it from the road ("Change level"); progress on every level is kept.
 
@@ -100,7 +100,7 @@ Mango uses the Sulafat voice on fal (`google/gemini-3.8-flash-tts`) for both lan
 
 ### Resource kit artwork
 
-The website offers full-body illustrations of the seven helpers, Mango the cat and Jack the bird. Each character has a standalone SVG and a transparent 1200 × 1200 PNG in `downloads/characters/`. The gallery uses the SVGs for previews. The web build copies `downloads/` separately so the classroom app and weekly packs stay small.
+The website offers full-body illustrations of the seven helpers, Mango the cat, Jack the bird and D. R. Ishtar, the science teacher. Each character has a standalone SVG and a transparent 1200 × 1200 PNG in `downloads/characters/`. The gallery uses the SVGs for previews. The web build copies `downloads/` separately so the classroom app and weekly packs stay small.
 
 When the artwork changes, replace both exports for that character and rebuild the full set from the project root with `zip -j -FS downloads/MangoMeow-cats.zip downloads/characters/*.svg downloads/characters/*.png`.
 
@@ -199,7 +199,7 @@ Schedule PostgreSQL backups and test a restore to an isolated database.
 | `GET /api/classes/:code` + header `x-teacher-key` | Class grid: nickname and mastery per skill. |
 | `GET /api/packs` | Weekly packs with sizes (`bytes` in all, `voiceBytes` of that in voice clips). |
 | `DELETE /api/classes/:code` + header `x-teacher-key` | Delete a class and all its learners' data. |
-| `POST /api/sync` | Exchange attempts, perfect test IDs, grade, review dates and weekly scores. See [progress storage](docs/PROGRESS.md). |
+| `POST /api/sync` | Exchange attempts, lesson steps, perfect test IDs, grade, review dates and weekly scores. See [progress storage](docs/PROGRESS.md). |
 | `POST /api/signin` `{code}` | Sign in with a card code; returns the learner and saved answers. |
 | `POST /api/email/status` `{}` | Check whether the sender is configured. |
 | `POST /api/learners/:id/email` `{email, n, consent, lang}` | Email a parent a confirmation link (home learners). |

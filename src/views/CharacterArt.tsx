@@ -5,10 +5,11 @@ import { helpers } from '../lib/helpers'
 declare const __CHARACTER_ART_URLS__: Record<string, string>
 const artUrls = __CHARACTER_ART_URLS__
 
-// The story pair also have downloads, without changing the seven helper choices.
+// Story characters and teachers have artwork without joining the learner's helper choices.
 const characters = [
   { id: 'mango', name: 'Mango', en: 'Mascot', fil: 'Maskot' },
   { id: 'jack', name: 'Jack', en: 'Bird friend', fil: 'Kaibigang ibon' },
+  { id: 'ishtar', name: 'D. R. Ishtar', en: 'Science teacher', fil: 'Guro sa Agham' },
   ...helpers,
 ] as const
 const descriptions: Record<typeof characters[number]['id'], [string, string]> = {
@@ -21,6 +22,8 @@ const descriptions: Record<typeof characters[number]['id'], [string, string]> = 
   guide: ['A cat carrying a map and a yellow flag with a paw print.', 'Pusang may dalang mapa at dilaw na bandilang may bakas ng paa.'],
   jack: ['A little yellow bird with a tuft of feathers and a cream heart on the belly.', 'Maliit na dilaw na ibon na may palong at hugis-puso sa tiyan.'],
   mango: ['A seated orange tabby with green eyes and black glasses.', 'Nakaupong pusang kulay kahel na may berdeng mata at itim na salamin.'],
+  ishtar: ['A white-bearded silver tabby holding an egg in a wooden frame with a striped parachute.',
+    'Pusang kulay-pilak na may puting balbas, hawak ang isang itlog sa balangkas na kahoy na may guhit-guhit na parasyut.'],
 }
 
 export function CharacterArt() {

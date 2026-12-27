@@ -1,4 +1,4 @@
-// Skill catalog for every level in the app (docs/CURRICULUM.md). Order inside a level and subject is the unlock order.
+// Skill catalog for every level in the app (docs/CURRICULUM.md). Order inside a level and subject is the suggested order.
 // New skills go at the end of their list, so the teacher grid's columns keep their order.
 // This file is also compiled into the server (it checks skill ids), so it holds data only.
 import { EARLY_MATH } from './skills-math-early.js'

@@ -145,8 +145,8 @@ export function Families() {
       <h2>{tr('Following progress', 'Pagsubaybay sa pag-aaral')}</h2>
       <p>
         {tr(
-          'Each unit starts with a quick check. After teaching and practice, score 100% on two different unit tests to open the next skill. Reviews bring the skill back after 1, 7 and 30 days.',
-          'May maikling pagsusulit sa simula ng bawat aralin. Matapos magsanay, kailangan ng 100% sa dalawang magkaibang pagsusulit para mabuksan ang susunod na aralin. May balik-aral pagkalipas ng 1, 7 at 30 araw.',
+          'Choose any lesson you’re ready for. Try its quiz first or learn and practice. Score 80% once to finish the lesson. Reviews bring the skill back after 1, 7 and 30 days.',
+          'Pumili ng bukas na aralin. Puwedeng subukan agad ang pagsusulit o mag-aral at magsanay muna. Kumuha ng 80% para matapos ang aralin. May balik-aral pagkalipas ng 1, 7 at 30 araw.',
         )}
       </p>
       <Link href="/curriculum" class="link">

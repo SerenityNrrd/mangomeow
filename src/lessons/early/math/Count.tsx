@@ -1,11 +1,12 @@
+import { useSay } from './kit'
+import { usePair, translation } from '../../Guide'
 import { useCopy } from '../../../Language'
 import { countInstruction } from '../../../lib/count-instruction'
 // Counting objects one by one (Pre-K1 to 5 and to 10, Pre-K2 to 20): touch each picture once, hear its number,
 // and the last number said is how many. Answers are numerals with dots under them, so a pre-reader can match by counting.
 import { useState } from 'preact/hooks'
 import { fresh, rand, shuffle, type Engine, type Item } from '../../parts'
-import { between, Hear, near, NextBtn, NumCard, pick, sayBoth, Things, useCount, type Say, type Thing } from './kit'
-import { speakAll } from '../../../lib/speak'
+import { between, Hear, near, NextBtn, NumCard, pick, Things, useCount, type Say, type Thing } from './kit'
 
 export interface CountContent {
   min: number
@@ -43,13 +44,14 @@ function CountAsk({ item, mode }: { item: Item; mode: string }) {
   const { tr: copy } = useCopy()
   const q = item.data as Q
   const { marks, count, tap, reset } = useCount(q.n)
+  const pair = usePair()
   const tip = countInstruction(q.thing, q.n, count)
   return (
     <>
       <Hear say={q.thing.ask} />
-      <p class="count-tip" role="status">{copy(tip.en, tip.fil)}</p>
+      <p class="count-tip" role="status">{pair === 'ceb' && <span lang="ceb">{translation(tip.en)}<br /></span>}{copy(tip.en, tip.fil)}</p>
       <Things thing={q.thing} n={q.n} size={sizeFor(q.n)} marks={marks} numbers={mode === 'practice'} onTap={tap} />
-      {count > 0 && <button class="linkbtn" onClick={reset}>{copy('Count again · Ulitin', 'Bilangin muli')}</button>}
+      {count > 0 && <button class="linkbtn" onClick={reset}>{copy(pair === 'ceb' || pair === 'en' ? 'Count again' : 'Count again · Ulitin', 'Bilangin muli')}</button>}
     </>
   )
 }
@@ -71,6 +73,7 @@ function CountLearn({ content: c, focus, onDone }: { content: CountContent; focu
 }
 
 function LearnRound({ n, thing, dots, learn, last, onNext }: { n: number; thing: Thing & { ask: Say }; dots: boolean; learn: CountContent['learn']; last: boolean; onNext: () => void }) {
+  const speakPair = useSay()
   const { tr: copy } = useCopy()
   const { marks, count, tap } = useCount(n)
   const done = count === n
@@ -81,10 +84,10 @@ function LearnRound({ n, thing, dots, learn, last, onNext }: { n: number; thing:
       <Things thing={thing} n={n} size={sizeFor(n)} marks={marks} numbers onTap={i => {
         tap(i)
         // After the last one: the big idea, then the number again.
-        if (count + 1 === n) setTimeout(() => { setTold(true); speakAll([[learn.last.fil, 'fil'], [learn.last.en, 'en'], [String(n), 'en']]) }, 900)
+        if (count + 1 === n) setTimeout(() => { setTold(true); speakPair(learn.last,n) }, 900)
       }} />
       {done && <div class="em-total"><NumCard n={n} dots={dots} /></div>}
-      {told && <p class="say">{copy(`${learn.last.en} ${n} ${thing.many}.`, `${learn.last.fil} ${n}.`)} <button class="linkbtn" onClick={() => sayBoth(learn.last, n)}>{copy('Hear it', 'Pakinggan')}</button></p>}
+      {told && <p class="say">{copy(`${learn.last.en} ${n} ${thing.many}.`, `${learn.last.fil} ${n}.`)} <button class="linkbtn" onClick={() => speakPair(learn.last,n)}>{copy('Hear it', 'Pakinggan')}</button></p>}
       <NextBtn ok={done} last={last} onClick={onNext} />
     </div>
   )

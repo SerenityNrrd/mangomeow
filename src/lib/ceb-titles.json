@@ -1,0 +1,613 @@
+{
+  "add10": {
+    "ceb": "Pagdugang pinaagi sa paghiusa"
+  },
+  "sub10": {
+    "ceb": "Pagkuha gikan sa grupo"
+  },
+  "bond10": {
+    "ceb": "Mga pares nga ang suma kay 10"
+  },
+  "add20": {
+    "ceb": "Pagdugang hangtod sa 20"
+  },
+  "cvc-a": {
+    "ceb": "Mga pulong nga adunay mubo nga tingog sa a"
+  },
+  "cvc-i": {
+    "ceb": "Mga pulong nga adunay mubo nga tingog sa i"
+  },
+  "sight1": {
+    "ceb": "Unang mga pulong nga mailhan dayon"
+  },
+  "fil-pantig1": {
+    "ceb": "Mga silaba nga may m, s, b",
+    "en": "Syllables with m, s, b"
+  },
+  "fil-pantig2": {
+    "ceb": "Mga pulong sa Abakada",
+    "en": "Abakada words"
+  },
+  "g1-fil-baybay": {
+    "ceb": "Pag-espel",
+    "en": "Spelling"
+  },
+  "g1-spell": {
+    "ceb": "Pag-espel sa mga pulong nga adunay mubo nga a ug i"
+  },
+  "pk1-count5": {
+    "ceb": "Pag-ihap hangtod sa 5"
+  },
+  "pk1-color": {
+    "ceb": "Mga kolor"
+  },
+  "pk1-shape": {
+    "ceb": "Lingín, kuwadrado ug triyanggulo"
+  },
+  "pk1-count10": {
+    "ceb": "Pag-ihap hangtod sa 10"
+  },
+  "pk1-size": {
+    "ceb": "Dako ug gamay"
+  },
+  "pk2-count20": {
+    "ceb": "Pag-ihap hangtod sa 20"
+  },
+  "pk2-more": {
+    "ceb": "Mas daghan ug mas gamay og gidaghanon"
+  },
+  "pk2-shape": {
+    "ceb": "Upat ka porma"
+  },
+  "pk2-pattern": {
+    "ceb": "Unsa ang sunod?"
+  },
+  "k-num100": {
+    "ceb": "Mga numero hangtod sa 100"
+  },
+  "k-bond10": {
+    "ceb": "Mga pares nga ang suma kay 10"
+  },
+  "k-addsub10": {
+    "ceb": "Pagdugang ug pagkuha"
+  },
+  "k-coins": {
+    "ceb": "Mga sensilyo"
+  },
+  "pk1-write15": {
+    "ceb": "Pagsulat sa 1 hangtod sa 5"
+  },
+  "pk2-write09": {
+    "ceb": "Pagsulat sa 0 hangtod sa 9"
+  },
+  "pk1-hayop": {
+    "ceb": "Mga hayop",
+    "en": "Animals"
+  },
+  "pk1-pamilya": {
+    "ceb": "Pamilya ug lawas",
+    "en": "Family and body"
+  },
+  "pk1-animals": {
+    "ceb": "Mga ngalan sa hayop"
+  },
+  "pk1-home": {
+    "ceb": "Pagkaon ug mga butang sa balay"
+  },
+  "pk2-pantig": {
+    "ceb": "Pagpakpak sa matag silaba",
+    "en": "Clap for each syllable"
+  },
+  "pk2-first-sound": {
+    "ceb": "Unang mga tingog"
+  },
+  "pk2-rhyme": {
+    "ceb": "Mga pulong nga magkatugma og tumoy"
+  },
+  "pk2-letters": {
+    "ceb": "Mga ngalan sa letra"
+  },
+  "k-titik1": {
+    "ceb": "Mga letra nga m s a i o e u b",
+    "en": "Letters m s a i o e u b"
+  },
+  "k-pantig1": {
+    "ceb": "Mga silaba nga ma me mi mo mu",
+    "en": "Syllables ma me mi mo mu"
+  },
+  "k-salita1": {
+    "ceb": "Mga pulong nga duha ka silaba",
+    "en": "Two-syllable words"
+  },
+  "k-sounds1": {
+    "ceb": "Mga tingog sa letra nga s a t p i n m d"
+  },
+  "k-cvc1": {
+    "ceb": "Paghiusa sa tulo ka tingog"
+  },
+  "pk2-write-abc": {
+    "ceb": "Pagsulat sa mga letra"
+  },
+  "k-sulat": {
+    "ceb": "Pagsulat sa letra",
+    "en": "Writing letters"
+  },
+  "k-write-abc": {
+    "ceb": "Pagsulat sa a hangtod sa z"
+  },
+  "g2-place1000": {
+    "ceb": "Mga numero hangtod sa 1,000"
+  },
+  "g2-addsub100": {
+    "ceb": "Pagdugang ug pagminus hangtod sa 100"
+  },
+  "g2-addsub1000": {
+    "ceb": "Pagdugang ug pagminus hangtod sa 1,000"
+  },
+  "g2-bar": {
+    "ceb": "Pagsulbad sa problema gamit ang bar model"
+  },
+  "g2-groups": {
+    "ceb": "Mga grupo nga parehas og gidaghanon ug mga laray"
+  },
+  "g2-share": {
+    "ceb": "Pagbahin nga patas"
+  },
+  "g2-fractions": {
+    "ceb": "Mga katunga, ikatulo ug ikaupat nga bahin"
+  },
+  "g2-time": {
+    "ceb": "Pagbasa sa oras"
+  },
+  "g3-place10000": {
+    "ceb": "Mga numero hangtod sa 10,000"
+  },
+  "g3-times": {
+    "ceb": "Tabulahan sa multiplikasyon hangtod sa 10"
+  },
+  "g3-divrem": {
+    "ceb": "Pagbahin nga may sobra"
+  },
+  "g3-fractions": {
+    "ceb": "Managsama ug mas dagkong tipik"
+  },
+  "g3-perimeter": {
+    "ceb": "Gitas-on sa palibot sa porma"
+  },
+  "g3-graphs": {
+    "ceb": "Pagbasa sa bar graph"
+  },
+  "g2-digraphs": {
+    "ceb": "Duha ka letra nga usa ra ka tingog"
+  },
+  "g2-blends": {
+    "ceb": "Mga tingog sa konsonante nga gisumpay"
+  },
+  "g2-long-vowels": {
+    "ceb": "Taas nga tingog sa mga bokal"
+  },
+  "g2-nouns-verbs": {
+    "ceb": "Mga ngalan ug mga pulong nga nagpakita og lihok"
+  },
+  "g2-stories": {
+    "ceb": "Pagbasa og mubo nga sugilanon"
+  },
+  "g2-fil-kambal": {
+    "ceb": "Magkasunod nga konsonante ug ng",
+    "en": "Consonant clusters and ng"
+  },
+  "g2-fil-panlapi": {
+    "ceb": "Mga dugtong nga mag-, -um-, -in-",
+    "en": "Affixes mag-, -um-, -in-"
+  },
+  "g2-fil-kwento": {
+    "ceb": "Pagbasa og mubo nga sugilanon",
+    "en": "Reading a short story"
+  },
+  "g3-r-vowels": {
+    "ceb": "Mga bokal nga gisundan sa r"
+  },
+  "g3-word-parts": {
+    "ceb": "Mga dugtong sa sinugdanan ug kataposan sa pulong"
+  },
+  "g3-tenses": {
+    "ceb": "Kaniadto ug karon"
+  },
+  "g3-main-idea": {
+    "ceb": "Pangunang ideya"
+  },
+  "g3-fil-salita": {
+    "ceb": "Pagsubli ug mga hinulamang letra",
+    "en": "Reduplication and borrowed letters"
+  },
+  "g3-fil-ideya": {
+    "ceb": "Pangunang ideya ug katingbanan",
+    "en": "Main idea and summary"
+  },
+  "g2-spell": {
+    "ceb": "Pag-espel sa mga pulong nga may digraph ug blend"
+  },
+  "g2-fil-baybay": {
+    "ceb": "Pag-espel sa magkasunod nga konsonante",
+    "en": "Spelling consonant clusters"
+  },
+  "g3-spell": {
+    "ceb": "Pag-espel gamit ang ar, or, er"
+  },
+  "g3-fil-baybay": {
+    "ceb": "Pag-espel sa gisubli ug hinulamang mga pulong",
+    "en": "Spelling repeated and borrowed words"
+  },
+  "g4-muldiv": {
+    "ceb": "Pagpadaghan ug pagbahin sa dagkong numero"
+  },
+  "g4-factors": {
+    "ceb": "Mga factor ug multiple"
+  },
+  "g4-fracadd": {
+    "ceb": "Pagdugang ug pagminus sa mga tipik"
+  },
+  "g4-decimals": {
+    "ceb": "Mga desimal"
+  },
+  "g4-area": {
+    "ceb": "Sukod sa sulod ug palibot sa porma"
+  },
+  "g5-fracmul": {
+    "ceb": "Pagpadaghan ug pagbahin sa mga tipik"
+  },
+  "g5-decops": {
+    "ceb": "Pagkuwenta gamit ang mga desimal"
+  },
+  "g5-pctratio": {
+    "ceb": "Ratio ug porsiyento"
+  },
+  "g5-volume": {
+    "ceb": "Kadak-on sa luna nga giokupar"
+  },
+  "g5-linegraph": {
+    "ceb": "Mga line graph"
+  },
+  "g6-ratio": {
+    "ceb": "Ratio, proporsiyon ug rate"
+  },
+  "g6-percent": {
+    "ceb": "Mga problema bahin sa porsiyento"
+  },
+  "g6-circles": {
+    "ceb": "Mga lingin"
+  },
+  "g6-integers": {
+    "ceb": "Mga integer"
+  },
+  "g6-algebra": {
+    "ceb": "Mga ekspresyon sa algebra"
+  },
+  "g6-probability": {
+    "ceb": "Posibilidad nga mahitabo ang usa ka butang"
+  },
+  "g4-main-details": {
+    "ceb": "Pangunang ideya ug mga detalye nga nagsuporta niini"
+  },
+  "g4-agreement": {
+    "ceb": "Pagkauyon sa simuno ug berbo ug ang panahon sa berbo"
+  },
+  "g4-paragraph": {
+    "ceb": "Pagsulat og parapo"
+  },
+  "g4-fil-ideya": {
+    "ceb": "Pangunang ideya ug mga detalye",
+    "en": "Main idea and details"
+  },
+  "g4-fil-bahagi": {
+    "ceb": "Mga bahin sa sinultihan",
+    "en": "Parts of speech"
+  },
+  "g4-fil-talata": {
+    "ceb": "Pagporma og parapo",
+    "en": "Writing a paragraph"
+  },
+  "g5-text-structure": {
+    "ceb": "Mga matang ug estruktura sa teksto"
+  },
+  "g5-context-clues": {
+    "ceb": "Kahulogan sa pulong base sa ubang mga pulong"
+  },
+  "g5-fact-opinion": {
+    "ceb": "Kamatuoran ug opinyon"
+  },
+  "g5-fil-kuwentong-bayan": {
+    "ceb": "Mga leyenda, pabula ug sugilanon sa katawhan",
+    "en": "Legends, fables and folk tales"
+  },
+  "g5-fil-konteksto": {
+    "ceb": "Kahulogan sa pulong base sa konteksto",
+    "en": "Word meaning from context"
+  },
+  "g6-inference": {
+    "ceb": "Paghinapos base sa timailhan, katuyoan ug konklusyon"
+  },
+  "g6-figures": {
+    "ceb": "Mga pasumbingay ug ubang hulagway sa pinulongan"
+  },
+  "g6-essay": {
+    "ceb": "Mga bahin sa sanaysay"
+  },
+  "g6-fil-hinuha": {
+    "ceb": "Paghinapos base sa timailhan, katuyoan ug konklusyon",
+    "en": "Inference, purpose and conclusions"
+  },
+  "g6-fil-tayutay": {
+    "ceb": "Mahulagwayong paggamit sa pinulongan",
+    "en": "Figures of speech"
+  },
+  "g7-integers": {
+    "ceb": "Mga integer ug rational number"
+  },
+  "g7-expressions": {
+    "ceb": "Mga ekspresyon sa algebra"
+  },
+  "g7-linear-eq": {
+    "ceb": "Mga linear equation"
+  },
+  "g7-inequalities": {
+    "ceb": "Mga linear inequality"
+  },
+  "g7-angles": {
+    "ceb": "Mga linya ug anggulo"
+  },
+  "g7-statistics": {
+    "ceb": "Pagpangita sa mean, median ug mode"
+  },
+  "g8-factoring": {
+    "ceb": "Pagpangita sa mga factor"
+  },
+  "g8-linear-functions": {
+    "ceb": "Mga linear function ug graph"
+  },
+  "g8-systems": {
+    "ceb": "Mga sistema sa linear equation"
+  },
+  "g8-probability": {
+    "ceb": "Probabilidad sa yano nga mga panghitabo"
+  },
+  "g9-quadratic-eq": {
+    "ceb": "Mga quadratic equation"
+  },
+  "g9-quadratic-fn": {
+    "ceb": "Mga quadratic function"
+  },
+  "g9-variation": {
+    "ceb": "Pagkausab sa mga kantidad"
+  },
+  "g9-radicals": {
+    "ceb": "Mga radical sa matematika"
+  },
+  "g9-trig-ratios": {
+    "ceb": "Mga ratio sa trigonometriya"
+  },
+  "g10-sequences": {
+    "ceb": "Mga han-ay ug serye"
+  },
+  "g10-polynomials": {
+    "ceb": "Pagbahin sa mga polynomial"
+  },
+  "g10-circles": {
+    "ceb": "Mga lingin"
+  },
+  "g10-coordinate-geo": {
+    "ceb": "Heometriya gamit ang mga coordinate"
+  },
+  "g10-counting": {
+    "ceb": "Mga paagi sa paghan-ay ug pagpili"
+  },
+  "g7-eng-lit": {
+    "ceb": "Mga sugilanon sa Pilipinas sa Iningles"
+  },
+  "g7-eng-grammar": {
+    "ceb": "Pagbalik sa mga lagda sa gramatika"
+  },
+  "g7-fil-adarna": {
+    "ceb": "Ibong Adarna",
+    "en": "Ibong Adarna"
+  },
+  "g7-fil-gramatika": {
+    "ceb": "Pokus ug aspekto sa berbo",
+    "en": "Verb focus and aspect"
+  },
+  "g8-eng-argument": {
+    "ceb": "Pahayag, ebidensiya ug pangatarongan"
+  },
+  "g8-eng-fallacies": {
+    "ceb": "Huyang nga mga argumento ug sayop nga pangatarongan"
+  },
+  "g8-fil-florante": {
+    "ceb": "Florante at Laura",
+    "en": "Florante at Laura"
+  },
+  "g8-fil-hikayat": {
+    "ceb": "Pagdani",
+    "en": "Persuasion"
+  },
+  "g9-eng-critical": {
+    "ceb": "Kritikal nga pagbasa"
+  },
+  "g9-eng-research": {
+    "ceb": "Mga sukaranan sa panukiduki"
+  },
+  "g9-fil-noli": {
+    "ceb": "Noli Me Tangere",
+    "en": "Noli Me Tangere"
+  },
+  "g9-fil-mapanuri": {
+    "ceb": "Kritikal nga pagbasa",
+    "en": "Critical reading"
+  },
+  "g10-eng-critical": {
+    "ceb": "Pagbasa og mas taas nga teksto"
+  },
+  "g10-eng-essay": {
+    "ceb": "Pormal nga sanaysay"
+  },
+  "g10-fil-elfili": {
+    "ceb": "El Filibusterismo",
+    "en": "El Filibusterismo"
+  },
+  "g10-fil-mahaba": {
+    "ceb": "Pagbasa og taas nga mga teksto",
+    "en": "Reading longer texts"
+  },
+  "g3-sci-living": {
+    "ceb": "Mga buhing butang ug ilang mga panginahanglan"
+  },
+  "g3-sci-matter": {
+    "ceb": "Mga solido, likido ug gas"
+  },
+  "g3-sci-force": {
+    "ceb": "Pagduso ug pagbira"
+  },
+  "g3-sci-weather": {
+    "ceb": "Panahon ug siklo sa tubig"
+  },
+  "g4-sci-matter": {
+    "ceb": "Mga kinaiya sa materya"
+  },
+  "g4-sci-cycles": {
+    "ceb": "Mga siklo sa kinabuhi"
+  },
+  "g4-sci-energy": {
+    "ceb": "Puwersa, lihok ug enerhiya"
+  },
+  "g4-sci-earth": {
+    "ceb": "Yuta ug mga bato"
+  },
+  "g5-sci-body": {
+    "ceb": "Mga sistema sa lawas"
+  },
+  "g5-sci-mixtures": {
+    "ceb": "Mga sagol"
+  },
+  "g5-sci-energy": {
+    "ceb": "Kainit, kahayag ug tingog"
+  },
+  "g5-sci-weather": {
+    "ceb": "Panahon, klima ug mga bagyo"
+  },
+  "g6-sci-ecosystems": {
+    "ceb": "Mga ekosistema"
+  },
+  "g6-sci-electricity": {
+    "ceb": "Elektrisidad ug mga magnet"
+  },
+  "g6-sci-solar": {
+    "ceb": "Ang Adlaw ug ang mga butang nga naglibot niini"
+  },
+  "g6-sci-hazards": {
+    "ceb": "Mga linog ug bulkan"
+  },
+  "g7-sci-method": {
+    "ceb": "Pamaagi sa siyentipikong pagsusi"
+  },
+  "g7-sci-cells": {
+    "ceb": "Mga selula"
+  },
+  "g7-sci-mixtures": {
+    "ceb": "Mga sagol ug solusyon"
+  },
+  "g7-sci-motion": {
+    "ceb": "Lihok"
+  },
+  "g7-sci-earth": {
+    "ceb": "Kayutaan sa Pilipinas"
+  },
+  "g8-sci-ecosystems": {
+    "ceb": "Mga ekosistema"
+  },
+  "g8-sci-atoms": {
+    "ceb": "Mga atomo ug ang periodic table"
+  },
+  "g8-sci-forces": {
+    "ceb": "Mga puwersa ug mga balaod ni Newton"
+  },
+  "g8-sci-quakes": {
+    "ceb": "Mga linog ug mga fault"
+  },
+  "g9-sci-body": {
+    "ceb": "Kasingkasing ug baga"
+  },
+  "g9-sci-genetics": {
+    "ceb": "Pagpanunod sa mga kinaiya"
+  },
+  "g9-sci-bonding": {
+    "ceb": "Pagbugkos sa mga atomo"
+  },
+  "g9-sci-energy": {
+    "ceb": "Enerhiya, trabaho ug gahum"
+  },
+  "g9-sci-volcano": {
+    "ceb": "Mga bulkan ug klima"
+  },
+  "g10-sci-evolution": {
+    "ceb": "Ebolusyon ug pagkalainlain sa kinabuhi"
+  },
+  "g10-sci-reactions": {
+    "ceb": "Mga reaksiyong kemikal"
+  },
+  "g10-sci-waves": {
+    "ceb": "Mga balod ug elektromagnetismo"
+  },
+  "g10-sci-plates": {
+    "ceb": "Paglihok sa mga plate sa Yuta"
+  },
+  "g11-functions": {
+    "ceb": "Mga function sa matematika"
+  },
+  "g11-interest": {
+    "ceb": "Interes, pautang ug annuity"
+  },
+  "g11-logic": {
+    "ceb": "Lohika"
+  },
+  "g11-statistics": {
+    "ceb": "Estadistika ug datos"
+  },
+  "g11-ec-reading": {
+    "ceb": "Pagbasa sa akademiko ug praktikal nga mga teksto"
+  },
+  "g11-ec-writing": {
+    "ceb": "Pagsulat ug pag-usab sa sinulat"
+  },
+  "g11-mk-teksto": {
+    "ceb": "Pagbasa sa lainlaing teksto",
+    "en": "Reading different text types"
+  },
+  "g11-mk-wastong": {
+    "ceb": "Pagsulat ug hustong paggamit sa pinulongan",
+    "en": "Writing and correct usage"
+  },
+  "g11-gs-earth-life": {
+    "ceb": "Siyensiya sa Yuta ug sa kinabuhi"
+  },
+  "g11-gs-sts": {
+    "ceb": "Siyensiya, teknolohiya ug katilingban"
+  },
+  "g12-numerical": {
+    "ceb": "Pangatarongan gamit ang mga numero"
+  },
+  "g12-abstract": {
+    "ceb": "Abstraktong pangatarongan"
+  },
+  "g12-precalc": {
+    "ceb": "Mga sukaranan sa pre-calculus"
+  },
+  "g12-verbal": {
+    "ceb": "Pangatarongan gamit ang mga pulong"
+  },
+  "g12-rc-english": {
+    "ceb": "Pagsabot sa gibasa sulod sa gitakdang oras"
+  },
+  "g12-rc-filipino": {
+    "ceb": "Pagsabot sa gibasa sulod sa gitakdang oras",
+    "en": "Timed reading comprehension"
+  }
+}

@@ -37,7 +37,7 @@ final class ProgressApi {
                 connection.setReadTimeout(12000);
                 connection.setUseCaches(false);
                 connection.setRequestMethod(method);
-                connection.setRequestProperty("User-Agent", "MangoMeow/1.7 (Android)");
+                connection.setRequestProperty("User-Agent", "MangoMeow/1.11 (Android)");
                 connection.setRequestProperty("Accept", "application/json");
                 if ("POST".equals(method)) {
                     connection.setDoOutput(true);

@@ -1,10 +1,39 @@
-// Only completed unit tests can unlock work. Recent accuracy includes warm-ups and
-// mixed reviews, so it cannot tell us how many distinct unit tests were perfect.
-import { sizesFor } from './mastery.js'
+import { passOf, sizesFor } from './mastery.js'
 import { SKILL_IDS, skillById } from './skills.js'
 
 export type PerfectTests = Record<string, string[]>
-export const complete = (tests: PerfectTests, id: string) => tests[id]?.length === 2
+
+// A missed first quiz requires instruction. Finishing the guided round enables
+// retries. Replaying a lesson or syncing an older device never revokes a pass.
+const steps = ['learn', 'ready', 'passed'] as const
+export type LessonStep = typeof steps[number]
+export type LessonSteps = Partial<Record<string, LessonStep>>
+
+export function mergeLessons(...sources: (LessonSteps | undefined)[]): LessonSteps {
+  const out: LessonSteps = {}
+  for (const source of sources) {
+    for (const [id, step] of Object.entries(source ?? {})) {
+      if (!SKILL_IDS.has(id) || !step || !steps.includes(step)) continue
+      const previous = out[id]
+      if (!previous || steps.indexOf(step) > steps.indexOf(previous)) out[id] = step
+    }
+  }
+  return out
+}
+
+// A saved perfect form proves a full quiz was passed on an earlier version.
+// Never infer a pass from a rolling average of answers or a partial round.
+export function lessonProgress(tests: PerfectTests, lessons?: LessonSteps) {
+  const legacy: LessonSteps = {}
+  for (const [id, forms] of Object.entries(tests)) if (forms.length) legacy[id] = 'passed'
+  return mergeLessons(legacy, lessons)
+}
+
+export function quizPassed(id: string, results: { item: { skill: string }; ok: boolean }[]) {
+  const skill = skillById(id)
+  return !!skill && results.length === sizesFor(skill.stage).test &&
+    results.every(r => r.item.skill === id) && results.filter(r => r.ok).length >= passOf(results.length)
+}
 
 interface Question { skill: string; key: string }
 
@@ -34,7 +63,7 @@ export function mergeTests(...sources: unknown[]): PerfectTests {
     for (const [id, forms] of Object.entries(source)) {
       if (!SKILL_IDS.has(id) || !Array.isArray(forms)) continue
       for (const form of forms) {
-        if (complete(out, id)) break
+        if (out[id]?.length === 2) break
         if (typeof form !== 'string' || !/^[0-9a-f]{8}$/.test(form)) continue
         const saved = out[id] ??= []
         if (!saved.includes(form)) saved.push(form)

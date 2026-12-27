@@ -433,7 +433,7 @@ export function Paper({ skill, E, content, kind, view, set, layoutParam, version
           )}
           {trace && !traceOnly && <p>{tr('The tracing page has no answers to mark: check that each stroke starts at its dot and follows its arrow.', 'Walang sagot na mamarkahan sa pahina sa pagbakat. Tingnan kung nagsisimula sa tuldok at sumusunod sa palaso ang bawat guhit.')}</p>}
           {!traceOnly && (kind === 'test' ? (
-            <p><b>{tr('Moving on', 'Pag-usad')}</b> · {tr(`Record the set number. The learner needs ${n} out of ${n} on two different unit tests. Review missed questions and try a new set. Paper scores stay on paper.`, `Itala ang numero ng serye. Kailangang tama ang lahat ng ${n} sagot sa dalawang magkaibang pagsusulit. Balikan ang mga mali at subukan ang bagong serye. Sa papel lang itatala ang iskor.`)}</p>
+            <p><b>{tr('Moving on', 'Pag-usad')}</b> · {tr(`Record the set number. Pass with ${passOf(n)} out of ${n} or more on one test. Review missed questions and retry if needed. Paper scores stay on paper.`, `Itala ang numero ng serye. Pumasa ang nakakuha ng ${passOf(n)} sa ${n} o higit pa sa isang pagsusulit. Balikan ang mga mali at subukan ang bagong serye. Sa papel lang itatala ang iskor.`)}</p>
           ) : (
             <p>{tr(`With ${pass} or more of ${n} correct, try the unit test. Otherwise, review missed ${spell ? 'words' : 'questions'} together and try a new set.`, `Kapag tama ang ${pass} o higit pa sa ${n}, subukan ang pagsusulit. Kung kulang, balikan ang mga mali at subukan ang bagong serye.`)}</p>
           ))}

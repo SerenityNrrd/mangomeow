@@ -12,7 +12,7 @@ export interface Say { en: string; fil?: string }
 /** A slot's value: a number (shown with a comma from 1,000, said in parts), a word, or ready-made text and clips. */
 export type Val = string | number | { text: string; parts: Part[] }
 /** A question or instruction, ready to show and to say. */
-export interface Line { en: string; fil?: string; hear: Part[]; hearFil?: Part[] }
+export interface Line { templates?: {text:string; vals:Record<string,Val>}[]; en: string; fil?: string; hear: Part[]; hearFil?: Part[] }
 
 /** 4352 → "4,352". */
 export const fmt = (n: number) => (n >= 1000 ? n.toLocaleString('en-US') : String(n))
@@ -68,15 +68,17 @@ export function fill(tpl: string, vals: Record<string, Val>, lang: Lang): { text
 
 /** A phrase in both languages, filled. `fil` values may differ (a thing's Filipino word). */
 export function line(say: Say, vals: Record<string, Val> = {}, filVals?: Record<string, Val>): Line {
+  const templates = [{text:say.en, vals}]
   const en = fill(say.en, vals, 'en')
-  if (!say.fil) return { en: en.text, hear: en.parts }
+  if (!say.fil) return { templates, en: en.text, hear: en.parts }
   const fil = fill(say.fil, { ...vals, ...filVals }, 'fil')
-  return { en: en.text, fil: fil.text, hear: en.parts, hearFil: fil.parts }
+  return { templates, en: en.text, fil: fil.text, hear: en.parts, hearFil: fil.parts }
 }
 
 /** Two lines read one after the other (a story, then its question). */
 export function join(a: Line, b: Line): Line {
   return {
+    templates: a.templates && b.templates ? [...a.templates,...b.templates] : undefined,
     en: `${a.en} ${b.en}`,
     fil: a.fil || b.fil ? [a.fil, b.fil].filter(Boolean).join(' ') : undefined,
     hear: [...a.hear, ...b.hear],

@@ -1,3 +1,4 @@
+import { ReadingLine } from '../Guide'
 import { useCopy } from '../../Language'
 // The Grade 7 to 10 science engine. One engine plays every unit in the band: each lesson pack says which
 // kinds of question to mix (`mix`) and holds the unit's own material: a bank of concept questions with
@@ -154,7 +155,7 @@ function CardView({ card }: { card: Card }) {
           <p class="s710-why" aria-live="polite">{part ? <><b>{part.name}:</b> {part.does}</> : ' '}</p>
         </>
       )}
-      {card.steps && <ol class="s710-steps">{card.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>}
+      {card.steps && <ol class="s710-steps">{card.steps.map((s, i) => <li key={i}><ReadingLine source={s} /></li>)}</ol>}
       {card.terms && <dl class="s710-terms">{card.terms.map(([t, m]) => <div key={t}><dt>{t}</dt><dd>{m}</dd></div>)}</dl>}
     </div>
   )
@@ -172,7 +173,7 @@ function TryOne({ item, onDone, label }: { item: Item; onDone: () => void; label
       <Question d={d} />
       <Choices options={item.options} answer={item.answer} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <Opt v={v} unit={d.unit} />} />
       <p class="say" aria-live="polite">{over ? (picked.length === 1 ? 'Tama! Right.' : 'Yes, that’s it.') : wrong ? d.hint ?? 'Not quite. Read it once more.' : ''}</p>
-      {over && <p class="s710-why"><b>{copy('Why:', 'Paliwanag')}</b> {d.why}</p>}
+      {over && <p class="s710-why"><b>{copy('Why:', 'Paliwanag')}</b> <ReadingLine source={d.why} /></p>}
       <button class="btn next" disabled={!over} onClick={onDone}>{label}</button>
     </>
   )
@@ -185,7 +186,7 @@ function LabView({ lab }: { lab: Lab }) {
       <p class="eyebrow">{copy('Try at home, with a grown-up', 'Subukan sa bahay kasama ang nakatatanda')}</p>
       <h3>{lab.title}</h3>
       <p><b>{copy('You need:', 'Kailangan mo')}</b> {lab.need.join(', ')}.</p>
-      <ol class="s710-steps">{lab.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+      <ol class="s710-steps">{lab.steps.map((s, i) => <li key={i}><ReadingLine source={s} /></li>)}</ol>
       <p><b>{copy('What to look for:', 'Obserbahan')}</b> {lab.see}</p>
       <p class="s710-safe"><b>{copy('Stay safe:', 'Mag-ingat')}</b> {lab.safe}</p>
     </div>
@@ -227,7 +228,7 @@ function SciLearn({ skill, content: c, focus, onDone }: { skill: Skill; content:
         <p class="eyebrow">{copy('Let’s look again', 'Balikan natin')}</p>
         <Question d={f} />
         <p class="s710-ans">{copy('Answer:', 'Sagot')} <b>{withUnit(focus.answer, f.unit)}</b></p>
-        <p class="s710-why"><b>{copy('Why:', 'Paliwanag')}</b> {f.why}</p>
+        <p class="s710-why"><b>{copy('Why:', 'Paliwanag')}</b> <ReadingLine source={f.why} /></p>
         {f.fig?.f === 'cell' && f.fig.labels && <ul class="s710-pts">{Object.entries(f.fig.labels).sort((x, y) => String(x[1]).localeCompare(String(y[1]))).map(([p, L]) => <li key={p}><b>{L}</b>: {p}, which {cellDoes[p as CellPart]}</li>)}</ul>}
         <button class="btn next" onClick={next}>{copy('Next', 'Susunod')}</button>
       </>

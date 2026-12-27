@@ -1,3 +1,4 @@
+import { ReadingQuestion, BisayaReading, ReadingLine, QuestionGuide } from '../../Guide'
 import { useCopy } from '../../../Language'
 // Reading for meaning: a short original story or paragraph (3 to 7 sentences), then questions about it.
 // The check to move up a grade in docs/CURRICULUM.md is "a grade-level passage with comprehension questions", so this is the core.
@@ -105,12 +106,13 @@ function Story({ d, lit = [], onLine }: { d: Item['data']; lit?: number[]; onLin
   const lines: string[] = d.lines
   return (
     <div class="r23-story">
+      <BisayaReading lines={lines} />
       {d.pic && <Pic name={d.pic} alt="" size={72} class="r23-spic" />}
-      {d.titles && <h4>{d.title}</h4>}
+      {d.titles && <h4><ReadingLine source={d.title} language={d.lang} /></h4>}
       <p>
         {lines.map((l, i) => onLine
-          ? <button key={i} class={'r23-line' + (lit.includes(i) ? ' on' : '')} onClick={() => onLine(i)}>{l}</button>
-          : <span key={i} class={'r23-line' + (lit.includes(i) ? ' on' : '')}>{l} </span>)}
+          ? <button key={i} class={'r23-line' + (lit.includes(i) ? ' on' : '')} onClick={() => onLine(i)}><ReadingLine source={l} language={d.lang} /></button>
+          : <span key={i} class={'r23-line' + (lit.includes(i) ? ' on' : '')}><ReadingLine source={l} language={d.lang} /> </span>)}
       </p>
     </div>
   )
@@ -125,7 +127,7 @@ function PassageAsk({ item }: { item: Item }) {
     <>
       <Story d={item.data} />
       <HearBtn say={() => hearStory(item.data)} lang={lang} label={tr(lessonLang(lang), 'Hear the story', 'Pakinggan ang kuwento')} />
-      <h3 class="r23-q">{item.data.q}</h3>
+      <h3 class="r23-q"><ReadingQuestion source={item.data.q} language={item.data.lang} /></h3>
     </>
   )
 }
@@ -170,7 +172,8 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
   return (
     <div class="stage">
       <Story d={d} lit={over ? d.at : []} />
-      <h3 class="r23-q">{d.q}</h3>
+      <QuestionGuide data={d} />
+      <h3 class="r23-q"><ReadingQuestion source={d.q} language={d.lang} /></h3>
       <Choices options={it.options as string[]} answer={String(it.answer)} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <span class="r23-opt">{v}</span>} />
       <p class="say" aria-live="polite">
         {!picked.length ? tr(lessonLang(lang), 'Try it. We will look at the answer together.', 'Subukan mo. Sabay nating titingnan ang sagot.')

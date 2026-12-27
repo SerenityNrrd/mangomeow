@@ -1,3 +1,4 @@
+import { ReadingQuestion, BisayaReading, ReadingLine, QuestionGuide } from '../../Guide'
 import { useCopy } from '../../../Language'
 // Reading for meaning, Grades 4 to 6: an original passage (5 to 10 sentences in Grade 4, up to three short paragraphs
 // in Grade 6), then mixed questions: main idea, details, order, cause and effect, inference, word meaning,
@@ -121,12 +122,13 @@ export const passageEngine: Engine = {
 }
 
 /** The passage card: title and paragraphs. `lit` sentences are highlighted. */
-export function Story({ title, paras, lit = [] }: { title?: string; paras: string[][]; lit?: string[] }) {
+export function Story({ title, paras, lit = [], language }: { language?:string; title?: string; paras: string[][]; lit?: string[] }) {
   return (
     <div class="r46-story">
-      {title && <h4>{title}</h4>}
+      <BisayaReading lines={paras.flat()} />
+      {title && <h4><ReadingLine language={language} source={title} /></h4>}
       {paras.map((p, i) => (
-        <p key={i}>{p.map((s, j) => <span key={j} class={lit.includes(s) ? 'r46-line on' : 'r46-line'}>{s}{j < p.length - 1 ? ' ' : ''}</span>)}</p>
+        <p key={i}>{p.map((s, j) => <span key={j} class={lit.includes(s) ? 'r46-line on' : 'r46-line'}><ReadingLine language={language} source={s} />{j < p.length - 1 ? ' ' : ''}</span>)}</p>
       ))}
     </div>
   )
@@ -136,8 +138,8 @@ function PassageAsk({ item }: { item: Item }) {
   const d = item.data
   return (
     <>
-      <Story title={d.titles ? d.title : undefined} paras={d.paras} />
-      <h3 class="r46-q">{d.q}</h3>
+      <Story language={d.lang} title={d.titles ? d.title : undefined} paras={d.paras} />
+      <h3 class="r46-q"><ReadingQuestion source={d.q} language={d.lang} /></h3>
     </>
   )
 }
@@ -189,7 +191,7 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
     return (
       <div class="stage">
         <h3>{tr(lessonLang(lang), 'Read it all first', 'Basahin muna ang lahat')}</h3>
-        <Story title={title} paras={d.paras} />
+        <Story language={d.lang} title={title} paras={d.paras} />
         <ol class="r46-steps">
           <li>{tr(lessonLang(lang), 'Read the whole passage once, for what it is mostly about.', 'Basahin ang buong teksto para malaman kung tungkol saan ito.')}</li>
           <li>{tr(lessonLang(lang), 'Read the question and every choice.', 'Basahin ang tanong at ang bawat pagpipilian.')}</li>
@@ -201,8 +203,9 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
   }
   return (
     <div class="stage">
-      <Story title={title} paras={d.paras} lit={over ? evidence(d.paras, d.at) : []} />
-      <h3 class="r46-q">{d.q}</h3>
+      <Story language={d.lang} title={title} paras={d.paras} lit={over ? evidence(d.paras, d.at) : []} />
+      <QuestionGuide data={d} />
+      <h3 class="r46-q"><ReadingQuestion source={d.q} language={d.lang} /></h3>
       <Choices options={it.options as string[]} answer={String(it.answer)} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <Opt v={v} />} />
       <p class="say" aria-live="polite">
         {!picked.length ? tr(lessonLang(lang), 'Try it. Then we look at the proof together.', 'Subukan mo. Pagkatapos, sabay nating titingnan ang patunay.')

@@ -1,5 +1,5 @@
 // Early math skills: Pre-K1, Pre-K2 and Kindergarten. Data only (the server reads it too).
-// Order within a level is the unlock order. Engines are in src/lessons/early/math, content in packs/*-math-week*.json.
+// Order within a level is the suggested order. Engines are in src/lessons/early/math, content in packs/*-math-week*.json.
 import type { Skill } from './skills.js'
 
 export const EARLY_MATH: Skill[] = [

@@ -1,7 +1,7 @@
+import { useSay } from './kit'
 // Shapes (Pre-K1: circle, square, triangle; Pre-K2 adds rectangle): hear a shape and find it,
 // or match a real thing (bibingka, a window) to its shape. Colors and sizes change, so only the shape is the clue.
 import { useState } from 'preact/hooks'
-import { speakAll } from '../../../lib/speak'
 import { fresh, Pic, rand, shuffle, type Engine, type Item } from '../../parts'
 import { FindAll, Hear, NextBtn, pick, Shape, SHAPE_COLORS, type Say, type ShapeId } from './kit'
 
@@ -53,6 +53,7 @@ export const shapeEngine: Engine = {
 
 /** Touch each shape to hear its name and see a real thing with that shape, then find all of one shape. */
 function ShapeLearn({ content: k, focus, onDone }: { content: ShapeContent; focus?: Item; onDone: () => void }) {
+  const speakPair = useSay()
   const f = (focus?.data as Q | undefined)?.s
   const [heard, setHeard] = useState<string[]>([])
   const [shown, setShown] = useState<{ s: ShapeDef; t: { pic: string; alt: string } }>()
@@ -73,7 +74,7 @@ function ShapeLearn({ content: k, focus, onDone }: { content: ShapeContent; focu
       <div class="em-row3">
         {order.map((s, i) => (
           <button key={s.id} class={'em-pick' + (heard.includes(s.id) ? ' on' : '')} onClick={() => {
-            speakAll([[s.name.fil, 'fil'], [s.name.en, 'en']])
+            speakPair(s.name)
             setShown({ s, t: pick(s.things) })
             if (!heard.includes(s.id)) setHeard([...heard, s.id])
           }}><Shape id={s.id} hex={SHAPE_COLORS[i % SHAPE_COLORS.length]} size={58} label={`${s.id}, ${s.name.fil}`} /></button>

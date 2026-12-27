@@ -29,11 +29,11 @@ function plan(skill: Skill, p: Parts): Plan {
   return {
     area: 'Mathematics',
     competency: p.competency,
-    objectives: [...p.can, `Score 100% on two different unit tests of ${sizesFor(skill.stage).test} questions each.`],
+    objectives: [...p.can, `Score at least 80% on one ${sizesFor(skill.stage).test}-question lesson quiz.`],
     days: [
       {
         title: 'Real things',
-        pre: `${p.warm} Then the quick check: ${QUICK_CHECK} questions, on phones or asked aloud. A learner with all ${QUICK_CHECK} right already knows this unit and can go to the stretch work.`,
+        pre: `${p.warm} Ask ${QUICK_CHECK} warm-up questions aloud. Learners who know the skill can try the lesson quiz first.`,
         flow: [`I do: ${p.real[0]}`, `We do: ${p.real[1]}`, `You do: ${p.real[2]}`, 'Close: "Where do we see this at home, at the palengke or in the barangay?" Take two or three answers.'],
         resources: [Obj, `MangoMeow lesson "${skill.title}", the "Start here" step`, 'No devices: the real things alone are enough today'],
         check: p.realCheck,

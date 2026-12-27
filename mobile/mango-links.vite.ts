@@ -1,3 +1,4 @@
+import { guideAudio } from '../scripts/guide-audio'
 // The learner and Mango Links run locally. Only grade and game listings,
 // not their downloadable content, travel in the APK.
 import { readFileSync } from 'node:fs'
@@ -9,7 +10,7 @@ import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
 
 export default defineConfig({
-  plugins: [preact(), {
+  plugins: [guideAudio(true), preact(), {
     name: 'mango-links-offline',
     transformIndexHtml: {
       order: 'pre',

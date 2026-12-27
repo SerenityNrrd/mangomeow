@@ -1,3 +1,4 @@
+import { ReadingQuestion, BisayaReading, ReadingLine, QuestionGuide } from '../../Guide'
 import { useLessonSession } from '../../session'
 import { useCopy } from '../../../Language'
 // Junior High reading: a passage (an original text, or our own summary of a public-domain classic), then mixed questions:
@@ -157,13 +158,14 @@ function Text({ d, lit = [] }: { d: Item['data']; lit?: number[] }) {
   const many = paras.length > 1
   return (
     <div class={'r710-text' + (long ? ' long' : '')} tabIndex={long ? 0 : undefined} role={long ? 'region' : undefined} aria-label={long ? tr(lessonLang(lang), 'Passage', 'Teksto') : undefined}>
-      <h4>{d.title}</h4>
+      <BisayaReading lines={paras} />
+      <h4><ReadingLine source={d.title} language={lang} /></h4>
       {d.src && <p class="r710-src">{d.src}</p>}
       {d.quote && <blockquote class="r710-quote"><p>“{d.quote.text}”</p><cite>{d.quote.from}</cite></blockquote>}
       {paras.map((p, i) => (
         <p key={i} class={'r710-para' + (lit.includes(i) ? ' on' : '')}>
           {many && <span class="r710-pn" aria-label={tr(lessonLang(lang), `Paragraph ${i + 1}`, `Talata ${i + 1}`)}>{i + 1}</span>}
-          {p}
+          <ReadingLine source={p} language={lang} />
         </p>
       ))}
     </div>
@@ -180,7 +182,7 @@ function QHead({ d }: { d: Item['data'] }) {
         {d.u && <span class="r710-u">{tr(lessonLang(lang), 'Entrance-test style', 'Estilong pagsusulit pangkolehiyo')}</span>}
         {d.timed && d.first && <span>{tr(lessonLang(lang), `${d.words} words`, `${d.words} salita`)}</span>}
       </p>
-      <h3 class="r710-q">{d.q}</h3>
+      <h3 class="r710-q"><ReadingQuestion source={d.q} language={lang} /></h3>
     </div>
   )
 }
@@ -291,6 +293,7 @@ function PassageLearn({ skill, content: c, focus, onDone }: { skill: { id: strin
   return (
     <div class="stage r710-stage">
       <Text d={d} lit={over ? d.at : []} />
+      <QuestionGuide data={d} />
       <QHead d={d} />
       <Choices options={it.options as string[]} answer={String(it.answer)} picked={picked} onPick={v => setPicked([...picked, v])} render={v => <Opt v={v} />} />
       <p class="say r710-say" aria-live="polite">

@@ -1,10 +1,10 @@
-import { readHelper, saveHelper } from './helpers'
 // Everything a child does is kept on the phone first, then sent in small batches when online.
 import { skillById, type Stage } from './skills'
 import { masteryBySkill, sizesFor, type Answer } from './mastery'
-import { mergeTests, type PerfectTests } from './progression'
+import { lessonProgress, mergeLessons, type LessonStep, type LessonSteps, mergeTests, type PerfectTests } from './progression'
 import { BATCH_SIZE, mergeStudy, recentAnswers, type Study, type Attempt } from './study'
 import { newId, progressRequest } from './progress-api'
+import { readHelper, saveHelper } from './helpers'
 
 export interface Learner {
   id: string
@@ -60,11 +60,19 @@ export async function deleteMyData(): Promise<boolean> {
     try { const r = await progressRequest(`/api/learners/${l.id}`); if (!r.ok && r.status !== 404) return false } catch { return false }
   }
   saveHelper(null, l?.id)
-  for (const k of ['mm.learner', 'mm.answers', 'mm.queue', 'mm.review', 'mm.weekly', 'mm.tests', 'mm.pendingTests', 'mm.gradeChoice', 'mm.learnTime', 'mm.sentStudy']) try { localStorage.removeItem(k) } catch { /* ignore */ }
+  for (const k of ['mm.learner', 'mm.answers', 'mm.queue', 'mm.review', 'mm.weekly', 'mm.lessons', 'mm.tests', 'mm.pendingTests', 'mm.gradeChoice', 'mm.learnTime', 'mm.sentStudy']) try { localStorage.removeItem(k) } catch { /* ignore */ }
   return true
 }
 
 export const getTests = () => mergeTests(read<PerfectTests>('mm.tests', {}))
+
+const localLessons = () => read<LessonSteps>('mm.lessons', {})
+export const getLessonSteps = () => lessonProgress(getTests(), localLessons())
+
+export function saveLessonStep(id: string, step: LessonStep) {
+  write('mm.lessons', mergeLessons(localLessons(), { [id]: step }))
+  scheduleSync()
+}
 
 export function savePerfect(id: string, form: string) {
   const current = getTests()
@@ -133,7 +141,7 @@ function queued() {
   return events
 }
 const localStudy = () => mergeStudy({
-  review: read('mm.review', {}), weekly: read('mm.weekly', {}), grade: read('mm.gradeChoice', undefined),
+  lessons: localLessons(), review: read('mm.review', {}), weekly: read('mm.weekly', {}), grade: read('mm.gradeChoice', undefined),
 })
 const dirtyStudy = () => JSON.stringify(localStudy()) !== read('mm.sentStudy','')
 export const pendingCount = () => read<Answer[]>('mm.queue', []).length + Object.keys(read('mm.pendingTests', {})).length
@@ -152,7 +160,7 @@ interface Snapshot {
 }
 
 function saveStudy(state: Study) {
-  return write('mm.review', state.review) && write('mm.weekly', state.weekly) && write('mm.gradeChoice', state.grade ?? null)
+  return write('mm.lessons', state.lessons ?? {}) && write('mm.review', state.review) && write('mm.weekly', state.weekly) && write('mm.gradeChoice', state.grade ?? null)
 }
 
 async function exchange() {
@@ -206,6 +214,9 @@ async function exchange() {
       pending[id] = forms.filter(f => !tests[id]?.includes(f) && data.tests?.[id]?.length !== 2)
     }
     if (!write('mm.pendingTests', mergeTests(pending))) return false
+    // During a rolling update an older server can omit the new lesson steps.
+    // Keep them pending for the next sync instead of resending the same batch in a loop.
+    if (dirtyStudy() && JSON.stringify(merged) === JSON.stringify(study)) return false
     again = remaining.length > 0 || pendingCount() > 0 || dirtyStudy()
   }
   return true
@@ -279,7 +290,7 @@ export async function signIn(code: string, combine = false): Promise<Learner> {
     syncedAt:Date.now(),stage:study.grade?.stage ?? skillById(answers.at(-1)?.skill ?? '')?.stage ?? body.classStage}
   // Roll back partial local changes if the browser refuses a write.
   const values = new Map<string,unknown>([['mm.answers',answers],['mm.queue',events],['mm.tests',tests],
-    ['mm.pendingTests',keep ? getTests() : {}],['mm.review',study.review],['mm.weekly',study.weekly],
+    ['mm.pendingTests',keep ? getTests() : {}],['mm.lessons',study.lessons ?? {}],['mm.review',study.review],['mm.weekly',study.weekly],
     ['mm.gradeChoice',study.grade ?? null],['mm.sentStudy',JSON.stringify(mergeStudy(body.study))],['mm.learner',l]])
   const old = Array.from(values.keys(), k => [k,localStorage.getItem(k)] as const)
   for (const [k,v] of values) if (!write(k,v)) {

@@ -1,3 +1,4 @@
+import { ReadingLine } from '../Guide'
 import { useLessonSession } from '../session'
 import { useCopy } from '../../Language'
 // Shared pieces for the Senior High School (Grades 11 and 12) engines.
@@ -183,7 +184,7 @@ function LearnFlow({ g, skill, c, focus, onDone, show }: { g: Gen; skill: Skill;
       <div class="stage shs-learn">
         <h3>{t.ideas}</h3>
         {focus && <p class="note">{t.reteach}</p>}
-        <ul class="shs-notes">{mineNotes.map((n, i) => <li key={i}><b>{n.h}</b> <M s={n.p} /></li>)}</ul>
+        <ul class="shs-notes">{mineNotes.map((n, i) => <li key={i}><b><ReadingLine source={n.h} /></b> <ReadingLine source={n.p} format={s => <M s={s} />} /></li>)}</ul>
         <button class="btn next" onClick={() => setPage(1)}>{t.next}</button>
       </div>
     )

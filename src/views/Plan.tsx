@@ -161,6 +161,7 @@ function WeeklyPlan() {
   return (
     <section class="band printable"><div class="wrap">
       <div class="noprint">
+        {skill.id === 'g4-sci-cycles' && <p class="noprint"><Link href="/read/life-cycles">{tr('Read along in English · Butterfly and frog life cycles (30 min)', 'Sabayang pagbasa sa Ingles · Siklo ng paruparo at palaka (30 minuto)')}</Link></p>}
         <h1 class="h2">{tr('Lesson plan:', 'Plano ng aralin —')} {skillTitle(skill)}</h1>
         <p>{tr('One week in the ILAW format. Tap any shaded field to type in it. Your name, section and checker are remembered on this device only, and nothing you type is sent anywhere.', 'Isang linggo sa pormat na ILAW. Pindutin ang bahaging may kulay para sulatan. Dito lang sa aparatong ito itinatabi ang pangalan, seksiyon at tagasuri. Walang ipinadadalang impormasyon.')}</p>
         <ul class="plannotes">

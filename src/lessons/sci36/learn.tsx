@@ -1,3 +1,4 @@
+import { translation, usePair } from '../Guide'
 import { filScience } from './fil'
 import { useCopy } from '../../Language'
 // Learn for the Grade 3 to 6 science units: a drawing and a few short sentences, something to do with your hands
@@ -69,6 +70,7 @@ function Play({ skill, c, kind, onNext }: { skill: Skill; c: SciContent; kind: P
 /** Tap a word, then tap its group. */
 function SortPlay({ c, onNext }: { c: SciContent; onNext: () => void }) {
   const { tr, lang } = useCopy()
+  const pair = usePair()
   const [set] = useState(() => {
     const sec = shuffle(c.sort!)[0]
     const groups = shuffle(sec.groups.filter(g => sec.things.some(t => t.g === g.k && !t.fig))).slice(0, 3)
@@ -96,7 +98,7 @@ function SortPlay({ c, onNext }: { c: SciContent; onNext: () => void }) {
       <div class="s36-bins">
         {set.groups.map(g => (
           <button key={g.k} type="button" class="s36-bin" onClick={() => drop(g.k)}>
-            <b>{tr(g.en, g.fil ?? g.en)}</b>{lang === 'en' && g.fil && <small lang="fil">{g.fil}</small>}
+            {pair === 'ceb' && <small lang="ceb">{translation(g.en)}</small>}<b>{tr(g.en, g.fil ?? g.en)}</b>{(pair === 'default' || pair === 'fil') && lang === 'en' && g.fil && <small lang="fil">{g.fil}</small>}
             <span>{set.things.map((t, j) => (placed[j] === g.k ? <em key={j}>{tr(t.t, filScience(t.t))}</em> : null))}</span>
           </button>
         ))}

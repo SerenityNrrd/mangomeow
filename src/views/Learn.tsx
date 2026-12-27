@@ -1,3 +1,5 @@
+import { GuideSettings, LessonGuide } from '../lessons/Guide'
+import { usePlacement } from './Placement'
 import { ParentSave } from './ParentEmail'
 import { AppSignIn, SyncStatus, useProgressUpdates } from './ProgressSync'
 import { useStudyTime, TimeNote } from './LearningBreak'
@@ -7,14 +9,14 @@ import { classroom, family, installed } from '../lib/classroom'
 import { Drawing } from '../Art'
 import { HelperButton, HelperChoices, HelperResult, Helpers } from '../Helpers'
 import { helperFor, readHelper, saveHelper, type HelperId } from '../lib/helpers'
-import { isYoung, SKILLS, skillById, STAGES, type Stage, type Subject } from '../lib/skills'
+import { isYoung, skillById, STAGES, type Stage, type Subject } from '../lib/skills'
 import { passOf, sizesFor, typedTests } from '../lib/mastery'
-import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getMastery, getTests, learnerStage, formatCode, saveLearner, setStage, sync, type Learner } from '../lib/store'
+import { bytesThisVisit, deleteMyData, formatBytes, getAnswers, getLearner, getLessonSteps, learnerStage, formatCode, saveLearner, setStage, sync, type Learner } from '../lib/store'
 import { SignInCard } from './SignIn'
 import { Link, go } from '../Link'
 import { CourseNav, CourseAccount, FocusSwitch, ProgressPage, currentPage, courseUrl, type CoursePage } from './CoursePages'
 import { LessonSession } from '../lessons/session'
-import { recentAccuracy } from '../lib/course-progress'
+import { courseProgress } from '../lib/course-progress'
 import { Icon } from '../Sketch'
 import './course.css'
 import { Review, Unit, weeklyDue, WeeklyTest } from '../lessons/Unit'
@@ -23,7 +25,6 @@ import { canHear, voiceOn } from '../lib/listen'
 import { VoiceSetup } from './VoiceSetup'
 import { stopSpeaking } from '../lib/speak'
 import { dayNumber } from '../lib/schedule'
-import { complete } from '../lib/progression'
 import { dueReviews } from '../lib/review'
 import { connectionType, daysAgo, downloadPacks, downloadVoices, isSaved, lessonBytes, lessonContent, listPacks, missingVoices, savedPacks, setVoiceDownloads, voiceDownloads, voicesWithoutAsking, WEEK_MS, weekPacks, type PackInfo, type VoiceDownloads } from '../lib/packs'
 
@@ -88,7 +89,7 @@ export function Learn({ grade, onGrades, updates, onDashboard }: LearnOptions = 
           {rest ? <RestEyes onDone={() => { setRest(false) }} />
           : lesson === 'voice' ? <VoiceSetup onBack={() => setLesson(null)} />
           : lesson === 'level' ? <LevelPick current={learnerStage(getLearner())} onDone={() => setLesson(null)} />
-          : lesson ? <LessonSession.Provider value={{focus:false, paused:timer.due}}><LessonPlayer lesson={lesson} onExit={closeLesson} /></LessonSession.Provider>
+          : lesson ? <LessonSession.Provider value={{focus:false, paused:timer.due}}><LessonGuide id={learner.id} lesson={lesson}><LessonPlayer lesson={lesson} onExit={closeLesson} /></LessonGuide></LessonSession.Provider>
           : showData ? <MyData learner={getLearner() ?? learner} onBack={() => setShowData(false)} onDeleted={() => { setShowData(false); setLearner(null) }} />
           : <Road updates={updates} moveUp={stage => { if (onGrades) return onGrades(); setStage(stage); setTab('math'); setLearner(getLearner()) }} picked={picked} setTab={setTab} learner={getLearner() ?? learner} onOpen={id => id === 'level' && onGrades ? onGrades() : setLesson(id)} onData={() => setShowData(true)} />}
           </Helpers>}
@@ -194,7 +195,7 @@ function WebCourse({ learner: initial, onDeleted }: { learner: Learner; onDelete
           </div>
           {timer.prompt}
           <LessonSession.Provider value={{ focus, paused: !active || timer.due }}>
-            <LessonPlayer lesson={lesson} onExit={exit} />
+            <LessonGuide id={learner.id} lesson={lesson}><LessonPlayer lesson={lesson} onExit={exit} /></LessonGuide>
           </LessonSession.Provider>
         </div>}
         {!active && <div class="phone dashboard course-panel">
@@ -310,21 +311,18 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
   // Read fresh each render: a background sync may have changed it (e.g. the signed form arrived).
   const learner = getLearner() ?? first
   const stage = learnerStage(learner)
-  // Only the subjects this level has lessons in.
-  const subjects = ([['math', tr('Math', 'Matematika')], ['fil', 'Filipino'], ['read', tr('English', 'Ingles')], ['sci', tr('Science', 'Agham')]] as const).filter(([k]) => SKILLS.some(s => s.stage === stage && s.subject === k))
-  const tab = subjects.some(([k]) => k === picked) ? picked : subjects[0]?.[0] ?? 'math'
-  const mastery = classroom ? getMastery() : recentAccuracy(getAnswers())
-  const tests = getTests()
-  const list = SKILLS.filter(s => s.subject === tab && s.stage === stage)
-  // A unit opens once the one before it is passed. Passed units stay open even if a later review slips.
-  const current = list.findIndex(s => !complete(tests, s.id))
-  const locked = (i: number) => current !== -1 && i > current
-  const finished = current === -1 && list.length > 0
-  const nextLevel = STAGES[STAGES.findIndex(s => s.id === stage) + 1]
-  const gradeDone = finished && SKILLS.filter(s => s.stage === stage).every(s => complete(tests, s.id))
+  const progress = courseProgress(stage, getLessonSteps(), getAnswers())
+  const { subjects, nextLevel, gradeDone } = progress
+  const titles = { math: tr('Math', 'Matematika'), fil: 'Filipino', read: tr('English', 'Ingles'), sci: tr('Science', 'Agham') }
+  const active = subjects.find(group => group.subject === picked) ?? subjects[0]
+  const tab = active?.subject ?? 'math'
+  const rows = active?.rows ?? []
+  const finished = rows.length > 0 && active.finished === rows.length
+  const suggested = finished ? rows[dayNumber(new Date()) % rows.length] : rows.find(row => row.available)
+  const next = suggested?.skill
+  const remaining = subjects.find(group => group.finished < group.rows.length)
   // Only this level's skills come back for review, so a Pre-K child never meets Grade 1 work here.
   const due = dueReviews().filter(id => skillById(id)?.stage === stage && isSaved(skillById(id)?.pack ?? ''))
-  const next = list[finished ? dayNumber(new Date()) % list.length : current]
   const size = sizesFor(stage)
   const weekly = weeklyDue(stage, tab)
   // Reading units have words to read aloud; math does not.
@@ -336,13 +334,18 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
         <HelperButton dashboard />
         <div><h1>{tr('Hi,', 'Kumusta,')} {learner.nickname}!</h1><p>Tara, mag-aral tayo.{learner.className ? tr(` ${learner.className}, seat ${learner.seat}`, ` ${learner.className}, upuan ${learner.seat}`) : ''}</p><p class="lvlline">{gradeName(stage)} · <button class="linkbtn" onClick={() => onOpen('level')}>{family ? tr('Change grade', 'Palitan ang baitang') : tr('Change level', 'Palitan ang antas')}</button></p></div>
       </div>
+      <GuideSettings key={learner.id} id={learner.id} />
       {family && <div class="app-account"><button class="linkbtn" onClick={onData}>{tr('My account & sync','Account at sync')}</button><SyncStatus/></div>}
       {updates}
       <div class="chips" role="group" aria-label={tr('Subject', 'Asignatura')}>
-        {subjects.map(([k, label]) => (
-          <button key={k} aria-pressed={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
+        {subjects.map(({subject: k, finished, rows}) => (
+          <button key={k} aria-pressed={tab === k} class={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{titles[k]} {finished}/{rows.length}</button>
         ))}
       </div>
+      <p class="grade-progress" role="status">
+        <b>{tr(`${progress.finished} of ${progress.total} lessons complete`, `${progress.finished} sa ${progress.total} aralin ang tapos na`)}</b>
+        {gradeDone ? tr('You finished this grade!', 'Natapos mo ang baitang na ito!') : tr('Choose any open lesson. Finish every subject to move up.', 'Pumili ng bukas na aralin. Tapusin ang lahat ng asignatura para umakyat ng baitang.')}
+      </p>
       {!family && classroom && <div class="week ready">
         <b>{Object.values(installed).filter(p => p.skills.some(id => skillById(id)?.stage === stage)).length} {tr('packs saved for', 'pakete ng aralin ang naitabi para sa')} {gradeName(stage)}</b>
         <Link href="/classroom?receive">{tr('Get lessons from a teacher', 'Kunin ang mga aralin mula sa guro')}</Link>
@@ -367,12 +370,15 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
         <div class="cont quiet"><small>{tr('Coming soon', 'Malapit na')}</small><b>{tr('Lessons for', 'Mga aralin para sa')} {gradeName(stage)}</b><span>{tr('They are being made. A grown-up can choose another level for now.', 'Inihahanda pa ang mga aralin. Puwedeng pumili muna ng ibang antas ang nakatatanda.')}</span></div>
       ) : <>
       <div class="cont">
-        <small>{finished ? tr('Daily review', 'Araw-araw na balik-aral') : tr('Next up', 'Susunod')}</small>
+        <small>{finished ? tr('Daily review', 'Araw-araw na balik-aral') : tr('Suggested lesson', 'Mungkahing aralin')}</small>
         <b>{skillTitle(next)}</b>
-        <span>{finished ? tr('You finished every unit in this subject. Come back each day for more practice.', 'Tapos na ang lahat ng aralin sa asignaturang ito. Bumalik araw-araw para magsanay pa.') : tr(`Perfect tests: ${tests[next.id]?.length ?? 0} of 2. Score 100% on two different ${size.test}-question unit tests to move on.`, `Perpektong pagsusulit: ${tests[next.id]?.length ?? 0} sa 2. Kumuha ng 100% sa dalawang magkaibang pagsusulit na may tig-${size.test} tanong para makapagpatuloy.`)}</span>
-        {!finished && <button class="btn" onClick={() => onOpen(next.id)}>{tests[next.id]?.length ? tr('Continue unit', 'Ituloy ang aralin') : tr('Start lesson', 'Simulan ang aralin')}</button>}
-        <button class={'btn' + (finished ? '' : ' alt')} onClick={() => onOpen('practice:' + next.id)}>{tr('Extra practice', 'Dagdag na pagsasanay')}</button>
-        {gradeDone && nextLevel && <button class="btn alt" onClick={() => moveUp(nextLevel.id)}>{tr('Move to', 'Magpatuloy sa')} {gradeName(nextLevel.id)}</button>}
+        <span>{finished ? tr('You finished this subject. Practice anytime.', 'Tapos ka na sa asignaturang ito. Magsanay kahit kailan.') : suggested?.step === 'learn'
+          ? tr('Learn and practice before trying the quiz again.', 'Mag-aral at magsanay bago ulitin ang pagsusulit.')
+          : tr('Pass one lesson quiz with 80%. You can try it first.', 'Pumasa sa isang pagsusulit na may 80%. Puwede mo itong subukan agad.')}</span>
+        {!finished && <button class="btn" onClick={() => onOpen(next.id)}>{suggested?.step ? tr('Continue lesson', 'Ituloy ang aralin') : tr('Start lesson', 'Simulan ang aralin')}</button>}
+        {finished && remaining && <button class="btn" onClick={() => setTab(remaining.subject)}>{tr('Go to', 'Pumunta sa')} {titles[remaining.subject]}</button>}
+        {nextLevel && <button class="btn" onClick={() => moveUp(nextLevel)}>{tr('Move to', 'Magpatuloy sa')} {gradeName(nextLevel)}</button>}
+        {suggested?.step !== 'learn' && <button class="btn alt" onClick={() => onOpen('practice:' + next.id)}>{tr('Extra practice', 'Dagdag na pagsasanay')}</button>}
       </div>
       {canHear() && words && (
         <div class="cont quiet">
@@ -383,17 +389,17 @@ function Road({ updates, learner: first, onOpen, onData, picked, setTab, moveUp 
         </div>
       )}
       <ul class="path">
-        {list.map((s, i) => {
-          const L = locked(i)
-          const pct = mastery[s.id] ?? 0
-          const done = complete(tests, s.id)
-          const soon = !s.lesson
+        {rows.map(({ skill: s, done, missing, accuracy, step }, i) => {
+          const locked = missing.length > 0
           return (
             <li key={s.id}>
-              <button class={`sk ${L || soon ? 'l' : done ? 'm' : pct ? 'p' : ''}`} disabled={L || soon} onClick={() => onOpen(s.id)}>
-                <span class="dot">{done ? '✓' : i + 1}</span>
-                <span><b>{skillTitle(s)}</b><small>{skillSub(s)}</small>{!L && !soon && <small>{tr('Perfect tests', 'Perpektong pagsusulit')} · {tests[s.id]?.length ?? 0}/2</small>}</span>
-                <span class="pct">{!soon && !L && <span class="visually-hidden">{tr('Recent accuracy', 'Mga tamang sagot kamakailan')} </span>}{soon ? tr('Coming soon', 'Malapit na') : L ? tr('Locked', 'Naka-lock') : !classroom && mastery[s.id] === undefined ? '—' : pct + '%'}</span>
+              <button class={`sk ${locked ? 'l' : done ? 'm' : step || accuracy !== undefined ? 'p' : ''}`} disabled={locked} onClick={() => onOpen(s.id)}>
+                <span class="dot" aria-hidden="true">{done ? '✓' : i + 1}</span>
+                <span><b>{skillTitle(s)}</b><small>{skillSub(s)}</small>
+                  {locked ? <small>{tr('Finish first', 'Tapusin muna')} · {missing.map(skillTitle).join(' · ')}</small>
+                    : <small>{done ? tr('Complete', 'Tapos na') : step === 'learn' ? tr('Take the lesson first', 'Mag-aral muna') : step === 'ready' ? tr('Ready for the quiz', 'Handa na sa pagsusulit') : tr('Open', 'Bukas')}</small>}
+                </span>
+                <span class="pct">{locked ? tr('Locked', 'Naka-lock') : accuracy !== undefined && <><span class="visually-hidden">{tr('Recent accuracy', 'Mga tamang sagot kamakailan')} </span>{accuracy}%</>}</span>
               </button>
             </li>
           )
@@ -419,7 +425,7 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
     <div class="scr"><div class="les mydata">
       <div class="lbar"><button aria-label={tr('Back', 'Bumalik')} onClick={onBack}>‹</button><Title>{tr(`${learner.nickname}'s data`, `Datos ni ${learner.nickname}`)}</Title></div>
       <Sub>{classroom ? tr('On this phone', 'Sa teleponong ito') : tr('In this browser', 'Sa browser na ito')}</Sub>
-      <p>{tr(`Nickname "${learner.nickname}", helper cat, ${count} recent answers, perfect unit tests and any downloaded lesson packs.`, `Palayaw na “${learner.nickname}”, kasamang pusa, ${count} pinakahuling sagot, perpektong pagsusulit at mga na-download na aralin.`)}</p>
+      <p>{tr(`Nickname "${learner.nickname}", helper cat, ${count} recent answers, lesson progress, perfect unit tests and any downloaded lesson packs.`, `Palayaw na “${learner.nickname}”, kasamang pusa, ${count} pinakahuling sagot, progreso sa aralin, perpektong pagsusulit at mga na-download na aralin.`)}</p>
       {family && <>
         <Sub>{tr('Lesson sync','Pag-sync ng aralin')}</Sub>
         <SyncStatus manual />
@@ -432,7 +438,7 @@ function MyData({ learner, onBack, onDeleted }: { learner: Learner; onBack: () =
       {learner.classCode
         ? learner.waiting
           ? <p>{tr('Nothing yet.', 'Wala pa.')} {learner.className ?? tr('The class', 'Ang klase')}{tr(', seat', ', upuan')} {learner.seat}{tr(': the teacher has not received the signed consent form, so answers stay on this phone.', '. Hindi pa natatanggap ng guro ang pirmadong pahintulot kaya nasa telepono pa rin ang mga sagot.')}</p>
-          : <p>{tr('With the teacher of', 'Ibinahagi sa guro ng')} {learner.className ?? tr('class ', 'klase ') + learner.classCode}{tr(', seat', ', upuan')} {learner.seat}{tr(': the nickname, perfect test counts, and for each answer the skill, right or wrong, and the time. Deleted automatically after 13 months with no lessons. Only the teacher\'s own list says who sits in seat', '. Kasama rito ang palayaw, bilang ng perpektong pagsusulit, kasanayan sa bawat tanong, kung tama o mali ang sagot, at ang oras. Awtomatikong binubura ito kapag 13 buwan nang walang aralin. Sa listahan lang ng guro nakatala kung sino ang nasa upuang bilang')} {learner.seat}.</p>
+          : <p>{tr('With the teacher of', 'Ibinahagi sa guro ng')} {learner.className ?? tr('class ', 'klase ') + learner.classCode}{tr(', seat', ', upuan')} {learner.seat}{tr(': the nickname, lesson completion, perfect test counts, and for each answer the skill, right or wrong, and the time. Deleted automatically after 13 months with no lessons. Only the teacher\'s own list says who sits in seat', '. Kasama rito ang palayaw, mga natapos na aralin, bilang ng perpektong pagsusulit, kasanayan sa bawat tanong, kung tama o mali ang sagot, at ang oras. Awtomatikong binubura ito kapag 13 buwan nang walang aralin. Sa listahan lang ng guro nakatala kung sino ang nasa upuang bilang')} {learner.seat}.</p>
         : learner.signInCode ? <p>{tr('Use your sign-in card on the website and in the Android app to sync progress.', 'Gamitin ang iyong kard sa website at Android app para i-sync ang pag-unlad.')}</p>
         : learner.emailSent ? <p>{tr('We sent a confirmation link to your parent. Answers stay here until they confirm.', 'Nagpadala kami ng link sa magulang mo. Dito lang ang mga sagot hanggang sa kumpirmahin niya.')}</p>
         : !classroom ? <p>{tr('Your lesson results stay in this browser.', 'Nasa browser na ito lang ang mga resulta mo.')}</p>
@@ -474,15 +480,17 @@ function RestEyes({ onDone }: { onDone: () => void }) {
 /** A grown-up changes the child's level. Progress on every level is kept. */
 function LevelPick({ current, onDone, onChange }: { current: Stage; onDone: () => void; onChange?: (level: Stage) => void }) {
   const { tr, gradeName, ages } = useCopy()
+  const placement = usePlacement(current)
   const Title = classroom ? 'h3' : 'h1'
   return (
     <div class="scr"><div class="les mydata">
       <div class="lbar"><button aria-label={tr('Back', 'Bumalik')} onClick={onDone}>‹</button><Title>{tr('Choose a level', 'Pumili ng antas')}</Title></div>
       <p><b>{tr('For a grown-up.', 'Para sa nakatatanda.')}</b> {tr('Pick the level that fits your child now. Progress on every level is kept, so you can switch back any time.', 'Piliin ang angkop na antas para sa bata. Nakatala ang pag-unlad sa bawat antas kaya puwede kayong bumalik kahit kailan.')}</p>
+      {placement.control}
       <div class="levels col">
         {STAGES.map(s => (
-          <button key={s.id} class={'lvl' + (current === s.id ? ' on' : '')} aria-pressed={current === s.id} onClick={() => { if (onChange) return onChange(s.id); setStage(s.id); onDone() }}>
-            <b>{gradeName(s.id)}</b><small>{ages(s.ages)}{SKILLS.some(k => k.stage === s.id && k.lesson) ? '' : tr(' · coming soon', ' · malapit na')}</small>
+          <button key={s.id} disabled={!placement.allowed(s.id)} class={'lvl' + (current === s.id ? ' on' : '')} aria-pressed={current === s.id} onClick={() => { if (onChange) return onChange(s.id); setStage(s.id); onDone() }}>
+            <b>{gradeName(s.id)}</b><small>{ages(s.ages)}{!placement.allowed(s.id) && tr(' · Locked', ' · Naka-lock')}</small>
           </button>
         ))}
       </div>

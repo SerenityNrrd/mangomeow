@@ -17,6 +17,8 @@ const pages = new Map([
   ['/games/mango-pairs', ['Mango Pairs', 'Listen to picture cards and match each one to its word in English or Filipino. Collect mangoes in endless untimed memory rounds.']],
   ['/games/word-trails', ['Word Trails with Mango', 'Listen to a word and link touching letters to spell it. Play endless untimed trails in English and Filipino with picture clues and spoken words.']],
   ['/games/mango-links', ['Mango Links', 'Play a number puzzle with Zora. Link matching numbers, double them and collect mangoes at your own pace in English or Filipino.']],
+  ['/deped', ['Books and teaching guides', 'Find official Philippine Department of Education textbooks, curriculum guides, activities and teaching schedules by grade.']],
+  ['/read/life-cycles', ['Two lives, two cycles · Grade 4 Science', 'Read along in English, draw two life cycles and practise with a five-question quiz in this 30-minute MangoMeow class.']],
   ['/resources', ['Resource kit', 'Download Mango, Jack and the seven MangoMeow helpers as transparent PNGs or SVGs. Find English and Filipino MP3s for stories, words and classroom activities.']],
   ['/curriculum', ['Curriculum and lesson guide by grade', 'Explore the MangoMeow curriculum and find the topics children can practise at each level.']],
   ['/privacy', ['Privacy at MangoMeow', 'Learn how MangoMeow handles learner progress, information stored on a device and optional classroom features.']],
@@ -107,14 +109,16 @@ export function headTags(page: PublicPage) {
 
 export function structuredData(page: PublicPage) {
   const { title, description, url, image, lang } = preview(page)
-  const lesson = page.path.startsWith('/try?')
+  const reading = page.path === '/read/life-cycles'
+  const lesson = reading || page.path.startsWith('/try?')
   const website = { '@type': 'WebSite', name: 'MangoMeow', url: site + '/', inLanguage: ['en', 'fil'] }
   return JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': page.path === '/' ? 'WebSite' : lesson ? 'LearningResource' : page.path.startsWith('/grades') || page.path === '/resources' ? 'CollectionPage' : 'WebPage',
+    '@type': page.path === '/' ? 'WebSite' : lesson ? 'LearningResource' : page.path.startsWith('/grades') || ['/resources', '/deped'].includes(page.path) ? 'CollectionPage' : 'WebPage',
     name: page.path === '/' ? 'MangoMeow' : title,
     description, url, image, isAccessibleForFree: true,
-    inLanguage: page.story ? lang : ['en', 'fil'],
+    inLanguage: reading ? 'en' : page.story ? lang : ['en', 'fil'],
+    ...(reading && { educationalLevel: 'Grade 4', learningResourceType: 'Read-along', timeRequired: 'PT30M' }),
     isPartOf: page.path === '/' ? undefined : website,
     ...(page.story && {
       educationalLevel: 'Kindergarten', learningResourceType: 'Animated lesson',

@@ -7,7 +7,7 @@ import { QUICK_CHECK, sizesFor } from './mastery'
 import { lastDays, type Plan, type PlanDay } from './plans'
 import type { Skill } from './skills'
 
-const quick = `Then the quick check: ${QUICK_CHECK} questions, on phones or answered on paper. A learner with all ${QUICK_CHECK} right already knows this unit and can go to the stretch work.`
+const quick = `Ask ${QUICK_CHECK} warm-up questions aloud. Learners who know the skill can try the lesson quiz first.`
 const practice = (extra = '') => `practice, ${sizesFor('g4').practice} questions with hints on phones, or the worksheet.${extra ? ' ' + extra : ''}`
 
 interface Session { title: string; pre: string; i: string; we: string; you: string; close: string; resources: string[]; check: string }
@@ -32,7 +32,7 @@ function plan(skill: Skill, p: Parts, fil: boolean): Plan {
   return {
     area: fil ? filipinoArea : englishArea,
     competency: p.competency,
-    objectives: [...p.can, `Score 100% on two different unit tests of ${sizesFor(skill.stage).test} questions each.`, ...(p.goal ? [p.goal] : [])],
+    objectives: [...p.can, `Score at least 80% on one ${sizesFor(skill.stage).test}-question lesson quiz.`, ...(p.goal ? [p.goal] : [])],
     days: [...p.days.map(day), ...lastDays(skill, { warm: p.warm, objects: p.objects, stretch: p.stretch })],
     integration: p.integration,
     extended: [

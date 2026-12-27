@@ -1,12 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { complete, formId, mergeTests, perfectForm } from '../src/lib/progression.js'
+import { formId, mergeTests, perfectForm } from '../src/lib/progression.js'
 import { course, monthPlan } from '../src/lib/schedule.js'
 import { sizesFor } from '../src/lib/mastery.js'
 import { SKILLS, STAGES } from '../src/lib/skills.js'
 import { paperChoices, tracingPages } from '../src/lib/sheet-format.js'
 
-test('each unit needs two different full perfect tests, regardless of checks or repeated attempts', () => {
+test('perfect scores keep up to two distinct forms for compatibility with earlier app versions', () => {
   for (const { id, stage } of SKILLS) {
     const round = Array.from({ length: sizesFor(stage).test }, (_, i) => ({ item: { skill: id, key: String(i) }, ok: true }))
     for (const mode of ['check', 'practice', 'review', 'weekly']) assert.equal(perfectForm(id, mode, round), null)
@@ -15,7 +15,7 @@ test('each unit needs two different full perfect tests, regardless of checks or 
     const first = perfectForm(id, 'test', round)
     assert.ok(first)
     const one = mergeTests({ [id]: [first, first] })
-    assert.equal(complete(one, id), false)
+    assert.equal(one[id].length, 1)
     if (!['pk2-write09', 'pk2-letters'].includes(id)) {
       assert.equal(formId(id, round.map(r => r.item).reverse()), first)
     }
@@ -23,7 +23,6 @@ test('each unit needs two different full perfect tests, regardless of checks or 
     const second = perfectForm(id, 'test', round)
     const both = mergeTests(one, { [id]: [second, 'deadbeef'] })
     assert.deepEqual(both[id], [first, second])
-    assert.ok(complete(both, id))
   }
   assert.deepEqual(mergeTests(null, { unknown: ['deadbeef'], add10: ['invalid', false] }), {})
 })

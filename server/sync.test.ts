@@ -41,9 +41,9 @@ async function exercise(database: Database) {
   assert.equal(initial.answers.length,2)
   assert.equal(initial.classStage,'g1')
   const first = {events:[attempt(1)], revision:initial.revision, tests:{add10:['12345678']},
-    study:{review:{add10:{at,step:1}},weekly:{'grade1-week1':{at,right:7,of:10}}, grade:{stage:'g1',at}}}
+    study:{lessons:{sub10:'learn',add20:'ready'},review:{add10:{at,step:1}},weekly:{'grade1-week1':{at,right:7,of:10}}, grade:{stage:'g1',at}}}
   const next = {events:[attempt(2)], revision:initial.revision, tests:{add10:['87654321']},
-    study:{review:{add10:{at:at+3,step:2}}, grade:{stage:'g2',at:at+3}}}
+    study:{lessons:{sub10:'passed',add20:'learn'},review:{add10:{at:at+3,step:2}}, grade:{stage:'g2',at:at+3}}}
   const responses = await Promise.all([sync(first),sync(next),sync(first)])
   assert.ok(responses.every(r=>r.ok))
   const pulled = await (await sync({revision:initial.revision})).json()
@@ -53,6 +53,8 @@ async function exercise(database: Database) {
   assert.equal(pulled.study.review.add10.step,2)
   assert.equal(pulled.study.weekly['grade1-week1'].right,7)
   assert.equal(pulled.tests.add10.length,2)
+  assert.deepEqual(pulled.study.lessons,{sub10:'passed',add20:'ready'})
+  assert.deepEqual((await login()).study.lessons,pulled.study.lessons)
   assert.equal((await (await sync({revision:2})).json()).answers,undefined)
   assert.equal((await sync({card:'OTHER'})).status,409)
   assert.equal((await sync({id:'1'.repeat(24),card:undefined})).status,409)
@@ -64,6 +66,7 @@ async function exercise(database: Database) {
   const grid = await (await api.request('/classes/ABC234',{headers:{'x-teacher-key':'teacher'}})).json()
   assert.equal(grid.seats[0].mastery.add10,50)
   assert.equal(grid.seats[0].perfect.add10,2)
+  assert.deepEqual(grid.seats[0].completed.sort(),['add10','sub10'])
   assert.equal((await (await api.request('/learners/'+id)).json()).answers.length,84)
   const consent = (consent:boolean) => api.request('/classes/ABC234/seats/1',body({consent},'teacher','PATCH'))
   await consent(false)

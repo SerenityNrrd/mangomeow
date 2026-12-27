@@ -202,7 +202,7 @@
           "src": "Barangay notice",
           "paras": [
             "To all residents of Purok 3 and Purok 4: The water district will replace a broken main pipe along Mabini Street.",
-            "Water service will be interrupted on Saturday, from 8:00 a.m. to 5:00 p.m. Service may return gradually and may be cloudy for a few minutes. Let the tap run until the water is clear before drinking it.",
+            "Water service will be interrupted on Saturday, from 8:00 a.m. to 5:00 p.m. Service may return gradually. When the water returns, check the water district’s advisory before using it. Follow its instructions even if the water looks clear.",
             "Please store enough water on Friday evening for cooking, drinking and washing. A water tanker will be parked at the barangay hall from 10:00 a.m. to 3:00 p.m. on Saturday. Bring your own clean containers.",
             "For questions, contact the barangay hall on weekdays. We apologize for the inconvenience."
           ],
@@ -245,13 +245,13 @@
             {
               "t": "detail",
               "q": "What should residents do when the water first comes back?",
-              "a": "Let the tap run until the water is clear",
+              "a": "Check the water district’s advisory before using the water",
               "o": [
                 "Boil it for one hour",
                 "Call the barangay hall",
                 "Store it for the next interruption"
               ],
-              "why": "Paragraph 2: the water may be cloudy for a few minutes, so let the tap run until it is clear.",
+              "why": "Paragraph 2 tells residents to check the water district’s advisory before using the water.",
               "at": 1
             }
           ]

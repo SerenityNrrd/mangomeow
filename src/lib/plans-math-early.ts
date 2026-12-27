@@ -2,7 +2,7 @@
 // Written for a parent, a Child Development Center worker or a Kinder teacher. The five days follow the unit loop:
 // real things, pictures, play and practice (numerals where they apply), "show me", then reteach and stretch.
 // Sessions are short (10 to 15 minutes for Pre-K, 20 to 30 for Kinder) and always with a grown-up beside the child.
-import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS } from './mastery'
+import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS, passOf } from './mastery'
 import { type Plan, type PlanDay } from './plans'
 import { SKILLS, type Skill } from './skills'
 
@@ -42,7 +42,7 @@ function plan(skill: Skill, p: Parts): Plan {
   const days: PlanDay[] = [
     {
       title: 'Real things',
-      pre: `${p.warm} Then the warm-up game in the app: ${QUICK_CHECK} questions the ${who} answers while you watch. It is not a test. All ${QUICK_CHECK} right means the ${who} already knows this and can go to the stretch play.`,
+      pre: `${p.warm} Play a ${QUICK_CHECK}-question warm-up game together. If the child is ready, try the lesson quiz first.`,
       flow: [`I do: ${p.real[0]}`, `We do: ${p.real[1]}`, `You do: ${p.real[2]}`, 'Close: praise one exact thing the child did ("You touched each one only once!").'],
       resources: [p.objects.charAt(0).toUpperCase() + p.objects.slice(1), 'No phone needed today: real things are best', `Session length: ${minutes(skill)}`],
       check: p.realCheck,
@@ -75,30 +75,30 @@ function plan(skill: Skill, p: Parts): Plan {
       title: 'Show me',
       pre: `Keep it light: "Show me what you know!" Only start if the ${who} is rested and happy. Stop and try another day if not.`,
       flow: [
-        `You do: the "Show me" round, ${TEST_ITEMS} new questions with no hints. The grown-up sits beside but does not point or help; the app reads every question aloud.`,
+        `You do: the lesson quiz, ${TEST_ITEMS} new questions with no hints. The grown-up sits beside but does not point or help; the app reads every question aloud.`,
         'No device: ask the worksheet questions aloud with real things or the printed pictures and tick each one.',
         'Close: celebrate the effort, whatever the score.',
       ],
-      resources: ['MangoMeow "Show me" round', 'Or the printed worksheet and answer key', 'A sticker or a clap for finishing'],
-      check: `Record a perfect round only for ${TEST_ITEMS} of ${TEST_ITEMS}. Note missed questions. Two different perfect rounds open the next unit.`,
+      resources: ['MangoMeow lesson quiz', 'Or the printed worksheet and answer key', 'A sticker or a clap for finishing'],
+      check: `A score of ${passOf(TEST_ITEMS)} out of ${TEST_ITEMS} or higher completes the lesson. Note what to practice.`,
     },
     {
       title: 'Reteach and stretch',
       pre: 'Start with something the child got right yesterday, so they begin with a win.',
       flow: [
-        `I do, if below ${TEST_ITEMS}: go back to ${p.objects}. Use the very questions that were missed (the app's "Review mistakes" starts with one of them).`,
-        `We do: play the missed kind of question together with real things, then try the "Show me" round again another day. A ${who} still below ${TEST_ITEMS} stays on this unit next week: there is no rush.`,
-        `You do, after two perfect rounds: ${p.stretch}${next ? ` Then try "${next}".` : ''}`,
+        `I do, if below ${passOf(TEST_ITEMS)}: go back to ${p.objects}. Use the very questions that were missed (the app's "Review mistakes" starts with one of them).`,
+        `We do: play the missed kind of question together with real things, then try the lesson quiz again another day. A ${who} still below ${passOf(TEST_ITEMS)} stays on this unit next week: there is no rush.`,
+        `You do, after passing: ${p.stretch}${next ? ` Then try "${next}".` : ''}`,
         'Close: "What can you do now that you could not do on Monday?"',
       ],
       resources: ['The missed questions from Day 4', p.objects.charAt(0).toUpperCase() + p.objects.slice(1), 'A fresh worksheet'],
-      check: `Give another set when ready. Record who has two perfect rounds. The app brings this unit back for a short review in a few days, so it sticks.`,
+      check: `Offer a new set when ready. Record who passed. The app brings this unit back for a short review in a few days, so it sticks.`,
     },
   ]
   return {
     area: young(skill) ? 'Early Math (Mathematics domain, early childhood)' : 'Mathematics (Kindergarten numeracy)',
     competency: p.competency,
-    objectives: [...p.can, `Get every answer right in two different "Show me" rounds.${p.goal ? ` ${p.goal}` : ''}`],
+    objectives: [...p.can, `Answer at least ${passOf(TEST_ITEMS)} of ${TEST_ITEMS} questions correctly in one lesson quiz.${p.goal ? ` ${p.goal}` : ''}`],
     days,
     integration: p.integration,
     extended: [p.home, 'With a phone at home: the lesson, Play and review rounds work with no mobile data once the weekly pack is saved.', 'Keep sessions short and stop while the child is still enjoying it.'],

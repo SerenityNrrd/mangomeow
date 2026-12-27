@@ -379,7 +379,7 @@
         },
         {
           "q": "What is the difference between magnitude and intensity?",
-          "a": "Magnitude is the energy released; intensity is how strongly the shaking is felt in a place",
+          "a": "Magnitude measures earthquake size. Intensity describes the shaking in a particular place.",
           "o": [
             "They mean the same thing",
             "Magnitude is the damage; intensity is the depth",
@@ -579,7 +579,7 @@
         {
           "h": "Magnitude and intensity",
           "p": [
-            "Magnitude is the energy released: one number for each earthquake.",
+            "Magnitude measures earthquake size and is related to the energy released. Each earthquake has one magnitude.",
             "Intensity is how strongly it was felt in one place. PHIVOLCS uses Intensity I (scarcely perceptible) up to Intensity X (completely devastating).",
             "Shaking is usually strongest near the epicenter and weaker farther away."
           ],

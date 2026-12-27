@@ -1,5 +1,5 @@
 // Grade 3 to 6 Science (MATATAG: Science starts in Grade 3 and spirals through life, matter, force and energy, and earth and space each year).
-// Data only. Order within a grade is the unlock order. Engines are in src/lessons/sci36; content in packs/grade{3-6}-sci-week*.json.
+// Data only. Order within a grade is the suggested order. Engines are in src/lessons/sci36; content in packs/grade{3-6}-sci-week*.json.
 import type { Skill } from './skills.js'
 
 export const G36_SCI: Skill[] = [

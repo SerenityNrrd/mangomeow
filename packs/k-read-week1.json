@@ -12,48 +12,6 @@
       "lang": "fil",
       "letters": [
         {
-          "l": "m",
-          "words": [
-            {
-              "w": "mangga",
-              "pic": "read/mango"
-            },
-            {
-              "w": "manok",
-              "pic": "read/chicken"
-            },
-            {
-              "w": "mata",
-              "pic": "read/eye"
-            }
-          ],
-          "sound": [
-            "mmm",
-            "en"
-          ]
-        },
-        {
-          "l": "s",
-          "words": [
-            {
-              "w": "saging",
-              "pic": "read/banana"
-            },
-            {
-              "w": "sapatos",
-              "pic": "read/shoes"
-            },
-            {
-              "w": "sanggol",
-              "pic": "read/baby"
-            }
-          ],
-          "sound": [
-            "sss",
-            "en"
-          ]
-        },
-        {
           "l": "a",
           "words": [
             {
@@ -67,70 +25,6 @@
           ],
           "sound": [
             "a",
-            "fil"
-          ]
-        },
-        {
-          "l": "i",
-          "words": [
-            {
-              "w": "isda",
-              "pic": "read/fish"
-            },
-            {
-              "w": "ibon",
-              "pic": "read/bird"
-            },
-            {
-              "w": "ilong",
-              "pic": "read/nose"
-            }
-          ],
-          "sound": [
-            "i",
-            "fil"
-          ]
-        },
-        {
-          "l": "o",
-          "words": [
-            {
-              "w": "orasan",
-              "pic": "read/clock"
-            }
-          ],
-          "sound": [
-            "o",
-            "fil"
-          ]
-        },
-        {
-          "l": "e",
-          "words": [
-            {
-              "w": "eroplano",
-              "pic": "read/airplane"
-            }
-          ],
-          "sound": [
-            "e",
-            "fil"
-          ]
-        },
-        {
-          "l": "u",
-          "words": [
-            {
-              "w": "ubas",
-              "pic": "read/grapes"
-            },
-            {
-              "w": "upuan",
-              "pic": "read/chair"
-            }
-          ],
-          "sound": [
-            "u",
             "fil"
           ]
         },
@@ -161,6 +55,112 @@
           "sound": [
             "buh",
             "en"
+          ]
+        },
+        {
+          "l": "e",
+          "words": [
+            {
+              "w": "eroplano",
+              "pic": "read/airplane"
+            }
+          ],
+          "sound": [
+            "e",
+            "fil"
+          ]
+        },
+        {
+          "l": "i",
+          "words": [
+            {
+              "w": "isda",
+              "pic": "read/fish"
+            },
+            {
+              "w": "ibon",
+              "pic": "read/bird"
+            },
+            {
+              "w": "ilong",
+              "pic": "read/nose"
+            }
+          ],
+          "sound": [
+            "i",
+            "fil"
+          ]
+        },
+        {
+          "l": "m",
+          "words": [
+            {
+              "w": "mangga",
+              "pic": "read/mango"
+            },
+            {
+              "w": "manok",
+              "pic": "read/chicken"
+            },
+            {
+              "w": "mata",
+              "pic": "read/eye"
+            }
+          ],
+          "sound": [
+            "mmm",
+            "en"
+          ]
+        },
+        {
+          "l": "o",
+          "words": [
+            {
+              "w": "orasan",
+              "pic": "read/clock"
+            }
+          ],
+          "sound": [
+            "o",
+            "fil"
+          ]
+        },
+        {
+          "l": "s",
+          "words": [
+            {
+              "w": "saging",
+              "pic": "read/banana"
+            },
+            {
+              "w": "sapatos",
+              "pic": "read/shoes"
+            },
+            {
+              "w": "sanggol",
+              "pic": "read/baby"
+            }
+          ],
+          "sound": [
+            "sss",
+            "en"
+          ]
+        },
+        {
+          "l": "u",
+          "words": [
+            {
+              "w": "ubas",
+              "pic": "read/grapes"
+            },
+            {
+              "w": "upuan",
+              "pic": "read/chair"
+            }
+          ],
+          "sound": [
+            "u",
+            "fil"
           ]
         }
       ],
@@ -250,19 +250,6 @@
       "lang": "en",
       "letters": [
         {
-          "l": "s",
-          "words": [
-            {
-              "w": "sun",
-              "pic": "read/sun"
-            },
-            {
-              "w": "sock",
-              "pic": "read/sock"
-            }
-          ]
-        },
-        {
           "l": "a",
           "words": [
             {
@@ -272,28 +259,15 @@
           ]
         },
         {
-          "l": "t",
+          "l": "d",
           "words": [
             {
-              "w": "tomato",
-              "pic": "read/tomato"
+              "w": "dog",
+              "pic": "read/dog"
             },
             {
-              "w": "tree",
-              "pic": "read/tree"
-            }
-          ]
-        },
-        {
-          "l": "p",
-          "words": [
-            {
-              "w": "pig",
-              "pic": "read/pig"
-            },
-            {
-              "w": "pan",
-              "pic": "read/pan"
+              "w": "duck",
+              "pic": "read/duck"
             }
           ]
         },
@@ -303,15 +277,6 @@
             {
               "w": "insect",
               "pic": "read/insect"
-            }
-          ]
-        },
-        {
-          "l": "n",
-          "words": [
-            {
-              "w": "nose",
-              "pic": "read/nose"
             }
           ]
         },
@@ -337,15 +302,50 @@
           ]
         },
         {
-          "l": "d",
+          "l": "n",
           "words": [
             {
-              "w": "dog",
-              "pic": "read/dog"
+              "w": "nose",
+              "pic": "read/nose"
+            }
+          ]
+        },
+        {
+          "l": "p",
+          "words": [
+            {
+              "w": "pig",
+              "pic": "read/pig"
             },
             {
-              "w": "duck",
-              "pic": "read/duck"
+              "w": "pan",
+              "pic": "read/pan"
+            }
+          ]
+        },
+        {
+          "l": "s",
+          "words": [
+            {
+              "w": "sun",
+              "pic": "read/sun"
+            },
+            {
+              "w": "sock",
+              "pic": "read/sock"
+            }
+          ]
+        },
+        {
+          "l": "t",
+          "words": [
+            {
+              "w": "tomato",
+              "pic": "read/tomato"
+            },
+            {
+              "w": "tree",
+              "pic": "read/tree"
             }
           ]
         }

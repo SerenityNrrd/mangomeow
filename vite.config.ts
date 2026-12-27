@@ -1,3 +1,4 @@
+import { guideAudio } from './scripts/guide-audio'
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
@@ -20,7 +21,7 @@ export default defineConfig(({ mode }) => {
   const mobile = mode === 'classroom'
   const data = catalog()
   return {
-    plugins: [preact(), {
+    plugins: [guideAudio(), preact(), {
       // The animation targets individual SVG fragments. Cache its revision in
       // the path so an old icon can't be served under a new query string.
       name: 'mango-art',

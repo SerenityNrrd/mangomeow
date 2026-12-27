@@ -1,3 +1,4 @@
+import { GuidePhrase } from './Guide'
 import { useCopy } from '../Language'
 // Number bonds to 10: a whole splits into two parts. Concrete (move mangoes between two baskets),
 // pictorial (the bond diagram), abstract (7 = 4 + ?).
@@ -48,6 +49,7 @@ function BondLearn({ content, focus, onDone }: { content: BondContent; focus?: I
   if (step === 0) {
     return (
       <div class="stage">
+        <GuidePhrase en={en} fil={`May ${whole} mangga si Lola. Inilagay niya ang mga ito sa dalawang basket.`} />
         <h3>{tr(en, `May ${whole} mangga si Lola. Inilagay niya ang mga ito sa dalawang basket.`)}</h3>
         <p>{tr(`Tap a mango to move it to the other basket. Find ${need} different ways.`, `Pindutin ang mangga para lumipat sa kabilang basket. Sumubok ng ${need} paraan.`)}</p>
         <div class="baskets">

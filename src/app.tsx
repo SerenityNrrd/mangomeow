@@ -51,7 +51,11 @@ const Curriculum = later(() => import('./views/Curriculum'))
 const Plan = later(() => import('./views/Plan'))
 const Resources = later(() => import('./views/Resources'))
 
-const ROUTES: Record<string, () => preact.JSX.Element> = { '/games/mango-links': MangoLinks, '/games/word-trails': WordTrails, '/games/mango-pairs': MangoPairs, '/games/mango-pop': MangoPop, '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/worksheet/month': MonthlyWorksheets, '/plan': Plan, '/resources': Resources }
+const DepEd = later(() => import('./views/DepEd'))
+const Garden = later(() => import('./views/Garden'))
+const LifeCycles = later(() => import('./views/LifeCycles'))
+
+const ROUTES: Record<string, () => preact.JSX.Element> = { '/games/mango-links': MangoLinks, '/games/word-trails': WordTrails, '/games/mango-pairs': MangoPairs, '/games/mango-pop': MangoPop, '/classroom': Classroom, '/': Home, '/try': MiniLesson, '/grades': Directory, '/families': Families, '/learn': Learn, '/teacher': Teacher, '/privacy': Privacy, '/forms/consent': ConsentForms, '/forms/school': SchoolAgreement, '/forms/cards': ClassCards, '/signin': SignIn, '/confirm': Confirm, '/card': CardPage, '/curriculum': Curriculum, '/worksheet': Worksheet, '/worksheet/month': MonthlyWorksheets, '/plan': Plan, '/resources': Resources, '/deped': DepEd, '/read/life-cycles': LifeCycles, '/read/umbrella': Garden }
 
 const titles: Record<string, string> = {
   '/games/mango-links': 'Mango Links',
@@ -59,6 +63,8 @@ const titles: Record<string, string> = {
   '/games/mango-pairs': 'Mango Pairs',
   '/games/mango-pop': 'Mango Pop',
   '/resources': 'Resource kit',
+  '/read/umbrella': 'Who ate my umbrella? · Grade 4 Science',
+  '/deped': 'Books and teaching guides', '/read/life-cycles': 'Two lives, two cycles · Grade 4 Science',
   '/classroom': 'Classroom sharing', '/': classroom ? 'Classroom sharing' : 'Home', '/learn': 'Learn', '/grades': 'Lessons by grade', '/curriculum': 'Curriculum map',
   '/try': 'Mini lesson', '/worksheet': 'Worksheets', '/worksheet/month': 'Monthly worksheets', '/teacher': classroom ? 'Share lessons' : 'Teachers', '/families': 'For grown-ups',
   '/signin': 'Sign in', '/card': 'Sign-in card', '/confirm': 'Confirm email', '/privacy': 'Privacy',
@@ -71,6 +77,8 @@ const filTitles: typeof titles = {
   '/games/mango-pairs': 'Mango Pairs',
   '/games/mango-pop': 'Mango Pop',
   '/resources': 'Mga kagamitan',
+  '/read/umbrella': 'Who ate my umbrella? · Grade 4 Science',
+  '/deped': 'Mga aklat at gabay sa pagtuturo', '/read/life-cycles': 'Two lives, two cycles · Grade 4 Science',
   '/classroom': 'Bahaginan sa klase', '/': classroom ? 'Bahaginan sa klase' : 'Simula', '/learn': 'Mag-aral', '/grades': 'Mga aralin sa bawat baitang', '/curriculum': 'Kurikulum',
   '/try': 'Maikling aralin', '/worksheet': 'Mga pagsasanay', '/worksheet/month': 'Buwanang pagsasanay', '/teacher': classroom ? 'Magbahagi ng mga aralin' : 'Mga guro', '/families': 'Para sa mga magulang at guro',
   '/signin': 'Mag-sign in', '/card': 'Kard sa pag-sign in', '/confirm': 'Kumpirmahin ang email', '/privacy': 'Pagkapribado',

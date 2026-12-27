@@ -5,7 +5,8 @@ import { useCopy } from '../../../Language'
 // never in this code. Numbers are said in English, as many Filipino homes and schools count.
 import type { JSX } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
-import { speakAll } from '../../../lib/speak'
+import { offlineBisaya, usePair, useLocalVoice, translation } from '../../Guide'
+import { speakAll, stopSpeaking } from '../../../lib/speak'
 import type { Lang } from '../../../lib/voice'
 import { Pic, rand, shuffle } from '../../parts'
 
@@ -25,11 +26,41 @@ export function sayBoth(p: Say, n?: number) {
   speakAll(parts)
 }
 
+export function useSay() {
+  const pair = usePair()
+  const voice = useLocalVoice('ceb')
+  return (say: Say, n?: number) => {
+    const ceb = translation(say.en)
+    if (pair === 'en' || pair === 'ceb') {
+      const english = () => speakAll(n === undefined ? [[say.en,'en']] : [[say.en,'en'],[String(n),'en']])
+      stopSpeaking()
+      const clip = pair === 'ceb' && ceb && offlineBisaya(ceb)
+      if (clip) {
+        const number: [string, Lang][] = n === undefined ? [] : [[String(n),'en']]
+        speakAll([clip, ...number, [say.en,'en'], ...number])
+      } else if (pair === 'ceb' && ceb && voice) {
+        const u = new SpeechSynthesisUtterance(ceb + (n === undefined ? '' : ' ' + n))
+        u.voice = voice
+        u.lang = voice.lang
+        u.rate = 0.9
+        u.onend = english
+        u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') english() }
+        speechSynthesis.speak(u)
+      } else english()
+      return
+    }
+    sayBoth(say,n)
+  }
+}
+
 /** The spoken instruction: said when it appears, again on the big button. The words are shown too, for the grown-up. */
 export function Hear({ say, n, secret, instruction }: { say: Say; n?: number; secret?: boolean; instruction?: Say }) {
   const { lang, tr } = useCopy()
   const session = useLessonSession()
+  const pair = usePair()
+  const speakPair = useSay()
   const play = () => {
+    if (pair !== 'default') return speakPair(say,n)
     if (lang === 'en') return sayBoth(say, n)
     const parts: [string, Lang][] = [[say.fil, 'fil']]
     if (n !== undefined) parts.push([String(n), 'en'])
@@ -39,18 +70,21 @@ export function Hear({ say, n, secret, instruction }: { say: Say; n?: number; se
     if (session?.paused) return
     const t = setTimeout(play, 350)
     return () => clearTimeout(t)
-  }, [say.fil, n, lang, session?.paused])
+  }, [say.fil, n, lang, pair, session?.paused])
   // `secret`: the number is the answer to find, so it is heard but not shown.
   const tail = n === undefined || secret ? '' : ` ${n}`
   return (
     <div class="em-hear">
-      {instruction
+      {pair === 'ceb' || pair === 'en' ? <>
+        {pair === 'ceb' && translation((instruction ?? say).en) && <h3 lang="ceb">{translation((instruction ?? say).en)}{instruction ? '' : tail}</h3>}
+        <p lang="en" class="note">{(instruction ?? say).en}{instruction ? '' : tail}</p>
+      </> : instruction
         ? <h3>{tr(instruction.en, instruction.fil)}</h3>
         : <>
             <h3 lang="fil">{say.fil}{tail}</h3>
             {lang === 'en' && <p class="note">{say.en}{tail}</p>}
           </>}
-      <button class="btn alt em-again" onClick={play}><Ear /> {tr(session?.focus ? 'Hear it again' : 'Hear it again · Pakinggan muli', 'Pakinggan muli')}</button>
+      <button class="btn alt em-again" onClick={play}><Ear /> {tr(session?.focus || pair === 'ceb' || pair === 'en' ? 'Hear it again' : 'Hear it again · Pakinggan muli', 'Pakinggan muli')}</button>
     </div>
   )
 }
@@ -149,11 +183,13 @@ export const SHAPE_COLORS = ['#ffc233', '#f08a6c', '#6dc08b', '#e8a64a', '#d98bb
 /** The "Next" button at the end of a Learn step. */
 export function NextBtn({ ok, last, onClick }: { ok: boolean; last?: boolean; onClick: () => void }) {
   const { tr } = useCopy()
-  return <button class="btn next" disabled={!ok} onClick={onClick}>{last ? tr('Now you try · Ikaw naman', 'Ikaw naman') : tr('Next · Susunod', 'Susunod')}</button>
+  const pair = usePair()
+  return <button class="btn next" disabled={!ok} onClick={onClick}>{pair === 'ceb' || pair === 'en' ? (last ? 'Now you try' : 'Next') : last ? tr('Now you try · Ikaw naman', 'Ikaw naman') : tr('Next · Susunod', 'Susunod')}</button>
 }
 
 /** "Find all the red ones": a sorting game. Touch every one that fits; a wrong touch just wiggles. */
 export function FindAll({ say, items, onDone }: { say: Say; items: { key: string; el: JSX.Element; ok: boolean }[]; onDone: () => void }) {
+  const pair = usePair()
   const focusMode = useLessonSession()?.focus
   const [found, setFound] = useState<string[]>([])
   const [wrong, setWrong] = useState('')
@@ -167,8 +203,8 @@ export function FindAll({ say, items, onDone }: { say: Say; items: { key: string
           <button key={it.key + wrong} class={'em-pick' + (found.includes(it.key) ? ' on' : '') + (wrong === it.key ? ' wig' : '')} aria-pressed={found.includes(it.key)}
             onClick={() => {
               if (found.includes(it.key) || done) return
-              if (it.ok) { const f = [...found, it.key]; setFound(f); setWrong(''); if (!focusMode) speakAll([[f.length === need ? 'Magaling!' : 'Tama!', 'fil']]) }
-              else { setWrong(it.key); if (!focusMode) speakAll([['Subukan ulit.', 'fil']]) }
+              if (it.ok) { const f = [...found, it.key]; setFound(f); setWrong(''); if (!focusMode) speakAll(pair === 'ceb' || pair === 'en' ? [['Good job!', 'en']] : [[f.length === need ? 'Magaling!' : 'Tama!', 'fil']]) }
+              else { setWrong(it.key); if (!focusMode) speakAll(pair === 'ceb' || pair === 'en' ? [['Try again.', 'en']] : [['Subukan ulit.', 'fil']]) }
             }}>{it.el}</button>
         ))}
       </div>

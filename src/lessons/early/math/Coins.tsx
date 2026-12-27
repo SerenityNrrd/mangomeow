@@ -1,3 +1,4 @@
+import { useSay } from './kit'
 // Coins (Kindergarten): know the 1, 5, 10 and 20 piso coins, and find how much a few coins make by counting on
 // from the biggest. Coins are plain circles with their value, not copies of real coin designs.
 import { useState } from 'preact/hooks'
@@ -103,6 +104,7 @@ function CoinAsk({ item, mode }: { item: Item; mode: string }) {
 
 /** Touch each coin to hear its name, then count on with a few coins at the sari-sari store. */
 function CoinLearn({ content: k, focus, onDone }: { content: CoinContent; focus?: Item; onDone: () => void }) {
+  const speakPair = useSay()
   const f = focus?.data as Q | undefined
   const [heard, setHeard] = useState<number[]>([])
   const [step, setStep] = useState(0)
@@ -115,7 +117,7 @@ function CoinLearn({ content: k, focus, onDone }: { content: CoinContent; focus?
         <div class="em-coins">
           {k.coins.map(c => (
             <button key={c.v} class={'em-pick' + (heard.includes(c.v) || f?.coins[0] === c.v ? ' on' : '')} onClick={() => {
-              speakAll([[c.name.fil, 'fil'], [c.name.en, 'en']])
+              speakPair(c.name)
               if (!heard.includes(c.v)) setHeard([...heard, c.v])
             }}><Coin v={c.v} /></button>
           ))}

@@ -1,3 +1,5 @@
+import { translation, usePair } from '../../Guide'
+import { fill } from './talk'
 import { useCopy } from '../../../Language'
 // Shared pieces for the Grade 2 and 3 math engines: the question with its "Hear it" buttons,
 // answer choices built from common mistakes, base-ten blocks, arrays, plates of things and fractions.
@@ -23,10 +25,11 @@ const Speaker = () => (
 /** "Hear it" (English) and "Pakinggan" (Filipino) buttons for a line. */
 export function Hear({ line, label }: { line: Line; label?: string }) {
   const { tr, lang } = useCopy()
+  const pair = usePair()
   return (
     <div class="m23-hear">
       {(lang === 'en' || !line.hearFil) && <button class="pill" type="button" onClick={() => speakAll(line.hear)} aria-label={label ? tr(`Hear it: ${label}`, `Pakinggan ang ${label}`) : undefined}><Speaker /> {tr('Hear it', 'Pakinggan sa Ingles')}</button>}
-      {line.hearFil && <button class="pill" type="button" lang="fil" onClick={() => speakAll(line.hearFil!)}><Speaker /> Pakinggan</button>}
+      {(pair === 'default' || pair === 'fil') && line.hearFil && <button class="pill" type="button" lang="fil" onClick={() => speakAll(line.hearFil!)}><Speaker /> Pakinggan</button>}
     </div>
   )
 }
@@ -34,10 +37,18 @@ export function Hear({ line, label }: { line: Line; label?: string }) {
 /** The question: its words (English, then Filipino), the hear buttons, then whatever the engine draws. */
 export function Q({ line, children, big }: { line: Line; children?: ComponentChildren; big?: string }) {
   const { tr, lang } = useCopy()
+  const pair = usePair()
   return (
     <div class="m23-q">
+      {pair === 'ceb' && line.templates?.map(({text,vals}) => {
+        const template = translation(text)
+        if (!template) return null
+        const translated = Object.fromEntries(Object.entries(vals).map(([k,v]) => [k,typeof v === 'string' ? translation(v) ?? v : v]))
+        const sentence = fill(template,translated,'en').text
+        return /\{\w+\}/.test(sentence) ? null : <p lang="ceb">{sentence}</p>
+      })}
       <p class="m23-ask" lang={line.fil ? lang : 'en'}>{tr(line.en, line.fil ?? line.en)}</p>
-      {lang === 'en' && line.fil && <p class="m23-fil" lang="fil">{line.fil}</p>}
+      {(pair === 'default' || pair === 'fil') && lang === 'en' && line.fil && <p class="m23-fil" lang="fil">{line.fil}</p>}
       <Hear line={line} />
       {children}
       {big && <div class="eq m23-eq">{big}</div>}

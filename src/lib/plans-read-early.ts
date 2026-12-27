@@ -3,7 +3,7 @@
 // The five days follow the unit loop in the app with the young learners' names for its steps:
 // hear it (real things and voices), see it (pictures and cards), play it (practice), show me (the check), reteach and stretch.
 // Pre-K sessions are 10 to 15 minutes and play-based; Kindergarten sessions can run 20 to 30 minutes.
-import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS } from './mastery'
+import { PRACTICE_ITEMS, QUICK_CHECK, TEST_ITEMS, passOf } from './mastery'
 import { type Plan, type PlanDay } from './plans'
 import type { Skill } from './skills'
 
@@ -30,7 +30,7 @@ interface Parts {
 
 const young = (s: Skill) => s.stage !== 'k'
 const length = (s: Skill) => (young(s) ? 'Keep each session to 10 to 15 minutes, as play.' : 'A session of 20 to 30 minutes.')
-const quick = `Then the warm-up in the app: ${QUICK_CHECK} questions, played as a game while the grown-up watches. A child who gets all ${QUICK_CHECK} already knows this and can go to the stretch work.`
+const quick = `Play a ${QUICK_CHECK}-question warm-up game together. If the child is ready, try the lesson quiz first.`
 
 function plan(skill: Skill, p: Parts): Plan {
   const day = (title: string, s: Session, pre: string): PlanDay => ({
@@ -41,7 +41,7 @@ function plan(skill: Skill, p: Parts): Plan {
   return {
     area: p.area,
     competency: p.competency,
-    objectives: [...p.can, `Get every answer right in two different "Show me" rounds.`],
+    objectives: [...p.can, `Answer at least ${passOf(TEST_ITEMS)} of ${TEST_ITEMS} questions correctly in one lesson quiz.`],
     days: [
       day('Hear it', p.hear, `${length(skill)} ${p.warm} ${quick}`),
       day('See it', p.see, 'Play yesterday\'s game once more, quickly. Praise every try.'),
@@ -61,24 +61,24 @@ function plan(skill: Skill, p: Parts): Plan {
         title: 'Show me',
         pre: 'A favourite game from this week first. Tell the child it is a chance to show what they know, not a test to worry about.',
         flow: [
-          `You do: the "Show me" round in the app, ${TEST_ITEMS} new questions with no hints. The child answers alone; the grown-up watches and does not point. No device: ask the same kind of questions with the cards.`,
+          `You do: the lesson quiz in the app, ${TEST_ITEMS} new questions with no hints. The child answers alone; the grown-up watches and does not point. No device: ask the same kind of questions with the cards.`,
           `You do, one child at a time: ${p.oral}`,
           'Close: a song, a clap game or a story, whatever the child enjoys most.',
         ],
-        resources: ['MangoMeow "Show me" round (works with no signal once the weekly pack is saved)', 'Printed worksheet and answer key for a child with no device', 'The cards from Day 2'],
-        check: `Record a perfect round only for ${TEST_ITEMS} of ${TEST_ITEMS}. Note missed questions. Two different perfect rounds open the next unit.`,
+        resources: ['MangoMeow lesson quiz (works with no signal once the weekly pack is saved)', 'Printed worksheet and answer key for a child with no device', 'The cards from Day 2'],
+        check: `A score of ${passOf(TEST_ITEMS)} out of ${TEST_ITEMS} or higher completes the lesson. Note what to practice.`,
       },
       {
         title: 'Reteach and stretch',
         pre: 'Start with something the child can already do, so they begin with a win.',
         flow: [
-          `I do, with a child below ${TEST_ITEMS}: go back to ${p.objects}, using the very items they missed. In the app, "Review mistakes" starts with a missed question.`,
-          'We do: play the Day 3 game together, then the child tries the "Show me" round again. It has new questions every time.',
-          `You do, after two perfect rounds: ${p.stretch}`,
+          `I do, with a child below ${passOf(TEST_ITEMS)}: go back to ${p.objects}, using the very items they missed. In the app, "Review mistakes" starts with a missed question.`,
+          'We do: play the Day 3 game together, then the child tries the lesson quiz again. It has new questions every time.',
+          `You do, after passing: ${p.stretch}`,
           'Close: the child says or shows one thing they can do now that they could not do on Day 1.',
         ],
         resources: ['The missed items from Day 4', p.objects.charAt(0).toUpperCase() + p.objects.slice(1), 'A fresh worksheet (each print has new questions)'],
-        check: `A child with fewer than two perfect rounds keeps playing this lesson next week, with no hurry. Children learn this at different speeds, and the app gives new questions every round.`,
+        check: `A child who needs more practice keeps playing this lesson next week, with no hurry. Children learn this at different speeds, and the app gives new questions every round.`,
       },
     ],
     integration: p.integration,

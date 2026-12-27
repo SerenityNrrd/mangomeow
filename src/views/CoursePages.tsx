@@ -1,3 +1,4 @@
+import { GuideSettings } from '../lessons/Guide'
 import { SyncStatus } from './ProgressSync'
 import { TimeNote } from './LearningBreak'
 import { useState } from 'preact/hooks'
@@ -6,7 +7,7 @@ import { Link } from '../Link'
 import { Icon } from '../Sketch'
 import { HelperButton } from '../Helpers'
 import { courseProgress } from '../lib/course-progress'
-import { getAnswers, getTests, learnerStage, type Learner } from '../lib/store'
+import { getAnswers, getLessonSteps, learnerStage, type Learner } from '../lib/store'
 import { skillById, STAGES, type Stage, type Subject } from '../lib/skills'
 import { sizesFor } from '../lib/mastery'
 import { canHear, voiceOn } from '../lib/listen'
@@ -66,6 +67,7 @@ export function CourseAccount({ learner, focus, toggle }: FocusOptions & { learn
     : tr('Saved in this browser', 'Naka-save sa browser na ito')
   return <div class="course-detail">
     <h1>{tr('My account', 'Aking account')}</h1>
+    <GuideSettings key={learner.id} id={learner.id} />
     <div class="course-profile">
       <HelperButton dashboard />
       <div><b>{learner.nickname}</b><span>{gradeName(stage)}</span><span>{status}</span></div>
@@ -95,12 +97,12 @@ export function ProgressPage({ stage, picked, onStart }: {
   const { tr, gradeName, lang, skillTitle } = useCopy()
   const [level, setLevel] = useState(stage)
   const [subject, setSubject] = useState(picked)
-  const { subjects, total, finished, last } = courseProgress(level, getTests(), getAnswers())
+  const { subjects, total, finished, last } = courseProgress(level, getLessonSteps(), getAnswers())
   const active = subjects.find(s => s.subject === subject) ?? subjects[0]
   const titles = { math: tr('Math', 'Matematika'), fil: 'Filipino', read: tr('English', 'Ingles'), sci: tr('Science', 'Agham') }
   const recorded = last && skillById(last.skill)
   const date = (time: number) => new Date(time).toLocaleDateString(lang === 'fil' ? 'fil-PH' : 'en-PH', { month: 'short', day: 'numeric', year: 'numeric' })
-  const label = tr(`${finished} of ${total} units complete`, `${finished} sa ${total} aralin ang tapos na`)
+  const label = tr(`${finished} of ${total} lessons complete`, `${finished} sa ${total} aralin ang tapos na`)
   return <div class="course-detail tracker">
     <div class="tracker-head">
       <h1>{tr('My progress', 'Aking pag-unlad')}</h1>
@@ -122,18 +124,17 @@ export function ProgressPage({ stage, picked, onStart }: {
         {titles[group.subject]} <span>{group.finished}/{group.rows.length}</span>
       </button>)}
     </div>
-    <p class="note">{tr('Score 100% on two different unit tests to unlock the next unit. Accuracy uses your last ' + sizesFor(level).test + ' scored answers per unit, or fewer if you just started.', 'Kumuha ng 100% sa dalawang magkaibang pagsusulit upang mabuksan ang susunod na aralin. Batay ang porsiyento sa hanggang ' + sizesFor(level).test + ' pinakahuling sagot na may iskor bawat aralin.')}</p>
+    <p class="note">{tr('Pass each lesson quiz once with at least 80%. Finish every subject to move up. Accuracy uses your last ' + sizesFor(level).test + ' scored answers per unit, or fewer if you just started.', 'Kumuha ng 80% o higit pa sa bawat pagsusulit. Tapusin ang lahat ng asignatura para umakyat ng baitang. Batay ang porsiyento sa hanggang ' + sizesFor(level).test + ' pinakahuling sagot na may iskor bawat aralin.')}</p>
     {active && <ol class="tracker-list" aria-label={titles[active.subject]}>
-      {active.rows.map(({ skill, perfect, accuracy, done, available }, i) => <li key={skill.id}>
+      {active.rows.map(({ skill, step, accuracy, done, missing }, i) => <li key={skill.id}>
         <span class={'unit-number' + (done ? ' complete' : '')} aria-hidden="true">{done ? <Icon n="check"/> : i + 1}</span>
         <div>
           <b>{skillTitle(skill)}</b>
-          <span>{done ? tr('Complete', 'Tapos na') : available ? tr('Current unit', 'Kasalukuyang aralin') : tr('Locked', 'Naka-lock')}</span>
-          {(done || available || accuracy !== undefined || perfect > 0) && <span>
-            {tr('Perfect tests', 'Perpektong pagsusulit')} {perfect}/2 · {accuracy === undefined ? tr('No score yet', 'Wala pang iskor') : tr(`${accuracy}% accuracy`, `${accuracy}% tama`)}
-          </span>}
+          <span>{done ? tr('Complete', 'Tapos na') : missing.length ? tr('Finish first · ', 'Tapusin muna · ') + missing.map(skillTitle).join(' · ')
+            : step === 'learn' ? tr('Take the lesson first', 'Mag-aral muna') : step === 'ready' ? tr('Ready for the quiz', 'Handa na sa pagsusulit') : tr('Open', 'Bukas')}</span>
+          {accuracy !== undefined && <span>{tr(`${accuracy}% accuracy`, `${accuracy}% tama`)}</span>}
         </div>
-        {available && stage === level && <button class="btn" onClick={() => onStart(skill.id, skill.subject)}>{tr('Open lesson', 'Buksan ang aralin')}</button>}
+        {!missing.length && stage === level && <button class="btn" onClick={() => onStart(skill.id, skill.subject)}>{done ? tr('Review lesson', 'Balikan ang aralin') : tr('Open lesson', 'Buksan ang aralin')}<span class="visually-hidden"> · {skillTitle(skill)}</span></button>}
       </li>)}
     </ol>}
     <DeviceNote />

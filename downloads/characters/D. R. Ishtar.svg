@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" class="sketch sketch-ishtar">
+<title>D. R. Ishtar — Science teacher</title>
+<desc>A smiling silver tabby with a white beard and sunglasses on his head holds an egg protected by a braced craft-stick frame and a striped parachute. His gray T-shirt has the Alaska Great Lakes environmental awareness design in red.</desc>
+<g class="helper-pose" fill="none" stroke="#201c19" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Striped tail, feet and shorts -->
+ <g class="helper-tail" transform-origin="219 233">
+  <path fill="#abb5c0" d="M207 213C253 242 263 215 262 199C261 171 291 174 291 200C291 251 249 268 203 240Z"/>
+  <path fill="#fffdf4" d="M262 200C261 171 291 174 291 200L287 208L281 201L277 208L272 201L267 205Z"/>
+  <path fill="#657586" stroke="none" d="M260 212Q273 222 286 221L283 230Q270 232 255 221ZM246 226Q249 237 259 249L250 252Q240 246 237 228Z"/>
+ </g>
+ <path fill="#afb9c2" d="M111 238L110 268H141L148 238ZM173 240L181 267H212L208 235Z"/>
+ <path fill="#fffcf3" d="M109 250L145 253L142 269L108 267ZM176 251L211 247L214 267L180 269Z"/>
+ <path stroke="#bf2737" stroke-width="3" d="M111 257L141 259M181 258L209 254"/>
+ <path fill="#c83039" d="M105 263L112 259Q128 259 143 265L142 284L77 283Q76 266 105 263ZM179 267L204 258Q213 256 217 262Q240 263 245 280Q221 291 179 285Z"/>
+ <path fill="#fffdf3" stroke-width="2.3" d="M77 280Q79 267 99 264Q105 272 104 282ZM222 264Q241 266 245 279L218 284Q217 271 222 264Z"/>
+ <path fill="#fffdf3" d="M76 278Q108 284 143 278L143 288Q106 293 75 286ZM178 279Q215 282 245 275L247 284Q220 293 178 288Z"/>
+ <path stroke="#fffce9" stroke-width="3.1" d="M106 264L114 272M117 263L125 271M196 271L204 263M206 271L215 263"/>
+ <path fill="#31435e" d="M101 207L96 245Q114 252 149 253L160 235L172 253Q203 252 225 244L219 205Z"/>
+ <path stroke="#7d93a8" stroke-width="2.9" d="M103 241L143 247M177 247L216 240"/>
+ <path stroke-width="1.9" d="M157 219L157 232M111 221L101 230M207 221L221 230"/>
+ <!-- Upper arms, charcoal ribbing and red sleeve piping -->
+ <path fill="#b4bec7" d="M76 139Q62 144 49 132L25 141Q35 199 97 164Z"/>
+ <path fill="#667789" stroke="none" d="M43 170L52 157L50 174ZM56 176L61 162L64 175Z"/>
+ <path fill="#b4bec7" d="M248 142Q279 181 232 202L217 183L232 170L222 151Z"/>
+ <path fill="#667789" stroke="none" d="M252 150L239 162L256 157ZM258 163L242 169L258 171Z"/>
+ <path fill="#dfe1e2" d="M122 113C96 112 79 122 64 144L86 169L102 159Q93 196 92 219Q160 234 228 219Q226 182 218 155L230 168L258 150Q242 116 200 112Z"/>
+ <path fill="#b8c1c9" stroke="none" d="M103 155L109 148L106 185L99 206L109 213L94 216Q96 189 103 155M215 148L217 157Q224 189 226 216L215 218L218 204L211 169ZM77 157L87 166L103 155L96 155L86 159ZM220 155L230 166L250 154L229 159Z"/>
+ <path stroke-width="2" d="M102 159L104 148M219 157L216 147"/>
+ <path stroke="#bc2535" stroke-width="4.4" d="M71 139L91 160M228 160L251 145"/>
+ <path stroke="#faffff" stroke-width="2.1" d="M74 136L92 155M227 155L249 141"/>
+ <path fill="#af2634" stroke-width="2.1" d="M122 112C136 153 186 152 200 112L189 105L131 106Z"/>
+ <path stroke="#9da7af" stroke-width="1.8" d="M98 214L110 216M211 216L222 214"/>
+ <!-- Red screen print from the reference T-shirt. All lettering is vector. -->
+ <g transform="translate(110 142.3) scale(.099 .096)">
+  <g id="ishtar-shirt-art" fill="none" stroke="#ac1928" stroke-linejoin="round" stroke-linecap="round">
+ <!-- Alaska and the Great Lakes, joined by the bridge -->
+ <circle cx="638" cy="359" r="322" stroke-width="11"/>
+ <g stroke-width="1.65"><path transform="translate(410.851 222.515) rotate(-59) scale(7.8) translate(-4 -5)" d="M0 10L4 0 8 10M1.7 6.4H6.3"/><path transform="translate(484.49 142.991) rotate(-35.4) scale(7.8) translate(-3.5 -5)" d="M0 0V10H7"/><path transform="translate(583.809 99.6) rotate(-11.8) scale(7.8) translate(-4 -5)" d="M0 10L4 0 8 10M1.7 6.4H6.3"/><path transform="translate(692.191 99.6) rotate(11.8) scale(7.8) translate(-4 -5)" d="M7.4 1.3C4.7 -1.1 .2 -.1 .2 2.5C.2 5.9 7.6 4.1 7.6 7.5C7.6 10.5 2.4 10.9 0 8.4"/><path transform="translate(791.51 142.991) rotate(35.4) scale(7.8) translate(-4 -5)" d="M0 0V10M7.5 0L0 6.4M3.2 3.8L8 10"/><path transform="translate(865.149 222.515) rotate(59) scale(7.8) translate(-4 -5)" d="M0 10L4 0 8 10M1.7 6.4H6.3"/></g>
+ <g stroke-width="1.65"><path transform="translate(406.067 506.757) rotate(57.5) scale(5.1) translate(-4 -5)" d="M7.7 1.6C4.5 -1.8 0 .2 0 5C0 9.8 4.5 11.3 8 8.5V5.5H4.8"/><path transform="translate(440.182 550.031) rotate(46) scale(5.1) translate(-4 -5)" d="M0 10V0H4.5C9 0 9 5.6 4.5 5.6H0M4 5.6L8 10"/><path transform="translate(482.238 585.635) rotate(34.5) scale(5.1) translate(-3.5 -5)" d="M7 0H0V10H7M0 4.9H6"/><path transform="translate(530.549 612.139) rotate(23) scale(5.1) translate(-4 -5)" d="M0 10L4 0 8 10M1.7 6.4H6.3"/><path transform="translate(583.174 628.479) rotate(11.5) scale(5.1) translate(-4.1 -5)" d="M0 0H8.2M4.1 0V10"/><path transform="translate(692.826 628.479) rotate(-11.5) scale(5.1) translate(-3.5 -5)" d="M0 0V10H7"/><path transform="translate(745.451 612.139) rotate(-23) scale(5.1) translate(-4 -5)" d="M0 10L4 0 8 10M1.7 6.4H6.3"/><path transform="translate(793.762 585.635) rotate(-34.5) scale(5.1) translate(-4 -5)" d="M0 0V10M7.5 0L0 6.4M3.2 3.8L8 10"/><path transform="translate(835.818 550.031) rotate(-46) scale(5.1) translate(-3.5 -5)" d="M7 0H0V10H7M0 4.9H6"/><path transform="translate(869.933 506.757) rotate(-57.5) scale(5.1) translate(-4 -5)" d="M7.4 1.3C4.7 -1.1 .2 -.1 .2 2.5C.2 5.9 7.6 4.1 7.6 7.5C7.6 10.5 2.4 10.9 0 8.4"/></g>
+ <g transform="translate(84 44) scale(.87)" stroke-width="7.1">
+ <path d="M553 342L553 259L519 247L496 222L482 230L475 219L457 230L449 245L426 247L437 261L421 274L404 269L393 284L409 302L432 297L442 309L431 325L415 317L400 328L407 345L428 350L423 361L400 356L387 381L401 391L415 381L432 393L423 414L441 423L470 403L472 412L453 431L427 441L404 467L370 481L390 483L426 466L461 451L488 429L504 405L508 425L523 401L540 405L552 394L554 414L577 419L590 429L598 446L617 452L637 479L649 471L636 453L620 448L611 429L599 428L598 410L579 402L553 390Z"/>
+ <path d="M381 370l-10 -7M374 318l6 8M488 436l-9 11M423 275L451 271M457 352l12 -9" stroke-width="7.5"/>
+ <path d="M698 282L717 274L741 248L753 245L761 257L795 260L802 272L777 275L758 289L743 293L742 285L721 296L709 289L686 311L664 312L672 299Z"/>
+ <path d="M724 321L739 307L761 304L764 319L753 335L759 352L750 373L758 396L748 407L735 400L730 379L734 356L725 339Z"/>
+ <path d="M776 296L785 303L799 293L816 297L827 318L838 322L837 341L820 347L804 341L792 320L790 344L779 342L786 318Z"/>
+ <path d="M812 380L828 364L842 365L863 350L889 345L876 358L862 371L840 376L827 390L811 391Z"/>
+ <path d="M884 321L901 312L919 293L938 299L925 307L922 322L900 329L876 337Z"/>
+ <path d="M550 347Q633 315 733 347M591 333V305M692 335V306M553 347L591 309Q642 347 692 309L731 347M591 333V395M692 335V395" stroke-width="8"/>
+ <path d="M612 322V332M632 326V331M650 326V331M670 322V332" stroke-width="4"/>
+ </g>
+ <!-- Bearded, bandanna-wearing figure with a fish tail and miniature globe -->
+ <g stroke-width="9">
+ <path d="M108 470Q117 548 164 620Q182 656 137 692Q96 719 56 703Q84 752 159 728L201 710Q266 733 313 694Q281 708 254 685Q209 656 229 611L295 456"/>
+ <path d="M77 715Q131 740 177 687M96 715Q157 719 174 667M119 709Q157 693 171 644M201 710Q179 698 176 667M190 657Q220 703 284 705M203 650Q239 693 264 688M214 635Q227 662 254 681" stroke-width="4.5"/>
+ <path d="M143 157Q82 175 56 214L24 230L13 279L65 312L59 470Q111 464 154 479Q205 493 292 464L305 436Q266 326 313 231L352 174L314 143"/>
+ <path d="M40 300Q-5 339 64 363M22 313L63 340M55 305L63 277M39 274L66 284M70 229L54 228M290 461L285 441L264 447M87 438L66 436" stroke-width="6.3"/>
+ <path d="M130 102Q88 163 137 198Q207 253 281 200Q320 170 318 116L301 68L138 81Z"/>
+ <path d="M122 120L145 129L139 113L158 120L152 107M320 111L297 124L308 104L284 112M137 169Q152 150 194 148L204 141L230 147L246 140L282 145L301 166Q266 151 246 166Q214 179 178 162Z" stroke-width="6.5"/>
+ <path d="M173 164Q214 202 258 161M183 196L194 205M205 201L216 211M252 193L245 202M285 165L284 176M149 175L157 184" stroke-width="5.4"/>
+ <path d="M144 72Q150 46 180 33L192 15L207 22L222 10L236 20L253 14L270 27Q305 26 313 56L340 93L300 83Q222 58 128 79Z"/>
+ <path d="M158 62L180 46L193 52M203 48L211 31L229 36M253 33L269 46L251 57L267 57M298 56L290 68M176 27L189 30M221 52L230 60M320 79L353 67L345 81L366 92L336 95" stroke-width="6.5"/>
+ <path fill="#ac1928" d="M124 79Q169 69 207 83L221 92L238 86Q287 84 327 101L316 128Q310 147 267 135Q239 126 238 104L210 102Q199 134 162 126Q125 125 124 79Z" stroke-width="5"/>
+ <path d="M207 111L196 131L232 137" stroke-width="6"/>
+ <g stroke="none" fill="#dfe1e2"><path d="M147 115L172 86L185 88L162 116ZM253 126L273 100L285 101L265 129Z"/></g>
+ <circle cx="184" cy="345" r="78" stroke-width="6.7"/>
+ <path d="M136 304Q185 266 232 311M138 386Q189 426 235 385M134 348L146 338L139 329L149 332L160 321L172 332L170 358L181 371L161 359L134 371L151 351ZM172 346Q191 337 205 346M200 336L219 321L222 330L207 337L212 353L213 361L207 366L206 349M220 342L229 336L237 345L227 354L231 355L218 359Z" stroke-width="4.8"/>
+ <path stroke-width="5.5" d="M137 493l11 8l11 -6M176 513l12 7l10 -9M224 490l9 7l13 -5M152 531l10 7l9 -6M222 534l8 5l11 -6M186 555l10 5l10 -7M164 576l9 8l8 -5M210 589l6 6l8 -6M192 612l7 7l7 -7"/>
+ </g>
+ <g transform="translate(343 701) scale(2.823 2.8)" stroke-width="2.25"><path transform="translate(0 0)" d="M0 10V0H4.3C8.6 0 8.6 5 4.3 5H0H4.7C9 5 9 10 4.7 10Z"/><path transform="translate(11.35 0)" d="M0 10V0H4.5C9 0 9 5.6 4.5 5.6H0M4 5.6L8 10"/><path transform="translate(22.7 0)" d="M0 0V10"/><path transform="translate(26.05 0)" d="M0 0H3C9.5 0 9.5 10 3 10H0Z"/><path transform="translate(37.4 0)" d="M7.7 1.6C4.5 -1.8 0 .2 0 5C0 9.8 4.5 11.3 8 8.5V5.5H4.8"/><path transform="translate(48.75 0)" d="M0 0V10"/><path transform="translate(52.1 0)" d="M0 10V0L8 10V0"/><path transform="translate(63.45 0)" d="M7.7 1.6C4.5 -1.8 0 .2 0 5C0 9.8 4.5 11.3 8 8.5V5.5H4.8"/><path transform="translate(82.15 0)" d="M0 0H8.2M4.1 0V10"/><path transform="translate(93.7 0)" d="M0 0V10M8 0V10M0 5H8"/><path transform="translate(105.05 0)" d="M7 0H0V10H7M0 4.9H6"/><path transform="translate(122.75 0)" d="M7.7 1.5C5.2 -1.3 0 -.4 0 5S5.2 11.3 7.7 8.5"/><path transform="translate(134.1 0)" d="M4.2 0C9.9 0 9.9 10 4.2 10C-1.5 10 -1.5 0 4.2 0Z"/><path transform="translate(145.85 0)" d="M0 0V6C0 11.4 8 11.4 8 6V0"/><path transform="translate(157.2 0)" d="M0 10V0L8 10V0"/><path transform="translate(168.55 0)" d="M0 0H8.2M4.1 0V10"/><path transform="translate(180.1 0)" d="M0 10V0H4.5C9 0 9 5.6 4.5 5.6H0M4 5.6L8 10"/><path transform="translate(191.45 0)" d="M0 0L4 5.1 8 0M4 5.1V10"/></g>
+ <g transform="translate(201 754) scale(2.71 2.8)" stroke-width="2.25"><path transform="translate(0 0)" d="M7 0H0V10M0 4.9H6"/><path transform="translate(10.35 0)" d="M4.2 0C9.9 0 9.9 10 4.2 10C-1.5 10 -1.5 0 4.2 0Z"/><path transform="translate(22.1 0)" d="M0 10V0H4.5C9 0 9 5.6 4.5 5.6H0M4 5.6L8 10"/><path transform="translate(40.8 0)" d="M7 0H0V10H7M0 4.9H6"/><path transform="translate(51.15 0)" d="M0 10V0L8 10V0"/><path transform="translate(62.5 0)" d="M0 0L4 10 8 0"/><path transform="translate(73.85 0)" d="M0 0V10"/><path transform="translate(77.2 0)" d="M0 10V0H4.5C9 0 9 5.6 4.5 5.6H0M4 5.6L8 10"/><path transform="translate(88.55 0)" d="M4.2 0C9.9 0 9.9 10 4.2 10C-1.5 10 -1.5 0 4.2 0Z"/><path transform="translate(100.3 0)" d="M0 10V0L8 10V0"/><path transform="translate(111.65 0)" d="M0 10V0L4.7 7 9.4 0V10"/><path transform="translate(124.4 0)" d="M7 0H0V10H7M0 4.9H6"/><path transform="translate(134.75 0)" d="M0 10V0L8 10V0"/><path transform="translate(146.1 0)" d="M0 0H8.2M4.1 0V10"/><path transform="translate(157.65 0)" d="M0 10L4 0 8 10M1.7 6.4H6.3"/><path transform="translate(169 0)" d="M0 0V10H7"/><path transform="translate(186.7 0)" d="M0 10L4 0 8 10M1.7 6.4H6.3"/><path transform="translate(198.05 0)" d="M0 0L2.9 10 6 2.3 9.1 10 12 0"/><path transform="translate(213.4 0)" d="M0 10L4 0 8 10M1.7 6.4H6.3"/><path transform="translate(224.75 0)" d="M0 10V0H4.5C9 0 9 5.6 4.5 5.6H0M4 5.6L8 10"/><path transform="translate(236.1 0)" d="M7 0H0V10H7M0 4.9H6"/><path transform="translate(246.45 0)" d="M0 10V0L8 10V0"/><path transform="translate(257.8 0)" d="M7 0H0V10H7M0 4.9H6"/><path transform="translate(268.15 0)" d="M7.4 1.3C4.7 -1.1 .2 -.1 .2 2.5C.2 5.9 7.6 4.1 7.6 7.5C7.6 10.5 2.4 10.9 0 8.4"/><path transform="translate(279.5 0)" d="M7.4 1.3C4.7 -1.1 .2 -.1 .2 2.5C.2 5.9 7.6 4.1 7.6 7.5C7.6 10.5 2.4 10.9 0 8.4"/></g>
+</g>
+ </g>
+ <!-- Paw on hip -->
+ <g fill="#fff8e9" transform="translate(2 0)">
+  <path d="M238 176Q230 168 219 173Q209 175 212 184Q207 191 215 195C215 202 224 205 230 201Q242 201 243 189Q245 182 238 176Z"/>
+  <path stroke-width="2.15" d="M212 184L221 181M215 195L223 190"/>
+ </g>
+ <!-- Egg-drop challenge: a parachute, craft-stick trusses and a padded cradle. -->
+ <g id="ishtar-egg-drop" transform-origin="72 160">
+  <path fill="#fff8e9" d="M28 147Q17 143 19 133Q12 123 22 118L61 118Q70 118 67 128Q64 149 48 151Q38 153 28 147Z"/>
+  <g id="ishtar-parachute">
+   <path stroke-width="1.95" d="M8 43L14 64L24 41M59 37L67 64L75 36"/>
+   <g transform="translate(.4 0) scale(.91 1) rotate(-6 45 39)">
+    <path fill="#28b9b2" d="M8 40C9 22 24 8 45 8S81 20 82 40Q74 33 64 40Q56 30 45 39Q35 30 26 40Q17 33 8 40Z"/>
+    <path fill="#ffcb4b" stroke-width="1.9" d="M26 40Q27 14 45 8Q62 13 64 40Q56 30 45 39Q35 30 26 40Z"/>
+    <path stroke-width="1.7" d="M45 8Q43 20 45 39"/>
+    <path stroke="#e2fff1" stroke-width="2.6" d="M16 29Q19 22 26 18"/>
+   </g>
+  </g>
+  <g id="ishtar-frame" stroke-width="2.15">
+   <!-- The two rear braces meet the sling behind the egg. -->
+   <path fill="#d8974b" d="M13 63L17 60L49 95L44 99Z"/>
+   <path fill="#efb35d" d="M65 60L69 64L37 99L32 95Z"/>
+   <path fill="#ffda8b" d="M12 63H18V121H12ZM63 63H69V121H63Z"/>
+   <rect x="9" y="59" width="63" height="6.5" rx="3.2" fill="#ffd589"/>
+   <path fill="#118d94" d="M17 87Q39 111 64 87L60 108Q40 126 21 108Z"/>
+   <g id="ishtar-egg">
+    <path fill="#fff7df" stroke-width="2.6" d="M40.5 70C31.8 70 24 87 24 95C24 106 31 112 40.5 112S57 106 57 95C57 87 49.2 70 40.5 70Z"/>
+    <path fill="#f2c782" stroke="none" d="M50 79C55 89 48 103 36 103Q29 103 26 99Q29 111 41 110C56 110 61 95 50 79Z"/>
+    <path stroke="#fff" stroke-width="3.4" d="M37 78Q33 81 32 86"/>
+    <path stroke="#c88d52" stroke-width="2.1" d="M44 81h.1M48 86h.1M43 88h.1"/>
+   </g>
+   <path fill="#43cec2" d="M17 93Q39 114 64 93L59 108Q40 124 22 108Z"/>
+   <path fill="#ffda8b" d="M11 91L15 87L37 118L32 122ZM70 91L66 87L44 118L49 122Z"/>
+   <rect x="8.5" y="116" width="64" height="8" rx="3.7" fill="#ffcb73"/>
+   <path stroke-width="1.6" fill="#ce3540" d="M10 63L18 57L21 62L13 68ZM61 62L64 57L72 63L69 68ZM9 115H19V125H9ZM62 115H72V125H62Z"/>
+  </g>
+  <path fill="#fff8e9" d="M25 137Q17 127 24 122Q31 119 37 130C38 120 49 119 52 127C58 118 69 125 65 135Q61 148 48 151"/><path fill="#fff8e9" stroke-width="2.4" d="M25 144Q12 138 16 126Q19 120 24 123L29 132"/>
+  <path stroke-width="2.15" d="M37 130L39 137M52 127L51 135"/>
+ </g>
+ <!-- Same ear and cheek contour, eye layout and neck pivot as the other cats. -->
+ <g class="helper-head" transform-origin="161 119">
+  <g transform="translate(41 -14) scale(1.12 1.015) rotate(-3 107 87)" stroke-width="2.5">
+   <path fill="#b4bec7" d="M63 66Q45 44 38 31Q51 32 76 41Q86 34 103 32L96 38Q107 31 126 30L111 40L126 39L118 44L130 45Q143 40 172 38L152 69Q169 77 161 100L182 114L163 109L172 117L162 116L165 124Q142 118 119 139Q107 151 96 137Q83 119 52 118L55 114L33 123L47 108L33 111L50 99L46 96L52 86L47 87L57 74Z"/>
+   <path fill="#ff9573" stroke-width="1.6" d="M49 43Q61 45 74 49Q65 52 62 62ZM140 56L162 45L151 65Q148 57 140 56Z"/>
+   <path fill="#657587" stroke="none" d="M85 46Q92 47 98 61Q88 56 85 46M100 44L111 46Q109 54 105 61Q101 54 100 44M117 49L125 48Q122 55 113 60ZM51 105L64 108L47 109ZM157 105L169 109L156 109ZM51 87L62 90L50 93ZM161 84L151 88L161 91Z"/>
+   <!-- White hair and sunglasses -->
+   <path fill="#fffdf5" d="M58 74L62 57L56 60Q59 43 72 38L67 34Q76 34 84 29L81 25L98 27Q118 20 137 34L142 31L142 37Q153 43 157 63L152 59L153 75Q148 69 144 57L142 61Q139 55 132 53L134 58Q118 54 114 49L116 55Q105 54 100 48L97 57L93 52L87 56L88 51Q75 52 68 63L67 58Z"/>
+   <path stroke="#bcc6d0" stroke-width="2.4" d="M66 49L73 45M69 54L77 49M86 47L84 49M128 49L132 50M142 45L148 53M99 39L106 44"/>
+   <g transform="rotate(5 107 36)">
+    <path stroke-width="3.8" d="M65 29Q103 24 147 32M64 30L60 40M148 32L155 43"/>
+    <path fill="#2f394a" d="M69 27Q83 23 99 27Q106 28 100 37Q91 52 75 41Q69 38 69 27ZM114 27Q133 24 146 30Q142 48 127 45Q114 44 111 32Z"/>
+    <path fill="#61788b" stroke="none" d="M73 29Q82 27 94 28L82 42Q73 38 73 29M116 29L133 29L122 42Q116 38 114 32Z"/>
+    <path stroke="#ecfff8" stroke-width="2.3" d="M83 30L77 36M90 30L82 39M125 31L119 37M133 31L124 40"/>
+    <path stroke-width="3.6" d="M103 30Q107 28 112 31"/>
+   </g>
+   <!-- Eyebrows, white beard and smile -->
+   <path fill="#fffdf5" stroke-width="1.9" d="M70 67Q78 57 89 60Q94 61 92 66L86 65L87 67Q78 64 70 67ZM121 66Q120 61 126 60Q136 59 141 66Q132 63 128 67L128 65Z"/>
+   <path fill="#fffdf5" d="M57 96Q71 105 84 103Q104 91 125 101L141 104L154 95L153 108L159 107Q157 121 146 127L150 128L135 135L138 139L123 142L125 146L108 150L97 148L97 152L82 143L82 146L71 136L66 137L62 127L57 129L58 120L52 120Q59 112 57 96Z"/>
+   <path fill="#dae1e6" stroke="none" d="M57 117Q65 113 65 108L68 119L70 114L78 130L78 125L89 139L88 134L100 143L100 139Q114 147 125 137L124 140Q134 133 139 124L140 128Q150 118 153 110L157 109Q154 120 143 126L147 128L132 134L135 138L119 141L122 145L108 148L95 146L96 149L79 140L80 143L71 134L67 135L61 123L59 126L60 118Z"/>
+   <g transform="translate(0 0)">
+ <g class="helper-eyes">
+  <ellipse fill="#fffdf6" cx="81" cy="86" rx="17" ry="16.3"/>
+  <circle fill="#ab6737" stroke-width="1.6" cx="83" cy="87" r="13"/>
+  <g stroke="none"><circle cx="83" cy="87" r="8.6" fill="#201c19"/>
+   <circle cx="80" cy="83" r="3.4" fill="white"/>
+   <circle cx="87" cy="90" r="1.4" fill="white"/>
+  </g>
+ </g>
+</g>
+   <g transform="translate(214 0) scale(-1 1)">
+ <g class="helper-eyes">
+  <ellipse fill="#fffdf6" cx="81" cy="86" rx="17" ry="16.3"/>
+  <circle fill="#ab6737" stroke-width="1.6" cx="83" cy="87" r="13"/>
+  <g stroke="none"><circle cx="83" cy="87" r="8.6" fill="#201c19"/>
+   <circle cx="86" cy="83" r="3.4" fill="white"/>
+   <circle cx="79" cy="90" r="1.4" fill="white"/>
+  </g>
+ </g>
+</g>
+   <path fill="#672d2b" stroke-width="1.9" d="M90 113Q103 120 123 113Q121 130 107 130Q96 130 90 113Z"/>
+   <path fill="#ff9983" stroke-width="1.35" d="M97 125Q107 118 117 125Q108 135 97 125Z"/>
+   <path fill="#fff3d5" stroke-width="1.85" d="M106 106C94 95 86 106 74 114Q81 116 89 114L85 118Q99 122 106 111Q113 122 126 118L124 115Q131 117 139 114C124 109 122 97 106 106Z"/>
+   <g fill="#a65d2d" stroke="none">
+    <circle cx="93" cy="107" r="1.15"/><circle cx="89" cy="110.5" r="1.15"/><circle cx="96" cy="111.4" r="1.15"/>
+    <circle cx="119" cy="107" r="1.15"/><circle cx="123" cy="110.5" r="1.15"/><circle cx="116" cy="111.4" r="1.15"/>
+   </g>
+   <path fill="#201c19" stroke-width="1.4" d="M100 101Q105 103 111 101L106 108Z"/>
+   <path stroke="#8798a2" stroke-width="2.15" d="M74 121L79 126M84 126L88 131M133 125L138 121M103 136L107 139L111 136"/>
+  </g>
+ </g>
+</g>
+</svg>

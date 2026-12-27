@@ -32,7 +32,7 @@ export type Level = 'none' | 'learning' | 'passed' | 'mastered'
 export const level = (pct: number | undefined): Level =>
   !pct ? 'none' : pct >= MASTERED ? 'mastered' : pct >= PASS ? 'passed' : 'learning'
 
-// The unit loop (docs/CURRICULUM.md, "Mastery model"): quick check, learn, practice, unit test.
+// The unit loop (docs/CURRICULUM.md, "Mastery model"): learn, practice, quiz, with a quiz-first option.
 // Accuracy includes quick checks, unit tests, mixed tests and reviews.
 export const QUICK_CHECK = 5
 export const PRACTICE_ITEMS = 5

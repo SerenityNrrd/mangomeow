@@ -52,21 +52,21 @@ export function lastDays(skill: Skill, o: { warm: string; objects: string; stret
         'Close: each learner tells a partner one thing that felt easy and one that felt hard.',
       ],
       resources: ['MangoMeow unit test (works with no signal once the weekly pack is saved)', 'Printed unit test and answer sheet, one per learner with no device; one answer key for you (all from the same set number)', 'Pencils'],
-      check: `Record ${n} of ${n} as one perfect test. Note any missed items. Two different perfect unit tests open the next unit. Track paper scores separately.`,
+      check: `A score of ${passOf(n)} out of ${n} or higher completes the lesson. Review missed items. Track paper scores separately.`,
     },
     {
       fil: reteach,
       title: 'Reteach and stretch',
       pre: 'Give back results one by one. Praise effort and the exact thing each learner can do now.',
       flow: [
-        `I do, with the group below ${n}: go back to ${o.objects} and reteach using the very questions they missed.`,
-        `We do: practice with a partner. Give each learner a different test set when ready, including those with one perfect test.`,
-        `You do, for learners who passed: ${o.stretch}${next ? ` Learners with two perfect tests may start "${next}".` : ''}`,
+        `I do, with the group below ${passOf(n)}: go back to ${o.objects} and reteach using the very questions they missed.`,
+        `We do: practice with a partner. Offer a new set to learners who need another try.`,
+        `You do, for learners who passed: ${o.stretch}${next ? ` If ready, try "${next}".` : ''}`,
         ...(week ? [`Week test, for everyone who has passed: ${n} mixed questions in the app on this week's units and earlier ones (the app opens it once every unit of the week is passed). Or a mixed quiz on paper from this week's and last week's worksheets.`] : []),
         'Close: everyone says one thing they can do now that they could not do on Day 1.',
       ],
       resources: ['The missed questions from Day 4', o.objects.charAt(0).toUpperCase() + o.objects.slice(1), 'A fresh practice sheet or unit test ("New questions" gives a new set)'],
-      check: `Record both perfect set numbers.${week ? ` Note anyone below ${passOf(n)} of ${n} on the week test: their weakest unit (shown in the app) goes into next week's warm-ups.` : ''} A learner with fewer than two perfect sets keeps working ${/^g([1-3])$|^prek|^k$/.test(skill.stage) ? 'with real things' : 'on this unit, with worked examples'} next week. They do not move on yet.`,
+      check: `Record who passed.${week ? ` Note anyone below ${passOf(n)} of ${n} on the week test: their weakest unit (shown in the app) goes into next week's warm-ups.` : ''} Learners below ${passOf(n)} continue practicing ${/^g([1-3])$|^prek|^k$/.test(skill.stage) ? 'with real things' : 'on this unit, with worked examples'} next week. Other open lessons are available anytime.`,
     },
   ]
 }
@@ -95,11 +95,11 @@ function mathPlan(skill: Skill, m: MathParts): Plan {
   return {
     area: 'Mathematics',
     competency: m.competency,
-    objectives: [...m.can, `Score 100% on two different unit tests.`],
+    objectives: [...m.can, `Score at least 80% on one lesson quiz.`],
     days: [
       {
         title: 'Real things',
-        pre: `Count aloud together. Then the quick check: ${QUICK_CHECK} questions, on phones or asked aloud. A learner with all ${QUICK_CHECK} right already knows this unit and can go to the stretch work.`,
+        pre: `Count aloud together. Ask ${QUICK_CHECK} warm-up questions aloud. Learners who know the skill can try the lesson quiz first.`,
         flow: [
           `I do: tell the story with real things. "${m.story}" ${m.concrete}`,
           `We do: ${m.pairs}`,
@@ -160,7 +160,7 @@ function readPlan(skill: Skill, r: ReadParts): Plan {
   return {
     area: r.area,
     competency: r.competency,
-    objectives: [...r.can, `Score 100% on two different unit tests, and read ${goal} of the ${r.words.length} unit words aloud.`],
+    objectives: [...r.can, `Score at least 80% on one lesson quiz, and read ${goal} of the ${r.words.length} unit words aloud.`],
     days: [
       r.hear, r.build, r.read,
       ...lastDays(skill, {
@@ -176,7 +176,7 @@ function readPlan(skill: Skill, r: ReadParts): Plan {
 }
 
 const list = (words: string[], n: number) => words.slice(0, n).join(', ')
-const quick = `Then the quick check: ${QUICK_CHECK} questions, on phones or asked aloud. A learner with all ${QUICK_CHECK} right already knows this unit and can go to the stretch work.`
+const quick = `Ask ${QUICK_CHECK} warm-up questions aloud. Learners who know the skill can try the lesson quiz first.`
 
 /** The plan for one unit. `content` is the unit's lesson content from its weekly pack. */
 export function planFor(skill: Skill, content: any): Plan | null {

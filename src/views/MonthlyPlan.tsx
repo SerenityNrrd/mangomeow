@@ -148,7 +148,7 @@ export function MonthlyPlan() {
         <h3 aria-live="polite">{full(date)} · {labels[day.weekday]}</h3>
         <Session key={stage + day.unit.id + String(day.optional) + locale} day={day} />
       </div>
-      <p class="note">{tr('Use this schedule at your own pace. A calendar date never unlocks a unit. In the app, earn 100% on two different unit tests to move on. Track printed tests separately.', 'Sundin ang plano ayon sa bilis ng pagkatuto. Hindi petsa ang nagbubukas ng aralin. Sa app, kumuha ng 100% sa dalawang magkaibang pagsusulit para makapagpatuloy. Itala nang hiwalay ang marka sa papel.')}</p>
+      <p class="note">{tr('Use this schedule at your own pace. A calendar date never unlocks a unit. In the app, pass each lesson quiz once with at least 80%. Track printed tests separately.', 'Sundin ang plano ayon sa bilis ng pagkatuto. Hindi petsa ang nagbubukas ng aralin. Sa app, kumuha ng 80% o higit pa sa isang pagsusulit bawat aralin. Itala nang hiwalay ang marka sa papel.')}</p>
     </section>
   )
 }

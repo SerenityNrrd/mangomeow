@@ -6,7 +6,7 @@ import { getTeacherClass, saveTeacherClass, type TeacherClass } from '../lib/sto
 import { Drawing } from '../Art'
 import { Link } from '../app'
 
-interface Seat { seat: number; consentAt: number | null; nickname: string | null; signInCode?: string | null; mastery: Record<string, number>; perfect?: Record<string, number> }
+interface Seat { seat: number; consentAt: number | null; nickname: string | null; signInCode?: string | null; mastery: Record<string, number>; perfect?: Record<string, number>; completed?: string[] }
 
 // Shown before a teacher has a class, so they can see what the page will look like.
 const SAMPLE: Seat[] = [
@@ -55,6 +55,7 @@ export function Teacher() {
     <section class="band"><div class="wrap">
       <div class="illustrated-heading"><Drawing name="typing" /></div>
       <h1 class="h2">{tr('Your classroom', 'Ang iyong klase')}</h1>
+      <p><Link href="/deped" class="btn alt">{tr('DepEd books and guides', 'Mga aklat at gabay ng DepEd')}</Link></p>
       <p><Link href="/classroom" class="btn">{tr('Share offline lessons', 'Magbahagi ng mga aralin para sa offline na paggamit')}</Link></p>
       <p>{tr('Make a class and you get a class code and numbered seats. Write each student\'s real name next to their seat number on your own list: MangoMeow never stores names. Send home a consent form for each seat, and mark it received when it comes back signed. Nothing is shared for a child until then.', 'Gumawa ng klase para makakuha ng code at mga upuang may numero. Sa sarili mong listahan, itapat ang tunay na pangalan ng bawat mag-aaral sa numero ng upuan. Hindi nagtatago ng mga pangalan ang MangoMeow. Magpauwi ng pormularyo ng pahintulot para sa bawat upuan at markahan kapag naibalik na may pirma. Saka pa lang maibabahagi ang datos ng bata.')}</p>
       <p>{tr('Just want the materials? Every unit has a', 'Materyales lang ba ang kailangan mo? Bawat aralin ay may')} <Link href="/plan">{tr('weekly lesson plan in the ILAW format', 'lingguhang plano sa pormat na ILAW')}</Link> {tr('and a', 'at')} <Link href="/worksheet">{tr('printable worksheet', 'pagsasanay na puwedeng i-print')}</Link>{tr(', no class needed.', ', kahit walang klase.')}</p>
@@ -80,6 +81,7 @@ export function Teacher() {
       </div>
       <div class="row-actions">
         <Link href="/classroom" class="btn">{tr('Share offline lessons', 'Magbahagi ng mga aralin para sa offline na paggamit')}</Link>
+        <Link href="/deped" class="btn alt">{tr('DepEd books and guides', 'Mga aklat at gabay ng DepEd')}</Link>
         <Link href="/forms/consent" class="btn">{tr('Print consent forms', 'I-print ang mga pormularyo ng pahintulot')}</Link>
         <Link href="/forms/school" class="btn alt">{tr('Print school agreement', 'I-print ang kasunduan sa paaralan')}</Link>
         <Link href="/forms/cards" class="btn alt">{tr('Print sign-in cards', 'I-print ang mga kard sa pag-sign in')}</Link>
@@ -166,9 +168,9 @@ function Grid({ seats, onConsent, grade }: { seats: Seat[]; onConsent?: (seat: n
   const needHelp = seats.map(s => ({ s, weak: SKILLS.filter(k => s.mastery[k.id] < PASS) })).filter(x => x.weak.length)
   return (
     <>
-      <p>{tr('Each cell shows recent accuracy and perfect unit tests. Two different tests at 100% open the next unit.', 'Makikita ang porsiyento ng tamang sagot at bilang ng perpektong pagsusulit. Dalawang magkaibang pagsusulit na may 100% ang kailangan sa susunod na aralin.')}</p>
+      <p>{tr('Each cell shows recent accuracy. A check means the learner passed a lesson quiz with at least 80%. Finish all lessons to move up.', 'Makikita ang porsiyento ng mga tamang sagot. May tsek kung pumasa sa pagsusulit na may 80% o higit pa. Tapusin ang lahat ng aralin para umakyat ng baitang.')}</p>
       <div class="key">
-        <span><i class="m" />{tr('Two perfect tests', 'Dalawang perpektong pagsusulit')}</span><span><i class="p" />{tr('Recent accuracy of 80% or higher', '80% o higit na tamang sagot kamakailan')}</span>
+        <span><i class="m" />{tr('✓ Lesson complete', '✓ Tapos na ang aralin')}</span><span><i class="p" />{tr('Recent accuracy of 80% or higher', '80% o higit na tamang sagot kamakailan')}</span>
         <span><i class="w" />{tr('Still learning', 'Nag-aaral pa')}</span><span>{tr('Dash means not started', 'Ang gitling ay tanda na hindi pa nagsisimula')}</span>
       </div>
       <div class="scroll" tabIndex={0} role="region" aria-label={tr('Class progress by skill', 'Pag-unlad ng klase sa bawat kasanayan')}>
@@ -187,8 +189,9 @@ function Grid({ seats, onConsent, grade }: { seats: Seat[]; onConsent?: (seat: n
                 </td>
                 <td>{r.nickname ?? <span class="c n">{tr('not joined', 'hindi pa sumasali')}</span>}</td>
                 {SKILLS.map(s => {
-                  const p = r.mastery[s.id]; const count = r.perfect?.[s.id] ?? 0
-                  return <td key={s.id} class={'c ' + (count === 2 ? 'm' : p >= PASS ? 'p' : p != null ? 'w' : 'n')}><span>{p != null ? p + '%' : '–'}</span>{(p != null || count > 0) && <div>{count}/2</div>}</td>
+                  const p = r.mastery[s.id]
+                  const done = r.completed?.includes(s.id) || !!r.perfect?.[s.id]
+                  return <td key={s.id} class={'c ' + (done ? 'm' : p >= PASS ? 'p' : p != null ? 'w' : 'n')}><span>{p != null ? p + '%' : '–'}</span>{done && <div role="img" aria-label={tr('Complete', 'Tapos na')}>✓</div>}</td>
                 })}
               </tr>
             ))}

@@ -68,6 +68,11 @@ button.em-u{cursor:pointer}
 .em-track .on:not(.me){background:var(--leaf-soft);border-color:var(--leaf)}
 .em-track .q{border-style:dashed;color:var(--amber);border-color:var(--amber)}
 .em-chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;width:100%;max-width:400px}
+/* Keep all ten columns tappable on a narrow phone. */
+@media(max-width:370px){
+  .les:has(.em-chart){padding-inline:8px}
+  .stage:has(.em-chart){padding-inline:8px}
+}
 .em-chart button{min-height:32px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:600 13px var(--display);cursor:pointer}
 .em-chart button.row{background:var(--sun-soft)}
 .em-chart button.on{background:var(--leaf);color:var(--on-leaf);border-color:var(--leaf-deep)}

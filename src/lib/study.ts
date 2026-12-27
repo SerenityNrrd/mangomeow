@@ -1,7 +1,9 @@
+import { mergeLessons, type LessonSteps } from './progression.js'
 import { SKILLS, SKILL_IDS, STAGES, type Stage } from './skills.js'
 import { REVIEW_DAYS, type Answer } from './mastery.js'
 
 export interface Study {
+  lessons?: LessonSteps
   review: Record<string, { at: number; step: number }>
   weekly: Record<string, { at: number; right: number; of: number }>
   grade?: { at: number; stage: Stage }
@@ -26,6 +28,8 @@ export function mergeStudy(...states: (Study | undefined)[]) {
         result.weekly[key] = { at: v.at, right: v.right, of: v.of }
     }
   }
+  const lessons = mergeLessons(...states.map(state => state?.lessons))
+  if (Object.keys(lessons).length) result.lessons = lessons
   return result
 }
 export type Attempt = Answer & { event: string }

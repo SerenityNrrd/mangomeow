@@ -19,7 +19,7 @@ export function shown(value: string | number, item?: Item, lang: Lang = 'en'): s
 }
 
 /** How a round uses its questions: practice gives hints and is not scored; the others are recorded. */
-export type Mode = 'check' | 'practice' | 'test' | 'review'
+export type Mode = 'practice' | 'test' | 'review'
 
 /** A lesson engine: everything the unit loop, review and worksheets need for one kind of skill. */
 export interface Engine {
