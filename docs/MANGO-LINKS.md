@@ -35,7 +35,7 @@ A whale celebrates each cleared island with a fountain of bubbles. The award sho
 
 ## Android
 
-On Android or desktop, choose **Download Android 1.14 preview** on a game page. The direct link is [MangoMeow 1.14 preview](/downloads/MangoMeow-1.14-preview.apk). The download section is hidden on iOS and iPadOS. The 1.8 installer remains archived at its original URL. The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
+On Android or desktop, choose **Download Android 1.15 preview** on a game page. The direct link is [MangoMeow 1.15 preview](/downloads/MangoMeow-1.15-preview.apk). The download section is hidden on iOS and iPadOS. The 1.8 installer remains archived at its original URL. The preview build disables debugging and uses the local Android test signing identity. Keep this file versioned and use a dedicated release signing key for a future store release.
 
 The package ID is `net.nrrdy.meow.mangolinks`. It runs separately from the classroom app. Install it over the previous Games test build to keep its saves and installed games. **Learn** opens first. **Mango Links** works offline from the installer. The app uses the Internet permission for optional downloads and consented progress sync. No account is required.
 

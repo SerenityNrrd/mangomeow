@@ -8430,5 +8430,853 @@
   "The coral gives shelter; the algae give food. Both benefit.": [
     "Nagbibigay ng tirahan ang korales at ng pagkain ang algae. Pareho silang nakikinabang.",
     "Ang korales mohatag og kapuy-an ug ang lumot mohatag og pagkaon. Pareho silang makabenepisyo."
+  ],
+  "It pretends there are only two choices when there are more.": [
+    "Pinalalabas nitong dalawa lang ang pagpipilian kahit may iba pa.",
+    "Gipakita niini nga daw duha ra ang kapilian bisan og aduna pay lain."
+  ],
+  "Grooves grip the ground. More friction means less slipping.": [
+    "Tumutulong ang mga uka ng gulong at tsinelas para kumapit sa lupa. Kapag mas malaki ang alitan, mas kaunti ang pagdulas.",
+    "Ang mga kanal sa ligid ug sa lapalapa sa tsinelas makatabang sa pagkupot sa yuta. Kon mas kusog ang pagkiskis, dili kaayo modahili ang ligid ug tsinelas."
+  ],
+  "Prokaryotic cells have DNA, but it is not inside a nucleus.": [
+    "May DNA ang mga selulang prokaryotic ngunit wala ito sa loob ng nucleus.",
+    "Ang mga selulang prokaryotic adunay DNA apan wala kini sulod sa nucleus."
+  ],
+  "Speeding up, slowing down or turning are all accelerations.": [
+    "Ang pagbilis, pagbagal at pagliko ay pawang mga halimbawa ng akselerasyon.",
+    "Ang pagpakusog, pagpahinay ug pagliko mga pananglitan sa akselerasyon."
+  ],
+  "Velocity is speed in a given direction, like 30 km/h north.": [
+    "Ang velocity ay bilis na may tiyak na direksiyon, gaya ng 30 km/h pahilaga.",
+    "Ang velocity mao ang katulin nga adunay piho nga direksiyon, sama sa 30 km/h paingon sa amihanan."
+  ],
+  "Clear glass is transparent: almost all light passes through.": [
+    "Transparent ang malinaw na salamin dahil halos lahat ng liwanag ay nakalulusot dito.",
+    "Transparent ang tin-aw nga bildo kay halos tanang kahayag makalusot niini."
+  ],
+  "A balanced equation follows the law of conservation of mass.": [
+    "Ang balanseng ekwasyon ay sumusunod sa batas ng pagpapanatili ng masa.",
+    "Ang balanseng ekwasyon nagsunod sa balaod sa pagpreserbar sa masa."
+  ],
+  "Inertia depends on mass. The loaded truck has the most mass.": [
+    "Nakasalalay sa masa ang inersiya. Pinakamalaki ang masa ng trak na may karga.",
+    "Ang inersiya nagdepende sa masa. Ang trak nga adunay karga maoy kinadak-an og masa."
+  ],
+  "Cooling vapor condenses into tiny droplets that make clouds.": [
+    "Kapag lumamig ang singaw ng tubig, nagiging maliliit na patak ito na bumubuo ng mga ulap.",
+    "Kon mobugnaw ang alisngaw sa tubig, mahimo kining gagmayng tulo sa tubig nga maoy magporma sa mga panganod."
+  ],
+  "The diaphragm opens and closes to let in more or less light.": [
+    "Binubuksan at isinasara ang diaphragm para makontrol kung gaano karaming liwanag ang makapapasok.",
+    "Ang diaphragm ablihan ug sirhan aron makontrol kon unsa kadaghan ang kahayag nga makasulod."
+  ],
+  "Speed tells how fast; velocity tells how fast and which way.": [
+    "Ang speed ay nagsasabi kung gaano kabilis ang galaw. Ang velocity ay nagsasabi kung gaano kabilis at saang direksiyon.",
+    "Ang speed nagpakita kon unsa kapaspas ang lihok. Ang velocity nagpakita kon unsa kapaspas ug asa paingon ang lihok."
+  ],
+  "“Critics sometimes see it as… Research… suggests otherwise.”": [
+    "“Kung minsan, itinuturing ito ng mga kritiko na… Iba ang ipinahihiwatig ng pananaliksik…”",
+    "“Usahay, ang pagtan-aw sa mga kritiko niini kay… Lahi ang gipakita sa panukiduki…”"
+  ],
+  "Families buying less meat is a consequence of higher prices.": [
+    "Bunga ng pagtaas ng presyo ang pagbili ng mga pamilya ng mas kaunting karne.",
+    "Tungod sa pagsaka sa presyo, mas gamay na lang nga karne ang paliton sa mga pamilya."
+  ],
+  "Ocean crust is made of dense basalt; continents are lighter.": [
+    "Ang balat ng Daigdig sa ilalim ng karagatan ay binubuo ng basalt na mataas ang densidad. Mas mababa ang densidad ng balat sa mga kontinente.",
+    "Ang sapaw sa Yuta ilalom sa kadagatan gilangkob sa basalt nga taas og densidad. Mas ubos ang densidad sa sapaw sa mga kontinente."
+  ],
+  "The islands sit in a squeezed zone between these two plates.": [
+    "Nasa bahaging naiipit sa pagitan ng dalawang plate na ito ang mga pulo.",
+    "Ang mga pulo anaa sa dapit nga gipiit tali niining duha ka plate."
+  ],
+  "Shelves fixed to the wall are less likely to fall on people.": [
+    "Mas maliit ang posibilidad na mabagsakan ng estante ang mga tao kung nakakabit ito nang matibay sa dingding.",
+    "Kon lig-ong gitaod sa bungbong ang estante, mas gamay ang posibilidad nga matumbahan niini ang mga tawo."
+  ],
+  "In 1820 Ørsted showed that a current makes a magnetic field.": [
+    "Noong 1820, ipinakita ni Ørsted na lumilikha ng magnetic field ang daloy ng kuryente.",
+    "Niadtong 1820, gipakita ni Ørsted nga ang pag-agos sa koryente makamugna og magnetic field."
+  ],
+  "Here a noun is needed: “effect”. “Affect” is usually a verb.": [
+    "Pangngalan ang kailangan dito kaya “effect” ang gamitin. Karaniwang pandiwa ang “affect.”",
+    "Ngalan ang gikinahanglan dinhi, busa gamita ang “effect.” Ang “affect” kasagarang berbo."
+  ],
+  "Salt dissolves evenly in water, so salt water is a solution.": [
+    "Pantay na natutunaw ang asin sa tubig kaya solusyon ang tubig na may natunaw na asin.",
+    "Pareho ang pagkakatunaw sa asin sa tibuok tubig, busa ang tubig nga gitunawan og asin usa ka solusyon."
+  ],
+  "The slide rests on the stage and is held by the stage clips.": [
+    "Nakalapat ang slide sa plataporma ng mikroskopyo at hawak ito ng mga sipit na tinatawag na stage clips.",
+    "Ang slide gipahimutang sa plataporma sa mikroskopyo ug gigunitan sa mga sipit nga gitawag og stage clips."
+  ],
+  "Maxwell’s equations joined electricity, magnetism and light.": [
+    "Iniugnay ng mga ekwasyon ni Maxwell ang elektrisidad, magnetismo at liwanag.",
+    "Ang mga ekwasyon ni Maxwell nagsumpay sa elektrisidad, magnetismo ug kahayag."
+  ],
+  "De Morgan's law: ~(p ∨ q) is ~p ∧ ~q. The “or” becomes “and”.": [
+    "Ayon sa batas ni De Morgan, ang ~(p ∨ q) ay katumbas ng ~p ∧ ~q. Ang “o” ay nagiging “at.”",
+    "Sumala sa balaod ni De Morgan, ang ~(p ∨ q) katumbas sa ~p ∧ ~q. Ang “o” mahimong “ug.”"
+  ],
+  "Detailed methods let others test whether the results hold up.": [
+    "Kapag detalyado ang paglalarawan ng pamamaraan, masusubok ng iba kung makukuha rin nila ang parehong resulta.",
+    "Kon detalyado ang paghulagway sa pamaagi, masulayan sa uban kon makuha ba usab nila ang samang resulta."
+  ],
+  "De Morgan's law: ~(p ∧ q) is ~p ∨ ~q. The “and” becomes “or”.": [
+    "Ayon sa batas ni De Morgan, ang ~(p ∧ q) ay katumbas ng ~p ∨ ~q. Ang “at” ay nagiging “o.”",
+    "Sumala sa balaod ni De Morgan, ang ~(p ∧ q) katumbas sa ~p ∨ ~q. Ang “ug” mahimong “o.”"
+  ],
+  "The second sentence makes the same point about another place.": [
+    "Pareho ang punto ng ikalawang pangungusap ngunit ibang lugar ang tinutukoy nito.",
+    "Pareho ang punto sa ikaduhang tudling-pulong apan laing dapit ang gihisgotan niini."
+  ],
+  "Amihan blows from the northeast and brings the cooler months.": [
+    "Umiihip ang amihan mula sa hilagang-silangan at nagdadala ng mas malamig na panahon.",
+    "Ang amihan mohuyop gikan sa amihanan-sidlakan ug magdalag mas bugnaw nga panahon."
+  ],
+  "The dependent variable is what is measured to see the effect.": [
+    "Ang dependent variable ang sinusukat para makita ang epekto.",
+    "Ang dependent variable maoy sukdon aron makita ang epekto."
+  ],
+  "Abundant and scarce are opposites, as are ancient and modern.": [
+    "Magkasalungat ang “abundant” at “scarce,” gaya ng “ancient” at “modern.”",
+    "Managsukwahi ang “abundant” ug “scarce,” sama sa “ancient” ug “modern.”"
+  ],
+  "Mucus catches dirt; cilia sweep it up and out of the airways.": [
+    "Sinasalo ng uhog ang dumi. Iniaakyat at inilalabas ito ng maliliit na balahibong tinatawag na cilia mula sa mga daanan ng hangin.",
+    "Ang sip-on mosalo sa hugaw. Ang gagmayng balhibo nga gitawag og cilia mosilhig niini pataas ug pagawas sa mga agianan sa hangin."
+  ],
+  "It says something is right or good because many people do it.": [
+    "Sinasabi nitong tama o mabuti ang isang bagay dahil marami ang gumagawa nito.",
+    "Giingon niini nga husto o maayo ang usa ka butang tungod kay daghan ang nagbuhat niini."
+  ],
+  "The Philippines is in Southeast Asia, in the western Pacific.": [
+    "Nasa Timog-Silangang Asya ang Pilipinas, sa kanlurang bahagi ng Karagatang Pasipiko.",
+    "Ang Pilipinas anaa sa Habagatan-sidlakang Asya, sa kasadpang bahin sa Kadagatang Pasipiko."
+  ],
+  "That is where plates push, pull and grind against each other.": [
+    "Doon nagtutulakan, naghihilahan at nagkikiskisan ang mga plate.",
+    "Didto magdusoay, magbinirahay ug magkiskisay ang mga plate."
+  ],
+  "With many species, if one declines, others can fill its role.": [
+    "Kapag maraming uri ng organismo at nabawasan ang isa, maaaring gampanan ng iba ang tungkulin nito.",
+    "Kon daghan ang matang sa mga organismo ug mokunhod ang gidaghanon sa usa ka matang, mahimong pulihan sa uban ang papel niini."
+  ],
+  "All animals need food, water and air. Most also need shelter.": [
+    "Kailangan ng lahat ng hayop ng pagkain, tubig at hangin. Kailangan din ng karamihan ng masisilungan.",
+    "Ang tanang hayop nagkinahanglan og pagkaon, tubig ug hangin. Ang kadaghanan nagkinahanglan usab og kapasilongan."
+  ],
+  "Seeds need water to start growing. The dry seed stays a seed.": [
+    "Kailangan ng tubig para magsimulang tumubo ang mga buto. Hindi sisibol ang butong nananatiling tuyo.",
+    "Nagkinahanglan og tubig ang mga liso aron magsugod sa pagtubo. Dili moturok ang liso nga magpabiling uga."
+  ],
+  "After \"there\", look ahead: the subject is \"jeepneys\", plural.": [
+    "Tingnan ang kasunod ng “there.” Ang simuno ay “jeepneys,” na pangmaramihan.",
+    "Tan-awa ang mosunod sa “there.” Ang simuno mao ang “jeepneys,” nga nagtumong sa daghang dyip."
+  ],
+  "A rainy day is weather. A rainy season every year is climate.": [
+    "Ang pag-ulan sa isang araw ay halimbawa ng lagay ng panahon. Ang pagkakaroon ng tag-ulan taun-taon ay bahagi ng klima.",
+    "Ang pag-ulan sa usa ka adlaw pananglitan sa kahimtang sa panahon. Ang ting-ulan matag tuig bahin sa klima."
+  ],
+  "Chloroplasts contain chlorophyll, which captures light energy.": [
+    "May chlorophyll sa mga chloroplast. Ito ang sumasagap ng enerhiya mula sa liwanag.",
+    "Ang mga chloroplast adunay chlorophyll nga mosuhop sa enerhiya gikan sa kahayag."
+  ],
+  "Erosion is when water or wind carries soil and rock bits away.": [
+    "Nagkakaroon ng erosyon kapag tinatangay ng tubig o hangin ang lupa at mga piraso ng bato.",
+    "Mahitabo ang erosyon kon anuron sa tubig o paliron sa hangin ang yuta ug mga tipik sa bato."
+  ],
+  "Arteries carry blood away from the heart; veins carry it back.": [
+    "Dinadala ng mga arterya ang dugo palayo sa puso. Ibinabalik ito ng mga bena sa puso.",
+    "Ang mga arterya nagdala sa dugo palayo sa kasingkasing. Ang mga bena nagdala niini pabalik sa kasingkasing."
+  ],
+  "Leaves use sunlight, water and air to make food for the plant.": [
+    "Ginagamit ng mga dahon ang liwanag ng araw, tubig at hangin para gumawa ng pagkain ng halaman.",
+    "Gigamit sa mga dahon ang kahayag sa adlaw, tubig ug hangin aron makahimo og pagkaon alang sa tanom."
+  ],
+  "An amoeba is a single cell that does everything to stay alive.": [
+    "Iisang selula ang ameba. Ginagawa nito ang lahat ng kailangan para manatiling buhay.",
+    "Ang ameba usa ra ka selula nga mobuhat sa tanang gikinahanglan aron magpabiling buhi."
+  ],
+  "“There is one without” is false exactly when every one has it.": [
+    "Mali ang pahayag na “may isang wala nito” kapag mayroon nito ang lahat, at doon lamang.",
+    "Sayop ang pahayag nga “adunay usa nga wala niini” kon ug kon lamang ang matag usa aduna niini."
+  ],
+  "Mitochondria release energy from food in cellular respiration.": [
+    "Sa prosesong tinatawag na cellular respiration, naglalabas ang mitochondria ng enerhiya mula sa pagkain.",
+    "Sa proseso nga gitawag og cellular respiration, ang mitochondria mopagawas og enerhiya gikan sa pagkaon."
+  ],
+  "Wegener proposed in 1912 that the continents were once joined.": [
+    "Noong 1912, iminungkahi ni Wegener na dating magkakadugtong ang mga kontinente.",
+    "Niadtong 1912, gisugyot ni Wegener nga kanhi nagkadugtong ang mga kontinente."
+  ],
+  "The powder dissolved evenly in the water, so it is a solution.": [
+    "Pantay na natunaw ang pulbos sa tubig kaya solusyon ang nabuo.",
+    "Pareho ang pagkakatunaw sa pulbos sa tibuok tubig busa solusyon ang naporma."
+  ],
+  "Being the oldest building points to its great age (antiquity).": [
+    "Ang pagiging pinakamatandang gusali ay pahiwatig na napakatagal na nitong nakatayo. Ito ang kahulugan ng “antiquity” dito.",
+    "Ang pagkahimong labing karaan nga bilding nagpasabot nga dugay na kaayo kining nagbarog. Mao kini ang kahulogan sa “antiquity” dinhi."
+  ],
+  "A primary source reports original data or first-hand findings.": [
+    "Ang pangunahing sanggunian ay naglalahad ng orihinal na datos o mga natuklasan mismo ng nag-ulat.",
+    "Ang pangunang tinubdan naghatag og orihinal nga datos o mga nakaplagan mismo sa nagtaho."
+  ],
+  "Animals need air to breathe. Holes let fresh air into the box.": [
+    "Kailangan ng mga hayop ng hangin para makahinga. Sa mga butas pumapasok ang sariwang hangin sa kahon.",
+    "Ang mga hayop nagkinahanglan og hangin aron makaginhawa. Sa mga lungag moagi ang preskong hangin pasulod sa kahon."
+  ],
+  "Hiding unwanted results gives a false picture of the evidence.": [
+    "Kapag itinago ang mga resultang hindi gustong makita, nagkakaroon ng maling larawan ng ebidensiya.",
+    "Kon tagoan ang mga resulta nga dili gusto, mahimong sayop ang pagsabot sa ebidensiya."
+  ],
+  "Direct sunlight spreads over a smaller area, so it heats more.": [
+    "Kapag tuwirang tumatama ang sikat ng araw, mas maliit ang lugar na nasisinagan kaya mas matindi ang pag-init.",
+    "Kon diretso ang pag-igo sa kahayag sa adlaw, mas gamay ang dapit nga masidlakan sa samang gidaghanon sa kahayag, busa mas moinit kini."
+  ],
+  "Magnets pull things made of iron or steel. Sand is not pulled.": [
+    "Hinihila ng magnet ang mga bagay na gawa sa bakal o asero. Hindi nito hinihila ang buhangin dito.",
+    "Ang magnet modani sa mga butang nga hinimo sa puthaw o asero. Dili niini madani ang balas dinhi."
+  ],
+  "The stored energy in the stretched band is released as motion.": [
+    "Ang enerhiyang naipon sa nakaunat na goma ay nagiging enerhiya ng paggalaw kapag binitiwan ito.",
+    "Ang enerhiya nga natipig sa giunat nga lastiko mahimong enerhiya sa paglihok inigbuhi niini."
+  ],
+  "Carbon and oxygen are both nonmetals, so they share electrons.": [
+    "Parehong di-metal ang carbon at oxygen kaya nagsasalo sila ng mga electron.",
+    "Ang karbon ug oksiheno pulos dili metal busa nag-ambitay kini og mga electron."
+  ],
+  "The lithosphere is the crust plus the stiff top of the mantle.": [
+    "Ang lithosphere ay binubuo ng crust at ng matigas na bahaging nasa itaas ng mantle.",
+    "Ang lithosphere gilangkob sa crust ug sa gahi nga kinatas-ang bahin sa mantle."
+  ],
+  "Heating water until it boils turns it into water vapor, a gas.": [
+    "Kapag pinainit ang tubig hanggang sa kumulo, nagiging singaw ito, isang uri ng gas.",
+    "Kon initon ang tubig hangtod mobukal, mahimo kining alisngaw nga usa ka matang sa gas."
+  ],
+  "Similar cells doing one job form a tissue, like muscle tissue.": [
+    "Ang magkakatulad na selulang may iisang gawain ay bumubuo ng tisyu, gaya ng tisyu ng kalamnan.",
+    "Ang managsamang selula nga adunay usa ka buluhaton magporma og tisyu, sama sa tisyu sa kaunoran."
+  ],
+  "Smoke damages the airways and alveoli and causes lung disease.": [
+    "Sinisira ng usok ang mga daanan ng hangin at maliliit na supot ng hangin na tinatawag na alveoli. Nagdudulot ito ng sakit sa baga.",
+    "Ang aso makadaot sa mga agianan sa hangin ug sa gagmayng bulsa sa hangin nga gitawag og alveoli. Makapahinabo kini og sakit sa baga."
+  ],
+  "A wind vane turns and points to show where the wind comes from.": [
+    "Umiikot ang panuro ng hangin at itinuturo kung saan nanggagaling ang hangin.",
+    "Ang wind vane motuyok ug motudlo kon asa gikan ang hangin."
+  ],
+  "The subject is “each”, which is singular, so the verb is “has”.": [
+    "Ang simuno ay “each,” na pang-isahan, kaya “has” ang pandiwa.",
+    "Ang simuno mao ang “each,” nga gigamit isip singular, busa “has” ang berbo."
+  ],
+  "Solar panels change light energy from the Sun into electricity.": [
+    "Ginagawang kuryente ng mga solar panel ang enerhiya mula sa liwanag ng Araw.",
+    "Ang mga solar panel nag-usab sa enerhiya sa kahayag sa Adlaw ngadto sa koryente."
+  ],
+  "\"Still steaming\" describes the rice, so it sits next to \"rice\".": [
+    "Inilalarawan ng “still steaming” ang kanin kaya katabi ito ng “rice.”",
+    "Ang “still steaming” naghulagway sa kan-on busa itapad kini sa “rice.”"
+  ],
+  "Neutrons are neutral. They sit in the nucleus with the protons.": [
+    "Walang kargang elektrikal ang mga neutron. Kasama sila ng mga proton sa nucleus.",
+    "Walay kargang elektrikal ang mga neutron. Anaa kini sa nucleus uban sa mga proton."
+  ],
+  "The child is behind the cart and moves it away. That is a push.": [
+    "Nasa likod ng kariton ang bata at pinakikilos niya ito palayo sa kaniya. Pagtulak iyon.",
+    "Ang bata anaa sa luyo sa kariton ug gipalihok niya kini palayo kaniya. Pagduso kana."
+  ],
+  "Mushrooms are fungi that feed on dead matter and break it down.": [
+    "Ang mga kabute ay fungi na kumukuha ng pagkain mula sa mga patay na bagay at tumutulong sa pagkabulok ng mga ito.",
+    "Ang mga uhong mga fungi nga mokaon sa patay nga mga butang ug motabang sa pagpadunot niini."
+  ],
+  "Both have 6 protons. Carbon-12 has 6 neutrons; carbon-14 has 8.": [
+    "Parehong may 6 na proton ang dalawa. May 6 na neutron ang carbon-12 at 8 naman ang carbon-14.",
+    "Pareho silang adunay 6 ka proton. Ang carbon-12 adunay 6 ka neutron ug ang carbon-14 adunay 8."
+  ],
+  "Neither allele fully hides the other, so the result is a blend.": [
+    "Hindi lubusang natatakpan ng alinman sa dalawang allele ang isa pa kaya ang lumilitaw na katangian ay nasa pagitan ng dalawa.",
+    "Walay usa sa duha ka allele nga hingpit nga makatabon sa usa busa ang makita nga kinaiya anaa sa tunga sa duha."
+  ],
+  "A dominant allele hides the recessive one, so only tt is short.": [
+    "Natatakpan ng dominanteng allele ang epekto ng recessive na allele kaya ang tt lang ang pandak.",
+    "Ang dominanteng allele motabon sa epekto sa recessive nga allele busa ang tt ra ang mubo."
+  ],
+  "Batteries store energy and push electricity around the circuit.": [
+    "Nag-iimbak ng enerhiya ang mga baterya at nagpapaagos ng kuryente sa sirkito.",
+    "Ang mga baterya magtipig og enerhiya ug magpaagos sa koryente sa sirkito."
+  ],
+  "Paragraph 4: you cannot edit your application after submitting.": [
+    "Ayon sa talata 4, hindi mo na mababago ang iyong aplikasyon kapag naipasa mo na ito.",
+    "Sumala sa parapo 4, dili na nimo mausab ang imong aplikasyon human nimo kini isumite."
+  ],
+  "A higher signal number means stronger winds and greater danger.": [
+    "Kapag mas mataas ang numero ng babala sa bagyo, mas malakas ang inaasahang hangin at mas malaki ang panganib.",
+    "Kon mas taas ang numero sa signal sa bagyo, mas kusog ang gipaabot nga hangin ug mas dako ang peligro."
+  ],
+  "The paper clip moves toward the magnet, so the magnet pulls it.": [
+    "Gumagalaw ang klip ng papel papunta sa magnet kaya makikitang hinihila ito ng magnet.",
+    "Ang klip sa papel miduol sa magnet, busa masayran nato nga gidani kini sa magnet."
+  ],
+  "The equator is 0° latitude. The prime meridian is 0° longitude.": [
+    "Nasa 0° latitud ang ekwador. Nasa 0° longhitud ang prime meridian.",
+    "Ang ekwador anaa sa 0° nga latitud. Ang prime meridian anaa sa 0° nga longhitud."
+  ],
+  "Thin, tight strings vibrate faster, which makes a higher pitch.": [
+    "Mas mabilis manginig ang manipis at banat na kuwerdas kaya mas mataas ang tono nito.",
+    "Mas paspas mokurog ang nipis ug hugot nga kuwerdas busa mas taas ang tono niini."
+  ],
+  "X-rays and gamma rays carry enough energy to harm cells and DNA.": [
+    "Sapat ang enerhiya ng mga X-ray at gamma ray para makapinsala sa mga selula at DNA.",
+    "Ang mga X-ray ug gamma ray adunay igong enerhiya nga makadaot sa mga selula ug DNA."
+  ],
+  "The chest gets bigger, pressure inside drops, and air rushes in.": [
+    "Lumalawak ang dibdib, bumababa ang presyon sa loob at mabilis na pumapasok ang hangin.",
+    "Molapad ang dughan, moubos ang presyur sa sulod ug paspas nga mosulod ang hangin."
+  ],
+  "Gas trapped in sticky magma builds pressure until it bursts out.": [
+    "Tumataas ang presyon ng gas na nakulong sa malapot na magma hanggang sa bigla itong sumabog palabas.",
+    "Mosaka ang presyur sa gas nga natanggong sa lapot nga magma hangtod nga kalit kining mobuto pagawas."
+  ],
+  "A puppy is a young dog; a kitten is a young cat (young : adult).": [
+    "Ang tuta ay batang aso at ang kuting ay batang pusa. Magkapares dito ang bata at ang nasa hustong gulang.",
+    "Ang itoy anak sa iro ug ang kuting anak sa iring. Ang gipares mao ang bata pa ug ang hamtong."
+  ],
+  "A current in a coil inside a magnetic field makes the coil turn.": [
+    "Umiikot ang likaw ng kawad kapag dinadaluyan ito ng kuryente sa loob ng magnetic field.",
+    "Ang pag-agos sa koryente sa linikid nga alambre sulod sa magnetic field maoy makapatuyok sa linikid nga alambre."
+  ],
+  "The Moon gives off no light of its own. Sunlight bounces off it.": [
+    "Walang sariling liwanag ang Buwan. Tumatalbog dito ang liwanag mula sa Araw.",
+    "Walay kaugalingong kahayag ang Bulan. Mobalik gikan niini ang kahayag sa Adlaw."
+  ],
+  "Winnowing works because husks are much lighter than rice grains.": [
+    "Mabisa ang pagtatahip dahil mas magaan ang mga ipa kaysa sa mga butil ng bigas.",
+    "Epektibo ang pagtahop kay mas gaan kaayo ang upa kay sa mga lugas sa bugas."
+  ],
+  "Gravity pulls the bicycle down, so it speeds up on the way down.": [
+    "Hinihila ng grabidad ang bisikleta pababa kaya bumibilis ito sa lusong.",
+    "Ang grabidad mobira sa bisikleta paubos busa mas mopaspas kini sa kanaogan."
+  ],
+  "Friction and air slow the swing down. Each push keeps it moving.": [
+    "Pinababagal ng alitan at hangin ang duyan. Bawat tulak ay tumutulong para magpatuloy ang pag-ugoy nito.",
+    "Ang pagkiskis ug ang hangin makapahinay sa duyan. Ang matag pagduso makatabang nga magpadayon ang pagduyan niini."
+  ],
+  "A detail about one bicycle's bell does not support the benefits.": [
+    "Ang detalye tungkol sa kampanilya ng isang bisikleta ay hindi sumusuporta sa mga binanggit na pakinabang.",
+    "Ang detalye bahin sa kampanilya sa usa ka bisikleta wala mosuporta sa gihisgotang mga kaayohan."
+  ],
+  "A harder hit makes bigger vibrations, which make a louder sound.": [
+    "Kapag mas malakas ang pagpukpok, mas malaki ang pag-ugoy sa bawat pagyanig kaya mas malakas ang tunog.",
+    "Kon mas kusog ang paghapak, mas dako ang lihok sa matag pagkurog ug mas kusog ang tingog."
+  ],
+  "Stirring, warming and crushing all help a solid dissolve faster.": [
+    "Ang paghalo, pagpapainit at pagdurog ay pawang nakatutulong para mas mabilis matunaw ang solido sa likido.",
+    "Ang pagkutaw, pagpainit ug pagdugmok makatabang aron mas dali matunaw ang solido sa likido."
+  ],
+  "Metal lets heat pass through quickly from the stove to the food.": [
+    "Mabilis na dumaraan sa metal ang init mula sa kalan papunta sa pagkain.",
+    "Paspas nga moagi sa metal ang kainit gikan sa kalan paingon sa pagkaon."
+  ],
+  "Gravity is a pull toward the Earth. It pulls the ball back down.": [
+    "Ang grabidad ay puwersang humihila patungo sa Daigdig. Hinihila nito ang bola pabalik sa lupa.",
+    "Ang grabidad usa ka puwersa nga mobira paingon sa Yuta. Gibira niini ang bola balik paubos."
+  ],
+  "The water in a wave mostly bobs in place; the energy travels on.": [
+    "Sa pagdaan ng alon, karaniwang tumataas at bumababa ang tubig sa kinaroroonan nito habang patuloy na naglalakbay ang enerhiya.",
+    "Sa paglabay sa balod, ang tubig kasagarang mosaka ug moubos sa nahimutangan niini samtang ang enerhiya magpadayon sa pagbiyahe."
+  ],
+  "The subject “the members” is plural, so the verb must be “have”.": [
+    "Pangmaramihan ang simunong “the members” kaya “have” ang dapat na pandiwa.",
+    "Ang simuno nga “the members” nagtumong sa daghan busa “have” ang angay nga berbo."
+  ],
+  "Speed compares distance and time, such as kilometers in an hour.": [
+    "Inihahambing ng bilis ang layo at oras, gaya ng bilang ng kilometrong tinakbo sa isang oras.",
+    "Ang katulin nagtandi sa gilay-on ug oras, sama sa gidaghanon sa kilometro nga nadagan sulod sa usa ka oras."
+  ],
+  "Eggs always carry X. A sperm with X makes a girl; with Y, a boy.": [
+    "Sa karaniwang pagmamana ng mga kromosomang pangkasarian, X ang dala ng selulang itlog. Kapag X ang dala ng semilya, karaniwang babae ang anak. Kapag Y, karaniwang lalaki.",
+    "Sa kasagarang pagpanunod sa mga kromosoma sa sekso, X ang dala sa selula sa itlog. Kon X ang dala sa semilya, kasagarang babaye ang anak. Kon Y, kasagarang lalaki."
+  ],
+  "The nucleus holds protons and neutrons; electrons move around it.": [
+    "Nasa nucleus ang mga proton at neutron. Gumagalaw sa paligid nito ang mga electron.",
+    "Ang mga proton ug neutron anaa sa nucleus. Ang mga electron naglihok palibot niini."
+  ],
+  "Charcoal is about uses of wood, not about protection from storms.": [
+    "Ang uling ay may kaugnayan sa paggamit ng kahoy, hindi sa proteksiyon laban sa bagyo.",
+    "Ang uling may kalabotan sa paggamit sa kahoy, dili sa pagpanalipod batok sa bagyo."
+  ],
+  "Moving air (wind) has motion energy. It pushes the blades around.": [
+    "May enerhiya ng paggalaw ang umiihip na hangin. Itinutulak nito ang mga talim para umikot.",
+    "Ang naghuyop nga hangin adunay enerhiya sa paglihok. Giduso niini ang mga palabad aron motuyok."
+  ],
+  "Adult plants make flowers, and flowers make seeds for new plants.": [
+    "Namumulaklak ang mga halamang may bulaklak kapag ganap na ang paglaki. Sa mga bulaklak nabubuo ang mga buto para sa mga bagong halaman.",
+    "Ang mga tanom nga mamulak magpatunghag mga bulak kon hamtong na. Diha sa mga bulak maporma ang mga liso nga motubo nga bag-ong tanom."
+  ],
+  "Heat does not pass easily through cloth, so it protects the hand.": [
+    "Hindi madaling tumagos ang init sa tela kaya napoprotektahan nito ang kamay.",
+    "Dili sayon makalusot ang kainit sa panapton busa mapanalipdan niini ang kamot."
+  ],
+  "It leans on someone who is famous but not an expert on the topic.": [
+    "Umaasa ito sa pahayag ng isang sikat na tao na walang dalubhasang kaalaman sa paksa.",
+    "Nagsalig kini sa gisulti sa usa ka inila nga tawo nga dili eksperto sa hilisgutan."
+  ],
+  "Paragraph 2: the stressed coral expels the algae and turns white.": [
+    "Ayon sa talata 2, inilalabas ng korales ang algae kapag nakararanas ito ng stress kaya namumuti ito.",
+    "Sumala sa parapo 2, kon ma-stress ang korales, ipagawas niini ang lumot ug moputi kini."
+  ],
+  "A smooth, shiny mirror reflects light, so you can see your image.": [
+    "Sinasalamin ng makinis at makintab na salamin ang liwanag kaya nakikita mo ang iyong larawan.",
+    "Ang hamis ug sinaw nga samin mopabalik sa kahayag busa makita nimo ang imong dagway."
+  ],
+  "Metals are on the left and in the middle; nonmetals on the right.": [
+    "Karaniwang nasa kaliwa at gitna ang mga metal at nasa kanan ang mga di-metal.",
+    "Kasagarang anaa sa wala ug sa tunga ang mga metal ug sa tuo ang mga dili metal."
+  ],
+  "Paragraph 3 says weak building codes make some builders hesitant.": [
+    "Ayon sa talata 3, nag-aatubili ang ilang tagapagtayo dahil mahina ang mga tuntunin sa pagtatayo ng gusali.",
+    "Matod sa parapo 3, nagduhaduha ang pipila ka magtutukod tungod sa huyang nga mga lagda sa pagtukod og bilding."
+  ],
+  "A thermometer measures temperature: how hot or cold something is.": [
+    "Sinusukat ng termometro ang temperatura o kung gaano kainit o kalamig ang isang bagay.",
+    "Ang termometro mosukod sa temperatura o kon unsa kainit o kabugnaw ang usa ka butang."
+  ],
+  "Sound reflects off hard surfaces. The reflected sound is an echo.": [
+    "Tumatalbog ang tunog sa matitigas na ibabaw. Ang bumabalik na tunog ay tinatawag na alingawngaw.",
+    "Moalingawngaw ang tingog kon mobalik kini human moigo sa gahi nga nawong. Ang mibalik nga tingog gitawag og lanog."
+  ],
+  "A fallen line may still carry electricity, and water conducts it.": [
+    "Maaaring may daloy pa rin ng kuryente sa bumagsak na kawad, at maaaring dumaloy ang kuryente sa tubig.",
+    "Ang natagak nga kable mahimong aduna pay koryente, ug ang koryente makaagi sa tubig."
+  ],
+  "Habagat brings moist air from the southwest and the rainy season.": [
+    "Nagdadala ang habagat ng hanging may dalang halumigmig mula sa timog-kanluran at naghahatid ng tag-ulan.",
+    "Ang habagat magdalag umog nga hangin gikan sa habagatan-kasadpan ug magdala sa ting-ulan."
+  ],
+  "With a full outer shell, they have no need to gain, lose or share.": [
+    "Kapag puno ang pinakalabas na shell, hindi na kailangang tumanggap, magbigay o makihati ng mga electron.",
+    "Kon puno ang kinagawasang shell, dili na kinahanglang modawat, mohatag o makig-ambit og mga electron."
+  ],
+  "Protons are positive, electrons negative, neutrons have no charge.": [
+    "Positibo ang karga ng mga proton, negatibo ang sa mga electron at walang karga ang mga neutron.",
+    "Positibo ang karga sa mga proton, negatibo ang sa mga electron ug walay karga ang mga neutron."
+  ],
+  "If everyone understood at once, the explanation was clear (lucid).": [
+    "Kung naunawaan agad ng lahat, malinaw ang paliwanag. Iyan ang ibig sabihin ng “lucid.”",
+    "Kon nasabtan dayon sa tanan, klaro ang pagpasabot. Mao kana ang kahulogan sa “lucid.”"
+  ],
+  "The 2 outside the brackets doubles everything inside: 2 O and 2 H.": [
+    "Dinodoble ng 2 sa labas ng panaklong ang lahat ng nasa loob kaya may 2 O at 2 H.",
+    "Ang 2 sa gawas sa parentesis magdoble sa tanan nga anaa sa sulod, busa adunay 2 O ug 2 H."
+  ],
+  "In 1665 Robert Hooke saw tiny boxes in cork and called them cells.": [
+    "Noong 1665, nakakita si Robert Hooke ng maliliit na hugis-kahon sa tapon na gawa sa balat ng puno. Tinawag niya ang mga ito na mga selula.",
+    "Niadtong 1665, nakakita si Robert Hooke og gagmayng pormag kahon sa panit sa kahoy nga gigamit nga sungsong. Gitawag niya kini og mga selula."
+  ],
+  "Longitude goes from 0° at the prime meridian to 180° east or west.": [
+    "Ang longhitud ay mula 0° sa prime meridian hanggang 180° pasilangan o pakanluran.",
+    "Ang longhitud gikan sa 0° sa prime meridian hangtod sa 180° paingon sa sidlakan o kasadpan."
+  ],
+  "It names the job, the duties, the qualifications and how to apply.": [
+    "Nakasaad dito ang trabaho, mga tungkulin, mga kuwalipikasyon at paraan ng pag-aaplay.",
+    "Gisulti niini ang trabaho, mga katungdanan, mga kuwalipikasyon ug kon unsaon pagpangaplay."
+  ],
+  "Reactions, including those of bacteria, go slower when it is cold.": [
+    "Bumabagal ang mga reaksiyon kapag malamig, pati na ang mga reaksiyon sa loob ng bakterya.",
+    "Kon bugnaw, mohinay ang mga reaksiyon, apil ang mga reaksiyon sulod sa bakterya."
+  ],
+  "The nucleus holds the DNA, the instructions that control the cell.": [
+    "Nasa nucleus ang DNA na naglalaman ng mga tagubiling kumokontrol sa selula.",
+    "Anaa sa nucleus ang DNA nga naglangkob sa mga panudlo nga nagkontrol sa selula."
+  ],
+  "Stirring moves the water around the sugar, so it dissolves faster.": [
+    "Pinagagalaw ng paghalo ang tubig sa paligid ng asukal kaya mas mabilis itong natutunaw.",
+    "Ang pagkutaw magpalihok sa tubig palibot sa asukar busa mas dali matunaw ang asukar."
+  ],
+  "Shaved ice is a solid. In the warm air it melts into liquid water.": [
+    "Solido ang kinaskas na yelo. Sa mainit na hangin, natutunaw ito at nagiging likidong tubig.",
+    "Solido ang kiniskis nga yelo. Sa init nga hangin, matunaw kini ug mahimong likidong tubig."
+  ],
+  "Plants grow toward light, because they need sunlight to make food.": [
+    "Lumalaki ang mga halaman patungo sa liwanag dahil kailangan nila ang sikat ng araw para makagawa ng pagkain.",
+    "Ang mga tanom motubo paingon sa kahayag kay nagkinahanglan kini og kahayag sa adlaw aron makahimo og pagkaon."
+  ],
+  "They ran the same distance. Ana took less time, so she was faster.": [
+    "Magkapareho ang layong tinakbo nila. Mas maikli ang oras na ginugol ni Ana kaya mas mabilis siya.",
+    "Pareho ang gilay-on nga ilang gidagan. Mas mubo ang oras nga gigahin ni Ana busa mas paspas siya."
+  ],
+  "Herbivores eat plants; carnivores eat animals; omnivores eat both.": [
+    "Halaman ang kinakain ng mga herbivore, hayop ang kinakain ng mga carnivore at pareho ang kinakain ng mga omnivore.",
+    "Ang mga herbivore mokaon og tanom, ang mga carnivore mokaon og hayop ug ang mga omnivore mokaon sa duha."
+  ],
+  "Something that blocks and absorbs the force of waves is a barrier.": [
+    "Ang humaharang sa mga alon at sumisipsip ng puwersa ng mga ito ay tinatawag na hadlang o “barrier.”",
+    "Ang mosagang sa mga balod ug mosuyop sa ilang kusog maoy gitawag og babag o “barrier.”"
+  ],
+  "New crust forms at the ridge, so the rock gets older farther away.": [
+    "Sa gulod nabubuo ang bagong crust kaya mas matanda ang bato habang papalayo sa gulod.",
+    "Sa tagaytay maporma ang bag-ong crust busa mas karaan ang bato kon mas layo kini sa tagaytay."
+  ],
+  "The ribs form a cage around the chest, around the heart and lungs.": [
+    "Ang mga tadyang ay bumubuo ng tila hawla sa dibdib na nakapalibot sa puso at mga baga.",
+    "Ang mga gusok nagporma og daw hawla sa dughan nga naglibot sa kasingkasing ug kabagahan."
+  ],
+  "A pie chart shows each part as a slice of the whole circle (100%).": [
+    "Sa pie chart, bawat bahagi ay parang hiwa ng bilog. Ang buong bilog ay katumbas ng 100%.",
+    "Sa pie chart, ang matag bahin sama sa usa ka hiwa sa lingin. Ang tibuok lingin katumbas sa 100%."
+  ],
+  "Food has stored energy. Your body changes it into motion and heat.": [
+    "May nakaimbak na enerhiya sa pagkain. Ginagawa itong galaw at init ng iyong katawan.",
+    "Adunay enerhiya nga natipig sa pagkaon. Himoon kini sa imong lawas nga lihok ug kainit."
+  ],
+  "Check who benefits from a claim. Look for independent sources too.": [
+    "Alamin kung sino ang makikinabang sa pahayag. Humanap din ng mga sangguniang walang kaugnayan sa makikinabang.",
+    "Susiha kon kinsa ang makabenepisyo sa pahayag. Pangita usab og mga tinubdan nga walay kalabotan sa makabenepisyo."
+  ],
+  "A dilute solution is weak. A concentrated one has much more solute.": [
+    "Kaunti ang natunaw na sangkap sa malabnaw na solusyon. Mas marami ito sa kaparehong dami ng puro o concentrated na solusyon.",
+    "Gamay ra ang natunaw nga substansiya sa lasaw nga solusyon. Mas daghan kini sa samang gidaghanon sa konsentradong solusyon."
+  ],
+  "Scientific names give the genus (capitalized) and then the species.": [
+    "Sa pangalang siyentipiko, nauuna ang genus na nagsisimula sa malaking titik. Kasunod nito ang salitang tumutukoy sa species.",
+    "Sa siyentipikong ngalan, mag-una ang genus nga magsugod sa dakong letra. Mosunod ang pulong nga nagtino sa species."
+  ],
+  "A control group shows what happens without the factor being tested.": [
+    "Ipinapakita ng pangkat na kontrol kung ano ang nangyayari kapag wala ang salik na sinusubok.",
+    "Ang control group nagpakita kon unsay mahitabo kon wala ang butang nga gisulayan."
+  ],
+  "A pen is used to write; a knife is used to cut (object : function).": [
+    "Ginagamit ang bolpen sa pagsulat at ang kutsilyo sa paghiwa. Pinagtatambal ang bagay at ang gamit nito.",
+    "Ang bolpen gamiton sa pagsulat ug ang kutsilyo sa paghiwa. Ang gipares mao ang butang ug ang gamit niini."
+  ],
+  "Items in a series should be parallel: hiking, swimming and cycling.": [
+    "Dapat magkakatulad ang anyo ng mga salita sa isang serye, gaya ng “hiking,” “swimming” at “cycling.”",
+    "Kinahanglang managsama ang porma sa mga pulong sa usa ka han-ay, sama sa “hiking,” “swimming” ug “cycling.”"
+  ],
+  "σ is the square root of the variance, so the variance is σ squared.": [
+    "Ang σ ang square root ng variance kaya ang variance ay katumbas ng σ na minultiplika sa sarili nito.",
+    "Ang σ mao ang square root sa variance busa ang variance katumbas sa σ nga gipadaghan sa kaugalingon niini."
+  ],
+  "The left ventricle pushes blood into the aorta and out to the body.": [
+    "Itinutulak ng kaliwang ventricle ang dugo papasok sa aorta at mula roon papunta sa katawan.",
+    "Ang ventricle sa wala nga bahin sa kasingkasing moduso sa dugo ngadto sa aorta ug gikan didto paingon sa lawas."
+  ],
+  "With \"neither… nor\", the verb matches the nearer subject, \"pupils\".": [
+    "Kapag “neither… nor” ang gamit, ibagay ang pandiwa sa mas malapit na simuno, na dito ay “pupils.”",
+    "Kon “neither… nor” ang gamiton, ipahiuyon ang berbo sa simuno nga mas duol niini. Dinhi, “pupils” ang mas duol."
+  ],
+  "“However” signals the turn from bamboo's strengths to its problems.": [
+    "Ang “however” ay hudyat ng paglipat mula sa mga kalakasan ng kawayan tungo sa mga suliranin sa paggamit nito.",
+    "Ang “however” nagtimaan sa pagbalhin gikan sa mga bentaha sa kawayan ngadto sa mga problema sa paggamit niini."
+  ],
+  "The thin crust sits on the thick mantle; the core is at the center.": [
+    "Nasa ibabaw ng makapal na mantle ang manipis na crust. Nasa gitna ang core.",
+    "Ang nipis nga crust anaa ibabaw sa baga nga mantle. Ang core anaa sa kinataliwad-an."
+  ],
+  "This is a sequence of steps, and the second step follows the first.": [
+    "Magkakasunod ang mga hakbang na ito. Kasunod ng unang hakbang ang ikalawa.",
+    "Kini usa ka han-ay sa mga lakang. Mosunod sa unang lakang ang ikaduha."
+  ],
+  "Living things make young of their own kind. Kittens grow into cats.": [
+    "Nagkakaanak ang mga may buhay ng kauri nila. Ang mga kuting ay lumalaking pusa.",
+    "Ang mga buhing butang makapatunghag kaliwat nga sama sa ilang matang. Ang mga kuting modako nga iring."
+  ],
+  "The Philippine eagle and the tamaraw are endemic to the Philippines.": [
+    "Sa Pilipinas lamang likas na matatagpuan ang agila ng Pilipinas at ang tamaraw.",
+    "Ang agila sa Pilipinas ug ang tamaraw natural nga makit-an sa Pilipinas lamang."
+  ],
+  "Speed is distance divided by time, so its unit is distance per time.": [
+    "Para makuha ang bilis, hatiin ang layo sa oras. Kaya ang yunit ng bilis ay yunit ng layo sa bawat yunit ng oras.",
+    "Aron makuha ang katulin, bahina ang gilay-on sa gidugayon sa pagbiyahe. Busa ang yunit sa katulin mao ang yunit sa gilay-on matag yunit sa oras."
+  ],
+  "Four shared pairs give carbon 8 outer electrons and each hydrogen 2.": [
+    "Sa apat na pares ng electron na pinagsasaluhan, nagkakaroon ng 8 electron sa panlabas na shell ng carbon at 2 sa bawat hydrogen.",
+    "Tungod sa upat ka pares sa electron nga gipaambit, adunay 8 ka electron sa kinagawasang shell sa karbon ug 2 sa matag atomo sa haydroheno."
+  ],
+  "Tadpoles breathe with gills and swim with tails, so they need water.": [
+    "Humihinga ang mga butete gamit ang hasang at lumalangoy gamit ang buntot kaya kailangan nila ng tubig.",
+    "Ang mga anak sa baki nga naa pa sa yugto sa tadpole moginhawa pinaagi sa hasang ug molangoy gamit ang ikog busa nagkinahanglan kini og tubig."
+  ],
+  "The Mohs scale goes from 1 (talc, softest) to 10 (diamond, hardest).": [
+    "Ang iskala ng Mohs ay mula 1 (talc, pinakamalambot) hanggang 10 (diyamante, pinakamatigas).",
+    "Ang sukdanan sa Mohs gikan sa 1 (talc, labing humok) hangtod sa 10 (diamante, labing gahi)."
+  ],
+  "The conclusion sums up what the results showed about the hypothesis.": [
+    "Binubuod ng konklusyon ang ipinakita ng mga resulta tungkol sa haypotesis.",
+    "Gisumada sa konklusyon ang gipakita sa mga resulta bahin sa pangagpas."
+  ],
+  "It assumes that because one thing came before another, it caused it.": [
+    "Ipinagpapalagay nitong ang naunang pangyayari ang dahilan ng sumunod dahil lang nauna ito.",
+    "Gituohan dinhi nga ang unang hitabo maoy hinungdan sa sunod tungod lang kay nauna kini."
+  ],
+  "A drought causes thirst; a flood causes evacuation (cause : effect).": [
+    "Nagdudulot ng uhaw ang tagtuyot at ng paglikas ang baha. Magkapareha ang sanhi at bunga.",
+    "Ang hulaw makapauhaw ug ang baha makapabakwit sa mga tawo. Ang gipares mao ang hinungdan ug ang resulta."
+  ],
+  "More turns, more current and an iron core all make a stronger field.": [
+    "Lumalakas ang magnetic field kapag dinagdagan ang ikot ng kawad, pinalakas ang daloy ng kuryente o gumamit ng ubod na bakal.",
+    "Mokusog ang magnetic field kon dugangan ang mga likos sa alambre, pakusgon ang agos sa koryente o gamitan og puthaw nga kinauyokan."
+  ],
+  "People in studies must understand what is involved and agree freely.": [
+    "Dapat maunawaan ng mga kalahok kung ano ang gagawin sa pag-aaral at kusang-loob silang pumayag.",
+    "Ang mga mosalmot sa pagtuon kinahanglang makasabot kon unsay ilang apilan ug kinabubut-ong mouyon."
+  ],
+  "Endo- means in: it absorbs heat from around it, including your skin.": [
+    "Ang “endo-” ay nangangahulugang papasok. Sumisipsip ito ng init mula sa paligid, pati sa iyong balat.",
+    "Ang “endo-” nagpasabot og pasulod. Mosuyop kini og kainit gikan sa palibot, apil ang imong panit."
+  ],
+  "Like poles repel (push apart). Unlike poles attract (pull together).": [
+    "Nagtutulakan ang magkatulad na polo ng magnet. Naghihilahan naman ang magkasalungat na polo.",
+    "Ang managsamang polo sa magnet magdusoay ug ang magkaatbang nga polo magdinaniay."
+  ],
+  "Ice is a little lighter than the same amount of water, so it floats.": [
+    "Bahagyang mas magaan ang yelo kaysa sa tubig na kasinlaki nito kaya lumulutang ang yelo.",
+    "Mas gaan og gamay ang yelo kay sa tubig nga pareho og bolyum niini busa molutaw ang yelo."
+  ],
+  "Eight outer electrons is a stable arrangement, like the noble gases.": [
+    "Matatag ang ayos na may walong electron sa pinakalabas na shell, gaya ng sa karamihan ng mga noble gas.",
+    "Lig-on ang pagkahan-ay nga adunay walo ka electron sa kinagawasang shell, sama sa kadaghanan sa mga noble gas."
+  ],
+  "A bigger sample makes it less likely that the result is just chance.": [
+    "Kapag mas malaki ang sampol, mas maliit ang posibilidad na nagkataon lang ang resulta.",
+    "Kon mas dako ang sampol, mas gamay ang posibilidad nga sulagma ra ang resulta."
+  ],
+  "The asthenosphere can flow very slowly, so plates can slide over it.": [
+    "Napakabagal ng pagdaloy ng asthenosphere kaya maaaring dumulas ang mga plate sa ibabaw nito.",
+    "Makahinayhinay og agos ang asthenosphere busa makalihok ang mga plate sa ibabaw niini."
+  ],
+  "Mika finished the homework, so \"Mika\" must follow the opening phrase.": [
+    "Si Mika ang nakatapos ng takdang-aralin kaya “Mika” ang dapat sumunod sa pariralang pambungad.",
+    "Si Mika ang nakahuman sa buluhaton sa balay busa ang “Mika” maoy mosunod sa pangbukas nga hugpong sa mga pulong."
+  ],
+  "Oxygen is a product of photosynthesis. It comes from splitting water.": [
+    "Isa sa mga produkto ng potosintesis ang oxygen. Nagmumula ito sa paghahati ng mga molekula ng tubig.",
+    "Usa sa mga produkto sa potosintesis ang oksiheno. Gikan kini sa pagbulag sa mga bahin sa molekula sa tubig."
+  ],
+  "The West Philippine Sea (part of the South China Sea) is to the west.": [
+    "Nasa kanluran ang Kanlurang Dagat Pilipinas na bahagi ng Dagat Timog Tsina.",
+    "Sa kasadpan ang West Philippine Sea nga bahin sa South China Sea."
+  ],
+  "The canteen's snacks have nothing to do with what the garden teaches.": [
+    "Walang kaugnayan ang mga meryenda sa kantina sa mga natututuhan sa hardin.",
+    "Ang mga merienda sa kantina walay kalabotan sa makat-onan sa tanaman."
+  ],
+  "In the same time, the jeepney went farther, so its speed was greater.": [
+    "Sa parehong tagal, mas malayo ang narating ng dyip kaya mas mabilis ito.",
+    "Mas layo ang naabot sa dyip sa samang gidugayon busa mas paspas kini."
+  ],
+  "Rubbing makes friction, and friction changes motion energy into heat.": [
+    "Ang pagkikiskisan ay lumilikha ng alitan na nagpapalit ng enerhiya ng paggalaw tungo sa init.",
+    "Ang pagbagnos makamugna og puwersa sa pagkiskis nga mag-usab sa enerhiya sa paglihok ngadto sa kainit."
+  ],
+  "The battery gives electricity, and the speaker changes it into sound.": [
+    "Nagbibigay ng kuryente ang baterya at ginagawa itong tunog ng speaker.",
+    "Ang baterya mohatag og koryente ug ang ispiker mag-usab niini ngadto sa tingog."
+  ],
+  "Capillary walls are one cell thick, so materials pass through easily.": [
+    "Isang selula lang ang kapal ng dingding ng kapilaryo kaya madaling nakadaraan ang mga sangkap.",
+    "Usa ra ka selula ang gibag-on sa bungbong sa kapilaryo busa sayong makalusot ang mga substansiya."
+  ],
+  "Getting low under something sturdy protects you from falling objects.": [
+    "Kapag yumuko ka at sumilong sa ilalim ng matibay na bagay, mapoprotektahan ka nito sa mga nahuhulog na bagay.",
+    "Ang pagduko ug pagsilong ilalom sa lig-on nga butang makatabang sa pagpanalipod nimo batok sa mga butang nga mangahulog."
+  ],
+  "Turtles, fish and birds mistake plastic for food or get caught in it.": [
+    "Napagkakamalang pagkain ng mga pagong, isda at ibon ang plastik o kaya ay nasasabit sila rito.",
+    "Ang mga pawikan, isda ug langgam mahimong masayop og tuo nga pagkaon ang plastik o masangit niini."
+  ],
+  "Mass in kg stays the same everywhere. Weight in N depends on gravity.": [
+    "Pareho ang masa sa kg saanman naroon ang bagay. Ang timbang sa N ay nakasalalay sa grabidad.",
+    "Magpabiling pareho ang masa sa kg bisan asa pa ang butang. Ang gibug-aton sa N nagdepende sa grabidad."
+  ],
+  "Producers capture sunlight; the energy then passes along food chains.": [
+    "Sinasagap ng mga producer ang liwanag ng araw. Pagkatapos, naipapasa ang enerhiya sa mga kadena ng pagkain.",
+    "Ang mga producer mosuhop sa kahayag sa adlaw. Dayon ang enerhiya mabalhin subay sa mga kadena sa pagkaon."
+  ],
+  "Igneous rocks (like basalt and granite) form from cooled molten rock.": [
+    "Nabubuo ang mga batong igneous gaya ng basalt at granite kapag lumamig at tumigas ang tunaw na bato.",
+    "Ang mga batong igneous sama sa basalt ug granito maporma kon mobugnaw ug mogahi ang natunaw nga bato."
+  ],
+  "Salt is left over, so the water holds all the salt it can: saturated.": [
+    "May natirang asin na hindi natunaw. Natunaw na sa tubig ang lahat ng kaya nitong tunawin kaya saturated na ang solusyon.",
+    "May asin nga nahibilin nga wala matunaw. Natunaw na sa tubig ang tanang asin nga kaya niini busa saturated na ang solusyon."
+  ],
+  "The table pushes up (the normal force) as hard as gravity pulls down.": [
+    "Ang tulak ng mesa pataas (normal force) ay kasinlakas ng hila ng grabidad pababa.",
+    "Ang pagduso sa lamesa pataas (normal force) sama kakusog sa pagbira sa grabidad paubos."
+  ],
+  "A petal is part of a flower; a page is part of a book (part : whole).": [
+    "Bahagi ng bulaklak ang talulot at bahagi ng aklat ang pahina. Magkapares ang bahagi at ang kabuuan.",
+    "Ang petalo bahin sa bulak ug ang panid bahin sa libro. Ang gipares mao ang bahin ug ang kinatibuk-an."
+  ],
+  "Snakes eat rats. With no snakes, more rats survive and eat more rice.": [
+    "Kumakain ng daga ang mga ahas. Kapag walang ahas, mas maraming daga ang nabubuhay at mas maraming palay ang kinakain nila.",
+    "Ang mga bitin mokaon og ilaga. Kon walay bitin, mas daghang ilaga ang mabuhi ug mas daghang humay ang ilang makaon."
+  ],
+  "The paragraph explains borrowing rules. Snacks are a different topic.": [
+    "Ipinaliliwanag ng talata ang mga tuntunin sa paghiram. Ibang paksa ang meryenda.",
+    "Ang parapo nagpasabot sa mga lagda sa paghulam. Lahi nga hilisgutan ang merienda."
+  ],
+  "The tarsier’s huge eyes help it hunt insects at night: an adaptation.": [
+    "Nakatutulong sa tarsier ang malalaki nitong mata sa panghuhuli ng insekto sa gabi. Isa itong adaptasyon.",
+    "Ang dagkong mata sa tarsier makatabang niini sa pagpangdakop og insekto sa gabii. Usa kini ka adaptasyon."
+  ],
+  "“Some are” is false only when none are, so its negation is “none are”.": [
+    "Mali lang ang “may ilan” kapag wala kahit isa. Kaya “wala kahit isa” ang pagtanggi rito.",
+    "Sayop lang ang “adunay pipila” kon walay bisan usa. Busa ang pagsupak niini mao ang “walay bisan usa.”"
+  ],
+  "Saturated means it holds as much solute as it can at that temperature.": [
+    "Saturated ang solusyon kapag natunaw na rito ang pinakamaraming solute na kaya nitong tunawin sa temperaturang iyon.",
+    "Ang solusyon saturated kon natunaw na niini ang kinadaghanang solute nga matunaw sa maong temperatura."
+  ],
+  "Brakes make friction on the wheels. This force slows the jeepney down.": [
+    "Lumilikha ng alitan sa mga gulong ang preno. Pinababagal ng puwersang ito ang dyip.",
+    "Ang preno makamugna og puwersa sa pagkiskis sa mga ligid. Kini nga puwersa makapahinay sa dyip."
+  ],
+  "“Damaged” is precise and neutral. The others are slang or exaggerated.": [
+    "Tiyak at walang kinikilingan ang salitang “damaged.” Balbal o labis ang paglalarawan ng iba.",
+    "Tukma ug walay gidapigan ang pulong nga “damaged.” Ang uban slang o sobra ra ang paghulagway."
+  ],
+  "Paragraph 2: after creating the account, a code is sent to your email.": [
+    "Ayon sa talata 2, may ipapadalang kodigo sa iyong email pagkagawa mo ng account.",
+    "Sumala sa parapo 2, human nimo mahimo ang account, ipadala ang kodigo sa imong email."
+  ],
+  "After \"not only\" and \"but also\" come the same form: cleaned…, washed….": [
+    "Magkapareho dapat ang anyo ng sumusunod sa “not only” at “but also,” gaya ng “cleaned…” at “washed…”",
+    "Kinahanglang pareho ang porma sa mosunod sa “not only” ug “but also,” sama sa “cleaned…” ug “washed…”"
+  ],
+  "The water evaporates, but the dissolved sugar cannot. It stays behind.": [
+    "Sumisingaw ang tubig ngunit hindi sumisingaw ang asukal na natunaw rito. Naiiwan ang asukal.",
+    "Ang tubig mahimong alisngaw apan ang asukar nga natunaw niini dili. Ang asukar maoy mahibilin."
+  ],
+  "Ana is the one walking, so \"Ana\" comes right after the opening phrase.": [
+    "Si Ana ang naglalakad kaya “Ana” ang kasunod agad ng pariralang pambungad.",
+    "Si Ana ang naglakaw busa ang “Ana” maoy mosunod dayon sa pangbukas nga hugpong sa mga pulong."
+  ],
+  "Cells make carbon dioxide as waste when they release energy from food.": [
+    "Kapag naglalabas ng enerhiya mula sa pagkain ang mga selula, nakagagawa sila ng carbon dioxide bilang tira sa prosesong ito.",
+    "Sa pagpagawas sa enerhiya gikan sa pagkaon, ang mga selula makamugna og carbon dioxide isip salin sa maong proseso."
+  ],
+  "Isotopes: same protons, different neutrons, so different mass numbers.": [
+    "Pareho ang bilang ng mga proton ng mga isotope ngunit magkaiba ang bilang ng mga neutron kaya magkaiba ang kanilang mass number.",
+    "Pareho ang gidaghanon sa mga proton sa mga isotope apan managlahi ang gidaghanon sa mga neutron busa managlahi ang ilang mass number."
+  ],
+  "With one valence electron to lose, they react easily, even with water.": [
+    "Dahil iisa ang valence electron na maaari nilang ibigay, madali silang magreaksiyon kahit sa tubig.",
+    "Tungod kay usa ra ka valence electron ang ilang ikahatag, dali silang moreaksiyon bisan sa tubig."
+  ],
+  "Paragraph 3 says borrowed words are respelled and given local endings.": [
+    "Ayon sa talata 3, binabago ang baybay ng mga salitang hiram at dinaragdagan ng mga hulapi mula sa lokal na wika.",
+    "Matod sa parapo 3, usbon ang baybay sa hinulamang mga pulong ug dugangan kini og mga hulapi gikan sa lokal nga pinulongan."
+  ],
+  "Students can be counted, so \"fewer\"; and \"are\" agrees with \"students\".": [
+    "Nabibilang ang mga mag-aaral kaya “fewer” ang gamit. Ang pandiwang “are” ang angkop sa “students.”",
+    "Maihap ang mga estudyante busa “fewer” ang gamiton. Ang berbo nga “are” maoy haum sa “students.”"
+  ],
+  "A maestro leads an orchestra; a captain leads a crew (leader : group).": [
+    "Namumuno ang maestro sa orkestra at ang kapitan sa mga tauhan ng barko. Magkapares ang pinuno at pangkat.",
+    "Ang maestro mangulo sa orkestra ug ang kapitan mangulo sa mga tripulante sa barko. Ang gipares mao ang pangulo ug ang grupo."
+  ],
+  "Temperature, concentration, surface area and catalysts change the rate.": [
+    "Nababago ng temperatura, konsentrasyon, lawak ng nakalantad na ibabaw at mga katalista ang bilis ng reaksiyon.",
+    "Ang temperatura, konsentrasyon, gilapdon sa nabutyag nga bahin ug mga katalista makausab sa kapaspason sa reaksiyon."
+  ],
+  "Slow, but over millions of years it adds up to thousands of kilometers.": [
+    "Mabagal ito, pero pagkalipas ng milyon-milyong taon, umaabot sa libo-libong kilometro ang kabuuang layo.",
+    "Hinay kini apan sulod sa minilyon ka tuig, moabot sa linibo ka kilometro ang kinatibuk-ang gilay-on."
+  ],
+  "Protected areas let fish and coral recover and spread to nearby waters.": [
+    "Sa mga protektadong lugar, nakababawi ang mga isda at korales at kumakalat sa kalapit na katubigan.",
+    "Sa mga dapit nga gipanalipdan, makabawi ang mga isda ug korales ug mokatag ngadto sa kasikbit nga katubigan."
+  ],
+  "Sound needs matter (like air) to travel through. Space has almost none.": [
+    "Kailangan ng tunog ng materyang madaraanan, gaya ng hangin. Halos walang materya sa kalawakan.",
+    "Ang tingog nagkinahanglan og materya nga maagian sama sa hangin. Halos walay materya sa kawanangan."
+  ],
+  "The covering stops electricity from flowing into people or other wires.": [
+    "Pinipigilan ng balot ang pagdaloy ng kuryente sa katawan ng tao o sa iba pang kawad.",
+    "Ang sapaw nga panalipod mopugong sa pag-agos sa koryente ngadto sa lawas sa tawo o sa ubang alambre."
+  ],
+  "Falling glass, walls, signs and wires are the biggest dangers outdoors.": [
+    "Sa labas, pinakamapanganib ang mga nahuhulog na salamin, karatula at kawad, pati ang mga gumuguhong pader.",
+    "Sa gawas, labing peligroso ang mga mangahulog nga bildo, karatula ug alambre, apil ang mga paril nga matumpag."
+  ],
+  "Plants take up water through roots and release vapor from their leaves.": [
+    "Sumisipsip ng tubig ang mga halaman sa pamamagitan ng mga ugat at naglalabas ng singaw ng tubig sa mga dahon.",
+    "Ang mga tanom mosuyop og tubig pinaagi sa mga gamot ug mopagawas og alisngaw sa tubig pinaagi sa mga dahon."
+  ],
+  "If no value is any distance from the mean, all the values are the same.": [
+    "Kung walang halagang naiiba sa mean, magkakapareho ang lahat ng halaga.",
+    "Kon walay kantidad nga lahi sa mean, managsama ang tanang kantidad."
+  ],
+  "An umbrella gives shade, which keeps you cooler and protects your skin.": [
+    "Nagbibigay ng lilim ang payong kaya hindi ka gaanong naiinitan at napoprotektahan ang balat mo.",
+    "Ang payong mohatag og landong aron dili ka kaayo initan ug mapanalipdan ang imong panit."
+  ],
+  "A force in the opposite direction slows a moving thing and can stop it.": [
+    "Ang puwersang salungat sa direksiyon ng galaw ay nagpapabagal sa bagay at maaari itong mapahinto.",
+    "Ang puwersa nga sukwahi sa direksiyon sa paglihok makapahinay sa butang ug mahimong makapahunong niini."
+  ],
+  "Soapy water makes surfaces slide past each other easily: less friction.": [
+    "Mas madaling dumulas ang magkadikit na ibabaw kapag may tubig na may sabon dahil nababawasan ang alitan.",
+    "Kon may tubig nga gisabonan, mas sayon nga modahili ang magkadikit nga mga nawong kay mokunhod ang pagkiskis."
+  ],
+  "PE = m g h. Height is not squared, so double the height, double the PE.": [
+    "PE = m g h. Hindi naka-square ang taas kaya kapag dinoble ang taas, dumodoble rin ang PE.",
+    "PE = m g h. Wala gi-square ang gitas-on busa kon doblehon ang gitas-on, modoble usab ang PE."
+  ],
+  "Pumice forms from frothy lava full of gas bubbles, so it is very light.": [
+    "Napakagaan ng batong buga dahil nabubuo ito mula sa lava na punô ng maliliit na bula ng gas.",
+    "Gaan kaayo ang batong pumice kay naporma kini gikan sa mabula nga lava nga puno sa mga bula sa gas."
+  ],
+  "Equal pushes in opposite directions cancel out, so the box stays still.": [
+    "Nagkakansela ang magkasalungat na tulak na magkasintindi kaya hindi gumagalaw ang kahon.",
+    "Ang duha ka pagduso nga managsama og kusog apan magkaatbang og direksiyon magkansela busa magpabiling walay lihok ang kahon."
+  ],
+  "Stored water falls (PE to KE) and spins turbines that make electricity.": [
+    "Habang bumabagsak ang naipong tubig, nagiging KE ang PE nito. Pinaiikot ng tubig ang mga turbinang ginagamit sa paglikha ng kuryente.",
+    "Sa paghulog sa natigom nga tubig, ang PE niini mahimong KE. Ang tubig magpatuyok sa mga turbina nga gigamit sa paghimo og koryente."
+  ],
+  "Most animals eat more than one thing, so food chains link up into a web.": [
+    "Mahigit sa isang uri ng pagkain ang kinakain ng karamihan sa mga hayop kaya nagkakaugnay ang mga kadena ng pagkain na parang sapot.",
+    "Kadaghanan sa mga hayop mokaon og labaw sa usa ka matang sa pagkaon, busa ang mga kadena sa pagkaon magsumpay sama sa balay sa kaka."
+  ],
+  "Prokaryotic cells keep their DNA in the cytoplasm, not inside a nucleus.": [
+    "Sa mga selulang prokaryotic, nasa cytoplasm ang DNA, wala sa loob ng nucleus.",
+    "Sa mga selulang prokaryotic, ang DNA anaa sa cytoplasm, dili sulod sa nucleus."
+  ],
+  "The Sun’s gravity pulls on each planet and keeps it in its path (orbit).": [
+    "Hinihila ng grabidad ng Araw ang bawat planeta kaya nananatili ito sa landas na iniikutan nito (orbit).",
+    "Ang grabidad sa Adlaw mobira sa matag planeta aron magpabilin kini sa iyang agianan sa paglibot sa Adlaw (orbita)."
+  ],
+  "Without trees and roots, rain carries the topsoil away. This is erosion.": [
+    "Kapag walang puno at ugat, tinatangay ng ulan ang ibabaw na suson ng lupa. Erosyon ang tawag dito.",
+    "Kon walay mga kahoy ug gamot, anuron sa ulan ang ibabaw nga sapaw sa yuta. Erosyon ang tawag niini."
+  ],
+  "Balanced forces mean a net force of zero, so the motion does not change.": [
+    "Kapag balanse ang mga puwersa, sero ang net force kaya hindi nagbabago ang galaw.",
+    "Kon balanse ang mga puwersa, sero ang net force busa dili mausab ang lihok."
+  ],
+  "A larger sample reduces the effect of chance and of unusual individuals.": [
+    "Kapag mas malaki ang sampol, nababawasan ang epekto ng pagkakataon at ng mga kasaping lubhang naiiba sa karamihan.",
+    "Kon mas dako ang sampol, mokunhod ang epekto sa sulagma ug sa mga miyembro nga lahi kaayo sa kadaghanan."
+  ],
+  "The independent variable is the one the experimenter changes on purpose.": [
+    "Ang independent variable ang salik na sadyang binabago ng nagsasagawa ng eksperimento.",
+    "Ang independent variable mao ang butang nga tinuyong usbon sa naghimo sa eksperimento."
+  ],
+  "Bohr’s model puts electrons in shells at set distances from the nucleus.": [
+    "Sa modelo ni Bohr, nasa mga shell ang mga electron at may takdang layo ang bawat shell mula sa nucleus.",
+    "Sa modelo ni Bohr, ang mga electron anaa sa mga shell nga adunay gitakdang gilay-on gikan sa nucleus."
+  ],
+  "Tarsiers are shy, mostly active at night, and stress can make them sick.": [
+    "Mailap ang mga tarsier at karaniwang aktibo sa gabi. Maaari silang magkasakit dahil sa stress.",
+    "Daling mahadlok ang mga tarsier ug kasagaran silang aktibo sa gabii. Mahimo silang masakit tungod sa stress."
+  ],
+  "Bleached corals are stressed. If the water stays too warm, they can die.": [
+    "Nakakaranas ng stress ang mga korales na namuti. Maaari silang mamatay kung mananatiling napakainit ng tubig.",
+    "Ang mga korales nga namuti nakasinati og stress. Mahimo silang mamatay kon magpabiling init ra kaayo ang tubig."
   ]
 }

@@ -116,7 +116,7 @@ export function LessonGuide({id, lesson, children}: {id:string; lesson:string; c
       {tip && <div lang={pair}>{tip}</div>}
       <div lang="en">{cue?.en}</div>
       {english && (!first || local) && <button type="button" class="linkbtn" onClick={listen}>{tr('Hear guide','Pakinggan ang gabay')}</button>}
-      {clips.length > 0 && <button type="button" class="linkbtn" onClick={() => speakAll(clips)}>{clips[0].url.startsWith('data:') ? 'Hear Bisaya offline' : 'Hear Bisaya'}</button>}
+      {clips.length > 0 && <button type="button" class="linkbtn" onClick={() => speakAll(clips)}>{clips[0].url.startsWith('/bisaya/') ? 'Hear Bisaya offline' : 'Hear Bisaya'}</button>}
       {first && !local && !clips.length && <small>{tr('No local voice for this language.','Walang lokal na boses para sa wikang ito.')}</small>}
       </details>
     </div>

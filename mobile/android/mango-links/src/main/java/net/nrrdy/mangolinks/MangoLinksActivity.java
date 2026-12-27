@@ -118,6 +118,16 @@ public final class MangoLinksActivity extends Activity {
             String path = uri.getPath();
             if (!"https".equals(uri.getScheme()) || !HOST.equals(uri.getAuthority()) || path == null)
                 return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", null, null);
+            // Serve individual bundled recordings without loading the whole library into JS.
+            if (path.matches("/bisaya/[a-f0-9]{20}[.]mp3")) {
+                try {
+                    return new WebResourceResponse("audio/mpeg", null, 200, "OK",
+                        Collections.singletonMap("Cache-Control", "no-store"),
+                        getAssets().open("mango-links" + path));
+                } catch (IOException ignored) {
+                    return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, null);
+                }
+            }
             if (path.startsWith("/school/")) return grades.handle(path, request.getMethod());
             if (path.startsWith("/games/")) return games.handle(path, request.getMethod());
             if (path.matches("/(index[.]html|icon[.]svg|(assets|type)/[A-Za-z0-9_-]+[.](js|css|woff2|svg))")) {
