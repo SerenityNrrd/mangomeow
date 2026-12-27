@@ -1,3 +1,4 @@
+import { BisayaDownload } from './BisayaDownload'
 import filSource from '../lib/fil-source-translations.json'
 import translations from '../lib/lesson-translations.json'
 import { questionGuide } from '../lib/question-guide'
@@ -48,7 +49,8 @@ export function GuideSettings({ id }: { id: string }) {
         <option value="ceb">Bisaya (Cebuano) + English · Preview</option>
       </select>
     </label>
-    <p class="note">{tr('Saved on this device. Translations and audio are still being checked. On the website, play a clip online first to save it for offline use. Android includes the available clips. Other lessons may have partial translations or require an installed voice.', 'Naka-save sa device na ito. Sinusuri pa ang mga salin at audio. Sa website, pakinggan muna ang rekording habang online para magamit ito offline. Kasama na sa Android ang mga available na rekording. Maaaring kulang ang salin sa ibang aralin o kailangan ng naka-install na boses.')}</p>
+    <p class="note">{tr('Saved on this device. Translations and audio are still being checked. On the website, save the recordings before going offline. Android includes the available clips. Other lessons may have partial translations or require an installed voice.', 'Naka-save sa device na ito. Sinusuri pa ang mga salin at audio. Sa website, i-save muna ang mga rekording bago mag-offline. Kasama na sa Android ang mga available na rekording. Maaaring kulang ang salin sa ibang aralin o kailangan ng naka-install na boses.')}</p>
+    {pair === 'ceb' && <BisayaDownload/>}
     {pair === 'ceb' && Object.keys(recordings).length > 0 && <small lang="en">Cebuano audio generated locally with Meta’s facebook/mms-tts-ceb model (CC BY-NC 4.0). MangoMeow adapted the text and encoded the audio as MP3. Model and license details at huggingface.co/facebook/mms-tts-ceb and creativecommons.org/licenses/by-nc/4.0/.</small>}
     {failed && <p role="alert">{tr('Could not save this setting.', 'Hindi na-save ang setting.')}</p>}
   </div>

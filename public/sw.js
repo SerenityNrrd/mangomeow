@@ -4,6 +4,7 @@
 // - Pack media (/packs/...) live in their own cache, which updates never clear.
 // - API calls are never cached: answers wait in the app's own queue instead.
 const BUILD = '__MM_BUILD__'
+const BISAYA_CACHE = 'mangomeow-bisaya-v1'
 const SHELL_PREFIX = 'mangomeow-shell-'
 const SHELL_CACHE = SHELL_PREFIX + BUILD
 const PAGES = [
@@ -70,6 +71,11 @@ self.addEventListener('activate', e => {
       const old = await caches.open(key)
       for (const req of await old.keys()) {
         const path = new URL(req.url).pathname
+        if (/^\/assets\/ceb-[a-f0-9]{20}\.mp3$/.test(path)) {
+          const clip = await old.match(req)
+          if (clip?.status === 200) await caches.open(BISAYA_CACHE).then(c=>c.put(req,clip)).catch(()=>{})
+          continue
+        }
         if (!chunks.has(path) || await current.match(req)) continue
         const response = await old.match(req)
         if (usable(path, response)) await current.put(req, response).catch(() => {})
@@ -114,7 +120,7 @@ self.addEventListener('fetch', e => {
   // Save the full preview clip even when the player probes just two bytes.
   if (/^\/assets\/ceb-[a-f0-9]{20}\.mp3$/.test(url.pathname)) {
     e.respondWith((async () => {
-      const cache = await caches.open(SHELL_CACHE).catch(() => null)
+      const cache = await caches.open(BISAYA_CACHE).catch(() => null)
       let clip = await cache?.match(url.href).catch(() => undefined)
       if (!clip) {
         clip = await fetch(url.href)
