@@ -22,17 +22,18 @@ type Pair = 'default' | 'en' | 'fil' | 'ceb'
 const Guide = createContext<Pair>('default')
 export const usePair = () => useContext(Guide)
 const key = (id: string) => 'mm.lessonGuide.' + id
-function read(id: string): Pair {
+function read(id: string, bisaya: boolean): Pair {
   try {
     const p = localStorage.getItem(key(id))
-    if (p === 'en' || p === 'fil' || p === 'ceb') return p
+    if (p === 'default' || p === 'en' || p === 'fil' || p === 'ceb') return p
   } catch { /* storage disabled */ }
-  return 'default'
+  return bisaya ? 'ceb' : 'default'
 }
 
 export function GuideSettings({ id }: { id: string }) {
-  const { tr } = useCopy()
-  const [pair, set] = useState(() => read(id))
+  const { tr, siteLanguage } = useCopy()
+  const [selected, set] = useState<Pair>()
+  const pair = selected ?? read(id, siteLanguage === 'ceb')
   const [failed, fail] = useState(false)
   return <div style={{marginBlock:'0.75rem'}}>
     <label>{tr('Lesson guide', 'Gabay sa aralin')}
@@ -74,7 +75,7 @@ export function useLocalVoice(language: Pair) {
 }
 
 export function LessonGuide({id, lesson, children}: {id:string; lesson:string; children:ComponentChildren}) {
-  const pair = read(id)
+  const pair = read(id, useCopy().siteLanguage === 'ceb')
   const session = useLessonSession()
   const skill = skillById(lesson.split(':').pop()!)
   const local = useLocalVoice(pair)

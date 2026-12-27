@@ -28,7 +28,7 @@ export function AndroidDownload() {
   )) return null
   return <div class="game-download noprint">
     <a class="btn" href={'/downloads/' + previewApkName} download aria-describedby="preview-apk">
-      <Icon n="download"/>{tr('Download Android 1.12 preview', 'I-download ang Android 1.12 preview')}
+      <Icon n="download"/>{tr('Download Android 1.13 preview', 'I-download ang Android 1.13 preview')}
     </a>
     <p id="preview-apk">{tr('Try offline Bisaya audio, including Grade 2 English and Filipino stories. Some clips are missing or may mispronounce words. Choose Bisaya + English under Lesson guide after saving the grade. Translations are still under review. This preview updates your installed app.', 'Subukan ang mga kuwento sa English at Filipino sa Baitang 2 na may offline na audio sa Bisaya. Pagkatapos i-save ang baitang, piliin ang Bisaya + English sa Gabay sa aralin. Sinusuri pa ang mga salin at pagbigkas. May mga kulang pang rekording. Papalitan ng preview ang naka-install na app.')}</p>
     <p>{tr('Choose a grade in Learn. Updates download only new or changed lessons and media. Mango Links is included. Download or update the other games in All games. Use the same sign-in card to sync lessons with the website.', 'Pumili ng baitang sa Mag-aral. Mga bago o binagong aralin, larawan at audio lang ang ida-download sa pag-update. Kasama na ang Mango Links. I-download o i-update ang iba sa Lahat ng laro. Gamitin ang parehong kard para i-sync ang mga aralin sa website.')}</p>

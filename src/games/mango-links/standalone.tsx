@@ -5,7 +5,7 @@ import '../../sketchbook.css'
 import { A11y } from '../../A11y'
 import { Language } from '../../Language'
 import { Cat } from '../../Art'
-import { Icon } from '../../Sketch'
+import { LanguagePicker, savedLanguage } from '../../LanguagePicker'
 import { startSync } from '../../lib/store'
 import { Library } from './Library'
 
@@ -21,21 +21,16 @@ window.addEventListener('mango-back', event => {
 })
 
 function Standalone() {
-  const [fil, setFil] = useState(() => {
-    try { return localStorage.getItem('mm.language') === 'fil' } catch { return false }
-  })
-  const lang = fil ? 'fil' : 'en'
-  useLayoutEffect(() => {
-    document.documentElement.lang = lang
-    try { localStorage.setItem('mm.language', lang) } catch { /* Keep playing without storage. */ }
-  }, [lang])
+  const [lang, setLang] = useState(savedLanguage)
+  useLayoutEffect(() => { document.documentElement.lang = lang }, [lang])
   return <Language.Provider value={lang}>
-    <a class="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>{fil ? 'Pumunta sa nilalaman' : 'Skip to content'}</a>
+    <a class="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>{lang === 'ceb' ? 'Adto sa sulod' : lang === 'fil' ? 'Pumunta sa nilalaman' : 'Skip to content'}</a>
     <header class="ml-brand">
       <span class="wordmark"><Cat full/><span>MangoMeow</span></span>
-      <button class="lang" lang={fil ? 'en' : 'fil'} type="button" onClick={() => setFil(!fil)}>
-        <Icon n="globe"/>{fil ? 'English' : 'Filipino'}
-      </button>
+      <LanguagePicker change={value=>{
+        setLang(value)
+        try { localStorage.setItem('mm.language', value) } catch { /* optional */ }
+      }}/>
     </header>
     <Library/>
     <A11y/>

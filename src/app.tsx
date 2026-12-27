@@ -11,7 +11,9 @@ import { Language, useCopy } from './Language'
 import { MiniLesson } from './views/MiniLesson'
 import { MangoPreview } from './views/MangoPreview'
 import { Directory } from './views/Directory'
-import type { Lang } from './lib/voice'
+import type { SiteLanguage } from './Language'
+import { LanguagePicker, savedLanguage } from './LanguagePicker'
+import { cebSite } from './lib/ceb-site'
 import { AudioPrompt } from './AudioPrompt'
 import { Link, go } from './Link'
 export { Link, go } from './Link'
@@ -89,8 +91,8 @@ function Brand() {
   return <Link href="/" class="wordmark"><Cat full size={60} /><span>MangoMeow PH</span></Link>
 }
 
-function Navigation({ path, change }: { path: string; change: () => void }) {
-  const { lang, tr } = useCopy()
+function Navigation({ path, change }: { path: string; change: (value: SiteLanguage) => void }) {
+  const { siteLanguage: lang, tr } = useCopy()
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const links: [string, string][] = classroom ? [['/', tr('Classroom', 'Silid-aralan')], ['/learn', tr('Learn', 'Mag-aral')], ['/teacher', tr('Share lessons', 'Magbahagi ng mga aralin')]] : [
@@ -122,9 +124,7 @@ function Navigation({ path, change }: { path: string; change: () => void }) {
       <Brand />{nav(false)}
       <div class="settings">
         <a class="youtube-link" href="https://www.youtube.com/@mangomeowph" aria-label="Visit MangoMeow on YouTube"><Icon n="youtube" /><span>YouTube</span></a>
-        <button type="button" class="lang" lang="en" onClick={change} aria-label={tr('View in Filipino', 'View in English')}>
-          <Icon n="globe" /><span lang={tr('fil', 'en')}>{tr('Filipino', 'English')}</span>
-        </button>
+        <LanguagePicker change={change}/>
         <button ref={trigger} type="button" class="menu" aria-label={tr('Open menu', 'Buksan ang menu')} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}><Icon n="hamburger" /></button>
       </div>
     </div></header>
@@ -137,7 +137,7 @@ function Navigation({ path, change }: { path: string; change: () => void }) {
 }
 
 function Footer() {
-  const { lang, tr } = useCopy()
+  const { siteLanguage: lang, tr } = useCopy()
   return <footer class="site-foot noprint" lang={lang}><div class="page-row">
     <Brand />
     <nav aria-label={tr('More resources', 'Iba pang sanggunian')}>
@@ -157,15 +157,14 @@ const address = () => location.pathname + location.search + location.hash
 
 export function App() {
   const [url, setUrl] = useState(address)
-  const [choice, setChoice] = useState<Lang>(() => {
+  const [choice, setChoice] = useState<SiteLanguage>(() => {
     const url = new URL(location.href)
     const story = publicPage(url)?.story
     if (story && (url.searchParams.has('lang') || story.lang === 'fil')) return story.lang
-    try { return localStorage.getItem('mm.language') === 'fil' ? 'fil' : 'en' } catch { return 'en' }
+    return savedLanguage()
   })
   const path = url.split(/[?#]/)[0]
-  const change = () => {
-    const value = choice === 'fil' ? 'en' : 'fil'
+  const change = (value: SiteLanguage) => {
     setChoice(value)
     try { localStorage.setItem('mm.language', value) } catch { /* optional preference */ }
   }
@@ -182,7 +181,7 @@ export function App() {
   }, [])
   const previous = useRef('')
   useLayoutEffect(() => {
-    const title = (choice === 'fil' ? filTitles[path] ?? filTitles['/'] : titles[path] ?? titles['/']) + ' · MangoMeow'
+    const title = (choice === 'ceb' ? cebSite(titles[path] ?? titles['/']) : choice === 'fil' ? filTitles[path] ?? filTitles['/'] : titles[path] ?? titles['/']) + ' · MangoMeow'
     if (classroom) document.title = title
     else syncHead(title, choice)
     document.documentElement.lang = choice
@@ -204,7 +203,7 @@ export function App() {
   return (
     <Language.Provider value={choice}>
       <aside class="site-notice noprint" lang={choice}>
-        {choice === 'fil'
+        {choice === 'ceb' ? 'Gipalambo pa kini nga site. Salamat sa pagpahibalo kanamo kon may makita kang sayop.' : choice === 'fil'
           ? 'Patuloy pang ginagawa ang site na ito. Salamat sa pagtulong kung may mapansin kang mali.'
           : 'This site is a work in progress. I’m grateful for any help spotting errors.'}
       </aside>
