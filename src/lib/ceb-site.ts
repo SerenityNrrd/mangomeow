@@ -21,7 +21,7 @@ const labels: Record<string,string> = {
   'Open menu':'Ablihi ang menu', 'Close menu':'Isira ang menu', 'More resources':'Ubang kapanguhaan',
   'Resource kit':'Mga kagamitan', 'Teachers':'Mga magtutudlo', 'Lesson plans':'Mga plano sa leksiyon',
   'Curriculum map':'Mapa sa kurikulum', 'Privacy':'Pagkapribado', 'Mini lesson':'Mubong leksiyon',
-  'Let’s learn':'Magtuon ta', 'together!':'dungan!',
+  'Let’s learn':'Magtuon ta', 'together!':'ug dungan!',
   'Free lessons in English and Filipino for Pre-K to Grade 12. Learn at your own pace, even offline.':'Libre nga mga leksiyon sa English ug Filipino gikan sa Pre-K hangtod sa Grado 12. Pagtuon sa imong kaugalingong dagan, bisan walay internet.',
   'Start learning':'Sugdi ang pagtuon', 'Keep learning':'Padayon sa pagtuon', 'Print worksheets':'I-print ang mga buluhaton',
   'No ads':'Walay ad', 'No fees':'Walay bayad', 'No account needed':'Dili kinahanglan og account',
