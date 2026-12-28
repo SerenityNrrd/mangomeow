@@ -1718,5 +1718,505 @@
   "Ano ang paksang-diwa ng teksto?": [
     "What is the central idea of the text?",
     "Unsa ang pangunang ideya sa teksto?"
+  ],
+  "Sino ang tumulong upang mailimbag ang Fili?": [
+    "Who helped get El Filibusterismo printed?",
+    "Kinsay mitabang aron maimprenta ang El Filibusterismo?"
+  ],
+  "Alin ang katotohanang nakasaad sa teksto?": [
+    "Which fact is stated in the text?",
+    "Unsang kamatuoran ang gipahayag sa teksto?"
+  ],
+  "Bakit namasukan bilang katulong si Juli?": [
+    "Why did Juli take a job as a household helper?",
+    "Nganong nanarbaho si Juli isip katabang sa balay?"
+  ],
+  "Ano ang inilalantad ng sinapit ni Juli?": [
+    "What does Juli’s fate reveal?",
+    "Unsay gibutyag sa gidangatan ni Juli?"
+  ],
+  "Bakit sumama si Tandang Selo sa mga tulisan?": [
+    "Why did Tandang Selo join the bandits?",
+    "Nganong miuban si Tandang Selo sa mga tulisan?"
+  ],
+  "Ano ang ipinakikita ng ginawa ni Isagani?": [
+    "What does Isagani’s action show?",
+    "Unsay gipakita sa gibuhat ni Isagani?"
+  ],
+  "Ano ang pangunahing aral ng huling kabanata?": [
+    "What is the main lesson of the final chapter?",
+    "Unsa ang pangunang leksiyon sa kataposang kapitulo?"
+  ],
+  "Ano ang pangunahing posisyon ng editoryal?": [
+    "What is the editorial’s main position?",
+    "Unsa ang pangunang baroganan sa editoryal?"
+  ],
+  "Ano ang pangunahing layunin ng sanaysay?": [
+    "What is the main purpose of the essay?",
+    "Unsa ang pangunang katuyoan sa sanaysay?"
+  ],
+  "Ano ang saloobin ng may-akda sa kanyang ina?": [
+    "How does the author feel about their mother?",
+    "Unsay gibati sa magsusulat bahin sa iyang inahan?"
+  ],
+  "Ano ang ipinahihiwatig ng huling talata?": [
+    "What does the last paragraph imply?",
+    "Unsay gipasabot sa kataposang parapo nga wala isulti direkta?"
+  ],
+  "Ano ang pangunahing ideya ng lathalain?": [
+    "What is the main idea of the feature article?",
+    "Unsa ang pangunang ideya sa artikulo?"
+  ],
+  "Ano ang pangunahing mensahe ng talumpati?": [
+    "What is the main message of the speech?",
+    "Unsa ang pangunang mensahe sa pakigpulong?"
+  ],
+  "Alin ang pinakaangkop na paksang-diwa?": [
+    "Which theme fits best?",
+    "Unsang tema ang labing haum?"
+  ],
+  "Alin ang malamang na pananaw ng may-akda?": [
+    "Which view is the author most likely to hold?",
+    "Asa niini ang lagmit nga panglantaw sa magsusulat?"
+  ],
+  "Alin ang argumento ng mga tumututol?": [
+    "Which argument do the opponents make?",
+    "Asa niini ang argumento sa mga misupak?"
+  ],
+  "Ano ang pangunahing ideya ng teksto?": [
+    "What is the main idea of the text?",
+    "Unsa ang pangunang ideya sa teksto?"
+  ],
+  "Ano ang pangunahing layunin ng may-akda?": [
+    "What is the author’s main purpose?",
+    "Unsa ang pangunang katuyoan sa magsusulat?"
+  ],
+  "Ano ang pangunahing punto ng teksto?": [
+    "What is the main point of the text?",
+    "Unsa ang pangunang punto sa teksto?"
+  ],
+  "Ano ang kinikilala ng may-akda sa talata 3?": [
+    "What does the author acknowledge in paragraph 3?",
+    "Unsay giila sa magsusulat sa parapo 3?"
+  ],
+  "Ano ang pangunahing layunin ng teksto?": [
+    "What is the main purpose of the text?",
+    "Unsa ang pangunang katuyoan sa teksto?"
+  ],
+  "Ayon sa teksto, saan dapat magparehistro?": [
+    "According to the text, where should you register?",
+    "Sumala sa teksto, asa ka angay magparehistro?"
+  ],
+  "Ano ang pangunahing kaisipan ng teksto?": [
+    "What is the central idea of the text?",
+    "Unsa ang sentrong ideya sa teksto?"
+  ],
+  "Ano ang pangunahing paksa ng teksto?": [
+    "What is the main topic of the text?",
+    "Unsa ang pangunang hilisgotan sa teksto?"
+  ],
+  "Ano ang nangingibabaw na damdamin sa kuwento?": [
+    "Which feeling dominates the story?",
+    "Unsang pagbati ang labing mipatigbabaw sa sugilanon?"
+  ],
+  "Ano ang natutunan ni Jun sa dulo ng kuwento?": [
+    "What did Jun learn at the end of the story?",
+    "Unsay nakat-onan ni Jun sa kataposan sa sugilanon?"
+  ],
+  "Kanino nakatuon ang mensahe ng teksto?": [
+    "Who is the intended audience for the message?",
+    "Kinsa ang gitumong sa mensahe sa teksto?"
+  ],
+  "Ano ang pangunahing paninindigan ng may-akda?": [
+    "What is the author’s main stand?",
+    "Unsa ang pangunang baroganan sa magsusulat?"
+  ],
+  "Paano sinimulan ng may-akda ang sanaysay?": [
+    "How did the author begin the essay?",
+    "Giunsa pagsugod sa magsusulat ang sanaysay?"
+  ],
+  "Sa teksto, ang “tectonic plates” ay…": [
+    "In the text, “tectonic plates” are…",
+    "Sa teksto, ang “tectonic plates” mao ang…"
+  ],
+  "Ibinebenta rin ito sa labas ng simbahan.": [
+    "It is also sold outside the church.",
+    "Gibaligya usab kini sa gawas sa simbahan."
+  ],
+  "Nawalan ng kuryente ang buong barangay.": [
+    "The entire barangay lost power.",
+    "Napalong ang koryente sa tibuok barangay."
+  ],
+  "“Nasaan ang flashlight?” tanong ni Kuya.": [
+    "“Where’s the flashlight?” Kuya asked.",
+    "“Asa ang plaslayt?” nangutana si Kuya."
+  ],
+  "“Huwag kayong lalabas!” sigaw ni Tatay.": [
+    "“Don’t go outside!” Dad shouted.",
+    "“Ayaw mog gawas!” misinggit si Tatay."
+  ],
+  "Paano babasahin ang “Huwag kayong lalabas!”?": [
+    "How should you read “Don’t go outside!” aloud?",
+    "Unsaon nimo pagbasa ug kusog ang “Ayaw mog gawas!”?"
+  ],
+  "Paano babasahin ang “Nasaan ang flashlight?”?": [
+    "How should you read “Where’s the flashlight?” aloud?",
+    "Unsaon nimo pagbasa ug kusog ang “Asa ang plaslayt?”?"
+  ],
+  "Bakit hinanap ni Kuya ang flashlight?": [
+    "Why did Kuya look for the flashlight?",
+    "Nganong gipangita ni Kuya ang plaslayt?"
+  ],
+  "“Ang sarap ng adobo ninyo!” sabi ng isa.": [
+    "“Your adobo is delicious!” one of them said.",
+    "“Kalami sa inyong adobo!” miingon ang usa kanila."
+  ],
+  "Bakit maagang gumigising si Aling Nena?": [
+    "Why does Aling Nena wake up early?",
+    "Nganong sayo momata si Aling Nena?"
+  ],
+  "Kilala ang Guimaras sa matatamis na mangga.": [
+    "Guimaras is known for its sweet mangoes.",
+    "Nabantog ang Guimaras sa tam-is nga mga mangga niini."
+  ],
+  "Kaya iniingatan nila ang kanilang mga puno.": [
+    "That is why they take good care of their trees.",
+    "Mao nga giatiman nila pag-ayo ang ilang mga kahoy."
+  ],
+  "Nagdala ang bawat isa ng punla mula sa bahay.": [
+    "Each one brought a seedling from home.",
+    "Ang matag usa nagdalag punla gikan sa balay."
+  ],
+  "Bakit nagtanim ng puno ang mga bata?": [
+    "Why did the children plant trees?",
+    "Nganong nagtanom ug mga kahoy ang mga bata?"
+  ],
+  "Ang bahay-kubo ay gawa sa kawayan at nipa.": [
+    "A bahay kubo is made of bamboo and nipa palm leaves.",
+    "Ang bahay kubo hinimo sa kawayan ug dahon sa nipa."
+  ],
+  "Malinaw at may damdamin ang kanyang pagbasa.": [
+    "She read clearly and with feeling.",
+    "Klaro ug puno sa pagbati ang iyang pagbasa."
+  ],
+  "Paano babasahin ang “Ang galing mo, Bea!”?": [
+    "How should you read “Great job, Bea!” aloud?",
+    "Unsaon nimo pagbasa ug kusog ang “Maayo kaayo ka, Bea!”?"
+  ],
+  "Noon, malinaw ang ilog sa aming bayan.": [
+    "The river in our town used to be clear.",
+    "Kaniadto, tin-aw ang suba sa among lungsod."
+  ],
+  "Unti-unting bumabalik ang mga isda sa ilog.": [
+    "Little by little, the fish are returning to the river.",
+    "Anam-anam nga namalik ang mga isda sa suba."
+  ],
+  "Tuwing Disyembre, gumagawa si Tatay ng parol.": [
+    "Every December, Dad makes a parol.",
+    "Matag Disyembre, maghimo si Tatay ug parol."
+  ],
+  "“Ang ganda ng parol!” sabi ni Bunso.": [
+    "“What a beautiful parol!” Bunso said.",
+    "“Kanindot sa parol!” miingon si Bunso."
+  ],
+  "Paano babasahin ang “Ang ganda ng parol!”?": [
+    "How should you read “What a beautiful parol!” aloud?",
+    "Unsaon nimo pagbasa ug kusog ang “Kanindot sa parol!”?"
+  ],
+  "Maliliit at bilog ang mga dahon nito.": [
+    "Its leaves are small and round.",
+    "Gagmay ug lingin ang mga dahon niini."
+  ],
+  "Saan madalas isinasahog ang malunggay?": [
+    "What dishes is malunggay often added to?",
+    "Unsang mga sud-an ang kasagarang sagolan ug kamunggay?"
+  ],
+  "Sino ang dumarating bago pa sumikat ang araw?": [
+    "Who arrives before sunrise?",
+    "Kinsay moabot sa dili pa mosubang ang adlaw?"
+  ],
+  "Mula saan gumagawa ng pataba si Lola Ising?": [
+    "What does Lola Ising use to make fertilizer?",
+    "Unsay gigamit ni Lola Ising sa paghimo ug abono?"
+  ],
+  "Bakit kaya dapat lumayo sa mga bintana?": [
+    "Why do you think you should stay away from windows?",
+    "Ngano kaha nga angay kang mopahilayo sa mga bintana?"
+  ],
+  "Bakit may earthquake drill sa paaralan?": [
+    "Why does the school hold an earthquake drill?",
+    "Nganong magpraktis sa eskuylahan kon unsay buhaton panahon sa linog?"
+  ],
+  "May bagong aklatan sa Barangay Maligaya.": [
+    "There is a new library in Barangay Maligaya.",
+    "Adunay bag-ong librarya sa Barangay Maligaya."
+  ],
+  "Hindi na siya bumibili ng kendi tuwing reses.": [
+    "He no longer buys candy at recess.",
+    "Dili na siya mopalit ug kendi sa oras sa pahulay."
+  ],
+  "Ano ang pangunahing ideya ng kuwento?": [
+    "What is the main idea of the story?",
+    "Unsa ang pangunang ideya sa sugilanon?"
+  ],
+  "Nagbibigay sila ng lilim sa mainit na araw.": [
+    "They provide shade on hot days.",
+    "Maghatag sila ug landong kon init ang adlaw."
+  ],
+  "Tahanan din sila ng mga ibon at insekto.": [
+    "They are also homes for birds and insects.",
+    "Puy-anan usab sila sa mga langgam ug insekto."
+  ],
+  "Paano naiiwasan ng puno ang pagguho ng lupa?": [
+    "How do trees help prevent landslides?",
+    "Sa unsang paagi makatabang ang mga kahoy sa pagpugong sa pagdahili sa yuta?"
+  ],
+  "Ano ang ginagawa ng mga dahon ng puno?": [
+    "What do the leaves of a tree do?",
+    "Unsay gibuhat sa mga dahon sa kahoy?"
+  ],
+  "Bakit pumasok ang tubig sa mga bahay?": [
+    "Why did water enter the houses?",
+    "Nganong misulod ang tubig sa mga balay?"
+  ],
+  "Ano ang ginawa ng mga tao kinabukasan?": [
+    "What did the people do the next day?",
+    "Unsay gibuhat sa mga tawo pagkasunod adlaw?"
+  ],
+  "Saan pansamantalang nanatili ang mga lumikas?": [
+    "Where did the evacuees stay temporarily?",
+    "Asa temporaryong nagpuyo ang mga namakwit?"
+  ],
+  "Ano ang sinisimbolo ng tatlong bituin?": [
+    "What do the three stars symbolize?",
+    "Unsay gisimbolohan sa tulo ka bituon?"
+  ],
+  "Ano ang ginawa ni Yumi nang tumila ang bagyo?": [
+    "What did Yumi do when the storm subsided?",
+    "Unsay gibuhat ni Yumi sa dihang mihunong ang bagyo?"
+  ],
+  "Bakit kalamansi ang itinawag sa puno?": [
+    "Why was the tree named calamansi?",
+    "Nganong kalamansi ang gingalan sa kahoy?"
+  ],
+  "Itinanim nila ang kani-kanilang bahagi.": [
+    "Each of them planted their own piece.",
+    "Gitanom nila ang tagsatagsa nila ka bahin."
+  ],
+  "Ano ang nangyari sa itinanim ni Matsing?": [
+    "What happened to what Monkey planted?",
+    "Unsay nahitabo sa gitanom ni Matsing?"
+  ],
+  "Anong ugali ang ipinakita ni Matsing?": [
+    "What trait did Monkey show?",
+    "Unsang kinaiya ang gipakita ni Matsing?"
+  ],
+  "Anong ugali ng kabayo sa simula ng kuwento?": [
+    "What was the horse like at the start of the story?",
+    "Unsa ang kinaiya sa kabayo sa sinugdanan sa sugilanon?"
+  ],
+  "Paano tinulungan ng kalabaw ang kabayo?": [
+    "How did the carabao help the horse?",
+    "Giunsa pagtabang sa kabaw ang kabayo?"
+  ],
+  "Bakit sinabi ng uwak na kanya ang sanga?": [
+    "Why did the crow say the branch was his?",
+    "Nganong miingon ang uwak nga iyaha ang sanga?"
+  ],
+  "Napansin niyang mag-isa na lamang siya.": [
+    "They realized they were all alone.",
+    "Namatikdan niya nga siya na lang usa."
+  ],
+  "Anong ugali ng palaka sa simula ng kuwento?": [
+    "What was the frog like at the beginning of the story?",
+    "Unsa ang kinaiya sa baki sa sinugdanan sa sugilanon?"
+  ],
+  "Ano ang ginawa ni Juan sa ilalim ng puno?": [
+    "What did Juan do under the tree?",
+    "Unsay gibuhat ni Juan ilalom sa kahoy?"
+  ],
+  "Bakit gutom pa rin si Juan pagsapit ng gabi?": [
+    "Why was Juan still hungry by nightfall?",
+    "Nganong gigutom gihapon si Juan pag-abot sa gabii?"
+  ],
+  "Anong ugali ni Juan ang ipinakita sa kuwento?": [
+    "What trait of Juan’s does the story show?",
+    "Unsang kinaiya ni Juan ang gipakita sa sugilanon?"
+  ],
+  "Bakit nag-aaway ang dalawang mangingisda?": [
+    "Why are the two fishers arguing?",
+    "Nganong naglalis ang duha ka mangingisda?"
+  ],
+  "Ano ang natutuhan ng dalawang mangingisda?": [
+    "What did the two fishers learn?",
+    "Unsay nakat-onan sa duha ka mangingisda?"
+  ],
+  "Maagang nagising si Lito kahit Sabado.": [
+    "Lito woke up early even though it was Saturday.",
+    "Sayong mimata si Lito bisag Sabado."
+  ],
+  "Bakit maagang nagising at naghanda si Lito?": [
+    "Why did Lito wake up early and get ready?",
+    "Nganong sayong mimata ug nangandam si Lito?"
+  ],
+  "Saan malamang nagtrabaho ang tatay ni Lito?": [
+    "Where did Lito’s father most likely work?",
+    "Asa kaha nagtrabaho ang amahan ni Lito?"
+  ],
+  "Aling dahilan ang ibinigay ng may-akda?": [
+    "Which reason did the author give?",
+    "Asa niini ang rason nga gihatag sa magsusulat?"
+  ],
+  "Bakit nagsimula ang may-akda sa isang tanong?": [
+    "Why did the author begin with a question?",
+    "Nganong gisugdan sa magsusulat ang sinulat sa usa ka pangutana?"
+  ],
+  "Maraming beses nang pumutok ang Taal.": [
+    "Taal has erupted many times.",
+    "Daghang higayon na nga mibuto ang Taal."
+  ],
+  "Ano ang naging bunga ng pagputok noong 2020?": [
+    "What was the result of the 2020 eruption?",
+    "Unsay sangpotanan sa pagbuto niadtong 2020?"
+  ],
+  "Ano ang mahihinuha tungkol kay Lolo?": [
+    "What can you infer about Grandpa?",
+    "Unsay imong ikahinapos bahin kang Lolo?"
+  ],
+  "Sino ang malamang na kumain ng bibingka?": [
+    "Who most likely ate the bibingka?",
+    "Kinsa kaha ang mikaon sa bibingka?"
+  ],
+  "Ilang piraso ng bibingka ang nawala?": [
+    "How many pieces of bibingka were missing?",
+    "Pila ka buok bibingka ang nawala?"
+  ],
+  "Bakit binanggit ng may-akda ang kanyang lola?": [
+    "Why did the author mention their grandmother?",
+    "Nganong gihisgotan sa magsusulat ang iyang lola?"
+  ],
+  "Ano ang naging sanhi ng pagkakasakit ng hari?": [
+    "What caused the king’s illness?",
+    "Unsay hinungdan sa pagkasakit sa hari?"
+  ],
+  "Ano ang tanging lunas sa sakit ng hari?": [
+    "What is the only cure for the king’s illness?",
+    "Unsa ang bugtong tambal sa sakit sa hari?"
+  ],
+  "Bakit hindi umawit ang ibon sa palasyo?": [
+    "Why didn’t the bird sing at the palace?",
+    "Nganong wala moawit ang langgam sa palasyo?"
+  ],
+  "Paano nalaman ng hari ang katotohanan?": [
+    "How did the king learn the truth?",
+    "Giunsa pagkahibalo sa hari sa tinuod?"
+  ],
+  "Sino ang nagbabantay kay Donya Leonora?": [
+    "Who is guarding Doña Leonora?",
+    "Kinsay nagbantay kang Donya Leonora?"
+  ],
+  "Bakit pinutol ni Don Pedro ang lubid?": [
+    "Why did Don Pedro cut the rope?",
+    "Nganong giputol ni Don Pedro ang pisi?"
+  ],
+  "Bakit nakalimutan ni Don Juan si Donya Maria?": [
+    "Why did Don Juan forget Doña Maria?",
+    "Nganong nalimtan ni Don Juan si Donya Maria?"
+  ],
+  "Ang \"mapanglaw\" ay nangangahulugang…": [
+    "The word “mapanglaw” means…",
+    "Ang pulong nga “mapanglaw” nagpasabot ug…"
+  ],
+  "Sino ang umagaw sa trono ng Albanya?": [
+    "Who seized the throne of Albania?",
+    "Kinsay miilog sa trono sa Albanya?"
+  ],
+  "Bakit ipinadala si Florante sa Atenas?": [
+    "Why was Florante sent to Athens?",
+    "Nganong gipadala si Florante sa Atenas?"
+  ],
+  "Paano iniligtas ni Menandro si Florante?": [
+    "How did Menandro save Florante?",
+    "Giunsa pagluwas ni Menandro si Florante?"
+  ],
+  "Bakit humingi ng saklolo ang Krotona?": [
+    "Why did Crotona ask for help?",
+    "Nganong nangayo ug tabang ang Krotona?"
+  ],
+  "Ano ang nais ipilit ni Adolfo kay Laura?": [
+    "What did Adolfo want to force Laura to do?",
+    "Unsay gustong ipugos ni Adolfo kang Laura?"
+  ],
+  "Anong babala ang dala ng bahaging ito?": [
+    "What warning does this part give?",
+    "Unsay pasidaan niining bahina?"
+  ],
+  "Ano ang nangyari sa bangkay ni Don Rafael?": [
+    "What happened to Don Rafael’s body?",
+    "Unsay nahitabo sa patayng lawas ni Don Rafael?"
+  ],
+  "Anong damdamin ang nililikha ng kabanata?": [
+    "What feeling does the chapter evoke?",
+    "Unsang pagbati ang gipukaw sa kapitulo?"
+  ],
+  "Maaaring kumatawan si Pilosopo Tasyo sa…": [
+    "Pilosopo Tasyo may represent…",
+    "Si Pilosopo Tasyo mahimong magrepresentar sa…"
+  ],
+  "Ano ang saloobin ng may-akda kay Tasyo?": [
+    "How does the author feel about Tasyo?",
+    "Unsay gibati sa magsusulat bahin kang Tasyo?"
+  ],
+  "Ano ang naging sanhi ng pagkabaliw ni Sisa?": [
+    "What caused Sisa to lose her sanity?",
+    "Unsay hinungdan sa pagkawala sa maayong pangisip ni Sisa?"
+  ],
+  "Sino ang namatay nang bumigay ang panghugos?": [
+    "Who died when the hoisting device gave way?",
+    "Kinsay namatay sa dihang naguba ang gamit nga pang-alsa?"
+  ],
+  "Anong aral ang mapupulot sa pangyayaring ito?": [
+    "What lesson can we learn from this event?",
+    "Unsang leksiyon ang atong makat-onan niini nga panghitabo?"
+  ],
+  "Alin ang pinakamahusay na buod ng teksto?": [
+    "Which is the best summary of the text?",
+    "Asa ang labing maayong sumaryo sa teksto?"
+  ],
+  "Bakit pumasok sa kumbento si Maria Clara?": [
+    "Why did Maria Clara enter the convent?",
+    "Nganong misulod si Maria Clara sa kumbento?"
+  ],
+  "Ano ang damdamin ng huling kabanata?": [
+    "What is the mood of the final chapter?",
+    "Unsang pagbati ang mipatigbabaw sa kataposang kapitulo?"
+  ],
+  "Ano ang gamit ng kudlit sa baybayin?": [
+    "What is the kudlit used for in Baybayin?",
+    "Unsay gamit sa kudlit sa Baybayin?"
+  ],
+  "Ano ang tono ng may-akda sa huling talata?": [
+    "What is the author’s tone in the final paragraph?",
+    "Unsa ang tono sa magsusulat sa kataposang parapo?"
+  ],
+  "Anong pananaw ang ginamit sa pagsasalaysay?": [
+    "Which point of view is used to tell the story?",
+    "Unsang panglantaw ang gigamit sa pagsaysay sa sugilanon?"
+  ],
+  "Paano nagbago ang damdamin sa talata 2?": [
+    "How did the mood change in paragraph 2?",
+    "Giunsa pagkausab sa pagbati sa parapo 2?"
+  ],
+  "Bakit nagtapos ang teksto sa isang tanong?": [
+    "Why does the text end with a question?",
+    "Nganong gitapos ang teksto sa usa ka pangutana?"
+  ],
+  "Ano ang tunay na layunin ng may-akda?": [
+    "What is the author’s real purpose?",
+    "Unsa ang tinuod nga katuyoan sa magsusulat?"
+  ],
+  "Ano ang pasya ng may-akda sa huling talata?": [
+    "What decision does the author make in the final paragraph?",
+    "Unsay desisyon sa magsusulat sa kataposang parapo?"
   ]
 }
