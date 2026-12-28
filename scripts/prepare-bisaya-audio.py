@@ -6,6 +6,7 @@ import re
 import subprocess
 import unicodedata
 from pathlib import Path
+from bisaya_variants import prompt_variants
 
 os.environ['HF_HUB_OFFLINE'] = '1'
 os.environ['HF_HUB_DISABLE_TELEMETRY'] = '1'
@@ -24,11 +25,13 @@ model = VitsModel.from_pretrained(model_dir,local_files_only=True).eval()
 tokenizer = AutoTokenizer.from_pretrained(model_dir,local_files_only=True)
 
 def sentences():
+    variants = prompt_variants()
     yield from (text for text in spoken if text in published)
     for filename in ['lesson-translations', 'fil-source-translations']:
         for _, ceb in json.loads((root/f'src/lib/{filename}.json').read_text()).values():
-            if ceb not in published:
-                yield ceb
+            for phrase in variants.get(ceb, [ceb]):
+                if phrase not in published:
+                    yield phrase
 
 def speech(text):
     # Only normalize well-defined references. Equations, dates, blanks and

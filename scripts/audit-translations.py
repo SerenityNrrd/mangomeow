@@ -6,6 +6,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from bisaya_variants import prompt_variants
 
 review = Path('review/languages')
 edits = json.loads(Path('src/lib/lesson-translations.json').read_text())
@@ -70,7 +71,14 @@ def flags(original, translated):
 
 audio_dir = review/'audio'
 recordings = set(json.loads((audio_dir/'index.json').read_text())) if (audio_dir/'index.json').exists() else set()
+variants = prompt_variants()
 def audio_state(text):
+    if text in variants:
+        states = {audio_state(phrase) for phrase in variants[text]}
+        for state in ('No matching clip', 'Missing file', 'Generated, needs listening review'):
+            if state in states:
+                return state
+        return 'Preview only'
     if not text:
         return 'Awaiting text'
     filename = hashlib.sha256(text.encode()).hexdigest()[:16]+'.mp3'

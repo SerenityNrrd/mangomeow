@@ -40,7 +40,10 @@ export const pictureEngine: Engine = {
       const opts = shuffle([p, ...wrong])
       return {
         skill: skill.id, key: p.w, options: opts.map(o => o.w), answer: p.w,
-        data: { lang: c.lang, w: p.w, ask: alt?.ask ?? askOf(c, p.w), pics: Object.fromEntries(opts.map(o => [o.w, o.pic])) },
+        data: { lang: c.lang, w: p.w, ask: alt?.ask ?? askOf(c, p.w),
+          // Keep the assessed word in English, including in the recorded guide.
+          guide: !alt && !c.asks?.[p.w] && c.ask === 'Where is the {w}?' ? {source: c.ask, term: p.w} : undefined,
+          pics: Object.fromEntries(opts.map(o => [o.w, o.pic])) },
       }
     })
   },

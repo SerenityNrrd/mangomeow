@@ -175,7 +175,7 @@ export function QuestionGuide({data}: {data: {q?: unknown; ask?:unknown; lang?:s
   if (question.includes(' :: ')) return null
   const guide = data.guide
   const text = guide
-    ? localText(guide.source,pair)?.replace(/\{(?:cat|acat|x|X)\}/g, () => guide.term)
+    ? localText(guide.source,pair)?.replace(/\{(?:cat|acat|x|X|w)\}/g, () => guide.term)
     : localText(question,pair) ?? questionGuide(question,pair)
   if (!text) return null
   return <div lang={pair}>{text}{pair === 'ceb' && <BisayaListen texts={[text]} />}</div>
