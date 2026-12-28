@@ -2218,5 +2218,873 @@
   "Ano ang pasya ng may-akda sa huling talata?": [
     "What decision does the author make in the final paragraph?",
     "Unsay desisyon sa magsusulat sa kataposang parapo?"
+  ],
+  "Mahalagang alam natin ang gagawin kapag may lindol.": [
+    "It’s important to know what to do during an earthquake.",
+    "Importante nga mahibalo ta kon unsay buhaton kon molinog."
+  ],
+  "Kapag lumindol, agad na yumuko, magtago sa ilalim ng matibay na mesa, at kumapit.": [
+    "When an earthquake starts, drop down right away, take cover under a sturdy table and hold on.",
+    "Kon molinog, duko dayon, panago ilalom sa lig-ong lamesa ug kupot pag-ayo."
+  ],
+  "Lumayo sa mga bintana at sa mga bagay na maaaring mahulog.": [
+    "Stay away from windows and things that might fall.",
+    "Palayo sa mga bintana ug sa mga butang nga posibleng mahulog."
+  ],
+  "Kapag tumigil na ang pagyanig, lumabas nang maayos at huwag tumakbo.": [
+    "When the shaking stops, leave in an orderly way and do not run.",
+    "Kon mohunong na ang pag-uyog, gawas nga hapsay ug ayaw pagdagan."
+  ],
+  "Pumunta sa isang bukas na lugar na malayo sa mga gusali at poste.": [
+    "Go to an open space far from buildings and poles.",
+    "Adto sa hawan nga layo sa mga bilding ug poste."
+  ],
+  "Kaya may earthquake drill sa paaralan, para masanay tayo.": [
+    "That’s why we have earthquake drills at school, so we can practice.",
+    "Mao nga magpraktis ta sa eskuylahan kon unsay buhaton kon molinog aron maanad ta."
+  ],
+  "Ano ang dapat gawin kapag tumigil na ang pagyanig?": [
+    "What should you do when the shaking stops?",
+    "Unsay angay nimong buhaton kon mohunong na ang pag-uyog?"
+  ],
+  "Tuwing Disyembre, maraming Pilipino ang nagsisimba nang madaling-araw sa Simbang Gabi.": [
+    "Every December, many Filipinos go to Mass before dawn for Simbang Gabi.",
+    "Matag Disyembre, daghang Pilipino ang mosimba sa kaadlawon alang sa Simbang Gabi."
+  ],
+  "Siyam na magkakasunod na araw ito, bago mag-Pasko.": [
+    "It lasts for nine days in a row before Christmas.",
+    "Siyam kini ka sunodsunod nga adlaw sa dili pa ang Pasko."
+  ],
+  "Paglabas ng simbahan, may mga nagtitinda ng mainit na bibingka at puto bumbong.": [
+    "As people leave church, vendors sell hot bibingka and puto bumbong.",
+    "Sa paggawas sa mga tawo sa simbahan, may namaligya og init nga bibingka ug puto bumbong."
+  ],
+  "Ang bibingka ay niluluto sa palayok na may baga sa ilalim at sa ibabaw.": [
+    "Bibingka is cooked in a clay pot with hot coals above and below it.",
+    "Ang bibingka lutuon sa kulon nga may baga sa ubos ug sa ibabaw."
+  ],
+  "Ang puto bumbong naman ay kulay-ube at niluluto sa kawayan.": [
+    "Puto bumbong is purple and is cooked in bamboo tubes.",
+    "Ang puto bumbong kolor ube ug lutuon sulod sa kawayan."
+  ],
+  "Para sa marami, hindi buo ang Simbang Gabi kung walang kakanin pagkatapos.": [
+    "For many, Simbang Gabi feels incomplete without rice cakes afterward.",
+    "Alang sa daghan, kulang ang Simbang Gabi kon walay puto o ubang kakanin pagkahuman."
+  ],
+  "Aling detalye ang sumusuporta sa pangunahing ideya?": [
+    "Which detail supports the main idea?",
+    "Hain nga detalye ang nagsuporta sa pangunang ideya?"
+  ],
+  "Nagsimula ito nang mag-ipon ng lumang aklat ang mga kabataan mula sa bawat bahay.": [
+    "It began when young people collected old books from every house.",
+    "Nagsugod kini sa pagtigom sa mga batan-on og daang mga libro gikan sa matag balay."
+  ],
+  "Inayos nila ang mga aklat sa mga istante ayon sa paksa.": [
+    "They arranged the books on the shelves by topic.",
+    "Gihan-ay nila ang mga libro sa mga estante sumala sa hilisgutan."
+  ],
+  "Bukas ang aklatan mula alas-otso ng umaga hanggang alas-singko ng hapon.": [
+    "The library is open from eight in the morning to five in the afternoon.",
+    "Abli ang librarya gikan sa alas otso sa buntag hangtod sa alas singko sa hapon."
+  ],
+  "Tuwing Sabado, may kuwentuhan para sa maliliit na bata.": [
+    "Every Saturday there is a story time for young children.",
+    "Matag Sabado, may pagsugilanay para sa gagmayng bata."
+  ],
+  "Dahil dito, mas marami nang bata sa barangay ang mahilig magbasa.": [
+    "As a result, more children in the barangay now enjoy reading.",
+    "Tungod niini, mas daghan nang bata sa barangay ang ganahang mobasa."
+  ],
+  "Kailan may kuwentuhan para sa maliliit na bata?": [
+    "When is story time for young children?",
+    "Kanus-a ang pagsugilanay para sa gagmayng bata?"
+  ],
+  "Ano ang naging bunga ng pagkakaroon ng aklatan?": [
+    "What changed because the community had a library?",
+    "Unsay nahimong resulta sa pagkaanaa sa librarya?"
+  ],
+  "Gustong bigyan ni Carlo ng regalo ang kanyang nanay sa kaarawan nito.": [
+    "Carlo wanted to give his mother a present for her birthday.",
+    "Gusto ni Carlo nga hatagan og regalo ang iyang mama sa adlawng natawhan niini."
+  ],
+  "Kaya araw-araw, naghuhulog siya ng limang piso mula sa kanyang baon sa alkansiya.": [
+    "So every day, he put five pesos from his allowance into his piggy bank.",
+    "Busa matag adlaw, maghulog siya og lima ka piso gikan sa iyang baon sa iyang alkansiya."
+  ],
+  "Pagkalipas ng dalawang buwan, binuksan niya ang alkansiya.": [
+    "After two months, he opened his piggy bank.",
+    "Paglabay sa duha ka bulan, iyang giablihan ang alkansiya."
+  ],
+  "Bumili siya ng magandang suklay at gumawa ng sariling kard.": [
+    "He bought a pretty comb and made his own card.",
+    "Mipalit siya og nindot nga sudlay ug naghimo og kaugalingong kard."
+  ],
+  "Napaluha sa tuwa si Nanay nang matanggap ang regalo.": [
+    "Mom cried tears of joy when she received the gift.",
+    "Nakahilak sa kalipay si Mama sa pagkadawat sa regalo."
+  ],
+  "Magkano ang inihuhulog ni Carlo sa alkansiya araw-araw?": [
+    "How much did Carlo put in his piggy bank each day?",
+    "Pila ang gihulog ni Carlo sa alkansiya matag adlaw?"
+  ],
+  "Ano ang ginawa ni Carlo pagkatapos buksan ang alkansiya?": [
+    "What did Carlo do after opening his piggy bank?",
+    "Unsay gibuhat ni Carlo human niya maablihi ang alkansiya?"
+  ],
+  "Malaki ang naitutulong ng mga puno sa ating kapaligiran.": [
+    "Trees help our environment in many ways.",
+    "Dako kaayo og ikatabang ang mga kahoy sa atong palibot."
+  ],
+  "Gumagawa ang kanilang mga dahon ng oxygen na nilalanghap natin.": [
+    "Their leaves make the oxygen we breathe.",
+    "Ang ilang mga dahon magpatunghag oksiheno nga atong gihanggab."
+  ],
+  "Kumakapit ang kanilang mga ugat sa lupa kaya naiiwasan ang pagguho nito.": [
+    "Their roots hold the soil in place and help prevent erosion.",
+    "Ang ilang mga gamot mogunit sa yuta aron dili kini mabanlas."
+  ],
+  "Kaya dapat tayong magtanim ng puno at huwag itong basta putulin.": [
+    "That’s why we should plant trees and avoid cutting them down without good reason.",
+    "Mao nga angay tang magtanom og mga kahoy ug dili basta-basta mamutol niini."
+  ],
+  "Isang gabi, bumuhos ang malakas na ulan sa Barangay San Isidro.": [
+    "One night, heavy rain poured down on Barangay San Isidro.",
+    "Usa ka gabii, mibunok ang kusog nga ulan sa Barangay San Isidro."
+  ],
+  "Pagsapit ng hatinggabi, umapaw ang ilog at pumasok ang tubig sa mga bahay sa tabi nito.": [
+    "By midnight, the river had overflowed and water had entered the houses along its banks.",
+    "Pagkatungang gabii, miawas ang suba ug misulod ang tubig sa mga balay sa daplin niini."
+  ],
+  "Agad na tumulong ang mga tanod at kabataan sa paglikas ng mga pamilya.": [
+    "The barangay watchmen and young people immediately helped the families evacuate.",
+    "Mitabang dayon ang mga tanod ug batan-on sa pagbakwit sa mga pamilya."
+  ],
+  "Binuksan ng paaralan ang mga silid-aralan para sa mga lumikas.": [
+    "The school opened its classrooms to the evacuees.",
+    "Giablihan sa eskuylahan ang mga lawak-klasehanan para sa mga namakwit."
+  ],
+  "Nagdala ang ibang kapitbahay ng kumot, tubig at lugaw.": [
+    "Other neighbors brought blankets, water and rice porridge.",
+    "Nagdala ang ubang silingan og mga habol, tubig ug lugaw."
+  ],
+  "Kinabukasan, sama-sama nilang nilinis ang putik sa mga bahay.": [
+    "The next day, they worked together to clear the mud out of the houses.",
+    "Pagkasunod adlaw, nagtinabangay sila sa paghawan sa lapok sa mga balay."
+  ],
+  "May malalim na kahulugan ang bawat bahagi ng watawat ng Pilipinas.": [
+    "Each part of the Philippine flag has a deep meaning.",
+    "Lawom ang kahulogan sa matag bahin sa bandila sa Pilipinas."
+  ],
+  "Ang bughaw ay sumisimbolo sa kapayapaan, katotohanan at katarungan.": [
+    "Blue stands for peace, truth and justice.",
+    "Ang asul nagsimbolo sa kalinaw, kamatuoran ug hustisya."
+  ],
+  "Ang pula ay sumisimbolo sa pagkamakabayan at katapangan.": [
+    "Red stands for love of country and courage.",
+    "Ang pula nagsimbolo sa gugma sa nasod ug kaisog."
+  ],
+  "Ang puting tatsulok ay sagisag ng pagkakapantay-pantay at pagkakapatiran.": [
+    "The white triangle stands for equality and brotherhood.",
+    "Ang puting triyanggulo nagsimbolo sa pagkaparehas ug panag-igsoonay."
+  ],
+  "Ang tatlong bituin ay para sa Luzon, Visayas at Mindanao.": [
+    "The three stars stand for Luzon, the Visayas and Mindanao.",
+    "Ang tulo ka bituon nagrepresentar sa Luzon, Kabisay-an ug Mindanao."
+  ],
+  "Ang araw ay may walong sinag para sa walong lalawigang unang lumaban sa Espanya.": [
+    "The sun has eight rays for the eight provinces that first fought against Spain.",
+    "Ang adlaw adunay walo ka silaw alang sa walo ka lalawigan nga unang nakigbatok sa Espanya."
+  ],
+  "Sa panahon ng digmaan, iwinawagayway ito nang nasa itaas ang pula.": [
+    "In wartime, the flag is flown with the red part on top.",
+    "Panahon sa gubat, ipataas ang bandila nga ang pula anaa sa ibabaw."
+  ],
+  "Kailan iwinawagayway ang watawat nang nasa itaas ang pula?": [
+    "When is the flag flown with the red part on top?",
+    "Kanus-a ipataas ang bandila nga ang pula anaa sa ibabaw?"
+  ],
+  "Noong unang panahon, may isang batang nagngangalang Pina na nakatira kasama ang kanyang ina sa isang maliit na bahay sa nayon.": [
+    "Long ago, a girl named Pina lived with her mother in a small village house.",
+    "Kaniadto, may batang babaye nga ginganlag Pina nga nagpuyo uban sa iyang inahan sa gamayng balay sa baryo."
+  ],
+  "Mahal na mahal siya ng kanyang ina, kaya hindi siya pinagagawa ng mabibigat na gawain.": [
+    "Her mother loved her dearly, so she never gave her heavy chores.",
+    "Gihigugma kaayo siya sa iyang inahan mao nga wala siya pabuhata og bug-at nga mga buluhaton."
+  ],
+  "Lumaki si Pina na tamad, at lagi siyang nagtatanong kung nasaan ang mga bagay na nasa harap lang naman niya.": [
+    "Pina grew up lazy and kept asking where things were even when they were right in front of her.",
+    "Nagdako si Pina nga tapolan ug sige siyag pangutana kon asa ang mga butang nga naa ra sa iyang atubangan."
+  ],
+  "Isang araw, nagkasakit ang ina at inutusan niya si Pina na magluto ng lugaw.": [
+    "One day, her mother fell ill and asked Pina to cook rice porridge.",
+    "Usa ka adlaw, nasakit ang iyang inahan ug gisugo si Pina nga magluto og lugaw."
+  ],
+  "Hindi mahanap ni Pina ang sandok, kaya tinawag na naman niya ang kanyang ina.": [
+    "Pina couldn’t find the ladle, so she called her mother again.",
+    "Wala makit-i ni Pina ang luwag mao nga gitawag na usab niya ang iyang inahan."
+  ],
+  "Napagod ang ina at nasabi niya, “Sana’y magkaroon ka ng maraming mata para makita mo ang lahat ng hinahanap mo!”": [
+    "Her tired mother blurted out, “I wish you had lots of eyes so you could see everything you’re looking for!”",
+    "Sa kakapoy, nakaingon ang iyang inahan, “Unta daghan kag mata aron makita nimo ang tanan nimong gipangita!”"
+  ],
+  "Makalipas ang ilang araw, may tumubong kakaibang halaman sa bakuran, at ang bunga nito ay napapalibutan ng maraming “mata.”": [
+    "A few days later, a strange plant grew in the yard. Its fruit was covered in “eyes.”",
+    "Paglabay sa pipila ka adlaw, may katingalahang tanom nga mitubo sa tugkaran. Ang bunga niini napalibotan og daghang “mata.”"
+  ],
+  "Naalala ng ina ang kanyang nasabi, kaya tinawag niya ang bunga na pinya.": [
+    "Her mother remembered what she had said, so she called the fruit pinya, or pineapple.",
+    "Nahinumdom ang inahan sa iyang gisulti mao nga gitawag niya ang bunga og pinya."
+  ],
+  "Anong ugali ni Pina ang ipinakikita sa simula ng kuwento?": [
+    "What trait does Pina show at the start of the story?",
+    "Unsang kinaiya ni Pina ang makita sa sinugdanan sa sugilanon?"
+  ],
+  "Bakit hindi pinagagawa si Pina ng mabibigat na gawain?": [
+    "Why wasn’t Pina given heavy chores?",
+    "Nganong wala pabuhata si Pina og bug-at nga mga buluhaton?"
+  ],
+  "Ano ang nangyari matapos masabi ng ina ang kanyang hiling?": [
+    "What happened after her mother said her wish out loud?",
+    "Unsay nahitabo human masulti sa inahan ang iyang pangandoy?"
+  ],
+  "Noong unang panahon, sa paanan ng bundok, may dalawang magkapatid na puno: si Tayog at si Yumi.": [
+    "Long ago, at the foot of a mountain, two trees named Tayog and Yumi grew up as siblings.",
+    "Kaniadto, sa tiilan sa bukid, may duha ka manag-igsoong kahoy nga sila si Tayog ug si Yumi."
+  ],
+  "Mataas at matigas si Tayog, at ipinagmamalaki niyang hindi siya yumuyuko kahit kanino.": [
+    "Tayog was tall and stiff. He boasted that he never bowed to anyone.",
+    "Taas ug gahi si Tayog. Gipanghambog niya nga dili siya moyukbo kang bisan kinsa."
+  ],
+  "Si Yumi naman ay payat at mababa, ngunit mabait at mapagpakumbaba.": [
+    "Yumi was thin and short, but kind and humble.",
+    "Si Yumi niwang ug mubo apan buotan ug mapaubsanon."
+  ],
+  "Isang gabi, dumating ang napakalakas na bagyo.": [
+    "One night, a powerful storm struck.",
+    "Usa ka gabii, miabot ang kusog kaayong bagyo."
+  ],
+  "Nanatiling tuwid si Tayog at hinarap ang hangin, kaya nabali ang kanyang katawan.": [
+    "Tayog stood straight and faced the wind, so his trunk snapped.",
+    "Nagpabiling tul-id si Tayog ug misukol sa hangin mao nga nabali ang iyang punoan."
+  ],
+  "Yumuko naman si Yumi hanggang lupa, at nang tumila ang bagyo, muli siyang tumayo nang buo.": [
+    "Yumi bent all the way to the ground. When the storm passed, she stood up again in one piece.",
+    "Miyukbo si Yumi hangtod sa yuta. Pagkahupay sa bagyo, mibarog siya pag-usab nga walay bali."
+  ],
+  "Mula noon, tinawag ng mga tao ang mga punong tulad ni Yumi na kawayan, ang punong yumuyuko sa hangin ngunit hindi nababali.": [
+    "From then on, people called trees like Yumi bamboo, the tree that bends in the wind without breaking.",
+    "Sukad niadto, gitawag sa mga tawo ang mga kahoy nga sama ni Yumi og kawayan, ang kahoy nga moyukbo sa hangin apan dili mabali."
+  ],
+  "Noong unang panahon, walang ilaw sa gabi sa nayon ng Liwayway, at madalas maligaw ang mga batang naglalaro sa gubat.": [
+    "Long ago, the village of Liwayway had no lights at night. Children who played in the forest often got lost.",
+    "Kaniadto, walay suga sa gabii sa baryo sa Liwayway. Kanunayng masaag ang mga batang magdula sa lasang."
+  ],
+  "Doon nakatira si Tala, isang batang babae na laging may dalang maliit na lampara.": [
+    "Tala lived there. She was a girl who always carried a little lamp.",
+    "Didto nagpuyo si Tala, usa ka batang babaye nga kanunayng magdalag gamayng lampara."
+  ],
+  "Tuwing may batang naliligaw, sinusundo niya ito at inihahatid pauwi.": [
+    "Whenever a child got lost, she went to find them and walked them home.",
+    "Matag may batang masaag, iyang apason ug ihatod pauli."
+  ],
+  "Isang gabi, sinundo ni Tala ang isang batang naligaw sa kailaliman ng gubat.": [
+    "One night, Tala went to fetch a child who had gotten lost deep in the forest.",
+    "Usa ka gabii, giapas ni Tala ang usa ka batang nasaag sa kinasuloran sa lasang."
+  ],
+  "Nakauwi ang bata, ngunit hindi na nakabalik si Tala.": [
+    "The child got home, but Tala never returned.",
+    "Nakauli ang bata apan wala na makabalik si Tala."
+  ],
+  "Kinabukasan ng gabi, nakita ng mga taga-nayon ang daan-daang maliliit na ilaw na lumilipad sa gubat.": [
+    "The next evening, the villagers saw hundreds of tiny lights flying through the forest.",
+    "Pagkasunod gabii, nakakita ang mga taga-baryo og gatosan ka gagmayng suga nga naglupadlupad sa lasang."
+  ],
+  "Naniwala sila na si Tala iyon, kaya tinawag nila ang mga kulisap na may ilaw na alitaptap.": [
+    "They believed it was Tala, so they called the glowing insects alitaptap, or fireflies.",
+    "Nagtuo sila nga si Tala kadto, busa gitawag nila og alitaptap ang mga insekto nga nagdan-ag."
+  ],
+  "Hanggang ngayon, sinasabing ginagabayan pa rin ng mga alitaptap ang mga naliligaw sa dilim.": [
+    "Even today, people say fireflies still guide those who get lost in the dark.",
+    "Hangtod karon, giingon nga ang mga alitaptap mogiya gihapon sa mga masaag sa kangitngit."
+  ],
+  "Ano ang nakita ng mga taga-nayon kinabukasan ng gabi?": [
+    "What did the villagers see the next evening?",
+    "Unsay nakita sa mga taga-baryo pagkasunod gabii?"
+  ],
+  "Noong unang panahon, may isang dalagang nagngangalang Kala na kilala sa kanyang matalas na dila.": [
+    "Long ago, a young woman named Kala was known for her sharp tongue.",
+    "Kaniadto, may dalaga nga ginganlag Kala nga nailhan tungod sa iyang hait nga dila."
+  ],
+  "Maasim ang kanyang mga salita, at madalas niyang pintasan ang luto at gawa ng iba.": [
+    "Her words were sour, and she often found fault with other people’s cooking and handiwork.",
+    "Aslom ang iyang mga pulong ug kanunay niyang sawayon ang linuto ug binuhat sa uban."
+  ],
+  "Ngunit kapag may nagkakasakit sa nayon, siya ang unang dumarating na may dalang gamot at mainit na inumin.": [
+    "Yet whenever someone in the village fell ill, she was the first to arrive with medicine and a hot drink.",
+    "Apan kon may masakit sa baryo, siya ang unang moabot nga may dalang tambal ug init nga ilimnon."
+  ],
+  "Nang tumanda si Kala, ibinilin niya na ilibing siya sa tabi ng balon ng nayon.": [
+    "When Kala grew old, she asked to be buried beside the village well.",
+    "Sa pagkatigulang ni Kala, mitugon siya nga ilubong siya sa daplin sa atabay sa baryo."
+  ],
+  "Pagkalipas ng isang taon, may tumubong maliit na puno roon na may bilog, berde at maasim na bunga.": [
+    "A year later, a little tree grew there with round, green, sour fruit.",
+    "Paglabay sa usa ka tuig, may mitubong gamayng kahoy didto nga lingin, lunhaw ug aslom ang bunga."
+  ],
+  "Napansin ng mga tao na gumagaan ang pakiramdam ng inuubo kapag uminom ng katas nito na may mainit na tubig at pulot.": [
+    "People noticed that those with coughs felt better after drinking its juice with hot water and honey.",
+    "Namatikdan sa mga tawo nga mogaan ang pamati sa mga giubo kon moinom sila sa duga niini nga gisagolan og init nga tubig ug dugos."
+  ],
+  "Tinawag nila itong kalamansi, bilang pag-alala kay Kala: maasim sa dila ngunit mabuti sa katawan.": [
+    "They named it calamansi in memory of Kala, sour on the tongue but good for the body.",
+    "Gitawag nila kini og kalamansi agig handomanan kang Kala, aslom sa dila apan maayo sa lawas."
+  ],
+  "Minsan, nakakita ang magkaibigang Pagong at Matsing ng isang puno ng saging na lumulutang sa ilog.": [
+    "One day, two friends, Turtle and Monkey, saw a banana plant floating in the river.",
+    "Usa ka adlaw, ang managhigala nga si Bao ug si Unggoy nakakitag tanom nga saging nga naglutaw sa suba."
+  ],
+  "Pinili ni Matsing ang itaas na bahagi na may mga dahon, dahil akala niya ay mas mabilis itong mamumunga.": [
+    "Monkey chose the leafy top because he thought it would bear fruit sooner.",
+    "Gipili ni Unggoy ang ibabaw nga bahin nga may mga dahon kay abi niyag mas dali kining mamunga."
+  ],
+  "Napunta kay Pagong ang ibabang bahagi na may ugat.": [
+    "Turtle got the bottom part with the roots.",
+    "Ang ubos nga bahin nga may mga gamot ang naadto kang Bao."
+  ],
+  "Namatay ang kay Matsing, ngunit lumaki at namunga ang kay Pagong.": [
+    "Monkey’s plant died, but Turtle’s grew and bore fruit.",
+    "Namatay ang tanom ni Unggoy apan mitubo ug namunga ang kang Bao."
+  ],
+  "Dahil hindi makaakyat si Pagong, nakiusap siya kay Matsing na pitasin ang mga saging.": [
+    "Turtle couldn’t climb, so he asked Monkey to pick the bananas for him.",
+    "Dili makasaka si Bao mao nga mihangyo siya kang Unggoy nga panguhaon ang mga saging."
+  ],
+  "Umakyat si Matsing, ngunit kinain niya ang lahat ng hinog na saging at hindi binigyan si Pagong.": [
+    "Monkey climbed up but ate all the ripe bananas without giving Turtle any.",
+    "Misaka si Unggoy apan gikaon niya ang tanang hinog nga saging ug wala gyod hatagi si Bao."
+  ],
+  "Kaya naglagay si Pagong ng matutulis na tinik sa paligid ng puno, at nasugatan si Matsing pagbaba niya.": [
+    "So Turtle put sharp thorns around the plant, and Monkey got hurt on his way down.",
+    "Busa nagbutang si Bao og hait nga mga tunok palibot sa punoan sa saging ug nasamdan si Unggoy sa iyang pagkanaog."
+  ],
+  "Bakit pinili ni Matsing ang itaas na bahagi ng puno?": [
+    "Why did Monkey choose the top of the banana plant?",
+    "Nganong gipili ni Unggoy ang ibabaw nga bahin sa saging?"
+  ],
+  "Sa isang malawak na bukid, nakatira ang isang kabayong mabilis tumakbo at isang kalabaw na mabagal ngunit malakas.": [
+    "A fast horse and a slow but strong water buffalo lived in a wide field.",
+    "Sa lapad nga uma nagpuyo ang usa ka kabayo nga kusog modagan ug usa ka kabaw nga hinay apan kusgan."
+  ],
+  "Araw-araw, pinagtatawanan ng kabayo ang kalabaw.": [
+    "Every day the horse laughed at the water buffalo.",
+    "Matag adlaw, gikataw-an sa kabayo ang kabaw."
+  ],
+  "“Ang bagal mo! Sa putikan ka lang may silbi,” pang-aasar niya.": [
+    "“You’re so slow! You’re only useful in the mud,” he teased.",
+    "“Hinaya nimo oy! Sa lapok ra ka mapuslan,” iyang sungog."
+  ],
+  "Isang hapon, bumuhos ang malakas na ulan at umapaw ang ilog.": [
+    "One afternoon, heavy rain fell and the river overflowed.",
+    "Usa ka hapon, mibunok ang kusog nga ulan ug miawas ang suba."
+  ],
+  "Naipit ang kabayo sa malalim na putik at hindi makaalis.": [
+    "The horse got stuck in deep mud and couldn’t get out.",
+    "Nalubong ang kabayo sa lawom nga lapok ug dili na makagawas."
+  ],
+  "Dahan-dahang lumapit ang kalabaw at, gamit ang isang lubid, hinila niya palabas ang kabayo.": [
+    "The water buffalo slowly came closer and used a rope to pull the horse out.",
+    "Hinayhinay nga miduol ang kabaw ug migamit og pisi aron birahon pagawas ang kabayo."
+  ],
+  "Mula noon, hindi na nang-asar ang kabayo, at naging magkaibigan sila.": [
+    "From then on, the horse stopped teasing him and they became friends.",
+    "Sukad niadto, wala na manungog ang kabayo ug nahimo silang managhigala."
+  ],
+  "Nagtayo ang isang maliit na maya ng pugad sa sanga ng punong mangga.": [
+    "A little sparrow built a nest on a branch of a mango tree.",
+    "Naghimog salag ang gamayng maya sa sanga sa kahoy nga mangga."
+  ],
+  "Isang araw, dumapo ang isang malaking uwak at sinabing kanya ang sanga dahil siya ang mas malaki.": [
+    "One day, a big crow landed and said the branch belonged to him because he was bigger.",
+    "Usa ka adlaw, mitugpa ang usa ka dakong uwak ug miingon nga iya ang sanga kay mas dako siya."
+  ],
+  "Hindi lumaban ang maya at lumipat na lamang sa kalapit na kawayanan, ngunit nanatili siyang mahinahon.": [
+    "The sparrow stayed calm. Instead of fighting, she moved to the bamboo grove nearby.",
+    "Nagpabiling kalmado ang maya. Wala siya makig-away ug mibalhin na lang sa duol nga kakawayanan."
+  ],
+  "Makalipas ang ilang araw, isang ahas ang dahan-dahang umakyat sa punong mangga.": [
+    "A few days later, a snake slowly climbed the mango tree.",
+    "Paglabay sa pipila ka adlaw, hinayhinay nga misaka ang bitin sa kahoy nga mangga."
+  ],
+  "Ang maya ang unang nakakita sa ahas, at sumigaw siya nang malakas para balaan ang uwak.": [
+    "The sparrow spotted the snake first and called out loudly to warn the crow.",
+    "Ang maya ang unang nakakita sa bitin ug misinggit siya og kusog aron pasidan-an ang uwak."
+  ],
+  "Nakalipad ang uwak bago pa siya maabot ng ahas.": [
+    "The crow flew away before the snake could reach him.",
+    "Nakalupad ang uwak sa wala pa siya maabti sa bitin."
+  ],
+  "Nahiya ang uwak sa kanyang ginawa at humingi siya ng tawad sa maya.": [
+    "Ashamed of what he had done, the crow apologized to the sparrow.",
+    "Naulaw ang uwak sa iyang gibuhat ug nangayo og pasaylo sa maya."
+  ],
+  "Mula noon, magkasama na silang nanirahan sa punong mangga.": [
+    "From then on, they lived together in the mango tree.",
+    "Sukad niadto, dungan na silang nagpuyo sa kahoy nga mangga."
+  ],
+  "Sa isang lawa, may palakang laging nagmamayabang na siya ang pinakamagaling umawit.": [
+    "In a lake lived a frog who always bragged that he was the best singer.",
+    "Sa usa ka lanaw, may baki nga sigeg panghambog nga siya ang labing maayo mokanta."
+  ],
+  "Tuwing gabi, pinatatahimik niya ang ibang palaka para siya lamang ang marinig.": [
+    "Every night, he made the other frogs be quiet so only he could be heard.",
+    "Matag gabii, iyang pahilomon ang ubang baki aron siya ra ang madungog."
+  ],
+  "Napagod ang ibang palaka at isa-isa silang lumipat sa kabilang lawa.": [
+    "The other frogs grew tired of this and moved to the next lake one by one.",
+    "Gikapoy ang ubang baki niini ug tagsa-tagsa silang mibalhin sa pikas lanaw."
+  ],
+  "Isang gabi, umawit nang malakas ang mayabang na palaka, ngunit walang sumagot o pumalakpak.": [
+    "One night, the boastful frog sang loudly, but no one answered or clapped.",
+    "Usa ka gabii, mikanta og kusog ang hambogirong baki apan walay mitubag o mipakpak."
+  ],
+  "Pinuntahan niya ang kabilang lawa at humingi ng tawad sa mga kasama.": [
+    "He went to the other lake and apologized to his companions.",
+    "Miadto siya sa pikas lanaw ug nangayo og pasaylo sa iyang mga kauban."
+  ],
+  "Mula noon, sabay-sabay na silang umaawit tuwing gabi.": [
+    "From then on, they all sang together every night.",
+    "Sukad niadto, dungan na silang tanan nga mokanta matag gabii."
+  ],
+  "Bakit lumipat ang ibang palaka sa kabilang lawa?": [
+    "Why did the other frogs move to the next lake?",
+    "Nganong mibalhin sa pikas lanaw ang ubang baki?"
+  ],
+  "Ano ang ginawa ng palaka nang mapansin niyang mag-isa na siya?": [
+    "What did the frog do when he realized he was alone?",
+    "Unsay gibuhat sa baki sa pagkabantay niya nga nag-inusara na siya?"
+  ],
+  "Ano ang malamang na naramdaman ng palaka nang walang sumagot sa kanyang awit?": [
+    "How did the frog probably feel when no one answered his song?",
+    "Unsa kahay gibati sa baki sa dihang walay mitubag sa iyang kanta?"
+  ],
+  "Sa isang nayon, may isang binatang kilala sa tawag na Juan Tamad.": [
+    "In one village lived a young man known as Juan Tamad.",
+    "Sa usa ka baryo, may ulitawo nga nailhan sa tawag nga Juan Tamad."
+  ],
+  "Isang hapon, nakakita siya ng puno ng bayabas na hitik sa hinog na bunga.": [
+    "One afternoon, he saw a guava tree full of ripe fruit.",
+    "Usa ka hapon, nakakita siyag kahoy nga bayabas nga punog hinog nga bunga."
+  ],
+  "Sa halip na umakyat o kumuha ng panungkit, humiga siya sa ilalim ng puno at ibinuka ang kanyang bibig.": [
+    "Instead of climbing up or getting a pole to pick the fruit, he lay under the tree and opened his mouth wide.",
+    "Imbes nga mosaka o mokuha og sungkit, mihigda siya ilalom sa kahoy ug minganga."
+  ],
+  "“Hihintayin ko na lang na mahulog ang bayabas sa aking bibig,” sabi niya.": [
+    "“I’ll just wait for a guava to fall into my mouth,” he said.",
+    "“Hulaton na lang nako nga mahulog ang bayabas sa akong baba,” matod niya."
+  ],
+  "Lumipas ang maghapon, ngunit walang bayabas na nahulog.": [
+    "The whole day went by, but no guava fell.",
+    "Milabay ang tibuok adlaw apan walay nahulog nga bayabas."
+  ],
+  "Dumating ang gabi, at gutom na gutom pa rin si Juan.": [
+    "Night came, and Juan was still terribly hungry.",
+    "Miabot ang kagabhion ug gigutom gihapon pag-ayo si Juan."
+  ],
+  "Kinabukasan, nakita niyang inuubos na ng mga ibon at paniki ang mga bunga.": [
+    "The next day, he saw birds and bats eating up the last of the fruit.",
+    "Pagkasunod adlaw, nakita niya nga gihurot na sa mga langgam ug kabog ang mga bunga."
+  ],
+  "Hanggang ngayon, ikinukuwento ng matatanda si Juan Tamad para paalalahanan ang mga bata na huwag maging tamad.": [
+    "To this day, elders tell children the story of Juan Tamad to remind them not to be lazy.",
+    "Hangtod karon, isugilon sa mga tigulang ang istorya ni Juan Tamad aron pahinumdoman ang mga bata nga dili magtinapol."
+  ],
+  "Bakit ikinukuwento ng matatanda ang tungkol kay Juan Tamad?": [
+    "Why do elders tell the story of Juan Tamad?",
+    "Nganong isugilon sa mga tigulang ang istorya ni Juan Tamad?"
+  ],
+  "Sa isang baybaying nayon, may dalawang mangingisdang nag-aaway dahil sa isang malaking isdang nahuli sa pagitan ng kanilang mga lambat.": [
+    "In a seaside village, two fishers were arguing over a big fish caught between their nets.",
+    "Sa baryo daplin sa dagat, duha ka mananagat ang naglalis bahin sa dakong isda nga nasangit tali sa ilang mga pukot."
+  ],
+  "“Akin ito, dahil nasa lambat ko ang ulo!” sigaw ng isa.": [
+    "“It’s mine because its head is in my net!” one shouted.",
+    "“Akoa ni kay naa sa akong pukot ang ulo!” singgit sa usa."
+  ],
+  "“Akin ito, dahil nasa lambat ko ang buntot!” sigaw naman ng isa pa.": [
+    "“It’s mine because its tail is in my net!” the other shouted.",
+    "“Akoa ni kay naa sa akong pukot ang ikog!” singgit sa usa pa."
+  ],
+  "Lumapit si Mang Islaw, ang pinakamatandang mangingisda sa nayon.": [
+    "Mang Islaw, the oldest fisher in the village, came over.",
+    "Miduol si Mang Islaw, ang labing tigulang nga mananagat sa baryo."
+  ],
+  "Hiniwa niya ang isda sa tatlo at ibinigay ang ulo sa isa at ang buntot sa isa pa.": [
+    "He cut the fish into three pieces and gave the head to one fisher and the tail to the other.",
+    "Gibahin niya sa tulo ang isda ug gihatag ang ulo sa usa ka mananagat ug ang ikog sa usa pa."
+  ],
+  "Iniuwi naman niya ang malaking gitnang bahagi.": [
+    "He took the large middle piece home himself.",
+    "Ang dakong bahin sa tunga iya rang gidala pauli."
+  ],
+  "“Bayad ito sa aking paghatol,” nakangiti niyang sabi.": [
+    "“This is my fee for settling the dispute,” he said with a smile.",
+    "“Bayad ni sa akong paghukom,” matod niya nga nagpahiyom."
+  ],
+  "Natawa ang buong nayon, at natuto ang dalawa na mas mabuti ang maghati nang maayos kaysa mag-away.": [
+    "The whole village laughed, and the two learned that sharing fairly was better than fighting.",
+    "Mikatawa ang tibuok baryo ug nakat-on ang duha nga mas maayong magbahin sa patas nga paagi kaysa mag-away."
+  ],
+  "Ano ang ginawa ni Mang Islaw sa gitnang bahagi ng isda?": [
+    "What did Mang Islaw do with the middle part of the fish?",
+    "Unsay gibuhat ni Mang Islaw sa tungang bahin sa isda?"
+  ],
+  "Nilinis niya ang kanyang silid, nagsuot ng pinakamagandang damit, at paulit-ulit na sumilip sa bintana.": [
+    "He cleaned his room, put on his best clothes and kept peeking out the window.",
+    "Gilimpyohan niya ang iyang kuwarto, gisul-ob ang iyang kinanindotang sinina ug sige siyag lili sa bintana."
+  ],
+  "Sa mesa, may nakahandang pansit at isang malaking karatulang may nakasulat na “Maligayang Pagbabalik, Tatay!”": [
+    "On the table were pancit and a big sign that read “Welcome back, Dad!”",
+    "Sa lamesa, may giandam nga pansit ug dakong karatula nga gisulatan og “Maayong pagbalik, Tay!”"
+  ],
+  "Bandang tanghali, huminto ang isang taxi sa tapat ng kanilang bahay.": [
+    "Around noon, a taxi stopped in front of their house.",
+    "Pagkaudto, may taksi nga mihunong sa atubangan sa ilang balay."
+  ],
+  "Bumaba ang isang lalaking bitbit ang isang malaking kahon na may tatak ng eroplanong galing sa Dubai.": [
+    "A man got out carrying a big box marked with the logo of an airline that flew from Dubai.",
+    "May lalaki nga mikanaog nga nagbitbit og dakong kahon nga may marka sa eroplanong gikan sa Dubai."
+  ],
+  "Tumakbo si Lito palabas at yumakap nang mahigpit, at hindi siya bumitiw nang matagal.": [
+    "Lito ran outside and hugged him tightly. He held on for a long time.",
+    "Midagan si Lito pagawas ug migakos kaniya og hugot. Dugay kaayo siya nga wala mobuhi."
+  ],
+  "Ano ang nararamdaman ni Lito habang naghihintay?": [
+    "How does Lito feel as he waits?",
+    "Unsay gibati ni Lito samtang naghulat?"
+  ],
+  "Ano ang ipinahihiwatig ng “hindi siya bumitiw nang matagal”?": [
+    "What does “he held on for a long time” suggest?",
+    "Unsay gipasabot sa “dugay kaayo siya nga wala mobuhi”?"
+  ],
+  "Mahal na ang gulay sa palengke, at hindi natin alam kung anong kemikal ang ginamit dito.": [
+    "Vegetables at the market are expensive now, and we don’t know what chemicals were used on them.",
+    "Mahal na ang mga utanon sa merkado ug wala ta mahibalo kon unsang mga kemikal ang gigamit niini."
+  ],
+  "Bakit hindi tayo magtanim ng sarili nating gulay sa bakuran?": [
+    "Why don’t we grow our own vegetables in the yard?",
+    "Nganong dili man ta magtanom og kaugalingong mga utanon sa atong tugkaran?"
+  ],
+  "Maaaring magtanim ng pechay, kamatis at sili sa mga lumang lata, timba o bote.": [
+    "You can grow pechay, tomatoes and chili peppers in old cans, buckets or bottles.",
+    "Mahimo kang magtanom og petsay, kamatis ug sili sa daang mga lata, balde o botelya."
+  ],
+  "Sa loob lamang ng ilang linggo, may maaani ka nang sariwang pechay.": [
+    "In just a few weeks, you can harvest fresh pechay.",
+    "Sa pipila lang ka semana, makaani ka na og preskong petsay."
+  ],
+  "Makatitipid ang pamilya, magiging mas malusog ang ating kinakain, at magiging luntian pa ang ating paligid.": [
+    "Our family will save money, our food will be healthier and our surroundings will be greener, too.",
+    "Makadaginot ang pamilya, mas makapaayo sa lawas ang atong pagkaon ug mas molunhaw pa ang atong palibot."
+  ],
+  "Kaya simulan na natin ngayon: kumuha ng isang lata, lagyan ng lupa, at magtanim!": [
+    "Let’s start today! Get a can, fill it with soil and plant something!",
+    "Magsugod na ta karon! Pagkuha og lata, butangi og yuta ug pagtanom!"
+  ],
+  "Saan maaaring magtanim kung walang malawak na lupa?": [
+    "Where can you plant if you don’t have much land?",
+    "Asa ka makatanom kon wala kay lapad nga yuta?"
+  ],
+  "Alin ang malamang na sasang-ayunan ng may-akda?": [
+    "Which idea would the author most likely agree with?",
+    "Hain nga ideya ang lagmit uyonan sa tagsulat?"
+  ],
+  "Nasa gitna ng isang malaking lawa sa Batangas ang Bulkang Taal.": [
+    "Taal Volcano is in the middle of a large lake in Batangas.",
+    "Ang Bulkang Taal anaa sa taliwala sa dakong lanaw sa Batangas."
+  ],
+  "Isa ito sa pinakamaliit na bulkan sa mundo, ngunit isa rin sa pinakaaktibo sa ating bansa.": [
+    "It is one of the smallest volcanoes in the world, yet one of the most active in our country.",
+    "Usa kini sa labing gagmayng bulkan sa kalibotan apan usa usab sa labing aktibo sa atong nasod."
+  ],
+  "Napapaligiran ito ng Lawa ng Taal, kaya isa rin itong pulo.": [
+    "Lake Taal surrounds it, so it is also an island.",
+    "Gilibotan kini sa Lanaw sa Taal mao nga usa usab kini ka pulo."
+  ],
+  "Noong 2020, nagbuga ito ng makapal na abo na umabot hanggang sa Kamaynilaan.": [
+    "In 2020, it spewed thick ash that reached as far as Metro Manila.",
+    "Niadtong 2020, mibuga kini og baga nga abo nga nakaabot hangtod sa Metro Manila."
+  ],
+  "Libu-libong pamilya ang inilikas, at araw-araw na itong binabantayan ng PHIVOLCS.": [
+    "Thousands of families were evacuated, and PHIVOLCS now monitors the volcano every day.",
+    "Linibo ka pamilya ang gipabakwit ug gibantayan na sa PHIVOLCS ang bulkan matag adlaw."
+  ],
+  "Bakit binabantayan ng PHIVOLCS ang bulkan araw-araw?": [
+    "Why does PHIVOLCS monitor the volcano every day?",
+    "Nganong gibantayan sa PHIVOLCS ang bulkan matag adlaw?"
+  ],
+  "Anong konklusyon ang sinusuportahan ng teksto?": [
+    "What conclusion does the text support?",
+    "Unsang konklusyon ang gisuportahan sa teksto?"
+  ],
+  "Kupas na ang kulay ng payong ni Lola Caring, at may tagpi na ang isang bahagi nito.": [
+    "Grandma Caring’s umbrella had faded, and one part had a patch.",
+    "Milubad na ang kolor sa payong ni Lola Caring ug may tapak na ang usa ka bahin niini."
+  ],
+  "Ilang beses na siyang binilhan ng bago ng kanyang mga apo, ngunit nakatago pa rin sa aparador ang mga iyon.": [
+    "Her grandchildren had bought her new ones several times, but those umbrellas stayed in the closet.",
+    "Kapila na siya paliti og bag-ong mga payong sa iyang mga apo apan naa ra gihapon kini sa aparador."
+  ],
+  "Tuwing umuulan, ang lumang payong pa rin ang dala niya papunta sa simbahan.": [
+    "Whenever it rained, she still took her old umbrella to church.",
+    "Matag ulan, ang daan gihapong payong ang iyang dalhon paingon sa simbahan."
+  ],
+  "Isang hapon, tinanong siya ni Ella kung bakit.": [
+    "One afternoon, Ella asked her why.",
+    "Usa ka hapon, gipangutana siya ni Ella kon ngano."
+  ],
+  "Ngumiti si Lola at marahang hinaplos ang hawakan ng payong.": [
+    "Grandma smiled and gently stroked the umbrella handle.",
+    "Mipahiyom si Lola ug hinayng mihaplos sa kuptanan sa payong."
+  ],
+  "“Ito ang huling regalo sa akin ng iyong Lolo,” mahina niyang sabi.": [
+    "“This was the last gift your grandpa gave me,” she said softly.",
+    "“Mao kini ang kataposang regalo sa imong Lolo kanako,” hinay niyang sulti."
+  ],
+  "Bakit hindi ginagamit ni Lola ang mga bagong payong?": [
+    "Why doesn’t Grandma use the new umbrellas?",
+    "Nganong dili man gamiton ni Lola ang bag-ong mga payong?"
+  ],
+  "Ano ang nararamdaman ni Lola habang hinahaplos ang payong?": [
+    "How does Grandma feel as she strokes the umbrella?",
+    "Unsay gibati ni Lola samtang gihaplos niya ang payong?"
+  ],
+  "Saan dinadala ni Lola ang payong kapag umuulan?": [
+    "Where does Grandma take her umbrella when it rains?",
+    "Asa dad-on ni Lola ang payong kon mag-ulan?"
+  ],
+  "Naghanda si Nanay ng isang bilaong bibingka para sa bisita at iniwan ito sa mesa.": [
+    "Mom prepared a woven tray of bibingka for a visitor and left it on the table.",
+    "Nag-andam si Mama og usa ka nigo nga bibingka para sa bisita ug gibilin kini sa lamesa."
+  ],
+  "Pagbalik niya mula sa tindahan, kulang na ng dalawang piraso ang bibingka.": [
+    "When she got back from the store, two pieces of bibingka were missing.",
+    "Pagbalik niya gikan sa tindahan, kulang na og duha ka piraso ang bibingka."
+  ],
+  "Nasa paaralan pa ang magkapatid na sina Biboy at Ana, at mahimbing namang natutulog si Tatay.": [
+    "The siblings Biboy and Ana were still at school, and Dad was fast asleep.",
+    "Naa pa sa eskuylahan ang managsoon nga si Biboy ug si Ana ug hinanok ang tulog ni Papa."
+  ],
+  "Sa sahig, may maliliit na mumo ng bibingka na papunta sa ilalim ng sofa.": [
+    "On the floor, a trail of tiny bibingka crumbs led under the sofa.",
+    "Sa salog, may gagmayng mumho sa bibingka nga nagsubay paingon sa ilalom sa sopa."
+  ],
+  "Nang silipin ni Nanay, nakita niya si Muning na dinidilaan ang kanyang paa.": [
+    "When Mom peeked underneath, she saw Muning licking a paw.",
+    "Paglili ni Mama sa ilalom, nakita niya si Muning nga nagtilap sa iyang tiil."
+  ],
+  "May piraso pa ng dahon ng saging na nakadikit sa kanyang balbas.": [
+    "A piece of banana leaf was still stuck to the cat’s whiskers.",
+    "May tipik pa sa dahon sa saging nga mipilit sa bungot sa iring."
+  ],
+  "Bakit binanggit ng may-akda na nasa paaralan ang magkapatid?": [
+    "Why did the author mention that the siblings were at school?",
+    "Nganong gihisgotan sa tagsulat nga naa sa eskuylahan ang managsoon?"
+  ],
+  "Ano ang ipinahihiwatig ng dahon ng saging sa balbas ni Muning?": [
+    "What does the banana leaf on Muning’s whiskers suggest?",
+    "Unsay gipasabot sa dahon sa saging nga mipilit sa bungot ni Muning?"
+  ],
+  "Unang araw ni Ella sa bagong paaralan sa Davao.": [
+    "It was Ella’s first day at her new school in Davao.",
+    "Unang adlaw kadto ni Ella sa iyang bag-ong eskuylahan sa Davao."
+  ],
+  "Lumipat ang kanilang pamilya mula sa Maynila dahil nadestino roon ang kanyang nanay na nars.": [
+    "Her family had moved from Manila because her mother, a nurse, had been assigned there.",
+    "Mibalhin ang ilang pamilya gikan sa Maynila kay didto nadestino ang iyang mama nga nars."
+  ],
+  "Habang nakapila sa flag ceremony, nakayuko lamang si Ella at mahigpit na hawak ang strap ng kanyang bag.": [
+    "While standing in line for the flag ceremony, Ella kept her head down and gripped her bag strap tightly.",
+    "Samtang naglinya alang sa pagpataas sa bandila, nagduko lang si Ella ug hugot nga nagkupot sa higot sa iyang bag."
+  ],
+  "Sa silid-aralan, pinatayo siya ng guro para magpakilala.": [
+    "In the classroom, the teacher asked her to stand and introduce herself.",
+    "Sa lawak-klasehanan, gipabarog siya sa magtutudlo aron magpaila."
+  ],
+  "Mahina at nanginginig ang kanyang boses, at halos hindi siya marinig.": [
+    "Her voice was soft and shaky. People could barely hear her.",
+    "Hinay ug nagkurog ang iyang tingog. Halos dili siya madungog."
+  ],
+  "Pagkaupo niya, isang batang lalaki ang nag-abot sa kanya ng durian candy.": [
+    "When she sat down, a boy handed her a piece of durian candy.",
+    "Paglingkod niya, may batang lalaki nga mitunol kaniya og kendi nga durian."
+  ],
+  "“Para sa iyo, para matamis ang unang araw mo,” sabi nito.": [
+    "“This is for you, to make your first day sweet,” he said.",
+    "“Para ni nimo aron tam-is ang imong unang adlaw,” matod niya."
+  ],
+  "Bahagyang ngumiti si Ella at, sa unang pagkakataon, tumingin siya sa paligid.": [
+    "Ella smiled a little and looked around for the first time.",
+    "Mipahiyom og gamay si Ella ug sa unang higayon mitan-aw siya sa iyang palibot."
+  ],
+  "Ano ang nararamdaman ni Ella sa simula ng araw?": [
+    "How does Ella feel at the start of the day?",
+    "Unsay gibati ni Ella sa pagsugod sa adlaw?"
+  ],
+  "Ano ang ipinahihiwatig ng pagtingin ni Ella sa paligid sa huli?": [
+    "What does it suggest when Ella looks around at the end?",
+    "Unsay gipasabot sa pagtan-aw ni Ella sa iyang palibot sa kataposan?"
+  ],
+  "Anong katangian ng batang lalaki ang ipinakita?": [
+    "What trait did the boy show?",
+    "Unsang kinaiya ang gipakita sa batang lalaki?"
+  ],
+  "Noong bata pa ang aking lola, naliligo pa sila at nanghuhuli ng hipon sa ilog ng aming bayan.": [
+    "When my grandmother was young, she and others used to bathe and catch shrimp in our town’s river.",
+    "Sa bata pa ang akong lola, maligo sila ug manghipon sa suba sa among lungsod."
+  ],
+  "Ngayon, maitim na ang tubig nito at may masangsang na amoy.": [
+    "Now the water is black and smells awful.",
+    "Karon, itom na ang tubig ug baho kaayo."
+  ],
+  "Puno ito ng plastik, lumang gulong at iba pang basura.": [
+    "It is full of plastic, old tires and other trash.",
+    "Puno kini sa plastik, daang mga ligid ug ubang basura."
+  ],
+  "Tayo rin ang may gawa nito, kaya tayo rin ang makapagbabago nito.": [
+    "We caused this ourselves, so we can change it too.",
+    "Kita ra usab ang hinungdan niini, busa kita usab ang makausab niini."
+  ],
+  "Huwag tayong magtapon ng basura sa ilog o sa kanal na dumadaloy rito.": [
+    "Let’s keep trash out of the river and the drains that flow into it.",
+    "Dili ta maglabay og basura sa suba o sa mga kanal nga moagos ngadto niini."
+  ],
+  "Sumali tayo sa paglilinis ng barangay tuwing Sabado.": [
+    "Let’s join the barangay cleanup every Saturday.",
+    "Moapil ta sa pagpanglimpyo sa barangay matag Sabado."
+  ],
+  "Kung sama-sama tayong kikilos, muling lilinaw ang ating ilog.": [
+    "If we work together, our river will run clear again.",
+    "Kon magtinabangay ta, molinaw pag-usab ang tubig sa atong suba."
+  ],
+  "Ayon sa teksto, ano ang sanhi ng pagdumi ng ilog?": [
+    "According to the text, what caused the river to become polluted?",
+    "Sumala sa teksto, unsay nakapahugaw sa suba?"
+  ],
+  "Tuwing ika-15 ng Mayo, nagiging makulay ang buong bayan ng Lucban sa Quezon dahil sa Pahiyas.": [
+    "Every May 15, the Pahiyas festival fills the whole town of Lucban in Quezon with color.",
+    "Matag ika-15 sa Mayo, mabulokon ang tibuok lungsod sa Lucban sa Quezon tungod sa Pahiyas."
+  ],
+  "Ipinagdiriwang ito bilang pasasalamat kay San Isidro Labrador, ang patron ng mga magsasaka, sa masaganang ani.": [
+    "People celebrate it to thank Saint Isidore the Farmer, the patron saint of farmers, for a plentiful harvest.",
+    "Gisaulog kini isip pasalamat kang San Isidro Labrador, ang patron sa mga mag-uuma, tungod sa dagayang ani."
+  ],
+  "Pinalalamutian ng mga tao ang kanilang mga bahay ng gulay, prutas, palay at makukulay na kiping.": [
+    "People decorate their houses with vegetables, fruit, unhusked rice and colorful kiping.",
+    "Gidayandayanan sa mga tawo ang ilang mga balay og mga utanon, prutas, humay ug mabulokong kiping."
+  ],
+  "Ang kiping ay manipis na palamuting gawa sa giniling na bigas, na hinuhulma sa dahon at kinukulayan.": [
+    "Kiping is a thin decoration made from ground rice, molded on a leaf and colored.",
+    "Ang kiping nipis nga dekorasyon nga hinimo sa giniling nga bugas, giumol sa dahon ug gikoloran."
+  ],
+  "Libu-libong turista ang dumarayo para makita ang mga bahay at tikman ang pansit habhab at longganisang Lucban.": [
+    "Thousands of tourists come to see the houses and taste pansit habhab and Lucban longganisa.",
+    "Linibo ka turista ang moadto aron motan-aw sa mga balay ug motilaw sa pansit habhab ug longganisa sa Lucban."
+  ],
+  "Kaya isa ang Pahiyas sa pinakamakulay na pista sa buong bansa.": [
+    "That makes Pahiyas one of the most colorful festivals in the country.",
+    "Mao nga ang Pahiyas usa sa labing mabulokong pista sa tibuok nasod."
+  ],
+  "Bakit kaya gulay, prutas at palay ang ipinampapalamuti sa mga bahay?": [
+    "Why do you think people decorate their houses with vegetables, fruit and unhusked rice?",
+    "Ngano kaha nga mga utanon, prutas ug humay ang gigamit sa pagdayandayan sa mga balay?"
+  ],
+  "Si Bantay ang pinakamalaking aso sa aming kalye.": [
+    "Bantay is the biggest dog on our street.",
+    "Si Bantay ang kinadak-ang iro sa among dalan."
+  ],
+  "Malakas ang kanyang tahol, at takot sa kanya ang lahat ng nagdaraang tindero.": [
+    "He barks loudly, and every vendor who passes by is afraid of him.",
+    "Kusog siya motahol ug mahadlok niya ang tanang tindero nga moagi."
+  ],
+  "Ngunit may isang nilalang na kinatatakutan si Bantay: ang maliit na kuting ng kapitbahay na si Mingming.": [
+    "But Bantay is afraid of one little creature, our neighbor’s tiny kitten Mingming.",
+    "Apan may usa ka binuhat nga gikahadlokan ni Bantay, si Mingming nga gamayng kuting sa among silingan."
+  ],
+  "Tuwing dumaraan si Mingming sa bakod, biglang tumatahimik si Bantay at nagtatago sa likod ni Tatay.": [
+    "Whenever Mingming walks past the fence, Bantay suddenly goes quiet and hides behind Dad.",
+    "Matag moagi si Mingming daplin sa koral, kalit lang mohilom si Bantay ug motago sa luyo ni Papa."
+  ],
+  "Isang umaga, umupo pa si Mingming mismo sa kainan ni Bantay.": [
+    "One morning, Mingming even sat right in Bantay’s food bowl.",
+    "Usa ka buntag, milingkod pa gyod si Mingming sa kan-anan mismo ni Bantay."
+  ],
+  "Naghintay si Bantay sa malayo, nakababa ang tainga at buntot, hanggang matapos kumain ang kuting.": [
+    "Bantay waited at a distance with his ears and tail down until the kitten finished eating.",
+    "Naghulat si Bantay sa layo nga nagbitay ang iyang mga dalunggan ug ikog hangtod nahuman og kaon ang kuting."
+  ],
+  "Natawa na lamang kami sa aming “matapang” na bantay.": [
+    "We could only laugh at our “brave” guard dog.",
+    "Nangatawa na lang mi sa among “isog” nga iro nga tigbantay."
+  ],
+  "Bakit nasa panipi ang salitang “matapang” sa huling pangungusap?": [
+    "Why is the word “brave” in quotation marks in the last sentence?",
+    "Nganong naa sa sulod sa mga kinutlo ang pulong nga “isog” sa kataposang tudling-pulong?"
+  ],
+  "Ano ang nararamdaman ni Bantay kapag nakikita si Mingming?": [
+    "How does Bantay feel when he sees Mingming?",
+    "Unsay gibati ni Bantay kon makita niya si Mingming?"
+  ],
+  "Ano ang ipinahihiwatig ng nakababang tainga at buntot ni Bantay?": [
+    "What do Bantay’s drooping ears and tail suggest?",
+    "Unsay gipasabot sa nagbitay nga mga dalunggan ug ikog ni Bantay?"
+  ],
+  "Bago pa sumikat ang araw, gising na si Mang Isko, gaya ng nakagawian niya sa loob ng tatlumpung taon.": [
+    "Mang Isko was awake before sunrise, as he had been every morning for thirty years.",
+    "Mata na si Mang Isko sa wala pa mosubang ang adlaw, sama sa iyang naandan sulod sa katloan ka tuig."
+  ],
+  "Ngunit sa halip na ihanda ang lambat, nakinig siya nang mabuti sa radyo.": [
+    "But instead of getting his net ready, he listened closely to the radio.",
+    "Apan imbes nga andamon ang iyang pukot, naminaw siyag maayo sa radyo."
+  ],
+  "Itinaas na ng PAGASA ang Signal No. 2 sa kanilang lalawigan.": [
+    "PAGASA had raised Signal No. 2 in their province.",
+    "Gipataas na sa PAGASA ang Signal No. 2 sa ilang lalawigan."
+  ],
+  "Tiningnan niya ang maiitim na ulap at ang malalaking alon sa dalampasigan.": [
+    "He looked at the dark clouds and the big waves along the shore.",
+    "Gitan-aw niya ang dag-om nga mga panganod ug ang dagkong balod sa baybayon."
+  ],
+  "Hinila niya ang kanyang bangka nang mas malayo sa tubig at itinali ito sa puno ng niyog.": [
+    "He pulled his boat farther away from the water and tied it to a coconut tree.",
+    "Gibira niya ang iyang bangka palayo pa sa tubig ug gihigot kini sa punoan sa lubi."
+  ],
+  "Pagkatapos, kinatok niya ang mga kapitbahay na mangingisda para ipaalam ang balita.": [
+    "Then he knocked on the doors of his neighbors who fished to tell them the news.",
+    "Dayon nanuktok siya sa mga balay sa iyang mga silingan nga mananagat aron ipahibalo kanila ang balita."
+  ],
+  "Bakit hindi nangisda si Mang Isko nang araw na iyon?": [
+    "Why didn’t Mang Isko go fishing that day?",
+    "Nganong wala mangisda si Mang Isko niadtong adlawa?"
+  ],
+  "Bakit itinali ni Mang Isko ang bangka sa puno ng niyog?": [
+    "Why did Mang Isko tie his boat to a coconut tree?",
+    "Nganong gihigot ni Mang Isko ang iyang bangka sa punoan sa lubi?"
+  ],
+  "Ano ang ipinahihiwatig ng “gaya ng nakagawian niya sa loob ng tatlumpung taon”?": [
+    "What does “as he had been every morning for thirty years” suggest?",
+    "Unsay gipasabot sa “sama sa iyang naandan sulod sa katloan ka tuig”?"
+  ],
+  "Sa kaharian ng Berbanya ay namumuno si Haring Fernando kasama si Reyna Valeriana. May tatlo silang anak na lalaki: sina Don Pedro, Don Diego at Don Juan. Mahal na mahal ng hari ang tatlo, ngunit si Don Juan, ang bunso, ang pinakamalapit sa kanyang puso.": [
+    "King Fernando ruled the kingdom of Berbanya with Queen Valeriana. They had three sons, Don Pedro, Don Diego and Don Juan. The king loved all three dearly, but the youngest, Don Juan, was closest to his heart.",
+    "Nagmando si Haring Fernando sa gingharian sa Berbanya uban ni Rayna Valeriana. May tulo sila ka anak nga lalaki, sila si Don Pedro, si Don Diego ug si Don Juan. Gihigugma pag-ayo sa hari ang tulo apan ang kamanghoran nga si Don Juan ang labing duol sa iyang kasingkasing."
+  ],
+  "Isang gabi ay nanaginip ang hari ng masama: pinatay daw si Don Juan ng dalawang taksil at inihulog sa isang balon. Nagising siyang balisa, at mula noon ay hindi na siya makakain o makatulog. Nagkasakit siya nang malubha.": [
+    "One night the king had a terrible dream. Two traitors killed Don Juan and threw him down a well. The king woke up in distress. From then on he could neither eat nor sleep, and he became gravely ill.",
+    "Usa ka gabii, nagdamgo og daotan ang hari. Gipatay kuno si Don Juan sa duha ka traydor ug gihulog sa atabay. Nahigmata ang hari nga nabalaka kaayo. Sukad niadto dili na siya makakaon o makatulog ug nasakit siya pag-ayo."
+  ],
+  "Walang mediko ang makapagpagaling sa kanya. Sa wakas ay may isang manggagamot na nagsabing iisa lamang ang lunas: ang awit ng Ibong Adarna, na nakatira sa puno ng Piedras Platas sa Bundok Tabor.": [
+    "No doctor could cure him. At last, one healer said there was only one cure, the song of the Adarna bird, which lived in the Piedras Platas tree on Mount Tabor.",
+    "Walay doktor nga makaayo kaniya. Sa kataposan, may usa ka mananambal nga miingon nga usa ra ang tambal, ang awit sa Langgam nga Adarna nga nagpuyo sa kahoy nga Piedras Platas sa Bukid sa Tabor."
   ]
 }
