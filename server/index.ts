@@ -83,9 +83,13 @@ app.get('/downloads/grades/*', async (c, next) => {
     ? 'public, max-age=31536000, immutable, no-transform' : 'no-store, no-transform')
 }, serveStatic({ root: './dist' }), c => c.notFound())
 
+// The bundled offline recordings put this APK above GitHub's single-file Git limit.
+app.get('/downloads/' + previewApkName, c => c.redirect(
+  'https://github.com/SerenityNrrd/mangomeow/releases/download/android-1.19/' + previewApkName, 302))
+
 // Serve the actual package, including range requests from Android's download manager.
 // Never fall through to index.html if the package is missing.
-for (const name of [apkName, previewApkName, 'MangoMeow-1.17-preview.apk', 'MangoMeow-1.16-preview.apk', 'MangoMeow-1.15-preview.apk', 'MangoMeow-1.14-preview.apk', 'MangoMeow-1.13-preview.apk', 'MangoMeow-1.12-preview.apk', 'MangoMeow-1.11-preview.apk', 'MangoMeow-1.7-test.apk', 'MangoMeow-1.6-test.apk', 'MangoMeow-1.5-test.apk', 'MangoMeow-1.4-test.apk', 'MangoMeow-1.3-test.apk', 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
+for (const name of [apkName, 'MangoMeow-1.18-preview.apk', 'MangoMeow-1.17-preview.apk', 'MangoMeow-1.16-preview.apk', 'MangoMeow-1.15-preview.apk', 'MangoMeow-1.14-preview.apk', 'MangoMeow-1.13-preview.apk', 'MangoMeow-1.12-preview.apk', 'MangoMeow-1.11-preview.apk', 'MangoMeow-1.7-test.apk', 'MangoMeow-1.6-test.apk', 'MangoMeow-1.5-test.apk', 'MangoMeow-1.4-test.apk', 'MangoMeow-1.3-test.apk', 'MangoMeow-Games-1.2-test.apk', 'MangoMeow-Games-1.1.1-test.apk', 'MangoMeow-Games-1.1-test.apk', 'Mango-Links-1.0-test.apk']) {
   app.get('/downloads/' + name, async (c, next) => {
     await next()
     if (!c.res.ok) return
